@@ -1,0 +1,9 @@
+execute positioned ~ ~ ~-4 if block ~ ~ ~ minecraft:end_portal_frame run function trip_monogatari:end_remastered/portal/ensure_slot
+execute positioned ~ ~ ~-3 if block ~ ~ ~ minecraft:end_portal_frame run function trip_monogatari:end_remastered/portal/ensure_slot
+execute positioned ~ ~ ~-2 if block ~ ~ ~ minecraft:end_portal_frame run function trip_monogatari:end_remastered/portal/ensure_slot
+execute positioned ~ ~ ~-1 if block ~ ~ ~ minecraft:end_portal_frame run function trip_monogatari:end_remastered/portal/ensure_slot
+execute positioned ~ ~ ~0 if block ~ ~ ~ minecraft:end_portal_frame run function trip_monogatari:end_remastered/portal/ensure_slot
+execute positioned ~ ~ ~1 if block ~ ~ ~ minecraft:end_portal_frame run function trip_monogatari:end_remastered/portal/ensure_slot
+execute positioned ~ ~ ~2 if block ~ ~ ~ minecraft:end_portal_frame run function trip_monogatari:end_remastered/portal/ensure_slot
+execute positioned ~ ~ ~3 if block ~ ~ ~ minecraft:end_portal_frame run function trip_monogatari:end_remastered/portal/ensure_slot
+execute positioned ~ ~ ~4 if block ~ ~ ~ minecraft:end_portal_frame run function trip_monogatari:end_remastered/portal/ensure_slot

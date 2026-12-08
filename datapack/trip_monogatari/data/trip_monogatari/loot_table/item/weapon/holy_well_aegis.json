@@ -1,0 +1,74 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shield",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Thánh Khiên Ánh Sáng (3D)",
+                  "color": "#FDE047",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:shield/holy_well_shield",
+                "minecraft:rarity": "epic",
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "weapon_holy_well_aegis",
+                  "trip_monogatari:is_boss_weapon": true,
+                  "trip_monogatari:tier": 4
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Cấp Trang Bị: Tier 4 • Vũ Khí Boss 3D",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Khiên 3D thánh điện — +5 Giáp & +4 Max Health khi cầm.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "trip_monogatari:shield_armor",
+                  "attribute": "minecraft:armor",
+                  "amount": 5.0,
+                  "operation": "add_value",
+                  "slot": "offhand"
+                },
+                {
+                  "id": "trip_monogatari:shield_hp",
+                  "attribute": "minecraft:max_health",
+                  "amount": 4.0,
+                  "operation": "add_value",
+                  "slot": "offhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

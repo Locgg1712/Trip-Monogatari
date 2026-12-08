@@ -1,0 +1,12 @@
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_1,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_1)"] 1
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_2,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_2)"] 1
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_3,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_3)"] 1
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_4,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_4)"] 1
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_5,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_5)"] 1
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_6,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_6)"] 1
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_7,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_7)"] 1
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_8,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_8)"] 1
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_9,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_9)"] 1
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_10,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_10)"] 1
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_11,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_11)"] 1
+$item replace entity @e[type=minecraft:armor_stand,tag=stellarity.end_portal_animation.eye_12,distance=..12] armor.head with minecraft:echo_shard[minecraft:item_model="$(eye_12)"] 1

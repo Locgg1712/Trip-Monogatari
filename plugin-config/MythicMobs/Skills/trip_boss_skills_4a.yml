@@ -1,0 +1,323 @@
+# Trip Monogatari Boss Skills — Group 4A
+
+RedstoneSlam:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{12}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_redstone_golem;s=attack;li=2;lo=3} @Self
+    - sound{s=entity.iron_golem.attack;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=6;points=36} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.iron_golem.attack;v=1.6;p=1.05} @Self
+    - effect:particles{p=lava;a=28;hs=2.7;vs=1.2;s=0.12} @Self
+    - damage{a=16} @PlayersInRadius{r=6}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=6}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=6}
+
+RedstoneMineField:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{15}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_redstone_golem;s=attack;li=2;lo=3} @Self
+    - sound{s=entity.generic.explode;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=9;points=54} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.generic.explode;v=1.6;p=1.05} @Self
+    - effect:particles{p=redstone;a=28;hs=4.0;vs=1.2;s=0.12} @Self
+    - damage{a=18} @PlayersInRadius{r=9}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=9}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=9}
+
+RedstoneOverload:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{18}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_redstone_golem;s=attack;li=2;lo=3} @Self
+    - sound{s=entity.warden.sonic_boom;v=1.4;p=0.75} @Self
+    - effect:particlering{p=flame;r=12;points=72} @Self
+    - delay 28
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.warden.sonic_boom;v=1.6;p=1.05} @Self
+    - effect:particles{p=flame;a=45;hs=5.4;vs=1.2;s=0.12} @Self
+    - damage{a=26} @PlayersInRadius{r=12}
+    - throw{v=1.4;vy=0.65} @PlayersInRadius{r=12}
+    - potion{t=SLOWNESS;d=80;l=1} @PlayersInRadius{r=12}
+
+TripPhase2Shift_redstone_golem:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_redstone_golem;s=attack;li=2;lo=4} @Self
+    - sound{s=entity.ender_dragon.growl;v=1.6;p=0.9} @Self
+    - effect:particlering{p=end_rod;r=6;points=36} @Self
+    - throw{v=1.2;vy=0.5} @PlayersInRadius{r=7}
+    - message{m="&6&l[BOSS] &eRedstone Golem &7bước vào &c&lGIAI ĐOẠN 2 &7— Sát thương và tốc độ tăng mạnh!"} @PlayersInRadius{r=48}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+
+TripPhase3Enrage_redstone_golem:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_redstone_golem;s=attack;li=2;lo=4} @Self
+    - sound{s=entity.wither.spawn;v=1.8;p=0.8} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=48} @Self
+    - throw{v=1.6;vy=0.65} @PlayersInRadius{r=8}
+    - message{m="&4&l[CUỒNG NỘ] &cRedstone Golem &7đã kích hoạt &4&lTUYỆT KỸ GIAI ĐOẠN 3!"} @PlayersInRadius{r=64}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self
+
+MegaLeapSlam:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{12}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_mega_knight;s=skill_1;li=2;lo=3} @Self
+    - sound{s=entity.ravager.attack;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=6;points=36} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.ravager.attack;v=1.6;p=1.05} @Self
+    - effect:particles{p=crit;a=28;hs=2.7;vs=1.2;s=0.12} @Self
+    - damage{a=18} @PlayersInRadius{r=6}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=6}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=6}
+
+MegaIronCharge:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{11}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_mega_knight;s=skill_2;li=2;lo=3} @Self
+    - sound{s=entity.ravager.roar;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=5;points=30} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.ravager.roar;v=1.6;p=1.05} @Self
+    - effect:particles{p=cloud;a=28;hs=2.2;vs=1.2;s=0.12} @Self
+    - damage{a=16} @PlayersInRadius{r=5}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=5}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=5}
+
+MegaQuakeCombo:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{16}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_mega_knight;s=skill_1;li=2;lo=3} @Self
+    - sound{s=entity.generic.explode;v=1.4;p=0.75} @Self
+    - effect:particlering{p=flame;r=10;points=60} @Self
+    - delay 28
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.generic.explode;v=1.6;p=1.05} @Self
+    - effect:particles{p=explosion;a=45;hs=4.5;vs=1.2;s=0.12} @Self
+    - damage{a=24} @PlayersInRadius{r=10}
+    - throw{v=1.4;vy=0.65} @PlayersInRadius{r=10}
+    - potion{t=SLOWNESS;d=80;l=1} @PlayersInRadius{r=10}
+
+TripPhase2Shift_mega_knight:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_mega_knight;s=attack;li=2;lo=4} @Self
+    - sound{s=entity.ender_dragon.growl;v=1.6;p=0.9} @Self
+    - effect:particlering{p=end_rod;r=6;points=36} @Self
+    - throw{v=1.2;vy=0.5} @PlayersInRadius{r=7}
+    - message{m="&6&l[BOSS] &eMega Knight &7bước vào &c&lGIAI ĐOẠN 2 &7— Sát thương và tốc độ tăng mạnh!"} @PlayersInRadius{r=48}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+
+TripPhase3Enrage_mega_knight:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_mega_knight;s=attack;li=2;lo=4} @Self
+    - sound{s=entity.wither.spawn;v=1.8;p=0.8} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=48} @Self
+    - throw{v=1.6;vy=0.65} @PlayersInRadius{r=8}
+    - message{m="&4&l[CUỒNG NỘ] &cMega Knight &7đã kích hoạt &4&lTUYỆT KỸ GIAI ĐOẠN 3!"} @PlayersInRadius{r=64}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self
+
+ShogunIaidoDash:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{12}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_master_samurai;s=skill_2;li=2;lo=3} @Self
+    - sound{s=entity.player.attack.sweep;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=6;points=36} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.player.attack.sweep;v=1.6;p=1.05} @Self
+    - effect:particles{p=sweep_attack;a=28;hs=2.7;vs=1.2;s=0.12} @Self
+    - damage{a=20} @PlayersInRadius{r=6}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=6}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=6}
+
+ShogunParryCounter:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{11}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_master_samurai;s=skill_1;li=2;lo=3} @Self
+    - sound{s=item.shield.block;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=5;points=30} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=item.shield.block;v=1.6;p=1.05} @Self
+    - effect:particles{p=enchanted_hit;a=28;hs=2.2;vs=1.2;s=0.12} @Self
+    - damage{a=18} @PlayersInRadius{r=5}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=5}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=5}
+
+ShogunCrimsonStorm:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{17}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_master_samurai;s=skill_2;li=2;lo=3} @Self
+    - sound{s=entity.ender_dragon.growl;v=1.4;p=0.75} @Self
+    - effect:particlering{p=flame;r=11;points=66} @Self
+    - delay 28
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.ender_dragon.growl;v=1.6;p=1.05} @Self
+    - effect:particles{p=crimson_spore;a=45;hs=5.0;vs=1.2;s=0.12} @Self
+    - damage{a=28} @PlayersInRadius{r=11}
+    - throw{v=1.4;vy=0.65} @PlayersInRadius{r=11}
+    - potion{t=SLOWNESS;d=80;l=1} @PlayersInRadius{r=11}
+
+TripPhase2Shift_master_samurai:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_master_samurai;s=attack;li=2;lo=4} @Self
+    - sound{s=entity.ender_dragon.growl;v=1.6;p=0.9} @Self
+    - effect:particlering{p=end_rod;r=6;points=36} @Self
+    - throw{v=1.2;vy=0.5} @PlayersInRadius{r=7}
+    - message{m="&6&l[BOSS] &eShogun &7bước vào &c&lGIAI ĐOẠN 2 &7— Sát thương và tốc độ tăng mạnh!"} @PlayersInRadius{r=48}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+
+TripPhase3Enrage_master_samurai:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_master_samurai;s=attack;li=2;lo=4} @Self
+    - sound{s=entity.wither.spawn;v=1.8;p=0.8} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=48} @Self
+    - throw{v=1.6;vy=0.65} @PlayersInRadius{r=8}
+    - message{m="&4&l[CUỒNG NỘ] &cShogun &7đã kích hoạt &4&lTUYỆT KỸ GIAI ĐOẠN 3!"} @PlayersInRadius{r=64}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self
+
+GuardSpearThrust:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{11}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_royal_guard;s=skill_1;li=2;lo=3} @Self
+    - sound{s=entity.player.attack.crit;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=5;points=30} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.player.attack.crit;v=1.6;p=1.05} @Self
+    - effect:particles{p=crit;a=28;hs=2.2;vs=1.2;s=0.12} @Self
+    - damage{a=13} @PlayersInRadius{r=5}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=5}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=5}
+
+GuardPhalanxWall:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{11}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_royal_guard;s=skill_2;li=2;lo=3} @Self
+    - sound{s=item.shield.block;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=5;points=30} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=item.shield.block;v=1.6;p=1.05} @Self
+    - effect:particles{p=end_rod;a=28;hs=2.2;vs=1.2;s=0.12} @Self
+    - damage{a=10} @PlayersInRadius{r=5}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=5}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=5}
+
+ImmortalBurrowAmbush:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{12}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_the_immortal;s=skill_1;li=2;lo=3} @Self
+    - sound{s=block.gravel.break;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=6;points=36} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=block.gravel.break;v=1.6;p=1.05} @Self
+    - effect:particles{p=soul;a=28;hs=2.7;vs=1.2;s=0.12} @Self
+    - damage{a=15} @PlayersInRadius{r=6}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=6}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=6}
+
+ImmortalSoulBite:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{11}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_the_immortal;s=skill_2;li=2;lo=3} @Self
+    - sound{s=entity.wither.shoot;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=5;points=30} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.wither.shoot;v=1.6;p=1.05} @Self
+    - effect:particles{p=witch;a=28;hs=2.2;vs=1.2;s=0.12} @Self
+    - damage{a=17} @PlayersInRadius{r=5}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=5}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=5}
+
+ImmortalUndyingSurge:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{16}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_the_immortal;s=skill_1;li=2;lo=3} @Self
+    - sound{s=entity.wither.spawn;v=1.4;p=0.75} @Self
+    - effect:particlering{p=flame;r=10;points=60} @Self
+    - delay 28
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.wither.spawn;v=1.6;p=1.05} @Self
+    - effect:particles{p=soul_fire_flame;a=45;hs=4.5;vs=1.2;s=0.12} @Self
+    - damage{a=22} @PlayersInRadius{r=10}
+    - throw{v=1.4;vy=0.65} @PlayersInRadius{r=10}
+    - potion{t=SLOWNESS;d=80;l=1} @PlayersInRadius{r=10}
+
+TripPhase2Shift_the_immortal:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_the_immortal;s=attack;li=2;lo=4} @Self
+    - sound{s=entity.ender_dragon.growl;v=1.6;p=0.9} @Self
+    - effect:particlering{p=end_rod;r=6;points=36} @Self
+    - throw{v=1.2;vy=0.5} @PlayersInRadius{r=7}
+    - message{m="&6&l[BOSS] &eThe Immortal &7bước vào &c&lGIAI ĐOẠN 2 &7— Sát thương và tốc độ tăng mạnh!"} @PlayersInRadius{r=48}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+
+TripPhase3Enrage_the_immortal:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_the_immortal;s=attack;li=2;lo=4} @Self
+    - sound{s=entity.wither.spawn;v=1.8;p=0.8} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=48} @Self
+    - throw{v=1.6;vy=0.65} @PlayersInRadius{r=8}
+    - message{m="&4&l[CUỒNG NỘ] &cThe Immortal &7đã kích hoạt &4&lTUYỆT KỸ GIAI ĐOẠN 3!"} @PlayersInRadius{r=64}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self

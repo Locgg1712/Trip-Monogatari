@@ -1,0 +1,54 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:fishing_rod",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Cần Câu Hải Thần Neptunium",
+                  "color": "#2DD4BF",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:rods/neptunium_fishing_rod",
+                "minecraft:max_damage": 1200,
+                "minecraft:rarity": "epic",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "neptunium_fishing_rod",
+                  "trip_monogatari:is_custom_rod": true,
+                  "trip_monogatari:is_lava_rod": false
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Cần câu tối thượng +4 May Mắn — 65% kéo trúng cá đặc sản & rương!",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "+4 May Mắn khi cầm",
+                    "color": "aqua",
+                    "italic": false
+                  }
+                ],
+                "minecraft:attribute_modifiers": [
+                  {
+                    "id": "trip_monogatari:rod_luck",
+                    "type": "minecraft:luck",
+                    "amount": 4.0,
+                    "operation": "add_value",
+                    "slot": "mainhand"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

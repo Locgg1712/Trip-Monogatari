@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "text": "Trip Monogatari — Hành Trình Nguyên Sơ",
+      "color": "gold",
+      "bold": true
+    },
+    "description": {
+      "text": "5 Chương Nhiệm Vụ chính (gom từ 32 chương FTB Quests gốc). Gõ /trigger tm_dialog để mở Sổ Tay & /trip để mở Phụ Kiện!",
+      "color": "gray"
+    },
+    "background": "minecraft:block/deepslate_tiles",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "enter_world": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

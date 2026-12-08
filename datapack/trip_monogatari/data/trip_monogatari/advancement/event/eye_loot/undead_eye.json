@@ -1,0 +1,26 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "chest_0": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/simple_dungeon"
+      }
+    },
+    "chest_1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/stronghold_corridor"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chest_0",
+      "chest_1"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/grant_loot/undead_eye"
+  }
+}

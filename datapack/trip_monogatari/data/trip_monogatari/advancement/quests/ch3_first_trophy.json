@@ -1,0 +1,39 @@
+{
+  "parent": "trip_monogatari:quests/ch3_first_artifact",
+  "display": {
+    "icon": {
+      "id": "minecraft:heavy_core"
+    },
+    "title": {
+      "text": "Chương III.2 — Chiến Tích Hạ Boss Đầu Tiên",
+      "color": "#F59E0B",
+      "bold": false
+    },
+    "description": {
+      "text": "Thu thập Chiến Lợi Phẩm đầu tiên từ 1 trong 20 Boss 3D.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:boss_trophy": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 280
+  }
+}

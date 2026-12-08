@@ -1,0 +1,82 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Đoản Kiếm Răng Vàng Mimic",
+                  "color": "#F59E0B",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:weapon/vampiricneedle",
+                "minecraft:rarity": "uncommon",
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "weapon_mimic_vampiric_needle",
+                  "trip_monogatari:is_boss_weapon": true,
+                  "trip_monogatari:tier": 1
+                },
+                "minecraft:enchantments": {
+                  "trip_monogatari:_technical/hemolymph_leech": 1
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Cấp Trang Bị: Tier 1 • Vũ Khí Boss 3D",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Rèn từ Chiếc Răng Vàng Mimic — cực nhanh và sắc bén trong cận chiến.",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nội tại: Huyết Tương Hấp Huyết — Bùng phát bào tử huyết tương & gây suy yếu mục tiêu",
+                  "color": "#14B8A6",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "minecraft:base_attack_damage",
+                  "attribute": "minecraft:attack_damage",
+                  "amount": 6.4,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "minecraft:base_attack_speed",
+                  "attribute": "minecraft:attack_speed",
+                  "amount": -1.6,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

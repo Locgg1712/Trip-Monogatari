@@ -1,0 +1,16 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "ate": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:bread"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:sol/on_eat_v_bread"
+  }
+}

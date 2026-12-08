@@ -1,0 +1,16 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "reeled": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": "#minecraft:fishes"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:fishing/on_overworld_catch"
+  }
+}

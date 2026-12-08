@@ -1,0 +1,29 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/brown_trout",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/rainbow_trout",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/smallmouth_bass",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/catfish",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+tellraw @s [{"text":"=== Trip Monogatari Core 26.3 ===","color":"gold","bold":true}]
+execute if score #fast_leaf_decay tm.cfg matches 1 run tellraw @s [{"text":" • Rụng Lá Nhanh: ","color":"gray"},{"text":"BẬT","color":"green"}]
+execute if score #fast_leaf_decay tm.cfg matches 0 run tellraw @s [{"text":" • Rụng Lá Nhanh: ","color":"gray"},{"text":"TẮT","color":"red"}]
+execute if score #end_remastered tm.cfg matches 1 run tellraw @s [{"text":" • 12 Mắt Ender (End Remastered): ","color":"gray"},{"text":"BẬT","color":"green"}]
+execute if score #end_remastered tm.cfg matches 0 run tellraw @s [{"text":" • 12 Mắt Ender (End Remastered): ","color":"gray"},{"text":"TẮT","color":"red"}]
+execute if score #sol_carrot tm.cfg matches 1 run tellraw @s [{"text":" • Ăn Đa Dạng (SOL): ","color":"gray"},{"text":"BẬT (+10 Tim tối đa)","color":"green"}]

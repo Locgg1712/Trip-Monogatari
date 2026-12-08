@@ -1,0 +1,21 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "ate": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:cooked_salmon",
+          "predicates": {
+            "minecraft:custom_data": {
+              "trip_monogatari:item": "fish_gar"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:sol/on_eat_f_gar"
+  }
+}

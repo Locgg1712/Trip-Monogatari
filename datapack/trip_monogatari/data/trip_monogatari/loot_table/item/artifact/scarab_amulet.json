@@ -1,0 +1,80 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Bùa Bọ Hung Sa Mạc",
+                  "color": "#FBBF24",
+                  "bold": true
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "rare",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "artifact_scarab_amulet",
+                  "trip_monogatari:is_artifact": true,
+                  "trip_monogatari:curio_slot": "ring"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Cổ Vật / Phụ Kiện (RING)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Tay phụ / Ô Phụ Kiện: +0.65 tầm đánh cận chiến & +8% tốc chạy!",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Tương thích cả Tay phụ / Đầu & GUI Phụ Kiện (Bước 7)",
+                  "color": "aqua",
+                  "italic": true
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "trip_monogatari:art_scarab_reach",
+                  "attribute": "minecraft:entity_interaction_range",
+                  "amount": 0.65,
+                  "operation": "add_value",
+                  "slot": "offhand"
+                },
+                {
+                  "id": "trip_monogatari:art_scarab_spd",
+                  "attribute": "minecraft:movement_speed",
+                  "amount": 0.08,
+                  "operation": "add_multiplied_base",
+                  "slot": "offhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

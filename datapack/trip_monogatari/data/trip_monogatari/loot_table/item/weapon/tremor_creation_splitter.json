@@ -1,0 +1,82 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_axe",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Đại Đao Phản Ứng Hạt Nhân",
+                  "color": "#22C55E",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:weapon/creationsplitter",
+                "minecraft:rarity": "epic",
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "weapon_tremor_creation_splitter",
+                  "trip_monogatari:is_boss_weapon": true,
+                  "trip_monogatari:tier": 4
+                },
+                "minecraft:enchantments": {
+                  "trip_monogatari:_technical/atomic_cleave": 1
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Cấp Trang Bị: Tier 4 • Vũ Khí Boss 3D",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Rèn từ Lõi Phản Ứng Tremorzilla — tích tụ năng lượng hạt nhân cực đại.",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nội tại: Phóng Xạ Hạt Nhân — Nhiễm độc phóng xạ II & nổ chấn động xanh xung quanh",
+                  "color": "#22C55E",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "minecraft:base_attack_damage",
+                  "attribute": "minecraft:attack_damage",
+                  "amount": 11.2,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "minecraft:base_attack_speed",
+                  "attribute": "minecraft:attack_speed",
+                  "amount": -2.8,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

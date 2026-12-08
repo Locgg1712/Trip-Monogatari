@@ -1,0 +1,12 @@
+execute if score #portal_eyes tm.misc matches 1 run data modify storage trip_monogatari:portal eye_1 set from storage trip_monogatari:portal cur_model
+execute if score #portal_eyes tm.misc matches 2 run data modify storage trip_monogatari:portal eye_2 set from storage trip_monogatari:portal cur_model
+execute if score #portal_eyes tm.misc matches 3 run data modify storage trip_monogatari:portal eye_3 set from storage trip_monogatari:portal cur_model
+execute if score #portal_eyes tm.misc matches 4 run data modify storage trip_monogatari:portal eye_4 set from storage trip_monogatari:portal cur_model
+execute if score #portal_eyes tm.misc matches 5 run data modify storage trip_monogatari:portal eye_5 set from storage trip_monogatari:portal cur_model
+execute if score #portal_eyes tm.misc matches 6 run data modify storage trip_monogatari:portal eye_6 set from storage trip_monogatari:portal cur_model
+execute if score #portal_eyes tm.misc matches 7 run data modify storage trip_monogatari:portal eye_7 set from storage trip_monogatari:portal cur_model
+execute if score #portal_eyes tm.misc matches 8 run data modify storage trip_monogatari:portal eye_8 set from storage trip_monogatari:portal cur_model
+execute if score #portal_eyes tm.misc matches 9 run data modify storage trip_monogatari:portal eye_9 set from storage trip_monogatari:portal cur_model
+execute if score #portal_eyes tm.misc matches 10 run data modify storage trip_monogatari:portal eye_10 set from storage trip_monogatari:portal cur_model
+execute if score #portal_eyes tm.misc matches 11 run data modify storage trip_monogatari:portal eye_11 set from storage trip_monogatari:portal cur_model
+execute if score #portal_eyes tm.misc matches 12 run data modify storage trip_monogatari:portal eye_12 set from storage trip_monogatari:portal cur_model

@@ -1,0 +1,25 @@
+{
+  "parent": "trip_monogatari:end_remastered/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_portal_frame"
+    },
+    "title": {
+      "text": "Kẻ Phá Ấn Hư Không (Đủ 12/16 Mắt 3D)",
+      "color": "gold",
+      "bold": true
+    },
+    "description": {
+      "text": "Bạn đã có ≥ 12 Mắt Ender 3D khác nhau! Đem tới Stronghold lắp từng mắt vào 12 khung cổng để khai mở The End!",
+      "color": "yellow"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

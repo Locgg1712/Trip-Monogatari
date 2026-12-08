@@ -1,0 +1,46 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "chest_0": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/ancient_city"
+      }
+    },
+    "chest_1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/ancient_city_center"
+      }
+    },
+    "chest_2": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "nova_structures:chests/ancient_city_overhaul_temple"
+      }
+    },
+    "kill_mob": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:wither"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chest_0",
+      "chest_1",
+      "chest_2",
+      "kill_mob"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/grant_loot/wither_eye"
+  }
+}

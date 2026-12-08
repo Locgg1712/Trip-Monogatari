@@ -1,0 +1,119 @@
+{
+  "parent": "trip_monogatari:quests/ch4_first_eye",
+  "display": {
+    "icon": {
+      "id": "minecraft:chorus_fruit"
+    },
+    "title": {
+      "text": "Chương IV.3 — Nghi Thức Triệu Hồi World Boss",
+      "color": "#A855F7",
+      "bold": false
+    },
+    "description": {
+      "text": "Chế tạo 1 trong 6 Vật Phẩm Triệu Hồi Boss (Void Worm, Tremorzilla, Hullbreaker, Luxtructosaurus, Warped Mosco, Witch Sisters).",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "s1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:summon_boss": "TRIP_BOSS_VOID_WORM"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "s2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:summon_boss": "TRIP_BOSS_WARPED_MOSCO"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "s3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:summon_boss": "TRIP_BOSS_TREMORZILLA"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "s4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:summon_boss": "TRIP_BOSS_HULLBREAKER"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "s5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:summon_boss": "TRIP_BOSS_LUXTRUCTOSAURUS"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "s6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:summon_boss": "TRIP_BOSS_WITCH_KAIDAIA"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 400
+  },
+  "requirements": [
+    [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ]
+  ]
+}

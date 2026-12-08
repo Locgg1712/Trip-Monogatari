@@ -1,0 +1,26 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "chest_0": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/nether_bridge"
+      }
+    },
+    "chest_1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "nova_structures:chests/nether_fortress_overhaul/fortress_overhaul"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chest_0",
+      "chest_1"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/grant_loot/nether_eye"
+  }
+}

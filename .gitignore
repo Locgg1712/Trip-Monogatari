@@ -1,0 +1,31 @@
+# ==============================================================================
+# Trip Monogatari (Paper 26.3) — .gitignore
+# Excludes licensed/third-party binaries, >100MB Forge mod-source, and generated dist/
+# ==============================================================================
+
+# Original Forge modpack archives (~1.16 GB, read-only reference)
+mod-source/
+
+# Server plugin JARs (includes proprietary Oraxen JAR — NEVER push!)
+server-plugins/*.jar
+
+# Third-party downloaded Modrinth zips (re-download via tools/download_modrinth_26_3.py)
+external-packs/datapacks-26.3/*.zip
+external-packs/datapacks-26.3/_disabled_conflicts/
+external-packs/resourcepacks-26.3/*.zip
+
+# Generated release artifacts (re-build via tools/build_step8_quests_and_release.py)
+dist/
+
+# Third-party tools & temp scratch
+tools/*.jar
+scratch/
+backup/
+
+# Gradle / Java / Python caches
+plugin-source/**/.gradle/
+plugin-source/**/build/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

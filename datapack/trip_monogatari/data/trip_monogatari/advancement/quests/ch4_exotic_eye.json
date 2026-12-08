@@ -1,0 +1,43 @@
+{
+  "parent": "trip_monogatari:quests/ch4_stronghold_map",
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:eye/exotic_eye"
+      }
+    },
+    "title": {
+      "text": "Chương IV.4 — Mắt Kỳ Dị Đại Dương",
+      "color": "#FB7185",
+      "bold": false
+    },
+    "description": {
+      "text": "Chế tạo Mắt Kỳ Dị từ Trái Tim Đại Dương & Vỏ Ốc (hoặc săn Tremorzilla).",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:echo_shard",
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "exotic_eye"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 300
+  }
+}

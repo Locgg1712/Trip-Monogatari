@@ -1,0 +1,16 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "villager_trade": {
+      "trigger": "minecraft:villager_trade"
+    }
+  },
+  "requirements": [
+    [
+      "villager_trade"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/grant_loot/evil_eye"
+  }
+}

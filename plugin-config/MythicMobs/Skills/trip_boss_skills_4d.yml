@@ -1,0 +1,171 @@
+# Trip Monogatari Boss Skills — Group 4D
+
+ChallengerRoyalCleave:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{11}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_fair_challenger;s=skill_royal_cleave;li=2;lo=3} @Self
+    - sound{s=entity.player.attack.sweep;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=5;points=30} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.player.attack.sweep;v=1.6;p=1.05} @Self
+    - effect:particles{p=crit;a=28;hs=2.2;vs=1.2;s=0.12} @Self
+    - damage{a=14} @PlayersInRadius{r=5}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=5}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=5}
+
+ChallengerJudgmentThrust:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{13}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_fair_challenger;s=skill_judgment_thrust;li=2;lo=3} @Self
+    - sound{s=entity.player.attack.crit;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=7;points=42} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.player.attack.crit;v=1.6;p=1.05} @Self
+    - effect:particles{p=end_rod;a=28;hs=3.1;vs=1.2;s=0.12} @Self
+    - damage{a=16} @PlayersInRadius{r=7}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=7}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=7}
+
+MagnetronMagneticPull:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{16}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_magnetron;s=skill_1;li=2;lo=3} @Self
+    - sound{s=block.beacon.power_select;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=10;points=60} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=block.beacon.power_select;v=1.6;p=1.05} @Self
+    - effect:particles{p=electric_spark;a=28;hs=4.5;vs=1.2;s=0.12} @Self
+    - damage{a=14} @PlayersInRadius{r=10}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=10}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=10}
+
+MagnetronPolarityBeam:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{18}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_magnetron;s=skill_2;li=2;lo=3} @Self
+    - sound{s=entity.lightning_bolt.thunder;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=12;points=72} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.lightning_bolt.thunder;v=1.6;p=1.05} @Self
+    - effect:particles{p=crit;a=28;hs=5.4;vs=1.2;s=0.12} @Self
+    - damage{a=18} @PlayersInRadius{r=12}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=12}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=12}
+
+FarseerPsychicBeam:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{20}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_farseer;s=skill_1;li=2;lo=3} @Self
+    - sound{s=entity.enderman.stare;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=14;points=84} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.enderman.stare;v=1.6;p=1.05} @Self
+    - effect:particles{p=portal;a=28;hs=6.3;vs=1.2;s=0.12} @Self
+    - damage{a=16} @PlayersInRadius{r=14}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=14}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=14}
+
+FarseerMindShatter:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{15}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_farseer;s=skill_2;li=2;lo=3} @Self
+    - sound{s=entity.elder_guardian.curse;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=9;points=54} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.elder_guardian.curse;v=1.6;p=1.05} @Self
+    - effect:particles{p=enchant;a=28;hs=4.0;vs=1.2;s=0.12} @Self
+    - damage{a=15} @PlayersInRadius{r=9}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=9}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=9}
+
+MimicTongueLash:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{12}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_mimic;s=skill_1;li=2;lo=3} @Self
+    - sound{s=block.chest.open;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=6;points=36} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=block.chest.open;v=1.6;p=1.05} @Self
+    - effect:particles{p=crit;a=28;hs=2.7;vs=1.2;s=0.12} @Self
+    - damage{a=12} @PlayersInRadius{r=6}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=6}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=6}
+
+MimicLeapingChomp:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{11}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_mimic;s=skill_2;li=2;lo=3} @Self
+    - sound{s=entity.evoker_fangs.attack;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=5;points=30} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.evoker_fangs.attack;v=1.6;p=1.05} @Self
+    - effect:particles{p=damage_indicator;a=28;hs=2.2;vs=1.2;s=0.12} @Self
+    - damage{a=15} @PlayersInRadius{r=5}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=5}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=5}
+
+WitchHexPotion:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{18}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_witch_sister;s=skill_1;li=2;lo=3} @Self
+    - sound{s=entity.witch.throw;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=12;points=72} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.witch.throw;v=1.6;p=1.05} @Self
+    - effect:particles{p=witch;a=28;hs=5.4;vs=1.2;s=0.12} @Self
+    - damage{a=13} @PlayersInRadius{r=12}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=12}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=12}
+
+WitchCovenRitual:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{16}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_witch_sister;s=skill_2;li=2;lo=3} @Self
+    - sound{s=entity.witch.celebrate;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=10;points=60} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.witch.celebrate;v=1.6;p=1.05} @Self
+    - effect:particles{p=dragon_breath;a=28;hs=4.5;vs=1.2;s=0.12} @Self
+    - damage{a=15} @PlayersInRadius{r=10}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=10}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=10}

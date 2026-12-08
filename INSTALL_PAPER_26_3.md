@@ -1,0 +1,47 @@
+# HƯỚNG DẪN CÀI ĐẶT & VẬN HÀNH SERVER — TRIP MONOGATARI (PAPER 26.3)
+
+> **Phiên bản đích:** **Paper 26.3 (Java 25 LTS)** · **Client Vanilla 26.3 sạch (không cần cài mod!)**  
+> **Thư mục phát hành trọn gói:** [`dist/`](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/dist/)
+
+---
+
+## 1. Cài đặt Server trong 4 Bước Nhanh
+
+### Bước A — Cài Plugins (`plugins/`)
+1. Chép toàn bộ 9 plugin `.jar` từ [`server-plugins/`](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/server-plugins/) vào `plugins/`:
+   - `MythicMobs-5.14.0.jar`, `bettermodel-3.8.0-paper.jar`, `oraxen-1.221.0.jar`, `EssentialsX-2.22.0.jar`, `PlaceholderAPI-2.12.3.jar`, `VaultUnlocked-2.20.3.jar`, `multiverse-core-5.8.2.jar`, `Chunky-Paper-1.5.66.jar`, `SkinsRestorer.jar`.
+2. Build Java Plugin [`plugin-source/TripMonogatariCore/`](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/plugin-source/TripMonogatariCore/README.md) trên JDK 25 (`gradle build`) rồi chép `TripMonogatariCore-1.0.0.jar` vào `plugins/`.
+3. Chép cấu hình từ `dist/plugin-config/BetterModel/` → `plugins/BetterModel/` và `dist/plugin-config/MythicMobs/` → `plugins/MythicMobs/`.
+
+### Bước B — Cài Bộ Datapack 26.3 (`world/datapacks/`)
+- Chép toàn bộ **26 file `.zip`** trong `dist/datapacks/` vào `<world>/datapacks/` **(tạo world MỚI để Terralith + Incendium + Stellarity × Nullscape + Dungeons & Taverns sinh địa hình sạch 100%!)**.
+- Thứ tự ưu tiên đã được đảm bảo tự động nhờ tiền tố tên file:
+  1. 24 Datapack Modrinth 26.3 (`Terralith`, `Incendium`, `Nullscape`, `Stellarity`, `Dungeons & Taverns` + 8 Overhauls, `Towns & Towers`, `Tidal Towns`, `Hopo` x3, `Structory` + `Towers`, `Explorify`, `Katters Structures`, `Crop & Kettle`, `Timber`)
+  2. `zzz_trip_stellarity_nullscape_compat_26_3.zip` *(cầu nối gộp 28 biome The End + material rules + recipes)*
+  3. `zzzz_trip_monogatari_26_3.zip` *(lõi Trip Monogatari: 16 Mắt Ender 3D × Stellarity, 24 Vũ khí Boss 3D, 16 Cổ Vật, 40 món SOL: Carrot, 16 loài Cá & Câu Dung Nham, 5 Chương Nhiệm Vụ)*
+
+### Bước C — Cài Unified Resource Pack 26.3 (`server.properties` hoặc Oraxen)
+Đã đóng gói sẵn **2 phiên bản RP thống nhất** (gộp `Crop & Kettle RP` + `Stellarity RP` + `Trip Monogatari RP`, không xung đột `font/default.json`):
+
+| Phiên bản | File | Số file / Dung lượng | SHA-1 (dán vào `server.properties`) |
+|---|---|---|---|
+| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4315` files · `19.25 MB` | `6b60c4fdd7f0cc2778bcd158b9ead9c51d00b5e0` |
+| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4311` files · `19.25 MB` | `db92df1f31be6ac0c0494e9871bc4a02f2e8e72b` |
+
+> **Gợi ý:** Nếu gộp qua Oraxen (`pack.import.exclude: ['**/shaders/**']`) hoặc gặp cảnh báo shader trên client, dùng ngay bản **`_noshaders.zip`** để đảm bảo client 26.3 tải pack sạch 100%!
+
+### Bước D — Khởi Động & Nạp Model
+1. Khởi động Paper 26.3 → chạy `/bm reload` (nạp 20 model `.bbmodel` của BetterModel) → `/mm reload` (nạp 22 Boss & 84 Skills).
+2. Dùng `Chunky` pre-gen bán kính `2000–3000` block Overworld để chạy mượt 20 TPS cho tổ đội.
+
+---
+
+## 2. Lệnh Kiểm Thử Nhanh Trong Game (Admin QA Checklist)
+- **Mở Sổ Tay & Cấu hình (Native 26.3 Dialog):** `/trigger tm_dialog`
+- **Xem Cây 5 Chương Nhiệm Vụ:** Nhấn phím **`L`** → tab **`Trip Monogatari`**
+- **Mở Khoang 6 Ô Phụ Kiện & Cổ Vật:** `/trip` hoặc `/curios`
+- **Test 16 Mắt Ender 3D × Cổng Stellarity:** `/loot give @s loot trip_monogatari:item/eye/all_16_bundle` → chuột phải 12 viên khác nhau vào 12 khung Stronghold!
+- **Test 20 Boss 3D:** `/mm mobs spawn TRIP_BOSS_VOID_WORM` · `/mm mobs spawn TRIP_BOSS_WITCH_KAIDAIA` · `/mm mobs spawn TRIP_BOSS_TREMORZILLA`
+- **Test Vũ khí 3D & Cổ Vật:** `/loot give @s loot trip_monogatari:item/weapon/astral_void_blade` · `/loot give @s loot trip_monogatari:item/artifact/random_artifact`
+- **Test Câu Dung Nham & SOL:** `/loot give @s loot trip_monogatari:item/rods/lava_fishing_rod` · `/loot give @s loot trip_monogatari:fishing/nether_lava`
+- **Kiểm tra tĩnh lại sau mỗi lần chỉnh sửa:** `python tests/validate.py`

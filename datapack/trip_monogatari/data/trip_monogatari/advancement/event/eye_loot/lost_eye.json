@@ -1,0 +1,40 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "chest_0": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/abandoned_mineshaft"
+      }
+    },
+    "chest_1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "hopo:chests/mineshaft/abandoned_miners_stuff"
+      }
+    },
+    "chest_2": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "hopo:chests/mineshaft/base/diamond"
+      }
+    },
+    "chest_3": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "hopo:chests/mineshaft/base/emerald"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chest_0",
+      "chest_1",
+      "chest_2",
+      "chest_3"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/grant_loot/lost_eye"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "trip_monogatari:quests/ch1_waystone",
+  "display": {
+    "icon": {
+      "id": "minecraft:obsidian"
+    },
+    "title": {
+      "text": "Chương I.4 — Địa Ngục Incendium",
+      "color": "#F97316",
+      "bold": false
+    },
+    "description": {
+      "text": "Bước chân vào chiều không gian The Nether đầy rẫy Pháo đài & Boss.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "minecraft:the_nether"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}

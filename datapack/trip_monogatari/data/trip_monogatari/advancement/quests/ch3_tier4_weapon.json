@@ -1,0 +1,62 @@
+{
+  "parent": "trip_monogatari:quests/ch3_first_boss_weapon",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/sunbreak"
+      }
+    },
+    "title": {
+      "text": "Chương III.4 — Đỉnh Cao Chiến Binh (Tier 4–5)",
+      "color": "#F97316",
+      "bold": true
+    },
+    "description": {
+      "text": "Sở hữu Vũ Khí World Boss cấp Tier 4 hoặc Tier 5.",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "t4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:tier": 4
+              }
+            }
+          }
+        ]
+      }
+    },
+    "t5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:tier": 5
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 900
+  },
+  "requirements": [
+    [
+      "t4",
+      "t5"
+    ]
+  ]
+}

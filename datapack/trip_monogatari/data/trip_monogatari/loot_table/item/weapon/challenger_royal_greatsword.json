@@ -1,0 +1,82 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Đại Kiếm Vương Quyền Sa Ngã",
+                  "color": "#EAB308",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:weapon/ancient_royal_great_sword",
+                "minecraft:rarity": "rare",
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "weapon_challenger_royal_greatsword",
+                  "trip_monogatari:is_boss_weapon": true,
+                  "trip_monogatari:tier": 2
+                },
+                "minecraft:enchantments": {
+                  "trip_monogatari:_technical/frost_judgment": 1
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Cấp Trang Bị: Tier 2 • Vũ Khí Boss 3D",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Rèn từ Vương Miện Vị Vua Sa Ngã — uy nghiêm và lạnh giá như tuyết vĩnh cửu.",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nội tại: Băng Giá Hoàng Gia — Đóng băng mục tiêu (Slowness II 3s) & tia băng sắc lạnh",
+                  "color": "#6AE4FF",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "minecraft:base_attack_damage",
+                  "attribute": "minecraft:attack_damage",
+                  "amount": 7.6,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "minecraft:base_attack_speed",
+                  "attribute": "minecraft:attack_speed",
+                  "amount": -2.4,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

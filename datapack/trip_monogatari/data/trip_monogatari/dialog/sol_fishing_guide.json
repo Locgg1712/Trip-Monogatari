@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Ẩm Thực (SOL: Carrot) & Câu Cá Mở Rộng",
+    "color": "green",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Ăn đa dạng 40 món ăn (24 Vanilla + 16 loài Cá đặc sản Aquaculture & Nether Lava) để nhận tối đa +10 Tim! Dùng Cần Câu Dung Nham thả thẳng xuống hồ Lava Nether để săn 6 loài Cá Địa Ngục.",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "Xem Tiến Độ Ăn Đa Dạng & Mẹo Câu Cá",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 61"
+      }
+    },
+    {
+      "label": {
+        "text": "← Quay Lại Menu Chính",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 1"
+      }
+    }
+  ]
+}

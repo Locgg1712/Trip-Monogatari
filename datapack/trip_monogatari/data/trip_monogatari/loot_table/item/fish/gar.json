@@ -1,0 +1,58 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_salmon",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Cá Sấu Hỏa Tiễn (Gar)",
+                  "color": "#22C55E",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:fish/gar",
+                "minecraft:food": {
+                  "nutrition": 7,
+                  "saturation": 8.4,
+                  "can_always_eat": true
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 1.4,
+                  "animation": "eat"
+                },
+                "minecraft:rarity": "uncommon",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "fish_gar",
+                  "trip_monogatari:is_custom_fish": true,
+                  "trip_monogatari:fish_zone": "jungle"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Vùng câu: Rừng Rậm / Đầm Lầy",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Ăn để tính điểm Ăn Đa Dạng (SOL: Carrot) & nhận hiệu ứng!",
+                  "color": "green",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

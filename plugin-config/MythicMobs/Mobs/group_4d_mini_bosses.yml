@@ -1,0 +1,252 @@
+# Trip Monogatari Bosses — Group 4D (MythicMobs 5.14 + BetterModel 3.8)
+
+TRIP_BOSS_FAIR_CHALLENGER:
+  Type: VINDICATOR
+  Display: '&e&lFair Challenger — Vị Vua Sa Ngã &8[Mini-Boss]'
+  Health: 360
+  Damage: 11
+  Armor: 10
+  Options:
+    MovementSpeed: 0.32
+    KnockbackResistance: 0.7
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&e&lFair Challenger — Vị Vua Sa Ngã &8[Mini-Boss]'
+    Range: 32
+    Color: YELLOW
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+  Drops:
+    - TRIP_DROP_FAIR_CHALLENGER
+  Skills:
+    - model{mid=trip_fair_challenger;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_fair_challenger;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_fair_challenger;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=ChallengerRoyalCleave} @Target ~onTimer:130
+    - skill{s=ChallengerJudgmentThrust} @Target ~onTimer:200
+    - state{mid=trip_fair_challenger;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_MAGNETRON:
+  Type: IRON_GOLEM
+  Display: '&9&lMagnetron — Người Máy Từ Trường &8[Mini-Boss]'
+  Health: 460
+  Damage: 13
+  Armor: 14
+  Options:
+    MovementSpeed: 0.26
+    KnockbackResistance: 0.9
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&9&lMagnetron — Người Máy Từ Trường &8[Mini-Boss]'
+    Range: 32
+    Color: BLUE
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+    - FIRE 0
+    - FIRE_TICK 0
+    - LAVA 0
+    - HOT_FLOOR 0
+  Drops:
+    - TRIP_DROP_MAGNETRON
+  Skills:
+    - model{mid=trip_magnetron;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_magnetron;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_magnetron;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=MagnetronMagneticPull} @Target ~onTimer:150
+    - skill{s=MagnetronPolarityBeam} @Target ~onTimer:220
+    - state{mid=trip_magnetron;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_FARSEER:
+  Type: BLAZE
+  Display: '&d&lFarseer — Kẻ Thấy Tương Lai &8[Mini-Boss]'
+  Health: 420
+  Damage: 12
+  Armor: 8
+  Options:
+    MovementSpeed: 0.34
+    KnockbackResistance: 0.7
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&d&lFarseer — Kẻ Thấy Tương Lai &8[Mini-Boss]'
+    Range: 36
+    Color: PURPLE
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+    - FIRE 0
+    - FIRE_TICK 0
+    - LAVA 0
+    - HOT_FLOOR 0
+  Drops:
+    - TRIP_DROP_FARSEER
+  Skills:
+    - model{mid=trip_farseer;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_farseer;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_farseer;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=FarseerPsychicBeam} @Target ~onTimer:140
+    - skill{s=FarseerMindShatter} @Target ~onTimer:220
+    - state{mid=trip_farseer;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_MIMIC:
+  Type: ZOMBIE
+  Display: '&6&lMimic — Rương Ăn Thịt &8[Mini-Boss]'
+  Health: 220
+  Damage: 10
+  Armor: 8
+  Options:
+    MovementSpeed: 0.33
+    KnockbackResistance: 0.6
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&6&lMimic — Rương Ăn Thịt &8[Mini-Boss]'
+    Range: 24
+    Color: YELLOW
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+  Drops:
+    - TRIP_DROP_MIMIC
+  Skills:
+    - model{mid=trip_mimic;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_mimic;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_mimic;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=MimicTongueLash} @Target ~onTimer:110
+    - skill{s=MimicLeapingChomp} @Target ~onTimer:170
+    - state{mid=trip_mimic;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_WITCH_KAIDAIA:
+  Type: WITCH
+  Display: '&5&lKaidaia — Trưởng Tỷ Phù Thủy &8[Coven Mini-Boss]'
+  Health: 320
+  Damage: 10
+  Armor: 6
+  Options:
+    MovementSpeed: 0.3
+    KnockbackResistance: 0.65
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&5&lKaidaia — Trưởng Tỷ Phù Thủy &8[Coven Mini-Boss]'
+    Range: 36
+    Color: PURPLE
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+  Drops:
+    - TRIP_DROP_WITCH_SISTER
+  Skills:
+    - model{mid=trip_witch_sister;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_witch_sister;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - skill{s=WitchSummonSisters} @Self ~onSpawn
+    - state{mid=trip_witch_sister;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=WitchHexPotion} @Target ~onTimer:130
+    - skill{s=WitchCovenRitual} @Target ~onTimer:220
+    - state{mid=trip_witch_sister;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_WITCH_MALIFICAIA:
+  Type: WITCH
+  Display: '&c&lMalificaia — Nhị Tỷ Hỏa Nguyền &8[Coven]'
+  Health: 260
+  Damage: 10
+  Armor: 5
+  Options:
+    MovementSpeed: 0.31
+    KnockbackResistance: 0.60
+    FollowRange: 42
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  DamageModifiers:
+    - FALL 0
+    - FIRE 0
+    - LAVA 0
+  Skills:
+    - model{mid=trip_witch_sister;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_witch_sister;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - skill{s=WitchHexPotion} @Target ~onTimer:140
+    - state{mid=trip_witch_sister;s=death;li=1;lo=0} @Self ~onDeath
+
+TRIP_BOSS_WITCH_SYLVANAIA:
+  Type: WITCH
+  Display: '&b&lSylvanaia — Tam Muội Băng Thuật &8[Coven]'
+  Health: 260
+  Damage: 9
+  Armor: 5
+  Options:
+    MovementSpeed: 0.31
+    KnockbackResistance: 0.60
+    FollowRange: 42
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  DamageModifiers:
+    - FALL 0
+    - FREEZE 0
+  Skills:
+    - model{mid=trip_witch_sister;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_witch_sister;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - skill{s=WitchCovenRitual} @Target ~onTimer:180
+    - state{mid=trip_witch_sister;s=death;li=1;lo=0} @Self ~onDeath

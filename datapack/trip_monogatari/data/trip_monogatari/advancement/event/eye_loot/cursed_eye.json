@@ -1,0 +1,26 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "chest_0": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/bastion_treasure"
+      }
+    },
+    "chest_1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/bastion_other"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chest_0",
+      "chest_1"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/grant_loot/cursed_eye"
+  }
+}

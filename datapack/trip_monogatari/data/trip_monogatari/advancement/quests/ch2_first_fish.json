@@ -1,0 +1,43 @@
+{
+  "parent": "trip_monogatari:quests/ch1_iron_rod",
+  "display": {
+    "icon": {
+      "id": "minecraft:cooked_salmon",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:fish/rainbow_trout"
+      }
+    },
+    "title": {
+      "text": "Chương II.1 — Mẻ Cá Đặc Sản Đầu Tiên",
+      "color": "#38BDF8",
+      "bold": false
+    },
+    "description": {
+      "text": "Câu được 1 trong 16 loài Cá đặc sản (Aquaculture / Nether Depths).",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:cooked_salmon",
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:is_custom_fish": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 120
+  }
+}

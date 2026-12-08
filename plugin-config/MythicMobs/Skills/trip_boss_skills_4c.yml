@@ -1,0 +1,289 @@
+# Trip Monogatari Boss Skills — Group 4C
+
+DevilHellfireTrident:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{18}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_blazing_devil;s=skill_hellfire_trident;li=2;lo=3} @Self
+    - sound{s=item.trident.throw;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=12;points=72} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=item.trident.throw;v=1.6;p=1.05} @Self
+    - effect:particles{p=flame;a=28;hs=5.4;vs=1.2;s=0.12} @Self
+    - damage{a=19} @PlayersInRadius{r=12}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=12}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=12}
+
+DevilInfernoDive:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{14}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_blazing_devil;s=fly;li=2;lo=3} @Self
+    - sound{s=entity.blaze.shoot;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=8;points=48} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.blaze.shoot;v=1.6;p=1.05} @Self
+    - effect:particles{p=lava;a=28;hs=3.6;vs=1.2;s=0.12} @Self
+    - damage{a=20} @PlayersInRadius{r=8}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=8}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=8}
+
+DevilBrimstoneNova:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{19}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_blazing_devil;s=phase_enrage;li=2;lo=3} @Self
+    - sound{s=entity.ghast.scream;v=1.4;p=0.75} @Self
+    - effect:particlering{p=flame;r=13;points=78} @Self
+    - delay 28
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.ghast.scream;v=1.6;p=1.05} @Self
+    - effect:particles{p=soul_fire_flame;a=45;hs=5.9;vs=1.2;s=0.12} @Self
+    - damage{a=27} @PlayersInRadius{r=13}
+    - throw{v=1.4;vy=0.65} @PlayersInRadius{r=13}
+    - potion{t=SLOWNESS;d=80;l=1} @PlayersInRadius{r=13}
+
+TripPhase2Shift_blazing_devil:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_blazing_devil;s=phase_enrage;li=2;lo=4} @Self
+    - sound{s=entity.ender_dragon.growl;v=1.6;p=0.9} @Self
+    - effect:particlering{p=end_rod;r=6;points=36} @Self
+    - throw{v=1.2;vy=0.5} @PlayersInRadius{r=7}
+    - message{m="&6&l[BOSS] &eBlazing Devil &7bước vào &c&lGIAI ĐOẠN 2 &7— Sát thương và tốc độ tăng mạnh!"} @PlayersInRadius{r=48}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+
+TripPhase3Enrage_blazing_devil:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_blazing_devil;s=phase_enrage;li=2;lo=4} @Self
+    - sound{s=entity.wither.spawn;v=1.8;p=0.8} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=48} @Self
+    - throw{v=1.6;vy=0.65} @PlayersInRadius{r=8}
+    - message{m="&4&l[CUỒNG NỘ] &cBlazing Devil &7đã kích hoạt &4&lTUYỆT KỸ GIAI ĐOẠN 3!"} @PlayersInRadius{r=64}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self
+
+GrimgarEarthquakeSmash:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{13}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_grimgar_bugbear;s=skill_earthquake_smash;li=2;lo=3} @Self
+    - sound{s=entity.ravager.attack;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=7;points=42} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.ravager.attack;v=1.6;p=1.05} @Self
+    - effect:particles{p=crit;a=28;hs=3.1;vs=1.2;s=0.12} @Self
+    - damage{a=18} @PlayersInRadius{r=7}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=7}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=7}
+
+GrimgarFrenzyCleave:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{12}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_grimgar_bugbear;s=skill_frenzy_cleave;li=2;lo=3} @Self
+    - sound{s=entity.player.attack.sweep;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=6;points=36} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.player.attack.sweep;v=1.6;p=1.05} @Self
+    - effect:particles{p=sweep_attack;a=28;hs=2.7;vs=1.2;s=0.12} @Self
+    - damage{a=16} @PlayersInRadius{r=6}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=6}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=6}
+
+GrimgarWarlordRampage:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{16}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_grimgar_bugbear;s=phase_enrage;li=2;lo=3} @Self
+    - sound{s=entity.ravager.roar;v=1.4;p=0.75} @Self
+    - effect:particlering{p=flame;r=10;points=60} @Self
+    - delay 28
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.ravager.roar;v=1.6;p=1.05} @Self
+    - effect:particles{p=angry_villager;a=45;hs=4.5;vs=1.2;s=0.12} @Self
+    - damage{a=24} @PlayersInRadius{r=10}
+    - throw{v=1.4;vy=0.65} @PlayersInRadius{r=10}
+    - potion{t=SLOWNESS;d=80;l=1} @PlayersInRadius{r=10}
+
+TripPhase2Shift_grimgar_bugbear:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_grimgar_bugbear;s=phase_enrage;li=2;lo=4} @Self
+    - sound{s=entity.ender_dragon.growl;v=1.6;p=0.9} @Self
+    - effect:particlering{p=end_rod;r=6;points=36} @Self
+    - throw{v=1.2;vy=0.5} @PlayersInRadius{r=7}
+    - message{m="&6&l[BOSS] &eGrimgar &7bước vào &c&lGIAI ĐOẠN 2 &7— Sát thương và tốc độ tăng mạnh!"} @PlayersInRadius{r=48}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+
+TripPhase3Enrage_grimgar_bugbear:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_grimgar_bugbear;s=phase_enrage;li=2;lo=4} @Self
+    - sound{s=entity.wither.spawn;v=1.8;p=0.8} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=48} @Self
+    - throw{v=1.6;vy=0.65} @PlayersInRadius{r=8}
+    - message{m="&4&l[CUỒNG NỘ] &cGrimgar &7đã kích hoạt &4&lTUYỆT KỸ GIAI ĐOẠN 3!"} @PlayersInRadius{r=64}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self
+
+MarrowPlagueNova:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{14}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_blighted_marrow;s=skill_plague_nova;li=2;lo=3} @Self
+    - sound{s=entity.wither.shoot;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=8;points=48} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.wither.shoot;v=1.6;p=1.05} @Self
+    - effect:particles{p=sneeze;a=28;hs=3.6;vs=1.2;s=0.12} @Self
+    - damage{a=17} @PlayersInRadius{r=8}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=8}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=8}
+
+MarrowBlightCleave:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{12}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_blighted_marrow;s=skill_blight_cleave;li=2;lo=3} @Self
+    - sound{s=entity.skeleton.hurt;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=6;points=36} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.skeleton.hurt;v=1.6;p=1.05} @Self
+    - effect:particles{p=witch;a=28;hs=2.7;vs=1.2;s=0.12} @Self
+    - damage{a=18} @PlayersInRadius{r=6}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=6}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=6}
+
+MarrowPestilenceStorm:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{18}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_blighted_marrow;s=phase_enrage;li=2;lo=3} @Self
+    - sound{s=entity.wither.spawn;v=1.4;p=0.75} @Self
+    - effect:particlering{p=flame;r=12;points=72} @Self
+    - delay 28
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.wither.spawn;v=1.6;p=1.05} @Self
+    - effect:particles{p=spore_blossom_air;a=45;hs=5.4;vs=1.2;s=0.12} @Self
+    - damage{a=25} @PlayersInRadius{r=12}
+    - throw{v=1.4;vy=0.65} @PlayersInRadius{r=12}
+    - potion{t=SLOWNESS;d=80;l=1} @PlayersInRadius{r=12}
+
+TripPhase2Shift_blighted_marrow:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_blighted_marrow;s=phase_enrage;li=2;lo=4} @Self
+    - sound{s=entity.ender_dragon.growl;v=1.6;p=0.9} @Self
+    - effect:particlering{p=end_rod;r=6;points=36} @Self
+    - throw{v=1.2;vy=0.5} @PlayersInRadius{r=7}
+    - message{m="&6&l[BOSS] &eThe Blighted Marrow &7bước vào &c&lGIAI ĐOẠN 2 &7— Sát thương và tốc độ tăng mạnh!"} @PlayersInRadius{r=48}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+
+TripPhase3Enrage_blighted_marrow:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_blighted_marrow;s=phase_enrage;li=2;lo=4} @Self
+    - sound{s=entity.wither.spawn;v=1.8;p=0.8} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=48} @Self
+    - throw{v=1.6;vy=0.65} @PlayersInRadius{r=8}
+    - message{m="&4&l[CUỒNG NỘ] &cThe Blighted Marrow &7đã kích hoạt &4&lTUYỆT KỸ GIAI ĐOẠN 3!"} @PlayersInRadius{r=64}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self
+
+MorbexDreadBarrage:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{20}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_morbex_feared;s=skill_dread_barrage;li=2;lo=3} @Self
+    - sound{s=entity.evoker.cast_spell;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=14;points=84} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.evoker.cast_spell;v=1.6;p=1.05} @Self
+    - effect:particles{p=witch;a=28;hs=6.3;vs=1.2;s=0.12} @Self
+    - damage{a=18} @PlayersInRadius{r=14}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=14}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=14}
+
+MorbexVoidRitual:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{15}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_morbex_feared;s=skill_void_ritual;li=2;lo=3} @Self
+    - sound{s=entity.illusioner.cast_spell;v=1.4;p=0.75} @Self
+    - effect:particlering{p=crit;r=9;points=54} @Self
+    - delay 16
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.illusioner.cast_spell;v=1.6;p=1.05} @Self
+    - effect:particles{p=portal;a=28;hs=4.0;vs=1.2;s=0.12} @Self
+    - damage{a=20} @PlayersInRadius{r=9}
+    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=9}
+    - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=9}
+
+MorbexSoulHarvest:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{19}
+  Skills:
+    # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
+    - state{mid=trip_morbex_feared;s=phase_enrage;li=2;lo=3} @Self
+    - sound{s=entity.wither.ambient;v=1.4;p=0.75} @Self
+    - effect:particlering{p=flame;r=13;points=78} @Self
+    - delay 28
+    # Phase 2: Active Strike + VFX
+    - sound{s=entity.wither.ambient;v=1.6;p=1.05} @Self
+    - effect:particles{p=soul;a=45;hs=5.9;vs=1.2;s=0.12} @Self
+    - damage{a=26} @PlayersInRadius{r=13}
+    - throw{v=1.4;vy=0.65} @PlayersInRadius{r=13}
+    - potion{t=SLOWNESS;d=80;l=1} @PlayersInRadius{r=13}
+
+TripPhase2Shift_morbex_feared:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_morbex_feared;s=phase_enrage;li=2;lo=4} @Self
+    - sound{s=entity.ender_dragon.growl;v=1.6;p=0.9} @Self
+    - effect:particlering{p=end_rod;r=6;points=36} @Self
+    - throw{v=1.2;vy=0.5} @PlayersInRadius{r=7}
+    - message{m="&6&l[BOSS] &eMorbex the Feared One &7bước vào &c&lGIAI ĐOẠN 2 &7— Sát thương và tốc độ tăng mạnh!"} @PlayersInRadius{r=48}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+
+TripPhase3Enrage_morbex_feared:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_morbex_feared;s=phase_enrage;li=2;lo=4} @Self
+    - sound{s=entity.wither.spawn;v=1.8;p=0.8} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=48} @Self
+    - throw{v=1.6;vy=0.65} @PlayersInRadius{r=8}
+    - message{m="&4&l[CUỒNG NỘ] &cMorbex the Feared One &7đã kích hoạt &4&lTUYỆT KỸ GIAI ĐOẠN 3!"} @PlayersInRadius{r=64}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self

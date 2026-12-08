@@ -1,0 +1,43 @@
+{
+  "parent": "trip_monogatari:quests/ch2_first_fish",
+  "display": {
+    "icon": {
+      "id": "minecraft:fishing_rod",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:rods/neptunium_fishing_rod"
+      }
+    },
+    "title": {
+      "text": "Chương II.4 — Cần Câu Hải Thần",
+      "color": "#2DD4BF",
+      "bold": true
+    },
+    "description": {
+      "text": "Chế tạo Cần Câu Hải Thần Neptunium (+4 May Mắn, 65% cá đặc sản!).",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:fishing_rod",
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "neptunium_fishing_rod"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 400
+  }
+}

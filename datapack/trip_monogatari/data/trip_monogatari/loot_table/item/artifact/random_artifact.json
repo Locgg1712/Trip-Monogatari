@@ -1,0 +1,89 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/scuba_goggles",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/witch_coven_hat",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/miner_lantern_hat",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/royal_boss_helm",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/demon_horn_crown",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/seraph_halo",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/running_shoes",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/power_glove",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/crystal_heart",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/cloud_in_a_bottle",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/obsidian_skull",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/vampiric_ring",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/lucky_scarf",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/steadfast_spikes",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/digging_claws",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/artifact/scarab_amulet",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

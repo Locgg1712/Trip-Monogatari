@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:end_remastered/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:eye/rogue_eye"
+      }
+    },
+    "title": {
+      "text": "Mắt Rừng Rậm (Rogue Eye)",
+      "color": "#4BD463"
+    },
+    "description": {
+      "text": "Rương Đền Rừng Rậm (DnT Jungle Temple) & Mini-Boss Mimic",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_eye": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:echo_shard",
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "rogue_eye"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/on_collect/rogue_eye"
+  }
+}

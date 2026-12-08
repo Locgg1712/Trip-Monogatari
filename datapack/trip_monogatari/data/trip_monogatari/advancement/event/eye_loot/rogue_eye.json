@@ -1,0 +1,33 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "chest_0": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/jungle_temple"
+      }
+    },
+    "chest_1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "nova_structures:chests/jungle_temple_treasure"
+      }
+    },
+    "chest_2": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "nova_structures:archaelogy/jungle_temple"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chest_0",
+      "chest_1",
+      "chest_2"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/grant_loot/rogue_eye"
+  }
+}

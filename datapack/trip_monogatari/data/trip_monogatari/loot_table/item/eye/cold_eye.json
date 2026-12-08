@@ -1,0 +1,56 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:echo_shard",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Mắt Băng Giá (Cold Eye)",
+                  "color": "#6AE4FF",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:eye/cold_eye",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "cold_eye",
+                  "trip_monogatari:is_end_eye": true,
+                  "trip_monogatari:eye_index": 3
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Chìa khóa 3D #3/16 — Cần bất kỳ 12 Mắt khác nhau mở Cổng End",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Nguồn: Rương Lều Tuyết / Làng Tuyết & Mini-Boss Fair Challenger",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Chuột phải trực tiếp vào khung Cổng End (Stellarity 3D)!",
+                  "color": "aqua",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

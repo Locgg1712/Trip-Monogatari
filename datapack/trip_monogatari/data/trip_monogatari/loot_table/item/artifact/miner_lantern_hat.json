@@ -1,0 +1,84 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_helmet",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Mũ Thợ Mỏ Dạ Quang",
+                  "color": "#FACC15",
+                  "bold": true
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "rare",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "artifact_miner_lantern_hat",
+                  "trip_monogatari:is_artifact": true,
+                  "trip_monogatari:curio_slot": "head"
+                },
+                "minecraft:item_model": "trip_monogatari:hat/miner_hat",
+                "minecraft:equippable": {
+                  "slot": "head"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Cổ Vật / Phụ Kiện (HEAD)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Đội đầu: +30% tốc độ đào & +1 tầm với đặt/phá khối!",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Tương thích cả Tay phụ / Đầu & GUI Phụ Kiện (Bước 7)",
+                  "color": "aqua",
+                  "italic": true
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "trip_monogatari:art_mine_spd",
+                  "attribute": "minecraft:block_break_speed",
+                  "amount": 0.3,
+                  "operation": "add_multiplied_base",
+                  "slot": "head"
+                },
+                {
+                  "id": "trip_monogatari:art_mine_reach",
+                  "attribute": "minecraft:block_interaction_range",
+                  "amount": 1.0,
+                  "operation": "add_value",
+                  "slot": "head"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

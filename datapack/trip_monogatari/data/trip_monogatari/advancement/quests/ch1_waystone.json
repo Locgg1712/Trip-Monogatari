@@ -1,0 +1,35 @@
+{
+  "parent": "trip_monogatari:quests/ch1_first_axe",
+  "display": {
+    "icon": {
+      "id": "minecraft:lodestone"
+    },
+    "title": {
+      "text": "Chương I.2 — Đá Dịch Chuyển Waystone",
+      "color": "#38BDF8",
+      "bold": false
+    },
+    "description": {
+      "text": "Sở hữu Lodestone — Shift+Chuột phải vào Lodestone để lưu Waystone (/trip waystone).",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lodestone"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 120
+  }
+}

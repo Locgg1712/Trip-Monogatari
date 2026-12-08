@@ -1,0 +1,70 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_salmon",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Cá Tuyết Nung Chảy (Searing Cod)",
+                  "color": "#FB923C",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:fish/searing_cod",
+                "minecraft:food": {
+                  "nutrition": 7,
+                  "saturation": 8.4,
+                  "can_always_eat": true
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 1.4,
+                  "animation": "eat",
+                  "on_consume_effects": [
+                    {
+                      "type": "minecraft:apply_effects",
+                      "effects": [
+                        {
+                          "id": "minecraft:fire_resistance",
+                          "duration": 400,
+                          "amplifier": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "minecraft:rarity": "rare",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "fish_searing_cod",
+                  "trip_monogatari:is_custom_fish": true,
+                  "trip_monogatari:fish_zone": "nether_lava"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Vùng câu: Biển Dung Nham Nether",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Ăn để tính điểm Ăn Đa Dạng (SOL: Carrot) & nhận hiệu ứng!",
+                  "color": "green",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Vương Miện Vị Vua Sa Ngã",
+                  "color": "#EAB308",
+                  "bold": true
+                },
+                "minecraft:rarity": "epic",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "trophy_fair_challenger",
+                  "trip_monogatari:boss_trophy": true,
+                  "trip_monogatari:boss_id": "fair_challenger"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Chiến lợi phẩm từ Fair Challenger (MINI_BOSS (Tier 2))",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Dùng để rèn Vũ Khí 3D Huyền Thoại tại Bàn Tế (Bước 5)",
+                  "color": "gray",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

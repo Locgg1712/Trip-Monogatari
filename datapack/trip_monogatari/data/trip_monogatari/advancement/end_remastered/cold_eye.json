@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:end_remastered/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:eye/cold_eye"
+      }
+    },
+    "title": {
+      "text": "Mắt Băng Giá (Cold Eye)",
+      "color": "#6AE4FF"
+    },
+    "description": {
+      "text": "Rương Lều Tuyết / Làng Tuyết & Mini-Boss Fair Challenger",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_eye": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:echo_shard",
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "cold_eye"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/on_collect/cold_eye"
+  }
+}

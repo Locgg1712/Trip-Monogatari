@@ -1,0 +1,16 @@
+# Shared Utility Skills for Trip Monogatari 20 Bosses (MythicMobs 5.14 Free)
+
+TripBossDeathAnnounce:
+  Skills:
+    - sound{s=ui.toast.challenge_complete;v=1.5;p=0.9} @PlayersInRadius{r=64}
+    - effect:particles{p=totem_of_undying;a=60;hs=1.5;vs=1.5;s=0.25} @Self
+    - message{m="&6&l✦ [CHIẾN CÔNG] &e<caster.name> &7đã bị hạ gục!"} @PlayersInRadius{r=96}
+
+WitchSummonSisters:
+  Cooldown: 9999
+  Skills:
+    - summon{type=TRIP_BOSS_WITCH_MALIFICAIA;amount=1;radius=3} @Self
+    - summon{type=TRIP_BOSS_WITCH_SYLVANAIA;amount=1;radius=3} @Self
+    - sound{s=entity.witch.celebrate;v=1.5;p=0.85} @Self
+    - effect:particlering{p=witch;r=5;points=30} @Self
+    - message{m="&5&l[TAM TỶ PHÙ THỦY] &dKaidaia, Malificaia & Sylvanaia &7đã hiện thân!"} @PlayersInRadius{r=48}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:barrier",
+    "minecraft:bedrock"
+  ],
+  "result": {
+    "id": "minecraft:ender_eye",
+    "count": 1
+  }
+}

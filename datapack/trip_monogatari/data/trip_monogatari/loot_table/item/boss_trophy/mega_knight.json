@@ -1,0 +1,49 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:heavy_core",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Huy Hiệu Hắc Kỵ Sĩ",
+                  "color": "#F59E0B",
+                  "bold": true
+                },
+                "minecraft:rarity": "epic",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "trophy_mega_knight",
+                  "trip_monogatari:boss_trophy": true,
+                  "trip_monogatari:boss_id": "mega_knight"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Chiến lợi phẩm từ Mega Knight (RAID_BOSS (Tier 2))",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Dùng để rèn Vũ Khí 3D Huyền Thoại tại Bàn Tế (Bước 5)",
+                  "color": "gray",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

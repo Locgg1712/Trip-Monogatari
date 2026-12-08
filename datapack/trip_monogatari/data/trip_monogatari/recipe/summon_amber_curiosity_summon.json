@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MBM",
+    "BNB",
+    "MBM"
+  ],
+  "key": {
+    "M": "minecraft:magma_block",
+    "B": "minecraft:bone_block",
+    "N": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "id": "minecraft:blaze_powder",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Hổ Phách Cổ Đại (Triệu Hồi Luxtructosaurus)",
+        "color": "#F97316",
+        "bold": true
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "epic",
+      "minecraft:enchantment_glint_override": true,
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "summon_amber_curiosity_summon",
+        "trip_monogatari:summon_boss": "TRIP_BOSS_LUXTRUCTOSAURUS"
+      },
+      "minecraft:lore": [
+        {
+          "text": "Cầm trên tay & mở /trigger tm_dialog → Triệu Hồi Luxtructosaurus",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "Khu vực khuyến nghị: Nether / Hang Nham Thạch",
+          "color": "gray",
+          "italic": true
+        }
+      ]
+    }
+  }
+}

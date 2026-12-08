@@ -1,0 +1,24 @@
+{
+  "pack": {
+    "pack_format": 97,
+    "min_format": [
+      97,
+      0
+    ],
+    "max_format": [
+      97,
+      99
+    ],
+    "description": [
+      {
+        "text": "Trip Monogatari",
+        "color": "gold",
+        "bold": true
+      },
+      {
+        "text": " — Unified RPG Resource Pack (26.3)",
+        "color": "gray"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  D",
+    " DS",
+    "D S"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Cần Câu Kim Cương (Aquaculture)",
+        "color": "#38BDF8",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:rods/diamond_fishing_rod",
+      "minecraft:max_damage": 420,
+      "minecraft:rarity": "rare",
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "diamond_fishing_rod",
+        "trip_monogatari:is_custom_rod": true,
+        "trip_monogatari:is_lava_rod": false
+      },
+      "minecraft:lore": [
+        {
+          "text": "Cần câu cao cấp +2 May Mắn — săn cá quý & rương kho báu!",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "+2 May Mắn khi cầm",
+          "color": "aqua",
+          "italic": false
+        }
+      ],
+      "minecraft:attribute_modifiers": [
+        {
+          "id": "trip_monogatari:rod_luck",
+          "type": "minecraft:luck",
+          "amount": 2.0,
+          "operation": "add_value",
+          "slot": "mainhand"
+        }
+      ]
+    }
+  }
+}

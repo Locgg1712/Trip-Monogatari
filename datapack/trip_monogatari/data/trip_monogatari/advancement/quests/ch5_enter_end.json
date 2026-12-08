@@ -1,0 +1,31 @@
+{
+  "parent": "trip_monogatari:quests/ch4_stronghold_map",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_portal_frame"
+    },
+    "title": {
+      "text": "Chương V.1 — Vượt Cổng Stellarity × Nullscape",
+      "color": "#D946EF",
+      "bold": true
+    },
+    "description": {
+      "text": "Lắp đủ 12 Mắt Ender 3D khác nhau & bước vào The End đại tu!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "minecraft:the_end"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 600
+  }
+}

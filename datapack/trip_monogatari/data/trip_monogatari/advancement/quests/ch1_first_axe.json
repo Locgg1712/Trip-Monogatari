@@ -1,0 +1,35 @@
+{
+  "parent": "trip_monogatari:quests/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_axe"
+    },
+    "title": {
+      "text": "Chương I.1 — Bước Chân Đầu Tiên",
+      "color": "#4ADE80",
+      "bold": false
+    },
+    "description": {
+      "text": "Chế tạo Rìu Sắt (chặt cây bằng Timber + lá tự rụng nhanh!).",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:iron_axe"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 60
+  }
+}

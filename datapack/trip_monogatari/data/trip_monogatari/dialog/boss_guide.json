@@ -1,0 +1,90 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "20 Boss 3D — Bàn Tế Triệu Hồi (MythicMobs + BetterModel)",
+    "color": "red",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Cầm Vật Phẩm Triệu Hồi trên tay chính và bấm nút bên dưới để kích hoạt nghi thức 3 giây gọi World/Coven Boss. Các Dungeon & Raid Boss xuất hiện tự nhiên trong Hầm ngục & Raid.",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "Triệu Hồi Void Worm",
+        "color": "#A855F7"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 41"
+      }
+    },
+    {
+      "label": {
+        "text": "Triệu Hồi Warped Mosco",
+        "color": "#14B8A6"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 42"
+      }
+    },
+    {
+      "label": {
+        "text": "Triệu Hồi Tremorzilla",
+        "color": "#22C55E"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 43"
+      }
+    },
+    {
+      "label": {
+        "text": "Triệu Hồi Hullbreaker",
+        "color": "#06B6D4"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 44"
+      }
+    },
+    {
+      "label": {
+        "text": "Triệu Hồi Luxtructosaurus",
+        "color": "#F97316"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 45"
+      }
+    },
+    {
+      "label": {
+        "text": "Triệu Hồi Witch Sisters (Kaidaia, Malificaia, Sylvanaia)",
+        "color": "#A855F7"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 46"
+      }
+    },
+    {
+      "label": {
+        "text": "← Quay Lại Menu Chính",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 1"
+      }
+    }
+  ]
+}

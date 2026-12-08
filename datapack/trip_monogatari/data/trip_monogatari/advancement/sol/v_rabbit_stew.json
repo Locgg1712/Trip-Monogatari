@@ -1,0 +1,16 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "ate": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:rabbit_stew"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:sol/on_eat_v_rabbit_stew"
+  }
+}

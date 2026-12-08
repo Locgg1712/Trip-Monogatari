@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Sổ Tay Nhiệm Vụ — 5 Chương Trip Monogatari",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Nhấn phím [L] (Advancements → Trip Monogatari) để theo dõi cây 20 nhiệm vụ thuộc 5 Chương:\n• Chương I: Khởi đầu, Timber, Waystones & Nether\n• Chương II: Nông nghiệp Crop & Kettle, 40 món SOL (+10 Tim) & Câu cá Biome/Lava\n• Chương III: 16 Cổ Vật (/trip curios) & 24 Vũ Khí Boss 3D\n• Chương IV: 16 Mắt Ender 3D & Bàn Tế Triệu Hồi 20 Boss\n• Chương V: Chinh phục The End (Stellarity × Nullscape) & World Boss Tier 5!",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "Xem Tiến Trình 16 Mắt Ender",
+        "color": "light_purple"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 31"
+      }
+    },
+    {
+      "label": {
+        "text": "Xem Tiến Độ Ăn Đa Dạng (SOL) & Câu Cá",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 61"
+      }
+    },
+    {
+      "label": {
+        "text": "← Quay Lại Menu Chính",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/blazefish",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/searing_cod",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/glowdine",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/magmacubefish",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/obsidianfish",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/soulsucker",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

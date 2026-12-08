@@ -1,0 +1,55 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Thần Cung Freya (3D)",
+                  "color": "#38BDF8",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:ranged/freya_bow",
+                "minecraft:rarity": "rare",
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "weapon_freya_celestial_bow",
+                  "trip_monogatari:is_boss_weapon": true,
+                  "trip_monogatari:tier": 3
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Cấp Trang Bị: Tier 3 • Vũ Khí Boss 3D",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Cung 3D huyền thoại tìm thấy trong rương Boss & Công trình cấp cao.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

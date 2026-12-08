@@ -1,0 +1,29 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "click_slot": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "minecraft:echo_shard",
+          "predicates": {
+            "minecraft:custom_data": {
+              "trip_monogatari:is_end_eye": true
+            }
+          }
+        },
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:interaction",
+            "nbt": "{Tags:[\"tm.portal_slot\"]}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/portal/on_interact_slot"
+  }
+}

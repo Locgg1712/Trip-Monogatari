@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:quests/ch5_enter_end",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/sunbreak"
+      }
+    },
+    "title": {
+      "text": "Chương V.3 — Chinh Phục Bạo Chúa Dung Nham",
+      "color": "#F97316",
+      "bold": true
+    },
+    "description": {
+      "text": "Đánh bại World Boss Tier 5 Luxtructosaurus và thu thập Mảnh Kiến Tạo Địa Chấn.",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_luxtructosaurus"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1200
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Móng Vuốt Đào Hầm",
+                  "color": "#D97706",
+                  "bold": true
+                },
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "rare",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "artifact_digging_claws",
+                  "trip_monogatari:is_artifact": true,
+                  "trip_monogatari:curio_slot": "hands"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Cổ Vật / Phụ Kiện (HANDS)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Tay phụ / Ô Phụ Kiện: +40% Tốc độ đào khối.",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Tương thích cả Tay phụ / Đầu & GUI Phụ Kiện (Bước 7)",
+                  "color": "aqua",
+                  "italic": true
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "trip_monogatari:art_dig_spd",
+                  "attribute": "minecraft:block_break_speed",
+                  "amount": 0.4,
+                  "operation": "add_multiplied_base",
+                  "slot": "offhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

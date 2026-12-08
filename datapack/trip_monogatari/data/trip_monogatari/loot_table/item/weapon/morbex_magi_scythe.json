@@ -1,0 +1,82 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Lưỡi Hái Tử Linh Morbex",
+                  "color": "#9333EA",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:weapon/magiscythe",
+                "minecraft:rarity": "rare",
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "weapon_morbex_magi_scythe",
+                  "trip_monogatari:is_boss_weapon": true,
+                  "trip_monogatari:tier": 3
+                },
+                "minecraft:enchantments": {
+                  "trip_monogatari:_technical/soul_siphon": 1
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Cấp Trang Bị: Tier 3 • Vũ Khí Boss 3D",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Rèn từ Cổ Thư Hắc Ám Morbex — thu hoạch linh hồn và soi rọi bóng tối.",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nội tại: Thu Hoạch Linh Hồn — Đánh dấu mục tiêu (Glowing) & rút +2.0 sát thương linh hồn",
+                  "color": "#9333EA",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "minecraft:base_attack_damage",
+                  "attribute": "minecraft:attack_damage",
+                  "amount": 8.6,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "minecraft:base_attack_speed",
+                  "attribute": "minecraft:attack_speed",
+                  "amount": -2.2,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

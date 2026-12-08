@@ -1,0 +1,70 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_salmon",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Cá Hổ Piranha (Piranha)",
+                  "color": "#F43F5E",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:fish/piranha",
+                "minecraft:food": {
+                  "nutrition": 5,
+                  "saturation": 6.0,
+                  "can_always_eat": true
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 1.4,
+                  "animation": "eat",
+                  "on_consume_effects": [
+                    {
+                      "type": "minecraft:apply_effects",
+                      "effects": [
+                        {
+                          "id": "minecraft:haste",
+                          "duration": 400,
+                          "amplifier": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "minecraft:rarity": "uncommon",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "fish_piranha",
+                  "trip_monogatari:is_custom_fish": true,
+                  "trip_monogatari:fish_zone": "jungle"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Vùng câu: Rừng Rậm / Đầm Lầy",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Ăn để tính điểm Ăn Đa Dạng (SOL: Carrot) & nhận hiệu ứng!",
+                  "color": "green",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

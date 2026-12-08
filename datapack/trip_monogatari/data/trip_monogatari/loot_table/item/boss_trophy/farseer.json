@@ -1,0 +1,49 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ender_pearl",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Nhãn Cầu Tiên Tri",
+                  "color": "#C084FC",
+                  "bold": true
+                },
+                "minecraft:rarity": "epic",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "trophy_farseer",
+                  "trip_monogatari:boss_trophy": true,
+                  "trip_monogatari:boss_id": "farseer"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Chiến lợi phẩm từ Farseer (MINI_BOSS (Tier 3))",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Dùng để rèn Vũ Khí 3D Huyền Thoại tại Bàn Tế (Bước 5)",
+                  "color": "gray",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

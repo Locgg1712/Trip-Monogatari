@@ -1,0 +1,141 @@
+# Trip Monogatari 20 Boss DropTables (linked to Step 3 Ender Eyes + Boss Trophies)
+
+TRIP_DROP_REDSTONE_GOLEM:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/redstone_golem"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/redstone_fuse_hammer"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/corrupted_eye"} 1
+
+TRIP_DROP_MEGA_KNIGHT:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/mega_knight"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/megaknight_fuse_blade"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/corrupted_eye"} 1
+
+TRIP_DROP_MASTER_SAMURAI:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/master_samurai"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/shogun_muramasa"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/magical_eye"} 1
+
+TRIP_DROP_ROYAL_GUARD:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/royal_guard"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/royal_guard_tyr_shield"} 0.25
+
+TRIP_DROP_THE_IMMORTAL:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/the_immortal"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/immortal_lichblade"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/undead_eye"} 1
+
+TRIP_DROP_VOID_WORM:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/void_worm"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/astral_void_blade"} 0.25
+
+TRIP_DROP_WARPED_MOSCO:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/warped_mosco"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/hemolymph_bloodedge"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/cursed_eye"} 1
+
+TRIP_DROP_FORSAKEN:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/forsaken"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/forsaken_sculk_scythe"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/wither_eye"} 1
+
+TRIP_DROP_TREMORZILLA:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/tremorzilla"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/tremor_creation_splitter"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/exotic_eye"} 1
+
+TRIP_DROP_HULLBREAKER:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/hullbreaker"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/hullbreaker_abyssal_blade"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/aegir_ocean_trident"} 0.20
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/guardian_eye"} 1
+
+TRIP_DROP_LUXTRUCTOSAURUS:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/luxtructosaurus"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/lux_sunbreak_greatsword"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/nether_eye"} 1
+
+TRIP_DROP_BLAZING_DEVIL:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/blazing_devil"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/blazing_demon_greataxe"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/nether_eye"} 1
+
+TRIP_DROP_GRIMGAR_BUGBEAR:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/grimgar_bugbear"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/grimgar_demonic_cleaver"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/evil_eye"} 1
+
+TRIP_DROP_BLIGHTED_MARROW:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/blighted_marrow"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/marrow_plague_longsword"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/undead_eye"} 1
+
+TRIP_DROP_MORBEX_FEARED:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/morbex_feared"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/morbex_magi_scythe"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/undead_eye"} 1
+
+TRIP_DROP_FAIR_CHALLENGER:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/fair_challenger"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/challenger_royal_greatsword"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/cold_eye"} 1
+
+TRIP_DROP_MAGNETRON:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/magnetron"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/magnetron_mjolnir"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/lost_eye"} 1
+
+TRIP_DROP_FARSEER:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/farseer"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/farseer_watcher_claymore"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/cryptic_eye"} 1
+
+TRIP_DROP_MIMIC:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/mimic"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/mimic_vampiric_needle"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/artifact/random_artifact"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/rogue_eye"} 1
+
+TRIP_DROP_WITCH_SISTER:
+  Drops:
+    - exp 450 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/witch_sister"} 1
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/witch_coven_loki_staff"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/witch_eye"} 1

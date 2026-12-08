@@ -1,0 +1,19 @@
+data remove entity @s interaction
+execute unless block ~ ~ ~ minecraft:end_portal_frame run kill @s
+execute unless block ~ ~ ~ minecraft:end_portal_frame run return 0
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"old_eye"}] run function trip_monogatari:end_remastered/portal/socket_old_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"rogue_eye"}] run function trip_monogatari:end_remastered/portal/socket_rogue_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"cold_eye"}] run function trip_monogatari:end_remastered/portal/socket_cold_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"lost_eye"}] run function trip_monogatari:end_remastered/portal/socket_lost_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"black_eye"}] run function trip_monogatari:end_remastered/portal/socket_black_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"guardian_eye"}] run function trip_monogatari:end_remastered/portal/socket_guardian_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"magical_eye"}] run function trip_monogatari:end_remastered/portal/socket_magical_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"witch_eye"}] run function trip_monogatari:end_remastered/portal/socket_witch_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"undead_eye"}] run function trip_monogatari:end_remastered/portal/socket_undead_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"nether_eye"}] run function trip_monogatari:end_remastered/portal/socket_nether_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"cursed_eye"}] run function trip_monogatari:end_remastered/portal/socket_cursed_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"wither_eye"}] run function trip_monogatari:end_remastered/portal/socket_wither_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"corrupted_eye"}] run function trip_monogatari:end_remastered/portal/socket_corrupted_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"cryptic_eye"}] run function trip_monogatari:end_remastered/portal/socket_cryptic_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"evil_eye"}] run function trip_monogatari:end_remastered/portal/socket_evil_eye
+execute if items entity @p[tag=tm.acting_player] weapon.mainhand minecraft:echo_shard[minecraft:custom_data~{"trip_monogatari:item":"exotic_eye"}] run function trip_monogatari:end_remastered/portal/socket_exotic_eye

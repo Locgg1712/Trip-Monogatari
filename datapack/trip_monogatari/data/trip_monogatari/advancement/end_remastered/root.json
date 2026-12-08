@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "text": "16 Mắt Ender 3D — Phá Ấn The End",
+      "color": "light_purple",
+      "bold": true
+    },
+    "description": {
+      "text": "Có 16 Mắt Ender 3D khắp thế giới & Boss. Chọn bất kỳ 12 Mắt khác nhau lắp vào 12 khung cổng để mở The End (Stellarity)!",
+      "color": "gray"
+    },
+    "background": "minecraft:block/end_stone_bricks",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

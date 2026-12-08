@@ -1,0 +1,40 @@
+{
+  "parent": "trip_monogatari:quests/ch4_first_eye",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": {
+      "text": "Chương IV.2 — Bản Đồ Stronghold (6/16 Mắt)",
+      "color": "#38BDF8",
+      "bold": false
+    },
+    "description": {
+      "text": "Thu thập đủ 6 Mắt Ender 3D khác nhau để nhận Bản Đồ Dẫn Đường Stronghold.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:map",
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "stronghold_map"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 350
+  }
+}

@@ -1,0 +1,9 @@
+execute positioned ~-4 ~ ~ run function trip_monogatari:end_remastered/portal/scan_z_row
+execute positioned ~-3 ~ ~ run function trip_monogatari:end_remastered/portal/scan_z_row
+execute positioned ~-2 ~ ~ run function trip_monogatari:end_remastered/portal/scan_z_row
+execute positioned ~-1 ~ ~ run function trip_monogatari:end_remastered/portal/scan_z_row
+execute positioned ~0 ~ ~ run function trip_monogatari:end_remastered/portal/scan_z_row
+execute positioned ~1 ~ ~ run function trip_monogatari:end_remastered/portal/scan_z_row
+execute positioned ~2 ~ ~ run function trip_monogatari:end_remastered/portal/scan_z_row
+execute positioned ~3 ~ ~ run function trip_monogatari:end_remastered/portal/scan_z_row
+execute positioned ~4 ~ ~ run function trip_monogatari:end_remastered/portal/scan_z_row

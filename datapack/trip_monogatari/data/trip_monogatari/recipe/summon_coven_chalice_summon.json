@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AGA",
+    "GSG",
+    "AGA"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "G": "minecraft:glowstone_dust",
+    "S": "minecraft:fermented_spider_eye"
+  },
+  "result": {
+    "id": "minecraft:glass_bottle",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Chén Độc Tam Tỷ (Triệu Hồi Witch Sisters)",
+        "color": "#A855F7",
+        "bold": true
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "epic",
+      "minecraft:enchantment_glint_override": true,
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "summon_coven_chalice_summon",
+        "trip_monogatari:summon_boss": "TRIP_BOSS_WITCH_KAIDAIA"
+      },
+      "minecraft:lore": [
+        {
+          "text": "Cầm trên tay & mở /trigger tm_dialog → Triệu Hồi Witch Sisters (Kaidaia, Malificaia, Sylvanaia)",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "Khu vực khuyến nghị: Đầm Lầy / Túp Lều Phù Thủy",
+          "color": "gray",
+          "italic": true
+        }
+      ]
+    }
+  }
+}

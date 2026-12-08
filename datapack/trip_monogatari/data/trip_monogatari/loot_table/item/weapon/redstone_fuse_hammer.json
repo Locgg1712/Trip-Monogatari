@@ -1,0 +1,82 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_axe",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Chiến Búa Lõi Redstone",
+                  "color": "#EF4444",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:weapon/powerfusehammer",
+                "minecraft:rarity": "rare",
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "weapon_redstone_fuse_hammer",
+                  "trip_monogatari:is_boss_weapon": true,
+                  "trip_monogatari:tier": 2
+                },
+                "minecraft:enchantments": {
+                  "trip_monogatari:_technical/thunder_strike": 1
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Cấp Trang Bị: Tier 2 • Vũ Khí Boss 3D",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Rèn từ Lõi Redstone Cổ Đại — đập vỡ đội hình bằng xung điện cao áp.",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nội tại: Lôi Điện Nam Châm — Tỉ lệ 25% giáng tia sét & phát xung điện +2.0 sát thương",
+                  "color": "#3B82F6",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "minecraft:base_attack_damage",
+                  "attribute": "minecraft:attack_damage",
+                  "amount": 8.2,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "minecraft:base_attack_speed",
+                  "attribute": "minecraft:attack_speed",
+                  "amount": -2.8,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "trip_monogatari:quests/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:eye/old_eye"
+      }
+    },
+    "title": {
+      "text": "Chương IV.1 — Ánh Nhìn Từ Hư Không",
+      "color": "#C084FC",
+      "bold": false
+    },
+    "description": {
+      "text": "Tìm thấy viên Mắt Ender 3D đầu tiên trong 16 Mắt End Remastered.",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:echo_shard",
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:is_end_eye": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 150
+  }
+}

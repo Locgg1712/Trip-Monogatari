@@ -1,0 +1,1 @@
+execute unless entity @e[type=minecraft:interaction,tag=tm.portal_slot,distance=..0.4] unless entity @e[type=minecraft:item_display,tag=tm.socketed_eye,distance=..0.75] run summon minecraft:interaction ~ ~ ~ {width:1.02f,height:0.92f,response:true,Tags:["tm.portal_slot","smithed.entity","smithed.strict"]}

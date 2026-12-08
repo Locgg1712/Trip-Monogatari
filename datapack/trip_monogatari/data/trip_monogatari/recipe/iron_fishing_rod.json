@@ -1,0 +1,52 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  I",
+    " IS",
+    "I S"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "minecraft:fishing_rod",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Cần Câu Sắt (Aquaculture)",
+        "color": "#E2E8F0",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:rods/iron_fishing_rod",
+      "minecraft:max_damage": 160,
+      "minecraft:rarity": "rare",
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "iron_fishing_rod",
+        "trip_monogatari:is_custom_rod": true,
+        "trip_monogatari:is_lava_rod": false
+      },
+      "minecraft:lore": [
+        {
+          "text": "Cần câu bền hơn +1 May Mắn — tăng tỉ lệ cá đặc sản Biome!",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "+1 May Mắn khi cầm",
+          "color": "aqua",
+          "italic": false
+        }
+      ],
+      "minecraft:attribute_modifiers": [
+        {
+          "id": "trip_monogatari:rod_luck",
+          "type": "minecraft:luck",
+          "amount": 1.0,
+          "operation": "add_value",
+          "slot": "mainhand"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chorus_fruit",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Hàm Răng Cự Xà Hư Vô",
+                  "color": "#A855F7",
+                  "bold": true
+                },
+                "minecraft:rarity": "epic",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "trophy_void_worm",
+                  "trip_monogatari:boss_trophy": true,
+                  "trip_monogatari:boss_id": "void_worm"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Chiến lợi phẩm từ Void Worm (WORLD_BOSS (Tier 4))",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Dùng để rèn Vũ Khí 3D Huyền Thoại tại Bàn Tế (Bước 5)",
+                  "color": "gray",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

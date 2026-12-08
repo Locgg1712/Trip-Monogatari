@@ -1,0 +1,33 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "chest_0": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/desert_pyramid"
+      }
+    },
+    "chest_1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "nova_structures:chests/desert_temple/desert_temple_lesser"
+      }
+    },
+    "chest_2": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "nova_structures:archaelogy/desert_temple_lesser"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "chest_0",
+      "chest_1",
+      "chest_2"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/grant_loot/old_eye"
+  }
+}

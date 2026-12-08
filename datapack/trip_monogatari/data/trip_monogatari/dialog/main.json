@@ -1,0 +1,80 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Trip Monogatari — Sổ Tay & Cấu Hình",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Chào mừng tới Trip Monogatari (Paper 26.3)! Gõ /trip để mở Khoang Phụ Kiện Curios, phím [L] để xem cây Nhiệm Vụ, hoặc chọn mục bên dưới:",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "📖 Sổ Tay 5 Chương Nhiệm Vụ",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 70"
+      }
+    },
+    {
+      "label": {
+        "text": "16 Mắt Ender 3D & Cổng End",
+        "color": "light_purple"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 30"
+      }
+    },
+    {
+      "label": {
+        "text": "20 Boss 3D & Bàn Tế Triệu Hồi",
+        "color": "red"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 40"
+      }
+    },
+    {
+      "label": {
+        "text": "⚒ Bàn Tế Rèn Vũ Khí Boss 3D",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 50"
+      }
+    },
+    {
+      "label": {
+        "text": "Ẩm Thực (SOL) & Câu Cá",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 60"
+      }
+    },
+    {
+      "label": {
+        "text": "Xem Trạng Thái & Rụng Lá Nhanh",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 20"
+      }
+    }
+  ]
+}

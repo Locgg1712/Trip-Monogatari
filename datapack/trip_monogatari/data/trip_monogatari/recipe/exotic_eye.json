@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PNS",
+    "NHN",
+    "SNP"
+  ],
+  "key": {
+    "H": "minecraft:heart_of_the_sea",
+    "N": "minecraft:nautilus_shell",
+    "P": "minecraft:prismarine_crystals",
+    "S": "minecraft:prismarine_shard"
+  },
+  "result": {
+    "id": "minecraft:echo_shard",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Mắt Kỳ Dị (Exotic Eye)",
+        "color": "#FB7185",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:eye/exotic_eye",
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "epic",
+      "minecraft:enchantment_glint_override": true,
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "exotic_eye",
+        "trip_monogatari:is_end_eye": true,
+        "trip_monogatari:eye_index": 16
+      },
+      "minecraft:lore": [
+        {
+          "text": "Chìa khóa 3D #16/16 — Cần bất kỳ 12 Mắt khác nhau mở Cổng End",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "Nguồn: Chế tạo từ Trái Tim Đại Dương & Vỏ Ốc / Boss Tremorzilla",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "Chuột phải trực tiếp vào khung Cổng End (Stellarity 3D)!",
+          "color": "aqua",
+          "italic": true
+        }
+      ]
+    }
+  }
+}

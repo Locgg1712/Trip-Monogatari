@@ -1,0 +1,177 @@
+# Trip Monogatari Bosses — Group 4C (MythicMobs 5.14 + BetterModel 3.8)
+
+TRIP_BOSS_BLAZING_DEVIL:
+  Type: WITHER_SKELETON
+  Display: '&c&lBlazing Devil — Ác Quỷ Địa Ngục &8[Dungeon Boss]'
+  Health: 920
+  Damage: 15
+  Armor: 12
+  Options:
+    MovementSpeed: 0.33
+    KnockbackResistance: 0.85
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&c&lBlazing Devil — Ác Quỷ Địa Ngục &8[Dungeon Boss]'
+    Range: 56
+    Color: RED
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+    - FIRE 0
+    - FIRE_TICK 0
+    - LAVA 0
+    - HOT_FLOOR 0
+  Drops:
+    - TRIP_DROP_BLAZING_DEVIL
+  Skills:
+    - model{mid=trip_blazing_devil;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_blazing_devil;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_blazing_devil;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=DevilHellfireTrident} @Target ~onTimer:150
+    - skill{s=DevilInfernoDive} @Target ~onTimer:220
+    - skill{s=TripPhase2Shift_blazing_devil} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_blazing_devil} @Self ~onDamaged <35% 1
+    - skill{s=DevilBrimstoneNova} @Target ~onTimer:460 <45%
+    - state{mid=trip_blazing_devil;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_GRIMGAR:
+  Type: IRON_GOLEM
+  Display: '&6&lGrimgar — Chiến Tướng Hung Tàn &8[Dungeon Boss]'
+  Health: 680
+  Damage: 14
+  Armor: 10
+  Options:
+    MovementSpeed: 0.3
+    KnockbackResistance: 0.85
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&6&lGrimgar — Chiến Tướng Hung Tàn &8[Dungeon Boss]'
+    Range: 48
+    Color: YELLOW
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+  Drops:
+    - TRIP_DROP_GRIMGAR_BUGBEAR
+  Skills:
+    - model{mid=trip_grimgar_bugbear;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_grimgar_bugbear;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_grimgar_bugbear;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=GrimgarEarthquakeSmash} @Target ~onTimer:150
+    - skill{s=GrimgarFrenzyCleave} @Target ~onTimer:200
+    - skill{s=TripPhase2Shift_grimgar_bugbear} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_grimgar_bugbear} @Self ~onDamaged <35% 1
+    - skill{s=GrimgarWarlordRampage} @Target ~onTimer:440 <45%
+    - state{mid=trip_grimgar_bugbear;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_BLIGHTED_MARROW:
+  Type: WITHER_SKELETON
+  Display: '&2&lThe Blighted Marrow — Tướng Xương Dịch Bệnh &8[Dungeon Boss]'
+  Health: 860
+  Damage: 14
+  Armor: 12
+  Options:
+    MovementSpeed: 0.31
+    KnockbackResistance: 0.85
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&2&lThe Blighted Marrow — Tướng Xương Dịch Bệnh &8[Dungeon Boss]'
+    Range: 48
+    Color: GREEN
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+  Drops:
+    - TRIP_DROP_BLIGHTED_MARROW
+  Skills:
+    - model{mid=trip_blighted_marrow;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_blighted_marrow;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_blighted_marrow;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=MarrowPlagueNova} @Target ~onTimer:160
+    - skill{s=MarrowBlightCleave} @Target ~onTimer:210
+    - skill{s=TripPhase2Shift_blighted_marrow} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_blighted_marrow} @Self ~onDamaged <35% 1
+    - skill{s=MarrowPestilenceStorm} @Target ~onTimer:460 <45%
+    - state{mid=trip_blighted_marrow;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_MORBEX:
+  Type: EVOKER
+  Display: '&5&lMorbex — Tử Linh Pháp Sư &8[Dungeon Boss]'
+  Health: 820
+  Damage: 15
+  Armor: 10
+  Options:
+    MovementSpeed: 0.32
+    KnockbackResistance: 0.8
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&5&lMorbex — Tử Linh Pháp Sư &8[Dungeon Boss]'
+    Range: 56
+    Color: PURPLE
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+    - FIRE 0
+    - FIRE_TICK 0
+    - LAVA 0
+    - HOT_FLOOR 0
+  Drops:
+    - TRIP_DROP_MORBEX_FEARED
+  Skills:
+    - model{mid=trip_morbex_feared;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_morbex_feared;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_morbex_feared;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=MorbexDreadBarrage} @Target ~onTimer:150
+    - skill{s=MorbexVoidRitual} @Target ~onTimer:230
+    - skill{s=TripPhase2Shift_morbex_feared} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_morbex_feared} @Self ~onDamaged <35% 1
+    - skill{s=MorbexSoulHarvest} @Target ~onTimer:460 <45%
+    - state{mid=trip_morbex_feared;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath

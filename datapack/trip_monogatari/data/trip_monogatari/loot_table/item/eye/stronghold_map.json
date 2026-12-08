@@ -1,0 +1,54 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:map",
+          "modifier": [
+            {
+              "type": "minecraft:exploration_map",
+              "destination": "minecraft:eye_of_ender_located",
+              "decoration": "minecraft:target_x",
+              "zoom": 2,
+              "search_radius": 100,
+              "skip_existing_chunks": false
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Bản Đồ Dẫn Đường Stronghold",
+                  "color": "aqua",
+                  "bold": true
+                },
+                "minecraft:rarity": "rare",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "stronghold_map"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Chỉ thẳng tới Pháo Đài Cổng The End gần nhất",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Cầm từng Mắt 3D chuột phải lắp vào 12 khung cổng!",
+                  "color": "gold",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

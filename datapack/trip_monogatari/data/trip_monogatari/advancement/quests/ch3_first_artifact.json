@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:quests/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:turtle_helmet",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:hat/swimming_goggles"
+      }
+    },
+    "title": {
+      "text": "Chương III.1 — Kho Báu Cổ Vật",
+      "color": "#FACC15",
+      "bold": false
+    },
+    "description": {
+      "text": "Tìm thấy 1 trong 16 Cổ Vật / Phụ Kiện (từ Mimic hoặc rương kho báu) và đeo qua /trip curios!",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:is_artifact": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 160
+  }
+}

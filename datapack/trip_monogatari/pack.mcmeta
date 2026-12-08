@@ -1,0 +1,23 @@
+{
+  "pack": {
+    "description": [
+      {
+        "text": "Trip Monogatari",
+        "color": "gold",
+        "bold": true
+      },
+      {
+        "text": " — Core RPG Datapack (26.3)",
+        "color": "gray"
+      }
+    ],
+    "min_format": [
+      121,
+      0
+    ],
+    "max_format": [
+      121,
+      99
+    ]
+  }
+}

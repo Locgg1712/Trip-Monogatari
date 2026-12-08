@@ -1,0 +1,273 @@
+# Trip Monogatari Bosses — Group 4B (MythicMobs 5.14 + BetterModel 3.8)
+
+TRIP_BOSS_VOID_WORM:
+  Type: BLAZE
+  Display: '&5&lVoid Worm — Cự Xà Hư Vô &8[World Boss]'
+  Health: 2600
+  Damage: 20
+  Armor: 14
+  Options:
+    MovementSpeed: 0.36
+    KnockbackResistance: 1.0
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&5&lVoid Worm — Cự Xà Hư Vô &8[World Boss]'
+    Range: 96
+    Color: PURPLE
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+    - FIRE 0
+    - FIRE_TICK 0
+    - LAVA 0
+    - HOT_FLOOR 0
+  Drops:
+    - TRIP_DROP_VOID_WORM
+  Skills:
+    - model{mid=trip_void_worm;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_void_worm;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_void_worm;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=VoidWormBeam} @Target ~onTimer:160
+    - skill{s=VoidWormCoilCrush} @Target ~onTimer:230
+    - skill{s=TripPhase2Shift_void_worm} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_void_worm} @Self ~onDamaged <35% 1
+    - skill{s=VoidWormRiftCollapse} @Target ~onTimer:500 <45%
+    - state{mid=trip_void_worm;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_WARPED_MOSCO:
+  Type: RAVAGER
+  Display: '&3&lWarped Mosco — Quái Muỗi Hư Biến &8[World Boss]'
+  Health: 1450
+  Damage: 16
+  Armor: 11
+  Options:
+    MovementSpeed: 0.34
+    KnockbackResistance: 0.9
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&3&lWarped Mosco — Quái Muỗi Hư Biến &8[World Boss]'
+    Range: 80
+    Color: BLUE
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+    - FIRE 0
+    - FIRE_TICK 0
+    - LAVA 0
+    - HOT_FLOOR 0
+  Drops:
+    - TRIP_DROP_WARPED_MOSCO
+  Skills:
+    - model{mid=trip_warped_mosco;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_warped_mosco;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_warped_mosco;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=MoscoPounceSlam} @Target ~onTimer:150
+    - skill{s=MoscoHemolymphSpray} @Target ~onTimer:220
+    - skill{s=TripPhase2Shift_warped_mosco} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_warped_mosco} @Self ~onDamaged <35% 1
+    - skill{s=MoscoBloodFrenzy} @Target ~onTimer:460 <45%
+    - state{mid=trip_warped_mosco;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_THE_FORSAKEN:
+  Type: WITHER_SKELETON
+  Display: '&8&lThe Forsaken — Quỷ Mù Bóng Tối &8[Dungeon Boss]'
+  Health: 1350
+  Damage: 19
+  Armor: 14
+  Options:
+    MovementSpeed: 0.36
+    KnockbackResistance: 0.95
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&8&lThe Forsaken — Quỷ Mù Bóng Tối &8[Dungeon Boss]'
+    Range: 64
+    Color: PURPLE
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+    - FIRE 0
+    - FIRE_TICK 0
+    - LAVA 0
+    - HOT_FLOOR 0
+  Drops:
+    - TRIP_DROP_FORSAKEN
+  Skills:
+    - model{mid=trip_forsaken;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_forsaken;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_forsaken;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=ForsakenSonicScreech} @Target ~onTimer:160
+    - skill{s=ForsakenShadowPounce} @Target ~onTimer:210
+    - skill{s=TripPhase2Shift_forsaken} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_forsaken} @Self ~onDamaged <35% 1
+    - skill{s=ForsakenAbyssalDarkness} @Target ~onTimer:480 <45%
+    - state{mid=trip_forsaken;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_TREMORZILLA:
+  Type: IRON_GOLEM
+  Display: '&a&lTremorzilla — Kaiju Hạt Nhân &8[World Boss]'
+  Health: 2500
+  Damage: 22
+  Armor: 16
+  Options:
+    MovementSpeed: 0.28
+    KnockbackResistance: 1.0
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&a&lTremorzilla — Kaiju Hạt Nhân &8[World Boss]'
+    Range: 96
+    Color: GREEN
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+    - FIRE 0
+    - FIRE_TICK 0
+    - LAVA 0
+    - HOT_FLOOR 0
+  Drops:
+    - TRIP_DROP_TREMORZILLA
+  Skills:
+    - model{mid=trip_tremorzilla;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_tremorzilla;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_tremorzilla;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=TremorAtomicBreath} @Target ~onTimer:180
+    - skill{s=TremorTailQuake} @Target ~onTimer:240
+    - skill{s=TripPhase2Shift_tremorzilla} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_tremorzilla} @Self ~onDamaged <35% 1
+    - skill{s=TremorNuclearMeltdown} @Target ~onTimer:540 <45%
+    - state{mid=trip_tremorzilla;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_HULLBREAKER:
+  Type: ELDER_GUARDIAN
+  Display: '&b&lHullbreaker — Thủy Quái Vực Sâu &8[World Boss]'
+  Health: 2200
+  Damage: 18
+  Armor: 14
+  Options:
+    MovementSpeed: 0.34
+    KnockbackResistance: 0.95
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&b&lHullbreaker — Thủy Quái Vực Sâu &8[World Boss]'
+    Range: 96
+    Color: BLUE
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+  Drops:
+    - TRIP_DROP_HULLBREAKER
+  Skills:
+    - model{mid=trip_hullbreaker;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_hullbreaker;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_hullbreaker;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=HullbreakerAbyssalLunge} @Target ~onTimer:160
+    - skill{s=HullbreakerMaelstrom} @Target ~onTimer:220
+    - skill{s=TripPhase2Shift_hullbreaker} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_hullbreaker} @Self ~onDamaged <35% 1
+    - skill{s=HullbreakerDepthCrush} @Target ~onTimer:500 <45%
+    - state{mid=trip_hullbreaker;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_LUXTRUCTOSAURUS:
+  Type: IRON_GOLEM
+  Display: '&6&lLuxtructosaurus — Bạo Chúa Dung Nham &8[World Boss]'
+  Health: 3200
+  Damage: 24
+  Armor: 18
+  Options:
+    MovementSpeed: 0.3
+    KnockbackResistance: 1.0
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&6&lLuxtructosaurus — Bạo Chúa Dung Nham &8[World Boss]'
+    Range: 96
+    Color: RED
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+    - FIRE 0
+    - FIRE_TICK 0
+    - LAVA 0
+    - HOT_FLOOR 0
+  Drops:
+    - TRIP_DROP_LUXTRUCTOSAURUS
+  Skills:
+    - model{mid=trip_luxtructosaurus;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_luxtructosaurus;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_luxtructosaurus;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=LuxVolcanicEruption} @Target ~onTimer:170
+    - skill{s=LuxMeteorStomp} @Target ~onTimer:240
+    - skill{s=TripPhase2Shift_luxtructosaurus} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_luxtructosaurus} @Self ~onDamaged <35% 1
+    - skill{s=LuxExtinctionCataclysm} @Target ~onTimer:540 <45%
+    - state{mid=trip_luxtructosaurus;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath

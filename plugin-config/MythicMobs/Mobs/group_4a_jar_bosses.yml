@@ -1,0 +1,203 @@
+# Trip Monogatari Bosses — Group 4A (MythicMobs 5.14 + BetterModel 3.8)
+
+TRIP_BOSS_REDSTONE_GOLEM:
+  Type: IRON_GOLEM
+  Display: '&c&lRedstone Golem &8[Raid Boss]'
+  Health: 900
+  Damage: 14
+  Armor: 10
+  Options:
+    MovementSpeed: 0.25
+    KnockbackResistance: 0.9
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&c&lRedstone Golem &8[Raid Boss]'
+    Range: 64
+    Color: RED
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+    - FIRE 0
+    - FIRE_TICK 0
+    - LAVA 0
+    - HOT_FLOOR 0
+  Drops:
+    - TRIP_DROP_REDSTONE_GOLEM
+  Skills:
+    - model{mid=trip_redstone_golem;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_redstone_golem;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=RedstoneSlam} @Target ~onTimer:160
+    - skill{s=RedstoneMineField} @Target ~onTimer:260
+    - skill{s=TripPhase2Shift_redstone_golem} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_redstone_golem} @Self ~onDamaged <35% 1
+    - skill{s=RedstoneOverload} @Target ~onTimer:520 <45%
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_MEGA_KNIGHT:
+  Type: IRON_GOLEM
+  Display: '&6&lMega Knight &8[Raid Boss]'
+  Health: 680
+  Damage: 13
+  Armor: 12
+  Options:
+    MovementSpeed: 0.28
+    KnockbackResistance: 0.85
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&6&lMega Knight &8[Raid Boss]'
+    Range: 56
+    Color: YELLOW
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+  Drops:
+    - TRIP_DROP_MEGA_KNIGHT
+  Skills:
+    - model{mid=trip_mega_knight;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_mega_knight;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=MegaLeapSlam} @Target ~onTimer:170
+    - skill{s=MegaIronCharge} @Target ~onTimer:240
+    - skill{s=TripPhase2Shift_mega_knight} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_mega_knight} @Self ~onDamaged <35% 1
+    - skill{s=MegaQuakeCombo} @Target ~onTimer:480 <45%
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_SHOGUN:
+  Type: VINDICATOR
+  Display: '&4&lShogun — Kiếm Thánh &8[Raid Boss]'
+  Health: 1150
+  Damage: 16
+  Armor: 12
+  Options:
+    MovementSpeed: 0.35
+    KnockbackResistance: 0.8
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&4&lShogun — Kiếm Thánh &8[Raid Boss]'
+    Range: 64
+    Color: RED
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+  Drops:
+    - TRIP_DROP_MASTER_SAMURAI
+  Skills:
+    - model{mid=trip_master_samurai;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_master_samurai;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=ShogunIaidoDash} @Target ~onTimer:140
+    - skill{s=ShogunParryCounter} @Target ~onTimer:220
+    - skill{s=TripPhase2Shift_master_samurai} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_master_samurai} @Self ~onDamaged <35% 1
+    - skill{s=ShogunCrimsonStorm} @Target ~onTimer:460 <45%
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_ROYAL_GUARD:
+  Type: VINDICATOR
+  Display: '&e&lRoyal Guard &8[Elite Mini-Boss]'
+  Health: 320
+  Damage: 10
+  Armor: 10
+  Options:
+    MovementSpeed: 0.28
+    KnockbackResistance: 0.8
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&e&lRoyal Guard &8[Elite Mini-Boss]'
+    Range: 32
+    Color: YELLOW
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+  Drops:
+    - TRIP_DROP_ROYAL_GUARD
+  Skills:
+    - model{mid=trip_royal_guard;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_royal_guard;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=GuardSpearThrust} @Target ~onTimer:130
+    - skill{s=GuardPhalanxWall} @Target ~onTimer:220
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_BOSS_THE_IMMORTAL:
+  Type: WITHER_SKELETON
+  Display: '&2&lThe Immortal &8[Dungeon Boss]'
+  Health: 620
+  Damage: 12
+  Armor: 8
+  Options:
+    MovementSpeed: 0.3
+    KnockbackResistance: 0.75
+    FollowRange: 48
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+  BossBar:
+    Enabled: true
+    Title: '&2&lThe Immortal &8[Dungeon Boss]'
+    Range: 48
+    Color: GREEN
+    Style: SEGMENTED_10
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - CRAMMING 0
+    - DROWNING 0
+    - BLOCK_EXPLOSION 0.35
+    - ENTITY_EXPLOSION 0.35
+  Drops:
+    - TRIP_DROP_THE_IMMORTAL
+  Skills:
+    - model{mid=trip_the_immortal;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_the_immortal;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=ImmortalBurrowAmbush} @Target ~onTimer:170
+    - skill{s=ImmortalSoulBite} @Target ~onTimer:230
+    - skill{s=TripPhase2Shift_the_immortal} @Self ~onDamaged <65% 1
+    - skill{s=TripPhase3Enrage_the_immortal} @Self ~onDamaged <35% 1
+    - skill{s=ImmortalUndyingSurge} @Target ~onTimer:480 <45%
+    - state{mid=trip_the_immortal;s=death;li=1;lo=0} @Self ~onDeath
+    - skill{s=TripBossDeathAnnounce} @Self ~onDeath

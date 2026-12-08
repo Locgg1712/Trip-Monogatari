@@ -1,0 +1,16 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "ate": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:mushroom_stew"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:sol/on_eat_v_mushroom_stew"
+  }
+}

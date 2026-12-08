@@ -1,0 +1,43 @@
+{
+  "parent": "trip_monogatari:quests/ch2_lava_rod",
+  "display": {
+    "icon": {
+      "id": "minecraft:cooked_salmon",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:fish/blazefish"
+      }
+    },
+    "title": {
+      "text": "Chương II.3 — Thợ Săn Cá Lửa",
+      "color": "#F59E0B",
+      "bold": true
+    },
+    "description": {
+      "text": "Câu được một loài Cá Dung Nham Nether (Blazefish, Obsidianfish, Soulsucker...).",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:cooked_salmon",
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:fish_zone": "nether_lava"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 350
+  }
+}

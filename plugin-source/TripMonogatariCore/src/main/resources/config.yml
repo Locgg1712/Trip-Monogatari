@@ -1,0 +1,46 @@
+# ==============================================================================
+# TripMonogatariCore — Paper 26.3 RPG Companion Plugin Configuration
+# ==============================================================================
+schema-version: 1
+
+guards:
+  # Block right-clicking vanilla Eye of Ender onto End Portal Frames (enforces 16 3D Eyes!)
+  block-vanilla-ender-eye-portal: true
+  # Block using trip_monogatari custom items as ingredients in unintended vanilla recipes
+  block-custom-item-vanilla-craft: true
+
+boss-system:
+  enabled: true
+  combat-radius: 48.0
+  max-scaling-players: 10
+  hp-scale-dungeon: 0.45
+  hp-scale-world: 0.60
+  damage-scale-per-player: 0.08
+  damage-scale-max-extra-players: 6
+  min-contribution-percent: 0.10
+  broadcast-leaderboard: true
+
+curios:
+  enabled: true
+  # Hard attribute caps across all 6 Curios slots to prevent balance exploits
+  caps:
+    max-health: 12.0
+    attack-damage: 5.0
+    armor: 8.0
+    movement-speed-mult: 0.30
+    luck: 6.0
+
+survival:
+  waystones:
+    enabled: true
+    teleport-cooldown-seconds: 45
+    max-waystones-per-player: 16
+  corpse-graves:
+    enabled: true
+    expire-minutes: 120
+    keep-xp-percent: 0.75
+  thirst-temp:
+    enabled: true
+    tick-interval: 40
+    thirst-drain-seconds: 45
+    show-actionbar: true

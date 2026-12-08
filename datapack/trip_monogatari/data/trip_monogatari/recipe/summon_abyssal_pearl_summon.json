@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PNP",
+    "NHN",
+    "PNP"
+  ],
+  "key": {
+    "P": "minecraft:prismarine_shard",
+    "N": "minecraft:nautilus_shell",
+    "H": "minecraft:heart_of_the_sea"
+  },
+  "result": {
+    "id": "minecraft:nautilus_shell",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Chuông Triệu Hồi Vực Thẳm (Triệu Hồi Hullbreaker)",
+        "color": "#06B6D4",
+        "bold": true
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "epic",
+      "minecraft:enchantment_glint_override": true,
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "summon_abyssal_pearl_summon",
+        "trip_monogatari:summon_boss": "TRIP_BOSS_HULLBREAKER"
+      },
+      "minecraft:lore": [
+        {
+          "text": "Cầm trên tay & mở /trigger tm_dialog → Triệu Hồi Hullbreaker",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "Khu vực khuyến nghị: Đại Dương Sâu (Deep Ocean)",
+          "color": "gray",
+          "italic": true
+        }
+      ]
+    }
+  }
+}

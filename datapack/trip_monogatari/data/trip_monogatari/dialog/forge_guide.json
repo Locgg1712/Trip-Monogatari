@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Bàn Tế Rèn Vũ Khí Boss 3D",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Cầm Vũ Khí / Khiên nền (Kim Cương cho Boss Tier 1–2, Netherite cho Boss Tier 3–5) ở TAY CHÍNH và Chiến Lợi Phẩm Boss ở TAY PHỤ, sau đó bấm Rèn ngay bên dưới!",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "⚒ RÈN VŨ KHÍ BOSS 3D NGAY (Tay Chính + Tay Phụ)",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 51"
+      }
+    },
+    {
+      "label": {
+        "text": "← Quay Lại Menu Chính",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 1"
+      }
+    }
+  ]
+}

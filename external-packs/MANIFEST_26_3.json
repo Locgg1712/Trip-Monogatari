@@ -1,0 +1,455 @@
+{
+  "target_minecraft_version": "26.3",
+  "datapacks": [
+    {
+      "slug": "stellarity",
+      "category": "worldgen_end",
+      "replaces": "Better End + Tru.e Ending",
+      "version_number": "6.0.1",
+      "file": "external-packs/datapacks-26.3/Stellarity-6.0.1.zip",
+      "sha512": "3cabac89d7ebdf734712b1a9d46cd1db6410cbb8cd0ee9f27cb7a2050511a0feb6a0803e2b7cdd567634f9b42b0ce969f3c69f6b57e29366699afc9c6812d44d",
+      "source": "https://modrinth.com/datapack/stellarity"
+    },
+    {
+      "slug": "terralith",
+      "category": "worldgen_overworld",
+      "replaces": "WWOO / Biomes O' Plenty / ReTerraForged",
+      "version_number": "2.6.5+26.3",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/Terralith_v2.6.5+26.3.zip",
+      "sha512": "edc75fb0be5d009590d16d0d96ef73fc2e87c3edd3c5b4d80589070a636beeaf4ea202ee3cffaa06ad68a615bbb03e924cd3e173cbd649fb47b5ec6fc74c2482",
+      "url": "https://cdn.modrinth.com/data/8oi3bsk5/versions/fqnsIp6d/Terralith_v2.6.5%2B26.3.zip",
+      "source": "https://modrinth.com/datapack/terralith"
+    },
+    {
+      "slug": "incendium",
+      "category": "worldgen_nether",
+      "replaces": "Better Nether",
+      "version_number": "5.5.4+26.3",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/Incendium_Legacy_v5.5.4+26.3.zip",
+      "sha512": "d1e2679bb748f143b6112744acb45405c9268dd60d9d7563c40281bc5e82adf00365403521dacab563668e2e84333bd084239a2485b01981f030a1a8b54f84e7",
+      "url": "https://cdn.modrinth.com/data/ZVzW5oNS/versions/1phtTdhj/Incendium_Legacy_v5.5.4%2B26.3.zip",
+      "source": "https://modrinth.com/datapack/incendium"
+    },
+    {
+      "slug": "nullscape",
+      "category": "worldgen_end",
+      "replaces": "Better End terrain (paired with Stellarity + compat)",
+      "version_number": "2.0.1+26.3",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/Nullscape_v2.0.1+26.3.zip",
+      "sha512": "18fe0190eac981dd1e715326fd1f021734eb15520875394f2d8cfaa5d50c390a5cb0bfe6876023d247fa3b539e45f830139ba330afef1dd0890493eb370d9041",
+      "url": "https://cdn.modrinth.com/data/LPjGiSO4/versions/BJjbILcf/Nullscape_v2.0.1%2B26.3.zip",
+      "source": "https://modrinth.com/datapack/nullscape"
+    },
+    {
+      "slug": "dungeons-and-taverns",
+      "category": "structures",
+      "replaces": "Dungeons & Taverns / IDAS",
+      "version_number": "6.2.0",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/Dungeons and Taverns v6.2.0.zip",
+      "sha512": "baadb520b0c5b8c6265291841927ad0ff7de58c814b7592e219ce7d6fa72ddb5a67f5e657413eeaa5818c3146e16087712976dae9b3dfa0d3cbae9e3672d072b",
+      "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/oEMI4EMf/Dungeons%20and%20Taverns%20v6.2.0.zip",
+      "source": "https://modrinth.com/datapack/dungeons-and-taverns"
+    },
+    {
+      "slug": "dungeons-and-taverns-ancient-city-overhaul",
+      "category": "structures_overhaul",
+      "replaces": "YUNG's / D&T Ancient City",
+      "version_number": "4",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/DnT Ancient City Overhaul v4.zip",
+      "sha512": "91f06e345fb7b62d8a22ead9ba391f864b01b0f69ac8c033a524893811bff1204562971b2c04691683424664e43b736e5fc80176f64e9a8bff3fde508469706c",
+      "url": "https://cdn.modrinth.com/data/DNuNq5bb/versions/Fns9y171/DnT%20Ancient%20City%20Overhaul%20v4.zip",
+      "source": "https://modrinth.com/datapack/dungeons-and-taverns-ancient-city-overhaul"
+    },
+    {
+      "slug": "dungeons-and-taverns-pillager-outpost-overhaul",
+      "category": "structures_overhaul",
+      "replaces": "D&T Pillager Outpost",
+      "version_number": "3.4.2",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/DnT Pillager Outpost Overhaul 3.4.2.zip",
+      "sha512": "72310e3abd40d177e26429fdf7490641f1f620050d0410d3762d2dcee532ad27045318499a07acca077feb16f25ff2fadb07acb2b2cc26de30263b50ea0ebf1d",
+      "url": "https://cdn.modrinth.com/data/QIt10I7z/versions/VVgeqtuj/DnT%20Pillager%20Outpost%20Overhaul%203.4.2.zip",
+      "source": "https://modrinth.com/datapack/dungeons-and-taverns-pillager-outpost-overhaul"
+    },
+    {
+      "slug": "dungeons-and-taverns-stronghold-overhaul",
+      "category": "structures_overhaul",
+      "replaces": "YUNG's Better Strongholds",
+      "version_number": "3.0.1",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/DnT Stronghold Overhaul 3.0.1.zip",
+      "sha512": "0880a81a0bb81cb04331d8b144a3b5ebf839d7b070ddbd81c114989f56d0fb32a7f549b496b2c548f4514a5b852defeba301baf4f34db54efab88cbe7bfef09d",
+      "url": "https://cdn.modrinth.com/data/rYocd2LE/versions/EMq9fV3X/DnT%20Stronghold%20Overhaul%203.0.1.zip",
+      "source": "https://modrinth.com/datapack/dungeons-and-taverns-stronghold-overhaul"
+    },
+    {
+      "slug": "dungeons-and-taverns-nether-fortress-overhaul",
+      "category": "structures_overhaul",
+      "replaces": "YUNG's Better Nether Fortresses",
+      "version_number": "3.2.1",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/DnT Nether Fortress Overhaul 3.2.1.zip",
+      "sha512": "76c66f9d29230ef49319ea5723234f17d6ebd0bf7eaf612cf67c7ff727d0140ccd10e68814faf5325d6ad4ac3bb19c08955ab0804eb527583dd5cd5fbe8cfc80",
+      "url": "https://cdn.modrinth.com/data/8Dbnvm77/versions/bzBC5QML/DnT%20Nether%20Fortress%20Overhaul%203.2.1.zip",
+      "source": "https://modrinth.com/datapack/dungeons-and-taverns-nether-fortress-overhaul"
+    },
+    {
+      "slug": "dungeons-and-taverns-desert-temple-overhaul",
+      "category": "structures_overhaul",
+      "replaces": "YUNG's Better Desert Temples",
+      "version_number": "2.2",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/DnT Desert Temple Overhaul v2.2.zip",
+      "sha512": "86d55697354be6aab6f8976874e65fa45b0b5cb231b2480115bdcf4a2cc4acd7226e597578fb9b8a0df2bee78da7770bc623d92e21325883b03c14b4ee14f785",
+      "url": "https://cdn.modrinth.com/data/7JTDDmRT/versions/7IBsU37o/DnT%20Desert%20Temple%20Overhaul%20v2.2.zip",
+      "source": "https://modrinth.com/datapack/dungeons-and-taverns-desert-temple-overhaul"
+    },
+    {
+      "slug": "dungeons-and-taverns-jungle-temple-overhaul",
+      "category": "structures_overhaul",
+      "replaces": "YUNG's Better Jungle Temples",
+      "version_number": "2.2",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/DnT Jungle Temple Overhaul v2.2.zip",
+      "sha512": "7f28fe630f97b2e9ef38c68c53ca62e5a6fd31f5896beb89a8e616df31b45b199429b894e09c38b690a3d2b537d9c6b05e2df12a9ac6977b3e0a261e70554ced",
+      "url": "https://cdn.modrinth.com/data/oHjYCS0f/versions/OdzTHh66/DnT%20Jungle%20Temple%20Overhaul%20v2.2.zip",
+      "source": "https://modrinth.com/datapack/dungeons-and-taverns-jungle-temple-overhaul"
+    },
+    {
+      "slug": "dungeons-and-taverns-ocean-monument-overhaul",
+      "category": "structures_overhaul",
+      "replaces": "YUNG's Better Ocean Monuments",
+      "version_number": "2.3",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/DnT Ocean Monument Overhaul v2.3.zip",
+      "sha512": "2e48dc3bd284439068b91f32aacb59e433de82ad62fb6a11bdb014dddc1cf2e348447c579207aaa72938803b4072b969957750327b7eaec359de25f3e30a0b03",
+      "url": "https://cdn.modrinth.com/data/z6GJ3ycD/versions/JA7vBMbj/DnT%20Ocean%20Monument%20Overhaul%20v2.3.zip",
+      "source": "https://modrinth.com/datapack/dungeons-and-taverns-ocean-monument-overhaul"
+    },
+    {
+      "slug": "dungeons-and-taverns-swamp-hut-overhaul",
+      "category": "structures_overhaul",
+      "replaces": "YUNG's Better Witch Huts",
+      "version_number": "3",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/DnT Swamp Hut Overhaul v3.zip",
+      "sha512": "7ee85e91e9278c22b65af8366962d0565c0d12fbdfd71538a31b7bb0552337f14a583640996899c9dff3f6d85a9f20c0d728a11a8674c028ed54a5e94c65b0ba",
+      "url": "https://cdn.modrinth.com/data/nWSeFpQt/versions/8eXIB0fD/DnT%20Swamp%20Hut%20Overhaul%20v3.zip",
+      "source": "https://modrinth.com/datapack/dungeons-and-taverns-swamp-hut-overhaul"
+    },
+    {
+      "slug": "dungeons-and-taverns-woodland-mansion-overhaul",
+      "category": "structures_overhaul",
+      "replaces": "Woodland Mansion Overhaul",
+      "version_number": "2.2.1",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/DnT Woodland Mansion Overhaul 2.2.1.zip",
+      "sha512": "b471ceb5c059af3725d8ab1ea659553ec9c1d3b0da30d315f7216ab601174896f5d0b1df6d4030df8b25cbd77bc815e5121cc426eaaee524c4e878d165003213",
+      "url": "https://cdn.modrinth.com/data/3GfxWFCy/versions/RlEVYM4i/DnT%20Woodland%20Mansion%20Overhaul%202.2.1.zip",
+      "source": "https://modrinth.com/datapack/dungeons-and-taverns-woodland-mansion-overhaul"
+    },
+    {
+      "slug": "towns-and-towers",
+      "category": "structures",
+      "replaces": "Towns & Towers / TaxVillageArchitect",
+      "version_number": "26.3-datapack",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/t_and_t-datapack-26.3.zip",
+      "sha512": "49d52b3dc11439d87c6b01b0cbaed9b9f15a27c1db709d66970892eeb558fbc64bc7ff160199e361a936a6f1479c438faf94576d9723c0e2eed35fca85d6896b",
+      "url": "https://cdn.modrinth.com/data/DjLobEOy/versions/pQmAWlaS/t_and_t-datapack-26.3.zip",
+      "source": "https://modrinth.com/datapack/towns-and-towers"
+    },
+    {
+      "slug": "tidal-towns",
+      "category": "structures",
+      "replaces": "Coastal Towns",
+      "version_number": "2.0",
+      "game_versions": [
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6",
+        "1.21",
+        "1.21.1",
+        "1.21.10",
+        "1.21.11",
+        "1.21.2",
+        "1.21.3",
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/tidal_towns_2.0_1.20-26.3.zip",
+      "sha512": "d96ee04a373294ebc91b38ca5dbeb6e9e83b2baecdb2c930e9975919a077c059d63e32d5fc8f233b71363a43326a144773b828bbf57b8d5615c44accbda47ada",
+      "url": "https://cdn.modrinth.com/data/EEIwvQVo/versions/zUTMZpiw/tidal_towns_2.0_1.20-26.3.zip",
+      "source": "https://modrinth.com/datapack/tidal-towns"
+    },
+    {
+      "slug": "hopo-better-ruined-portals",
+      "category": "structures",
+      "replaces": "Hopo Better Ruined Portals",
+      "version_number": "1.5.2-datapack",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/hopobetterruinedportals-26-3-1-5-2.zip",
+      "sha512": "a9c7eca2222d9e62308774faa609841ce7524eecd77c564a4a486a3317e8a70262dee8ac056deb260c9925f2d9fc036eba6b1a0a0664eb84ebfa69b5cac9c3ce",
+      "url": "https://cdn.modrinth.com/data/hIpLSyga/versions/lHhDooco/hopobetterruinedportals-26-3-1-5-2.zip",
+      "source": "https://modrinth.com/datapack/hopo-better-ruined-portals"
+    },
+    {
+      "slug": "hopo-better-mineshaft",
+      "category": "structures",
+      "replaces": "YUNG's Better Mineshafts",
+      "version_number": "1.3.8-datapack",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/hopobettermineshaft-26-3-1-3-8.zip",
+      "sha512": "8a4b5d79a7c05ef6990d7cc08bee0c1c537ff80a1300a30ffc30a8e5580a40177c71b388f36be803461813ed9b845d1ac85969da5037f2d766975442a5dca20e",
+      "url": "https://cdn.modrinth.com/data/9IxCUYAP/versions/iybK68CI/hopobettermineshaft-26-3-1-3-8.zip",
+      "source": "https://modrinth.com/datapack/hopo-better-mineshaft"
+    },
+    {
+      "slug": "hopo-better-underwater-ruins",
+      "category": "structures",
+      "replaces": "Ocean Ruins Overhaul",
+      "version_number": "1.2.9-datapack",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/hopobetterunderwaterruins-26-3-1-2-9.zip",
+      "sha512": "e746b3496b7aa072fbb74cb101f40e80d851a7dfcb9483d2df5b9bbe682bceb73816b29ece8b4a4218c908d15fc6a76f22bb0be2e7a5dfc8784894a294983e49",
+      "url": "https://cdn.modrinth.com/data/BuWCQzqf/versions/xkfBYjxn/hopobetterunderwaterruins-26-3-1-2-9.zip",
+      "source": "https://modrinth.com/datapack/hopo-better-underwater-ruins"
+    },
+    {
+      "slug": "structory",
+      "category": "structures",
+      "replaces": "Wabi-Sabi / Ruined World Structures",
+      "version_number": "1.3.18+26.3",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/Structory_v1.3.18+26.3.zip",
+      "sha512": "7f1a8d98726383250e42e294ffd690b7ac26cb1ae860a83b9b74d2d374d9e50bd1b9563acfee0f2ddc70eb683f85fd5e6ed0c4062076b2eac7792e0f9d2cbb52",
+      "url": "https://cdn.modrinth.com/data/aKCwCJlY/versions/EV74q3tR/Structory_v1.3.18%2B26.3.zip",
+      "source": "https://modrinth.com/datapack/structory"
+    },
+    {
+      "slug": "structory-towers",
+      "category": "structures",
+      "replaces": "Structory Towers",
+      "version_number": "1.0.19+26.3",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/Structory_Towers_v1.0.19+26.3.zip",
+      "sha512": "bdeb7ffa070f431c710201e2a71e7fa9490e2babce9602e6bd7d56ec3faff31ffc0f8f3173af624e90a72ca8b871ebb3aa0d82c9425319e9527d4e4d1bec6f36",
+      "url": "https://cdn.modrinth.com/data/j3FONRYr/versions/4ahPGAsT/Structory_Towers_v1.0.19%2B26.3.zip",
+      "source": "https://modrinth.com/datapack/structory-towers"
+    },
+    {
+      "slug": "explorify",
+      "category": "structures",
+      "replaces": "Explorify / Dungeon Variety",
+      "version_number": "v1.6.6",
+      "game_versions": [
+        "26.3",
+        "26.2",
+        "26.1.2",
+        "26.1.1",
+        "26.1",
+        "1.21.11",
+        "1.21.10",
+        "1.21.9",
+        "1.21.8",
+        "1.21.7",
+        "1.21.6",
+        "1.21.5",
+        "1.21.4",
+        "1.21.3",
+        "1.21.2",
+        "1.21.1",
+        "1.21",
+        "1.20.6",
+        "1.20.5",
+        "1.20.4",
+        "1.20.3",
+        "1.20.2",
+        "1.20.1",
+        "1.20"
+      ],
+      "file": "external-packs/datapacks-26.3/Explorify v1.6.6.dp.zip",
+      "sha512": "969400f73b37dd9739c7b0b160c69c44a57e0ab1034abb3a00bb29a0802100131a10bac742faf3cb1c464b69baf89ad43f8d587b1d4b0fbe4a1cda2b52da2666",
+      "url": "https://cdn.modrinth.com/data/HSfsxuTo/versions/aQ2oh7MS/Explorify%20v1.6.6.dp.zip",
+      "source": "https://modrinth.com/datapack/explorify"
+    },
+    {
+      "slug": "katters-structures",
+      "category": "structures",
+      "replaces": "Additional World Structures",
+      "version_number": "2.9",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/Katters Structures v2.9.zip",
+      "sha512": "053aefea29789f114f4954bdf197bccf8f328645f9bd32406dfe0a4dc97099a96b66734b4853d34e36e7b9948d6627fdd8fdf611fc574c8cd4f62efe1768772b",
+      "url": "https://cdn.modrinth.com/data/V6LLU8Gf/versions/uCvrMKSR/Katters%20Structures%20v2.9.zip",
+      "source": "https://modrinth.com/datapack/katters-structures"
+    },
+    {
+      "slug": "crop-and-kettle",
+      "category": "farming_cooking",
+      "replaces": "Farmer's Delight + Let's Do Vinery/Bakery/Candlelight",
+      "version_number": "v1.4",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/CropAndKettle-v1.4-Data-Pack.zip",
+      "sha512": "4c30b763d6dae0794e49656285abd1cdc9870536ef9ed0f3f23e461ad317b1e9fb5d27613c040a8c3a2da89a4250fedb8bc9e83c1cc3a2d0b196f0e27165e7db",
+      "url": "https://cdn.modrinth.com/data/hd2YH2vf/versions/Xjhk5z7K/CropAndKettle-v1.4-Data-Pack.zip",
+      "source": "https://modrinth.com/datapack/crop-and-kettle"
+    },
+    {
+      "slug": "timber-datapack",
+      "category": "qol",
+      "replaces": "TreeChop",
+      "version_number": "v8.1.1",
+      "game_versions": [
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/Timber-v8.1.1.zip",
+      "sha512": "2510e68e3b44400e750cd1178aeb455bef1c1ce815b2388a0b0019dfe357355b445532a7fed6db9553ebca506eccb3098604c1032c4efba487b700dfbb2c0ed8",
+      "url": "https://cdn.modrinth.com/data/gy7p6YNM/versions/7wOtaXky/Timber-v8.1.1.zip",
+      "source": "https://modrinth.com/datapack/timber-datapack"
+    }
+  ],
+  "resourcepacks": [
+    {
+      "slug": "stellarity",
+      "category": "worldgen_end",
+      "replaces": "Better End + Tru.e Ending",
+      "version_number": "6.0.1",
+      "file": "external-packs/resourcepacks-26.3/Stellarity-6.0.1-RP.zip",
+      "sha512": "7db8feb4b53b93647cde206d56dbe37d48d3b5b5a996c7f4ffea40868defc0b4b6ade6f93878dbdfdbd22246669d5c65f95bbdeb29a145d9b26bb89315453c0c",
+      "source": "https://modrinth.com/datapack/stellarity"
+    },
+    {
+      "slug": "crop-and-kettle",
+      "category": "farming_cooking",
+      "replaces": "Farmer's Delight + Let's Do Vinery/Bakery/Candlelight",
+      "version_number": "v1.4",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/resourcepacks-26.3/CropAndKettle-v1.4-Resource-Pack.zip",
+      "sha512": "d53e6fb9cd72a83b1cadc74352ffaae9279a6de374b03091dd1e1b3e7930d88250ce8464e5c44c41b7e5f418bf58d86a2a4da7257bd7520615943385d0bcd86e",
+      "url": "https://cdn.modrinth.com/data/hd2YH2vf/versions/Xjhk5z7K/CropAndKettle-v1.4-Resource-Pack.zip",
+      "source": "https://modrinth.com/datapack/crop-and-kettle"
+    },
+    {
+      "slug": "blades-of-majestica",
+      "category": "weapons_3d",
+      "replaces": "90+ 3D Melee Boss Weapons (Simply Swords / Vanity)",
+      "version_number": "2.0.1",
+      "game_versions": [
+        "1.21.10",
+        "1.21.11",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2"
+      ],
+      "file": "external-packs/resourcepacks-26.3/Blades Of Majestica.zip",
+      "sha512": "ee0ba3556e197cdfa1354363c59d58774dd465f453606e585e91907ed049573ae9cd3b82951cc32b56439dc125ef3a80efe6f98fb487d08d81b316028efcbb36",
+      "url": "https://cdn.modrinth.com/data/3tXcbjvK/versions/xofWliUw/Blades%20Of%20Majestica.zip",
+      "source": "https://modrinth.com/resourcepack/blades-of-majestica"
+    }
+  ],
+  "plugins": [
+    {
+      "slug": "bettermodel",
+      "category": "boss_model_engine",
+      "replaces": "3D .bbmodel renderer for MythicMobs",
+      "version_number": "3.8.0",
+      "game_versions": [
+        "1.21.4",
+        "1.21.5",
+        "1.21.6",
+        "1.21.7",
+        "1.21.8",
+        "1.21.9",
+        "1.21.10",
+        "1.21.11",
+        "26.1",
+        "26.1.1",
+        "26.1.2",
+        "26.2",
+        "26.3"
+      ],
+      "file": "server-plugins/bettermodel-3.8.0-paper.jar",
+      "sha512": "8d72d9132ff8d7c895ef7fc339811b67b893e531ca1a17ddaf9a4c3c1a0405e81162480e1dbba1348ba777c90b16173a21265ab7049da827cbb42785c25f2f6e",
+      "url": "https://cdn.modrinth.com/data/4h8rX3rt/versions/50Z2mzEV/bettermodel-3.8.0-paper.jar",
+      "source": "https://modrinth.com/plugin/bettermodel"
+    }
+  ],
+  "failures": [
+    {
+      "query": "Fast Leaf Decay MD22",
+      "reason": "no 26.3 hit"
+    }
+  ]
+}

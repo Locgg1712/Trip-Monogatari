@@ -1,0 +1,47 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "c1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/simple_dungeon"
+      }
+    },
+    "c2": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/abandoned_mineshaft"
+      }
+    },
+    "c3": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/buried_treasure"
+      }
+    },
+    "c4": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/ancient_city"
+      }
+    },
+    "c5": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "minecraft:chests/bastion_treasure"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:item/artifact/chest_roll"
+  }
+}

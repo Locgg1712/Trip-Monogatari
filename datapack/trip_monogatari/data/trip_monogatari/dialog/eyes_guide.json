@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "16 Mắt Ender 3D — Chọn Bất Kỳ 12 Mắt Mở Cổng End",
+    "color": "light_purple",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Có tổng cộng 16 Mắt Ender 3D khắp Công trình, Boss, Phù phép, Giao dịch & Chế tạo. Chọn bất kỳ 12 Mắt khác nhau chuột phải lắp vào 12 khung cổng Stronghold để kích hoạt hoạt ảnh bay xoay 12 Mắt 3D của Stellarity!",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "Xem Danh Sách 16 Mắt Đã Có / Còn Thiếu",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 31"
+      }
+    },
+    {
+      "label": {
+        "text": "Nhận Bản Đồ Stronghold (Yêu cầu ≥ 6 Mắt)",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 32"
+      }
+    },
+    {
+      "label": {
+        "text": "Quét & Khởi Tạo Khung Cổng End Quanh Đây",
+        "color": "light_purple"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 33"
+      }
+    },
+    {
+      "label": {
+        "text": "← Quay Lại Menu Chính",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 1"
+      }
+    }
+  ]
+}

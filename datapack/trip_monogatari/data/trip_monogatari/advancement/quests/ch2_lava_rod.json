@@ -1,0 +1,43 @@
+{
+  "parent": "trip_monogatari:quests/ch2_first_fish",
+  "display": {
+    "icon": {
+      "id": "minecraft:fishing_rod",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:rods/lava_fishing_rod"
+      }
+    },
+    "title": {
+      "text": "Chương II.2 — Câu Cá Trên Biển Dung Nham",
+      "color": "#EA580C",
+      "bold": false
+    },
+    "description": {
+      "text": "Chế tạo Cần Câu Dung Nham Nether để câu 6 loài Cá Địa Ngục.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:fishing_rod",
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:is_lava_rod": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 250
+  }
+}

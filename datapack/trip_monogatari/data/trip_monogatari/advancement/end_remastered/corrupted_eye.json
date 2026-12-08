@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:end_remastered/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:eye/corrupted_eye"
+      }
+    },
+    "title": {
+      "text": "Mắt Tha Hóa (Corrupted Eye)",
+      "color": "#B33BFF"
+    },
+    "description": {
+      "text": "Tháp Cướp Bóc (DnT Pillager Outpost) & Raid Boss Mega Knight / Redstone Golem",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_eye": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:echo_shard",
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "corrupted_eye"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/on_collect/corrupted_eye"
+  }
+}
