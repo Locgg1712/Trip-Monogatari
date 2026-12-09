@@ -634,7 +634,11 @@
               <span class="badge">${b.hasPhases ? "3 Phase + Ult" : "2 Kỹ năng"}</span>
               ${b.fireImmune ? '<span class="badge crimson">🔥 Miễn Lửa</span>' : ""}
             </div>
-            <div class="sub-id" style="margin-bottom:8px">📍 ${esc(b.spawnNote)}</div>
+            ${b.habitatImg ? `<div style="position:relative;margin-bottom:8px;border-radius:4px;overflow:hidden;border:1px solid var(--border)">
+              <img src="${esc(b.habitatImg)}" alt="${esc(b.habitatCaption || b.title)}" style="width:100%;height:78px;object-fit:cover;display:block;filter:brightness(0.86)" loading="lazy" />
+              <div style="position:absolute;left:0;right:0;bottom:0;padding:3px 7px;background:linear-gradient(transparent,rgba(10,8,14,0.88));font-size:0.72rem;color:#f4ead5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🏞️ ${esc(b.habitatCaption || "")}</div>
+            </div>` : ""}
+            <div class="sub-id" style="margin-bottom:8px">📖 <em>${esc(b.bookHint || b.spawnNote)}</em></div>
             <div style="display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border)">
               ${b.signatureWeaponIcon ? `<img src="${esc(b.signatureWeaponIcon)}" width="28" height="28" style="object-fit:contain" alt="" />` : ""}
               <div style="font-size:0.78rem;min-width:0;flex:1">
@@ -1306,8 +1310,17 @@
 
       <div class="callout">
         <h4>📍 ${b.spawnMode === "SANCTUARY_ALTAR" ? "🏛️ Bàn Tế Triệu Hồi Cố Định (Không Chế Tạo Được · 0 Lệnh)" : "🏰 Công Trình Canh Giữ (Tự Thức Tỉnh 1 Boss / Công Trình)"}</h4>
-        <p style="margin:0 0 8px;font-size:0.85rem;color:var(--text-muted)">${esc(b.spawnNote)}</p>
-        ${b.structures && b.structures.length ? `<div class="badge-row">${b.structures.map((st) => `<span class="badge steel"><code>${esc(st)}</code></span>`).join("")}</div>` : ""}
+        <div class="grid-2" style="gap:12px;align-items:center;margin-top:8px">
+          <div>
+            ${b.bookHint ? `<div class="lore-box" style="margin:0 0 8px"><em>“${esc(b.bookHint)}”</em><div class="sub-id" style="margin-top:4px">— Trích <strong>Biên Niên Sử 20 Boss</strong></div></div>` : ""}
+            <p style="margin:0 0 8px;font-size:0.83rem;color:var(--text-muted)">${esc(b.spawnNote)}</p>
+            ${b.structures && b.structures.length ? `<div class="badge-row">${b.structures.map((st) => `<span class="badge steel"><code>${esc(st)}</code></span>`).join("")}</div>` : ""}
+          </div>
+          ${b.habitatImg ? `<figure style="margin:0;cursor:zoom-in" data-lightbox-src="${esc(b.habitatImg)}" data-lightbox-caption="${esc(b.title)} — ${esc(b.habitatCaption || "")}">
+            <img src="${esc(b.habitatImg)}" alt="${esc(b.habitatCaption || b.title)}" style="width:100%;height:150px;object-fit:cover;border-radius:6px;border:1px solid var(--border-gold);display:block" loading="lazy" />
+            <figcaption class="sub-id" style="margin-top:4px;text-align:center">🏞️ ${esc(b.habitatCaption || "Địa hình & Công trình")}</figcaption>
+          </figure>` : ""}
+        </div>
       </div>
 
       ${b.summon ? `<h4 class="wiki-h2" style="margin-top:12px">🕯️ Công Thức Chế Tạo Vật Phẩm Triệu Hồi: ${esc(b.summon.name)}</h4>${renderCraftingGui(b.summon.grid, b.icon, b.summon.name, `Tìm <strong>Bàn Tế Triệu Hồi</strong> tại <strong>${esc(b.sanctuaryName || "Đền Triệu Hồi")}</strong> rồi <strong>ném (<code>Q</code>)</strong> vật phẩm này lên mặt bệ → Nghi thức 3 giây (KHÔNG cần dòng lệnh!).`)}` : ""}

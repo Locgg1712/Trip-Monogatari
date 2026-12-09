@@ -83,11 +83,11 @@
 
 ---
 
-## 🔨 3. Cách Rèn Tại Bàn Tế Rèn Vũ Khí Boss 3D
-Ngoài tỉ lệ rơi thẳng **`25%`** khi hạ Boss, bạn luôn rèn được **100% chắc chắn** từ Chiến Lợi Phẩm Boss:
-1. Cầm **Vũ khí / Khiên nền** (`Kim Cương` cho Tier 1–2, `Netherite` cho Tier 3–5, `Khiên` cho Royal Guard) ở **Tay Chính (`Mainhand`)**.
-2. Cầm **Chiến Lợi Phẩm Boss (`Boss Trophy`)** ở **Tay Phụ (`Offhand`)**.
-3. Gõ **`/trigger tm_dialog`** → Chọn **`⚒ Bàn Tế Rèn Vũ Khí Boss 3D`** → Khai quang Thần Binh 3D!
+## 🔨 3. Cơ Chế Bàn Tế Rèn 3D Thế Giới & Thần Binh Cổ Thư *(Chuẩn Stellarity 6.0.1 — 0 Dòng Lệnh!)*
+Ngoài tỉ lệ rơi thẳng **`25%`** khi hạ Boss, bạn luôn rèn được **100% chắc chắn** ngay trong thế giới mà **GIỮ NGUYÊN 100% PHÙ PHÉP (`Enchantments`)**:
+1. **Bàn Tế Rèn tự mọc ngay tại chỗ Boss ngã:** Ngay khi hạ bất kỳ Boss nào, một **Bàn Tế Rèn Thần Binh** phát sáng sẽ hiện ra cùng 1 quyển **Sách Ấn Ký Trống** *(hoặc chế tạo **Lõi Bàn Tế** 3×3: `2 Thỏi Vàng + 1 Mảnh Thạch Anh Tím + 5 Hắc Diện Thạch + 1 Smithing Table` rồi ném lên `Smithing Table`/`Lodestone` để dựng cố định ở căn cứ)*.
+2. **Mở khóa `Thần Binh Cổ Thư` (12 trang công thức):** Ném (`Q`) **Sách Ấn Ký Trống** (hoặc bất kỳ quyển `Book` nào sau khi đã hạ ≥ 1 Boss) lên mặt Bàn Tế → biến thành **Thần Binh Cổ Thư** tra cứu đủ 24 công thức rèn!
+3. **Rèn Thần Binh 3D:** Ném (`Q`) **Vũ khí / Khiên nền** (`Kim Cương` cho Tier 1–2, `Netherite` cho Tier 3–5, `Khiên` cho Royal Guard) + **Chiến Lợi Phẩm Boss** lên mặt Bàn Tế → tự hợp nhất & chuyển toàn bộ Phù Phép (Sharpness V, Mending, Unbreaking...) sang Thần Binh 3D mới!
 
 ---
 

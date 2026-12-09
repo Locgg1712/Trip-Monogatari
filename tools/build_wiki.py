@@ -237,6 +237,29 @@ def main() -> int:
     weapon_by_boss = {w["boss_id"]: w for w in WEAPONS if w.get("boss_id")}
     eye_by_id = {e["id"]: e for e in eyes_data}
 
+    BOSS_HABITAT = {
+        "tremorzilla": ("assets/media/tremorzilla_arena.png", "Đấu Trường Lò Phản Ứng Tremorzilla 29×29 (4 Tháp Đồng Xanh & Cột Thu Lôi)", "Giữa vùng đất sét đỏ hoặc núi cao có đấu trường tròn bằng đá đen với 4 tháp đồng xanh gắn thu lôi."),
+        "luxtructosaurus": ("assets/media/incendium_2.jpg", "Thành Cấm Địa & Bàn Tế Địa Ngục (Incendium Nether)", "Nơi nóng nhất Địa Ngục: tòa thành đá đen viền vàng đồ sộ, hay lò nham thạch có bệ tế cổ."),
+        "void_worm": ("assets/media/stellarity_dragon.jpg", "Đảo Xa The End — Xương Rồng Hư Vô, Vết Nứt & Lâu Đài End", "Ngoài các hòn đảo xa The End: bộ xương rồng khổng lồ, vết nứt tím xé mặt đất, hay lâu đài đá tím."),
+        "warped_mosco": ("assets/media/structory_warped.jpg", "Tiền Đồn & Tháp Rừng Nấm Xanh Warped (The Nether)", "Giữa rừng nấm xanh phát sáng ở Địa Ngục có ngọn tháp gỗ xanh treo đèn nấm vàng."),
+        "hullbreaker": ("assets/media/structory_lighthouse.jpg", "Đại Dương Sâu — Đền Đinh Ba & Thành Phố Chìm", "Lặn xuống vùng biển thẫm tối không ánh nắng — nơi có thành phố chìm và đền đá xanh phát sáng."),
+        "witch_sister": ("assets/media/dnt_taverns.jpg", "Đầm Lầy Mù Sương — Vòng Tròn & Biệt Thự Phù Thủy", "Giữa đầm lầy mù sương có vòng tròn cột đá cổ hay biệt thự mái nhọn nồng mùi độc."),
+        "forsaken": ("assets/media/dnt_crypts.jpg", "Thành Cổ Deep Dark & Đại Điện Phong Ấn (Gần Đáy Thế Giới)", "Thành cổ gần đáy thế giới chìm trong im lặng — sàn đá xanh thẫm mọc gân phát sáng đầy ám ảnh."),
+        "blazing_devil": ("assets/media/incendium_1.jpg", "Pháo Đài Địa Ngục, Nether Keep & Thánh Điện Rực Lửa", "Những cây cầu gạch đỏ thẫm vắt ngang biển dung nham và các điện thờ rực lửa giữa Địa Ngục."),
+        "master_samurai": ("assets/media/structory_temple.jpg", "Đền Thánh Tích Cổ & Kiến Trúc Phương Đông", "Ngôi đền mái cong kiểu phương Đông treo đèn lồng đỏ, hay đỉnh điện thờ cổ của bậc kiếm khách."),
+        "farseer": ("assets/media/stellarity_structures.jpg", "Hải Đăng The End, Tháp End & Tàu Đắm Đảo Xa", "Ngọn hải đăng đá tím tỏa sáng giữa vực thẳm The End, hay con tàu đắm trôi lơ lửng ngoài đảo xa."),
+        "fair_challenger": ("assets/media/structory_temple.jpg", "Thành Cổ Đá Trắng & Pháo Đài Băng Trên Đỉnh Tuyết", "Tòa thành đá trắng cô độc trên đỉnh núi tuyết — nơi gió rít qua những hành lang đóng băng."),
+        "the_immortal": ("assets/media/dnt_crypts.jpg", "Hầm Mộ Cổ (Catacomb) & Lăng Mộ Dưới Nghĩa Địa", "Cầu thang đá đâm thẳng xuống dưới những nghĩa địa bia mộ — càng xuống càng vang tiếng xương khô."),
+        "blighted_marrow": ("assets/media/dnt_crypts.jpg", "Hầm Mộ Dịch Bệnh & Hành Lang Pháo Đài Stronghold", "Hầm mộ phủ rêu mục nứt nẻ, đầm lầy độc hay hành lang gạch cổ dẫn tới Cổng The End."),
+        "magnetron": ("assets/media/terralith_volcano.jpg", "Hầm Mỏ Đá Sâu & Tiền Đồn Khai Mỏ Ngầm", "Sâu tít dưới tầng đá đen cứng, nơi có đường ray gỗ bỏ hoang và tiếng nam châm rền vang."),
+        "redstone_golem": ("assets/media/terralith_yellowstone.jpg", "Tháp Bánh Răng Kỹ Sư & Phòng Thí Nghiệm Ngầm", "Ngọn tháp bánh răng có ống khói, hay phòng thí nghiệm ngầm sáng rực đèn đá đỏ & đồng cũ."),
+        "mega_knight": ("assets/media/dnt_hideout.jpg", "Pháo Đài Mây Skyhold & Căn Cứ Kỵ Sĩ", "Pháo đài đá vút cao lơ lửng giữa tầng mây, hay tòa thành rêu phong ẩn trong rừng thông."),
+        "royal_guard": ("assets/media/dnt_hideout.jpg", "Dinh Thự Gỗ Tối Illager & Doanh Trại Hoàng Gia", "Tòa dinh thự gỗ tối đồ sộ treo cờ xám và các doanh trại rào gỗ nhọn giữa rừng già."),
+        "grimgar_bugbear": ("assets/media/dnt_firewatch.jpg", "Trại Rừng Đen, Nhà Cây Cướp Bóc & Hang Độc", "Trại cướp bóc treo lồng sắt trên ngọn cây cổ thụ, hoặc hang độc tỏa khói xanh ngột ngạt."),
+        "morbex_feared": ("assets/media/structory_warped.jpg", "Tháp Pháp Sư Kính Màu & Dinh Thự Xám", "Những ngọn tháp nhọn chọc trời phát ánh tím từ cửa kính màu, hay ngôi nhà cổ giữa rừng cây xám nhợt."),
+        "mimic": ("assets/media/terralith_oasis.jpg", "Đền Đá Rừng Rậm & Phế Tích Sa Mạc", "Đền đá phủ dây leo trong rừng rậm và phế tích cát vàng — coi chừng chiếc rương đặt quá ngay ngắn giữa phòng bẫy."),
+    }
+
     bosses_data = []
     for idx, b in enumerate(BOSSES, 1):
         tier_key = (
@@ -309,6 +332,9 @@ def main() -> int:
                 "spawnMode": spawn_mode,
                 "structures": struct_ids,
                 "sanctuaryName": sa_info["sanctuary_name"] if sa_info else None,
+                "habitatImg": BOSS_HABITAT.get(b["id"], ("assets/media/dnt_crypts.jpg", b["spawn_note"], ""))[0],
+                "habitatCaption": BOSS_HABITAT.get(b["id"], ("assets/media/dnt_crypts.jpg", b["spawn_note"], ""))[1],
+                "bookHint": BOSS_HABITAT.get(b["id"], ("", "", b["spawn_note"]))[2],
                 "summon": summon_obj,
                 "skills": skills_list,
                 "icon": f"assets/bosses/{b['id']}.png",
@@ -591,6 +617,7 @@ def main() -> int:
             "sub": "95+ quần xã mới hoàn toàn bằng khối Vanilla — núi lửa, hẻm núi, rừng cổ đại, hang tinh thể",
             "gallery": [
                 {"src": "assets/media/terralith_volcano.jpg", "caption": "Núi lửa & Cao nguyên địa chất của Terralith"},
+                {"src": "assets/media/tremorzilla_arena.png", "caption": "Đấu Trường Lò Phản Ứng Tremorzilla 29×29 (Trip Monogatari Worldgen độc quyền!)"},
                 {"src": "assets/media/terralith_oasis.jpg", "caption": "Ốc đảo sa mạc & Cảnh quan đại lục mới"},
                 {"src": "assets/media/terralith_yellowstone.jpg", "caption": "Hồ khoáng nhiệt Yellowstone tuyệt mỹ"},
             ],

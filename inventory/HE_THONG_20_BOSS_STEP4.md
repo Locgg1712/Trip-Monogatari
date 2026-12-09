@@ -1,6 +1,6 @@
 # 🐉 BÁCH KHOA 20 BOSS 3D — SỨC MẠNH, KỸ NĂNG, 3 PHASE & RƠI ĐỒ (`Paper 26.3`)
 
-> **Kiến trúc kỹ thuật:** 20 model `.bbmodel` chuẩn hóa trong `plugin-config/BetterModel/models/trip_*.bbmodel` + **22 cấu hình Mob** (20 Boss chính + 2 chị em Witch Coven `Malificaia` & `Sylvanaia`) + **84 Skills MythicMobs 5.14** có **vòng Telegraph cảnh báo & hệ thống 3 Phase** + **20 DropTables** liên kết thẳng 16 Mắt Ender 3D & 24 Vũ Khí 3D + **6 Nghi Thức Triệu Hồi 3 giây** qua `/trigger tm_dialog`.  
+> **Kiến trúc kỹ thuật:** 20 model `.bbmodel` chuẩn hóa trong `plugin-config/BetterModel/models/trip_*.bbmodel` + **22 cấu hình Mob** (20 Boss chính + 2 chị em Witch Coven `Malificaia` & `Sylvanaia`) + **84 Skills MythicMobs 5.14** có **vòng Telegraph cảnh báo & hệ thống 3 Phase** + **14 Thủ Hộ Công Trình (Zero-Tick)** + **6 Bàn Tế Triệu Hồi Cố Định (không chế tạo được · 0 dòng lệnh!)** + **Đấu Trường Tremorzilla 29×29 ngoài trời** (`trip_monogatari:tremorzilla_arena`) + **12 trang `Biên Niên Sử 20 Boss`**.  
 > Tài liệu liên quan: [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 24 Vũ Khí & 16 Cổ Vật](VU_KHI_VA_CO_VAT_STEP5.md)
 
 ---
@@ -91,7 +91,7 @@ Tất cả 20 Boss 3D đều có:
   - **Malificaia** (`260 HP`, `10 DMG`, `5 Giáp`) — liên tục ném `WitchHexPotion` mỗi `7s`!
   - **Sylvanaia** (`260 HP`, `9 DMG`, `5 Giáp`) — liên tục niệm `WitchCovenRitual` mỗi `9s`!
   - *(Tổng máu cả 3 chị em: **`840 HP`**!)*
-- **Nơi gặp / Triệu hồi:** Túp Lều Đầm Lầy (DnT) hoặc chế **Chén Độc Tam Tỷ** triệu hồi qua `/trigger tm_dialog`.
+- **Nơi gặp / Triệu hồi:** Tìm **Bàn Tế Triệu Hồi cố định** tại Biệt Thự / Vòng Tròn Phù Thủy giữa đầm lầy mù sương → **ném (`Q`) Chén Độc Tam Tỷ** lên mặt bệ *(0 dòng lệnh!)*.
 - **Kỹ năng:**
   - **Gọi Tam Tỷ (`WitchSummonSisters`)** *(Ngay lúc xuất hiện)*: Gọi đồng thời `Malificaia` và `Sylvanaia` trong bán kính `3 block`.
   - **Lọ Độc Nguyền (`WitchHexPotion`)** *(Chu kỳ `6.5s`)*: AoE rộng **`12 block`**, gây **`13` sát thương** + Slowness II `2s`.
@@ -218,7 +218,7 @@ Tất cả 20 Boss 3D đều có:
 
 #### 16. Warped Mosco — Quái Vật Huyết Tương 🔥 (`TRIP_BOSS_WARPED_MOSCO` · World Tier 3)
 - **Chỉ số:** `1.450 HP` · `16 DMG` · `11 Giáp` · Tốc `0.34` · Kháng đẩy lùi `90%` · **Miễn nhiễm Lửa/Lava**
-- **Cách triệu hồi:** Chế **Bọc Huyết Tương Biến Dị** (`4 Nấm Warped + 4 Nấm Crimson + 1 Que Quỷ Lửa`) → Triệu hồi tại **Nether** qua `/trigger tm_dialog`.
+- **Cách triệu hồi:** Chế **Bọc Huyết Tương Biến Dị / Túi Máu Warped** (`4 Nấm Warped + 4 Nấm Crimson + 1 Que Quỷ Lửa`) → tìm **Bàn Tế Triệu Hồi** tại Tiền Đồn / Tháp Nấm Xanh Warped ở **The Nether** rồi **ném (`Q`) lên mặt bệ** *(0 dòng lệnh!)*.
 - **Bộ 3 Kỹ năng:**
   - **Vồ Đập Trọng Lực (`MoscoPounceSlam`)** *(Chu kỳ `7.5s`)*: AoE `7 block`, **`20` sát thương**.
   - **Phun Tia Huyết Tương (`MoscoHemolymphSpray`)** *(Chu kỳ `11s`)*: Tầm **`12 block`**, **`18` sát thương**.
@@ -227,7 +227,7 @@ Tất cả 20 Boss 3D đều có:
 
 #### 17. Hullbreaker — Cự Thú Vực Thẳm (`TRIP_BOSS_HULLBREAKER` · World Tier 4)
 - **Chỉ số:** `2.200 HP` · `18 DMG` · `14 Giáp` · Tốc `0.34` · Kháng đẩy lùi `95%`
-- **Cách triệu hồi:** Chế **Chuông Vực Thẳm** (`4 Mảnh Prismarine + 4 Vỏ Ốc + 1 Trái Tim Đại Dương`) → Triệu hồi tại **Đại Dương Sâu** qua `/trigger tm_dialog`.
+- **Cách triệu hồi:** Chế **Ngọc Trai / Chuông Vực Thẳm** (`4 Mảnh Prismarine + 4 Vỏ Ốc + 1 Trái Tim Đại Dương`) → lặn tìm **Bàn Tế Triệu Hồi** tại Đền Đinh Ba / Thành Phố Biển Sâu ở **Đại Dương Sâu** rồi **ném (`Q`) lên mặt bệ** *(0 dòng lệnh!)*.
 - **Bộ 3 Kỹ năng:**
   - **Lao Vực Sâu (`HullbreakerAbyssalLunge`)** *(Chu kỳ `8s`)*: AoE **`12 block`**, **`22` sát thương**.
   - **Xoáy Nước Khổng Lồ (`HullbreakerMaelstrom`)** *(Chu kỳ `11s`)*: AoE `10 block`, **`20` sát thương**.
@@ -236,7 +236,7 @@ Tất cả 20 Boss 3D đều có:
 
 #### 18. Tremorzilla — Quái Thú Hạt Nhân 🔥 (`TRIP_BOSS_TREMORZILLA` · World Tier 4)
 - **Chỉ số:** `2.500 HP` · `22 DMG` · **`16 Giáp`** · Tốc `0.28` · **Kháng đẩy lùi `100%`** · **Miễn nhiễm Lửa/Lava**
-- **Cách triệu hồi:** Chế **Thanh Nhiên Liệu Uranium** (`4 Ngọc Lục Bảo + 4 Bụi Đá Sáng + 1 Khối Kim Cương`) → Triệu hồi qua `/trigger tm_dialog`.
+- **Cách triệu hồi:** Chế **Lõi Hạt Nhân / Thanh Nhiên Liệu Uranium** (`4 Ngọc Lục Bảo + 4 Bụi Đá Sáng + 1 Khối Kim Cương`) → tìm **Đấu Trường Lò Phản Ứng Tremorzilla 29×29** *(4 tháp đồng xanh có cột thu lôi ngoài trời ở Badlands / Núi Đá)* rồi **ném (`Q`) lên bệ chính giữa sàn đấu** *(0 dòng lệnh!)*.
 - **Bộ 3 Kỹ năng:**
   - **Hơi Thở Nguyên Tử (`TremorAtomicBreath`)** *(Chu kỳ `9s`)*: Tầm siêu xa **`18 block`** *(xa nhất game!)*, **`28` sát thương**!
   - **Quất Đuôi Địa Chấn (`TremorTailQuake`)** *(Chu kỳ `12s`)*: AoE `10 block`, **`24` sát thương**.
@@ -245,7 +245,7 @@ Tất cả 20 Boss 3D đều có:
 
 #### 19. Void Worm — Cự Xà Hư Vô 🔥 (`TRIP_BOSS_VOID_WORM` · World Tier 4)
 - **Chỉ số:** `2.600 HP` · `20 DMG` · `14 Giáp` · **Tốc `0.36`** · **Kháng đẩy lùi `100%`** · **Miễn nhiễm Lửa/Lava** · BossBar `96 block`
-- **Cách triệu hồi:** Chế **Trùng Hư Vô Bí Ẩn** (`4 Ngọc Ender + 4 Quả Điệp Khúc Nổ + 1 Sao Địa Ngục`) → Triệu hồi tại **The End** qua `/trigger tm_dialog`.
+- **Cách triệu hồi:** Chế **Ấu Trùng Hư Không** (`4 Ngọc Ender + 4 Quả Điệp Khúc Nổ + 1 Sao Địa Ngục`) → tìm **Bàn Tế Triệu Hồi** tại Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End ở **đảo ngoài The End** rồi **ném (`Q`) lên mặt bệ** *(0 dòng lệnh!)*.
 - **Bộ 3 Kỹ năng:**
   - **Chùm Tia Hư Vô (`VoidWormBeam`)** *(Chu kỳ `8.5s`)*: Tầm **`16 block`**, **`26` sát thương**.
   - **Siết Chặt Vòng Xà (`VoidWormCoilCrush`)** *(Chu kỳ `11.5s`)*: AoE `9 block`, **`24` sát thương**.
@@ -254,7 +254,7 @@ Tất cả 20 Boss 3D đều có:
 
 #### 20. Luxtructosaurus — Bạo Chúa Dung Nham 🔥 (`TRIP_BOSS_LUXTRUCTOSAURUS` · Apex World Tier 5)
 - **Chỉ số:** **`3.200 HP`** · **`24 DMG`** · **`18 Giáp`** *(trâu & mạnh nhất toàn server!)* · Tốc `0.30` · **Kháng đẩy lùi `100%`** · **Miễn nhiễm Lửa/Lava**
-- **Cách triệu hồi:** Chế **Hổ Phách Cổ Đại** (`4 Khối Magma + 4 Khối Xương + 1 Thỏi Netherite`) → Triệu hồi qua `/trigger tm_dialog`.
+- **Cách triệu hồi:** Chế **Hổ Phách Cổ Đại** (`4 Khối Magma + 4 Khối Xương + 1 Thỏi Netherite`) → tìm **Bàn Tế Triệu Hồi** tại Bàn Tế Địa Ngục / Thành Cấm Địa / Lò Nether (**The Nether**) rồi **ném (`Q`) lên mặt bệ** *(0 dòng lệnh!)*.
 - **Bộ 3 Kỹ năng:**
   - **Núi Lửa Phun Trào (`LuxVolcanicEruption`)** *(Chu kỳ `8.5s`)*: AoE **`12 block`**, **`28` sát thương**.
   - **Giẫm Thiên Thạch (`LuxMeteorStomp`)** *(Chu kỳ `12s`)*: AoE `10 block`, **`26` sát thương**.
@@ -266,7 +266,7 @@ Tất cả 20 Boss 3D đều có:
 
 ## 🕯️ 4. Bảng Công Thức 6 Vật Phẩm Triệu Hồi (Nghi Thức 3 Giây)
 
-> Chế tạo trên Bàn Chế Tạo → Cầm trên tay → Gõ **`/trigger tm_dialog`** → Chọn **Nghi Thức Triệu Hồi** (đếm ngược 3 giây kèm hiệu ứng vòng sáng rồi Boss hiện thân).
+> **100% KHÔNG CẦN DÒNG LỆNH:** Chế tạo Di Vật trên Bàn Chế Tạo → đọc gợi ý trong **Biên Niên Sử 20 Boss** *(tự tặng lúc mới vào game, chế lại `1 Sách + 1 La Bàn`)* để tìm đúng Đền / Đấu Trường → **ném (`Q`) Di Vật lên mặt Bàn Tế Triệu Hồi cố định** → sét đánh & nghi thức 3 giây → Boss hiện thân!
 
 | Vật Phẩm Triệu Hồi | Boss Gọi Ra | Công Thức 3×3 (4 Góc / 4 Cạnh / Tâm) |
 |---|---|---|

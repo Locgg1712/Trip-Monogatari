@@ -9,7 +9,7 @@
 
 ```text
 [Giai đoạn 0: Mới vào Server]
-  └─ Nhận Resource Pack → Mở /trigger tm_dialog & phím L (5 Chương Nhiệm Vụ)
+  └─ Nhận Resource Pack + sách "Biên Niên Sử 20 Boss" → Nhấn phím L mở 4 Tab Thành Tựu (91 mốc)
         │
 [Giai đoạn 1: Early Game — Sinh tồn & Tích máu]
   ├─ Chặt nguyên cây (Timber), chống Khát/Nhiệt độ, lưu Waystone (Lodestone), giữ đồ bằng Mộ (/trip grave)
@@ -19,7 +19,7 @@
 [Giai đoạn 2: Early-Mid — Săn Mini-Boss & Mặc 6 Ô Curios]
   ├─ Khám phá Dungeon/Mỏ cổ/Đền rừng → Hạ Mimic (100% rơi Cổ Vật!), Fair Challenger, Royal Guard, Tam Tỷ Phù Thủy
   ├─ Mở /trip curios đeo 6 phụ kiện (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày)
-  └─ Rèn Vũ Khí Boss Tier 1–2 đầu tiên tại Bàn Tế Rèn (/trigger tm_dialog)
+  └─ Hạ Boss → Bàn Tế Rèn 3D tự mọc tại chỗ + rơi Sách Trống (ném lên bệ lấy Thần Binh Cổ Thư, ném Vũ Khí + Trophy để rèn giữ 100% Phù Phép!)
         │
 [Giai đoạn 3: Mid Game — Nether Incendium & Raid/Dungeon Boss]
   ├─ Chế Cần Câu Dung Nham → Câu 6 loài Cá Lửa lấy buff chiến đấu & cộng Tim SOL
@@ -32,9 +32,9 @@
   └─ Lắp đủ 12 Mắt 3D khác nhau vào khung → Kích hoạt Nghi thức 170-tick của Stellarity 6.0.1 → Vào The End đại tu
         │
 [Giai đoạn 5: End Game — Lập Party Săn 5 World Boss Tier 4–5]
-  ├─ The Forsaken (Ancient City) → Hullbreaker (Đại Dương) → Tremorzilla (Uranium) → Void Worm (The End) → Luxtructosaurus (Tier 5 Tối Thượng)
-  ├─ Rèn bộ Thần Binh Tier 4–5 (Sunbreak, Vết Nứt Hư Vô, Đại Đao Hạt Nhân, Lưỡi Hái Sóng Âm...)
-  └─ Hoàn tất Chương V (20/20 Mốc Nhiệm Vụ) → Danh hiệu "Huyền Thoại Trip Monogatari"
+  ├─ The Forsaken (Thành cổ đáy thế giới) → Hullbreaker (Thành phố chìm) → Tremorzilla (Đấu Trường 29×29) → Void Worm (Đảo xa The End) → Luxtructosaurus (Thành Cấm Địa Nether)
+  ├─ Rèn bộ Thần Binh Tier 4–5 trên Bàn Tế Rèn 3D (Sunbreak, Vết Nứt Hư Vô, Đại Đao Hạt Nhân, Lưỡi Hái Sóng Âm...)
+  └─ Hoàn tất 4 Tab Thành Tựu (Phím L — 91 Mốc) → Danh hiệu "Huyền Thoại Trip Monogatari"
 ```
 
 ---
@@ -45,8 +45,9 @@ Ngay khi đặt chân vào thế giới **Trip Monogatari**, bạn có sẵn **4
 
 | Lệnh / Phím tắt | Tác dụng cho người chơi |
 |---|---|
-| **`/trigger tm_dialog`** | Mở **Sổ Tay & Bàn Điều Khiển RPG**: xem tiến độ 5 Chương Nhiệm Vụ, tra cứu 16 Mắt Ender, kích hoạt **Nghi Thức Triệu Hồi Boss** và mở **Bàn Tế Rèn Vũ Khí 3D** |
-| **Phím `L` (Advancements)** | Mở cây **5 Chương Nhiệm Vụ Trip Monogatari (20 Mốc)** — làm theo từng mốc vừa có hướng dẫn rõ ràng vừa nhận thưởng EXP lớn |
+| **📖 `Biên Niên Sử 20 Boss`** | Tự tặng khi vào server lần đầu *(chế lại: `1 Sách + 1 La Bàn`)* — 12 trang gợi ý nhận diện địa hình & công trình của cả 20 Boss (0 dòng lệnh!) |
+| **Phím `L` (Advancements)** | Mở **4 Tab Thành Tựu Trip Monogatari (91 Mốc / 10 Chương)** cùng thành tựu của Stellarity, Incendium & Dungeons & Taverns |
+| **`/trigger tm_dialog`** | Sổ tay tra cứu nhanh 26.3 *(tùy chọn — không bắt buộc dùng khi rèn đồ hay triệu hồi Boss)* |
 | **`/trip curios`** *(hoặc `/curios`)* | Mở túi **6 Ô Phụ Kiện Cổ Vật** (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày) lưu riêng trong cơ sở dữ liệu |
 | **`/trip waystone [tên]`** | Dịch chuyển nhanh giữa các điểm **Waystone** bạn đã đánh dấu (`Shift + Chuột phải` vào khối `Lodestone`) |
 | **`/trip grave`** | Nhận lại **100% vật phẩm + 75% EXP** khi đứng gần Bia Mộ giữ đồ (trong bán kính `6 block`) |
@@ -117,11 +118,10 @@ Khi đã có giáp Kim Cương và tầm `14–16 Tim`, bạn bắt đầu càn 
 - **10 Phụ kiện** còn lại đeo trong `/trip curios` (hoặc cầm tay phụ) giúp tăng máu, sát thương, tốc độ chạy, nhảy cao, giảm cháy, kháng đẩy lùi...
 - *Lưu ý cân bằng (Stat Caps):* Tổng cộng dồn từ 6 ô Curios bị giới hạn trần ở **`+12 HP (+6 Tim)`**, **`+5.0 Sát thương`**, **`+8.0 Giáp`**, **`+30% Tốc chạy`** và **`+6.0 May Mắn`**.
 
-### 3. Cách rèn Vũ Khí Boss 3D tại Bàn Tế Rèn
-Nếu hạ Boss mà chưa may mắn rơi thẳng vũ khí (tỉ lệ rơi trực tiếp `25%`), bạn vẫn luôn nhận **100% Chiến Lợi Phẩm Boss (Boss Trophy)**!
-- **Bước 1:** Cầm **Vũ khí/Khiên nền** ở **Tay Chính** (`Kiếm/Rìu Kim Cương` cho Tier 1–2, `Kiếm/Rìu Netherite` cho Tier 3–5, `Khiên` cho Khiên Boss).
-- **Bước 2:** Cầm **Chiến Lợi Phẩm Boss** tương ứng ở **Tay Phụ**.
-- **Bước 3:** Gõ **`/trigger tm_dialog`** → Chọn **`⚒ Bàn Tế Rèn Vũ Khí Boss 3D`** → Nhận ngay Thần Binh 3D **Bất Hoại (`Unbreakable`)** kèm kỹ năng nội tại Zero-Tick!
+### 3. Cách rèn Vũ Khí Boss 3D tại Bàn Tế Rèn Thế Giới *(Chuẩn Stellarity — 0 Lệnh!)*
+Nếu hạ Boss mà chưa may mắn rơi thẳng vũ khí (`25%`), bạn luôn nhận **100% Chiến Lợi Phẩm Boss**, **Sách Ấn Ký Trống**, và một **Bàn Tế Rèn 3D** phát sáng mọc ngay tại chỗ Boss ngã *(hoặc chế **Lõi Bàn Tế** 3×3 ném lên `Smithing Table`/`Lodestone` để dựng cố định ở nhà)*:
+- **Bước 1:** Ném (`Q`) **Sách Ấn Ký Trống** lên Bàn Tế → nhận **Thần Binh Cổ Thư** ghi đủ 24 công thức rèn!
+- **Bước 2:** Ném (`Q`) **Vũ khí/Khiên nền** (`Kim Cương` cho Tier 1–2, `Netherite` cho Tier 3–5, `Khiên` cho Khiên Boss) + **Chiến Lợi Phẩm Boss** lên mặt Bàn Tế → rèn Thần Binh 3D **Bất Hoại** & **giữ nguyên 100% Phù Phép (Sharpness V, Mending...)**!
 
 ---
 
@@ -148,7 +148,7 @@ Chuẩn bị giáp Kim Cương/Netherite phù phép Bảo Vệ IV + 1 Vũ Khí T
   - **Shogun — Kiếm Thánh (`1.150 HP` — Tier 3):** Boss Raid/Dinh Thự khó nhất Overworld tầm trung → rơi `100%` **Mắt Huyền Thuật** + **Yêu Đao Muramasa** *(đánh nhanh nhất Tier 3 + sát thương xuyên giáp!)*.
 - **Nhóm Nether (Tier 3):**
   - **Blazing Devil (`920 HP`):** Pháo đài Nether → rơi `100%` **Mắt Địa Ngục** + **Đại Rìu Ác Quỷ Địa Ngục**.
-  - **Warped Mosco (`1.450 HP` — World Boss đầu tiên!):** Chế **Bọc Huyết Tương Biến Dị** (`4 Nấm Warped + 4 Nấm Crimson + 1 Que Quỷ Lửa`) → `/trigger tm_dialog` triệu hồi tại Nether → rơi `100%` **Mắt Nguyền Rủa** + **Huyết Kiếm Warped Mosco** *(hồi máu Regeneration II mỗi đòn đánh!)*.
+  - **Warped Mosco (`1.450 HP` — World Boss đầu tiên!):** Chế **Túi Máu Warped** (`4 Nấm Warped + 4 Nấm Crimson + 1 Que Quỷ Lửa`) → tìm Bàn Tế tại Tháp Rừng Nấm Xanh ở Nether rồi **ném (`Q`) lên bệ** → rơi `100%` **Mắt Nguyền Rủa** + **Huyết Kiếm Warped Mosco** *(hồi máu Regeneration II mỗi đòn đánh!)*.
 
 > **Quy tắc vàng đánh Boss từ Tier 2 trở lên:** Mọi Boss lớn đều có **3 Giai đoạn (`100%` → `<65%` Phase 2 → `<35%` Cuồng Nộ Phase 3)** và luôn vẽ **vòng sáng Telegraph trên mặt đất** (`0.8 giây` cho chiêu thường, `1.4 giây` cho Tuyệt kỹ Phase 3) trước khi nổ sát thương. Thấy vòng hạt dưới chân Boss → **lùi ngay ra ngoài bán kính vòng!**
 
@@ -200,12 +200,12 @@ Khi bạn cùng bạn bè săn Boss trong bán kính **`48 block`**, hệ thốn
 |---|---|---|---|---|
 | **1** | **The Forsaken** *(Tier 4 — Dungeon)* | `1.350 HP` | Gặp tại **Ancient City Overhaul / Hang Bóng Tối** | **Lưỡi Hái Hắc Ám The Forsaken** (`11.2` DMG + `+3.0` Magic + Darkness) |
 | **2** | **Hullbreaker** *(Tier 4 — World)* | `2.200 HP` | Chế **Chuông Vực Thẳm** (`4 Mảnh Prismarine + 4 Vỏ Ốc + 1 Trái Tim Đại Dương`) → Triệu hồi ngoài **Đại Dương Sâu** | **Thánh Kiếm Vực Thẳm** (`11.0` DMG) + `20%` **Đinh Ba Hải Thần Aegir** (`10.5` DMG) |
-| **3** | **Tremorzilla** *(Tier 4 — World)* | `2.500 HP` | Chế **Thanh Nhiên Liệu Uranium** (`4 Ngọc Lục Bảo + 4 Bụi Đá Sáng + 1 Khối Kim Cương`) → Triệu hồi bằng `/trigger tm_dialog` | **Đại Đao Phản Ứng Hạt Nhân** (`12.2` DMG + `+2.0` Magic + Poison II `4s`) |
-| **4** | **Void Worm** *(Tier 4 — World)* | `2.600 HP` | Chế **Trùng Hư Vô Bí Ẩn** (`4 Ngọc Ender + 4 Quả Điệp Khúc Nổ + 1 Sao Địa Ngục`) → Triệu hồi tại **The End** | **Lưỡi Kiếm Vết Nứt Hư Vô** (`11.5` DMG + **`+2.5` Xuyên Giáp** + Levitation) |
-| **5** | **Luxtructosaurus** *(Tier 5 — Trùm Tối Thượng)* | **`3.200 HP`** | Chế **Hổ Phách Cổ Đại** (`4 Khối Magma + 4 Khối Xương + 1 Thỏi Netherite`) → Triệu hồi bằng `/trigger tm_dialog` | **Đại Kiếm Nhật Thực Sunbreak** (**`13.0` DMG** + `+2.5` Magic + Thiêu Cháy `5s`) |
+| **3** | **Tremorzilla** *(Tier 4 — World)* | `2.500 HP` | Chế **Lõi Hạt Nhân Sơ Khai** → ném (`Q`) lên bệ giữa **Đấu Trường 29×29 (4 Tháp Đồng Xanh)** | **Đại Đao Phản Ứng Hạt Nhân** (`12.2` DMG + `+2.0` Magic + Poison II `4s`) |
+| **4** | **Void Worm** *(Tier 4 — World)* | `2.600 HP` | Chế **Ấu Trùng Hư Không** → ném (`Q`) lên Bàn Tế tại Xương Rồng / Vết Nứt / Lâu Đài **The End** | **Lưỡi Kiếm Vết Nứt Hư Vô** (`11.5` DMG + **`+2.5` Xuyên Giáp** + Levitation) |
+| **5** | **Luxtructosaurus** *(Tier 5 — Trùm Tối Thượng)* | **`3.200 HP`** | Chế **Hổ Phách Cổ Đại** → ném (`Q`) lên Bàn Tế tại Thành Cấm Địa / Lò Địa Ngục (**Nether**) | **Đại Kiếm Nhật Thực Sunbreak** (**`13.0` DMG** + `+2.5` Magic + Thiêu Cháy `5s`) |
 
-### 3. Mốc Đích Cuối Cùng (20/20 Mốc — 5 Chương Nhiệm Vụ)
-Khi bạn đã đánh bại đồng thời **Void Worm**, **Luxtructosaurus** và **The Forsaken**, mở khóa thành tựu tối thượng **Chương V.4 — Huyền Thoại Trip Monogatari (`+2.500 EXP`)**!
+### 3. Mốc Đích Cuối Cùng (4 Tab Thành Tựu — Phím `L`)
+Khi bạn đã chinh phục đồng thời **20 Boss 3D**, sưu tầm **Thần Binh Tier 5** và hoàn tất **4 Tab Thành Tựu (91 Mốc)**, bạn chính thức trở thành **Huyền Thoại Trip Monogatari**!
 
 ---
 

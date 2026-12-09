@@ -741,6 +741,9 @@ window.TM_WIKI_DATA = {
         "nova_structures:shrine_combat_tier_5"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/terralith_yellowstone.jpg",
+      "habitatCaption": "Tháp Bánh Răng Kỹ Sư & Phòng Thí Nghiệm Ngầm",
+      "bookHint": "Ngọn tháp bánh răng có ống khói, hay phòng thí nghiệm ngầm sáng rực đèn đá đỏ & đồng cũ.",
       "summon": null,
       "skills": [
         {
@@ -799,6 +802,9 @@ window.TM_WIKI_DATA = {
         "kattersstructures:armory"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/dnt_hideout.jpg",
+      "habitatCaption": "Pháo Đài Mây Skyhold & Căn Cứ Kỵ Sĩ",
+      "bookHint": "Pháo đài đá vút cao lơ lửng giữa tầng mây, hay tòa thành rêu phong ẩn trong rừng thông.",
       "summon": null,
       "skills": [
         {
@@ -857,6 +863,9 @@ window.TM_WIKI_DATA = {
         "towns_and_towers:exclusives/pillager_outpost_oriental"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/structory_temple.jpg",
+      "habitatCaption": "Đền Thánh Tích Cổ & Kiến Trúc Phương Đông",
+      "bookHint": "Ngôi đền mái cong kiểu phương Đông treo đèn lồng đỏ, hay đỉnh điện thờ cổ của bậc kiếm khách.",
       "summon": null,
       "skills": [
         {
@@ -915,6 +924,9 @@ window.TM_WIKI_DATA = {
         "minecraft:pillager_outpost"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/dnt_hideout.jpg",
+      "habitatCaption": "Dinh Thự Gỗ Tối Illager & Doanh Trại Hoàng Gia",
+      "bookHint": "Tòa dinh thự gỗ tối đồ sộ treo cờ xám và các doanh trại rào gỗ nhọn giữa rừng già.",
       "summon": null,
       "skills": [
         {
@@ -966,6 +978,9 @@ window.TM_WIKI_DATA = {
         "kattersstructures:graveyard"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/dnt_crypts.jpg",
+      "habitatCaption": "Hầm Mộ Cổ (Catacomb) & Lăng Mộ Dưới Nghĩa Địa",
+      "bookHint": "Cầu thang đá đâm thẳng xuống dưới những nghĩa địa bia mộ — càng xuống càng vang tiếng xương khô.",
       "summon": null,
       "skills": [
         {
@@ -1024,6 +1039,9 @@ window.TM_WIKI_DATA = {
         "stellarity:obsidian_spike"
       ],
       "sanctuaryName": "Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End (The End)",
+      "habitatImg": "assets/media/stellarity_dragon.jpg",
+      "habitatCaption": "Đảo Xa The End — Xương Rồng Hư Vô, Vết Nứt & Lâu Đài End",
+      "bookHint": "Ngoài các hòn đảo xa The End: bộ xương rồng khổng lồ, vết nứt tím xé mặt đất, hay lâu đài đá tím.",
       "summon": {
         "id": "mysterious_worm",
         "name": "Trùng Hư Vô Bí Ẩn (Triệu Hồi Void Worm)",
@@ -1161,6 +1179,9 @@ window.TM_WIKI_DATA = {
         "nova_structures:nether_skeleton_camp_warped"
       ],
       "sanctuaryName": "Tiền Đồn & Tháp Warped (Structory / DnT · Nether)",
+      "habitatImg": "assets/media/structory_warped.jpg",
+      "habitatCaption": "Tiền Đồn & Tháp Rừng Nấm Xanh Warped (The Nether)",
+      "bookHint": "Giữa rừng nấm xanh phát sáng ở Địa Ngục có ngọn tháp gỗ xanh treo đèn nấm vàng.",
       "summon": {
         "id": "hemolymph_sac",
         "name": "Bọc Huyết Tương Biến Dị (Triệu Hồi Warped Mosco)",
@@ -1298,6 +1319,9 @@ window.TM_WIKI_DATA = {
         "explorify:black_spiral"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/dnt_crypts.jpg",
+      "habitatCaption": "Thành Cổ Deep Dark & Đại Điện Phong Ấn (Gần Đáy Thế Giới)",
+      "bookHint": "Thành cổ gần đáy thế giới chìm trong im lặng — sàn đá xanh thẫm mọc gân phát sáng đầy ám ảnh.",
       "summon": null,
       "skills": [
         {
@@ -1354,6 +1378,9 @@ window.TM_WIKI_DATA = {
         "nova_structures:badlands_miner_outpost"
       ],
       "sanctuaryName": "Đấu Trường Lò Phản Ứng Tremorzilla (29×29 Ngoài Trời) / Badlands Outpost",
+      "habitatImg": "assets/media/tremorzilla_arena.png",
+      "habitatCaption": "Đấu Trường Lò Phản Ứng Tremorzilla 29×29 (4 Tháp Đồng Xanh & Cột Thu Lôi)",
+      "bookHint": "Giữa vùng đất sét đỏ hoặc núi cao có đấu trường tròn bằng đá đen với 4 tháp đồng xanh gắn thu lôi.",
       "summon": {
         "id": "nuclear_core_summon",
         "name": "Thanh Nhiên Liệu Uranium (Triệu Hồi Tremorzilla)",
@@ -1493,6 +1520,9 @@ window.TM_WIKI_DATA = {
         "minecraft:monument"
       ],
       "sanctuaryName": "Đền Đinh Ba / Thành Phố Biển Sâu (DnT / Hopo / Katter)",
+      "habitatImg": "assets/media/structory_lighthouse.jpg",
+      "habitatCaption": "Đại Dương Sâu — Đền Đinh Ba & Thành Phố Chìm",
+      "bookHint": "Lặn xuống vùng biển thẫm tối không ánh nắng — nơi có thành phố chìm và đền đá xanh phát sáng.",
       "summon": {
         "id": "abyssal_pearl_summon",
         "name": "Chuông Triệu Hồi Vực Thẳm (Triệu Hồi Hullbreaker)",
@@ -1630,6 +1660,9 @@ window.TM_WIKI_DATA = {
         "incendium:nether_reactor"
       ],
       "sanctuaryName": "Bàn Tế Địa Ngục / Thành Cấm Địa / Lò Nether (Incendium)",
+      "habitatImg": "assets/media/incendium_2.jpg",
+      "habitatCaption": "Thành Cấm Địa & Bàn Tế Địa Ngục (Incendium Nether)",
+      "bookHint": "Nơi nóng nhất Địa Ngục: tòa thành đá đen viền vàng đồ sộ, hay lò nham thạch có bệ tế cổ.",
       "summon": {
         "id": "amber_curiosity_summon",
         "name": "Hổ Phách Cổ Đại (Triệu Hồi Luxtructosaurus)",
@@ -1768,6 +1801,9 @@ window.TM_WIKI_DATA = {
         "incendium:pipeline"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/incendium_1.jpg",
+      "habitatCaption": "Pháo Đài Địa Ngục, Nether Keep & Thánh Điện Rực Lửa",
+      "bookHint": "Những cây cầu gạch đỏ thẫm vắt ngang biển dung nham và các điện thờ rực lửa giữa Địa Ngục.",
       "summon": null,
       "skills": [
         {
@@ -1826,6 +1862,9 @@ window.TM_WIKI_DATA = {
         "nova_structures:illager_treehouse"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/dnt_firewatch.jpg",
+      "habitatCaption": "Trại Rừng Đen, Nhà Cây Cướp Bóc & Hang Độc",
+      "bookHint": "Trại cướp bóc treo lồng sắt trên ngọn cây cổ thụ, hoặc hang độc tỏa khói xanh ngột ngạt.",
       "summon": null,
       "skills": [
         {
@@ -1883,6 +1922,9 @@ window.TM_WIKI_DATA = {
         "minecraft:stronghold"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/dnt_crypts.jpg",
+      "habitatCaption": "Hầm Mộ Dịch Bệnh & Hành Lang Pháo Đài Stronghold",
+      "bookHint": "Hầm mộ phủ rêu mục nứt nẻ, đầm lầy độc hay hành lang gạch cổ dẫn tới Cổng The End.",
       "summon": null,
       "skills": [
         {
@@ -1942,6 +1984,9 @@ window.TM_WIKI_DATA = {
         "nova_structures:pale_residence"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/structory_warped.jpg",
+      "habitatCaption": "Tháp Pháp Sư Kính Màu & Dinh Thự Xám",
+      "bookHint": "Những ngọn tháp nhọn chọc trời phát ánh tím từ cửa kính màu, hay ngôi nhà cổ giữa rừng cây xám nhợt.",
       "summon": null,
       "skills": [
         {
@@ -2000,6 +2045,9 @@ window.TM_WIKI_DATA = {
         "terralith:underground/frosted_dungeon"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/structory_temple.jpg",
+      "habitatCaption": "Thành Cổ Đá Trắng & Pháo Đài Băng Trên Đỉnh Tuyết",
+      "bookHint": "Tòa thành đá trắng cô độc trên đỉnh núi tuyết — nơi gió rít qua những hành lang đóng băng.",
       "summon": null,
       "skills": [
         {
@@ -2051,6 +2099,9 @@ window.TM_WIKI_DATA = {
         "nova_structures:cave_chamber_dungeon_colony"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/terralith_volcano.jpg",
+      "habitatCaption": "Hầm Mỏ Đá Sâu & Tiền Đồn Khai Mỏ Ngầm",
+      "bookHint": "Sâu tít dưới tầng đá đen cứng, nơi có đường ray gỗ bỏ hoang và tiếng nam châm rền vang.",
       "summon": null,
       "skills": [
         {
@@ -2102,6 +2153,9 @@ window.TM_WIKI_DATA = {
         "explorify:end_shipwreck"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/stellarity_structures.jpg",
+      "habitatCaption": "Hải Đăng The End, Tháp End & Tàu Đắm Đảo Xa",
+      "bookHint": "Ngọn hải đăng đá tím tỏa sáng giữa vực thẳm The End, hay con tàu đắm trôi lơ lửng ngoài đảo xa.",
       "summon": null,
       "skills": [
         {
@@ -2154,6 +2208,9 @@ window.TM_WIKI_DATA = {
         "kattersstructures:better_vanilla_dungeon"
       ],
       "sanctuaryName": null,
+      "habitatImg": "assets/media/terralith_oasis.jpg",
+      "habitatCaption": "Đền Đá Rừng Rậm & Phế Tích Sa Mạc",
+      "bookHint": "Đền đá phủ dây leo trong rừng rậm và phế tích cát vàng — coi chừng chiếc rương đặt quá ngay ngắn giữa phòng bẫy.",
       "summon": null,
       "skills": [
         {
@@ -2206,6 +2263,9 @@ window.TM_WIKI_DATA = {
         "nova_structures:dappled_witch_hut"
       ],
       "sanctuaryName": "Biệt Thự / Vòng Tròn Phù Thủy (DnT / Katter)",
+      "habitatImg": "assets/media/dnt_taverns.jpg",
+      "habitatCaption": "Đầm Lầy Mù Sương — Vòng Tròn & Biệt Thự Phù Thủy",
+      "bookHint": "Giữa đầm lầy mù sương có vòng tròn cột đá cổ hay biệt thự mái nhọn nồng mùi độc.",
       "summon": {
         "id": "coven_chalice_summon",
         "name": "Chén Độc Tam Tỷ (Triệu Hồi Witch Sisters)",
@@ -7524,6 +7584,10 @@ window.TM_WIKI_DATA = {
         {
           "src": "assets/media/terralith_volcano.jpg",
           "caption": "Núi lửa & Cao nguyên địa chất của Terralith"
+        },
+        {
+          "src": "assets/media/tremorzilla_arena.png",
+          "caption": "Đấu Trường Lò Phản Ứng Tremorzilla 29×29 (Trip Monogatari Worldgen độc quyền!)"
         },
         {
           "src": "assets/media/terralith_oasis.jpg",
