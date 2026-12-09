@@ -5,12 +5,12 @@
       "id": "minecraft:chorus_fruit"
     },
     "title": {
-      "text": "VI.4 • Nghi Thức Triệu Hồi World Boss",
+      "text": "VI.4 • Di Vật Triệu Hồi World Boss",
       "color": "#A855F7",
       "bold": false
     },
     "description": {
-      "text": "Chế tạo 1 trong 6 Vật Phẩm Triệu Hồi Boss & kích hoạt qua /trigger tm_dialog.",
+      "text": "Chế tạo 1 trong 6 Vật Phẩm Triệu Hồi & ném (Q) lên Bàn Tế Triệu Hồi tại Đền / Đấu Trường riêng (0 dòng lệnh!).",
       "color": "gray"
     },
     "frame": "goal",

@@ -1,5 +1,5 @@
 {
-  "parent": "trip_monogatari:arsenal/root",
+  "parent": "trip_monogatari:arsenal/a_forge_codex",
   "display": {
     "icon": {
       "id": "minecraft:diamond_sword",
@@ -13,7 +13,7 @@
       "bold": false
     },
     "description": {
-      "text": "Rèn tại Bàn Tế (/trigger tm_dialog) hoặc nhặt Thần Binh Boss 3D đầu tiên!",
+      "text": "Ném (Q) Vũ Khí Nền + Chiến Lợi Phẩm Boss lên Bàn Tế Rèn 3D (giữ nguyên Phù Phép!) hoặc nhặt trực tiếp.",
       "color": "gray"
     },
     "frame": "task",

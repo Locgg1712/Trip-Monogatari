@@ -1,0 +1,39 @@
+{
+  "parent": "trip_monogatari:quests/ch6_summon_relic",
+  "display": {
+    "icon": {
+      "id": "minecraft:crying_obsidian"
+    },
+    "title": {
+      "text": "VI.5 • Đấu Trường Hạt Nhân Tremorzilla",
+      "color": "#4ADE80",
+      "bold": false
+    },
+    "description": {
+      "text": "Đặt chân tới Đấu Trường Lò Phản Ứng Tremorzilla 29×29 ngoài trời (Badlands / Núi đá)!",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "loc": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "#trip_monogatari:boss_loc/tremorzilla"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 450
+  }
+}

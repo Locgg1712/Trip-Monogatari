@@ -1,0 +1,39 @@
+{
+  "parent": "trip_monogatari:arsenal/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:written_book"
+    },
+    "title": {
+      "text": "IX.0 • Thần Binh Cổ Thư (Forge Codex)",
+      "color": "#E879F9",
+      "bold": false
+    },
+    "description": {
+      "text": "Ném (Q) Sách Ấn Ký Trống (rơi từ Boss) lên Bàn Tế Rèn 3D để khai ấn Thần Binh Cổ Thư (đủ 24 công thức)!",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "forge_codex"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 220
+  }
+}

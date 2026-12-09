@@ -377,8 +377,8 @@
               <p class="faq-a">Server áp dụng chuẩn <strong>End Remastered 1:1</strong>: bạn đi phiêu lưu, săn Boss hoặc chế tạo để gom <strong>bất kỳ 12 trong 16 Mắt Ender 3D khác nhau</strong>. Đủ 6/16 Mắt sẽ tự tặng Bản Đồ Stronghold!</p>
             </div>
             <div class="faq-item">
-              <div class="faq-q">3. Cách rèn Vũ Khí Boss 3D và đeo 6 Ô Cổ Vật?</div>
-              <p class="faq-a">Cầm Kiếm/Rìu nền ở <strong>Tay Chính</strong> + Chiến Lợi Phẩm Boss ở <strong>Tay Phụ</strong> → gõ <code>/trigger tm_dialog</code> chọn <strong>Bàn Tế Rèn</strong>. Đeo Cổ Vật qua lệnh <code>/trip curios</code> (6 ô riêng biệt chống dupe).</p>
+              <div class="faq-q">3. Cách triệu hồi World Boss, rèn Vũ Khí Boss 3D và đeo 6 Ô Cổ Vật?</div>
+              <p class="faq-a"><strong>100% không cần lệnh!</strong> 14 Boss tự canh giữ công trình khổng lồ; 6 World Boss có <strong>Bàn Tế Triệu Hồi cố định tại Đền / Đấu Trường Tremorzilla 29×29</strong> (chỉ cần ném Vật Phẩm Triệu Hồi lên bệ). Hạ Boss xong ném <strong>Sách Ấn Ký Trống</strong> lên Bàn Tế Rèn để nhận <strong>Thần Binh Cổ Thư</strong>, rồi ném Vũ Khí Nền + Trophy để rèn 3D (<strong>giữ nguyên Phù Phép</strong>). Đeo Cổ Vật qua <code>/trip curios</code>.</p>
             </div>
             <div class="faq-item">
               <div class="faq-q">4. Chết có bị mất đồ không? Làm sao tăng lên 20+ Tim?</div>
@@ -466,8 +466,8 @@
         badge: "Chương V.2–V.4",
         points: [
           "Lập tổ đội 2–10 người: Boss tự scale công bằng (<strong>+60% HP/người</strong> cho World Boss, DMG trần <strong>+48%</strong>). Gây <code>>= 10%</code> sát thương để lên BXH DPS & nhận thưởng.",
-          "Thứ tự chinh phục Trùm Cuối: <strong>The Forsaken</strong> (1.350 HP) → <strong>Hullbreaker</strong> (2.200 HP) → <strong>Tremorzilla</strong> (2.500 HP) → <strong>Void Worm</strong> (2.600 HP) → <strong>Luxtructosaurus</strong> (3.200 HP — Tier 5).",
-          "Rèn bộ Thần Binh Tier 4–5 tối thượng (Đại Kiếm Nhật Thực Sunbreak, Lưỡi Kiếm Vết Nứt Hư Vô, Lưỡi Hái Sóng Âm...) & hoàn thành <strong>20/20 Mốc Nhiệm Vụ</strong>!",
+          "Thứ tự chinh phục Trùm Cuối (tìm Đền / Đấu Trường riêng, ném Vật Phẩm Triệu Hồi lên Bàn Tế — 0 dòng lệnh!): <strong>The Forsaken</strong> (Ancient City) → <strong>Hullbreaker</strong> (Đền Đinh Ba / Thành Phố Biển) → <strong>Tremorzilla</strong> (<strong>Đấu Trường 29×29</strong>) → <strong>Void Worm</strong> (Xương Rồng / Vết Nứt Nullscape) → <strong>Luxtructosaurus</strong> (Bàn Tế Địa Ngục / Thành Cấm Địa Incendium).",
+          "Rèn bộ Thần Binh Tier 4–5 tối thượng trên Bàn Tế Rèn 3D (giữ nguyên Phù Phép!) & hoàn thành trọn <strong>4 Tab Thành Tựu (Phím L)</strong>!",
         ],
       },
     ];

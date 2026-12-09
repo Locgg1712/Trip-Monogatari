@@ -243,8 +243,8 @@ def build_5_chapter_quests() -> int:
         },
         {
             "id": "ch6_summon_relic", "parent": f"{NS}:quests/ch6_stronghold_map",
-            "icon": {"id": "minecraft:chorus_fruit"}, "title": "VI.4 • Nghi Thức Triệu Hồi World Boss", "color": "#A855F7",
-            "desc": "Chế tạo 1 trong 6 Vật Phẩm Triệu Hồi Boss & kích hoạt qua /trigger tm_dialog.", "frame": "goal", "xp": 400,
+            "icon": {"id": "minecraft:chorus_fruit"}, "title": "VI.4 • Di Vật Triệu Hồi World Boss", "color": "#A855F7",
+            "desc": "Chế tạo 1 trong 6 Vật Phẩm Triệu Hồi & ném (Q) lên Bàn Tế Triệu Hồi tại Đền / Đấu Trường riêng (0 dòng lệnh!).", "frame": "goal", "xp": 400,
             "criteria": {
                 "s1": inv_custom("summon_boss", "TRIP_BOSS_VOID_WORM"),
                 "s2": inv_custom("summon_boss", "TRIP_BOSS_WARPED_MOSCO"),
@@ -254,6 +254,27 @@ def build_5_chapter_quests() -> int:
                 "s6": inv_custom("summon_boss", "TRIP_BOSS_WITCH_KAIDAIA"),
             },
             "requirements": [["s1", "s2", "s3", "s4", "s5", "s6"]],
+        },
+        {
+            "id": "ch6_tremorzilla_arena", "parent": f"{NS}:quests/ch6_summon_relic",
+            "icon": {"id": "minecraft:crying_obsidian"}, "title": "VI.5 • Đấu Trường Hạt Nhân Tremorzilla", "color": "#4ADE80",
+            "desc": "Đặt chân tới Đấu Trường Lò Phản Ứng Tremorzilla 29×29 ngoài trời (Badlands / Núi đá)!", "frame": "goal", "xp": 450,
+            "criteria": {
+                "loc": {
+                    "trigger": "minecraft:location",
+                    "conditions": {
+                        "player": {
+                            "type": "minecraft:entity_properties",
+                            "entity": "this",
+                            "predicate": {
+                                "minecraft:location": {
+                                    "structures": f"#{NS}:boss_loc/tremorzilla"
+                                }
+                            },
+                        }
+                    },
+                }
+            },
         },
         {
             "id": "ch7_enter_end", "parent": f"{NS}:quests/ch6_stronghold_map",
@@ -375,8 +396,9 @@ def build_5_chapter_quests() -> int:
     # TAB 3: THẦN BINH 3D & 16 CỔ VẬT CURIOS (arsenal/ — 22 Advancements: Ch IX)
     # ==========================================================================
     tab3 = [
-        # Nhánh 1: Thợ Rèn 24 Thần Binh 3D (T1 -> T5)
-        {"id": "a_first_weapon", "parent": f"{NS}:arsenal/root", "icon": {"id": "minecraft:diamond_sword", "components": {"minecraft:item_model": f"{NS}:weapon/vampiricneedle"}}, "title": "IX.1 • Thần Binh 3D Đầu Tiên", "color": "#F59E0B", "desc": "Rèn tại Bàn Tế (/trigger tm_dialog) hoặc nhặt Thần Binh Boss 3D đầu tiên!", "frame": "task", "xp": 250, "criteria": {"c": inv_custom("is_boss_weapon", True)}},
+        # Nhánh 1: Thợ Rèn 24 Thần Binh 3D (Cổ Thư -> T1 -> T5)
+        {"id": "a_forge_codex", "parent": f"{NS}:arsenal/root", "icon": {"id": "minecraft:written_book"}, "title": "IX.0 • Thần Binh Cổ Thư (Forge Codex)", "color": "#E879F9", "desc": "Ném (Q) Sách Ấn Ký Trống (rơi từ Boss) lên Bàn Tế Rèn 3D để khai ấn Thần Binh Cổ Thư (đủ 24 công thức)!", "frame": "goal", "xp": 220, "criteria": {"c": inv_custom("item", "forge_codex")}},
+        {"id": "a_first_weapon", "parent": f"{NS}:arsenal/a_forge_codex", "icon": {"id": "minecraft:diamond_sword", "components": {"minecraft:item_model": f"{NS}:weapon/vampiricneedle"}}, "title": "IX.1 • Thần Binh 3D Đầu Tiên", "color": "#F59E0B", "desc": "Ném (Q) Vũ Khí Nền + Chiến Lợi Phẩm Boss lên Bàn Tế Rèn 3D (giữ nguyên Phù Phép!) hoặc nhặt trực tiếp.", "frame": "task", "xp": 250, "criteria": {"c": inv_custom("is_boss_weapon", True)}},
         {"id": "a_tier2_weapon", "parent": f"{NS}:arsenal/a_first_weapon", "icon": {"id": "minecraft:diamond_axe", "components": {"minecraft:item_model": f"{NS}:weapon/powerfusehammer"}}, "title": "IX.2 • Vũ Khí Chiến Tướng (Tier 2)", "color": "#38BDF8", "desc": "Sở hữu một Thần Binh Boss cấp Tier 2 (nền Kim Cương).", "frame": "task", "xp": 300, "criteria": {"c": inv_custom("tier", 2)}},
         {"id": "a_tier3_weapon", "parent": f"{NS}:arsenal/a_tier2_weapon", "icon": {"id": "minecraft:netherite_sword", "components": {"minecraft:item_model": f"{NS}:weapon/muramasa"}}, "title": "IX.3 • Thần Binh Netherite (Tier 3)", "color": "#EF4444", "desc": "Sở hữu một Thần Binh Boss cấp Tier 3 (Muramasa, Huyết Kiếm, Mjolnir...).", "frame": "goal", "xp": 450, "criteria": {"c": inv_custom("tier", 3)}},
         {"id": "a_tier4_weapon", "parent": f"{NS}:arsenal/a_tier3_weapon", "icon": {"id": "minecraft:netherite_sword", "components": {"minecraft:item_model": f"{NS}:weapon/edgeoftheastralplane"}}, "title": "IX.4 • Sức Mạnh World Boss (Tier 4)", "color": "#A855F7", "desc": "Sở hữu một Thần Binh World Boss cấp Tier 4!", "frame": "challenge", "xp": 800, "criteria": {"c": inv_custom("tier", 4)}},

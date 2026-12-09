@@ -12,7 +12,7 @@ window.TM_WIKI_DATA = {
       "artifacts": 48,
       "fish": 28,
       "rods": 5,
-      "quests": 244,
+      "quests": 246,
       "datapacks": 26,
       "solFoods": 52,
       "recipes": 15
@@ -5017,11 +5017,22 @@ window.TM_WIKI_DATA = {
       "tabKey": "TM_QUESTS",
       "tabLabel": "Tab 1 · Hành Trình & Phiêu Lưu",
       "source": "Trip Monogatari (Paper 26.3)",
-      "title": "VI.4 • Nghi Thức Triệu Hồi World Boss",
+      "title": "VI.4 • Di Vật Triệu Hồi World Boss",
       "color": "#A855F7",
-      "desc": "Chế tạo 1 trong 6 Vật Phẩm Triệu Hồi Boss & kích hoạt qua /trigger tm_dialog.",
+      "desc": "Chế tạo 1 trong 6 Vật Phẩm Triệu Hồi & ném (Q) lên Bàn Tế Triệu Hồi tại Đền / Đấu Trường riêng (0 dòng lệnh!).",
       "frame": "goal",
       "xp": 400
+    },
+    {
+      "id": "quests_ch6_tremorzilla_arena",
+      "tabKey": "TM_QUESTS",
+      "tabLabel": "Tab 1 · Hành Trình & Phiêu Lưu",
+      "source": "Trip Monogatari (Paper 26.3)",
+      "title": "VI.5 • Đấu Trường Hạt Nhân Tremorzilla",
+      "color": "#4ADE80",
+      "desc": "Đặt chân tới Đấu Trường Lò Phản Ứng Tremorzilla 29×29 ngoài trời (Badlands / Núi đá)!",
+      "frame": "goal",
+      "xp": 450
     },
     {
       "id": "quests_ch7_dragon_slayer",
@@ -5393,9 +5404,20 @@ window.TM_WIKI_DATA = {
       "source": "Trip Monogatari (Paper 26.3)",
       "title": "IX.1 • Thần Binh 3D Đầu Tiên",
       "color": "#F59E0B",
-      "desc": "Rèn tại Bàn Tế (/trigger tm_dialog) hoặc nhặt Thần Binh Boss 3D đầu tiên!",
+      "desc": "Ném (Q) Vũ Khí Nền + Chiến Lợi Phẩm Boss lên Bàn Tế Rèn 3D (giữ nguyên Phù Phép!) hoặc nhặt trực tiếp.",
       "frame": "task",
       "xp": 250
+    },
+    {
+      "id": "arsenal_a_forge_codex",
+      "tabKey": "TM_ARSENAL",
+      "tabLabel": "Tab 3 · Thần Binh & Cổ Vật",
+      "source": "Trip Monogatari (Paper 26.3)",
+      "title": "IX.0 • Thần Binh Cổ Thư (Forge Codex)",
+      "color": "#E879F9",
+      "desc": "Ném (Q) Sách Ấn Ký Trống (rơi từ Boss) lên Bàn Tế Rèn 3D để khai ấn Thần Binh Cổ Thư (đủ 24 công thức)!",
+      "frame": "goal",
+      "xp": 220
     },
     {
       "id": "arsenal_a_freya_bow",
