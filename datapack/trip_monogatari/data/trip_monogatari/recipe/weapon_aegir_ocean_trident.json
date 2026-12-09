@@ -1,0 +1,80 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PHP",
+    "DTD",
+    "PHP"
+  ],
+  "key": {
+    "P": "minecraft:prismarine_crystals",
+    "H": "minecraft:heart_of_the_sea",
+    "D": "minecraft:diamond",
+    "T": "minecraft:trident"
+  },
+  "result": {
+    "id": "minecraft:trident",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Đinh Ba Hải Thần Aegir (3D)",
+        "color": "#06B6D4",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:ranged/aegir_trident",
+      "minecraft:rarity": "epic",
+      "minecraft:unbreakable": {},
+      "minecraft:tooltip_display": {
+        "hidden_components": [
+          "minecraft:unbreakable"
+        ]
+      },
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "weapon_aegir_ocean_trident",
+        "trip_monogatari:is_boss_weapon": true,
+        "trip_monogatari:tier": 4
+      },
+      "minecraft:enchantments": {
+        "trip_monogatari:_technical/aegir_stormtide": 1
+      },
+      "minecraft:lore": [
+        {
+          "text": "Cấp Trang Bị: Tier 4 • Thần Binh Boss 3D",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "Chế tạo 3×3 hoặc rơi 20% từ World Boss Hullbreaker.",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "✦ [Cận Chiến & Ném Đinh Ba] Lôi Triều Hải Thần: Kích hoạt cả khi đánh lẫn ném! +2.5 Phép, Slowness II 3s & 35% gọi Sét Đại Dương (+3.0 Phép + Speed I 3s)!",
+          "color": "#0EA5E9",
+          "italic": false
+        },
+        {
+          "text": "❝ Dù cầm trên tay hay phóng đi giữa bão tố, sấm sét đại dương vẫn tuân lệnh Aegir. ❞",
+          "color": "#AAAAAA",
+          "italic": true
+        }
+      ],
+      "minecraft:attribute_modifiers": [
+        {
+          "type": "minecraft:attack_damage",
+          "id": "minecraft:base_attack_damage",
+          "amount": 9.5,
+          "operation": "add_value",
+          "slot": "mainhand"
+        },
+        {
+          "type": "minecraft:attack_speed",
+          "id": "minecraft:base_attack_speed",
+          "amount": -2.5,
+          "operation": "add_value",
+          "slot": "mainhand"
+        }
+      ]
+    }
+  }
+}

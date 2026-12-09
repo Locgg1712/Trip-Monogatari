@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GNG",
+    "DSD",
+    "GDG"
+  ],
+  "key": {
+    "G": "minecraft:gold_block",
+    "N": "minecraft:nether_star",
+    "D": "minecraft:diamond",
+    "S": "minecraft:shield"
+  },
+  "result": {
+    "id": "minecraft:shield",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Thánh Khiên Ánh Sáng (3D)",
+        "color": "#FDE047",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:shield/holy_well_shield",
+      "minecraft:rarity": "epic",
+      "minecraft:unbreakable": {},
+      "minecraft:tooltip_display": {
+        "hidden_components": [
+          "minecraft:unbreakable"
+        ]
+      },
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "weapon_holy_well_aegis",
+        "trip_monogatari:is_boss_weapon": true,
+        "trip_monogatari:tier": 4
+      },
+      "minecraft:lore": [
+        {
+          "text": "Cấp Trang Bị: Tier 4 • Thần Binh Boss 3D",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "Chế tạo 3×3 hoặc rơi từ Luxtructosaurus (20%) & Fair Challenger (15%) (+5 Giáp, +2 Tim).",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "✦ [Đỡ Đòn Khiên (1.5s CD)] Thánh Quang Hồi Sinh: Đỡ đòn thành công bùng hào quang vàng hồi máu (Instant Health I + Regen II 3s) cho bạn & đồng đội 5b, thiêu đốt 5.0 Phép quái xung quanh!",
+          "color": "#FDE047",
+          "italic": false
+        },
+        {
+          "text": "❝ Che chở đồng đội trong hiểm nguy, thánh quang sẽ chữa lành mọi vết thương. ❞",
+          "color": "#AAAAAA",
+          "italic": true
+        }
+      ],
+      "minecraft:attribute_modifiers": [
+        {
+          "type": "minecraft:armor",
+          "id": "trip_monogatari:shield_armor",
+          "amount": 5.0,
+          "operation": "add_value",
+          "slot": "offhand"
+        },
+        {
+          "type": "minecraft:max_health",
+          "id": "trip_monogatari:shield_hp",
+          "amount": 4.0,
+          "operation": "add_value",
+          "slot": "offhand"
+        }
+      ]
+    }
+  }
+}

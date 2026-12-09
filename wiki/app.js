@@ -26,6 +26,7 @@
       items: [
         { id: "bosses", label: "20 Boss 3D & Scaling", badge: DATA.meta.counts.bosses },
         { id: "weapons", label: "24 Thần Binh 3D", badge: "24 Kỹ Năng" },
+        { id: "tierlist", label: "Xếp Hạng Vũ Khí (Tier S+)", badge: `${DATA.meta.counts.tierTotal} Món` },
         { id: "artifacts", label: "16 Cổ Vật & 6 Ô Curios", badge: "6 Mũ 3D" },
         { id: "eyes", label: "16 Mắt Ender 3D", badge: "12/16 Mở" },
         { id: "fishing", label: "Ẩm Thực SOL & Câu Cá", badge: `${DATA.meta.counts.fish} Cá` },
@@ -52,6 +53,9 @@
     calcPlayers: 3,
     weaponTier: "ALL",
     weaponQuery: "",
+    tierRank: "ALL",
+    tierSource: "ALL",
+    tierQuery: "",
     artifactSlot: "ALL",
     fishZone: "ALL",
     questChapter: "ALL",
@@ -172,6 +176,7 @@
             <a href="#guide" data-nav="guide">Lộ Trình Tân Thủ A–Z</a>
             <a href="#bosses" data-nav="bosses">20 Boss 3D &amp; Party Scaling</a>
             <a href="#weapons" data-nav="weapons">24 Thần Binh 3D (24 Kỹ Năng)</a>
+            <a href="#tierlist" data-nav="tierlist">Xếp Hạng 50 Vũ Khí Toàn Server (Tier S+)</a>
             <a href="#artifacts" data-nav="artifacts">16 Cổ Vật &amp; 6 Ô Curios</a>
             <a href="#eyes" data-nav="eyes">16 Mắt Ender 3D (12/16 Mở Cổng)</a>
             <a href="#fishing" data-nav="fishing">40 Món SOL &amp; 16 Cá 2 Chiều</a>
@@ -294,6 +299,8 @@
           <button type="button" data-nav="bosses">🐉 Tra Cứu 20 Boss 3D</button>
           <span>•</span>
           <button type="button" data-nav="weapons">⚔️ 24 Thần Binh &amp; Kỹ Năng</button>
+          <span>•</span>
+          <button type="button" data-nav="tierlist">🏆 Xếp Hạng 50 Vũ Khí (Tier S+)</button>
           <span>•</span>
           <button type="button" data-nav="eyes">👁️ Checklist 16 Mắt Ender</button>
           <span>•</span>
@@ -700,6 +707,90 @@
           })
           .join("")}
       </div>
+
+      ${renderNavboxAndFooter()}`;
+  }
+
+  // ==================== PAGE 4B: SERVER-WIDE WEAPON TIER LIST (50 WEAPONS) ====================
+  function renderTierList() {
+    const q = state.tierQuery.trim().toLowerCase();
+    const list = (DATA.tierList || []).filter((item) => {
+      if (state.tierRank !== "ALL" && item.rank !== state.tierRank) return false;
+      if (state.tierSource !== "ALL" && item.sourceKey !== state.tierSource) return false;
+      if (q && !(item.name.toLowerCase().includes(q) || item.power.toLowerCase().includes(q) || item.source.toLowerCase().includes(q) || item.obtain.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    const ranks = [
+      { key: "S+", title: "🏆 TIER S+ — ĐỈNH CAO TỐI THƯỢNG (END GAME META)", cls: "crimson", desc: "Sát thương/hiệu ứng mạnh nhất toàn server — xuyên giáp, hành quyết, nổ AoE hoặc hồi máu cả đội." },
+      { key: "S", title: "🔥 TIER S — TRỤ CỘT SĂN WORLD BOSS & THE END", cls: "gold", desc: "Cực mạnh ở Late Game, đủ sức solo Boss lớn và chinh phục Stellarity × Nullscape." },
+      { key: "A", title: "⚡ TIER A — CHỦ LỰC MID–LATE GAME (RAID & NETHER)", cls: "burgundy", desc: "Dễ rèn/tìm ở giai đoạn giữa game, cân tốt Raid Boss, Pháo đài Nether & Hầm ngục sâu." },
+      { key: "B", title: "🛡️ TIER B — KHỞI ĐẦU & EARLY–MID GAME", cls: "steel", desc: "Trang bị bước đệm tuyệt vời ngay sau khi lên giáp Kim Cương." },
+    ];
+
+    const srcBadge = (sk) => (sk === "TM" ? "gold" : sk === "STELLARITY" ? "burgundy" : "crimson");
+
+    return `
+      ${breadcrumbs("Xếp Hạng Vũ Khí Toàn Server (Tier S+)")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>🏆 Bảng Xếp Hạng Vũ Khí Toàn Server (50 Món — Tier S+ / S / A / B)</h1>
+          <p class="wiki-subtitle">So sánh tổng thể giữa <strong>24 Thần Binh 3D Trip Monogatari</strong>, <strong>15 Vũ Khí/Khiên Stellarity 6.0.1 (The End)</strong> và <strong>11 Vũ Khí Incendium (The Nether)</strong> đang cùng hoạt động trên server!</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input id="tierSearchInput" class="filter-input" type="search" placeholder="Tìm vũ khí bất kỳ (Sunbreak, Tamaris, Kaleidoscope, Ragnarok, Vết Nứt...)..." value="${esc(state.tierQuery)}" />
+        <div class="tab-pills">
+          ${[
+            ["ALL", `Tất cả (${DATA.tierList.length})`],
+            ["TM", "Trip Monogatari (24)"],
+            ["STELLARITY", "Stellarity 6.0.1 (15)"],
+            ["INCENDIUM", "Incendium (11)"],
+          ]
+            .map(([k, lbl]) => `<button class="tab-btn ${state.tierSource === k ? "active" : ""}" data-tier-src="${k}" type="button">${lbl}</button>`)
+            .join("")}
+        </div>
+        <div class="tab-pills">
+          ${["ALL", "S+", "S", "A", "B"]
+            .map((r) => `<button class="tab-btn ${state.tierRank === r ? "active" : ""}" data-tier-rank="${r}" type="button">${r === "ALL" ? "Mọi Tier" : `Tier ${r}`}</button>`)
+            .join("")}
+        </div>
+      </div>
+
+      ${ranks
+        .map((rk) => {
+          const items = list.filter((x) => x.rank === rk.key);
+          if (!items.length) return "";
+          return `
+            <div class="wiki-section-bar">${rk.title} (${items.length})</div>
+            <p class="sub-id" style="margin:-4px 0 10px;text-align:center">${rk.desc}</p>
+            <div class="grid-2" style="margin-bottom:14px">
+              ${items
+                .map(
+                  (it) => `
+                <div class="card ${it.weaponModalId ? "clickable" : ""}" ${it.weaponModalId ? `data-weapon-modal="${esc(it.weaponModalId)}"` : ""}>
+                  <div class="card-title-row">
+                    ${itemSlot(it.icon, it.name, "lg", it.px)}
+                    <div style="min-width:0;flex:1">
+                      <h3>${esc(it.name)}</h3>
+                      <div class="badge-row">
+                        <span class="badge ${rk.cls}">Tier ${esc(it.rank)}</span>
+                        <span class="badge ${srcBadge(it.sourceKey)}">${esc(it.source)}</span>
+                        <span class="badge">${esc(it.stats)}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lore-box" style="margin-top:6px">${esc(it.power)}</div>
+                  <div class="sub-id" style="margin-top:6px">📍 ${esc(it.obtain)}</div>
+                </div>`
+                )
+                .join("")}
+            </div>`;
+        })
+        .join("")}
+
+      ${!list.length ? '<div class="callout warn">Không có vũ khí nào khớp bộ lọc hiện tại.</div>' : ""}
 
       ${renderNavboxAndFooter()}`;
   }
@@ -1188,8 +1279,10 @@
       </div>
 
       <div class="callout">
-        <h4>⚒️ Cách Sở Hữu &amp; Rèn Tại Bàn Tế</h4>
-        <p style="margin:0;font-size:0.84rem;color:var(--text-muted)">${esc(w.lore)}<br/>Cầm <code>${esc(w.base)}</code> ở <strong>Tay Chính</strong> + <strong>Chiến Lợi Phẩm Boss</strong> ở <strong>Tay Phụ</strong> → <code>/trigger tm_dialog</code> → <strong>Bàn Tế Rèn Vũ Khí Boss 3D</strong>.</p>
+        <h4>⚒️ Cách Sở Hữu &amp; Chế Tạo Trong Datapack</h4>
+        ${w.craftGrid
+          ? `<p style="margin:0 0 10px;font-size:0.84rem;color:var(--text-muted)">${esc(w.lore)}</p>${renderCraftingGui(w.craftGrid, w.icon, w.name, "Chế tạo trực tiếp 100% trên Bàn Chế Tạo (Crafting Table) hoặc săn Boss tương ứng.")}`
+          : `<p style="margin:0;font-size:0.84rem;color:var(--text-muted)">${esc(w.lore)}<br/>Rơi thẳng <strong>25%</strong> khi hạ <strong>${esc(w.bossTitle)}</strong>, hoặc rèn chắc chắn <strong>100%</strong>: cầm <code>${esc(w.base)}</code> ở <strong>Tay Chính</strong> + <strong>Chiến Lợi Phẩm Boss</strong> ở <strong>Tay Phụ</strong> → <code>/trigger tm_dialog</code> → <strong>Bàn Tế Rèn Vũ Khí Boss 3D</strong>.</p>`}
       </div>`;
     detailModal.classList.add("open");
   }
@@ -1282,6 +1375,7 @@
       case "guide": appEl.innerHTML = renderGuide(); break;
       case "bosses": appEl.innerHTML = renderBosses(); break;
       case "weapons": appEl.innerHTML = renderWeapons(); break;
+      case "tierlist": appEl.innerHTML = renderTierList(); break;
       case "artifacts": appEl.innerHTML = renderArtifacts(); break;
       case "eyes": appEl.innerHTML = renderEyes(); break;
       case "fishing": appEl.innerHTML = renderFishing(); break;
@@ -1331,6 +1425,16 @@
         state.weaponQuery = e.target.value;
         renderMain();
         const el = document.getElementById("weaponSearchInput");
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      });
+    }
+
+    const tSearch = document.getElementById("tierSearchInput");
+    if (tSearch) {
+      tSearch.addEventListener("input", (e) => {
+        state.tierQuery = e.target.value;
+        renderMain();
+        const el = document.getElementById("tierSearchInput");
         if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
       });
     }
@@ -1423,6 +1527,10 @@
     if (bTier) { state.bossTier = bTier.getAttribute("data-boss-tier"); renderMain(); return; }
     const wTier = e.target.closest("[data-weapon-tier]");
     if (wTier) { state.weaponTier = wTier.getAttribute("data-weapon-tier"); renderMain(); return; }
+    const tRank = e.target.closest("[data-tier-rank]");
+    if (tRank) { state.tierRank = tRank.getAttribute("data-tier-rank"); renderMain(); return; }
+    const tSrc = e.target.closest("[data-tier-src]");
+    if (tSrc) { state.tierSource = tSrc.getAttribute("data-tier-src"); renderMain(); return; }
     const aSlot = e.target.closest("[data-art-slot]");
     if (aSlot) { state.artifactSlot = aSlot.getAttribute("data-art-slot"); renderMain(); return; }
     const fZone = e.target.closest("[data-fish-zone]");

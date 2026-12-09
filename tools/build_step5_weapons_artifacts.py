@@ -967,7 +967,7 @@ WEAPONS = [
         "flavor": "❝ Ba chị em, ba lời nguyền — chẳng ai đoán được vạc độc hôm nay sẽ rót thứ gì. ❞",
     },
 
-    # --- 4 Bonus 3D Ranged / Shields from Step 2 Curated Pack ---
+    # --- 4 Bonus 3D Ranged / Shields (100% Craftable in Datapack + Rare Boss Drops!) ---
     {
         "id": "freya_celestial_bow",
         "boss_id": None,
@@ -979,8 +979,17 @@ WEAPONS = [
         "dmg": None,
         "spd": None,
         "passive": "freya_starfall",
-        "lore": "Thần Cung 3D tìm thấy trong kho báu Boss & Công trình cấp cao.",
+        "lore": "Chế tạo 3×3 hoặc rơi 20% từ Boss Farseer & Void Worm.",
         "flavor": "❝ Mỗi mũi tên rời dây là một vì sao băng giáng xuống giữa màn đêm. ❞",
+        "craft_recipe": {
+            "pattern": ["AGA", "EBE", "AGA"],
+            "key": {
+                "A": "minecraft:amethyst_shard",
+                "G": "minecraft:gold_ingot",
+                "E": "minecraft:ender_pearl",
+                "B": "minecraft:bow",
+            },
+        },
     },
     {
         "id": "aegir_ocean_trident",
@@ -993,8 +1002,17 @@ WEAPONS = [
         "dmg": 10.5,
         "spd": -2.5,
         "passive": "aegir_stormtide",
-        "lore": "Thánh vật đại dương — rơi hiếm (20%) từ World Boss Hullbreaker.",
+        "lore": "Chế tạo 3×3 hoặc rơi 20% từ World Boss Hullbreaker.",
         "flavor": "❝ Dù cầm trên tay hay phóng đi giữa bão tố, sấm sét đại dương vẫn tuân lệnh Aegir. ❞",
+        "craft_recipe": {
+            "pattern": ["PHP", "DTD", "PHP"],
+            "key": {
+                "P": "minecraft:prismarine_crystals",
+                "H": "minecraft:heart_of_the_sea",
+                "D": "minecraft:diamond",
+                "T": "minecraft:trident",
+            },
+        },
     },
     {
         "id": "medusa_aegis_shield",
@@ -1007,10 +1025,19 @@ WEAPONS = [
         "dmg": None,
         "spd": None,
         "passive": "medusa_petrify_gaze",
-        "lore": "Khiên Cổ Đại — +4 Giáp & +35% Kháng đẩy lùi.",
+        "lore": "Chế tạo 3×3 hoặc rơi 20% từ Blighted Marrow & The Immortal (+4 Giáp, +35% KB).",
         "flavor": "❝ Đừng nhìn thẳng vào mặt khiên khi lưỡi kiếm của ngươi vừa chạm phải nó. ❞",
         "shield_armor": 4.0,
         "shield_kb": 0.35,
+        "craft_recipe": {
+            "pattern": ["OEO", "FSF", "OEO"],
+            "key": {
+                "O": "minecraft:obsidian",
+                "E": "minecraft:emerald",
+                "F": "minecraft:fermented_spider_eye",
+                "S": "minecraft:shield",
+            },
+        },
     },
     {
         "id": "holy_well_aegis",
@@ -1023,10 +1050,19 @@ WEAPONS = [
         "dmg": None,
         "spd": None,
         "passive": "holy_well_radiance",
-        "lore": "Khiên Thánh Điện — +5 Giáp & +4 Máu tối đa (+2 Tim).",
+        "lore": "Chế tạo 3×3 hoặc rơi từ Luxtructosaurus (20%) & Fair Challenger (15%) (+5 Giáp, +2 Tim).",
         "flavor": "❝ Che chở đồng đội trong hiểm nguy, thánh quang sẽ chữa lành mọi vết thương. ❞",
         "shield_armor": 5.0,
         "shield_hp": 4.0,
+        "craft_recipe": {
+            "pattern": ["GNG", "DSD", "GDG"],
+            "key": {
+                "G": "minecraft:gold_block",
+                "N": "minecraft:nether_star",
+                "D": "minecraft:diamond",
+                "S": "minecraft:shield",
+            },
+        },
     },
 ]
 
@@ -1077,7 +1113,7 @@ ARTIFACTS = [
         "color": "#F59E0B",
         "slot": "head",
         "base": "minecraft:diamond_helmet",
-        "model": f"{NS}:hat/boss_helmet",
+        "model": f"{NS}:hat/royal_boss_helm",
         "attrs": [
             {"id": f"{NS}:art_helm_armor", "attribute": "minecraft:armor", "amount": 4.0, "operation": "add_value", "slot": "head"},
             {"id": f"{NS}:art_helm_hp", "attribute": "minecraft:max_health", "amount": 4.0, "operation": "add_value", "slot": "head"},
@@ -1541,6 +1577,35 @@ def main() -> int:
                 ]
             },
         )
+        if w.get("craft_recipe"):
+            cr = w["craft_recipe"]
+            res_comps = dict(components)
+            res_comps["minecraft:lore"] = lore_lines
+            if attr_list:
+                res_comps["minecraft:attribute_modifiers"] = [
+                    {
+                        "type": a["attribute"],
+                        "id": a["id"],
+                        "amount": a["amount"],
+                        "operation": a["operation"],
+                        "slot": a["slot"],
+                    }
+                    for a in attr_list
+                ]
+            write_json(
+                DP / f"data/{NS}/recipe/weapon_{wid}.json",
+                {
+                    "type": "minecraft:crafting_shaped",
+                    "category": "equipment",
+                    "pattern": cr["pattern"],
+                    "key": cr["key"],
+                    "result": {
+                        "id": w["base"],
+                        "count": 1,
+                        "components": res_comps,
+                    },
+                },
+            )
         if w["boss_id"]:
             boss_to_weapon[w["boss_id"]] = w
 

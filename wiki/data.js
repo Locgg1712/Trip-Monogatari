@@ -2,21 +2,674 @@
 window.TM_WIKI_DATA = {
   "meta": {
     "name": "Trip Monogatari",
-    "version": "1.1.0 • Paper 26.3",
+    "version": "1.2.0 • Paper 26.3",
     "repoUrl": "https://github.com/Locgg1712/Trip-Monogatari",
     "counts": {
       "bosses": 20,
       "eyes": 16,
       "weapons": 24,
+      "tierTotal": 50,
       "artifacts": 16,
       "fish": 16,
       "rods": 4,
       "quests": 20,
       "datapacks": 26,
       "solFoods": 40,
-      "recipes": 11
+      "recipes": 15
     }
   },
+  "tierList": [
+    {
+      "id": "astral_void_blade",
+      "name": "Lưỡi Kiếm Vết Nứt Hư Vô",
+      "rank": "S+",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/astral_void_blade.png",
+      "px": false,
+      "stats": "11.5 DMG • 1.8/s",
+      "power": "Xé Toạc Thực Tại: +2.5 Xuyên Giáp & nâng nhẹ 1s. Đòn thứ 3 mở Vết Nứt Hư Vô hút quái 4.5b & chém +5.0 Xuyên Giáp AoE!",
+      "obtain": "Rèn từ Hàm Răng Cự Xà Hư Vô (Void Worm).",
+      "weaponModalId": "astral_void_blade"
+    },
+    {
+      "id": "hemolymph_bloodedge",
+      "name": "Huyết Kiếm Warped Mosco",
+      "rank": "S",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/hemolymph_bloodedge.png",
+      "px": false,
+      "stats": "9.8 DMG • 1.7/s",
+      "power": "Cơn Đói Huyết Tương: Gây Weakness 3s & Hồi Máu Regen II 2s. Đòn thứ 3 hút cạn huyết tương (+4.0 Xuyên Giáp, Hồi Máu Tức Thì & Sức Mạnh I 3s)!",
+      "obtain": "Rèn từ Túi Huyết Thanh Biến Dị (Warped Mosco).",
+      "weaponModalId": "hemolymph_bloodedge"
+    },
+    {
+      "id": "forsaken_sculk_scythe",
+      "name": "Lưỡi Hái Hắc Ám The Forsaken",
+      "rank": "S+",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/forsaken_sculk_scythe.png",
+      "px": false,
+      "stats": "11.2 DMG • 1.6/s",
+      "power": "Tiếng Thét Sóng Âm: +3.0 Phép & Mù Darkness 3s. Hành Quyết mục tiêu <= 16 HP: nổ Sóng Âm +7.0 Xuyên Giáp & ban Hấp Thụ I 6s!",
+      "obtain": "Rèn từ Tinh Chất Hắc Ám Deep Dark (The Forsaken).",
+      "weaponModalId": "forsaken_sculk_scythe"
+    },
+    {
+      "id": "tremor_creation_splitter",
+      "name": "Đại Đao Phản Ứng Hạt Nhân",
+      "rank": "S",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/tremor_creation_splitter.png",
+      "px": false,
+      "stats": "12.2 DMG • 1.2/s",
+      "power": "Tan Chảy Lò Phản Ứng: +2.0 Phép & Độc Phóng Xạ II 4s. Đòn thứ 3 nổ Sóng Nguyên Tử 5b (+5.5 Phép, Độc II & Yếu 4s cả bầy)!",
+      "obtain": "Rèn từ Lõi Phản Ứng Hạt Nhân (Tremorzilla).",
+      "weaponModalId": "tremor_creation_splitter"
+    },
+    {
+      "id": "hullbreaker_abyssal_blade",
+      "name": "Thánh Kiếm Vực Thẳm Hullbreaker",
+      "rank": "S",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/hullbreaker_abyssal_blade.png",
+      "px": false,
+      "stats": "11.0 DMG • 1.8/s",
+      "power": "Áp Suất Vực Thẳm: +2.5 Phép & Slowness II 3s. Đòn thứ 3 tạo Xoáy Nước hút quái 4.5b (+5.0 Phép AoE & Ân Huệ Cá Heo 4s)!",
+      "obtain": "Rèn từ Ngọc Trai Vực Thẳm Đại Dương (Hullbreaker).",
+      "weaponModalId": "hullbreaker_abyssal_blade"
+    },
+    {
+      "id": "lux_sunbreak_greatsword",
+      "name": "Đại Kiếm Nhật Thực Sunbreak",
+      "rank": "S+",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/lux_sunbreak_greatsword.png",
+      "px": false,
+      "stats": "13.0 DMG • 1.5/s",
+      "power": "Đại Họa Thiên Thạch: +2.5 Phép & Thiêu 5s. Đòn thứ 3 nổ Núi Lửa AoE 4.5b (+6.0 Phép, thiêu cả bầy & ban Kháng Lửa 6s)!",
+      "obtain": "Thần Binh Tối Thượng Tier 5 rèn từ Mảnh Kiến Tạo Địa Chấn (Luxtructosaurus).",
+      "weaponModalId": "lux_sunbreak_greatsword"
+    },
+    {
+      "id": "redstone_fuse_hammer",
+      "name": "Chiến Búa Lõi Redstone",
+      "rank": "B",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/redstone_fuse_hammer.png",
+      "px": false,
+      "stats": "9.2 DMG • 1.2/s",
+      "power": "Quá Tải Lõi Lò: +2.0 Phép & tia lửa Redstone. Đòn thứ 3 kích nổ Bãi Mìn Redstone 4b (+4.0 Phép AoE & Slowness II 3s)!",
+      "obtain": "Rèn từ Lõi Lò Redstone Cổ Đại (Redstone Golem).",
+      "weaponModalId": "redstone_fuse_hammer"
+    },
+    {
+      "id": "megaknight_fuse_blade",
+      "name": "Trọng Kiếm Hắc Kỵ Sĩ",
+      "rank": "B",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/megaknight_fuse_blade.png",
+      "px": false,
+      "stats": "8.6 DMG • 1.5/s",
+      "power": "Liên Hoàn Địa Chấn: Slowness II 2s & Mining Fatigue 3s. Đòn thứ 3 đập Địa Chấn 4b (+3.5 Phép AoE & ban Kháng Sát Thương I 2s)!",
+      "obtain": "Rèn từ Huy Hiệu Thiết Giáp (Mega Knight).",
+      "weaponModalId": "megaknight_fuse_blade"
+    },
+    {
+      "id": "shogun_muramasa",
+      "name": "Yêu Đao Muramasa Của Shogun",
+      "rank": "S",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/shogun_muramasa.png",
+      "px": false,
+      "stats": "10.0 DMG • 2.1/s",
+      "power": "Nhất Kích Cư Hợp: +2.0 Xuyên Giáp & Weakness 3s. Đòn thứ 4 chém Huyết Phong Bão Kiếm (+5.5 Xuyên Giáp & Tốc Độ II 3s)!",
+      "obtain": "Rèn từ Ấn Tín Kiếm Thánh (Shogun — Master Samurai).",
+      "weaponModalId": "shogun_muramasa"
+    },
+    {
+      "id": "royal_guard_tyr_shield",
+      "name": "Đại Khiên Hoàng Gia Tyr",
+      "rank": "B",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/royal_guard_tyr_shield.png",
+      "px": false,
+      "stats": "+3.0 Giáp",
+      "power": "Phản Xung Phalanx: Đỡ đòn thành công phóng xung chấn 4b gây 4.0 Phép + Slowness II 3s lên kẻ tấn công & ban Kháng Sát Thương I 2s!",
+      "obtain": "Rèn từ Mảnh Khiên Cận Vệ (Royal Guard) — +3 Giáp & +25% Kháng đẩy lùi.",
+      "weaponModalId": "royal_guard_tyr_shield"
+    },
+    {
+      "id": "immortal_lichblade",
+      "name": "Lichblade Bất Tử Thức Tỉnh",
+      "rank": "B",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/immortal_lichblade.png",
+      "px": false,
+      "stats": "8.8 DMG • 1.7/s",
+      "power": "Lời Nguyền Mộ Cổ: +1.5 Phép & Wither I 4s. Hành Quyết mục tiêu <= 10 HP: hút sinh lực +4.5 Phép & ban Hấp Thụ I 5s!",
+      "obtain": "Rèn từ Trái Tim Mộ Cổ (The Immortal).",
+      "weaponModalId": "immortal_lichblade"
+    },
+    {
+      "id": "blazing_demon_greataxe",
+      "name": "Đại Rìu Ác Quỷ Địa Ngục",
+      "rank": "A",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/blazing_demon_greataxe.png",
+      "px": false,
+      "stats": "10.6 DMG • 1.2/s",
+      "power": "Tân Tinh Lưu Huỳnh: +2.5 Phép & Thiêu 5s. Đòn thứ 3 nổ Tân Tinh Lưu Huỳnh 4b (+4.5 Phép AoE & thiêu cháy toàn bộ mục tiêu gần)!",
+      "obtain": "Rèn từ Sừng Ác Quỷ Pháo Đài Nether (Blazing Devil).",
+      "weaponModalId": "blazing_demon_greataxe"
+    },
+    {
+      "id": "grimgar_demonic_cleaver",
+      "name": "Chiến Phủ Cuồng Nộ Grimgar",
+      "rank": "B",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/grimgar_demonic_cleaver.png",
+      "px": false,
+      "stats": "9.4 DMG • 1.3/s",
+      "power": "Huyết Chiến Cuồng Nộ: +1.5 Phép & Mining Fatigue 3s. Đòn thứ 3 hóa Cuồng Nộ (+3.5 Phép, Sức Mạnh I 4s & Tốc Độ I 4s)!",
+      "obtain": "Rèn từ Nanh Chiến Tướng Hầm Ngục (Grimgar).",
+      "weaponModalId": "grimgar_demonic_cleaver"
+    },
+    {
+      "id": "marrow_plague_longsword",
+      "name": "Trường Kiếm Dịch Bệnh Blighted",
+      "rank": "A",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/marrow_plague_longsword.png",
+      "px": false,
+      "stats": "9.8 DMG • 1.7/s",
+      "power": "Ôn Dịch Lây Lan: Gây kép Wither I + Poison I 4s. Đòn thứ 3 phát tán Bão Ôn Dịch 4.5b (+3.5 Phép & lây Wither + Poison cả bầy)!",
+      "obtain": "Rèn từ Tủy Xương Ôn Dịch (Blighted Marrow).",
+      "weaponModalId": "marrow_plague_longsword"
+    },
+    {
+      "id": "morbex_magi_scythe",
+      "name": "Lưỡi Hái Tử Linh Morbex",
+      "rank": "A",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/morbex_magi_scythe.png",
+      "px": false,
+      "stats": "9.6 DMG • 1.8/s",
+      "power": "Gặt Hái Linh Hồn: +2.0 Phép & Glowing 5s. Hành Quyết mục tiêu <= 14 HP: gặt linh hồn +6.0 Xuyên Giáp, hồi Regen II 3s & Speed I 4s!",
+      "obtain": "Rèn từ Cổ Thư Hắc Ám Tháp Phù Thủy (Morbex).",
+      "weaponModalId": "morbex_magi_scythe"
+    },
+    {
+      "id": "challenger_royal_greatsword",
+      "name": "Đại Kiếm Vương Quyền Sa Ngã",
+      "rank": "B",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/challenger_royal_greatsword.png",
+      "px": false,
+      "stats": "8.6 DMG • 1.6/s",
+      "power": "Phán Quyết Băng Vương: +1.5 Phép & Slowness II 3s. Đòn thứ 3 giáng Phán Quyết Đóng Băng (Slowness IV 2.5s & +3.5 Xuyên Giáp)!",
+      "obtain": "Rèn từ Vương Miện Vị Vua Sa Ngã (Fair Challenger).",
+      "weaponModalId": "challenger_royal_greatsword"
+    },
+    {
+      "id": "magnetron_mjolnir",
+      "name": "Lôi Búa Từ Trường Mjolnir",
+      "rank": "A",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/magnetron_mjolnir.png",
+      "px": false,
+      "stats": "10.4 DMG • 1.4/s",
+      "power": "Từ Trường Lôi Đình: +2.0 Phép & 30% giáng Sét. Đòn thứ 3 hút từ trường 4.5b rồi giáng Sét Lôi Đình (+4.5 Phép AoE)!",
+      "obtain": "Rèn từ Lõi Nam Châm Hầm Mỏ Sâu (Magnetron).",
+      "weaponModalId": "magnetron_mjolnir"
+    },
+    {
+      "id": "farseer_watcher_claymore",
+      "name": "Trọng Kiếm Tiên Tri Farseer",
+      "rank": "A",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/farseer_watcher_claymore.png",
+      "px": false,
+      "stats": "9.6 DMG • 1.7/s",
+      "power": "Thấu Thị Đoạt Hồn: +2.0 Phép, Glowing 6s & Slowness I 2s. Đòn thứ 3 phóng Tia Tâm Linh +4.5 Xuyên Giáp & Nhìn Đêm 8s!",
+      "obtain": "Rèn từ Nhãn Cầu Biên Giới (Farseer).",
+      "weaponModalId": "farseer_watcher_claymore"
+    },
+    {
+      "id": "mimic_vampiric_needle",
+      "name": "Đoản Kiếm Răng Vàng Mimic",
+      "rank": "B",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/mimic_vampiric_needle.png",
+      "px": false,
+      "stats": "7.4 DMG • 2.4/s",
+      "power": "Tham Lam Hút Huyết: Hồi Regen I 2s mỗi đòn. Đòn thứ 4 ngoạm Răng Vàng (+3.0 Xuyên Giáp, Haste I 4s & 15% rơi Hạt Vàng thưởng)!",
+      "obtain": "Rèn từ Chiếc Răng Vàng Kho Báu (Mimic).",
+      "weaponModalId": "mimic_vampiric_needle"
+    },
+    {
+      "id": "witch_coven_loki_staff",
+      "name": "Quyền Trượng Tam Tỷ Phù Thủy",
+      "rank": "B",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/witch_coven_loki_staff.png",
+      "px": false,
+      "stats": "8.2 DMG • 1.9/s",
+      "power": "Vạc Độc Tam Tỷ: Ngẫu nhiên tung lời nguyền 1 trong 3 chị em: Kaidaia (Wither+2 Phép) / Malificaia (Độc II+Yếu) / Sylvanaia (Chậm+Mù+Hồi Máu)!",
+      "obtain": "Rèn từ Bùa Nguyền Tam Tỷ Đầm Lầy (Kaidaia, Malificaia & Sylvanaia).",
+      "weaponModalId": "witch_coven_loki_staff"
+    },
+    {
+      "id": "freya_celestial_bow",
+      "name": "Thần Cung Freya (3D)",
+      "rank": "A",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/freya_celestial_bow.png",
+      "px": false,
+      "stats": "Cung 3D",
+      "power": "Mưa Sao Trời Freya: Mũi tên trúng đích gọi Ánh Sao Freya nổ AoE 3.5b gây +3.5 Phép & đánh dấu Glowing 6s mọi kẻ địch quanh tâm!",
+      "obtain": "Chế tạo 3×3 hoặc rơi 20% từ Boss Farseer & Void Worm.",
+      "weaponModalId": "freya_celestial_bow"
+    },
+    {
+      "id": "aegir_ocean_trident",
+      "name": "Đinh Ba Hải Thần Aegir (3D)",
+      "rank": "S",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/aegir_ocean_trident.png",
+      "px": false,
+      "stats": "10.5 DMG • 1.5/s",
+      "power": "Lôi Triều Hải Thần: Kích hoạt cả khi đánh lẫn ném! +2.5 Phép, Slowness II 3s & 35% gọi Sét Đại Dương (+3.0 Phép + Speed I 3s)!",
+      "obtain": "Chế tạo 3×3 hoặc rơi 20% từ World Boss Hullbreaker.",
+      "weaponModalId": "aegir_ocean_trident"
+    },
+    {
+      "id": "medusa_aegis_shield",
+      "name": "Khiên Hắc Xà Medusa (3D)",
+      "rank": "A",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/medusa_aegis_shield.png",
+      "px": false,
+      "stats": "+4.0 Giáp",
+      "power": "Ánh Nhìn Hóa Đá: Đỡ đòn thành công hóa đá mọi quái áp sát trong 4.5b: Slowness IV 3s, Weakness I 3s, Mining Fatigue II 4s & 3.5 Phép!",
+      "obtain": "Chế tạo 3×3 hoặc rơi 20% từ Blighted Marrow & The Immortal (+4 Giáp, +35% KB).",
+      "weaponModalId": "medusa_aegis_shield"
+    },
+    {
+      "id": "holy_well_aegis",
+      "name": "Thánh Khiên Ánh Sáng (3D)",
+      "rank": "S+",
+      "source": "Trip Monogatari",
+      "sourceKey": "TM",
+      "icon": "assets/weapons/holy_well_aegis.png",
+      "px": false,
+      "stats": "+5.0 Giáp",
+      "power": "Thánh Quang Hồi Sinh: Đỡ đòn thành công bùng hào quang vàng hồi máu (Instant Health I + Regen II 3s) cho bạn & đồng đội 5b, thiêu đốt 5.0 Phép quái xung quanh!",
+      "obtain": "Chế tạo 3×3 hoặc rơi từ Luxtructosaurus (20%) & Fair Challenger (15%) (+5 Giáp, +2 Tim).",
+      "weaponModalId": "holy_well_aegis"
+    },
+    {
+      "id": "st_kaleidoscope",
+      "name": "Kaleidoscope",
+      "rank": "S+",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/kaleidoscope.png",
+      "px": true,
+      "stats": "Rìu Netherite • Bất Hoại",
+      "power": "Tích trữ năng lượng Mặt Trời rồi giải phóng một cú nổ sát thương cực đại!",
+      "obtain": "Bàn Tế Altar of the Accursed (The End)",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_tamaris",
+      "name": "Tamaris",
+      "rank": "S+",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/tamaris.png",
+      "px": true,
+      "stats": "Kiếm Netherite • Hành Quyết",
+      "power": "Ngồi (Sneak) để dịch chuyển & hành quyết tức thì mục tiêu máu thấp gần đó!",
+      "obtain": "Bàn Tế Altar of the Accursed (The End)",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_starless_scythe",
+      "name": "Starless Scythe",
+      "rank": "S+",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/starless_scythe.png",
+      "px": true,
+      "stats": "Lưỡi Hái • Hút Máu AoE",
+      "power": "Quét diện rộng trúng nhiều quái cùng lúc & chuyển hóa sát thương thành hồi máu!",
+      "obtain": "Bàn Tế Altar of the Accursed (The End)",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_prismatic_punch",
+      "name": "Prismatic Punch",
+      "rank": "S+",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/prismatic_punch.png",
+      "px": true,
+      "stats": "Nỏ Lăng Kính • Nổ Chuỗi",
+      "power": "Bắn đạn Lăng Kính nổ liên hoàn nhiều đợt & thiêu đốt Prismatic Inferno!",
+      "obtain": "Hạ Empress of Light / Altar (The End)",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_call_of_the_void",
+      "name": "Call of the Void",
+      "rank": "S",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/call_of_the_void.png",
+      "px": true,
+      "stats": "Cung Hư Không",
+      "power": "Bắn Mũi Tên Hư Vô trừ thẳng máu tối đa kẻ địch & phát nổ vỡ mảnh khi trúng!",
+      "obtain": "Bàn Tế Altar / End City (The End)",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_beginning_end",
+      "name": "The Beginning & The End",
+      "rank": "S",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/the_beginning_and_the_end.png",
+      "px": true,
+      "stats": "Song Kiếm Linh Hồn",
+      "power": "Song kiếm luân chuyển 2 trạng thái Sáng/Tối tăng sát thương & tốc đánh!",
+      "obtain": "Bàn Tế Altar of the Accursed (The End)",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_dragonblade",
+      "name": "Dragonblade",
+      "rank": "S",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/dragonblade.png",
+      "px": true,
+      "stats": "Kiếm Rồng • Bất Hoại",
+      "power": "Khai mở uy lực Hơi Thở Rồng Ender & cộng sát thương chống quái End!",
+      "obtain": "Rơi từ Rồng Ender Rework / Altar",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_starstruck_shield",
+      "name": "Starstruck Shield",
+      "rank": "S",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/starstruck_shield.png",
+      "px": true,
+      "stats": "Khiên Sao Băng",
+      "power": "Mỗi khi đỡ đòn thành công, gọi Mưa Sao Băng rơi thẳng xuống đầu kẻ tấn công!",
+      "obtain": "Kho báu The End / Altar",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_prismember",
+      "name": "Prismember",
+      "rank": "S",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/prismember.png",
+      "px": true,
+      "stats": "Kiếm Lăng Kính",
+      "power": "Thiêu đốt Prismatic Inferno bỏ qua kháng lửa thường trên diện rộng!",
+      "obtain": "Bàn Tế Altar (The End)",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_stellar_striker",
+      "name": "Stellar Striker",
+      "rank": "A",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/stellar_striker.png",
+      "px": true,
+      "stats": "Kiếm Tinh Tú",
+      "power": "Đòn chém triệu hồi tia sáng tinh tú gây sát thương phép bổ sung!",
+      "obtain": "End City & Công trình Stellarity",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_sandstorm_trident",
+      "name": "Sandstorm Trident",
+      "rank": "A",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/sandstorm_trident.png",
+      "px": true,
+      "stats": "Đinh Ba Bão Cát",
+      "power": "Tạo xoáy bão cát đẩy lùi và làm mù quái vật xung quanh điểm phóng!",
+      "obtain": "Quần xã Hoang Mạc The End",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_prismatic_shield",
+      "name": "Prismatic Shield",
+      "rank": "A",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/prismatic_shield.png",
+      "px": true,
+      "stats": "Khiên Lăng Kính",
+      "power": "Phản đòn ánh sáng lăng kính & tăng độ bền chống chịu ở The End!",
+      "obtain": "Bàn Tế Altar (The End)",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_sharanga",
+      "name": "Sharanga",
+      "rank": "A",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/sharanga.png",
+      "px": true,
+      "stats": "Cung Quỷ Ảnh",
+      "power": "Chuyển hóa mũi tên thường thành Tên Bóng Đêm bay siêu nhanh & đốt cháy!",
+      "obtain": "End City / Hầm ngục The End",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_slayer_crossbow",
+      "name": "Slayer Crossbow",
+      "rank": "A",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/slayer_crossbow.png",
+      "px": true,
+      "stats": "Nỏ Thợ Săn",
+      "power": "Nạp nhanh & sát thương chí mạng cực mạnh lên quái trùm The End!",
+      "obtain": "End City & Pháo đài The End",
+      "weaponModalId": null
+    },
+    {
+      "id": "st_spectral_fury",
+      "name": "Spectral Fury",
+      "rank": "B",
+      "source": "Stellarity 6.0.1",
+      "sourceKey": "STELLARITY",
+      "icon": "assets/stellarity/spectral_fury.png",
+      "px": true,
+      "stats": "Cung Ma Ảnh",
+      "power": "Bắn Tên Quang Phổ đánh dấu mục tiêu xuyên tường & tăng sát thương liên tiếp!",
+      "obtain": "Rương End City",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_greatsword",
+      "name": "Greatsword of Sacrifice",
+      "rank": "S",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/netherite_scrap.png",
+      "px": true,
+      "stats": "Trọng Kiếm Netherite",
+      "power": "Trọng kiếm cấm kỵ đánh đổi sinh lực đổi lấy sát thương bùng nổ cực đại!",
+      "obtain": "Forbidden Castle (Incendium Nether)",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_ragnarok",
+      "name": "Ragnarok",
+      "rank": "S",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/stellarity/sharanga.png",
+      "px": true,
+      "stats": "Cung Sấm Sét",
+      "power": "Kéo dây cung càng lâu, mũi tên càng mạnh — gọi sấm sét thiêu rụi chiến trường!",
+      "obtain": "Forbidden Castle / Sanctum (Incendium)",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_firestorm",
+      "name": "Firestorm",
+      "rank": "A",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/fire_charge.png",
+      "px": true,
+      "stats": "Nỏ Bão Lửa • Piercing V",
+      "power": "Bắn loạt tên lửa xuyên thấu 5 mục tiêu kèm Mending & Quick Charge!",
+      "obtain": "Piglin Sanctum / Nether Fortress",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_sentrys_wrath",
+      "name": "Sentry's Wrath",
+      "rank": "A",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/blaze_powder.png",
+      "px": true,
+      "stats": "Nỏ Vệ Binh • Piercing VI",
+      "power": "Nỏ xuyên thấu cấp VI siêu hiếm gây sát thương xuyên hàng phòng ngự!",
+      "obtain": "Sanctum / Forbidden Castle",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_blazing_hatchet",
+      "name": "Blazing Hatchet",
+      "rank": "A",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/blaze_powder.png",
+      "px": true,
+      "stats": "Rìu Kim Cương Lửa",
+      "power": "Chém lửa địa ngục & tăng mạnh sát thương cận chiến trong Nether!",
+      "obtain": "Forbidden Castle / Infernal Dunes",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_chilling_blade",
+      "name": "Chilling Blade",
+      "rank": "A",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/blue_ice.png",
+      "px": true,
+      "stats": "Kiếm Băng Hồn",
+      "power": "Đóng băng linh hồn mục tiêu làm chậm cực mạnh giữa biển lửa Nether!",
+      "obtain": "Quartz Flats / Nether Structures",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_voltaic_trident",
+      "name": "Voltaic Trident",
+      "rank": "A",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/stellarity/sandstorm_trident.png",
+      "px": true,
+      "stats": "Đinh Ba Sét • Loyalty",
+      "power": "Đinh ba phóng sét điện áp cao & tự bay về tay chủ nhân!",
+      "obtain": "Nether Sanctum / Castle",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_scarlet_dagger",
+      "name": "Scarlet Dagger",
+      "rank": "A",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/redstone_block.png",
+      "px": true,
+      "stats": "Đoản Đao Huyết Sắc",
+      "power": "Đoản kiếm Netherite tốc độ cao chuyên áp sát dồn sát thương nhanh!",
+      "obtain": "Forbidden Castle",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_multiplex",
+      "name": "Multiplex Crossbow",
+      "rank": "B",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/gold_ingot.png",
+      "px": true,
+      "stats": "Nỏ Đa Đạn",
+      "power": "Bắn nhiều tia đạn lan rộng thích hợp dọn đàn quái Nether!",
+      "obtain": "Rương Công trình Incendium",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_trailblazer",
+      "name": "Trailblazer",
+      "rank": "B",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/magma_cream.png",
+      "px": true,
+      "stats": "Cung Khai Hỏa",
+      "power": "Bắn mũi tên cường hóa để lại vệt lửa mở đường!",
+      "obtain": "Infernal Dunes / Piglin Village",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_withersbane",
+      "name": "Withersbane",
+      "rank": "B",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/gold_ingot.png",
+      "px": true,
+      "stats": "Kiếm Khắc Tinh Wither",
+      "power": "Unbreaking VIII + Mending — chuyên trị Wither Skeleton & Boss hệ Undead!",
+      "obtain": "Nether Fortress / Pipeline",
+      "weaponModalId": null
+    }
+  ],
   "bosses": [
     {
       "index": 1,
@@ -1730,7 +2383,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Nơi lưỡi kiếm lướt qua, không gian tự xé toạc nuốt chửng mọi giáp trụ. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "hemolymph_bloodedge",
@@ -1755,7 +2409,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Cơn khát huyết tương Nether không bao giờ ngủ yên trên lưỡi đao đỏ thẫm. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "forsaken_sculk_scythe",
@@ -1780,7 +2435,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Trong bóng tối tuyệt đối của Thành Cổ, kẻ yếu ớt chỉ nghe thấy tiếng sóng âm cuối cùng. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "tremor_creation_splitter",
@@ -1805,7 +2461,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Ba nhịp rung chuyển mặt đất — và lò phản ứng nguyên tử sẽ tự tan chảy. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "hullbreaker_abyssal_blade",
@@ -1830,7 +2487,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Không con tàu nào thoát khỏi vòng xoáy áp suất của cự thú đáy biển sâu. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "lux_sunbreak_greatsword",
@@ -1855,7 +2513,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Ngọn lửa đã xóa sổ kỷ nguyên cổ đại nay bùng cháy dưới lòng bàn tay bạn. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "redstone_fuse_hammer",
@@ -1880,7 +2539,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Mỗi cú đập tích nhiệt lõi lò cho tới khoảnh khắc bãi mìn bùng nổ. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "megaknight_fuse_blade",
@@ -1905,7 +2565,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Nặng như núi đá, giáng xuống như sấm rền nghiền nát cả đội hình. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "shogun_muramasa",
@@ -1930,7 +2591,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Bốn đường kiếm trong chớp mắt — gió máu nổi lên khi vỏ đao còn chưa khép. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "royal_guard_tyr_shield",
@@ -1955,7 +2617,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Tường khiên Phalanx bất bại — kẻ nào dám đánh vào sẽ tự lãnh sóng phản xung. ❞",
       "shieldArmor": 3.0,
       "shieldKb": 0.25,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "immortal_lichblade",
@@ -1980,7 +2643,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Cái chết không phải kết thúc — nó chỉ là bữa tiệc cho thanh kiếm bất tử. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "blazing_demon_greataxe",
@@ -2005,7 +2669,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Được tôi luyện giữa biển lưu huỳnh — thiêu rụi mọi sinh linh cản bước. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "grimgar_demonic_cleaver",
@@ -2030,7 +2695,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Càng vung rìu càng điên cuồng — dòng máu chiến tướng sục sôi không ngừng. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "marrow_plague_longsword",
@@ -2055,7 +2721,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Một vết cắt nhỏ đủ làm cả đạo quân ngã gục trong cơn bão dịch bệnh. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "morbex_magi_scythe",
@@ -2080,7 +2747,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Kẻ gieo kinh hoàng không bao giờ bỏ sót một linh hồn hấp hối nào. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "challenger_royal_greatsword",
@@ -2105,7 +2773,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Lời thề danh dự của vị vua băng giá — phán quyết lạnh thấu xương tủy. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "magnetron_mjolnir",
@@ -2130,7 +2799,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Kéo trọn kẻ thù vào tâm bão từ trường trước khi giáng búa lôi đình. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "farseer_watcher_claymore",
@@ -2155,7 +2825,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Nhìn thấy trước tương lai một giây là đủ để chém xuyên mọi lớp phòng ngự. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "mimic_vampiric_needle",
@@ -2180,7 +2851,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Lòng tham hóa thành tốc độ — vừa hút sinh lực vừa nhả vàng giữa chiến trận. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "witch_coven_loki_staff",
@@ -2205,7 +2877,8 @@ window.TM_WIKI_DATA = {
       "flavor": "❝ Ba chị em, ba lời nguyền — chẳng ai đoán được vạc độc hôm nay sẽ rót thứ gì. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": null
     },
     {
       "id": "freya_celestial_bow",
@@ -2226,11 +2899,76 @@ window.TM_WIKI_DATA = {
       "passiveName": "Mưa Sao Trời Freya",
       "passiveDesc": "Mũi tên trúng đích gọi Ánh Sao Freya nổ AoE 3.5b gây +3.5 Phép & đánh dấu Glowing 6s mọi kẻ địch quanh tâm!",
       "passiveColor": "#38BDF8",
-      "lore": "Thần Cung 3D tìm thấy trong kho báu Boss & Công trình cấp cao.",
+      "lore": "Chế tạo 3×3 hoặc rơi 20% từ Boss Farseer & Void Worm.",
       "flavor": "❝ Mỗi mũi tên rời dây là một vì sao băng giáng xuống giữa màn đêm. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": [
+        {
+          "id": "minecraft:amethyst_shard",
+          "name": "Mảnh Thạch Anh Tím",
+          "icon": "assets/mc/amethyst_shard.png",
+          "color": "#c084fc",
+          "short": "MT"
+        },
+        {
+          "id": "minecraft:gold_ingot",
+          "name": "Thỏi Vàng",
+          "icon": "assets/mc/gold_ingot.png",
+          "color": "#facc15",
+          "short": "TV"
+        },
+        {
+          "id": "minecraft:amethyst_shard",
+          "name": "Mảnh Thạch Anh Tím",
+          "icon": "assets/mc/amethyst_shard.png",
+          "color": "#c084fc",
+          "short": "MT"
+        },
+        {
+          "id": "minecraft:ender_pearl",
+          "name": "Ngọc Ender",
+          "icon": "assets/mc/ender_pearl.png",
+          "color": "#10b981",
+          "short": "NE"
+        },
+        {
+          "id": "minecraft:bow",
+          "name": "Cung (Bow)",
+          "icon": "assets/stellarity/sharanga.png",
+          "color": "#d4b06a",
+          "short": "C("
+        },
+        {
+          "id": "minecraft:ender_pearl",
+          "name": "Ngọc Ender",
+          "icon": "assets/mc/ender_pearl.png",
+          "color": "#10b981",
+          "short": "NE"
+        },
+        {
+          "id": "minecraft:amethyst_shard",
+          "name": "Mảnh Thạch Anh Tím",
+          "icon": "assets/mc/amethyst_shard.png",
+          "color": "#c084fc",
+          "short": "MT"
+        },
+        {
+          "id": "minecraft:gold_ingot",
+          "name": "Thỏi Vàng",
+          "icon": "assets/mc/gold_ingot.png",
+          "color": "#facc15",
+          "short": "TV"
+        },
+        {
+          "id": "minecraft:amethyst_shard",
+          "name": "Mảnh Thạch Anh Tím",
+          "icon": "assets/mc/amethyst_shard.png",
+          "color": "#c084fc",
+          "short": "MT"
+        }
+      ]
     },
     {
       "id": "aegir_ocean_trident",
@@ -2251,11 +2989,76 @@ window.TM_WIKI_DATA = {
       "passiveName": "Lôi Triều Hải Thần",
       "passiveDesc": "Kích hoạt cả khi đánh lẫn ném! +2.5 Phép, Slowness II 3s & 35% gọi Sét Đại Dương (+3.0 Phép + Speed I 3s)!",
       "passiveColor": "#0EA5E9",
-      "lore": "Thánh vật đại dương — rơi hiếm (20%) từ World Boss Hullbreaker.",
+      "lore": "Chế tạo 3×3 hoặc rơi 20% từ World Boss Hullbreaker.",
       "flavor": "❝ Dù cầm trên tay hay phóng đi giữa bão tố, sấm sét đại dương vẫn tuân lệnh Aegir. ❞",
       "shieldArmor": null,
       "shieldKb": null,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": [
+        {
+          "id": "minecraft:prismarine_crystals",
+          "name": "Tinh Thể Prismarine",
+          "icon": "assets/mc/prismarine_crystals.png",
+          "color": "#2dd4bf",
+          "short": "TT"
+        },
+        {
+          "id": "minecraft:heart_of_the_sea",
+          "name": "Trái Tim Đại Dương",
+          "icon": "assets/icons/eyes/guardian_eye.png",
+          "color": "#06b6d4",
+          "short": "TT"
+        },
+        {
+          "id": "minecraft:prismarine_crystals",
+          "name": "Tinh Thể Prismarine",
+          "icon": "assets/mc/prismarine_crystals.png",
+          "color": "#2dd4bf",
+          "short": "TT"
+        },
+        {
+          "id": "minecraft:diamond",
+          "name": "Kim Cương",
+          "icon": "assets/mc/diamond.png",
+          "color": "#38bdf8",
+          "short": "KC"
+        },
+        {
+          "id": "minecraft:trident",
+          "name": "Đinh Ba (Trident)",
+          "icon": "assets/stellarity/sandstorm_trident.png",
+          "color": "#38bdf8",
+          "short": "ĐB"
+        },
+        {
+          "id": "minecraft:diamond",
+          "name": "Kim Cương",
+          "icon": "assets/mc/diamond.png",
+          "color": "#38bdf8",
+          "short": "KC"
+        },
+        {
+          "id": "minecraft:prismarine_crystals",
+          "name": "Tinh Thể Prismarine",
+          "icon": "assets/mc/prismarine_crystals.png",
+          "color": "#2dd4bf",
+          "short": "TT"
+        },
+        {
+          "id": "minecraft:heart_of_the_sea",
+          "name": "Trái Tim Đại Dương",
+          "icon": "assets/icons/eyes/guardian_eye.png",
+          "color": "#06b6d4",
+          "short": "TT"
+        },
+        {
+          "id": "minecraft:prismarine_crystals",
+          "name": "Tinh Thể Prismarine",
+          "icon": "assets/mc/prismarine_crystals.png",
+          "color": "#2dd4bf",
+          "short": "TT"
+        }
+      ]
     },
     {
       "id": "medusa_aegis_shield",
@@ -2276,11 +3079,76 @@ window.TM_WIKI_DATA = {
       "passiveName": "Ánh Nhìn Hóa Đá",
       "passiveDesc": "Đỡ đòn thành công hóa đá mọi quái áp sát trong 4.5b: Slowness IV 3s, Weakness I 3s, Mining Fatigue II 4s & 3.5 Phép!",
       "passiveColor": "#22C55E",
-      "lore": "Khiên Cổ Đại — +4 Giáp & +35% Kháng đẩy lùi.",
+      "lore": "Chế tạo 3×3 hoặc rơi 20% từ Blighted Marrow & The Immortal (+4 Giáp, +35% KB).",
       "flavor": "❝ Đừng nhìn thẳng vào mặt khiên khi lưỡi kiếm của ngươi vừa chạm phải nó. ❞",
       "shieldArmor": 4.0,
       "shieldKb": 0.35,
-      "shieldHp": null
+      "shieldHp": null,
+      "craftGrid": [
+        {
+          "id": "minecraft:obsidian",
+          "name": "Hắc Diện Thạch",
+          "icon": "assets/mc/obsidian.png",
+          "color": "#818cf8",
+          "short": "HD"
+        },
+        {
+          "id": "minecraft:emerald",
+          "name": "Ngọc Lục Bảo",
+          "icon": "assets/mc/emerald.png",
+          "color": "#22c55e",
+          "short": "NL"
+        },
+        {
+          "id": "minecraft:obsidian",
+          "name": "Hắc Diện Thạch",
+          "icon": "assets/mc/obsidian.png",
+          "color": "#818cf8",
+          "short": "HD"
+        },
+        {
+          "id": "minecraft:fermented_spider_eye",
+          "name": "Mắt Nhện Lên Men",
+          "icon": "assets/mc/fermented_spider_eye.png",
+          "color": "#a855f7",
+          "short": "MN"
+        },
+        {
+          "id": "minecraft:shield",
+          "name": "Khiên (Shield)",
+          "icon": "assets/mc/shield.png",
+          "color": "#cbd5e1",
+          "short": "K("
+        },
+        {
+          "id": "minecraft:fermented_spider_eye",
+          "name": "Mắt Nhện Lên Men",
+          "icon": "assets/mc/fermented_spider_eye.png",
+          "color": "#a855f7",
+          "short": "MN"
+        },
+        {
+          "id": "minecraft:obsidian",
+          "name": "Hắc Diện Thạch",
+          "icon": "assets/mc/obsidian.png",
+          "color": "#818cf8",
+          "short": "HD"
+        },
+        {
+          "id": "minecraft:emerald",
+          "name": "Ngọc Lục Bảo",
+          "icon": "assets/mc/emerald.png",
+          "color": "#22c55e",
+          "short": "NL"
+        },
+        {
+          "id": "minecraft:obsidian",
+          "name": "Hắc Diện Thạch",
+          "icon": "assets/mc/obsidian.png",
+          "color": "#818cf8",
+          "short": "HD"
+        }
+      ]
     },
     {
       "id": "holy_well_aegis",
@@ -2301,11 +3169,76 @@ window.TM_WIKI_DATA = {
       "passiveName": "Thánh Quang Hồi Sinh",
       "passiveDesc": "Đỡ đòn thành công bùng hào quang vàng hồi máu (Instant Health I + Regen II 3s) cho bạn & đồng đội 5b, thiêu đốt 5.0 Phép quái xung quanh!",
       "passiveColor": "#FDE047",
-      "lore": "Khiên Thánh Điện — +5 Giáp & +4 Máu tối đa (+2 Tim).",
+      "lore": "Chế tạo 3×3 hoặc rơi từ Luxtructosaurus (20%) & Fair Challenger (15%) (+5 Giáp, +2 Tim).",
       "flavor": "❝ Che chở đồng đội trong hiểm nguy, thánh quang sẽ chữa lành mọi vết thương. ❞",
       "shieldArmor": 5.0,
       "shieldKb": null,
-      "shieldHp": 4.0
+      "shieldHp": 4.0,
+      "craftGrid": [
+        {
+          "id": "minecraft:gold_block",
+          "name": "Khối Vàng",
+          "icon": "assets/mc/gold_ingot.png",
+          "color": "#facc15",
+          "short": "KV"
+        },
+        {
+          "id": "minecraft:nether_star",
+          "name": "Sao Địa Ngục",
+          "icon": "assets/mc/glowstone_dust.png",
+          "color": "#fde047",
+          "short": "SĐ"
+        },
+        {
+          "id": "minecraft:gold_block",
+          "name": "Khối Vàng",
+          "icon": "assets/mc/gold_ingot.png",
+          "color": "#facc15",
+          "short": "KV"
+        },
+        {
+          "id": "minecraft:diamond",
+          "name": "Kim Cương",
+          "icon": "assets/mc/diamond.png",
+          "color": "#38bdf8",
+          "short": "KC"
+        },
+        {
+          "id": "minecraft:shield",
+          "name": "Khiên (Shield)",
+          "icon": "assets/mc/shield.png",
+          "color": "#cbd5e1",
+          "short": "K("
+        },
+        {
+          "id": "minecraft:diamond",
+          "name": "Kim Cương",
+          "icon": "assets/mc/diamond.png",
+          "color": "#38bdf8",
+          "short": "KC"
+        },
+        {
+          "id": "minecraft:gold_block",
+          "name": "Khối Vàng",
+          "icon": "assets/mc/gold_ingot.png",
+          "color": "#facc15",
+          "short": "KV"
+        },
+        {
+          "id": "minecraft:diamond",
+          "name": "Kim Cương",
+          "icon": "assets/mc/diamond.png",
+          "color": "#38bdf8",
+          "short": "KC"
+        },
+        {
+          "id": "minecraft:gold_block",
+          "name": "Khối Vàng",
+          "icon": "assets/mc/gold_ingot.png",
+          "color": "#facc15",
+          "short": "KV"
+        }
+      ]
     }
   ],
   "artifacts": [

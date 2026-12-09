@@ -1,0 +1,64 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AGA",
+    "EBE",
+    "AGA"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "G": "minecraft:gold_ingot",
+    "E": "minecraft:ender_pearl",
+    "B": "minecraft:bow"
+  },
+  "result": {
+    "id": "minecraft:bow",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Thần Cung Freya (3D)",
+        "color": "#38BDF8",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:ranged/freya_bow",
+      "minecraft:rarity": "rare",
+      "minecraft:unbreakable": {},
+      "minecraft:tooltip_display": {
+        "hidden_components": [
+          "minecraft:unbreakable"
+        ]
+      },
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "weapon_freya_celestial_bow",
+        "trip_monogatari:is_boss_weapon": true,
+        "trip_monogatari:tier": 3
+      },
+      "minecraft:enchantments": {
+        "trip_monogatari:_technical/freya_starfall": 1
+      },
+      "minecraft:lore": [
+        {
+          "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "Chế tạo 3×3 hoặc rơi 20% từ Boss Farseer & Void Worm.",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "✦ [Bắn Tên Trúng Đích] Mưa Sao Trời Freya: Mũi tên trúng đích gọi Ánh Sao Freya nổ AoE 3.5b gây +3.5 Phép & đánh dấu Glowing 6s mọi kẻ địch quanh tâm!",
+          "color": "#38BDF8",
+          "italic": false
+        },
+        {
+          "text": "❝ Mỗi mũi tên rời dây là một vì sao băng giáng xuống giữa màn đêm. ❞",
+          "color": "#AAAAAA",
+          "italic": true
+        }
+      ]
+    }
+  }
+}

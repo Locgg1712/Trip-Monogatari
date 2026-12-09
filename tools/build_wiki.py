@@ -52,6 +52,12 @@ MC_ITEM_ICONS: dict[str, tuple[str, str | None, str]] = {
     "minecraft:netherite_ingot": ("Thỏi Netherite", "assets/mc/netherite_scrap.png", "#94a3b8"),
     "minecraft:amethyst_shard": ("Mảnh Thạch Anh Tím", "assets/mc/amethyst_shard.png", "#c084fc"),
     "minecraft:fermented_spider_eye": ("Mắt Nhện Lên Men", "assets/mc/fermented_spider_eye.png", "#a855f7"),
+    "minecraft:bow": ("Cung (Bow)", "assets/stellarity/sharanga.png", "#d4b06a"),
+    "minecraft:trident": ("Đinh Ba (Trident)", "assets/stellarity/sandstorm_trident.png", "#38bdf8"),
+    "minecraft:shield": ("Khiên (Shield)", "assets/mc/shield.png", "#cbd5e1"),
+    "minecraft:obsidian": ("Hắc Diện Thạch", "assets/mc/obsidian.png", "#818cf8"),
+    "minecraft:gold_ingot": ("Thỏi Vàng", "assets/mc/gold_ingot.png", "#facc15"),
+    "minecraft:gold_block": ("Khối Vàng", "assets/mc/gold_ingot.png", "#facc15"),
 }
 
 
@@ -253,6 +259,7 @@ def main() -> int:
                 "shieldArmor": w.get("shield_armor"),
                 "shieldKb": w.get("shield_kb"),
                 "shieldHp": w.get("shield_hp"),
+                "craftGrid": build_grid(w["craft_recipe"]["pattern"], w["craft_recipe"]["key"]) if w.get("craft_recipe") else None,
             }
         )
 
@@ -375,24 +382,118 @@ def main() -> int:
                 }
             )
 
+    # 10. Unified Server-Wide Weapon Tier List (50 Weapons: Trip Monogatari 24 + Stellarity 15 + Incendium 11)
+    tier_map_tm = {
+        "lux_sunbreak_greatsword": "S+",
+        "astral_void_blade": "S+",
+        "forsaken_sculk_scythe": "S+",
+        "hullbreaker_abyssal_blade": "S",
+        "tremor_creation_splitter": "S",
+        "holy_well_aegis": "S+",
+        "shogun_muramasa": "S",
+        "hemolymph_bloodedge": "S",
+        "aegir_ocean_trident": "S",
+        "magnetron_mjolnir": "A",
+        "blazing_demon_greataxe": "A",
+        "marrow_plague_longsword": "A",
+        "morbex_magi_scythe": "A",
+        "farseer_watcher_claymore": "A",
+        "freya_celestial_bow": "A",
+        "medusa_aegis_shield": "A",
+        "redstone_fuse_hammer": "B",
+        "megaknight_fuse_blade": "B",
+        "grimgar_demonic_cleaver": "B",
+        "immortal_lichblade": "B",
+        "challenger_royal_greatsword": "B",
+        "witch_coven_loki_staff": "B",
+        "royal_guard_tyr_shield": "B",
+        "mimic_vampiric_needle": "B",
+    }
+    tier_list = []
+    for w in weapons_data:
+        tier_list.append(
+            {
+                "id": w["id"],
+                "name": w["name"],
+                "rank": tier_map_tm.get(w["id"], "B"),
+                "source": "Trip Monogatari",
+                "sourceKey": "TM",
+                "icon": w["icon"],
+                "px": False,
+                "stats": f"{w['dmg']} DMG • {w['atkPerSec']}/s" if w["dmg"] is not None else (f"+{w['shieldArmor']} Giáp" if w["shieldArmor"] else "Cung 3D"),
+                "power": f"{w['passiveName']}: {w['passiveDesc']}",
+                "obtain": w["lore"],
+                "weaponModalId": w["id"],
+            }
+        )
+
+    external_tier_weapons = [
+        # --- Stellarity 6.0.1 (15 Signature Weapons & Shields) ---
+        ("st_kaleidoscope", "Kaleidoscope", "S+", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/kaleidoscope.png", "Rìu Netherite • Bất Hoại", "Tích trữ năng lượng Mặt Trời rồi giải phóng một cú nổ sát thương cực đại!", "Bàn Tế Altar of the Accursed (The End)"),
+        ("st_tamaris", "Tamaris", "S+", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/tamaris.png", "Kiếm Netherite • Hành Quyết", "Ngồi (Sneak) để dịch chuyển & hành quyết tức thì mục tiêu máu thấp gần đó!", "Bàn Tế Altar of the Accursed (The End)"),
+        ("st_starless_scythe", "Starless Scythe", "S+", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/starless_scythe.png", "Lưỡi Hái • Hút Máu AoE", "Quét diện rộng trúng nhiều quái cùng lúc & chuyển hóa sát thương thành hồi máu!", "Bàn Tế Altar of the Accursed (The End)"),
+        ("st_prismatic_punch", "Prismatic Punch", "S+", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/prismatic_punch.png", "Nỏ Lăng Kính • Nổ Chuỗi", "Bắn đạn Lăng Kính nổ liên hoàn nhiều đợt & thiêu đốt Prismatic Inferno!", "Hạ Empress of Light / Altar (The End)"),
+        ("st_call_of_the_void", "Call of the Void", "S", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/call_of_the_void.png", "Cung Hư Không", "Bắn Mũi Tên Hư Vô trừ thẳng máu tối đa kẻ địch & phát nổ vỡ mảnh khi trúng!", "Bàn Tế Altar / End City (The End)"),
+        ("st_beginning_end", "The Beginning & The End", "S", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/the_beginning_and_the_end.png", "Song Kiếm Linh Hồn", "Song kiếm luân chuyển 2 trạng thái Sáng/Tối tăng sát thương & tốc đánh!", "Bàn Tế Altar of the Accursed (The End)"),
+        ("st_dragonblade", "Dragonblade", "S", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/dragonblade.png", "Kiếm Rồng • Bất Hoại", "Khai mở uy lực Hơi Thở Rồng Ender & cộng sát thương chống quái End!", "Rơi từ Rồng Ender Rework / Altar"),
+        ("st_starstruck_shield", "Starstruck Shield", "S", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/starstruck_shield.png", "Khiên Sao Băng", "Mỗi khi đỡ đòn thành công, gọi Mưa Sao Băng rơi thẳng xuống đầu kẻ tấn công!", "Kho báu The End / Altar"),
+        ("st_prismember", "Prismember", "S", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/prismember.png", "Kiếm Lăng Kính", "Thiêu đốt Prismatic Inferno bỏ qua kháng lửa thường trên diện rộng!", "Bàn Tế Altar (The End)"),
+        ("st_stellar_striker", "Stellar Striker", "A", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/stellar_striker.png", "Kiếm Tinh Tú", "Đòn chém triệu hồi tia sáng tinh tú gây sát thương phép bổ sung!", "End City & Công trình Stellarity"),
+        ("st_sandstorm_trident", "Sandstorm Trident", "A", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/sandstorm_trident.png", "Đinh Ba Bão Cát", "Tạo xoáy bão cát đẩy lùi và làm mù quái vật xung quanh điểm phóng!", "Quần xã Hoang Mạc The End"),
+        ("st_prismatic_shield", "Prismatic Shield", "A", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/prismatic_shield.png", "Khiên Lăng Kính", "Phản đòn ánh sáng lăng kính & tăng độ bền chống chịu ở The End!", "Bàn Tế Altar (The End)"),
+        ("st_sharanga", "Sharanga", "A", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/sharanga.png", "Cung Quỷ Ảnh", "Chuyển hóa mũi tên thường thành Tên Bóng Đêm bay siêu nhanh & đốt cháy!", "End City / Hầm ngục The End"),
+        ("st_slayer_crossbow", "Slayer Crossbow", "A", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/slayer_crossbow.png", "Nỏ Thợ Săn", "Nạp nhanh & sát thương chí mạng cực mạnh lên quái trùm The End!", "End City & Pháo đài The End"),
+        ("st_spectral_fury", "Spectral Fury", "B", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/spectral_fury.png", "Cung Ma Ảnh", "Bắn Tên Quang Phổ đánh dấu mục tiêu xuyên tường & tăng sát thương liên tiếp!", "Rương End City"),
+        # --- Incendium (11 Nether Artifact Weapons) ---
+        ("inc_greatsword", "Greatsword of Sacrifice", "S", "Incendium (Nether)", "INCENDIUM", "assets/mc/netherite_scrap.png", "Trọng Kiếm Netherite", "Trọng kiếm cấm kỵ đánh đổi sinh lực đổi lấy sát thương bùng nổ cực đại!", "Forbidden Castle (Incendium Nether)"),
+        ("inc_ragnarok", "Ragnarok", "S", "Incendium (Nether)", "INCENDIUM", "assets/stellarity/sharanga.png", "Cung Sấm Sét", "Kéo dây cung càng lâu, mũi tên càng mạnh — gọi sấm sét thiêu rụi chiến trường!", "Forbidden Castle / Sanctum (Incendium)"),
+        ("inc_firestorm", "Firestorm", "A", "Incendium (Nether)", "INCENDIUM", "assets/mc/fire_charge.png", "Nỏ Bão Lửa • Piercing V", "Bắn loạt tên lửa xuyên thấu 5 mục tiêu kèm Mending & Quick Charge!", "Piglin Sanctum / Nether Fortress"),
+        ("inc_sentrys_wrath", "Sentry's Wrath", "A", "Incendium (Nether)", "INCENDIUM", "assets/mc/blaze_powder.png", "Nỏ Vệ Binh • Piercing VI", "Nỏ xuyên thấu cấp VI siêu hiếm gây sát thương xuyên hàng phòng ngự!", "Sanctum / Forbidden Castle"),
+        ("inc_blazing_hatchet", "Blazing Hatchet", "A", "Incendium (Nether)", "INCENDIUM", "assets/mc/blaze_powder.png", "Rìu Kim Cương Lửa", "Chém lửa địa ngục & tăng mạnh sát thương cận chiến trong Nether!", "Forbidden Castle / Infernal Dunes"),
+        ("inc_chilling_blade", "Chilling Blade", "A", "Incendium (Nether)", "INCENDIUM", "assets/mc/blue_ice.png", "Kiếm Băng Hồn", "Đóng băng linh hồn mục tiêu làm chậm cực mạnh giữa biển lửa Nether!", "Quartz Flats / Nether Structures"),
+        ("inc_voltaic_trident", "Voltaic Trident", "A", "Incendium (Nether)", "INCENDIUM", "assets/stellarity/sandstorm_trident.png", "Đinh Ba Sét • Loyalty", "Đinh ba phóng sét điện áp cao & tự bay về tay chủ nhân!", "Nether Sanctum / Castle"),
+        ("inc_scarlet_dagger", "Scarlet Dagger", "A", "Incendium (Nether)", "INCENDIUM", "assets/mc/redstone_block.png", "Đoản Đao Huyết Sắc", "Đoản kiếm Netherite tốc độ cao chuyên áp sát dồn sát thương nhanh!", "Forbidden Castle"),
+        ("inc_multiplex", "Multiplex Crossbow", "B", "Incendium (Nether)", "INCENDIUM", "assets/mc/gold_ingot.png", "Nỏ Đa Đạn", "Bắn nhiều tia đạn lan rộng thích hợp dọn đàn quái Nether!", "Rương Công trình Incendium"),
+        ("inc_trailblazer", "Trailblazer", "B", "Incendium (Nether)", "INCENDIUM", "assets/mc/magma_cream.png", "Cung Khai Hỏa", "Bắn mũi tên cường hóa để lại vệt lửa mở đường!", "Infernal Dunes / Piglin Village"),
+        ("inc_withersbane", "Withersbane", "B", "Incendium (Nether)", "INCENDIUM", "assets/mc/gold_ingot.png", "Kiếm Khắc Tinh Wither", "Unbreaking VIII + Mending — chuyên trị Wither Skeleton & Boss hệ Undead!", "Nether Fortress / Pipeline"),
+    ]
+    for wid, name, rank, src, skey, ico, stats, power, obtain in external_tier_weapons:
+        tier_list.append(
+            {
+                "id": wid,
+                "name": name,
+                "rank": rank,
+                "source": src,
+                "sourceKey": skey,
+                "icon": ico,
+                "px": True,
+                "stats": stats,
+                "power": power,
+                "obtain": obtain,
+                "weaponModalId": None,
+            }
+        )
+
     wiki_data = {
         "meta": {
             "name": "Trip Monogatari",
-            "version": "1.1.0 • Paper 26.3",
+            "version": "1.2.0 • Paper 26.3",
             "repoUrl": "https://github.com/Locgg1712/Trip-Monogatari",
             "counts": {
                 "bosses": len(bosses_data),
                 "eyes": len(eyes_data),
                 "weapons": len(weapons_data),
+                "tierTotal": len(tier_list),
                 "artifacts": len(artifacts_data),
                 "fish": len(fish_data),
                 "rods": len(rods_data),
                 "quests": len(quests_data),
                 "datapacks": len(ext_packs) + 2,
                 "solFoods": len(VANILLA_SOL_FOODS) + len(fish_data),
-                "recipes": 11,
+                "recipes": 15,
             },
         },
+        "tierList": tier_list,
         "bosses": bosses_data,
         "eyes": eyes_data,
         "exoticRecipe": exotic_recipe,

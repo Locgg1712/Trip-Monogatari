@@ -29,7 +29,7 @@
                   "trip_monogatari:is_artifact": true,
                   "trip_monogatari:curio_slot": "head"
                 },
-                "minecraft:item_model": "trip_monogatari:hat/boss_helmet",
+                "minecraft:item_model": "trip_monogatari:hat/royal_boss_helm",
                 "minecraft:equippable": {
                   "slot": "head"
                 }
