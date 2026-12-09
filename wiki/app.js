@@ -574,7 +574,8 @@
         <h4>🏛️ Hệ Thống 20 Boss Gắn Công Trình &amp; 6 Bàn Tế Triệu Hồi (100% Không Cần Dòng Lệnh!)</h4>
         <p style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.68">
           • <strong>14 Boss Tự Xuất Hiện:</strong> Gắn Zero-Tick vào đúng công trình khổng lồ của 24 Datapack (<code>Ancient City</code>, <code>Lone Citadel</code>, <code>Catacomb</code>, <code>Skyhold</code>, <code>Illager Manor</code>, <code>Nether Keep</code>, <code>Đền Thánh Tích</code>...) — mỗi công trình chỉ thức tỉnh <strong>1 Boss canh giữ</strong>, không spawn bừa ngoài đồng!<br/>
-          • <strong>6 World Boss Triệu Hồi:</strong> Mỗi con có <strong>Bàn Tế Triệu Hồi cố định (KHÔNG chế tạo được)</strong> gắn tại Đền / Đấu Trường riêng — bao gồm <strong>Đấu Trường Lò Phản Ứng Tremorzilla 29×29 ngoài trời</strong> (<code>trip_monogatari:tremorzilla_arena</code>)! Chỉ cần chế Vật Phẩm Triệu Hồi 3×3 rồi <strong>ném (<code>Q</code>) lên mặt Bàn Tế</strong> để khai chiến!
+          • <strong>6 World Boss Triệu Hồi:</strong> Mỗi con có <strong>Bàn Tế Triệu Hồi cố định (KHÔNG chế tạo được)</strong> gắn tại Đền / Đấu Trường riêng — bao gồm <strong>Đấu Trường Lò Phản Ứng Tremorzilla 29×29 ngoài trời</strong> (<code>trip_monogatari:tremorzilla_arena</code>)! Người chơi tự phiêu lưu tìm Đền (kết hợp rương Quán Rượu / Dân Làng Vẽ Bản Đồ của <em>Dungeons &amp; Taverns, Katter, Hopo, Vanilla</em>) rồi <strong>ném (<code>Q</code>) Vật Phẩm Triệu Hồi lên mặt Bàn Tế</strong>!<br/>
+          • <strong>📖 Biên Niên Sử 20 Boss (Sổ Tay Lữ Khách):</strong> Tự tặng khi vào game lần đầu (chế lại bằng <code>1 Sách + 1 La Bàn</code>) — ghi gợi ý địa hình &amp; độ sâu đầy bí ẩn (những công trình ngầm có gợi ý <em>"có lẽ nó ở khá sâu..."</em>)!
         </p>
       </div>
 

@@ -1,0 +1,11 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "joined": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:guide/give_starter_book"
+  }
+}

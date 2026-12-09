@@ -1,0 +1,460 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:compass"
+  ],
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Biên Niên Sử 20 Boss (Sổ Tay Lữ Khách)",
+        "color": "#F59E0B",
+        "bold": true
+      },
+      "minecraft:rarity": "rare",
+      "minecraft:enchantment_glint_override": true,
+      "minecraft:damage_resistant": {
+        "types": "#minecraft:is_fire"
+      },
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "boss_guide_book"
+      },
+      "minecraft:written_book_content": {
+        "title": {
+          "raw": "Biên Niên Sử 20 Boss"
+        },
+        "author": "Lữ Khách Cổ",
+        "pages": [
+          [
+            {
+              "text": "━━━━━━━━━━━━━━\n",
+              "color": "dark_red"
+            },
+            {
+              "text": " BIÊN NIÊN SỬ\n",
+              "color": "gold",
+              "bold": true
+            },
+            {
+              "text": "   20 BOSS 3D\n",
+              "color": "dark_red",
+              "bold": true
+            },
+            {
+              "text": "━━━━━━━━━━━━━━\n\n",
+              "color": "dark_red"
+            },
+            {
+              "text": "Ghi chép của Lữ Khách Cổ\n",
+              "color": "dark_gray",
+              "italic": true
+            },
+            {
+              "text": "\nThế giới này có ",
+              "color": "black"
+            },
+            {
+              "text": "14 Thủ Hộ Công Trình",
+              "color": "dark_blue",
+              "bold": true
+            },
+            {
+              "text": " tự thức tỉnh khi bạn đặt chân tới, và ",
+              "color": "black"
+            },
+            {
+              "text": "6 Thần Thú",
+              "color": "dark_purple",
+              "bold": true
+            },
+            {
+              "text": " chỉ đáp lời tại Bàn Tế riêng của chúng.\n\n",
+              "color": "black"
+            },
+            {
+              "text": "Mẹo: Nhấn [L] để theo dõi 4 Tab Thành Tựu!",
+              "color": "dark_green",
+              "italic": true
+            }
+          ],
+          [
+            {
+              "text": "✦ THỦ HỘ MẶT ĐẤT I\n",
+              "color": "dark_blue",
+              "bold": true
+            },
+            {
+              "text": "━━━━━━━━━━━━━━\n",
+              "color": "gray"
+            },
+            {
+              "text": "1. Mimic (Tier 1)\n",
+              "color": "gold",
+              "bold": true
+            },
+            {
+              "text": "Ẩn mình trong Đền Rừng, Di Tích Sa Mạc & hầm ngục cũ... coi chừng những chiếc rương im ắng.\n\n",
+              "color": "black"
+            },
+            {
+              "text": "2. Royal Guard (Tier 2)\n",
+              "color": "gold",
+              "bold": true
+            },
+            {
+              "text": "Tuần tra nơi Dinh Thự Illager bề thế, Woodland Mansion & Doanh Trại.\n\n",
+              "color": "black"
+            },
+            {
+              "text": "3. Grimgar (Tier 2)\n",
+              "color": "dark_red",
+              "bold": true
+            },
+            {
+              "text": "Thống trị Trại Rừng Đen, Nhà Cây Cướp Bóc & Hang Độc giữa rừng rậm.",
+              "color": "black"
+            }
+          ],
+          [
+            {
+              "text": "✦ THỦ HỘ MẶT ĐẤT II\n",
+              "color": "dark_blue",
+              "bold": true
+            },
+            {
+              "text": "━━━━━━━━━━━━━━\n",
+              "color": "gray"
+            },
+            {
+              "text": "4. Fair Challenger (T2)\n",
+              "color": "dark_aqua",
+              "bold": true
+            },
+            {
+              "text": "Vị Vua Sa Ngã canh giữ Thành Cổ Tuyết & Pháo Đài Băng... đôi khi ngủ trong hầm băng dưới đất.\n\n",
+              "color": "black"
+            },
+            {
+              "text": "5. Mega Knight (Tier 2)\n",
+              "color": "dark_blue",
+              "bold": true
+            },
+            {
+              "text": "Hắc Kỵ Sĩ đóng quân tại Căn Cứ Illager, Lâu Đài Taiga & Pháo Đài trên tầng mây cao.\n\n",
+              "color": "black"
+            },
+            {
+              "text": "6. Morbex (Tier 3)\n",
+              "color": "dark_purple",
+              "bold": true
+            },
+            {
+              "text": "Ngự trên đỉnh Tháp Pháp Sư cao vút & Dinh Thự Xám.",
+              "color": "black"
+            }
+          ],
+          [
+            {
+              "text": "✦ BÓNG TỐI LÒNG ĐẤT I\n",
+              "color": "dark_green",
+              "bold": true
+            },
+            {
+              "text": "━━━━━━━━━━━━━━\n",
+              "color": "gray"
+            },
+            {
+              "text": "7. The Immortal (T2)\n",
+              "color": "dark_green",
+              "bold": true
+            },
+            {
+              "text": "Ngủ yên nơi Hầm Mộ Cổ (Catacomb) & Lăng Mộ âm u — ",
+              "color": "black"
+            },
+            {
+              "text": "có lẽ nó ở khá sâu.\n\n",
+              "color": "dark_gray",
+              "italic": true
+            },
+            {
+              "text": "8. Blighted Marrow (T3)\n",
+              "color": "dark_green",
+              "bold": true
+            },
+            {
+              "text": "Lẩn khuất trong Hầm Mộ Dịch Bệnh & Pháo Đài Stronghold — ",
+              "color": "black"
+            },
+            {
+              "text": "có lẽ nó ở khá sâu.\n\n",
+              "color": "dark_gray",
+              "italic": true
+            },
+            {
+              "text": "9. Magnetron (Tier 3)\n",
+              "color": "dark_aqua",
+              "bold": true
+            },
+            {
+              "text": "Vang vọng từ Hầm Mỏ Đá Sâu & Tiền Đồn Khai Mỏ — ",
+              "color": "black"
+            },
+            {
+              "text": "có lẽ nó ở rất sâu dưới mặt đất.",
+              "color": "dark_gray",
+              "italic": true
+            }
+          ],
+          [
+            {
+              "text": "✦ BÓNG TỐI LÒNG ĐẤT II\n",
+              "color": "dark_green",
+              "bold": true
+            },
+            {
+              "text": "━━━━━━━━━━━━━━\n",
+              "color": "gray"
+            },
+            {
+              "text": "10. Redstone Golem (T2)\n",
+              "color": "dark_red",
+              "bold": true
+            },
+            {
+              "text": "Canh giữ Tháp Kỹ Sư, Đền Chiến Đấu & Phòng Thí Nghiệm Ngầm — ",
+              "color": "black"
+            },
+            {
+              "text": "vài nơi có lẽ ở khá sâu.\n\n",
+              "color": "dark_gray",
+              "italic": true
+            },
+            {
+              "text": "11. The Forsaken (T4)\n",
+              "color": "dark_purple",
+              "bold": true
+            },
+            {
+              "text": "Ác Ma Hắc Ám rình rập nơi Thành Cổ Deep Dark (Ancient City) & Đại Điện Phong Ấn — ",
+              "color": "black"
+            },
+            {
+              "text": "chắc chắn nó nằm rất sâu dưới tầng Deepslate!",
+              "color": "dark_red",
+              "italic": true
+            }
+          ],
+          [
+            {
+              "text": "✦ PHƯƠNG ĐÔNG & DỊ GIỚI\n",
+              "color": "gold",
+              "bold": true
+            },
+            {
+              "text": "━━━━━━━━━━━━━━\n",
+              "color": "gray"
+            },
+            {
+              "text": "12. Shogun (Tier 3)\n",
+              "color": "gold",
+              "bold": true
+            },
+            {
+              "text": "Kiếm Thánh tu luyện tại Đền Thánh Tích Cổ, Tháp Phương Đông & Đền Chiến Đấu đỉnh cao.\n\n",
+              "color": "black"
+            },
+            {
+              "text": "13. Blazing Devil (T3)\n",
+              "color": "dark_red",
+              "bold": true
+            },
+            {
+              "text": "Ngự trị tại Pháo Đài Địa Ngục, Nether Keep & Sanctum rực lửa ở The Nether.\n\n",
+              "color": "black"
+            },
+            {
+              "text": "14. Farseer (Tier 3)\n",
+              "color": "dark_purple",
+              "bold": true
+            },
+            {
+              "text": "Quan sát hư vô từ Hải Đăng The End, Tháp End & Nhà Nguyện Ánh Sáng.",
+              "color": "black"
+            }
+          ],
+          [
+            {
+              "text": "🕯 6 ĐỀN TRIỆU HỒI I\n",
+              "color": "dark_purple",
+              "bold": true
+            },
+            {
+              "text": "━━━━━━━━━━━━━━\n",
+              "color": "gray"
+            },
+            {
+              "text": "Chế Di Vật 3×3 rồi tự tìm Bàn Tế (hoặc dò qua Quán Rượu / Dân Làng Vẽ Bản Đồ), ném (Q) lên bệ:\n\n",
+              "color": "black"
+            },
+            {
+              "text": "• Tam Tỷ Phù Thủy\n",
+              "color": "dark_purple",
+              "bold": true
+            },
+            {
+              "text": "  Đền: Biệt Thự / Vòng Tròn Phù Thủy (Đầm lầy).\n  Dâng: Chén Độc Tam Tỷ.\n\n",
+              "color": "black"
+            },
+            {
+              "text": "• Warped Mosco\n",
+              "color": "dark_aqua",
+              "bold": true
+            },
+            {
+              "text": "  Đền: Tiền Đồn / Tháp Nấm Xanh (The Nether).\n  Dâng: Túi Máu Warped.",
+              "color": "black"
+            }
+          ],
+          [
+            {
+              "text": "🕯 6 ĐỀN TRIỆU HỒI II\n",
+              "color": "dark_purple",
+              "bold": true
+            },
+            {
+              "text": "━━━━━━━━━━━━━━\n",
+              "color": "gray"
+            },
+            {
+              "text": "• Hullbreaker (T4)\n",
+              "color": "dark_blue",
+              "bold": true
+            },
+            {
+              "text": "  Đền: Đền Đinh Ba & Thành Phố Chìm giữa Đại Dương Sâu — ",
+              "color": "black"
+            },
+            {
+              "text": "có lẽ nó nằm khá sâu dưới mặt nước!\n",
+              "color": "dark_gray",
+              "italic": true
+            },
+            {
+              "text": "  Dâng: Ngọc Trai Vực Thẳm.\n\n",
+              "color": "black"
+            },
+            {
+              "text": "• Tremorzilla (T4)\n",
+              "color": "dark_green",
+              "bold": true
+            },
+            {
+              "text": "  Đền: Đấu Trường 4 Tháp Đồng Xanh (29×29) ngoài trời ở Badlands / Núi Đá.\n  Dâng: Lõi Hạt Nhân Sơ Khai.",
+              "color": "black"
+            }
+          ],
+          [
+            {
+              "text": "🕯 6 ĐỀN TRIỆU HỒI III\n",
+              "color": "dark_purple",
+              "bold": true
+            },
+            {
+              "text": "━━━━━━━━━━━━━━\n",
+              "color": "gray"
+            },
+            {
+              "text": "• Void Worm (Tier 4)\n",
+              "color": "dark_purple",
+              "bold": true
+            },
+            {
+              "text": "  Đền: Xương Rồng Hư Vô, Vết Nứt Nullscape & Lâu Đài ở đảo ngoài The End.\n  Dâng: Ấu Trùng Hư Không.\n\n",
+              "color": "black"
+            },
+            {
+              "text": "• Luxtructosaurus (T5)\n",
+              "color": "dark_red",
+              "bold": true
+            },
+            {
+              "text": "  Đền: Bàn Tế Địa Ngục, Lò Nether & Thành Cấm Địa (Incendium Nether).\n  Dâng: Hổ Phách Cổ Đại.",
+              "color": "black"
+            }
+          ],
+          [
+            {
+              "text": "⚒ BÍ MẬT BÀN TẾ RÈN\n",
+              "color": "gold",
+              "bold": true
+            },
+            {
+              "text": "━━━━━━━━━━━━━━\n",
+              "color": "gray"
+            },
+            {
+              "text": "Khi hạ gục bất kỳ Boss nào, một ",
+              "color": "black"
+            },
+            {
+              "text": "Bàn Tế Rèn 3D",
+              "color": "gold",
+              "bold": true
+            },
+            {
+              "text": " phát sáng sẽ hiện ra cùng một ",
+              "color": "black"
+            },
+            {
+              "text": "Sách Ấn Ký Trống",
+              "color": "dark_purple",
+              "bold": true
+            },
+            {
+              "text": ".\n\n",
+              "color": "black"
+            },
+            {
+              "text": "1. Ném (Q) Sách đó lên Bàn Tế Rèn → nhận ",
+              "color": "black"
+            },
+            {
+              "text": "Thần Binh Cổ Thư",
+              "color": "gold",
+              "bold": true
+            },
+            {
+              "text": " (24 công thức).\n\n",
+              "color": "black"
+            },
+            {
+              "text": "2. Ném Vũ Khí Nền + Chiến Lợi Phẩm Boss lên Bàn Tế → rèn 3D & ",
+              "color": "black"
+            },
+            {
+              "text": "giữ nguyên 100% Phù Phép!",
+              "color": "dark_green",
+              "bold": true
+            }
+          ]
+        ]
+      },
+      "minecraft:lore": [
+        {
+          "text": "Ghi chép gợi ý địa điểm & độ sâu của 20 Boss 3D",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "Chế tạo lại bất kỳ lúc nào: 1 Sách + 1 La Bàn",
+          "color": "gray",
+          "italic": true
+        }
+      ]
+    }
+  }
+}

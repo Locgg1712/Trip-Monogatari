@@ -1,0 +1,3 @@
+# Given ONCE on first join (not revoked so it costs 0 ticks forever!)
+loot give @s loot trip_monogatari:item/boss_guide_book
+tellraw @s [{"text":"📖 [SỔ TAY LỮ KHÁCH] ","color":"gold","bold":true},{"text":"Bạn vừa nhận được ","color":"gray"},{"text":"Biên Niên Sử 20 Boss","color":"yellow","bold":true},{"text":" — mở đọc gợi ý nơi ẩn náu của 14 Boss công trình & 6 Đền Triệu Hồi! (Chế lại: Sách + La Bàn)","color":"gray"}]
