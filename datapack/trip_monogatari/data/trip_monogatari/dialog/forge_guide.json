@@ -1,7 +1,7 @@
 {
   "type": "minecraft:multi_action",
   "title": {
-    "text": "Bàn Tế Rèn Vũ Khí Boss 3D",
+    "text": "Bàn Tế Rèn Thần Binh 3D & Thần Binh Cổ Thư",
     "color": "gold",
     "bold": true
   },
@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Cầm Vũ Khí / Khiên nền (Kim Cương cho Boss Tier 1–2, Netherite cho Boss Tier 3–5) ở TAY CHÍNH và Chiến Lợi Phẩm Boss ở TAY PHỤ, sau đó bấm Rèn ngay bên dưới!",
+        "text": "✦ CÁCH RÈN CHUẨN THẾ GIỚI (GIỐNG STELLARITY):\n1. Hạ bất kỳ Boss nào → Bàn Tế Rèn Thần Binh phát sáng tự động hiện ra tại nơi Boss ngã (hoặc chế tạo Lõi Bàn Tế ném lên Smithing Table / Lodestone tại nhà).\n2. Ném (Q) Sách Ấn Ký Trống (rơi từ Boss) hoặc bất kỳ quyển Book nào lên Bàn Tế → nhận Thần Binh Cổ Thư chứa trọn bộ công thức rèn 24 Thần Binh 3D!\n3. Ném (Q) Vũ Khí / Khiên nền + Chiến Lợi Phẩm Boss lên mặt Bàn Tế → Rèn trực tiếp & GIỮ NGUYÊN 100% Phù Phép (Enchantments)!",
         "color": "gray"
       }
     }
@@ -18,7 +18,7 @@
   "actions": [
     {
       "label": {
-        "text": "⚒ RÈN VŨ KHÍ BOSS 3D NGAY (Tay Chính + Tay Phụ)",
+        "text": "⚒ Rèn nhanh dự phòng (Tay Chính + Tay Phụ)",
         "color": "gold"
       },
       "action": {

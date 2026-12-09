@@ -1,0 +1,48 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:amethyst_cluster",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Lõi Bàn Tế Thần Binh",
+                  "color": "#F59E0B",
+                  "bold": true
+                },
+                "minecraft:rarity": "epic",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:max_stack_size": 16,
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "forge_altar_core"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Vật Phẩm Kích Hoạt Bàn Tế Rèn 3D",
+                    "color": "gold",
+                    "italic": false
+                  },
+                  {
+                    "text": "Ném (Q) lên khối Smithing Table, Lodestone hoặc Chiseled Polished Blackstone",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "để dựng Bàn Tế Rèn Thần Binh cố định ngay tại căn cứ!",
+                    "color": "aqua",
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

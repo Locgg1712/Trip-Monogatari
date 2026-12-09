@@ -997,6 +997,9 @@ TripBossDeathAnnounce:
     - sound{s=ui.toast.challenge_complete;v=1.5;p=0.9} @PlayersInRadius{r=64}
     - effect:particles{p=totem_of_undying;a=60;hs=1.5;vs=1.5;s=0.25} @Self
     - message{m="&6&l✦ [CHIẾN CÔNG] &e<caster.name> &7đã bị hạ gục!"} @PlayersInRadius{r=96}
+    - command{c="execute at <caster.uuid> run function trip_monogatari:altar/spawn_victory_altar"} @Self
+    - command{c="loot give <target.name> loot trip_monogatari:item/blank_codex_book"} @PlayersInRadius{r=32}
+    - message{m="&d&l✦ [BÀN TẾ RÈN 3D] &7Một &eBàn Tế Rèn Thần Binh &7vừa hiện ra tại nơi Boss ngã! Ném &dSách Ấn Ký Trống &7lên Bàn Tế để mở &6Thần Binh Cổ Thư&7, rồi ném &bVũ Khí Nền + Chiến Lợi Phẩm Boss &7để rèn 3D (giữ nguyên Phù Phép)!"} @PlayersInRadius{r=64}
 
 WitchSummonSisters:
   Cooldown: 9999

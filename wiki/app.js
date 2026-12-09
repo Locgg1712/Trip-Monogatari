@@ -435,7 +435,7 @@
           "Ưu tiên săn <strong>Mimic (220 HP)</strong> trong Hầm ngục/Đền rừng: rơi <strong>100% Cổ Vật ngẫu nhiên</strong> + Mắt Rừng Rậm + Đoản Kiếm Răng Vàng đánh siêu nhanh & hồi máu!",
           "Tiếp tục hạ <strong>Royal Guard (320 HP)</strong> lấy Đại Khiên Tyr, <strong>Fair Challenger (360 HP)</strong> và <strong>Tam Tỷ Phù Thủy</strong>.",
           "Mở <code>/trip curios</code> lắp đầy 6 ô phụ kiện (Head / Necklace / Ring / Belt / Hands / Boots) để cộng giáp, máu, sát thương & tốc chạy.",
-          "Rèn Thần Binh Tier 1–2 đầu tiên tại <strong>Bàn Tế Rèn</strong> (<code>/trigger tm_dialog</code>).",
+          "Hạ Boss → <strong>Bàn Tế Rèn Thần Binh</strong> tự mọc ngay tại chỗ + rơi <strong>Sách Ấn Ký Trống</strong>: ném sách lên Bàn Tế lấy <strong>Thần Binh Cổ Thư</strong> (đủ 24 công thức giống Stellarity), rồi ném Vũ Khí Nền + Chiến Lợi Phẩm Boss để rèn 3D (<strong>giữ nguyên 100% Phù Phép!</strong>).",
         ],
       },
       {
@@ -659,9 +659,21 @@
         </div>
       </div>
 
-      <div class="callout">
-        <h4>⚒️ Cách Rèn Chắc Chắn 100% Tại Bàn Tế Rèn Vũ Khí Boss 3D</h4>
-        <p style="margin:0;font-size:0.85rem;color:var(--text-muted)">Ngoài tỉ lệ rơi thẳng <strong>25%</strong> khi hạ Boss: cầm Vũ Khí/Khiên nền (<strong>Kim Cương</strong> cho Tier 1–2, <strong>Netherite</strong> cho Tier 3–5, <strong>Khiên</strong> cho Royal Guard) ở <strong>Tay Chính</strong> + <strong>Chiến Lợi Phẩm Boss</strong> ở <strong>Tay Phụ</strong> → gõ <code>/trigger tm_dialog</code> → chọn <strong>Bàn Tế Rèn Vũ Khí Boss 3D</strong>.</p>
+      <div class="callout" style="margin-bottom:14px">
+        <h4>⚒️ Cơ Chế Bàn Tế Rèn Thần Binh 3D &amp; Thần Binh Cổ Thư (Chuẩn Stellarity 6.0.1)</h4>
+        <div class="grid-2" style="gap:14px;align-items:start;margin-top:8px">
+          <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.7">
+            <p style="margin:0 0 6px">Ngoài tỉ lệ rơi thẳng <strong>25%</strong> khi hạ Boss, bạn có thể rèn chắc chắn <strong>100%</strong> ngay trong thế giới:</p>
+            <ol style="margin:0;padding-left:18px">
+              <li><strong>Dựng Bàn Tế Rèn:</strong> Ngay khi hạ bất kỳ Boss nào, một <strong>Bàn Tế Rèn Thần Binh</strong> phát sáng tự hiện ra tại chỗ! Hoặc chế tạo <strong>Lõi Bàn Tế</strong> (bên cạnh) rồi ném (<code>Q</code>) lên khối <code>Smithing Table</code> / <code>Lodestone</code> để dựng cố định ở căn cứ.</li>
+              <li><strong>Lấy Sách Công Thức (như Endonomicon):</strong> Boss rơi <strong>Sách Ấn Ký Trống</strong> (hoặc dùng <code>Book</code> thường) → ném lên mặt Bàn Tế → biến thành <strong>Thần Binh Cổ Thư</strong> chứa trọn bộ 24 công thức rèn!</li>
+              <li><strong>Rèn Thần Binh 3D (Giữ Nguyên 100% Phù Phép!):</strong> Ném (<code>Q</code>) <strong>Vũ Khí / Khiên nền</strong> + <strong>Chiến Lợi Phẩm Boss</strong> lên mặt Bàn Tế → Bàn Tế tự động hợp nhất &amp; chuyển toàn bộ Enchantments (Sharpness V, Mending...) sang Thần Binh 3D mới!</li>
+            </ol>
+          </div>
+          <div>
+            ${DATA.altarCoreRecipe ? renderCraftingGui(DATA.altarCoreRecipe.grid, DATA.altarCoreRecipe.icon, DATA.altarCoreRecipe.name, DATA.altarCoreRecipe.note) : ""}
+          </div>
+        </div>
       </div>
 
       <div class="filter-bar">
@@ -731,24 +743,27 @@
     ];
 
     const srcBadge = (sk) => (sk === "TM" ? "gold" : sk === "STELLARITY" ? "burgundy" : "crimson");
+    const tmW = DATA.tierList.filter((x) => x.sourceKey === "TM").length;
+    const stW = DATA.tierList.filter((x) => x.sourceKey === "STELLARITY").length;
+    const incW = DATA.tierList.filter((x) => x.sourceKey === "INCENDIUM").length;
 
     return `
       ${breadcrumbs("Xếp Hạng Vũ Khí Toàn Server (Tier S+)")}
       <div class="wiki-title-bar">
         <div>
-          <h1>🏆 Bảng Xếp Hạng Vũ Khí Toàn Server (50 Món — Tier S+ / S / A / B)</h1>
-          <p class="wiki-subtitle">So sánh tổng thể giữa <strong>24 Thần Binh 3D Trip Monogatari</strong>, <strong>15 Vũ Khí/Khiên Stellarity 6.0.1 (The End)</strong> và <strong>11 Vũ Khí Incendium (The Nether)</strong> đang cùng hoạt động trên server!</p>
+          <h1>🏆 Bảng Xếp Hạng Vũ Khí Toàn Server (${DATA.tierList.length} Món — Tier S+ / S / A / B)</h1>
+          <p class="wiki-subtitle">So sánh tổng thể giữa <strong>${tmW} Thần Binh 3D Trip Monogatari</strong>, <strong>${stW} Vũ Khí/Khiên Stellarity 6.0.1 (The End)</strong> và <strong>${incW} Vũ Khí &amp; Patron Incendium (The Nether)</strong> đang cùng hoạt động trên server!</p>
         </div>
       </div>
 
       <div class="filter-bar">
-        <input id="tierSearchInput" class="filter-input" type="search" placeholder="Tìm vũ khí bất kỳ (Sunbreak, Tamaris, Kaleidoscope, Ragnarok, Vết Nứt...)..." value="${esc(state.tierQuery)}" />
+        <input id="tierSearchInput" class="filter-input" type="search" placeholder="Tìm vũ khí bất kỳ (Sunbreak, Tamaris, Kaleidoscope, Daybreaker, Ragnarok...)..." value="${esc(state.tierQuery)}" />
         <div class="tab-pills">
           ${[
             ["ALL", `Tất cả (${DATA.tierList.length})`],
-            ["TM", "Trip Monogatari (24)"],
-            ["STELLARITY", "Stellarity 6.0.1 (15)"],
-            ["INCENDIUM", "Incendium (11)"],
+            ["TM", `Trip Monogatari (${tmW})`],
+            ["STELLARITY", `Stellarity 6.0.1 (${stW})`],
+            ["INCENDIUM", `Incendium (${incW})`],
           ]
             .map(([k, lbl]) => `<button class="tab-btn ${state.tierSource === k ? "active" : ""}" data-tier-src="${k}" type="button">${lbl}</button>`)
             .join("")}
@@ -816,13 +831,14 @@
     const tmCount = DATA.artifacts.filter((a) => a.sourceKey === "TM").length;
     const stCount = DATA.artifacts.filter((a) => a.sourceKey === "STELLARITY").length;
     const incCount = DATA.artifacts.filter((a) => a.sourceKey === "INCENDIUM").length;
+    const katCount = DATA.artifacts.filter((a) => a.sourceKey === "KATTER").length;
 
     return `
-      ${breadcrumbs("Cổ Vật & Phụ Kiện Toàn Server")}
+      ${breadcrumbs("Cổ Vật, Sách Phép & Vật Phẩm Hiệu Ứng")}
       <div class="wiki-title-bar">
         <div>
-          <h1>💍 ${DATA.artifacts.length} Cổ Vật &amp; Phụ Kiện Toàn Server (<code>/trip curios</code> · Stellarity · Incendium)</h1>
-          <p class="wiki-subtitle">Tổng hợp trọn bộ <strong>${tmCount} Cổ Vật Trip Monogatari</strong> (6 Mũ 3D + 10 Curios lưu SQLite), <strong>${stCount} Trinkets của Stellarity 6.0.1</strong> và <strong>${incCount} Di Vật của Incendium</strong>!</p>
+          <h1>💍 ${DATA.artifacts.length} Cổ Vật, Sách Phép &amp; Vật Phẩm Hiệu Ứng Toàn Server</h1>
+          <p class="wiki-subtitle">Tổng hợp trọn bộ <strong>${tmCount} Cổ Vật Trip Monogatari</strong> (6 Mũ 3D + 10 Curios), <strong>${stCount} Trinkets &amp; Sách Phép Stellarity 6.0.1</strong>, <strong>${incCount} Di Vật &amp; Dược Phẩm Incendium</strong> và <strong>${katCount} Trượng Phép / Totem Katter's Structures</strong>!</p>
         </div>
       </div>
 
@@ -835,20 +851,22 @@
                 ["TM", `Trip Monogatari (${tmCount})`],
                 ["STELLARITY", `Stellarity 6.0.1 (${stCount})`],
                 ["INCENDIUM", `Incendium (${incCount})`],
+                ["KATTER", `Katter's Structures (${katCount})`],
               ]
                 .map(([k, lbl]) => `<button class="tab-btn ${state.artifactSource === k ? "active" : ""}" data-art-src="${k}" type="button">${lbl}</button>`)
                 .join("")}
             </div>
             <div class="tab-pills">
               ${[
-                ["ALL", "Mọi Ô"],
+                ["ALL", "Mọi Loại"],
                 ["head", "Mũ"],
                 ["necklace", "Dây Chuyền"],
                 ["ring", "Nhẫn"],
                 ["belt", "Thắt Lưng"],
                 ["hands", "Găng Tay"],
                 ["boots", "Giày"],
-                ["trinket", "Trinket Datapack"],
+                ["trinket", "Trinket / Di Vật"],
+                ["spellbook", "Sách Phép / Trượng"],
               ]
                 .map(([k, lbl]) => `<button class="tab-btn ${state.artifactSlot === k ? "active" : ""}" data-art-slot="${k}" type="button">${lbl}</button>`)
                 .join("")}
@@ -865,8 +883,8 @@
                   <div style="min-width:0;flex:1">
                     <h3 style="color:${esc(a.color)}">${esc(a.name)}</h3>
                     <div class="badge-row">
-                      <span class="badge ${a.sourceKey === "TM" ? "gold" : a.sourceKey === "STELLARITY" ? "burgundy" : "crimson"}">${esc(a.source)}</span>
-                      <span class="badge steel">Ô ${esc(a.slot.toUpperCase())}</span>
+                      <span class="badge ${a.sourceKey === "TM" ? "gold" : a.sourceKey === "STELLARITY" ? "burgundy" : a.sourceKey === "KATTER" ? "emerald" : "crimson"}">${esc(a.source)}</span>
+                      <span class="badge steel">${a.slot === "spellbook" ? "PHÉP THUẬT" : `Ô ${esc(a.slot.toUpperCase())}`}</span>
                     </div>
                   </div>
                 </div>
@@ -877,11 +895,12 @@
           </div>
 
           <div class="callout" style="margin-top:14px">
-            <h4>📚 Nguồn Phụ Kiện &amp; Ghi Nhận Tác Giả</h4>
-            <p style="margin:0;font-size:0.82rem;color:var(--text-muted)">
+            <h4>📚 Nguồn Vật Phẩm Hiệu Ứng &amp; Ghi Nhận Tác Giả (Credits)</h4>
+            <p style="margin:0;font-size:0.82rem;color:var(--text-muted);line-height:1.7">
               • <strong>16 Cổ Vật Trip Monogatari:</strong> Cảm hứng từ mod <code>Artifacts</code>, chạy bằng <code>TripMonogatariCore</code> (<code>/trip curios</code> SQLite).<br/>
-              • <strong>11 Trinkets The End:</strong> Chính chủ từ datapack <strong>Stellarity 6.0.1</strong> (tác giả <em>Kohara</em> — <a href="https://prismaticshards.wiki.gg/wiki/Stellarity" target="_blank" rel="noopener">Prismatic Shards Wiki</a>).<br/>
-              • <strong>7 Di Vật Nether:</strong> Chính chủ từ datapack <strong>Incendium</strong> (<em>Stardust Labs</em> — <a href="https://stardustlabs.miraheze.org/wiki/Incendium" target="_blank" rel="noopener">Stardust Labs Wiki</a>).
+              • <strong>11 Trinkets &amp; 6 Sách Phép The End:</strong> Chính chủ từ datapack <strong>Stellarity 6.0.1</strong> (tác giả <em>Kohara</em> — <a href="https://prismaticshards.wiki.gg/wiki/Stellarity" target="_blank" rel="noopener">Prismatic Shards Wiki</a>).<br/>
+              • <strong>10 Di Vật &amp; Dược Phẩm Nether:</strong> Chính chủ từ datapack <strong>Incendium</strong> (<em>Stardust Labs</em> — <a href="https://stardustlabs.miraheze.org/wiki/Incendium" target="_blank" rel="noopener">Stardust Labs Wiki</a>).<br/>
+              • <strong>5 Trượng Phép &amp; Totem Cổ Đại:</strong> Chính chủ từ datapack <strong>Katter's Structures v2.9</strong> (<em>Katter</em> — Modrinth).
             </p>
           </div>
         </div>
@@ -1357,10 +1376,10 @@
       </div>
 
       <div class="callout">
-        <h4>⚒️ Cách Sở Hữu &amp; Chế Tạo Trong Datapack</h4>
+        <h4>⚒️ Cách Sở Hữu &amp; Rèn Trên Bàn Tế Thế Giới (Chuẩn Stellarity)</h4>
         ${w.craftGrid
-          ? `<p style="margin:0 0 10px;font-size:0.84rem;color:var(--text-muted)">${esc(w.lore)}</p>${renderCraftingGui(w.craftGrid, w.icon, w.name, "Chế tạo trực tiếp 100% trên Bàn Chế Tạo (Crafting Table) hoặc săn Boss tương ứng.")}`
-          : `<p style="margin:0;font-size:0.84rem;color:var(--text-muted)">${esc(w.lore)}<br/>Rơi thẳng <strong>25%</strong> khi hạ <strong>${esc(w.bossTitle)}</strong>, hoặc rèn chắc chắn <strong>100%</strong>: cầm <code>${esc(w.base)}</code> ở <strong>Tay Chính</strong> + <strong>Chiến Lợi Phẩm Boss</strong> ở <strong>Tay Phụ</strong> → <code>/trigger tm_dialog</code> → <strong>Bàn Tế Rèn Vũ Khí Boss 3D</strong>.</p>`}
+          ? `<p style="margin:0 0 10px;font-size:0.84rem;color:var(--text-muted)">${esc(w.lore)}</p>${renderCraftingGui(w.craftGrid, w.icon, w.name, "Chế tạo trực tiếp 100% trên Bàn Chế Tạo (Crafting Table) hoặc săn Boss tương ứng (20% rơi trực tiếp).")}`
+          : `<p style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.65">${esc(w.lore)}<br/>• <strong>Rơi trực tiếp 25%</strong> khi hạ <strong>${esc(w.bossTitle)}</strong>.<br/>• <strong>Rèn chắc chắn 100% trên Bàn Tế Rèn Thần Binh:</strong> Sau khi hạ Boss, một Bàn Tế phát sáng mọc ngay tại chỗ (hoặc dựng ở nhà bằng <strong>Lõi Bàn Tế</strong>). Ném (<code>Q</code>) <code>${esc(w.base)}</code> + <strong>Chiến Lợi Phẩm Boss</strong> lên mặt Bàn Tế → hợp nhất tức thì &amp; <strong>giữ nguyên 100% Phù Phép (Enchantments)</strong>!<br/>• <em>Mẹo:</em> Ném <strong>Sách Ấn Ký Trống</strong> (rơi từ Boss) lên Bàn Tế để nhận <strong>Thần Binh Cổ Thư</strong> tra cứu đủ 24 công thức trong game!</p>`}
       </div>`;
     detailModal.classList.add("open");
   }

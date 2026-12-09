@@ -212,6 +212,23 @@ def main() -> int:
         "note": "Chế tạo 100% tại Bàn Chế Tạo (hoặc hạ World Boss Tremorzilla).",
     }
 
+    # 3B. Forge Altar Core 3x3 Recipe (Stellarity-style World-Space Boss Forge Altar!)
+    altar_core_recipe = {
+        "id": "forge_altar_core",
+        "name": "Lõi Bàn Tế Thần Binh (Forge Altar Core)",
+        "icon": "assets/mc/amethyst_shard.png",
+        "grid": build_grid(
+            ["GAG", "OSO", "OOO"],
+            {
+                "G": "minecraft:gold_ingot",
+                "A": "minecraft:amethyst_shard",
+                "O": "minecraft:obsidian",
+                "S": "minecraft:smithing_table",
+            },
+        ),
+        "note": "Ném (Q) lên Smithing Table / Lodestone / Chiseled Polished Blackstone để dựng Bàn Tế Rèn cố định ở nhà! (Hoặc hạ bất kỳ Boss nào → Bàn Tế tự mọc ngay tại chỗ!)",
+    }
+
     # 4. Build 20 Bosses Data (EACH WITH ITS OWN INDIVIDUAL 3D RENDER!)
     weapon_by_boss = {w["boss_id"]: w for w in WEAPONS if w.get("boss_id")}
     eye_by_id = {e["id"]: e for e in eyes_data}
@@ -343,7 +360,14 @@ def main() -> int:
         ("st_enderman_hand", "Enderman Hand", "#818CF8", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/enderman_hand.png", "Bàn tay Enderman mở rộng tầm với đặt/phá khối từ xa!"),
         ("st_crest_of_the_end", "Crest of the End", "#D946EF", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/mc/ender_eye.png", "Mỗi khi đỡ đòn bằng khiên sẽ tích thêm sát thương cực mạnh cho đòn phản công kế tiếp!"),
         ("st_bell_flower", "Bell Flower", "#38BDF8", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/mc/amethyst_shard.png", "Cầm trên tay làm lộ diện toàn bộ sinh vật & quái ẩn nấp xung quanh!"),
-        # --- Incendium (7 Nether Artifacts & Relics) ---
+        # --- Stellarity 6.0.1 (6 Spellbooks — Active Magic Books!) ---
+        ("st_book_conveyance", "Book of Conveyance", "#38BDF8", "spellbook", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/book_of_conveyance.png", "Sách Phép: Bắn tia lửa dẫn hướng theo góc nhìn — dịch chuyển tức thời tới khối chạm đầu tiên!"),
+        ("st_book_jinx", "Book of Jinx", "#C084FC", "spellbook", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/book_of_jinx.png", "Sách Phép: Phóng đám mây nguyền rủa lan rộng làm giảm mạnh phòng thủ của mọi quái bên trong!"),
+        ("st_book_light", "Book of Light", "#FACC15", "spellbook", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/book_of_light.png", "Sách Phép: Triệu hồi vùng Hào Quang Ánh Sáng hồi máu & giảm sát thương cho toàn bộ đồng đội đứng trong vùng!"),
+        ("st_book_obstruct", "Book of Obstruct", "#A855F7", "spellbook", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/book_of_obstruct.png", "Sách Phép: Dựng tức thì bức tường Shulker siêu cứng chắn đòn để rút lui an toàn!"),
+        ("st_book_return", "Book of Return", "#2DD4BF", "spellbook", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/book_of_return.png", "Sách Phép: Dịch chuyển khẩn cấp thẳng về điểm hồi sinh (Spawnpoint) bất kể đang ở chiều nào!"),
+        ("st_book_updraft", "Book of Updraft", "#67E8F9", "spellbook", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/book_of_updraft.png", "Sách Phép: Thổi luồng gió cực mạnh đẩy bạn vọt lên trời & ban khả năng lượn nhẹ trong thời gian ngắn!"),
+        # --- Incendium (10 Nether Artifacts, Tools & Relics) ---
         ("inc_infernal_wings", "Infernal Wings", "#F97316", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/fire_charge.png", "Đôi cánh Elytra Địa Ngục chịu lửa, tìm thấy tại Forbidden Castle / Nether Sanctum!"),
         ("inc_infernal_feather", "Infernal Feather", "#FB923C", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/feather.png", "Lông vũ phượng hoàng giúp giảm sát thương rơi & tăng cơ động trong Nether!"),
         ("inc_scroll_returning", "Scroll of Returning", "#FACC15", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/paper.png", "Cuộn giấy cổ dịch chuyển khẩn cấp về điểm hồi sinh khi lâm nguy!"),
@@ -351,6 +375,15 @@ def main() -> int:
         ("inc_necrotic_shield", "Necrotic Shield", "#84CC16", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/shield.png", "Khiên Tử Linh của Incendium phản đòn nguyền rủa kẻ địch tấn công!"),
         ("inc_radiation_shield", "Radiation Shield", "#22C55E", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/shield.png", "Khiên Chống Phóng Xạ tìm thấy trong công trình độc địa của Incendium!"),
         ("inc_torch_lunacy", "Torch of Lunacy", "#C084FC", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/lantern.png", "Ngọn đuốc điên loạn gây hiệu ứng dị thường lên quái xung quanh trong hầm ngục!"),
+        ("inc_hefty_pickaxe", "Hefty Pickaxe", "#94A3B8", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/netherite_scrap.png", "Cúp Netherite hạng nặng đào cực nhanh trong các công trình Địa Ngục Incendium!"),
+        ("inc_elixir_undying", "Elixir of Undying", "#F43F5E", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/glass_bottle.png", "Dược phẩm bất tử ban hiệu ứng hồi phục & bảo vệ cực mạnh trong giao tranh Nether!"),
+        ("inc_restless_nature", "Restless Nature", "#4ADE80", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/emerald.png", "Hạt giống thấm đẫm linh hồn tự nhiên — ném kích hoạt hiệu ứng sinh thái đặc biệt!"),
+        # --- Katter's Structures v2.9 (5 Magical Staffs & Totem) ---
+        ("kat_beast_within", "The Beast Within", "#DC2626", "spellbook", "Katter's Structures v2.9", "KATTER", "assets/mc/blaze_powder.png", "Trượng Phép (tốn 3 Level XP): Giải phóng sức mạnh dã thú bùng nổ sức mạnh chiến đấu!"),
+        ("kat_soul_siphon", "The Soul Siphon", "#9333EA", "spellbook", "Katter's Structures v2.9", "KATTER", "assets/mc/echo_shard.png", "Trượng Phép (tốn 3 Level XP): Hút linh hồn kẻ địch xung quanh chuyển hóa thành sinh lực!"),
+        ("kat_staff_ages", "The Staff of Ages", "#A855F7", "spellbook", "Katter's Structures v2.9", "KATTER", "assets/mc/amethyst_shard.png", "Trượng Thời Gian (tốn 3 Level XP): Thao túng ma thuật cổ đại lên mục tiêu xung quanh!"),
+        ("kat_weather_shaper", "The Weather Shaper", "#38BDF8", "spellbook", "Katter's Structures v2.9", "KATTER", "assets/mc/lightning_rod.png", "Trượng Thời Tiết (tốn 3 Level XP): Biến đổi thời tiết & gọi sấm sét trừng phạt kẻ địch!"),
+        ("kat_rusta_totem", "Rusta's Random Totem", "#2EAA73", "trinket", "Katter's Structures v2.9", "KATTER", "assets/mc/golden_apple.png", "Totem Cổ Đại: Hồi sinh khi tử nạn kèm Kháng Sát Thương IV (10s) & một hiệu ứng ngẫu nhiên mạnh!"),
     ]
     for aid, name, col, slot, src, skey, ico, desc in external_trinkets:
         artifacts_data.append(
@@ -659,7 +692,10 @@ def main() -> int:
         ("st_sharanga", "Sharanga", "A", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/sharanga.png", "Cung Quỷ Ảnh", "Chuyển hóa mũi tên thường thành Tên Bóng Đêm bay siêu nhanh & đốt cháy!", "End City / Hầm ngục The End"),
         ("st_slayer_crossbow", "Slayer Crossbow", "A", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/slayer_crossbow.png", "Nỏ Thợ Săn", "Nạp nhanh & sát thương chí mạng cực mạnh lên quái trùm The End!", "End City & Pháo đài The End"),
         ("st_spectral_fury", "Spectral Fury", "B", "Stellarity 6.0.1", "STELLARITY", "assets/stellarity/spectral_fury.png", "Cung Ma Ảnh", "Bắn Tên Quang Phổ đánh dấu mục tiêu xuyên tường & tăng sát thương liên tiếp!", "Rương End City"),
-        # --- Incendium (11 Nether Artifact Weapons) ---
+        # --- Incendium (14 Nether Artifact & Patron Weapons) ---
+        ("inc_daybreaker", "Daybreaker", "S+", "Incendium (Nether)", "INCENDIUM", "assets/mc/gold_ingot.png", "Thánh Kiếm Ánh Dương", "Kiếm Patron cực hiếm của Incendium — bùng nổ ánh sáng thiêu rụi toàn bộ quái Địa Ngục!", "Forbidden Castle / Kho báu Patron (Incendium)"),
+        ("inc_holy_wrath", "Holy Wrath", "S+", "Incendium (Nether)", "INCENDIUM", "assets/mc/fire_charge.png", "Nỏ Thánh Nộ • Cầu Lửa Xoắn", "Bắn ra vòng xoáy cầu lửa nổ liên hoàn thiêu cháy cả đội hình kẻ địch!", "Sanctum / Forbidden Castle (Incendium)"),
+        ("inc_warping_witherblade", "Warping Witherblade", "S", "Incendium (Nether)", "INCENDIUM", "assets/mc/netherite_scrap.png", "Kiếm Hư Không Wither", "Tăng tốc độ di chuyển cực cao kết hợp sát thương héo úa tàn khốc!", "Forbidden Castle (Incendium Nether)"),
         ("inc_greatsword", "Greatsword of Sacrifice", "S", "Incendium (Nether)", "INCENDIUM", "assets/mc/netherite_scrap.png", "Trọng Kiếm Netherite", "Trọng kiếm cấm kỵ đánh đổi sinh lực đổi lấy sát thương bùng nổ cực đại!", "Forbidden Castle (Incendium Nether)"),
         ("inc_ragnarok", "Ragnarok", "S", "Incendium (Nether)", "INCENDIUM", "assets/stellarity/sharanga.png", "Cung Sấm Sét", "Kéo dây cung càng lâu, mũi tên càng mạnh — gọi sấm sét thiêu rụi chiến trường!", "Forbidden Castle / Sanctum (Incendium)"),
         ("inc_firestorm", "Firestorm", "A", "Incendium (Nether)", "INCENDIUM", "assets/mc/fire_charge.png", "Nỏ Bão Lửa • Piercing V", "Bắn loạt tên lửa xuyên thấu 5 mục tiêu kèm Mending & Quick Charge!", "Piglin Sanctum / Nether Fortress"),
@@ -712,6 +748,7 @@ def main() -> int:
         "bosses": bosses_data,
         "eyes": eyes_data,
         "exoticRecipe": exotic_recipe,
+        "altarCoreRecipe": altar_core_recipe,
         "weapons": weapons_data,
         "artifacts": artifacts_data,
         "fish": fish_data,

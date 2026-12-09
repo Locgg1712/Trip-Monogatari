@@ -8,8 +8,8 @@ window.TM_WIKI_DATA = {
       "bosses": 20,
       "eyes": 16,
       "weapons": 24,
-      "tierTotal": 50,
-      "artifacts": 34,
+      "tierTotal": 53,
+      "artifacts": 48,
       "fish": 28,
       "rods": 5,
       "quests": 244,
@@ -524,6 +524,45 @@ window.TM_WIKI_DATA = {
       "stats": "Cung Ma Ảnh",
       "power": "Bắn Tên Quang Phổ đánh dấu mục tiêu xuyên tường & tăng sát thương liên tiếp!",
       "obtain": "Rương End City",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_daybreaker",
+      "name": "Daybreaker",
+      "rank": "S+",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/gold_ingot.png",
+      "px": true,
+      "stats": "Thánh Kiếm Ánh Dương",
+      "power": "Kiếm Patron cực hiếm của Incendium — bùng nổ ánh sáng thiêu rụi toàn bộ quái Địa Ngục!",
+      "obtain": "Forbidden Castle / Kho báu Patron (Incendium)",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_holy_wrath",
+      "name": "Holy Wrath",
+      "rank": "S+",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/fire_charge.png",
+      "px": true,
+      "stats": "Nỏ Thánh Nộ • Cầu Lửa Xoắn",
+      "power": "Bắn ra vòng xoáy cầu lửa nổ liên hoàn thiêu cháy cả đội hình kẻ địch!",
+      "obtain": "Sanctum / Forbidden Castle (Incendium)",
+      "weaponModalId": null
+    },
+    {
+      "id": "inc_warping_witherblade",
+      "name": "Warping Witherblade",
+      "rank": "S",
+      "source": "Incendium (Nether)",
+      "sourceKey": "INCENDIUM",
+      "icon": "assets/mc/netherite_scrap.png",
+      "px": true,
+      "stats": "Kiếm Hư Không Wither",
+      "power": "Tăng tốc độ di chuyển cực cao kết hợp sát thương héo úa tàn khốc!",
+      "obtain": "Forbidden Castle (Incendium Nether)",
       "weaponModalId": null
     },
     {
@@ -2359,6 +2398,77 @@ window.TM_WIKI_DATA = {
     ],
     "note": "Chế tạo 100% tại Bàn Chế Tạo (hoặc hạ World Boss Tremorzilla)."
   },
+  "altarCoreRecipe": {
+    "id": "forge_altar_core",
+    "name": "Lõi Bàn Tế Thần Binh (Forge Altar Core)",
+    "icon": "assets/mc/amethyst_shard.png",
+    "grid": [
+      {
+        "id": "minecraft:gold_ingot",
+        "name": "Thỏi Vàng",
+        "icon": "assets/mc/gold_ingot.png",
+        "color": "#facc15",
+        "short": "TV"
+      },
+      {
+        "id": "minecraft:amethyst_shard",
+        "name": "Mảnh Thạch Anh Tím",
+        "icon": "assets/mc/amethyst_shard.png",
+        "color": "#c084fc",
+        "short": "MT"
+      },
+      {
+        "id": "minecraft:gold_ingot",
+        "name": "Thỏi Vàng",
+        "icon": "assets/mc/gold_ingot.png",
+        "color": "#facc15",
+        "short": "TV"
+      },
+      {
+        "id": "minecraft:obsidian",
+        "name": "Hắc Diện Thạch",
+        "icon": "assets/mc/obsidian.png",
+        "color": "#818cf8",
+        "short": "HD"
+      },
+      {
+        "id": "minecraft:smithing_table",
+        "name": "Smithing Table",
+        "icon": null,
+        "color": "#e4c583",
+        "short": "ST"
+      },
+      {
+        "id": "minecraft:obsidian",
+        "name": "Hắc Diện Thạch",
+        "icon": "assets/mc/obsidian.png",
+        "color": "#818cf8",
+        "short": "HD"
+      },
+      {
+        "id": "minecraft:obsidian",
+        "name": "Hắc Diện Thạch",
+        "icon": "assets/mc/obsidian.png",
+        "color": "#818cf8",
+        "short": "HD"
+      },
+      {
+        "id": "minecraft:obsidian",
+        "name": "Hắc Diện Thạch",
+        "icon": "assets/mc/obsidian.png",
+        "color": "#818cf8",
+        "short": "HD"
+      },
+      {
+        "id": "minecraft:obsidian",
+        "name": "Hắc Diện Thạch",
+        "icon": "assets/mc/obsidian.png",
+        "color": "#818cf8",
+        "short": "HD"
+      }
+    ],
+    "note": "Ném (Q) lên Smithing Table / Lodestone / Chiseled Polished Blackstone để dựng Bàn Tế Rèn cố định ở nhà! (Hoặc hạ bất kỳ Boss nào → Bàn Tế tự mọc ngay tại chỗ!)"
+  },
   "weapons": [
     {
       "id": "astral_void_blade",
@@ -3567,6 +3677,78 @@ window.TM_WIKI_DATA = {
       "desc": "Cầm trên tay làm lộ diện toàn bộ sinh vật & quái ẩn nấp xung quanh!"
     },
     {
+      "id": "st_book_conveyance",
+      "name": "Book of Conveyance",
+      "color": "#38BDF8",
+      "slot": "spellbook",
+      "source": "Stellarity 6.0.1 (Kohara)",
+      "sourceKey": "STELLARITY",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/stellarity/book_of_conveyance.png",
+      "desc": "Sách Phép: Bắn tia lửa dẫn hướng theo góc nhìn — dịch chuyển tức thời tới khối chạm đầu tiên!"
+    },
+    {
+      "id": "st_book_jinx",
+      "name": "Book of Jinx",
+      "color": "#C084FC",
+      "slot": "spellbook",
+      "source": "Stellarity 6.0.1 (Kohara)",
+      "sourceKey": "STELLARITY",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/stellarity/book_of_jinx.png",
+      "desc": "Sách Phép: Phóng đám mây nguyền rủa lan rộng làm giảm mạnh phòng thủ của mọi quái bên trong!"
+    },
+    {
+      "id": "st_book_light",
+      "name": "Book of Light",
+      "color": "#FACC15",
+      "slot": "spellbook",
+      "source": "Stellarity 6.0.1 (Kohara)",
+      "sourceKey": "STELLARITY",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/stellarity/book_of_light.png",
+      "desc": "Sách Phép: Triệu hồi vùng Hào Quang Ánh Sáng hồi máu & giảm sát thương cho toàn bộ đồng đội đứng trong vùng!"
+    },
+    {
+      "id": "st_book_obstruct",
+      "name": "Book of Obstruct",
+      "color": "#A855F7",
+      "slot": "spellbook",
+      "source": "Stellarity 6.0.1 (Kohara)",
+      "sourceKey": "STELLARITY",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/stellarity/book_of_obstruct.png",
+      "desc": "Sách Phép: Dựng tức thì bức tường Shulker siêu cứng chắn đòn để rút lui an toàn!"
+    },
+    {
+      "id": "st_book_return",
+      "name": "Book of Return",
+      "color": "#2DD4BF",
+      "slot": "spellbook",
+      "source": "Stellarity 6.0.1 (Kohara)",
+      "sourceKey": "STELLARITY",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/stellarity/book_of_return.png",
+      "desc": "Sách Phép: Dịch chuyển khẩn cấp thẳng về điểm hồi sinh (Spawnpoint) bất kể đang ở chiều nào!"
+    },
+    {
+      "id": "st_book_updraft",
+      "name": "Book of Updraft",
+      "color": "#67E8F9",
+      "slot": "spellbook",
+      "source": "Stellarity 6.0.1 (Kohara)",
+      "sourceKey": "STELLARITY",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/stellarity/book_of_updraft.png",
+      "desc": "Sách Phép: Thổi luồng gió cực mạnh đẩy bạn vọt lên trời & ban khả năng lượn nhẹ trong thời gian ngắn!"
+    },
+    {
       "id": "inc_infernal_wings",
       "name": "Infernal Wings",
       "color": "#F97316",
@@ -3649,6 +3831,102 @@ window.TM_WIKI_DATA = {
       "is3dHat": false,
       "icon": "assets/mc/lantern.png",
       "desc": "Ngọn đuốc điên loạn gây hiệu ứng dị thường lên quái xung quanh trong hầm ngục!"
+    },
+    {
+      "id": "inc_hefty_pickaxe",
+      "name": "Hefty Pickaxe",
+      "color": "#94A3B8",
+      "slot": "trinket",
+      "source": "Incendium (Stardust Labs)",
+      "sourceKey": "INCENDIUM",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/mc/netherite_scrap.png",
+      "desc": "Cúp Netherite hạng nặng đào cực nhanh trong các công trình Địa Ngục Incendium!"
+    },
+    {
+      "id": "inc_elixir_undying",
+      "name": "Elixir of Undying",
+      "color": "#F43F5E",
+      "slot": "trinket",
+      "source": "Incendium (Stardust Labs)",
+      "sourceKey": "INCENDIUM",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/mc/glass_bottle.png",
+      "desc": "Dược phẩm bất tử ban hiệu ứng hồi phục & bảo vệ cực mạnh trong giao tranh Nether!"
+    },
+    {
+      "id": "inc_restless_nature",
+      "name": "Restless Nature",
+      "color": "#4ADE80",
+      "slot": "trinket",
+      "source": "Incendium (Stardust Labs)",
+      "sourceKey": "INCENDIUM",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/mc/emerald.png",
+      "desc": "Hạt giống thấm đẫm linh hồn tự nhiên — ném kích hoạt hiệu ứng sinh thái đặc biệt!"
+    },
+    {
+      "id": "kat_beast_within",
+      "name": "The Beast Within",
+      "color": "#DC2626",
+      "slot": "spellbook",
+      "source": "Katter's Structures v2.9",
+      "sourceKey": "KATTER",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/mc/blaze_powder.png",
+      "desc": "Trượng Phép (tốn 3 Level XP): Giải phóng sức mạnh dã thú bùng nổ sức mạnh chiến đấu!"
+    },
+    {
+      "id": "kat_soul_siphon",
+      "name": "The Soul Siphon",
+      "color": "#9333EA",
+      "slot": "spellbook",
+      "source": "Katter's Structures v2.9",
+      "sourceKey": "KATTER",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/mc/echo_shard.png",
+      "desc": "Trượng Phép (tốn 3 Level XP): Hút linh hồn kẻ địch xung quanh chuyển hóa thành sinh lực!"
+    },
+    {
+      "id": "kat_staff_ages",
+      "name": "The Staff of Ages",
+      "color": "#A855F7",
+      "slot": "spellbook",
+      "source": "Katter's Structures v2.9",
+      "sourceKey": "KATTER",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/mc/amethyst_shard.png",
+      "desc": "Trượng Thời Gian (tốn 3 Level XP): Thao túng ma thuật cổ đại lên mục tiêu xung quanh!"
+    },
+    {
+      "id": "kat_weather_shaper",
+      "name": "The Weather Shaper",
+      "color": "#38BDF8",
+      "slot": "spellbook",
+      "source": "Katter's Structures v2.9",
+      "sourceKey": "KATTER",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/mc/lightning_rod.png",
+      "desc": "Trượng Thời Tiết (tốn 3 Level XP): Biến đổi thời tiết & gọi sấm sét trừng phạt kẻ địch!"
+    },
+    {
+      "id": "kat_rusta_totem",
+      "name": "Rusta's Random Totem",
+      "color": "#2EAA73",
+      "slot": "trinket",
+      "source": "Katter's Structures v2.9",
+      "sourceKey": "KATTER",
+      "base": "trinket",
+      "is3dHat": false,
+      "icon": "assets/mc/golden_apple.png",
+      "desc": "Totem Cổ Đại: Hồi sinh khi tử nạn kèm Kháng Sát Thương IV (10s) & một hiệu ứng ngẫu nhiên mạnh!"
     }
   ],
   "fish": [

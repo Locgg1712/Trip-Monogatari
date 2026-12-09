@@ -1644,9 +1644,407 @@ tellraw @s [{{"text":"✦ [BÀN TẾ RÈN] ","color":"gold","bold":true}},{{"tex
         )
 
     forge_dispatch.append(
-        'execute if score #forged tm.misc matches 0 run tellraw @s [{"text":"[Bàn Tế Rèn] ","color":"red","bold":true},{"text":"Hãy cầm Vũ Khí/Khiên nền (Kim Cương hoặc Netherite) ở TAY CHÍNH và Chiến Lợi Phẩm Boss ở TAY PHỤ rồi bấm Rèn lại!","color":"gray"}]'
+        'execute if score #forged tm.misc matches 0 run tellraw @s [{"text":"[Bàn Tế Rèn] ","color":"red","bold":true},{"text":"Hãy ném Vũ Khí/Khiên nền + Chiến Lợi Phẩm Boss lên Bàn Tế Thế Giới (hoặc cầm 2 tay khi dùng menu này)!","color":"gray"}]'
     )
     write_text(DP / f"data/{NS}/function/forge/try_forge.mcfunction", "\n".join(forge_dispatch))
+
+    # 4B. STELLARITY-STYLE WORLD-SPACE BOSS FORGE ALTAR + THẦN BINH CỔ THƯ (FORGE CODEX)
+    import sys as _sys
+    if str(ROOT / "tools") not in _sys.path:
+        _sys.path.insert(0, str(ROOT / "tools"))
+    from build_step4_20_bosses import BOSSES as _STEP4_BOSSES
+    boss_meta = {b["id"]: b for b in _STEP4_BOSSES}
+
+    # Block tag for valid Altar pedestal bases
+    write_json(
+        DP / f"data/{NS}/tags/block/altar_bases.json",
+        {
+            "replace": False,
+            "values": [
+                "minecraft:chiseled_polished_blackstone",
+                "minecraft:smithing_table",
+                "minecraft:lodestone",
+            ],
+        },
+    )
+
+    # Item 1: Lõi Bàn Tế Thần Binh (Craftable 3x3 to build a permanent Forge Altar at home!)
+    altar_core_comps = {
+        "minecraft:item_name": {"text": "Lõi Bàn Tế Thần Binh", "color": "#F59E0B", "bold": True},
+        "minecraft:rarity": "epic",
+        "minecraft:enchantment_glint_override": True,
+        "minecraft:max_stack_size": 16,
+        "minecraft:custom_data": {f"{NS}:item": "forge_altar_core"},
+        "minecraft:lore": [
+            {"text": "Vật Phẩm Kích Hoạt Bàn Tế Rèn 3D", "color": "gold", "italic": False},
+            {"text": "Ném (Q) lên khối Smithing Table, Lodestone hoặc Chiseled Polished Blackstone", "color": "gray", "italic": False},
+            {"text": "để dựng Bàn Tế Rèn Thần Binh cố định ngay tại căn cứ!", "color": "aqua", "italic": False},
+        ],
+    }
+    write_json(
+        DP / f"data/{NS}/loot_table/item/forge_altar_core.json",
+        {
+            "pools": [
+                {
+                    "rolls": 1,
+                    "entries": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:amethyst_cluster",
+                            "modifier": [{"type": "minecraft:set_components", "components": altar_core_comps}],
+                        }
+                    ],
+                }
+            ]
+        },
+    )
+    write_json(
+        DP / f"data/{NS}/recipe/forge_altar_core.json",
+        {
+            "type": "minecraft:crafting_shaped",
+            "category": "misc",
+            "pattern": ["GAG", "OSO", "OOO"],
+            "key": {
+                "G": "minecraft:gold_ingot",
+                "A": "minecraft:amethyst_shard",
+                "O": "minecraft:obsidian",
+                "S": "minecraft:smithing_table",
+            },
+            "result": {
+                "id": "minecraft:amethyst_cluster",
+                "count": 1,
+                "components": altar_core_comps,
+            },
+        },
+    )
+
+    # Item 2: Sách Trống Ấn Ký Boss (Dropped when defeating any Boss — toss onto Altar for Forge Codex!)
+    write_json(
+        DP / f"data/{NS}/loot_table/item/blank_codex_book.json",
+        {
+            "pools": [
+                {
+                    "rolls": 1,
+                    "entries": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:book",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:set_components",
+                                    "components": {
+                                        "minecraft:item_name": {"text": "Sách Ấn Ký Trống (Ném Lên Bàn Tế)", "color": "#E879F9", "bold": True},
+                                        "minecraft:rarity": "rare",
+                                        "minecraft:enchantment_glint_override": True,
+                                        "minecraft:custom_data": {f"{NS}:item": "blank_codex_book"},
+                                        "minecraft:lore": [
+                                            {"text": "Chiến lợi phẩm mở khóa Công Thức Rèn", "color": "gold", "italic": False},
+                                            {"text": "Ném (Q) quyển sách này lên Bàn Tế Rèn Thần Binh", "color": "aqua", "italic": False},
+                                            {"text": "để nhận Thần Binh Cổ Thư (đủ 24 công thức rèn)!", "color": "gray", "italic": False},
+                                        ],
+                                    },
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ]
+        },
+    )
+
+    # Item 3: Thần Binh Cổ Thư (Forge Codex — Written Book with all 20 Altar + 4 Crafting Table recipes!)
+    base_vi = {
+        "minecraft:diamond_sword": "Kiếm Kim Cương",
+        "minecraft:diamond_axe": "Rìu Kim Cương",
+        "minecraft:netherite_sword": "Kiếm Netherite",
+        "minecraft:netherite_axe": "Rìu Netherite",
+        "minecraft:shield": "Khiên (Shield)",
+    }
+
+    codex_pages = [
+        [
+            {"text": "━━━━━━━━━━━━━━\n", "color": "dark_purple"},
+            {"text": " THẦN BINH CỔ THƯ\n", "color": "gold", "bold": True},
+            {"text": "  Trip Monogatari\n", "color": "dark_gray", "italic": True},
+            {"text": "━━━━━━━━━━━━━━\n\n", "color": "dark_purple"},
+            {"text": "Cách rèn trên Bàn Tế:\n", "color": "dark_blue", "bold": True},
+            {"text": "1. Hạ Boss → Bàn Tế hiện ngay tại chỗ (hoặc chế Lõi Bàn Tế ném lên Smithing Table).\n", "color": "black"},
+            {"text": "2. Ném (Q) ", "color": "black"},
+            {"text": "Vũ Khí Nền", "color": "dark_aqua", "bold": True},
+            {"text": " + ", "color": "black"},
+            {"text": "Chiến Lợi Phẩm Boss", "color": "dark_red", "bold": True},
+            {"text": " lên mặt Bàn Tế.\n", "color": "black"},
+            {"text": "✦ Giữ nguyên 100% Phù Phép!", "color": "dark_green", "bold": True},
+        ]
+    ]
+
+    # Group 20 boss altar recipes by Tier (5 -> 1), 2 weapons per page for crisp readability
+    ordered_boss_weapons = sorted(
+        [(bid, w) for bid, w in boss_to_weapon.items()],
+        key=lambda x: (-x[1]["tier"], x[1]["name"]),
+    )
+    for idx in range(0, len(ordered_boss_weapons), 2):
+        chunk = ordered_boss_weapons[idx : idx + 2]
+        page_comps = [
+            {"text": f"✦ BÀN TẾ · TIER {chunk[0][1]['tier']}\n", "color": "dark_purple", "bold": True},
+            {"text": "━━━━━━━━━━━━━━\n", "color": "gray"},
+        ]
+        for bid, w in chunk:
+            bm = boss_meta.get(bid, {})
+            trophy_nm = bm.get("trophy_name", f"Chiến Lợi Phẩm {bid}")
+            boss_nm = bm.get("title", bid)
+            req_nm = base_vi.get(w["base"], w["base"].replace("minecraft:", ""))
+            p = PASSIVES[w["passive"]]
+            page_comps.extend(
+                [
+                    {"text": f"{w['name']}\n", "color": "dark_red", "bold": True},
+                    {"text": f"• Nền: {req_nm}\n", "color": "dark_blue"},
+                    {"text": f"• Boss: {trophy_nm} ({boss_nm})\n", "color": "dark_green"},
+                    {"text": f"• Skill: {p['name']}\n\n", "color": "black"},
+                ]
+            )
+        codex_pages.append(page_comps)
+
+    # Final page: 4 Crafting Table 3x3 Bonus Weapons
+    codex_pages.append(
+        [
+            {"text": "⚒ BÀN CHẾ TẠO 3x3\n", "color": "dark_aqua", "bold": True},
+            {"text": "━━━━━━━━━━━━━━\n", "color": "gray"},
+            {"text": "4 Thần Binh rèn trực tiếp trên Bàn Chế Tạo (hoặc 20% rơi Boss):\n\n", "color": "black"},
+            {"text": "• Cung Thiên Giới Freya\n", "color": "dark_purple", "bold": True},
+            {"text": "  (Cung + Nether Star + Amethyst)\n", "color": "dark_gray"},
+            {"text": "• Đinh Ba Đại Dương Aegir\n", "color": "dark_blue", "bold": True},
+            {"text": "  (Trident + Heart of Sea)\n", "color": "dark_gray"},
+            {"text": "• Khiên Hắc Xà Medusa\n", "color": "dark_green", "bold": True},
+            {"text": "  (Khiên + Emerald + Obsidian)\n", "color": "dark_gray"},
+            {"text": "• Thánh Khiên Ánh Sáng\n", "color": "gold", "bold": True},
+            {"text": "  (Khiên + Nether Star + Gold)\n", "color": "dark_gray"},
+        ]
+    )
+
+    write_json(
+        DP / f"data/{NS}/loot_table/item/forge_codex.json",
+        {
+            "pools": [
+                {
+                    "rolls": 1,
+                    "entries": [
+                        {
+                            "type": "minecraft:item",
+                            "name": "minecraft:written_book",
+                            "modifier": [
+                                {
+                                    "type": "minecraft:set_components",
+                                    "components": {
+                                        "minecraft:item_name": {"text": "Thần Binh Cổ Thư (Forge Codex)", "color": "#FACC15", "bold": True},
+                                        "minecraft:rarity": "epic",
+                                        "minecraft:enchantment_glint_override": True,
+                                        "minecraft:damage_resistant": {"types": "#minecraft:is_fire"},
+                                        "minecraft:custom_data": {f"{NS}:item": "forge_codex"},
+                                        "minecraft:written_book_content": {
+                                            "title": {"raw": "Thần Binh Cổ Thư"},
+                                            "author": "Trip Monogatari",
+                                            "pages": codex_pages,
+                                        },
+                                        "minecraft:lore": [
+                                            {"text": "Sách Hướng Dẫn Rèn 24 Thần Binh 3D", "color": "gold", "italic": False},
+                                            {"text": "Mở đọc toàn bộ công thức Bàn Tế Rèn & Bàn Chế Tạo!", "color": "gray", "italic": False},
+                                        ],
+                                    },
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ]
+        },
+    )
+
+    # Altar Functions (Zero-lag marker-based World-Space Crafting!)
+    write_text(
+        DP / f"data/{NS}/function/altar/consume_one.mcfunction",
+        """
+# Decrement dropped item entity count by 1 (MC 26.3 Item.count is int)
+execute store result score #cnt tm.misc run data get entity @s Item.count 1
+execute if score #cnt tm.misc matches ..1 run kill @s
+execute if score #cnt tm.misc matches 2.. run scoreboard players remove #cnt tm.misc 1
+execute if score #cnt tm.misc matches 2.. store result entity @s Item.count int 1 run scoreboard players get #cnt tm.misc
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/post_spawn_merge.mcfunction",
+        f"""
+# Merge saved enchantments from consumed base weapon WITHOUT overwriting _technical skill enchantment!
+execute if score #has_ench tm.misc matches 1 unless data entity @s Item.components."minecraft:enchantments" run data modify entity @s Item.components."minecraft:enchantments" set value {{}}
+execute if score #has_ench tm.misc matches 1 run data modify entity @s Item.components."minecraft:enchantments" merge from storage {NS}:altar saved_enchants
+data merge entity @s {{Motion:[0.0,0.32,0.0],Invulnerable:1b,Glowing:1b,PickupDelay:15s}}
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/place_entities.mcfunction",
+        """
+# Summon Forge Altar anchor marker + rotating 3D glowing emblem above block center (~ ~1.0 ~)
+summon minecraft:marker ~ ~ ~ {Tags:["tm.marker","tm.forge_altar","smithed.entity"]}
+summon minecraft:item_display ~ ~0.45 ~ {Tags:["tm.forge_altar_disp","smithed.entity"],item:{id:"minecraft:nether_star",count:1},billboard:"fixed",Glowing:1b,brightness:{block:15,sky:15},transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.55f,0.55f,0.55f]}}
+particle minecraft:totem_of_undying ~ ~0.5 ~ 0.6 0.6 0.6 0.12 35 force
+particle minecraft:end_rod ~ ~0.4 ~ 0.5 0.5 0.5 0.08 24 force
+playsound minecraft:block.beacon.activate player @a[distance=..28] ~ ~ ~ 1.1 1.2
+playsound minecraft:block.enchantment_table.use player @a[distance=..28] ~ ~ ~ 1.0 0.9
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/spawn_victory_altar.mcfunction",
+        f"""
+# Called automatically when any of the 20 Bosses is defeated!
+# Places a glowing Boss Forge Altar pedestal at the Boss's death spot (skip if an Altar already exists within 4b)
+execute align xyz positioned ~0.5 ~ ~0.5 unless entity @e[type=marker,tag=tm.forge_altar,distance=..4] run function {NS}:altar/spawn_victory_altar_exec
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/spawn_victory_altar_exec.mcfunction",
+        f"""
+execute if block ~ ~ ~ #minecraft:replaceable run setblock ~ ~ ~ minecraft:chiseled_polished_blackstone
+execute unless block ~ ~ ~ #{NS}:altar_bases if block ~ ~1 ~ #minecraft:replaceable run setblock ~ ~1 ~ minecraft:chiseled_polished_blackstone
+execute if block ~ ~ ~ #{NS}:altar_bases positioned ~ ~1.0 ~ run function {NS}:altar/place_entities
+execute unless block ~ ~ ~ #{NS}:altar_bases if block ~ ~1 ~ #{NS}:altar_bases positioned ~ ~2.0 ~ run function {NS}:altar/place_entities
+tag @n[type=marker,tag=tm.forge_altar,distance=..2.5] add tm.altar_victory
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/scan_core_nearby.mcfunction",
+        f"""
+# Only runs when dropped items exist within 6 blocks of a player (once per second)
+execute as @e[type=item,distance=..6,nbt={{Item:{{components:{{"minecraft:custom_data":{{"{NS}:item":"forge_altar_core"}}}}}}}}] at @s if block ~ ~-0.35 ~ #{NS}:altar_bases run function {NS}:altar/activate_from_core
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/activate_from_core.mcfunction",
+        f"""
+# Triggered when a player tosses Forge Altar Core onto Smithing Table / Lodestone / Chiseled Polished Blackstone
+execute align xyz positioned ~0.5 ~0.65 ~0.5 unless entity @e[type=marker,tag=tm.forge_altar,distance=..2] run function {NS}:altar/activate_from_core_exec
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/activate_from_core_exec.mcfunction",
+        f"""
+function {NS}:altar/consume_one
+execute positioned ~ ~0.35 ~ run function {NS}:altar/place_entities
+tellraw @a[distance=..16] [{{"text":"✦ [BÀN TẾ RÈN THẦN BINH] ","color":"gold","bold":true}},{{"text":"Đã kích hoạt Bàn Tế Rèn 3D! Ném ","color":"gray"}},{{"text":"Sách (Book)","color":"light_purple","bold":true}},{{"text":" lên Bàn Tế sau khi hạ Boss để nhận ","color":"gray"}},{{"text":"Thần Binh Cổ Thư","color":"yellow","bold":true}},{{"text":", hoặc ném Vũ Khí Nền + Chiến Lợi Phẩm Boss để rèn!","color":"gray"}}]
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/break.mcfunction",
+        f"""
+# Clean up Altar if the pedestal block underneath is broken
+kill @e[type=item_display,tag=tm.forge_altar_disp,distance=..1.8]
+loot spawn ~ ~0.2 ~ loot {NS}:item/forge_altar_core
+playsound minecraft:block.beacon.deactivate player @a[distance=..20] ~ ~ ~ 0.9 1.1
+particle minecraft:smoke ~ ~0.3 ~ 0.4 0.3 0.4 0.05 16 force
+kill @s
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/tick.mcfunction",
+        f"""
+# Unified marker tick for Boss Forge Altar (super lightweight!)
+execute unless block ~ ~-0.6 ~ #{NS}:altar_bases run function {NS}:altar/break
+execute if block ~ ~-0.6 ~ #{NS}:altar_bases as @n[type=item_display,tag=tm.forge_altar_disp,distance=..1.5] at @s run tp @s ~ ~ ~ ~4 ~
+execute if block ~ ~-0.6 ~ #{NS}:altar_bases if score #tick tm.clock matches 0 run particle minecraft:enchant ~ ~0.55 ~ 0.45 0.25 0.45 0.02 3 normal
+execute if block ~ ~-0.6 ~ #{NS}:altar_bases if entity @e[type=item,distance=..1.6] run function {NS}:altar/check_items
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/try_codex.mcfunction",
+        f"""
+# Transform tossed Book into Thần Binh Cổ Thư (Forge Codex) — Stellarity Endonomicon style!
+scoreboard players set #can_codex tm.misc 0
+execute if entity @s[tag=tm.altar_victory] run scoreboard players set #can_codex tm.misc 1
+execute if entity @p[distance=..10,advancements={{{NS}:boss_hunter/root=true}}] run scoreboard players set #can_codex tm.misc 1
+execute if entity @n[type=item,distance=..1.6,nbt={{Item:{{components:{{"minecraft:custom_data":{{"{NS}:item":"blank_codex_book"}}}}}}}}] run scoreboard players set #can_codex tm.misc 1
+execute if score #can_codex tm.misc matches 1 run function {NS}:altar/craft_codex
+execute if score #can_codex tm.misc matches 0 unless entity @e[type=item,distance=..1.6,tag=tm.codex_warned] run function {NS}:altar/codex_locked_notice
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/codex_locked_notice.mcfunction",
+        """
+tag @n[type=item,distance=..1.6,nbt={Item:{id:"minecraft:book"}}] add tm.codex_warned
+playsound minecraft:block.note_block.bass player @a[distance=..12] ~ ~ ~ 0.8 0.7
+tellraw @a[distance=..12] [{"text":"✦ [Bàn Tế Rèn] ","color":"light_purple","bold":true},{"text":"Hãy hạ gục ít nhất 1 Boss 3D (hoặc ném Sách Ấn Ký Trống rơi từ Boss) để khai mở Thần Binh Cổ Thư!","color":"gray"}]
+""",
+    )
+
+    write_text(
+        DP / f"data/{NS}/function/altar/craft_codex.mcfunction",
+        f"""
+scoreboard players set #altar_crafted tm.misc 1
+tag @e[type=item,distance=..2.2] add tm.altar_old
+execute as @n[type=item,distance=..1.6,nbt={{Item:{{id:"minecraft:book"}}}}] run function {NS}:altar/consume_one
+loot spawn ~ ~0.35 ~ loot {NS}:item/forge_codex
+execute as @n[type=item,distance=..1.5,tag=!tm.altar_old] run data merge entity @s {{Motion:[0.0,0.32,0.0],Invulnerable:1b,Glowing:1b,PickupDelay:12s}}
+tag @e[type=item,distance=..2.5,tag=tm.altar_old] remove tm.altar_old
+particle minecraft:enchant ~ ~0.6 ~ 0.6 0.6 0.6 0.15 45 force
+particle minecraft:end_rod ~ ~0.5 ~ 0.5 0.5 0.5 0.1 24 force
+playsound minecraft:block.enchantment_table.use player @a[distance=..20] ~ ~ ~ 1.2 1.0
+playsound minecraft:ui.toast.challenge_complete player @a[distance=..20] ~ ~ ~ 0.8 1.2
+tellraw @a[distance=..16] [{{"text":"📖 [THẦN BINH CỔ THƯ] ","color":"gold","bold":true}},{{"text":"Bàn Tế đã khai ấn quyển ","color":"gray"}},{{"text":"Thần Binh Cổ Thư","color":"yellow","bold":true}},{{"text":" — mở đọc trọn bộ công thức rèn 24 Thần Binh 3D!","color":"gray"}}]
+""",
+    )
+
+    # Dispatch check_items + 20 World-Space Altar Crafting recipes!
+    altar_checks = [
+        "# Check tossed Book (Codex) or any of the 20 Boss Trophy + Base Weapon recipes!",
+        "scoreboard players set #altar_crafted tm.misc 0",
+        f'execute if score #altar_crafted tm.misc matches 0 if entity @e[type=item,distance=..1.6,nbt={{Item:{{id:"minecraft:book"}}}}] run function {NS}:altar/try_codex',
+    ]
+    for boss_id, w in boss_to_weapon.items():
+        wid = w["id"]
+        req_main = (
+            "minecraft:shield"
+            if w["base"] == "minecraft:shield"
+            else ("minecraft:diamond_axe" if w["base"] == "minecraft:diamond_axe"
+                  else ("minecraft:netherite_axe" if w["base"] == "minecraft:netherite_axe"
+                        else ("minecraft:netherite_sword" if w["base"] == "minecraft:netherite_sword"
+                              else "minecraft:diamond_sword")))
+        )
+        altar_checks.append(
+            f'execute if score #altar_crafted tm.misc matches 0 '
+            f'if entity @e[type=item,distance=..1.6,nbt={{Item:{{id:"{req_main}"}}}}] '
+            f'if entity @e[type=item,distance=..1.6,nbt={{Item:{{components:{{"minecraft:custom_data":{{"{NS}:item":"trophy_{boss_id}"}}}}}}}}] '
+            f'run function {NS}:altar/craft_{boss_id}'
+        )
+        write_text(
+            DP / f"data/{NS}/function/altar/craft_{boss_id}.mcfunction",
+            f"""
+# World-Space Altar Forge: {req_main} + trophy_{boss_id} -> {w['name']} (Preserves Enchantments!)
+scoreboard players set #altar_crafted tm.misc 1
+data remove storage {NS}:altar saved_enchants
+execute store success score #has_ench tm.misc run data modify storage {NS}:altar saved_enchants set from entity @n[type=item,distance=..1.6,nbt={{Item:{{id:"{req_main}"}}}}] Item.components."minecraft:enchantments"
+tag @e[type=item,distance=..2.2] add tm.altar_old
+execute as @n[type=item,distance=..1.6,nbt={{Item:{{id:"{req_main}"}}}}] run function {NS}:altar/consume_one
+execute as @n[type=item,distance=..1.6,nbt={{Item:{{components:{{"minecraft:custom_data":{{"{NS}:item":"trophy_{boss_id}"}}}}}}}}] run function {NS}:altar/consume_one
+loot spawn ~ ~0.35 ~ loot {NS}:item/weapon/{wid}
+execute as @n[type=item,distance=..1.5,tag=!tm.altar_old] run function {NS}:altar/post_spawn_merge
+tag @e[type=item,distance=..2.5,tag=tm.altar_old] remove tm.altar_old
+particle minecraft:totem_of_undying ~ ~0.6 ~ 0.6 0.6 0.6 0.16 50 force
+particle minecraft:end_rod ~ ~0.5 ~ 0.5 0.5 0.5 0.1 25 force
+playsound minecraft:block.smithing_table.use player @a[distance=..24] ~ ~ ~ 1.3 0.85
+playsound minecraft:ui.toast.challenge_complete player @a[distance=..24] ~ ~ ~ 0.9 1.15
+tellraw @a[distance=..18] [{{"text":"✦ [BÀN TẾ RÈN 3D] ","color":"gold","bold":true}},{{"text":"Đã rèn thành công ","color":"gray"}},{{"text":"{w['name']}","color":"{w['color']}","bold":true}},{{"text":" (giữ nguyên toàn bộ Phù Phép)!","color":"green"}}]
+""",
+        )
+    write_text(DP / f"data/{NS}/function/altar/check_items.mcfunction", "\n".join(altar_checks))
 
     # 5. 16 Artifacts & Relics
     for art in ARTIFACTS:
