@@ -575,7 +575,7 @@
         <p style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.68">
           • <strong>14 Boss Tự Xuất Hiện:</strong> Gắn Zero-Tick vào đúng công trình khổng lồ của 24 Datapack (<code>Ancient City</code>, <code>Lone Citadel</code>, <code>Catacomb</code>, <code>Skyhold</code>, <code>Illager Manor</code>, <code>Nether Keep</code>, <code>Đền Thánh Tích</code>...) — mỗi công trình chỉ thức tỉnh <strong>1 Boss canh giữ</strong>, không spawn bừa ngoài đồng!<br/>
           • <strong>6 World Boss Triệu Hồi:</strong> Mỗi con có <strong>Bàn Tế Triệu Hồi cố định (KHÔNG chế tạo được)</strong> gắn tại Đền / Đấu Trường riêng — bao gồm <strong>Đấu Trường Lò Phản Ứng Tremorzilla 29×29 ngoài trời</strong> (<code>trip_monogatari:tremorzilla_arena</code>)! Người chơi tự phiêu lưu tìm Đền (kết hợp rương Quán Rượu / Dân Làng Vẽ Bản Đồ của <em>Dungeons &amp; Taverns, Katter, Hopo, Vanilla</em>) rồi <strong>ném (<code>Q</code>) Vật Phẩm Triệu Hồi lên mặt Bàn Tế</strong>!<br/>
-          • <strong>📖 Biên Niên Sử 20 Boss (Sổ Tay Lữ Khách):</strong> Tự tặng khi vào game lần đầu (chế lại bằng <code>1 Sách + 1 La Bàn</code>) — ghi gợi ý địa hình &amp; độ sâu đầy bí ẩn (những công trình ngầm có gợi ý <em>"có lẽ nó ở khá sâu..."</em>)!
+          • <strong>📖 Biên Niên Sử 20 Boss (Sổ Tay Lữ Khách — 12 Trang):</strong> Tự tặng khi vào game lần đầu (chế lại bằng <code>1 Sách + 1 La Bàn</code>) — mỗi Boss có <strong>1 mô tả nhận diện bằng hình dáng, màu sắc &amp; âm thanh riêng biệt</strong> (không cần biết tên công trình hay tên mod vẫn nhận ra ngay khi đi ngang qua!).
         </p>
       </div>
 
