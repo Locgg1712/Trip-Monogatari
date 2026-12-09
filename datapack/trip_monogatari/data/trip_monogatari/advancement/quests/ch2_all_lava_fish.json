@@ -1,0 +1,112 @@
+{
+  "parent": "trip_monogatari:quests/ch2_nether_fish",
+  "display": {
+    "icon": {
+      "id": "minecraft:cooked_salmon",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:fish/obsidianfish"
+      }
+    },
+    "title": {
+      "text": "II.7 • Bậc Thầy Biển Dung Nham (6/6 Cá Lửa)",
+      "color": "#F97316",
+      "bold": true
+    },
+    "description": {
+      "text": "Câu đủ trọn bộ 6 loài Cá Dung Nham Nether (Blazefish, Searing Cod, Glowdine, Magmacubefish, Obsidianfish, Soulsucker)!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "blazefish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "fish_blazefish"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "searing_cod": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "fish_searing_cod"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "glowdine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "fish_glowdine"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "magmacubefish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "fish_magmacubefish"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "obsidianfish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "fish_obsidianfish"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "soulsucker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "fish_soulsucker"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 750
+  }
+}

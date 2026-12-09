@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_fair_challenger",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:ranged/loki_staff"
+      }
+    },
+    "title": {
+      "text": "III.4 • Tam Tỷ Phù Thủy (Witch Sisters)",
+      "color": "#C084FC",
+      "bold": false
+    },
+    "description": {
+      "text": "Đánh bại Kaidaia cùng 2 chị em Malificaia & Sylvanaia tại Đầm Lầy!",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_witch_sister"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 320
+  }
+}

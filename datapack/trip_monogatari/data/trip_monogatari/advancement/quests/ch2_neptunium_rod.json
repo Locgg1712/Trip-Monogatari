@@ -1,5 +1,5 @@
 {
-  "parent": "trip_monogatari:quests/ch2_first_fish",
+  "parent": "trip_monogatari:quests/ch2_diamond_rod",
   "display": {
     "icon": {
       "id": "minecraft:fishing_rod",
@@ -8,12 +8,12 @@
       }
     },
     "title": {
-      "text": "Chương II.4 — Cần Câu Hải Thần",
+      "text": "II.4 • Cần Câu Hải Thần Neptunium",
       "color": "#2DD4BF",
       "bold": true
     },
     "description": {
-      "text": "Chế tạo Cần Câu Hải Thần Neptunium (+4 May Mắn, 65% cá đặc sản!).",
+      "text": "Chế tạo Cần Câu Hải Thần Neptunium (+4 Luck, 65% dính cá đặc sản!).",
       "color": "gray"
     },
     "frame": "challenge",
@@ -26,7 +26,6 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:fishing_rod",
             "predicates": {
               "minecraft:custom_data": {
                 "trip_monogatari:item": "neptunium_fishing_rod"
@@ -38,6 +37,6 @@
     }
   },
   "rewards": {
-    "experience": 400
+    "experience": 420
   }
 }

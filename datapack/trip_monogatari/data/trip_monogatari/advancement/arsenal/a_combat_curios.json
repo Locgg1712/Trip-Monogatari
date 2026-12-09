@@ -1,0 +1,67 @@
+{
+  "parent": "trip_monogatari:arsenal/a_first_artifact",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "text": "IX.14 • Bộ Phụ Kiện Sát Thủ (/trip curios)",
+      "color": "#EF4444",
+      "bold": false
+    },
+    "description": {
+      "text": "Sở hữu bộ 3 phụ kiện chiến đấu: Găng Tay Cuồng Lực, Trái Tim Pha Lê & Nhẫn Huyết Tộc!",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "glove": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_power_glove"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_crystal_heart"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_vampiric_ring"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 450
+  }
+}

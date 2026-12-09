@@ -8,15 +8,15 @@
       }
     },
     "title": {
-      "text": "Chương II.3 — Thợ Săn Cá Lửa",
+      "text": "II.6 • Thợ Săn Cá Lửa",
       "color": "#F59E0B",
-      "bold": true
+      "bold": false
     },
     "description": {
-      "text": "Câu được một loài Cá Dung Nham Nether (Blazefish, Obsidianfish, Soulsucker...).",
+      "text": "Câu được loài Cá Dung Nham đầu tiên (Blazefish, Obsidianfish, Soulsucker...).",
       "color": "gray"
     },
-    "frame": "challenge",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true
   },
@@ -26,7 +26,6 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:cooked_salmon",
             "predicates": {
               "minecraft:custom_data": {
                 "trip_monogatari:fish_zone": "nether_lava"
@@ -38,6 +37,6 @@
     }
   },
   "rewards": {
-    "experience": 350
+    "experience": 320
   }
 }

@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/bloodedge"
+      }
+    },
+    "title": {
+      "text": "V.2 • Warped Mosco (World Boss Nether)",
+      "color": "#14B8A6",
+      "bold": true
+    },
+    "description": {
+      "text": "Triệu hồi bằng Bọc Huyết Tương & đánh bại Warped Mosco (1.450 HP)!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_warped_mosco"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 800
+  }
+}

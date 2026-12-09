@@ -4,12 +4,12 @@
       "id": "minecraft:nether_star"
     },
     "title": {
-      "text": "Trip Monogatari — Hành Trình Nguyên Sơ",
+      "text": "Trip Monogatari — Hành Trình & Phiêu Lưu",
       "color": "gold",
       "bold": true
     },
     "description": {
-      "text": "5 Chương Nhiệm Vụ chính (gom từ 32 chương FTB Quests gốc). Gõ /trigger tm_dialog để mở Sổ Tay & /trip để mở Phụ Kiện!",
+      "text": "Chương I (Sinh Tồn), II (Cần Thủ 3 Chiều), VI–VII (Cổng The End & Stellarity) & X (Khảo Cổ & Đĩa Nhạc)!",
       "color": "gray"
     },
     "background": "minecraft:block/deepslate_tiles",

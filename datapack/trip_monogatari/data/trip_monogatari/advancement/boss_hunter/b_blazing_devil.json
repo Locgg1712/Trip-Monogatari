@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_blighted_marrow",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_axe",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/demonlordsgreataxe"
+      }
+    },
+    "title": {
+      "text": "V.1 • Blazing Devil (Ác Quỷ Nether)",
+      "color": "#EA580C",
+      "bold": false
+    },
+    "description": {
+      "text": "Hạ Dungeon Boss Blazing Devil (920 HP) tại Pháo Đài Nether Incendium!",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_blazing_devil"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 540
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "trip_monogatari:quests/ch7_enter_end",
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_head"
+    },
+    "title": {
+      "text": "VII.2 • Chinh Phục Rồng Ender Stellarity",
+      "color": "#FDE047",
+      "bold": true
+    },
+    "description": {
+      "text": "Đánh bại Rồng Ender đại tu của Stellarity 6.0.1 tại Đảo Trung Tâm!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:ender_dragon"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 900
+  }
+}

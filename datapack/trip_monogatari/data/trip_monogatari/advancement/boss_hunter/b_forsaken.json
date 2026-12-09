@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_blazing_devil",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/sculkscythe"
+      }
+    },
+    "title": {
+      "text": "VIII.1 • The Forsaken (Deep Dark Tier 4)",
+      "color": "#6366F1",
+      "bold": true
+    },
+    "description": {
+      "text": "Đánh bại The Forsaken (1.350 HP) trong Ancient City Overhaul!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_forsaken"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 850
+  }
+}

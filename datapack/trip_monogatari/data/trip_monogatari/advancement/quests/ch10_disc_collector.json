@@ -1,0 +1,65 @@
+{
+  "parent": "trip_monogatari:quests/ch10_first_disc",
+  "display": {
+    "icon": {
+      "id": "minecraft:jukebox"
+    },
+    "title": {
+      "text": "X.5 • Nhà Sưu Tầm 4 Đĩa Huyền Thoại",
+      "color": "#FACC15",
+      "bold": true
+    },
+    "description": {
+      "text": "Sưu tầm đồng thời 4 đĩa nhạc biểu tượng: Pigstep (Nether), Otherside (Dungeon), Relic (Khảo cổ) & Creator (Trial Chamber)!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "pigstep": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:music_disc_pigstep"
+          }
+        ]
+      }
+    },
+    "otherside": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:music_disc_otherside"
+          }
+        ]
+      }
+    },
+    "relic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:music_disc_relic"
+          }
+        ]
+      }
+    },
+    "creator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:music_disc_creator"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 800
+  }
+}

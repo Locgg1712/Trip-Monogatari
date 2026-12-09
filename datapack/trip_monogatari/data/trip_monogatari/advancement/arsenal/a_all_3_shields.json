@@ -1,0 +1,70 @@
+{
+  "parent": "trip_monogatari:arsenal/a_holy_shield",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:shield/tyr_shield"
+      }
+    },
+    "title": {
+      "text": "IX.11 • Bất Khả Xâm Phạm (3/3 Khiên 3D)",
+      "color": "#FACC15",
+      "bold": true
+    },
+    "description": {
+      "text": "Sưu tầm trọn bộ 3 Khiên Phản Đòn 3D: Đại Khiên Tyr, Khiên Medusa & Thánh Khiên Ánh Sáng!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "tyr": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "weapon_royal_guard_tyr_shield"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "medusa": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "weapon_medusa_aegis_shield"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "holy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "weapon_holy_well_aegis"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1000
+  }
+}

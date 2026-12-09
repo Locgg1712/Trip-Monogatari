@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/vampiricneedle"
+      }
+    },
+    "title": {
+      "text": "III.1 • Mimic (Rương Quái Vật)",
+      "color": "#F59E0B",
+      "bold": false
+    },
+    "description": {
+      "text": "Hạ Mini-Boss Mimic (220 HP) & nhặt Chiến Lợi Phẩm — rơi 100% Cổ Vật!",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_mimic"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 180
+  }
+}

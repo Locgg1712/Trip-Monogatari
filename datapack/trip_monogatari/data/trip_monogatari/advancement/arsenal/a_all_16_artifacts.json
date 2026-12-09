@@ -1,0 +1,249 @@
+{
+  "parent": "trip_monogatari:arsenal/a_combat_curios",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_cluster"
+    },
+    "title": {
+      "text": "IX.15 • Nhà Sưu Tầm 16 Cổ Vật",
+      "color": "#FDE047",
+      "bold": true
+    },
+    "description": {
+      "text": "Thu thập trọn bộ tất cả 16 Cổ Vật & Phụ Kiện của Trip Monogatari!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "scuba_goggles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_scuba_goggles"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "witch_coven_hat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_witch_coven_hat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "miner_lantern_hat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_miner_lantern_hat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "royal_boss_helm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_royal_boss_helm"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "demon_horn_crown": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_demon_horn_crown"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "seraph_halo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_seraph_halo"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "running_shoes": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_running_shoes"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "power_glove": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_power_glove"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "crystal_heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_crystal_heart"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "cloud_in_a_bottle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_cloud_in_a_bottle"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "obsidian_skull": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_obsidian_skull"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "vampiric_ring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_vampiric_ring"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "lucky_scarf": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_lucky_scarf"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "steadfast_spikes": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_steadfast_spikes"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "digging_claws": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_digging_claws"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "scarab_amulet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_scarab_amulet"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1800
+  }
+}

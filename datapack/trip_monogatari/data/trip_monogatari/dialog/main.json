@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Chào mừng tới Trip Monogatari (Paper 26.3)! Gõ /trip để mở Khoang Phụ Kiện Curios, phím [L] để xem cây Nhiệm Vụ, hoặc chọn mục bên dưới:",
+        "text": "Chào mừng tới Trip Monogatari (Paper 26.3)! Gõ /trip để mở 6 Ô Cổ Vật Curios, nhấn phím [L] để mở 4 Tab Thành Tựu (10 Chương ~89 mốc), hoặc chọn mục bên dưới:",
         "color": "gray"
       }
     }
@@ -18,7 +18,7 @@
   "actions": [
     {
       "label": {
-        "text": "📖 Sổ Tay 5 Chương Nhiệm Vụ",
+        "text": "📖 Sổ Tay 10 Chương Thành Tựu",
         "color": "gold"
       },
       "action": {

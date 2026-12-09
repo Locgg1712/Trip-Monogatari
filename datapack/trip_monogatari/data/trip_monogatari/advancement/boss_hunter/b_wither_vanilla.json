@@ -1,0 +1,33 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_warped_mosco",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "text": "V.3 • Kẻ Diệt Wither",
+      "color": "#94A3B8",
+      "bold": false
+    },
+    "description": {
+      "text": "Đánh bại Wither để lấy Sao Địa Ngục (chế Trùng Hư Vô & Thánh Khiên Ánh Sáng)!",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:wither"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 500
+  }
+}

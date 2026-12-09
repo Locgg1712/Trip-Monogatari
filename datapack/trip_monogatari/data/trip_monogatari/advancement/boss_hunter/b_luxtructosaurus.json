@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_void_worm",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/sunbreak"
+      }
+    },
+    "title": {
+      "text": "VIII.5 • Luxtructosaurus (Apex Tier 5!)",
+      "color": "#F97316",
+      "bold": true
+    },
+    "description": {
+      "text": "Đánh bại Trùm Tối Thượng Luxtructosaurus (3.200 HP, 18 Giáp)!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_luxtructosaurus"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1600
+  }
+}

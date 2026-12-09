@@ -8,12 +8,12 @@
       }
     },
     "title": {
-      "text": "Chương II.2 — Câu Cá Trên Biển Dung Nham",
+      "text": "II.5 • Cần Câu Dung Nham Nether",
       "color": "#EA580C",
       "bold": false
     },
     "description": {
-      "text": "Chế tạo Cần Câu Dung Nham Nether để câu 6 loài Cá Địa Ngục.",
+      "text": "Chế tạo Cần Câu Dung Nham thả thẳng xuống hồ Lava Nether!",
       "color": "gray"
     },
     "frame": "goal",
@@ -26,7 +26,6 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:fishing_rod",
             "predicates": {
               "minecraft:custom_data": {
                 "trip_monogatari:is_lava_rod": true
@@ -38,6 +37,6 @@
     }
   },
   "rewards": {
-    "experience": 250
+    "experience": 260
   }
 }

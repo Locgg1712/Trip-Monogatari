@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_hullbreaker",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_axe",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/creationsplitter"
+      }
+    },
+    "title": {
+      "text": "VIII.3 • Tremorzilla (Quái Thú Hạt Nhân)",
+      "color": "#22C55E",
+      "bold": true
+    },
+    "description": {
+      "text": "Triệu hồi bằng Thanh Uranium & hạ Tremorzilla (2.500 HP, 16 Giáp)!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_tremorzilla"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1100
+  }
+}

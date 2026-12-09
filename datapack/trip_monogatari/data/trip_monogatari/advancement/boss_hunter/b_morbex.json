@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_grimgar",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/magiscythe"
+      }
+    },
+    "title": {
+      "text": "IV.6 • Morbex (Kẻ Gieo Kinh Hoàng)",
+      "color": "#9333EA",
+      "bold": false
+    },
+    "description": {
+      "text": "Hạ Dungeon Boss Morbex (820 HP) tại Tháp Phù Thủy / Structory.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_morbex_feared"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 460
+  }
+}

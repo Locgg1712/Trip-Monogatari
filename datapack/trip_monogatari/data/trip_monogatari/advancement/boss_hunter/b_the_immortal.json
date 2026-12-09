@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/awakened_lichblade"
+      }
+    },
+    "title": {
+      "text": "IV.4 • The Immortal (Hầm Mộ Undead)",
+      "color": "#4ADE80",
+      "bold": false
+    },
+    "description": {
+      "text": "Hạ Dungeon Boss The Immortal (620 HP) trong Hầm Mộ Cổ.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_the_immortal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 360
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "trip_monogatari:quests/ch6_stronghold_map",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_portal_frame"
+    },
+    "title": {
+      "text": "VII.1 • Vượt Cổng Stellarity × Nullscape",
+      "color": "#D946EF",
+      "bold": true
+    },
+    "description": {
+      "text": "Lắp đủ 12 Mắt Ender 3D khác nhau & bước qua Nghi Thức 170-tick vào The End (28 Biome)!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "minecraft:the_end"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 650
+  }
+}

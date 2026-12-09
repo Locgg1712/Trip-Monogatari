@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/a_hat_miner",
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_helmet",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:hat/witch_hat"
+      }
+    },
+    "title": {
+      "text": "Mũ 3D • Mũ Phù Thủy Tam Tỷ",
+      "color": "#C084FC",
+      "bold": false
+    },
+    "description": {
+      "text": "Sở hữu Mũ Phù Thủy Tam Tỷ (+2 May Mắn & +1 Tim).",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_witch_coven_hat"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 160
+  }
+}

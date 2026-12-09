@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_redstone_golem",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/muramasa"
+      }
+    },
+    "title": {
+      "text": "IV.3 • Shogun — Kiếm Thánh (1.150 HP)",
+      "color": "#DC2626",
+      "bold": true
+    },
+    "description": {
+      "text": "Đánh bại Raid Boss tối thượng Shogun tại Woodland Mansion / Đợt cuối Raid!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_master_samurai"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 650
+  }
+}

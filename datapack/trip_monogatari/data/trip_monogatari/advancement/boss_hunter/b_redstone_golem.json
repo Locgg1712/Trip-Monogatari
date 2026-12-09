@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_mega_knight",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_axe",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/powerfusehammer"
+      }
+    },
+    "title": {
+      "text": "IV.2 • Redstone Golem (Lõi Lò Cổ)",
+      "color": "#EF4444",
+      "bold": false
+    },
+    "description": {
+      "text": "Hạ Raid Boss Redstone Golem (900 HP — Miễn Lửa) ở đợt cuối Raid!",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_redstone_golem"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 480
+  }
+}

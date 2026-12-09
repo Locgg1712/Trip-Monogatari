@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_morbex",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/toxic_longsword"
+      }
+    },
+    "title": {
+      "text": "IV.7 • Blighted Marrow (Ôn Dịch Cổ)",
+      "color": "#84CC16",
+      "bold": false
+    },
+    "description": {
+      "text": "Hạ Dungeon Boss Blighted Marrow (860 HP) trong Hầm Mộ & Stronghold.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_blighted_marrow"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 480
+  }
+}

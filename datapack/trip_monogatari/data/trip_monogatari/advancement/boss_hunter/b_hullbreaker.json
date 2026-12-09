@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_warped_mosco",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/aquantic_sacred_blade"
+      }
+    },
+    "title": {
+      "text": "VIII.2 • Hullbreaker (Cự Thú Vực Thẳm)",
+      "color": "#06B6D4",
+      "bold": true
+    },
+    "description": {
+      "text": "Triệu hồi bằng Chuông Vực Thẳm ngoài Đại Dương & hạ Hullbreaker (2.200 HP)!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_hullbreaker"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1000
+  }
+}

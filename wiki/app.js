@@ -27,10 +27,10 @@
         { id: "bosses", label: "20 Boss 3D & Scaling", badge: DATA.meta.counts.bosses },
         { id: "weapons", label: "24 Thần Binh 3D", badge: "24 Kỹ Năng" },
         { id: "tierlist", label: "Xếp Hạng Vũ Khí (Tier S+)", badge: `${DATA.meta.counts.tierTotal} Món` },
-        { id: "artifacts", label: "16 Cổ Vật & 6 Ô Curios", badge: "6 Mũ 3D" },
+        { id: "artifacts", label: "Cổ Vật & Phụ Kiện", badge: `${DATA.meta.counts.artifacts} Món` },
         { id: "eyes", label: "16 Mắt Ender 3D", badge: "12/16 Mở" },
-        { id: "fishing", label: "Ẩm Thực SOL & Câu Cá", badge: `${DATA.meta.counts.fish} Cá` },
-        { id: "quests", label: "5 Chương Nhiệm Vụ", badge: `${DATA.meta.counts.quests} Mốc` },
+        { id: "fishing", label: "SOL & Câu Cá 3 Chiều", badge: `${DATA.meta.counts.fish} Cá` },
+        { id: "quests", label: "Thành Tựu (Phím L)", badge: `${DATA.meta.counts.quests} Mốc` },
       ],
     },
     {
@@ -57,8 +57,10 @@
     tierSource: "ALL",
     tierQuery: "",
     artifactSlot: "ALL",
+    artifactSource: "ALL",
     fishZone: "ALL",
-    questChapter: "ALL",
+    questTab: "TM_ALL",
+    questQuery: "",
     worldPack: "ALL",
     checkedEyes: loadCheckedEyes(),
   };
@@ -255,9 +257,9 @@
       { nav: "bosses", icon: "assets/bosses/luxtructosaurus.png", title: "20 Boss 3D", sub: "3 Phase · Scaling" },
       { nav: "weapons", icon: "assets/weapons/astral_void_blade.png", title: "24 Thần Binh 3D", sub: "24 Kỹ năng riêng" },
       { nav: "eyes", icon: "assets/icons/eyes/exotic_eye.png", title: "16 Mắt Ender 3D", sub: "12/16 Mở Cổng", px: true },
-      { nav: "artifacts", icon: "assets/artifacts/royal_boss_helm.png", title: "16 Cổ Vật", sub: "6 Ô /trip curios" },
-      { nav: "fishing", icon: "assets/icons/rods/neptunium_fishing_rod.png", title: "SOL & Câu Cá", sub: `${c.solFoods} món · +10 Tim`, px: true },
-      { nav: "quests", icon: "assets/icons/eyes/magical_eye.png", title: "5 Chương Nhiệm Vụ", sub: `${c.quests} Mốc cốt truyện`, px: true },
+      { nav: "artifacts", icon: "assets/artifacts/royal_boss_helm.png", title: "Cổ Vật & Phụ Kiện", sub: `${c.artifacts} món · 6 Ô Curios` },
+      { nav: "fishing", icon: "assets/icons/rods/neptunium_fishing_rod.png", title: "SOL & Câu Cá 3 Chiều", sub: `${c.fish} Cá · 5 Cần Câu`, px: true },
+      { nav: "quests", icon: "assets/icons/eyes/magical_eye.png", title: "Thành Tựu Phím L", sub: `${c.quests} Thành tựu`, px: true },
       { nav: "worldgen", icon: "assets/media/logo_stellarity.png", title: "26 Datapack 26.3", sub: "3 Chiều Không Gian" },
     ];
 
@@ -792,18 +794,35 @@
 
       ${!list.length ? '<div class="callout warn">Không có vũ khí nào khớp bộ lọc hiện tại.</div>' : ""}
 
+      <div class="callout info" style="margin-top:16px">
+        <h4>📜 Nguồn Vũ Khí &amp; Ghi Nhận Tác Giả (Credits)</h4>
+        <ul class="clean" style="font-size:0.84rem;color:var(--text-muted);line-height:1.7">
+          <li><strong>Trip Monogatari Core</strong> — 24 Thần Binh 3D (model <code>Blades of Majestica</code> của Eftann + hệ thống kỹ năng zero-tick MC 26.3 của Trip Monogatari).</li>
+          <li><strong>Stellarity 6.0.1</strong> — tác giả <strong>Kohara</strong> (Prismatic Shards Wiki / Modrinth): 15 Vũ khí The End (<code>Call of the Void</code>, <code>Tamaris</code>, <code>Frigid Harvester</code>, <code>Kaleidoscope</code>, <code>Hoshino</code>, v.v.).</li>
+          <li><strong>Incendium</strong> — tác giả <strong>Stardust Labs</strong> (Modrinth / Stardust Labs Wiki): 11 Vũ khí Địa Ngục (<code>Daybreaker</code>, <code>Holy Wrath</code>, <code>Multiplex Crossbow</code>, <code>Healer's Scythe</code>, v.v.).</li>
+        </ul>
+      </div>
+
       ${renderNavboxAndFooter()}`;
   }
 
-  // ==================== PAGE 5: 16 ARTIFACTS & 6-SLOT CURIOS ====================
+  // ==================== PAGE 5: 34 SERVER-WIDE ARTIFACTS & TRINKETS ====================
   function renderArtifacts() {
-    const filtered = DATA.artifacts.filter((a) => state.artifactSlot === "ALL" || a.slot === state.artifactSlot);
+    const filtered = DATA.artifacts.filter((a) => {
+      if (state.artifactSource !== "ALL" && a.sourceKey !== state.artifactSource) return false;
+      if (state.artifactSlot !== "ALL" && a.slot !== state.artifactSlot) return false;
+      return true;
+    });
+    const tmCount = DATA.artifacts.filter((a) => a.sourceKey === "TM").length;
+    const stCount = DATA.artifacts.filter((a) => a.sourceKey === "STELLARITY").length;
+    const incCount = DATA.artifacts.filter((a) => a.sourceKey === "INCENDIUM").length;
+
     return `
-      ${breadcrumbs("16 Cổ Vật & 6 Ô Curios")}
+      ${breadcrumbs("Cổ Vật & Phụ Kiện Toàn Server")}
       <div class="wiki-title-bar">
         <div>
-          <h1>💍 16 Cổ Vật &amp; Hệ Thống 6 Ô Phụ Kiện (<code>/trip curios</code>)</h1>
-          <p class="wiki-subtitle">6 Mũ Cổ Vật 3D (hiển thị trực tiếp trên đầu!) &amp; 10 Phụ Kiện Curios lưu SQLite chống dupe. Hạ Mini-Boss <strong>Mimic (220 HP)</strong> rơi <strong>100% 1 Cổ Vật ngẫu nhiên</strong>!</p>
+          <h1>💍 ${DATA.artifacts.length} Cổ Vật &amp; Phụ Kiện Toàn Server (<code>/trip curios</code> · Stellarity · Incendium)</h1>
+          <p class="wiki-subtitle">Tổng hợp trọn bộ <strong>${tmCount} Cổ Vật Trip Monogatari</strong> (6 Mũ 3D + 10 Curios lưu SQLite), <strong>${stCount} Trinkets của Stellarity 6.0.1</strong> và <strong>${incCount} Di Vật của Incendium</strong>!</p>
         </div>
       </div>
 
@@ -812,13 +831,24 @@
           <div class="filter-bar">
             <div class="tab-pills">
               ${[
-                ["ALL", `Tất cả (${DATA.artifacts.length})`],
-                ["head", "Mũ 3D (6)"],
-                ["necklace", "Dây Chuyền (3)"],
-                ["ring", "Nhẫn (2)"],
-                ["belt", "Thắt Lưng (1)"],
-                ["hands", "Găng Tay (2)"],
-                ["boots", "Giày (2)"],
+                ["ALL", `Mọi Nguồn (${DATA.artifacts.length})`],
+                ["TM", `Trip Monogatari (${tmCount})`],
+                ["STELLARITY", `Stellarity 6.0.1 (${stCount})`],
+                ["INCENDIUM", `Incendium (${incCount})`],
+              ]
+                .map(([k, lbl]) => `<button class="tab-btn ${state.artifactSource === k ? "active" : ""}" data-art-src="${k}" type="button">${lbl}</button>`)
+                .join("")}
+            </div>
+            <div class="tab-pills">
+              ${[
+                ["ALL", "Mọi Ô"],
+                ["head", "Mũ"],
+                ["necklace", "Dây Chuyền"],
+                ["ring", "Nhẫn"],
+                ["belt", "Thắt Lưng"],
+                ["hands", "Găng Tay"],
+                ["boots", "Giày"],
+                ["trinket", "Trinket Datapack"],
               ]
                 .map(([k, lbl]) => `<button class="tab-btn ${state.artifactSlot === k ? "active" : ""}" data-art-slot="${k}" type="button">${lbl}</button>`)
                 .join("")}
@@ -835,8 +865,8 @@
                   <div style="min-width:0;flex:1">
                     <h3 style="color:${esc(a.color)}">${esc(a.name)}</h3>
                     <div class="badge-row">
-                      <span class="badge gold">Ô ${esc(a.slot.toUpperCase())}</span>
-                      <span class="badge ${a.is3dHat ? "burgundy" : "steel"}">${a.is3dHat ? "Model Mũ 3D" : "Phụ kiện Curios"}</span>
+                      <span class="badge ${a.sourceKey === "TM" ? "gold" : a.sourceKey === "STELLARITY" ? "burgundy" : "crimson"}">${esc(a.source)}</span>
+                      <span class="badge steel">Ô ${esc(a.slot.toUpperCase())}</span>
                     </div>
                   </div>
                 </div>
@@ -845,13 +875,22 @@
               )
               .join("")}
           </div>
+
+          <div class="callout" style="margin-top:14px">
+            <h4>📚 Nguồn Phụ Kiện &amp; Ghi Nhận Tác Giả</h4>
+            <p style="margin:0;font-size:0.82rem;color:var(--text-muted)">
+              • <strong>16 Cổ Vật Trip Monogatari:</strong> Cảm hứng từ mod <code>Artifacts</code>, chạy bằng <code>TripMonogatariCore</code> (<code>/trip curios</code> SQLite).<br/>
+              • <strong>11 Trinkets The End:</strong> Chính chủ từ datapack <strong>Stellarity 6.0.1</strong> (tác giả <em>Kohara</em> — <a href="https://prismaticshards.wiki.gg/wiki/Stellarity" target="_blank" rel="noopener">Prismatic Shards Wiki</a>).<br/>
+              • <strong>7 Di Vật Nether:</strong> Chính chủ từ datapack <strong>Incendium</strong> (<em>Stardust Labs</em> — <a href="https://stardustlabs.miraheze.org/wiki/Incendium" target="_blank" rel="noopener">Stardust Labs Wiki</a>).
+            </p>
+          </div>
         </div>
 
         <aside class="wiki-infobox">
           <div class="infobox-banner">Trần Chỉ Số 6 Ô Curios</div>
           <div class="infobox-emblem">
             <img src="assets/bosses/mimic.png" width="84" height="84" alt="Mimic" style="object-fit:contain" />
-            <div class="sub-id">Hạ <strong>Mimic</strong> → 100% Cổ Vật!</div>
+            <div class="sub-id">Hạ <strong>Mimic</strong> → 100% Cổ Vật TM!</div>
           </div>
           <table class="infobox-table">
             <tr><th>Máu tối đa</th><td>Tối đa <strong>+12 HP (+6 Tim)</strong></td></tr>
@@ -919,24 +958,28 @@
       ${renderNavboxAndFooter()}`;
   }
 
-  // ==================== PAGE 7: SOL FOODS & 16 FISH + 4 RODS ====================
+  // ==================== PAGE 7: SOL FOODS & 3-DIMENSION FISHING (28 FISH + 5 RODS) ====================
   function renderFishing() {
     const filteredFish = DATA.fish.filter((f) => {
       if (state.fishZone === "ALL") return true;
       if (state.fishZone === "NETHER") return f.zone === "nether_lava";
-      return f.zone !== "nether_lava";
+      if (state.fishZone === "END") return f.zone === "stellarity_void";
+      return f.zone !== "nether_lava" && f.zone !== "stellarity_void";
     });
+    const owN = DATA.fish.filter((f) => f.zone !== "nether_lava" && f.zone !== "stellarity_void").length;
+    const neN = DATA.fish.filter((f) => f.zone === "nether_lava").length;
+    const endN = DATA.fish.filter((f) => f.zone === "stellarity_void").length;
 
     return `
-      ${breadcrumbs("Ẩm Thực SOL & Câu Cá")}
+      ${breadcrumbs("Ẩm Thực SOL & Câu Cá 3 Chiều")}
       <div class="wiki-title-bar">
         <div>
-          <h1>🎣 Ẩm Thực SOL (+10 Tim) &amp; Câu Cá 2 Chiều (Overworld × Nether Lava)</h1>
-          <p class="wiki-subtitle">Ăn đa dạng <strong>40 món</strong> (24 món Vanilla + 16 loài Cá đặc sản) tăng vĩnh viễn <strong>+10 Tim</strong>! Tương thích 100% <code>Crop &amp; Kettle v1.4</code> và giữ nguyên <strong>Câu Cá Hư Không của Stellarity</strong> tại The End.</p>
+          <h1>🎣 Ẩm Thực SOL (+10 Tim) &amp; Câu Cá 3 Chiều (${DATA.fish.length} Loài Cá · ${DATA.rods.length} Cần Câu)</h1>
+          <p class="wiki-subtitle">Ăn đa dạng <strong>40 món SOL</strong> tăng vĩnh viễn <strong>+10 Tim</strong>! Câu cá hoàn toàn tách biệt 3 chiều không gian: <strong>Overworld (Aquaculture 2)</strong> · <strong>Nether Lava (Nether Depths)</strong> · <strong>The End Void Fishing (Stellarity 6.0.1)</strong>!</p>
         </div>
       </div>
 
-      <h2 class="wiki-h2">🪝 4 Cần Câu Nâng Cấp &amp; Công Thức Chế Tạo 3×3</h2>
+      <h2 class="wiki-h2">🪝 ${DATA.rods.length} Cần Câu Nâng Cấp &amp; Công Thức Chế Tạo 3×3</h2>
       <div class="grid-2" style="margin-bottom:16px">
         ${DATA.rods
           .map(
@@ -947,24 +990,26 @@
               <div>
                 <h3 style="color:${esc(r.color)}">${esc(r.name)}</h3>
                 <div class="badge-row">
+                  <span class="badge ${r.source.includes("Stellarity") ? "burgundy" : "gold"}">${esc(r.source)}</span>
                   <span class="badge gold">+${r.luck} Luck</span>
                   <span class="badge">Độ bền: ${r.durability}</span>
                 </div>
               </div>
             </div>
             <p style="font-size:0.83rem;color:var(--text-muted);margin:0 0 10px">${esc(r.lore)}</p>
-            ${renderCraftingGui(r.grid, r.icon, r.name)}
+            ${r.grid ? renderCraftingGui(r.grid, r.icon, r.name) : '<div class="mc-unlock-note">🌌 Tìm thấy tại End City / Bàn Tế Altar của <strong>Stellarity 6.0.1</strong>.</div>'}
           </div>`
           )
           .join("")}
       </div>
 
-      <h2 class="wiki-h2">🐟 16 Loài Cá Đặc Sản (Aquaculture 2 &amp; Nether Depths)</h2>
+      <h2 class="wiki-h2">🐟 ${DATA.fish.length} Loài Cá Đặc Sản 3 Chiều Không Gian</h2>
       <div class="filter-bar">
         <div class="tab-pills">
-          <button class="tab-btn ${state.fishZone === "ALL" ? "active" : ""}" data-fish-zone="ALL" type="button">Tất cả (16)</button>
-          <button class="tab-btn ${state.fishZone === "OVERWORLD" ? "active" : ""}" data-fish-zone="OVERWORLD" type="button">Overworld (10)</button>
-          <button class="tab-btn ${state.fishZone === "NETHER" ? "active" : ""}" data-fish-zone="NETHER" type="button">🔥 Dung Nham Nether (6)</button>
+          <button class="tab-btn ${state.fishZone === "ALL" ? "active" : ""}" data-fish-zone="ALL" type="button">Tất cả (${DATA.fish.length})</button>
+          <button class="tab-btn ${state.fishZone === "OVERWORLD" ? "active" : ""}" data-fish-zone="OVERWORLD" type="button">💧 Overworld (${owN})</button>
+          <button class="tab-btn ${state.fishZone === "NETHER" ? "active" : ""}" data-fish-zone="NETHER" type="button">🔥 Dung Nham Nether (${neN})</button>
+          <button class="tab-btn ${state.fishZone === "END" ? "active" : ""}" data-fish-zone="END" type="button">🌌 Hư Không Stellarity (${endN})</button>
         </div>
       </div>
       <div class="grid-4" style="margin-bottom:18px">
@@ -980,68 +1025,101 @@
               </div>
             </div>
             <div class="badge-row">
-              <span class="badge ${f.zone === "nether_lava" ? "crimson" : "steel"}">${f.zone === "nether_lava" ? "🔥 Lava Nether" : "💧 Overworld"}</span>
+              <span class="badge ${f.zone === "nether_lava" ? "crimson" : f.zone === "stellarity_void" ? "burgundy" : "steel"}">${f.zone === "nether_lava" ? "🔥 Lava Nether" : f.zone === "stellarity_void" ? "🌌 Void End" : "💧 Overworld"}</span>
               <span class="badge gold">${esc(f.effect)}</span>
             </div>
+            <div class="sub-id" style="margin-top:5px">Nguồn: ${esc(f.source)}</div>
           </div>`
           )
           .join("")}
       </div>
 
       <h2 class="wiki-h2">🍖 24 Món Ăn Vanilla Tính Điểm SOL: Carrot</h2>
-      <div class="card">
+      <div class="card" style="margin-bottom:14px">
         <div class="badge-row">
           ${DATA.vanillaSolFoods.map((v) => `<span class="badge emerald">${esc(v.name)}</span>`).join("")}
         </div>
       </div>
 
+      <div class="callout">
+        <h4>📚 Nguồn Hệ Thống Câu Cá &amp; Ẩm Thực</h4>
+        <p style="margin:0;font-size:0.82rem;color:var(--text-muted)">
+          • <strong>Overworld (10 Cá + 3 Cần):</strong> Lấy cảm hứng &amp; art từ <code>Aquaculture 2</code> (Trip Monogatari).<br/>
+          • <strong>Nether Lava (6 Cá Lửa + Cần Dung Nham):</strong> Lấy cảm hứng &amp; art từ <code>Nether Depths Upgrade</code> (Trip Monogatari).<br/>
+          • <strong>The End Void Fishing (12 Cá Hư Không + Fisher of Voids):</strong> Giữ nguyên 100% chính chủ <strong>Stellarity 6.0.1</strong> (<em>Kohara</em> — <a href="https://prismaticshards.wiki.gg/wiki/Stellarity" target="_blank" rel="noopener">Prismatic Shards Wiki</a>).<br/>
+          • <strong>Nông Nghiệp &amp; 200+ Món Ăn:</strong> Chính chủ <strong>Crop &amp; Kettle v1.4</strong> (<em>Creature Comforts</em>).
+        </p>
+      </div>
+
       ${renderNavboxAndFooter()}`;
   }
 
-  // ==================== PAGE 8: 5-CHAPTER QUESTS ====================
+  // ==================== PAGE 8: ALL SERVER ADVANCEMENTS (PHÍM L — 4 TM TABS + EXTERNAL PACKS) ====================
   function renderQuests() {
-    const filtered = DATA.quests.filter((q) => state.questChapter === "ALL" || String(q.chapter) === state.questChapter);
+    const q = state.questQuery.trim().toLowerCase();
+    const filtered = DATA.quests.filter((item) => {
+      if (state.questTab === "TM_ALL" && !item.tabKey.startsWith("TM_")) return false;
+      if (state.questTab !== "ALL" && state.questTab !== "TM_ALL" && item.tabKey !== state.questTab) return false;
+      if (q && !(item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.source.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    const cnt = (k) => (k === "TM_ALL" ? DATA.quests.filter((x) => x.tabKey.startsWith("TM_")).length : DATA.quests.filter((x) => x.tabKey === k).length);
+
     return `
-      ${breadcrumbs("5 Chương Nhiệm Vụ")}
+      ${breadcrumbs("Hệ Thống Thành Tựu Toàn Server (Phím L)")}
       <div class="wiki-title-bar">
         <div>
-          <h1>📜 5 Chương Nhiệm Vụ Cốt Truyện (20 Mốc — Phím <code>L</code>)</h1>
-          <p class="wiki-subtitle">Hệ thống nhiệm vụ native 26.3 dẫn dắt xuyên suốt từ Tân Thủ đến Huyền Thoại Trip Monogatari.</p>
+          <h1>📜 Hệ Thống Thành Tựu Toàn Server (Phím <code>L</code> · ${DATA.quests.length} Thành Tựu)</h1>
+          <p class="wiki-subtitle">Bám sát cảm hứng 32 chương FTB Quests gốc ngay trên giao diện <strong>Thành Tựu Minecraft chuẩn 26.3</strong>: <strong>4 Tab Trip Monogatari (${cnt("TM_ALL")} mốc / 10 Chương)</strong> + toàn bộ Thành Tựu của <strong>Stellarity 6.0.1</strong>, <strong>Incendium</strong> &amp; <strong>Dungeons &amp; Taverns</strong>!</p>
         </div>
       </div>
 
       <div class="filter-bar">
+        <input id="questSearchInput" class="filter-input" type="search" placeholder="Tìm thành tựu (Boss, Mắt Ender, Đĩa Nhạc, Stellarity, Incendium, Dungeon...)..." value="${esc(state.questQuery)}" />
         <div class="tab-pills">
           ${[
-            ["ALL", "Tất cả 5 Chương (20)"],
-            ["1", "Chương I · Sinh Tồn"],
-            ["2", "Chương II · Câu Cá"],
-            ["3", "Chương III · Boss & Vũ Khí"],
-            ["4", "Chương IV · 16 Mắt Ender"],
-            ["5", "Chương V · The End & Apex"],
+            ["TM_ALL", `Trip Monogatari (${cnt("TM_ALL")})`],
+            ["TM_QUESTS", `Tab 1 · Phiêu Lưu (${cnt("TM_QUESTS")})`],
+            ["TM_BOSS", `Tab 2 · 20 Boss (${cnt("TM_BOSS")})`],
+            ["TM_ARSENAL", `Tab 3 · Thần Binh (${cnt("TM_ARSENAL")})`],
+            ["TM_EYES", `Tab 4 · 16 Mắt (${cnt("TM_EYES")})`],
+            ["EXT_STELLARITY", `Stellarity (${cnt("EXT_STELLARITY")})`],
+            ["EXT_INCENDIUM", `Incendium (${cnt("EXT_INCENDIUM")})`],
+            ["EXT_DNT", `Dungeons & Taverns (${cnt("EXT_DNT")})`],
+            ["ALL", `Tất cả (${DATA.quests.length})`],
           ]
-            .map(([k, lbl]) => `<button class="tab-btn ${state.questChapter === k ? "active" : ""}" data-quest-ch="${k}" type="button">${lbl}</button>`)
+            .map(([k, lbl]) => `<button class="tab-btn ${state.questTab === k ? "active" : ""}" data-quest-tab="${k}" type="button">${lbl}</button>`)
             .join("")}
         </div>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2" style="margin-bottom:16px">
         ${filtered
           .map(
-            (q) => `
+            (item) => `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px">
-              <h3 style="color:${esc(q.color)}">${esc(q.title)}</h3>
-              <span class="badge gold">+${fmt(q.xp)} XP</span>
+              <h3 style="color:${esc(item.color)}">${esc(item.title)}</h3>
+              ${item.xp ? `<span class="badge gold">+${fmt(item.xp)} XP</span>` : `<span class="badge steel">${esc(item.frame.toUpperCase())}</span>`}
             </div>
-            <p style="margin:0 0 8px;font-size:0.84rem;color:var(--text-muted)">${esc(q.desc)}</p>
+            <p style="margin:0 0 8px;font-size:0.84rem;color:var(--text-muted)">${esc(item.desc)}</p>
             <div class="badge-row">
-              <span class="badge burgundy">Chương ${q.chapter}</span>
-              <span class="badge ${q.frame === "challenge" ? "crimson" : q.frame === "goal" ? "emerald" : "steel"}">${esc(q.frame.toUpperCase())}</span>
+              <span class="badge ${item.tabKey.startsWith("TM_") ? "gold" : item.tabKey === "EXT_STELLARITY" ? "burgundy" : item.tabKey === "EXT_INCENDIUM" ? "crimson" : "emerald"}">${esc(item.tabLabel)}</span>
+              <span class="badge">${esc(item.source)}</span>
             </div>
           </div>`
           )
           .join("")}
+      </div>
+
+      <div class="callout">
+        <h4>📚 Nguồn Hệ Thống Thành Tựu (Phím <code>L</code>)</h4>
+        <p style="margin:0;font-size:0.82rem;color:var(--text-muted)">
+          • <strong>4 Tab Trip Monogatari (${cnt("TM_ALL")} thành tựu — 10 Chương):</strong> Xây dựng riêng cho server Paper 26.3.<br/>
+          • <strong>Stellarity 6.0.1 (${cnt("EXT_STELLARITY")} thành tựu):</strong> Trích trực tiếp từ <code>Stellarity-6.0.1.zip</code> (<em>Kohara</em> — <a href="https://prismaticshards.wiki.gg/wiki/Stellarity" target="_blank" rel="noopener">Prismatic Shards Wiki</a>).<br/>
+          • <strong>Incendium (${cnt("EXT_INCENDIUM")} thành tựu):</strong> Trích trực tiếp từ <code>Incendium_Legacy_v5.5.4+26.3.zip</code> (<em>Stardust Labs</em> — <a href="https://stardustlabs.miraheze.org/wiki/Incendium" target="_blank" rel="noopener">Stardust Labs Wiki</a>).<br/>
+          • <strong>Dungeons &amp; Taverns (${cnt("EXT_DNT")} thành tựu):</strong> Trích trực tiếp từ gói <code>Dungeons and Taverns v6.2.0</code> &amp; Overhauls (<em>NovaWostra</em> — <a href="https://modrinth.com/datapack/dungeons-and-taverns" target="_blank" rel="noopener">Modrinth</a>).
+        </p>
       </div>
 
       ${renderNavboxAndFooter()}`;
@@ -1104,7 +1182,7 @@
               <td><strong>zzzz_trip_monogatari_26_3</strong></td>
               <td><span class="badge emerald">core_rpg</span></td>
               <td><code>1.1.0</code></td>
-              <td style="color:var(--text-muted)">16 Mắt Ender 3D, 24 Thần Binh 3D (24 kỹ năng riêng), 16 Cổ Vật, 40 SOL, 16 Cá, 5 Chương Nhiệm Vụ</td>
+              <td style="color:var(--text-muted)">16 Mắt Ender 3D, 24 Thần Binh 3D (24 kỹ năng riêng), 16 Cổ Vật, 40 SOL, 16 Cá, 4 Tab Thành Tựu (89 mốc)</td>
             </tr>
           </tbody>
         </table>
@@ -1329,18 +1407,18 @@
         items: eyeHits.map((e) => ({ icon: e.icon, px: true, title: `${e.name} (${e.en})`, sub: `${e.rate} · ${e.source}`, action: `data-nav="eyes"` })),
       });
     }
-    const artHits = DATA.artifacts.filter((a) => a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)).slice(0, 4);
+    const artHits = DATA.artifacts.filter((a) => a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || (a.source || "").toLowerCase().includes(q)).slice(0, 5);
     if (artHits.length) {
       groups.push({
-        label: "💍 Cổ Vật & Curios",
-        items: artHits.map((a) => ({ icon: a.icon, px: !a.is3dHat, title: a.name, sub: a.desc, action: `data-nav="artifacts"` })),
+        label: "💍 Cổ Vật & Phụ Kiện",
+        items: artHits.map((a) => ({ icon: a.icon, px: !a.is3dHat, title: a.name, sub: `${a.source || "Trip Monogatari"} · ${a.desc}`, action: `data-nav="artifacts"` })),
       });
     }
-    const fishHits = DATA.fish.filter((f) => f.name.toLowerCase().includes(q) || f.en.toLowerCase().includes(q) || f.effect.toLowerCase().includes(q)).slice(0, 4);
+    const fishHits = DATA.fish.filter((f) => f.name.toLowerCase().includes(q) || f.en.toLowerCase().includes(q) || f.effect.toLowerCase().includes(q) || (f.source || "").toLowerCase().includes(q)).slice(0, 5);
     if (fishHits.length) {
       groups.push({
-        label: "🐟 Cá Đặc Sản",
-        items: fishHits.map((f) => ({ icon: f.icon, px: true, title: f.name, sub: f.effect, action: `data-nav="fishing"` })),
+        label: "🐟 Cá Đặc Sản (3 Chiều)",
+        items: fishHits.map((f) => ({ icon: f.icon, px: true, title: f.name, sub: `${f.source || "Trip Monogatari"} · ${f.effect}`, action: `data-nav="fishing"` })),
       });
     }
 
@@ -1439,6 +1517,16 @@
       });
     }
 
+    const qSearch = document.getElementById("questSearchInput");
+    if (qSearch) {
+      qSearch.addEventListener("input", (e) => {
+        state.questQuery = e.target.value;
+        renderMain();
+        const el = document.getElementById("questSearchInput");
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      });
+    }
+
     const resetEyes = document.getElementById("resetEyesBtn");
     if (resetEyes) {
       resetEyes.addEventListener("click", () => {
@@ -1531,12 +1619,14 @@
     if (tRank) { state.tierRank = tRank.getAttribute("data-tier-rank"); renderMain(); return; }
     const tSrc = e.target.closest("[data-tier-src]");
     if (tSrc) { state.tierSource = tSrc.getAttribute("data-tier-src"); renderMain(); return; }
+    const aSrc = e.target.closest("[data-art-src]");
+    if (aSrc) { state.artifactSource = aSrc.getAttribute("data-art-src"); renderMain(); return; }
     const aSlot = e.target.closest("[data-art-slot]");
     if (aSlot) { state.artifactSlot = aSlot.getAttribute("data-art-slot"); renderMain(); return; }
     const fZone = e.target.closest("[data-fish-zone]");
     if (fZone) { state.fishZone = fZone.getAttribute("data-fish-zone"); renderMain(); return; }
-    const qCh = e.target.closest("[data-quest-ch]");
-    if (qCh) { state.questChapter = qCh.getAttribute("data-quest-ch"); renderMain(); return; }
+    const qTab = e.target.closest("[data-quest-tab]");
+    if (qTab) { state.questTab = qTab.getAttribute("data-quest-tab"); renderMain(); return; }
     const eyeEl = e.target.closest("[data-eye-toggle]");
     if (eyeEl) {
       const id = eyeEl.getAttribute("data-eye-toggle");

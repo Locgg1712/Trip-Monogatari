@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_royal_guard",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/ancient_royal_great_sword"
+      }
+    },
+    "title": {
+      "text": "III.3 • Fair Challenger (Vua Sa Ngã)",
+      "color": "#6AE4FF",
+      "bold": false
+    },
+    "description": {
+      "text": "Hạ Fair Challenger (360 HP) tại Tàn tích Hoàng gia / Tháp Tuyết.",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_fair_challenger"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 260
+  }
+}

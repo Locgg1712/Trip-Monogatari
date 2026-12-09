@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_helmet",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:hat/royal_boss_helm"
+      }
+    },
+    "title": {
+      "text": "Trip Monogatari — Thần Binh & Cổ Vật",
+      "color": "aqua",
+      "bold": true
+    },
+    "description": {
+      "text": "Chương IX: 24 Thần Binh 3D (Tier 1–5), 3 Khiên Phản Đòn, 6 Mũ 3D & 16 Cổ Vật /trip curios!",
+      "color": "gray"
+    },
+    "background": "minecraft:block/polished_deepslate",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "enter_world": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/a_first_weapon",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_axe",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/powerfusehammer"
+      }
+    },
+    "title": {
+      "text": "IX.2 • Vũ Khí Chiến Tướng (Tier 2)",
+      "color": "#38BDF8",
+      "bold": false
+    },
+    "description": {
+      "text": "Sở hữu một Thần Binh Boss cấp Tier 2 (nền Kim Cương).",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:tier": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 300
+  }
+}

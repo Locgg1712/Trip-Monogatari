@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/a_hat_witch",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_helmet",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:hat/royal_boss_helm"
+      }
+    },
+    "title": {
+      "text": "Mũ 3D • Chiến Khôi Đại Đế",
+      "color": "#F59E0B",
+      "bold": false
+    },
+    "description": {
+      "text": "Sở hữu Chiến Khôi Đại Đế (+4 Giáp & +2 Tim tối đa!).",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_royal_boss_helm"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 220
+  }
+}

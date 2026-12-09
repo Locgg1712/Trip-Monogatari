@@ -1,0 +1,55 @@
+{
+  "parent": "trip_monogatari:quests/ch10_brush",
+  "display": {
+    "icon": {
+      "id": "minecraft:music_disc_otherside"
+    },
+    "title": {
+      "text": "X.4 • Đĩa Nhạc Đầu Tiên",
+      "color": "#4ADE80",
+      "bold": false
+    },
+    "description": {
+      "text": "Thu thập Đĩa Nhạc đầu tiên trong chuyến hành trình phiêu lưu.",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:music_disc_13",
+              "minecraft:music_disc_cat",
+              "minecraft:music_disc_blocks",
+              "minecraft:music_disc_chirp",
+              "minecraft:music_disc_far",
+              "minecraft:music_disc_mall",
+              "minecraft:music_disc_mellohi",
+              "minecraft:music_disc_stal",
+              "minecraft:music_disc_strad",
+              "minecraft:music_disc_ward",
+              "minecraft:music_disc_11",
+              "minecraft:music_disc_wait",
+              "minecraft:music_disc_pigstep",
+              "minecraft:music_disc_otherside",
+              "minecraft:music_disc_5",
+              "minecraft:music_disc_relic",
+              "minecraft:music_disc_creator",
+              "minecraft:music_disc_creator_music_box",
+              "minecraft:music_disc_precipice"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 120
+  }
+}

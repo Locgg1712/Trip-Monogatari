@@ -1,0 +1,70 @@
+{
+  "parent": "trip_monogatari:arsenal/a_sunbreak_t5",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/sculkscythe"
+      }
+    },
+    "title": {
+      "text": "IX.6 • Tam Đại Thần Binh Tối Thượng",
+      "color": "#FDE047",
+      "bold": true
+    },
+    "description": {
+      "text": "Sở hữu đồng thời Đại Kiếm Nhật Thực Sunbreak, Lưỡi Kiếm Vết Nứt Hư Vô & Lưỡi Hái The Forsaken!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "sun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "weapon_lux_sunbreak_greatsword"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "void": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "weapon_astral_void_blade"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "sculk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "weapon_forsaken_sculk_scythe"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 2200
+  }
+}

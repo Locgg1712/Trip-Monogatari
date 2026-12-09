@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/a_hat_scuba",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_helmet",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:hat/miner_hat"
+      }
+    },
+    "title": {
+      "text": "Mũ 3D • Mũ Thợ Mỏ Dạ Quang",
+      "color": "#FACC15",
+      "bold": false
+    },
+    "description": {
+      "text": "Sở hữu Mũ Thợ Mỏ Dạ Quang (+30% tốc đào & +1 tầm với!).",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_miner_lantern_hat"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 140
+  }
+}

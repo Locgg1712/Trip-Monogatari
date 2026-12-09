@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/a_tier4_weapon",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/sunbreak"
+      }
+    },
+    "title": {
+      "text": "IX.5 • Đại Kiếm Nhật Thực Sunbreak (Tier 5)",
+      "color": "#F97316",
+      "bold": true
+    },
+    "description": {
+      "text": "Sở hữu Thần Binh tối thượng Tier 5 rèn từ Luxtructosaurus!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "weapon_lux_sunbreak_greatsword"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1500
+  }
+}

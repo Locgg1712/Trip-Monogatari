@@ -1,0 +1,305 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_all_5_world",
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_egg"
+    },
+    "title": {
+      "text": "✦ HUYỀN THOẠI TRIP MONOGATARI (20/20 BOSS)",
+      "color": "#FDE047",
+      "bold": true
+    },
+    "description": {
+      "text": "Đánh bại & thu thập đủ toàn bộ 20 Chiến Lợi Phẩm Boss 3D của server!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "mimic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_mimic"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "royal_guard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_royal_guard"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "fair_challenger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_fair_challenger"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "witch_sister": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_witch_sister"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "magnetron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_magnetron"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "farseer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_farseer"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mega_knight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_mega_knight"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "redstone_golem": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_redstone_golem"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "master_samurai": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_master_samurai"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "the_immortal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_the_immortal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "grimgar_bugbear": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_grimgar_bugbear"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "morbex_feared": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_morbex_feared"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "blighted_marrow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_blighted_marrow"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "blazing_devil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_blazing_devil"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "forsaken": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_forsaken"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "warped_mosco": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_warped_mosco"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "hullbreaker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_hullbreaker"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tremorzilla": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_tremorzilla"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "void_worm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_void_worm"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "luxtructosaurus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_luxtructosaurus"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 5000
+  }
+}

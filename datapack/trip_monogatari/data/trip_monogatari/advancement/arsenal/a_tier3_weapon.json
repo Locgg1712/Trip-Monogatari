@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/a_tier2_weapon",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/muramasa"
+      }
+    },
+    "title": {
+      "text": "IX.3 • Thần Binh Netherite (Tier 3)",
+      "color": "#EF4444",
+      "bold": false
+    },
+    "description": {
+      "text": "Sở hữu một Thần Binh Boss cấp Tier 3 (Muramasa, Huyết Kiếm, Mjolnir...).",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:tier": 3
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 450
+  }
+}

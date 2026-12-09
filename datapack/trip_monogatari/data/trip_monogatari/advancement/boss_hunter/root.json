@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/sunbreak"
+      }
+    },
+    "title": {
+      "text": "Trip Monogatari — Săn 20 Boss 3D",
+      "color": "red",
+      "bold": true
+    },
+    "description": {
+      "text": "Chương III (6 Mini-Boss), IV (Raid & Dungeon), V (Nether) & VIII (5 World Boss Tier 4–5)!",
+      "color": "gray"
+    },
+    "background": "minecraft:block/blackstone",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "enter_world": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

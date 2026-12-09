@@ -1,5 +1,5 @@
 {
-  "parent": "trip_monogatari:quests/ch1_iron_rod",
+  "parent": "trip_monogatari:quests/ch2_iron_rod",
   "display": {
     "icon": {
       "id": "minecraft:cooked_salmon",
@@ -8,12 +8,12 @@
       }
     },
     "title": {
-      "text": "Chương II.1 — Mẻ Cá Đặc Sản Đầu Tiên",
+      "text": "II.2 • Mẻ Cá Đặc Sản Đầu Tiên",
       "color": "#38BDF8",
       "bold": false
     },
     "description": {
-      "text": "Câu được 1 trong 16 loài Cá đặc sản (Aquaculture / Nether Depths).",
+      "text": "Câu được 1 trong 16 loài Cá đặc sản (ăn để cộng Tim tối đa SOL: Carrot!).",
       "color": "gray"
     },
     "frame": "task",
@@ -26,7 +26,6 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:cooked_salmon",
             "predicates": {
               "minecraft:custom_data": {
                 "trip_monogatari:is_custom_fish": true

@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/a_hat_demon",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_helmet",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:hat/halo"
+      }
+    },
+    "title": {
+      "text": "Mũ 3D • Hào Quang Thiên Sứ",
+      "color": "#FDE047",
+      "bold": false
+    },
+    "description": {
+      "text": "Sở hữu Hào Quang Thiên Sứ (nhẹ bước & +6 block rơi an toàn).",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_seraph_halo"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 240
+  }
+}

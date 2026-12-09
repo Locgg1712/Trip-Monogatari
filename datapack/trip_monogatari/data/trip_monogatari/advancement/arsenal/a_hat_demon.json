@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/a_hat_royal",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_helmet",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:hat/demon_horn"
+      }
+    },
+    "title": {
+      "text": "Mũ 3D • Vương Miện Sừng Ác Quỷ",
+      "color": "#EF4444",
+      "bold": false
+    },
+    "description": {
+      "text": "Sở hữu Vương Miện Sừng Ác Quỷ (+1.5 Sát thương & giảm 60% cháy).",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_demon_horn_crown"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 240
+  }
+}

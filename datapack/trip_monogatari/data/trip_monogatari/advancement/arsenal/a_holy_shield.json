@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/a_medusa_shield",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:shield/holy_well_shield"
+      }
+    },
+    "title": {
+      "text": "IX.10 • Thánh Khiên Ánh Sáng",
+      "color": "#FDE047",
+      "bold": true
+    },
+    "description": {
+      "text": "Chế tạo 3×3 hoặc nhặt Thánh Khiên (+5 Giáp, +2 Tim, đỡ đòn hồi máu cả đội!).",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "weapon_holy_well_aegis"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 750
+  }
+}

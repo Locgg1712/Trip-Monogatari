@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/a_tier3_weapon",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/edgeoftheastralplane"
+      }
+    },
+    "title": {
+      "text": "IX.4 • Sức Mạnh World Boss (Tier 4)",
+      "color": "#A855F7",
+      "bold": true
+    },
+    "description": {
+      "text": "Sở hữu một Thần Binh World Boss cấp Tier 4!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:tier": 4
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 800
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "parent": "trip_monogatari:arsenal/a_hat_halo",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_helmet",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:hat/royal_boss_helm"
+      }
+    },
+    "title": {
+      "text": "IX.13 • Tủ Đồ Hoàng Gia (6/6 Mũ 3D)",
+      "color": "#F59E0B",
+      "bold": true
+    },
+    "description": {
+      "text": "Sưu tầm đủ trọn bộ 6 Mũ Cổ Vật 3D độc quyền!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "scuba_goggles": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_scuba_goggles"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "witch_coven_hat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_witch_coven_hat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "miner_lantern_hat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_miner_lantern_hat"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "royal_boss_helm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_royal_boss_helm"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "demon_horn_crown": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_demon_horn_crown"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "seraph_halo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "artifact_seraph_halo"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 750
+  }
+}

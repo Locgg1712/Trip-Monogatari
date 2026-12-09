@@ -5,12 +5,12 @@
       "id": "minecraft:obsidian"
     },
     "title": {
-      "text": "Chương I.4 — Địa Ngục Incendium",
+      "text": "I.6 • Địa Ngục Incendium (48°C)",
       "color": "#F97316",
       "bold": false
     },
     "description": {
-      "text": "Bước chân vào chiều không gian The Nether đầy rẫy Pháo đài & Boss.",
+      "text": "Bước vào The Nether đại tu (nhớ mang Kháng Lửa hoặc Cá Lửa Blazefish chống sốc nhiệt!).",
       "color": "gray"
     },
     "frame": "goal",
@@ -26,6 +26,6 @@
     }
   },
   "rewards": {
-    "experience": 200
+    "experience": 220
   }
 }

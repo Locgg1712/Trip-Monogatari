@@ -1,0 +1,54 @@
+{
+  "parent": "trip_monogatari:quests/ch10_sherd",
+  "display": {
+    "icon": {
+      "id": "minecraft:silence_armor_trim_smithing_template"
+    },
+    "title": {
+      "text": "X.3 • Hoa Văn Giáp Cổ (Armor Trim)",
+      "color": "#38BDF8",
+      "bold": false
+    },
+    "description": {
+      "text": "Tìm thấy một Khuôn Rèn Hoa Văn Giáp (Armor Trim) trong các công trình phiêu lưu.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:sentry_armor_trim_smithing_template",
+              "minecraft:dune_armor_trim_smithing_template",
+              "minecraft:coast_armor_trim_smithing_template",
+              "minecraft:wild_armor_trim_smithing_template",
+              "minecraft:ward_armor_trim_smithing_template",
+              "minecraft:eye_armor_trim_smithing_template",
+              "minecraft:vex_armor_trim_smithing_template",
+              "minecraft:tide_armor_trim_smithing_template",
+              "minecraft:snout_armor_trim_smithing_template",
+              "minecraft:rib_armor_trim_smithing_template",
+              "minecraft:spire_armor_trim_smithing_template",
+              "minecraft:wayfinder_armor_trim_smithing_template",
+              "minecraft:shaper_armor_trim_smithing_template",
+              "minecraft:silence_armor_trim_smithing_template",
+              "minecraft:raiser_armor_trim_smithing_template",
+              "minecraft:host_armor_trim_smithing_template",
+              "minecraft:flow_armor_trim_smithing_template",
+              "minecraft:bolt_armor_trim_smithing_template"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 250
+  }
+}

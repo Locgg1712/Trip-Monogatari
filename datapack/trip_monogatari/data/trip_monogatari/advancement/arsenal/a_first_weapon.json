@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/vampiricneedle"
+      }
+    },
+    "title": {
+      "text": "IX.1 • Thần Binh 3D Đầu Tiên",
+      "color": "#F59E0B",
+      "bold": false
+    },
+    "description": {
+      "text": "Rèn tại Bàn Tế (/trigger tm_dialog) hoặc nhặt Thần Binh Boss 3D đầu tiên!",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:is_boss_weapon": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 250
+  }
+}

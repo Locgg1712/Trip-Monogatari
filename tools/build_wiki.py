@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import sys
+import zipfile
 from pathlib import Path
 from PIL import Image
 
@@ -107,7 +108,7 @@ def main() -> int:
             }
         )
 
-    # 2. Export 16 Official Fish Icons & 4 Official Rod Icons
+    # 2. Export 16 Official Fish Icons & 4 Official Rod Icons (+ Stellarity 12 Void Fish & Fisher of Voids!)
     fish_data = []
     for f in FISH:
         fid = f["id"]
@@ -119,11 +120,43 @@ def main() -> int:
                 "name": f["name"],
                 "en": f["en"],
                 "zone": f["zone"],
+                "source": "Nether Depths Upgrade" if f["zone"] == "nether_lava" else "Aquaculture 2 (Trip Monogatari)",
                 "color": f["color"],
                 "nutrition": f["nutrition"],
                 "saturation": f["sat"],
                 "effect": eff_label,
                 "icon": icon,
+            }
+        )
+
+    stellarity_fish = [
+        ("st_crystal_heartfish", "Crystal Heartfish", "Cá Trái Tim Pha Lê", "#FB7185", "Ăn tăng vĩnh viễn +1 HP tối đa! (Stellarity)"),
+        ("st_ender_koi", "Ender Koi", "Cá Chép Koi Hư Vô", "#A855F7", "Cá hiếm đảo End · chế biến Sushi Hư Không"),
+        ("st_flarefin_koi", "Flarefin Koi", "Cá Koi Vây Lửa", "#F97316", "Nguyên liệu ẩm thực & thuốc Stellarity"),
+        ("st_amethyst_budfish", "Amethyst Budfish", "Cá Nụ Thạch Anh", "#C084FC", "Câu tại hồ Hư Không · rơi tinh thể tím"),
+        ("st_bubblefish", "Bubblefish", "Cá Bong Bóng", "#38BDF8", "Hiệu ứng nổi / nguyên liệu thuốc"),
+        ("st_crimson_tigerfish", "Crimson Tigerfish", "Cá Hổ Huyết Sắc", "#EF4444", "Cá dữ vùng đảo đỏ · giàu dinh dưỡng"),
+        ("st_fleshy_piranha", "Fleshy Piranha", "Cá Hổ Thịt", "#F43F5E", "Nguyên liệu chế biến thực phẩm End"),
+        ("st_frost_minnow", "Frost Minnow", "Cá Tuyết Hư Không", "#67E8F9", "Lạnh giá · nguyên liệu thuốc băng"),
+        ("st_goosh", "Goosh", "Cá Nhầy Goosh", "#4ADE80", "Có thể dùng thay chất kết dính / thuốc"),
+        ("st_overgrown_cod", "Overgrown Cod", "Cá Tuyết Rêu Cổ", "#22C55E", "Cá sinh thái đảo xanh Stellarity"),
+        ("st_potassifish", "Potassifish", "Cá Kali Phát Nổ", "#FACC15", "Cá độc lạ vùng The End Stellarity"),
+        ("st_prismite", "Prismite", "Cá Lăng Kính Prismite", "#2DD4BF", "Cá huyền thoại chế tạo thuốc Lăng Kính!"),
+    ]
+    for fid, en, vi_name, col, eff in stellarity_fish:
+        stem = fid[3:] if fid.startswith("st_") else fid
+        fish_data.append(
+            {
+                "id": fid,
+                "name": vi_name,
+                "en": en,
+                "zone": "stellarity_void",
+                "source": "Stellarity 6.0.1 (Kohara)",
+                "color": col,
+                "nutrition": 6,
+                "saturation": 7.2,
+                "effect": eff,
+                "icon": f"assets/stellarity/{stem}.png",
             }
         )
 
@@ -135,6 +168,7 @@ def main() -> int:
             {
                 "id": rid,
                 "name": r["name"],
+                "source": "Trip Monogatari",
                 "color": r["color"],
                 "luck": r["luck"],
                 "durability": r["durability"],
@@ -145,6 +179,21 @@ def main() -> int:
                 "icon": icon,
             }
         )
+    rods_data.append(
+        {
+            "id": "st_fisher_of_voids",
+            "name": "Fisher of Voids (Cần Câu Hư Không)",
+            "source": "Stellarity 6.0.1 (Kohara)",
+            "color": "#C084FC",
+            "luck": 3,
+            "durability": 384,
+            "lore": "Cần câu chính chủ của Stellarity 6.0.1 — tăng tốc độ Câu Cá Hư Không tại The End (tìm ở End City / Altar).",
+            "pattern": None,
+            "key": None,
+            "grid": None,
+            "icon": "assets/stellarity/fisher_of_voids.png",
+        }
+    )
 
     # 3. Exotic Eye Crafting Recipe
     exotic_recipe = {
@@ -263,7 +312,7 @@ def main() -> int:
             }
         )
 
-    # 6. Build 16 Artifacts Data (EACH WITH ITS OWN INDIVIDUAL 3D HAT RENDER OR OFFICIAL ARTIFACT ICON!)
+    # 6. Build 34 Server-Wide Artifacts & Trinkets (16 Trip Monogatari + 11 Stellarity + 7 Incendium!)
     artifacts_data = []
     for a in ARTIFACTS:
         artifacts_data.append(
@@ -272,6 +321,8 @@ def main() -> int:
                 "name": a["name"],
                 "color": a["color"],
                 "slot": a["slot"],
+                "source": "Trip Monogatari",
+                "sourceKey": "TM",
                 "base": a["base"].replace("minecraft:", ""),
                 "is3dHat": a["model"] is not None,
                 "icon": f"assets/artifacts/{a['id']}.png",
@@ -279,24 +330,188 @@ def main() -> int:
             }
         )
 
-    # 7. Read 5-Chapter Quest Advancements directly from datapack
-    quests_data = []
-    qdir = DP / "advancement" / "quests"
-    for qf in sorted(qdir.glob("ch*.json")):
-        qd = json.loads(qf.read_text(encoding="utf-8"))
-        ch_num = int(qf.stem[2])
-        disp = qd["display"]
-        quests_data.append(
+    external_trinkets = [
+        # --- Stellarity 6.0.1 (11 Trinkets) ---
+        ("st_soaring_insignia", "Soaring Insignia", "#FDE047", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/soaring_insignia.png", "Ban khả năng bay vô hạn với Elytra (giới hạn tốc độ để giữ cân bằng)! Rơi từ Empress of Light / End."),
+        ("st_satchel_of_voids", "Satchel of Voids", "#A855F7", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/satchel_of_voids.png", "Chuột phải xuống đất vẽ ấn chú mở Bàn Tế Altar of the Accursed ở bất cứ đâu!"),
+        ("st_void_pendant", "Void Pendant", "#C084FC", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/void_pendant.png", "Mặt dây chuyền có thể khảm 9 loại ngọc (Kim cương, Ngọc lục bảo, Netherite, Thạch anh tím...) để đổi buff!"),
+        ("st_radiant_jewel", "Radiant Jewel", "#FACC15", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/radiant_jewel.png", "Để trong túi giúp cường hóa sức mạnh toàn bộ trang bị hệ Empress of Light (như Starstruck Shield)!"),
+        ("st_prismatic_pearl", "Prismatic Pearl", "#2DD4BF", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/prismatic_pearl.png", "Ngọc Ender Lăng Kính tự quay về tay, dịch chuyển không tiêu hao!"),
+        ("st_life_crystal", "Life Crystal", "#FB7185", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/life_crystal.png", "Đứng yên sẽ tự động hồi phục máu cực nhanh — cực hữu dụng giữa các đợt Boss!"),
+        ("st_duskberry", "Duskberry", "#9333EA", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/duskberry.png", "Chỉ cần mang trong túi đồ sẽ tăng Tốc độ, Tầm nhìn & Sức mạnh chiến đấu!"),
+        ("st_decayed_clover", "Decayed Clover", "#4ADE80", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/decayed_clover.png", "Tăng chất lượng rương kho báu & tăng mạnh May Mắn khi Câu Cá Hư Không!"),
+        ("st_enderman_hand", "Enderman Hand", "#818CF8", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/stellarity/enderman_hand.png", "Bàn tay Enderman mở rộng tầm với đặt/phá khối từ xa!"),
+        ("st_crest_of_the_end", "Crest of the End", "#D946EF", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/mc/ender_eye.png", "Mỗi khi đỡ đòn bằng khiên sẽ tích thêm sát thương cực mạnh cho đòn phản công kế tiếp!"),
+        ("st_bell_flower", "Bell Flower", "#38BDF8", "trinket", "Stellarity 6.0.1 (Kohara)", "STELLARITY", "assets/mc/amethyst_shard.png", "Cầm trên tay làm lộ diện toàn bộ sinh vật & quái ẩn nấp xung quanh!"),
+        # --- Incendium (7 Nether Artifacts & Relics) ---
+        ("inc_infernal_wings", "Infernal Wings", "#F97316", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/fire_charge.png", "Đôi cánh Elytra Địa Ngục chịu lửa, tìm thấy tại Forbidden Castle / Nether Sanctum!"),
+        ("inc_infernal_feather", "Infernal Feather", "#FB923C", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/feather.png", "Lông vũ phượng hoàng giúp giảm sát thương rơi & tăng cơ động trong Nether!"),
+        ("inc_scroll_returning", "Scroll of Returning", "#FACC15", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/paper.png", "Cuộn giấy cổ dịch chuyển khẩn cấp về điểm hồi sinh khi lâm nguy!"),
+        ("inc_scouts_helm", "Scout's Battle Helm", "#38BDF8", "head", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/diamond.png", "Mũ chiến binh Trinh Sát Nether cộng tốc độ & khả năng sinh tồn cao!"),
+        ("inc_necrotic_shield", "Necrotic Shield", "#84CC16", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/shield.png", "Khiên Tử Linh của Incendium phản đòn nguyền rủa kẻ địch tấn công!"),
+        ("inc_radiation_shield", "Radiation Shield", "#22C55E", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/shield.png", "Khiên Chống Phóng Xạ tìm thấy trong công trình độc địa của Incendium!"),
+        ("inc_torch_lunacy", "Torch of Lunacy", "#C084FC", "trinket", "Incendium (Stardust Labs)", "INCENDIUM", "assets/mc/lantern.png", "Ngọn đuốc điên loạn gây hiệu ứng dị thường lên quái xung quanh trong hầm ngục!"),
+    ]
+    for aid, name, col, slot, src, skey, ico, desc in external_trinkets:
+        artifacts_data.append(
             {
-                "id": qf.stem,
-                "chapter": ch_num,
-                "title": disp["title"]["text"],
-                "color": disp["title"].get("color", "#e4c583"),
-                "desc": disp["description"]["text"],
-                "frame": disp.get("frame", "task"),
-                "xp": (qd.get("rewards") or {}).get("experience", 0),
+                "id": aid,
+                "name": name,
+                "color": col,
+                "slot": slot,
+                "source": src,
+                "sourceKey": skey,
+                "base": "trinket",
+                "is3dHat": False,
+                "icon": ico,
+                "desc": desc,
             }
         )
+
+    # 7. Read ALL Server Advancement Tabs (Trip Monogatari 4 Tabs + Stellarity + Incendium + Dungeons & Taverns!)
+    quests_data = []
+    tm_tabs = [
+        ("quests", "Tab 1 · Hành Trình & Phiêu Lưu", "TM_QUESTS"),
+        ("boss_hunter", "Tab 2 · Săn 20 Boss 3D", "TM_BOSS"),
+        ("arsenal", "Tab 3 · Thần Binh & Cổ Vật", "TM_ARSENAL"),
+        ("end_remastered", "Tab 4 · 16 Mắt Ender 3D", "TM_EYES"),
+    ]
+    for folder, tab_label, tab_key in tm_tabs:
+        adir = DP / "advancement" / folder
+        if not adir.exists():
+            continue
+        for qf in sorted(adir.glob("*.json")):
+            if qf.stem == "root":
+                continue
+            qd = json.loads(qf.read_text(encoding="utf-8"))
+            disp = qd.get("display")
+            if not disp:
+                continue
+            title_obj = disp.get("title", {})
+            desc_obj = disp.get("description", {})
+            quests_data.append(
+                {
+                    "id": f"{folder}_{qf.stem}",
+                    "tabKey": tab_key,
+                    "tabLabel": tab_label,
+                    "source": "Trip Monogatari (Paper 26.3)",
+                    "title": title_obj.get("text", qf.stem) if isinstance(title_obj, dict) else str(title_obj),
+                    "color": title_obj.get("color", "#e4c583") if isinstance(title_obj, dict) else "#e4c583",
+                    "desc": desc_obj.get("text", "") if isinstance(desc_obj, dict) else str(desc_obj),
+                    "frame": disp.get("frame", "task"),
+                    "xp": (qd.get("rewards") or {}).get("experience", 0),
+                }
+            )
+
+    # Extract real visible advancements from Stellarity 6.0.1, Incendium & Dungeons & Taverns!
+    ext_dp_dir = ROOT / "external-packs" / "datapacks-26.3"
+    st_lang: dict[str, str] = {}
+    st_rp_zip = ROOT / "external-packs" / "resourcepacks-26.3" / "Stellarity-6.0.1-RP.zip"
+    if st_rp_zip.exists():
+        with zipfile.ZipFile(st_rp_zip) as rz:
+            st_lang = json.loads(rz.read("assets/stellarity/lang/en_us.json").decode("utf-8"))
+
+    def resolve_text(obj, lang_dict: dict[str, str]) -> str:
+        if isinstance(obj, str):
+            return obj
+        if isinstance(obj, dict):
+            if obj.get("text"):
+                return obj["text"]
+            tr = obj.get("translate")
+            if tr and tr in lang_dict:
+                return lang_dict[tr]
+            if obj.get("fallback"):
+                return obj["fallback"]
+            return tr or ""
+        if isinstance(obj, list):
+            return "".join(resolve_text(x, lang_dict) for x in obj)
+        return ""
+
+    # Stellarity advancements (data/stellarity/advancement/)
+    st_dp_zip = ext_dp_dir / "Stellarity-6.0.1.zip"
+    if st_dp_zip.exists():
+        with zipfile.ZipFile(st_dp_zip) as z:
+            for n in sorted(z.namelist()):
+                if n.startswith("data/stellarity/advancement/") and n.endswith(".json") and "/event/" not in n and "/technical/" not in n and not n.endswith("/root.json"):
+                    jd = json.loads(z.read(n).decode("utf-8"))
+                    disp = jd.get("display")
+                    if not disp:
+                        continue
+                    t = resolve_text(disp.get("title"), st_lang)
+                    d = resolve_text(disp.get("description"), st_lang)
+                    if not t:
+                        continue
+                    quests_data.append(
+                        {
+                            "id": "st_" + Path(n).stem,
+                            "tabKey": "EXT_STELLARITY",
+                            "tabLabel": "Stellarity 6.0.1 (The End)",
+                            "source": "Stellarity 6.0.1 (Kohara)",
+                            "title": t,
+                            "color": "#c084fc",
+                            "desc": d or "Thành tựu khám phá & chiến đấu The End của Stellarity 6.0.1.",
+                            "frame": disp.get("frame", "task"),
+                            "xp": (jd.get("rewards") or {}).get("experience", 0),
+                        }
+                    )
+
+    # Incendium advancements
+    inc_dp_zip = ext_dp_dir / "Incendium_Legacy_v5.5.4+26.3.zip"
+    if inc_dp_zip.exists():
+        with zipfile.ZipFile(inc_dp_zip) as z:
+            for n in sorted(z.namelist()):
+                if n.startswith("data/incendium/advancement/") and n.endswith(".json") and "/technical/" not in n and not n.endswith("/root.json"):
+                    jd = json.loads(z.read(n).decode("utf-8"))
+                    disp = jd.get("display")
+                    if not disp:
+                        continue
+                    t = resolve_text(disp.get("title"), {})
+                    d = resolve_text(disp.get("description"), {})
+                    if not t:
+                        continue
+                    quests_data.append(
+                        {
+                            "id": "inc_" + Path(n).stem,
+                            "tabKey": "EXT_INCENDIUM",
+                            "tabLabel": "Incendium (The Nether)",
+                            "source": "Incendium (Stardust Labs)",
+                            "title": t,
+                            "color": "#fb923c",
+                            "desc": d or "Thành tựu chinh phục quần xã & công trình Nether Incendium.",
+                            "frame": disp.get("frame", "task"),
+                            "xp": (jd.get("rewards") or {}).get("experience", 0),
+                        }
+                    )
+
+    # Dungeons & Taverns (+ Overhauls) advancements
+    seen_dnt = set()
+    for zf in sorted(ext_dp_dir.glob("*.zip")):
+        if "dnt" in zf.name.lower() or "dungeons" in zf.name.lower():
+            with zipfile.ZipFile(zf) as z:
+                for n in sorted(z.namelist()):
+                    if "/advancement/" in n and n.endswith(".json") and "overlay" not in n and not n.endswith("/root.json"):
+                        jd = json.loads(z.read(n).decode("utf-8"))
+                        disp = jd.get("display")
+                        if not disp:
+                            continue
+                        t = resolve_text(disp.get("title"), {})
+                        d = resolve_text(disp.get("description"), {})
+                        if not t or t in seen_dnt:
+                            continue
+                        seen_dnt.add(t)
+                        quests_data.append(
+                            {
+                                "id": "dnt_" + Path(n).stem + "_" + str(len(seen_dnt)),
+                                "tabKey": "EXT_DNT",
+                                "tabLabel": "Dungeons & Taverns",
+                                "source": "Dungeons & Taverns (NovaWostra)",
+                                "title": t,
+                                "color": "#4ade80",
+                                "desc": d or "Thành tựu khám phá hầm ngục & công trình Dungeons & Taverns.",
+                                "frame": disp.get("frame", "task"),
+                                "xp": (jd.get("rewards") or {}).get("experience", 0),
+                            }
+                        )
 
     # 8. Major 5 Worldgen Datapacks Showcase (Official Modrinth Logos & Real Landscapes!)
     worldgen_showcases = [
@@ -506,8 +721,8 @@ def main() -> int:
         "worldgenShowcases": worldgen_showcases,
         "datapacks": ext_packs,
         "commands": [
-            {"cmd": "/trigger tm_dialog", "role": "Người chơi", "desc": "Mở Sổ Tay & Bảng Điều Khiển RPG 26.3 (5 Chương Nhiệm Vụ, 16 Mắt Ender, Triệu Hồi World Boss, Bàn Tế Rèn 3D)"},
-            {"cmd": "Phím L (Advancements)", "role": "Người chơi", "desc": "Mở cây 5 Chương Nhiệm Vụ Trip Monogatari (20 Mốc) & tiến độ 16 Mắt Ender 3D"},
+            {"cmd": "/trigger tm_dialog", "role": "Người chơi", "desc": "Mở Sổ Tay & Bảng Điều Khiển RPG 26.3 (4 Tab Thành Tựu 89 Mốc, 16 Mắt Ender, Triệu Hồi World Boss, Bàn Tế Rèn 3D)"},
+            {"cmd": "Phím L (Advancements)", "role": "Người chơi", "desc": "Mở cây 4 Tab Thành Tựu Trip Monogatari (89 Mốc / 10 Chương) cùng Thành Tựu Stellarity, Incendium & Dungeons & Taverns"},
             {"cmd": "/trip curios (hoặc /curios)", "role": "Người chơi", "desc": "Mở giao diện 6 Ô Cổ Vật & Phụ Kiện (Head, Necklace, Ring, Belt, Hands, Boots) lưu SQLite chống dupe"},
             {"cmd": "/trip waystone [tên]", "role": "Người chơi", "desc": "Dịch chuyển nhanh giữa tối đa 16 Waystone (Shift + Chuột phải Lodestone để lưu, CD 45s)"},
             {"cmd": "/trip grave", "role": "Người chơi", "desc": "Nhận lại 100% đồ & 75% EXP tại Bia Mộ Giữ Đồ gần nhất (tồn tại 120 phút, bán kính 6 block)"},

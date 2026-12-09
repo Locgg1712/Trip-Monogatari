@@ -1,0 +1,35 @@
+{
+  "parent": "trip_monogatari:quests/ch1_first_axe",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_chestplate"
+    },
+    "title": {
+      "text": "I.3 • Áo Giáp Kim Cương",
+      "color": "#22D3EE",
+      "bold": false
+    },
+    "description": {
+      "text": "Sở hữu Giáp Ngực Kim Cương để sẵn sàng săn Mini-Boss & khám phá hầm ngục.",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond_chestplate"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 120
+  }
+}

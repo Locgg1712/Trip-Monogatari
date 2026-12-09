@@ -1,0 +1,95 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_luxtructosaurus",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_block"
+    },
+    "title": {
+      "text": "VIII.6 • Kẻ Diệt Thế (5/5 World Boss)",
+      "color": "#EF4444",
+      "bold": true
+    },
+    "description": {
+      "text": "Thu thập Chiến Lợi Phẩm của đủ cả 5 World Boss tối thượng!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "warped_mosco": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_warped_mosco"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "hullbreaker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_hullbreaker"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tremorzilla": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_tremorzilla"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "void_worm": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_void_worm"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "luxtructosaurus": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_luxtructosaurus"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 2000
+  }
+}

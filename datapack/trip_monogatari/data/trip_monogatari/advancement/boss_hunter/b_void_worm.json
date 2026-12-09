@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_tremorzilla",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/edgeoftheastralplane"
+      }
+    },
+    "title": {
+      "text": "VIII.4 • Void Worm (Cự Xà Hư Vô)",
+      "color": "#A855F7",
+      "bold": true
+    },
+    "description": {
+      "text": "Triệu hồi tại The End & đánh bại Void Worm (2.600 HP)!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_void_worm"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1200
+  }
+}

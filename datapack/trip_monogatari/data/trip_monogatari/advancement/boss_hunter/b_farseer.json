@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_magnetron",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/watcher_claymore"
+      }
+    },
+    "title": {
+      "text": "III.6 • Farseer (Nhà Tiên Tri Hư Không)",
+      "color": "#A855F7",
+      "bold": false
+    },
+    "description": {
+      "text": "Hạ Farseer (420 HP) ở Tháp Cổ / Biên giới.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_farseer"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 360
+  }
+}

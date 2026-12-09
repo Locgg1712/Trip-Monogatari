@@ -1,0 +1,35 @@
+{
+  "parent": "trip_monogatari:quests/ch10_brush",
+  "display": {
+    "icon": {
+      "id": "minecraft:decorated_pot"
+    },
+    "title": {
+      "text": "X.2 • Mảnh Gốm Cổ Đại",
+      "color": "#F59E0B",
+      "bold": false
+    },
+    "description": {
+      "text": "Quét được một Mảnh Gốm Cổ (Pottery Sherd) từ tàn tích khảo cổ.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:decorated_pot_sherds"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 180
+  }
+}

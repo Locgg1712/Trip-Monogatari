@@ -1,16 +1,16 @@
 {
-  "parent": "trip_monogatari:quests/ch1_first_axe",
+  "parent": "trip_monogatari:quests/ch1_diamond_gear",
   "display": {
     "icon": {
       "id": "minecraft:lodestone"
     },
     "title": {
-      "text": "Chương I.2 — Đá Dịch Chuyển Waystone",
+      "text": "I.4 • Đá Dịch Chuyển Waystone",
       "color": "#38BDF8",
       "bold": false
     },
     "description": {
-      "text": "Sở hữu Lodestone — Shift+Chuột phải vào Lodestone để lưu Waystone (/trip waystone).",
+      "text": "Sở hữu Lodestone — Shift+Chuột phải để lưu tối đa 16 điểm dịch chuyển (/trip waystone).",
       "color": "gray"
     },
     "frame": "goal",
@@ -30,6 +30,6 @@
     }
   },
   "rewards": {
-    "experience": 120
+    "experience": 150
   }
 }

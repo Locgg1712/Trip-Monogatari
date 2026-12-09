@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:bow",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:ranged/freya_bow"
+      }
+    },
+    "title": {
+      "text": "IX.7 • Thần Cung Freya (Mưa Sao Trời)",
+      "color": "#38BDF8",
+      "bold": false
+    },
+    "description": {
+      "text": "Chế tạo 3×3 hoặc nhặt Thần Cung Freya (rơi 20% từ Farseer / Void Worm).",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "weapon_freya_celestial_bow"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 400
+  }
+}

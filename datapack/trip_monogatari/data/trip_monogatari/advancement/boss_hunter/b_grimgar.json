@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_the_immortal",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_axe",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:weapon/demoniccleaver"
+      }
+    },
+    "title": {
+      "text": "IV.5 • Grimgar (Chiến Tướng Rừng)",
+      "color": "#D97706",
+      "bold": false
+    },
+    "description": {
+      "text": "Hạ Dungeon Boss Grimgar (680 HP) trong Hầm Ngục Rừng.",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_grimgar_bugbear"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 380
+  }
+}

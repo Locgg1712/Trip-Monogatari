@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:shield/medusa_shield"
+      }
+    },
+    "title": {
+      "text": "IX.9 • Khiên Hắc Xà Medusa (Hóa Đá)",
+      "color": "#22C55E",
+      "bold": false
+    },
+    "description": {
+      "text": "Chế tạo 3×3 hoặc nhặt Khiên Medusa (đỡ đòn hóa đá Slowness IV mọi quái áp sát!).",
+      "color": "gray"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "weapon_medusa_aegis_shield"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 420
+  }
+}

@@ -5,12 +5,12 @@
       "id": "minecraft:iron_axe"
     },
     "title": {
-      "text": "Chương I.1 — Bước Chân Đầu Tiên",
+      "text": "I.1 • Bước Chân Đầu Tiên",
       "color": "#4ADE80",
       "bold": false
     },
     "description": {
-      "text": "Chế tạo Rìu Sắt (chặt cây bằng Timber + lá tự rụng nhanh!).",
+      "text": "Chế tạo Rìu Sắt — chặt nguyên cây nhanh bằng Timber & lá tự rụng nhanh.",
       "color": "gray"
     },
     "frame": "task",

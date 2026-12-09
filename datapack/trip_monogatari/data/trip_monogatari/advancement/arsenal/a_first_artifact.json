@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:turtle_helmet",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:hat/swimming_goggles"
+      }
+    },
+    "title": {
+      "text": "IX.12 • Kho Báu Cổ Vật Đầu Tiên",
+      "color": "#FACC15",
+      "bold": false
+    },
+    "description": {
+      "text": "Nhặt 1 trong 16 Cổ Vật (hạ Mimic rơi 100%!) & đeo trong /trip curios.",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:is_artifact": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 160
+  }
+}

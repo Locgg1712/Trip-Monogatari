@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:arsenal/a_freya_bow",
+  "display": {
+    "icon": {
+      "id": "minecraft:trident",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:ranged/aegir_trident"
+      }
+    },
+    "title": {
+      "text": "IX.8 • Đinh Ba Hải Thần Aegir",
+      "color": "#06B6D4",
+      "bold": true
+    },
+    "description": {
+      "text": "Chế tạo 3×3 hoặc nhặt Đinh Ba Aegir (20% từ Hullbreaker — gọi Sét Đại Dương!).",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "weapon_aegir_ocean_trident"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 600
+  }
+}

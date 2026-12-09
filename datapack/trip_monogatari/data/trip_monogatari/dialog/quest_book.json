@@ -1,7 +1,7 @@
 {
   "type": "minecraft:multi_action",
   "title": {
-    "text": "Sổ Tay Nhiệm Vụ — 5 Chương Trip Monogatari",
+    "text": "Sổ Tay Thành Tựu — 10 Chương (4 Tab Phím L)",
     "color": "gold",
     "bold": true
   },
@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Nhấn phím [L] (Advancements → Trip Monogatari) để theo dõi cây 20 nhiệm vụ thuộc 5 Chương:\n• Chương I: Khởi đầu, Timber, Waystones & Nether\n• Chương II: Nông nghiệp Crop & Kettle, 40 món SOL (+10 Tim) & Câu cá Biome/Lava\n• Chương III: 16 Cổ Vật (/trip curios) & 24 Vũ Khí Boss 3D\n• Chương IV: 16 Mắt Ender 3D & Bàn Tế Triệu Hồi 20 Boss\n• Chương V: Chinh phục The End (Stellarity × Nullscape) & World Boss Tier 5!",
+        "text": "Nhấn phím [L] để mở 4 Tab Thành Tựu chính chủ (~89 mốc thuộc 10 Chương):\n• Tab 1 — Hành Trình & Phiêu Lưu: Sinh Tồn, Cần Thủ 3 Chiều, Cổng The End & Khảo Cổ/Đĩa Nhạc\n• Tab 2 — Săn 20 Boss 3D: Theo dõi riêng từng Boss (6 Mini, 3 Raid, 6 Dungeon, 5 World Boss Tier 4–5)\n• Tab 3 — Thần Binh & Cổ Vật: 24 Thần Binh 3D, 3 Khiên Phản Đòn, 6 Mũ 3D & 16 Cổ Vật\n• Tab 4 — End Remastered: Theo dõi chi tiết từng viên trong 16 Mắt Ender 3D!",
         "color": "gray"
       }
     }

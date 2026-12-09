@@ -1,0 +1,42 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_mimic",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield",
+      "components": {
+        "minecraft:item_model": "trip_monogatari:shield/tyr_shield"
+      }
+    },
+    "title": {
+      "text": "III.2 • Royal Guard (Cận Vệ Hoàng Gia)",
+      "color": "#FACC15",
+      "bold": false
+    },
+    "description": {
+      "text": "Hạ Royal Guard (320 HP) trong Pháo đài/Dinh thự Illager.",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_royal_guard"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 220
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "parent": "trip_monogatari:boss_hunter/b_farseer",
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_block"
+    },
+    "title": {
+      "text": "III.7 • Thợ Săn Mini-Boss (6/6)",
+      "color": "#FACC15",
+      "bold": true
+    },
+    "description": {
+      "text": "Hạ trọn bộ 6 Mini-Boss 3D của Trip Monogatari!",
+      "color": "gray"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "mimic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_mimic"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "royal_guard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_royal_guard"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "fair_challenger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_fair_challenger"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "witch_sister": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_witch_sister"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "magnetron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_magnetron"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "farseer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "predicates": {
+              "minecraft:custom_data": {
+                "trip_monogatari:item": "trophy_farseer"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 750
+  }
+}

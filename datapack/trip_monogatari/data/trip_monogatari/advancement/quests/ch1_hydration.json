@@ -1,0 +1,37 @@
+{
+  "parent": "trip_monogatari:quests/ch1_first_axe",
+  "display": {
+    "icon": {
+      "id": "minecraft:honey_bottle"
+    },
+    "title": {
+      "text": "I.2 • Giải Khát & Cân Bằng Nhiệt",
+      "color": "#38BDF8",
+      "bold": false
+    },
+    "description": {
+      "text": "Uống Chai Nước, Xô Sữa hoặc Chai Mật Ong để hồi +8/20 Độ Khát trên ActionBar.",
+      "color": "gray"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:potion",
+            "minecraft:milk_bucket",
+            "minecraft:honey_bottle"
+          ]
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 80
+  }
+}
