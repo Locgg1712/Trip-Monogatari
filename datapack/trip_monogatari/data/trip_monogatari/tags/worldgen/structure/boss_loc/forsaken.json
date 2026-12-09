@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:ancient_city",
+      "required": false
+    },
+    {
+      "id": "nova_structures:sealing_halls",
+      "required": false
+    },
+    {
+      "id": "explorify:black_spiral",
+      "required": false
+    }
+  ]
+}

@@ -28,12 +28,17 @@
       },
       "minecraft:lore": [
         {
-          "text": "Cầm trên tay & mở /trigger tm_dialog → Triệu Hồi Tremorzilla",
+          "text": "Vật Phẩm Triệu Hồi Tremorzilla — Quái Thú Hạt Nhân (KHÔNG cần lệnh!)",
           "color": "gold",
           "italic": false
         },
         {
-          "text": "Khu vực khuyến nghị: Hang sâu / Khu vực trống Overworld",
+          "text": "Tìm Bàn Tế Triệu Hồi tại: Đấu Trường Lò Phản Ứng Tremorzilla (29×29 Ngoài Trời) / Badlands Outpost",
+          "color": "aqua",
+          "italic": false
+        },
+        {
+          "text": "Ném (Q) vật phẩm này lên mặt Bàn Tế để khai chiến!",
           "color": "gray",
           "italic": true
         }

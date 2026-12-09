@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nova_structures:trident_trial_monument",
+      "required": false
+    },
+    {
+      "id": "nova_structures:conduit_ruin",
+      "required": false
+    },
+    {
+      "id": "hopo:underwater/underwater_city",
+      "required": false
+    },
+    {
+      "id": "kattersstructures:deep_blue_city",
+      "required": false
+    },
+    {
+      "id": "minecraft:monument",
+      "required": false
+    }
+  ]
+}

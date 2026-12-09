@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "hopo:mineshaft/deepslate_mineshaft",
+      "required": false
+    },
+    {
+      "id": "hopo:mineshaft/biomes/sulfur_mineshaft",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/mining_outpost",
+      "required": false
+    },
+    {
+      "id": "nova_structures:cave_chamber_dungeon_colony",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nova_structures:creeping_crypt",
+      "required": false
+    },
+    {
+      "id": "nova_structures:bogged_camp",
+      "required": false
+    },
+    {
+      "id": "minecraft:stronghold",
+      "required": false
+    }
+  ]
+}

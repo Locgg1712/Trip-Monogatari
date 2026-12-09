@@ -1,0 +1,8 @@
+execute if block ~ ~ ~ #minecraft:replaceable run setblock ~ ~ ~ minecraft:gilded_blackstone
+execute unless block ~ ~ ~ minecraft:gilded_blackstone if block ~ ~1 ~ #minecraft:replaceable run setblock ~ ~1 ~ minecraft:gilded_blackstone
+summon minecraft:marker ~ ~1.0 ~ {Tags:["tm.marker","tm.summon_altar","tm.sa_luxtructosaurus","smithed.entity"]}
+summon minecraft:item_display ~ ~1.55 ~ {Tags:["tm.sa_disp","tm.sa_disp_luxtructosaurus","smithed.entity"],item:{id:"minecraft:blaze_powder",count:1},billboard:"fixed",Glowing:1b,brightness:{block:15,sky:15},transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.65f,0.65f,0.65f]}}
+summon minecraft:text_display ~ ~2.45 ~ {Tags:["tm.sa_text","tm.sa_text_luxtructosaurus","smithed.entity"],billboard:"center",background:1711276032,see_through:0b,brightness:{block:15,sky:15},text:[{"text": "✦ BÀN TẾ TRIỆU HỒI: Luxtructosaurus — Khủng Long Nhật Thực (Tier 5)\n", "color": "#F97316", "bold": true}, {"text": "Ném (Q) [Hổ Phách Cổ Đại] lên bệ để khai chiến!", "color": "gray"}]}
+particle minecraft:flame ~ ~1.5 ~ 0.8 0.8 0.8 0.1 40 force
+playsound minecraft:block.beacon.activate block @a[distance=..48] ~ ~ ~ 1.2 0.85
+tellraw @a[distance=..48] [{"text":"✦ [BÀN TẾ TRIỆU HỒI] ","color":"gold","bold":true},{"text":"Bạn đã phát hiện Bàn Tế của ","color":"gray"},{"text":"Luxtructosaurus — Khủng Long Nhật Thực (Tier 5)","color":"#F97316","bold":true},{"text":"! Ném (Q) ","color":"gray"},{"text":"Hổ Phách Cổ Đại","color":"yellow","bold":true},{"text":" lên bệ để khai chiến!","color":"gray"}]

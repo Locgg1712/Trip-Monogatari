@@ -570,6 +570,14 @@
         </div>
       </div>
 
+      <div class="callout" style="margin-bottom:14px">
+        <h4>🏛️ Hệ Thống 20 Boss Gắn Công Trình &amp; 6 Bàn Tế Triệu Hồi (100% Không Cần Dòng Lệnh!)</h4>
+        <p style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.68">
+          • <strong>14 Boss Tự Xuất Hiện:</strong> Gắn Zero-Tick vào đúng công trình khổng lồ của 24 Datapack (<code>Ancient City</code>, <code>Lone Citadel</code>, <code>Catacomb</code>, <code>Skyhold</code>, <code>Illager Manor</code>, <code>Nether Keep</code>, <code>Đền Thánh Tích</code>...) — mỗi công trình chỉ thức tỉnh <strong>1 Boss canh giữ</strong>, không spawn bừa ngoài đồng!<br/>
+          • <strong>6 World Boss Triệu Hồi:</strong> Mỗi con có <strong>Bàn Tế Triệu Hồi cố định (KHÔNG chế tạo được)</strong> gắn tại Đền / Đấu Trường riêng — bao gồm <strong>Đấu Trường Lò Phản Ứng Tremorzilla 29×29 ngoài trời</strong> (<code>trip_monogatari:tremorzilla_arena</code>)! Chỉ cần chế Vật Phẩm Triệu Hồi 3×3 rồi <strong>ném (<code>Q</code>) lên mặt Bàn Tế</strong> để khai chiến!
+        </p>
+      </div>
+
       <section class="calc-panel">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
           <img src="${esc(calcBoss.icon)}" width="56" height="56" alt="${esc(calcBoss.title)}" style="object-fit:contain;background:var(--surface-slot);border:1px solid var(--border-gold);border-radius:4px;padding:3px" />
@@ -1296,11 +1304,12 @@
       </div>
 
       <div class="callout">
-        <h4>📍 Nơi Gặp / Cách Triệu Hồi</h4>
-        <p style="margin:0;font-size:0.85rem;color:var(--text-muted)">${esc(b.spawnNote)}</p>
+        <h4>📍 ${b.spawnMode === "SANCTUARY_ALTAR" ? "🏛️ Bàn Tế Triệu Hồi Cố Định (Không Chế Tạo Được · 0 Lệnh)" : "🏰 Công Trình Canh Giữ (Tự Thức Tỉnh 1 Boss / Công Trình)"}</h4>
+        <p style="margin:0 0 8px;font-size:0.85rem;color:var(--text-muted)">${esc(b.spawnNote)}</p>
+        ${b.structures && b.structures.length ? `<div class="badge-row">${b.structures.map((st) => `<span class="badge steel"><code>${esc(st)}</code></span>`).join("")}</div>` : ""}
       </div>
 
-      ${b.summon ? `<h4 class="wiki-h2" style="margin-top:12px">🕯️ Công Thức Chế Tạo Vật Phẩm Triệu Hồi: ${esc(b.summon.name)}</h4>${renderCraftingGui(b.summon.grid, b.icon, b.summon.name, "Cầm trên tay → <code>/trigger tm_dialog</code> để thực hiện Nghi Thức Triệu Hồi 3 giây.")}` : ""}
+      ${b.summon ? `<h4 class="wiki-h2" style="margin-top:12px">🕯️ Công Thức Chế Tạo Vật Phẩm Triệu Hồi: ${esc(b.summon.name)}</h4>${renderCraftingGui(b.summon.grid, b.icon, b.summon.name, `Tìm <strong>Bàn Tế Triệu Hồi</strong> tại <strong>${esc(b.sanctuaryName || "Đền Triệu Hồi")}</strong> rồi <strong>ném (<code>Q</code>)</strong> vật phẩm này lên mặt bệ → Nghi thức 3 giây (KHÔNG cần dòng lệnh!).`)}` : ""}
 
       <h4 class="wiki-h2" style="margin-top:14px">⚔️ Bộ Kỹ Năng Chiến Đấu (Có Vòng Cảnh Báo Telegraph)</h4>
       <div class="table-wrap" style="margin-bottom:14px">

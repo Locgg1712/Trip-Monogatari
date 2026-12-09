@@ -28,12 +28,17 @@
       },
       "minecraft:lore": [
         {
-          "text": "Cầm trên tay & mở /trigger tm_dialog → Triệu Hồi Witch Sisters (Kaidaia, Malificaia, Sylvanaia)",
+          "text": "Vật Phẩm Triệu Hồi Tam Tỷ Phù Thủy (Witch Sisters) (KHÔNG cần lệnh!)",
           "color": "gold",
           "italic": false
         },
         {
-          "text": "Khu vực khuyến nghị: Đầm Lầy / Túp Lều Phù Thủy",
+          "text": "Tìm Bàn Tế Triệu Hồi tại: Biệt Thự / Vòng Tròn Phù Thủy (DnT / Katter)",
+          "color": "aqua",
+          "italic": false
+        },
+        {
+          "text": "Ném (Q) vật phẩm này lên mặt Bàn Tế để khai chiến!",
           "color": "gray",
           "italic": true
         }

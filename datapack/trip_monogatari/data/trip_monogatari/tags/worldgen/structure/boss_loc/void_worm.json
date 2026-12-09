@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nullscape:dragon_skeleton",
+      "required": false
+    },
+    {
+      "id": "nullscape:rift",
+      "required": false
+    },
+    {
+      "id": "nova_structures:end_castle",
+      "required": false
+    },
+    {
+      "id": "stellarity:obsidian_spike",
+      "required": false
+    }
+  ]
+}

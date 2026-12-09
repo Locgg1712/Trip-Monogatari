@@ -1,0 +1,3 @@
+tag @s remove tm.sa_needs_visual
+summon minecraft:item_display ~ ~0.55 ~ {Tags:["tm.sa_disp","tm.sa_disp_tremorzilla","smithed.entity"],item:{id:"minecraft:emerald",count:1},billboard:"fixed",Glowing:1b,brightness:{block:15,sky:15},transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[0.65f,0.65f,0.65f]}}
+summon minecraft:text_display ~ ~1.45 ~ {Tags:["tm.sa_text","tm.sa_text_tremorzilla","smithed.entity"],billboard:"center",background:1711276032,see_through:0b,brightness:{block:15,sky:15},text:[{"text": "✦ BÀN TẾ TRIỆU HỒI: Tremorzilla — Quái Thú Hạt Nhân\n", "color": "#4ADE80", "bold": true}, {"text": "Ném (Q) [Lõi Hạt Nhân Sơ Khai] lên bệ để khai chiến!", "color": "gray"}]}

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nova_structures:end_lighthouse",
+      "required": false
+    },
+    {
+      "id": "structory_towers:end/end_tower",
+      "required": false
+    },
+    {
+      "id": "stellarity:chapel_of_light",
+      "required": false
+    },
+    {
+      "id": "explorify:end_shipwreck",
+      "required": false
+    }
+  ]
+}

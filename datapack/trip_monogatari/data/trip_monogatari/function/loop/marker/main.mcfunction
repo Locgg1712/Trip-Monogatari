@@ -3,3 +3,4 @@ execute if entity @s[tag=tm.fld_anchor] run function trip_monogatari:mechanic/fa
 execute if entity @s[tag=tm.portal_cinematic] run function trip_monogatari:end_remastered/portal/cinematic_tick
 execute if entity @s[tag=tm.summon_ritual] run function trip_monogatari:boss/ritual_tick
 execute if entity @s[tag=tm.forge_altar] run function trip_monogatari:altar/tick
+execute if entity @s[tag=tm.summon_altar] run function trip_monogatari:summon_altar/tick

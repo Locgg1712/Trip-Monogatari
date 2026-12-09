@@ -1,0 +1,46 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:map",
+          "modifier": [
+            {
+              "type": "minecraft:exploration_map",
+              "destination": "trip_monogatari:boss_loc/warped_mosco",
+              "decoration": "minecraft:target_x",
+              "zoom": 2,
+              "search_radius": 100,
+              "skip_existing_chunks": false
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Bản Đồ Đền Triệu Hồi: Warped Mosco — Quái Vật Nấm Xanh",
+                  "color": "#2DD4BF",
+                  "bold": true
+                },
+                "minecraft:rarity": "epic",
+                "minecraft:lore": [
+                  {
+                    "text": "Dẫn đường tới: Tiền Đồn & Tháp Warped (Structory / DnT · Nether)",
+                    "color": "gold",
+                    "italic": false
+                  },
+                  {
+                    "text": "Ném [Túi Máu Warped] lên Bàn Tế tại đó để triệu hồi Boss!",
+                    "color": "gray",
+                    "italic": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

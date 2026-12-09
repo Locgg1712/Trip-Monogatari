@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "6 Đền Triệu Hồi & 14 Boss Công Trình (0 Lệnh!)",
+    "color": "red",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "✦ KHÔNG CẦN DÒNG LỆNH ĐỂ TRIỆU HỒI BOSS!\n• 14 Boss Tự Xuất Hiện: Tự động thức tỉnh khi bạn bước vào đúng công trình canh giữ (Ancient City, Lone Citadel, Catacomb, Illager Manor, Skyhold, Nether Keep, Đền Thánh Tích, Tháp Pháp Sư...).\n• 6 World Boss Triệu Hồi: Mỗi con có Bàn Tế Triệu Hồi cố định gắn tại Đền / Đấu Trường riêng (KHÔNG chế tạo được!). Chỉ cần chế Vật Phẩm Triệu Hồi 3×3 rồi ném (Q) lên Bàn Tế tại công trình tương ứng:\n  1. Tam Tỷ Phù Thủy → Biệt Thự / Vòng Tròn Phù Thủy\n  2. Warped Mosco → Tiền Đồn / Tháp Warped (Nether)\n  3. Hullbreaker → Đền Đinh Ba / Thành Phố Biển Sâu\n  4. Tremorzilla → Đấu Trường Lò Phản Ứng Tremorzilla (29×29 Ngoài Trời!)\n  5. Void Worm → Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End\n  6. Luxtructosaurus → Bàn Tế Địa Ngục / Thành Cấm Địa (Incendium)",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "← Quay Lại Menu Chính",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 1"
+      }
+    }
+  ]
+}

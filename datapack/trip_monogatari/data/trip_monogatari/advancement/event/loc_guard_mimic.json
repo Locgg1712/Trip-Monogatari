@@ -1,0 +1,22 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "in_structure": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "#trip_monogatari:boss_loc/mimic"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:structure_boss/enter_mimic"
+  }
+}

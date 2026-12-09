@@ -1,0 +1,46 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:map",
+          "modifier": [
+            {
+              "type": "minecraft:exploration_map",
+              "destination": "trip_monogatari:boss_loc/luxtructosaurus",
+              "decoration": "minecraft:target_x",
+              "zoom": 2,
+              "search_radius": 100,
+              "skip_existing_chunks": false
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Bản Đồ Đền Triệu Hồi: Luxtructosaurus — Khủng Long Nhật Thực (Tier 5)",
+                  "color": "#F97316",
+                  "bold": true
+                },
+                "minecraft:rarity": "epic",
+                "minecraft:lore": [
+                  {
+                    "text": "Dẫn đường tới: Bàn Tế Địa Ngục / Thành Cấm Địa / Lò Nether (Incendium)",
+                    "color": "gold",
+                    "italic": false
+                  },
+                  {
+                    "text": "Ném [Hổ Phách Cổ Đại] lên Bàn Tế tại đó để triệu hồi Boss!",
+                    "color": "gray",
+                    "italic": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

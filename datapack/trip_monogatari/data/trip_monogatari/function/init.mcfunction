@@ -12,6 +12,7 @@ scoreboard objectives add tm.sol_count dummy
 scoreboard objectives add tm.lava_bite dummy
 scoreboard objectives add tm.combo dummy
 scoreboard objectives add tm.shield_cd dummy
+scoreboard objectives add tm.sa_cd dummy
 scoreboard objectives add tm.sol_v_apple dummy
 scoreboard objectives add tm.sol_v_baked_potato dummy
 scoreboard objectives add tm.sol_v_beetroot_soup dummy

@@ -28,12 +28,17 @@
       },
       "minecraft:lore": [
         {
-          "text": "Cầm trên tay & mở /trigger tm_dialog → Triệu Hồi Void Worm",
+          "text": "Vật Phẩm Triệu Hồi Void Worm — Rồng Giun Hư Không (KHÔNG cần lệnh!)",
           "color": "gold",
           "italic": false
         },
         {
-          "text": "Khu vực khuyến nghị: The End (Stellarity × Nullscape)",
+          "text": "Tìm Bàn Tế Triệu Hồi tại: Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End (The End)",
+          "color": "aqua",
+          "italic": false
+        },
+        {
+          "text": "Ném (Q) vật phẩm này lên mặt Bàn Tế để khai chiến!",
           "color": "gray",
           "italic": true
         }

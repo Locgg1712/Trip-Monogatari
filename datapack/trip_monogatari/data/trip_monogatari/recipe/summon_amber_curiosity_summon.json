@@ -28,12 +28,17 @@
       },
       "minecraft:lore": [
         {
-          "text": "Cầm trên tay & mở /trigger tm_dialog → Triệu Hồi Luxtructosaurus",
+          "text": "Vật Phẩm Triệu Hồi Luxtructosaurus — Khủng Long Nhật Thực (Tier 5) (KHÔNG cần lệnh!)",
           "color": "gold",
           "italic": false
         },
         {
-          "text": "Khu vực khuyến nghị: Nether / Hang Nham Thạch",
+          "text": "Tìm Bàn Tế Triệu Hồi tại: Bàn Tế Địa Ngục / Thành Cấm Địa / Lò Nether (Incendium)",
+          "color": "aqua",
+          "italic": false
+        },
+        {
+          "text": "Ném (Q) vật phẩm này lên mặt Bàn Tế để khai chiến!",
           "color": "gray",
           "italic": true
         }

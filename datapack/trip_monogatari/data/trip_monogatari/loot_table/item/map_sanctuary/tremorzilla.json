@@ -1,0 +1,46 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:map",
+          "modifier": [
+            {
+              "type": "minecraft:exploration_map",
+              "destination": "trip_monogatari:boss_loc/tremorzilla",
+              "decoration": "minecraft:target_x",
+              "zoom": 2,
+              "search_radius": 100,
+              "skip_existing_chunks": false
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Bản Đồ Đền Triệu Hồi: Tremorzilla — Quái Thú Hạt Nhân",
+                  "color": "#4ADE80",
+                  "bold": true
+                },
+                "minecraft:rarity": "epic",
+                "minecraft:lore": [
+                  {
+                    "text": "Dẫn đường tới: Đấu Trường Lò Phản Ứng Tremorzilla (29×29 Ngoài Trời) / Badlands Outpost",
+                    "color": "gold",
+                    "italic": false
+                  },
+                  {
+                    "text": "Ném [Lõi Hạt Nhân Sơ Khai] lên Bàn Tế tại đó để triệu hồi Boss!",
+                    "color": "gray",
+                    "italic": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

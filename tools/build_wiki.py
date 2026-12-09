@@ -229,7 +229,11 @@ def main() -> int:
         "note": "Ném (Q) lên Smithing Table / Lodestone / Chiseled Polished Blackstone để dựng Bàn Tế Rèn cố định ở nhà! (Hoặc hạ bất kỳ Boss nào → Bàn Tế tự mọc ngay tại chỗ!)",
     }
 
-    # 4. Build 20 Bosses Data (EACH WITH ITS OWN INDIVIDUAL 3D RENDER!)
+    # 4. Build 20 Bosses Data (EACH WITH ITS OWN INDIVIDUAL 3D RENDER + REAL STRUCTURE LOCATIONS!)
+    from build_step4b_structures_and_altars import STRUCTURE_GUARDIANS, SUMMON_ALTARS
+    sa_by_boss = {x["boss_id"]: x for x in SUMMON_ALTARS}
+    sg_by_boss = {x["boss_id"]: x for x in STRUCTURE_GUARDIANS}
+
     weapon_by_boss = {w["boss_id"]: w for w in WEAPONS if w.get("boss_id")}
     eye_by_id = {e["id"]: e for e in eyes_data}
 
@@ -263,6 +267,21 @@ def main() -> int:
                 "key": rec["key"],
                 "grid": build_grid(rec["pattern"], rec["key"]),
             }
+        sa_info = sa_by_boss.get(b["id"])
+        sg_info = sg_by_boss.get(b["id"])
+        if sa_info:
+            spawn_note = f"Bàn Tế Triệu Hồi Cố Định (không chế tạo được) tại: {sa_info['sanctuary_name']}. Ném (Q) [{sa_info['relic_name']}] lên mặt bệ để khai chiến!"
+            struct_ids = sa_info["structures"]
+            spawn_mode = "SANCTUARY_ALTAR"
+        elif sg_info:
+            spawn_note = f"Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): {sg_info['loc_label']}."
+            struct_ids = sg_info["structures"]
+            spawn_mode = "STRUCTURE_GUARDIAN"
+        else:
+            spawn_note = b["spawn_note"]
+            struct_ids = []
+            spawn_mode = "NATURAL"
+
         bosses_data.append(
             {
                 "index": idx,
@@ -286,7 +305,10 @@ def main() -> int:
                 "signatureWeapon": sig_w["name"] if sig_w else None,
                 "signatureWeaponId": sig_w["id"] if sig_w else None,
                 "signatureWeaponIcon": f"assets/weapons/{sig_w['id']}.png" if sig_w else None,
-                "spawnNote": b["spawn_note"],
+                "spawnNote": spawn_note,
+                "spawnMode": spawn_mode,
+                "structures": struct_ids,
+                "sanctuaryName": sa_info["sanctuary_name"] if sa_info else None,
                 "summon": summon_obj,
                 "skills": skills_list,
                 "icon": f"assets/bosses/{b['id']}.png",

@@ -28,12 +28,17 @@
       },
       "minecraft:lore": [
         {
-          "text": "Cầm trên tay & mở /trigger tm_dialog → Triệu Hồi Warped Mosco",
+          "text": "Vật Phẩm Triệu Hồi Warped Mosco — Quái Vật Nấm Xanh (KHÔNG cần lệnh!)",
           "color": "gold",
           "italic": false
         },
         {
-          "text": "Khu vực khuyến nghị: Nether (Warped / Crimson Forest)",
+          "text": "Tìm Bàn Tế Triệu Hồi tại: Tiền Đồn & Tháp Warped (Structory / DnT · Nether)",
+          "color": "aqua",
+          "italic": false
+        },
+        {
+          "text": "Ném (Q) vật phẩm này lên mặt Bàn Tế để khai chiến!",
           "color": "gray",
           "italic": true
         }

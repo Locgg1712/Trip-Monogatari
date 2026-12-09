@@ -732,7 +732,15 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Chiến Búa Lõi Redstone",
       "signatureWeaponId": "redstone_fuse_hammer",
       "signatureWeaponIcon": "assets/weapons/redstone_fuse_hammer.png",
-      "spawnNote": "Đợt cuối Raid Làng / Pháo đài Illager",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Phòng Thí Nghiệm Biển Sâu / Tháp Kỹ Sư / Đền Chiến Đấu T4–T5.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "kattersstructures:deep_blue_labs",
+        "structory_towers:engineer_tower",
+        "nova_structures:shrine_combat_tier_4",
+        "nova_structures:shrine_combat_tier_5"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -782,7 +790,15 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Trọng Kiếm Hắc Kỵ Sĩ",
       "signatureWeaponId": "megaknight_fuse_blade",
       "signatureWeaponIcon": "assets/weapons/megaknight_fuse_blade.png",
-      "spawnNote": "Raid Làng / Pillager Outpost Overhaul",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Pháo Đài Mây Skyhold / Căn Cứ Illager Hideout / Lâu Đài Taiga.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "kattersstructures:skyhold",
+        "nova_structures:illager_hideout",
+        "nova_structures:remnant_taiga_castle",
+        "kattersstructures:armory"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -832,7 +848,15 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Yêu Đao Muramasa Của Shogun",
       "signatureWeaponId": "shogun_muramasa",
       "signatureWeaponIcon": "assets/weapons/shogun_muramasa.png",
-      "spawnNote": "Đợt cuối Raid / Woodland Mansion Overhaul",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Đền Thánh Tích / Đền Chiến Đấu T6 / Tháp Phương Đông.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "structory_towers:sacred_relic_temple",
+        "nova_structures:shrine_combat_tier_6",
+        "structory_towers:ancient_temple",
+        "towns_and_towers:exclusives/pillager_outpost_oriental"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -882,7 +906,15 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Đại Khiên Hoàng Gia Tyr",
       "signatureWeaponId": "royal_guard_tyr_shield",
       "signatureWeaponIcon": "assets/weapons/royal_guard_tyr_shield.png",
-      "spawnNote": "Hộ vệ trong Pháo đài & Dinh thự Illager",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Dinh Thự Illager Manor / Woodland Mansion / Doanh Trại.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "nova_structures:illager_manor",
+        "nova_structures:illager_barracks",
+        "minecraft:mansion",
+        "minecraft:pillager_outpost"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -925,7 +957,15 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Lichblade Bất Tử Thức Tỉnh",
       "signatureWeaponId": "immortal_lichblade",
       "signatureWeaponIcon": "assets/weapons/immortal_lichblade.png",
-      "spawnNote": "Hầm mộ Undead & Dungeons & Taverns",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Hầm Mộ Catacomb / Undead Crypt / Lăng Mộ Mausoleum.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "nova_structures:catacomb",
+        "nova_structures:undead_crypt",
+        "explorify:mausoleum",
+        "kattersstructures:graveyard"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -975,7 +1015,15 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Lưỡi Kiếm Vết Nứt Hư Vô",
       "signatureWeaponId": "astral_void_blade",
       "signatureWeaponIcon": "assets/weapons/astral_void_blade.png",
-      "spawnNote": "Triệu hồi tại The End bằng Trùng Hư Vô Bí Ẩn",
+      "spawnNote": "Bàn Tế Triệu Hồi Cố Định (không chế tạo được) tại: Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End (The End). Ném (Q) [Ấu Trùng Hư Không] lên mặt bệ để khai chiến!",
+      "spawnMode": "SANCTUARY_ALTAR",
+      "structures": [
+        "nullscape:dragon_skeleton",
+        "nullscape:rift",
+        "nova_structures:end_castle",
+        "stellarity:obsidian_spike"
+      ],
+      "sanctuaryName": "Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End (The End)",
       "summon": {
         "id": "mysterious_worm",
         "name": "Trùng Hư Vô Bí Ẩn (Triệu Hồi Void Worm)",
@@ -1105,7 +1153,14 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Huyết Kiếm Warped Mosco",
       "signatureWeaponId": "hemolymph_bloodedge",
       "signatureWeaponIcon": "assets/weapons/hemolymph_bloodedge.png",
-      "spawnNote": "Triệu hồi tại Nether bằng Bọc Huyết Tương Biến Dị",
+      "spawnNote": "Bàn Tế Triệu Hồi Cố Định (không chế tạo được) tại: Tiền Đồn & Tháp Warped (Structory / DnT · Nether). Ném (Q) [Túi Máu Warped] lên mặt bệ để khai chiến!",
+      "spawnMode": "SANCTUARY_ALTAR",
+      "structures": [
+        "structory_towers:nether/warped_outpost",
+        "nova_structures:nether_skeleton_tower_warped",
+        "nova_structures:nether_skeleton_camp_warped"
+      ],
+      "sanctuaryName": "Tiền Đồn & Tháp Warped (Structory / DnT · Nether)",
       "summon": {
         "id": "hemolymph_sac",
         "name": "Bọc Huyết Tương Biến Dị (Triệu Hồi Warped Mosco)",
@@ -1235,7 +1290,14 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Lưỡi Hái Hắc Ám The Forsaken",
       "signatureWeaponId": "forsaken_sculk_scythe",
       "signatureWeaponIcon": "assets/weapons/forsaken_sculk_scythe.png",
-      "spawnNote": "Ancient City Overhaul / Hang Bóng Tối",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Thành Cổ Ancient City (DnT Overhaul) / Đại Điện Phong Ấn.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "minecraft:ancient_city",
+        "nova_structures:sealing_halls",
+        "explorify:black_spiral"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -1285,7 +1347,13 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Đại Đao Phản Ứng Hạt Nhân",
       "signatureWeaponId": "tremor_creation_splitter",
       "signatureWeaponIcon": "assets/weapons/tremor_creation_splitter.png",
-      "spawnNote": "Triệu hồi bằng Thanh Nhiên Liệu Uranium",
+      "spawnNote": "Bàn Tế Triệu Hồi Cố Định (không chế tạo được) tại: Đấu Trường Lò Phản Ứng Tremorzilla (29×29 Ngoài Trời) / Badlands Outpost. Ném (Q) [Lõi Hạt Nhân Sơ Khai] lên mặt bệ để khai chiến!",
+      "spawnMode": "SANCTUARY_ALTAR",
+      "structures": [
+        "trip_monogatari:tremorzilla_arena",
+        "nova_structures:badlands_miner_outpost"
+      ],
+      "sanctuaryName": "Đấu Trường Lò Phản Ứng Tremorzilla (29×29 Ngoài Trời) / Badlands Outpost",
       "summon": {
         "id": "nuclear_core_summon",
         "name": "Thanh Nhiên Liệu Uranium (Triệu Hồi Tremorzilla)",
@@ -1415,7 +1483,16 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Thánh Kiếm Vực Thẳm Hullbreaker",
       "signatureWeaponId": "hullbreaker_abyssal_blade",
       "signatureWeaponIcon": "assets/weapons/hullbreaker_abyssal_blade.png",
-      "spawnNote": "Triệu hồi tại Đại Dương Sâu bằng Chuông Vực Thẳm",
+      "spawnNote": "Bàn Tế Triệu Hồi Cố Định (không chế tạo được) tại: Đền Đinh Ba / Thành Phố Biển Sâu (DnT / Hopo / Katter). Ném (Q) [Ngọc Trai Vực Thẳm] lên mặt bệ để khai chiến!",
+      "spawnMode": "SANCTUARY_ALTAR",
+      "structures": [
+        "nova_structures:trident_trial_monument",
+        "nova_structures:conduit_ruin",
+        "hopo:underwater/underwater_city",
+        "kattersstructures:deep_blue_city",
+        "minecraft:monument"
+      ],
+      "sanctuaryName": "Đền Đinh Ba / Thành Phố Biển Sâu (DnT / Hopo / Katter)",
       "summon": {
         "id": "abyssal_pearl_summon",
         "name": "Chuông Triệu Hồi Vực Thẳm (Triệu Hồi Hullbreaker)",
@@ -1545,7 +1622,14 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Đại Kiếm Nhật Thực Sunbreak",
       "signatureWeaponId": "lux_sunbreak_greatsword",
       "signatureWeaponIcon": "assets/weapons/lux_sunbreak_greatsword.png",
-      "spawnNote": "Triệu hồi bằng Hổ Phách Cổ Đại",
+      "spawnNote": "Bàn Tế Triệu Hồi Cố Định (không chế tạo được) tại: Bàn Tế Địa Ngục / Thành Cấm Địa / Lò Nether (Incendium). Ném (Q) [Hổ Phách Cổ Đại] lên mặt bệ để khai chiến!",
+      "spawnMode": "SANCTUARY_ALTAR",
+      "structures": [
+        "incendium:infernal_altar",
+        "incendium:forbidden_castle",
+        "incendium:nether_reactor"
+      ],
+      "sanctuaryName": "Bàn Tế Địa Ngục / Thành Cấm Địa / Lò Nether (Incendium)",
       "summon": {
         "id": "amber_curiosity_summon",
         "name": "Hổ Phách Cổ Đại (Triệu Hồi Luxtructosaurus)",
@@ -1675,7 +1759,15 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Đại Rìu Ác Quỷ Địa Ngục",
       "signatureWeaponId": "blazing_demon_greataxe",
       "signatureWeaponIcon": "assets/weapons/blazing_demon_greataxe.png",
-      "spawnNote": "Pháo đài Nether (DnT / Incendium)",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Pháo Đài Nether / Nether Keep / Sanctum Incendium.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "minecraft:fortress",
+        "nova_structures:nether_keep",
+        "incendium:sanctum",
+        "incendium:pipeline"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -1725,7 +1817,15 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Chiến Phủ Cuồng Nộ Grimgar",
       "signatureWeaponId": "grimgar_demonic_cleaver",
       "signatureWeaponIcon": "assets/weapons/grimgar_demonic_cleaver.png",
-      "spawnNote": "Hầm ngục Rừng & Dungeons & Taverns",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Trại Rừng Đen / Hang Độc Toxic Lair / Nhà Cây Illager.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "nova_structures:toxic_lair",
+        "explorify:dark_forest_settlement",
+        "nova_structures:illager_camp",
+        "nova_structures:illager_treehouse"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -1775,7 +1875,14 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Trường Kiếm Dịch Bệnh Blighted",
       "signatureWeaponId": "marrow_plague_longsword",
       "signatureWeaponIcon": "assets/weapons/marrow_plague_longsword.png",
-      "spawnNote": "Hầm mộ Cổ & Stronghold",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Hầm Mộ Dịch Bệnh (Creeping Crypt) / Stronghold / Trại Đầm Lầy.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "nova_structures:creeping_crypt",
+        "nova_structures:bogged_camp",
+        "minecraft:stronghold"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -1825,7 +1932,16 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Lưỡi Hái Tử Linh Morbex",
       "signatureWeaponId": "morbex_magi_scythe",
       "signatureWeaponIcon": "assets/weapons/morbex_magi_scythe.png",
-      "spawnNote": "Tháp Phù Thủy / Structory Towers / Dungeon",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Tháp Pháp Sư (Katter / Structory / Terralith) / Pale Residence.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "kattersstructures:magic_tower",
+        "structory_towers:wizard_tower",
+        "terralith:mage_complex",
+        "terralith:mage_tower",
+        "nova_structures:pale_residence"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -1875,7 +1991,15 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Đại Kiếm Vương Quyền Sa Ngã",
       "signatureWeaponId": "challenger_royal_greatsword",
       "signatureWeaponIcon": "assets/weapons/challenger_royal_greatsword.png",
-      "spawnNote": "Tàn tích Hoàng gia / Tháp Tuyết",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Thành Cổ Cô Độc Tuyết (Lone Citadel) / Pháo Đài Tuyết.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "nova_structures:lone_citadel",
+        "nova_structures:stray_fort",
+        "structory:northern_ruin",
+        "terralith:underground/frosted_dungeon"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -1918,7 +2042,15 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Lôi Búa Từ Trường Mjolnir",
       "signatureWeaponId": "magnetron_mjolnir",
       "signatureWeaponIcon": "assets/weapons/magnetron_mjolnir.png",
-      "spawnNote": "Hầm mỏ sâu (Hopo Mineshaft) & Hang Từ",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Hầm Mỏ Deepslate / Sulfur Hopo / Tiền Đồn Khai Mỏ.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "hopo:mineshaft/deepslate_mineshaft",
+        "hopo:mineshaft/biomes/sulfur_mineshaft",
+        "terralith:underground/mining_outpost",
+        "nova_structures:cave_chamber_dungeon_colony"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -1961,7 +2093,15 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Trọng Kiếm Tiên Tri Farseer",
       "signatureWeaponId": "farseer_watcher_claymore",
       "signatureWeaponIcon": "assets/weapons/farseer_watcher_claymore.png",
-      "spawnNote": "Vùng biên giới & The End / Tháp Cổ",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Hải Đăng The End / Tháp End / Nhà Nguyện Ánh Sáng.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "nova_structures:end_lighthouse",
+        "structory_towers:end/end_tower",
+        "stellarity:chapel_of_light",
+        "explorify:end_shipwreck"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -2004,7 +2144,16 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Đoản Kiếm Răng Vàng Mimic",
       "signatureWeaponId": "mimic_vampiric_needle",
       "signatureWeaponIcon": "assets/weapons/mimic_vampiric_needle.png",
-      "spawnNote": "Hầm ngục, Đền Rừng & Hầm Mỏ (rơi Cổ Vật Bước 5)",
+      "spawnNote": "Tự thức tỉnh canh giữ công trình (1 Boss / công trình, không spawn bừa): Đền Rừng / Di Tích Sa Mạc / Mimic Desert / Hầm Ngục.",
+      "spawnMode": "STRUCTURE_GUARDIAN",
+      "structures": [
+        "towns_and_towers:mimic_desert",
+        "minecraft:jungle_pyramid",
+        "nova_structures:jungle_ruins",
+        "nova_structures:desert_ruins",
+        "kattersstructures:better_vanilla_dungeon"
+      ],
+      "sanctuaryName": null,
       "summon": null,
       "skills": [
         {
@@ -2047,7 +2196,16 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Quyền Trượng Tam Tỷ Phù Thủy",
       "signatureWeaponId": "witch_coven_loki_staff",
       "signatureWeaponIcon": "assets/weapons/witch_coven_loki_staff.png",
-      "spawnNote": "Túp Lều Đầm Lầy (DnT) hoặc Triệu hồi bằng Chén Độc Tam Tỷ (tự gọi đủ 3 chị em!)",
+      "spawnNote": "Bàn Tế Triệu Hồi Cố Định (không chế tạo được) tại: Biệt Thự / Vòng Tròn Phù Thủy (DnT / Katter). Ném (Q) [Chén Độc Tam Tỷ] lên mặt bệ để khai chiến!",
+      "spawnMode": "SANCTUARY_ALTAR",
+      "structures": [
+        "nova_structures:witch_villa",
+        "kattersstructures:witch_circle",
+        "minecraft:swamp_hut",
+        "nova_structures:mangrove_witch_hut",
+        "nova_structures:dappled_witch_hut"
+      ],
+      "sanctuaryName": "Biệt Thự / Vòng Tròn Phù Thủy (DnT / Katter)",
       "summon": {
         "id": "coven_chalice_summon",
         "name": "Chén Độc Tam Tỷ (Triệu Hồi Witch Sisters)",

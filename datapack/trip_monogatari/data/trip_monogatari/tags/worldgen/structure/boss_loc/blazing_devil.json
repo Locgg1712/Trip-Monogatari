@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:fortress",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_keep",
+      "required": false
+    },
+    {
+      "id": "incendium:sanctum",
+      "required": false
+    },
+    {
+      "id": "incendium:pipeline",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "trip_monogatari:tremorzilla_arena",
+    {
+      "id": "nova_structures:badlands_miner_outpost",
+      "required": false
+    }
+  ]
+}
