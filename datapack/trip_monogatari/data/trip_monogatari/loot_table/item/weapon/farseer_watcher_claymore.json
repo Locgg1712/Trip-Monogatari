@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 3
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/soul_siphon": 1
+                  "trip_monogatari:_technical/farseer_foresight_pierce": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Nhãn Cầu Tiên Tri — nhìn thấu điểm yếu kẻ địch trước khi ra đòn.",
+                  "text": "Rèn từ Nhãn Cầu Biên Giới (Farseer).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Thu Hoạch Linh Hồn — Đánh dấu mục tiêu (Glowing) & rút +2.0 sát thương linh hồn",
-                  "color": "#9333EA",
+                  "text": "✦ [Tâm Linh & Combo 3] Thấu Thị Đoạt Hồn: +2.0 Phép, Glowing 6s & Slowness I 2s. Đòn thứ 3 phóng Tia Tâm Linh +4.5 Xuyên Giáp & Nhìn Đêm 8s!",
+                  "color": "#C084FC",
                   "italic": false
+                },
+                {
+                  "text": "❝ Nhìn thấy trước tương lai một giây là đủ để chém xuyên mọi lớp phòng ngự. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

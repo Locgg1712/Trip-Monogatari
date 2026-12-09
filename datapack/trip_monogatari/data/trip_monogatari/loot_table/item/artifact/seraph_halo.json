@@ -12,7 +12,7 @@
               "components": {
                 "minecraft:item_name": {
                   "text": "Hào Quang Thiên Sứ",
-                  "color": "#FEF08A",
+                  "color": "#FDE047",
                   "bold": true
                 },
                 "minecraft:max_stack_size": 1,
@@ -51,7 +51,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tương thích cả Tay phụ / Đầu & GUI Phụ Kiện (Bước 7)",
+                  "text": "Đeo trực tiếp hoặc gắn vào 6 Ô /trip curios",
                   "color": "aqua",
                   "italic": true
                 }

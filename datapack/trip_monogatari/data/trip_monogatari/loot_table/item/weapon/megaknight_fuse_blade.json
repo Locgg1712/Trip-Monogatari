@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 2
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/shockwave_slam": 1
+                  "trip_monogatari:_technical/megaknight_quake_combo": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Huy Hiệu Hắc Kỵ Sĩ — tạo chấn động choáng mỗi cú bổ xuống.",
+                  "text": "Rèn từ Huy Hiệu Thiết Giáp (Mega Knight).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Chấn Động Chiến Tướng — Đập choáng mục tiêu (Slowness II + Mining Fatigue) & nổ crit",
+                  "text": "✦ [Địa Chấn & Combo 3] Liên Hoàn Địa Chấn: Slowness II 2s & Mining Fatigue 3s. Đòn thứ 3 đập Địa Chấn 4b (+3.5 Phép AoE & ban Kháng Sát Thương I 2s)!",
                   "color": "#F59E0B",
                   "italic": false
+                },
+                {
+                  "text": "❝ Nặng như núi đá, giáng xuống như sấm rền nghiền nát cả đội hình. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 4
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/atomic_cleave": 1
+                  "trip_monogatari:_technical/tremor_meltdown": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 4 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 4 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Lõi Phản Ứng Tremorzilla — tích tụ năng lượng hạt nhân cực đại.",
+                  "text": "Rèn từ Lõi Phản Ứng Hạt Nhân (Tremorzilla).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Phóng Xạ Hạt Nhân — Nhiễm độc phóng xạ II & nổ chấn động xanh xung quanh",
+                  "text": "✦ [Phóng Xạ & Combo 3] Tan Chảy Lò Phản Ứng: +2.0 Phép & Độc Phóng Xạ II 4s. Đòn thứ 3 nổ Sóng Nguyên Tử 5b (+5.5 Phép, Độc II & Yếu 4s cả bầy)!",
                   "color": "#22C55E",
                   "italic": false
+                },
+                {
+                  "text": "❝ Ba nhịp rung chuyển mặt đất — và lò phản ứng nguyên tử sẽ tự tan chảy. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

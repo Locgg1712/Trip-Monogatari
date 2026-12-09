@@ -51,7 +51,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tương thích cả Tay phụ / Đầu & GUI Phụ Kiện (Bước 7)",
+                  "text": "Đeo trực tiếp hoặc gắn vào 6 Ô /trip curios",
                   "color": "aqua",
                   "italic": true
                 }
@@ -61,14 +61,14 @@
               "type": "minecraft:set_attributes",
               "modifiers": [
                 {
-                  "id": "trip_monogatari:art_mine_spd",
+                  "id": "trip_monogatari:art_miner_speed",
                   "attribute": "minecraft:block_break_speed",
                   "amount": 0.3,
                   "operation": "add_multiplied_base",
                   "slot": "head"
                 },
                 {
-                  "id": "trip_monogatari:art_mine_reach",
+                  "id": "trip_monogatari:art_miner_reach",
                   "attribute": "minecraft:block_interaction_range",
                   "amount": 1.0,
                   "operation": "add_value",

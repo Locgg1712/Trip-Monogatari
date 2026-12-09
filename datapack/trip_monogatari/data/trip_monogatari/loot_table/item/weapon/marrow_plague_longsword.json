@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 3
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/plague_rot": 1
+                  "trip_monogatari:_technical/marrow_pestilence_spread": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Tủy Xương Dịch Bệnh — gieo rắc kịch độc lên mọi mục tiêu trúng đòn.",
+                  "text": "Rèn từ Tủy Xương Ôn Dịch (Blighted Marrow).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Dịch Bệnh Héo Úa — Gây đồng thời Wither I & Poison I trong 4 giây",
+                  "text": "✦ [Ôn Dịch & Combo 3] Ôn Dịch Lây Lan: Gây kép Wither I + Poison I 4s. Đòn thứ 3 phát tán Bão Ôn Dịch 4.5b (+3.5 Phép & lây Wither + Poison cả bầy)!",
                   "color": "#84CC16",
                   "italic": false
+                },
+                {
+                  "text": "❝ Một vết cắt nhỏ đủ làm cả đạo quân ngã gục trong cơn bão dịch bệnh. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

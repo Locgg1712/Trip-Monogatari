@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 3
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/crimson_iaido": 1
+                  "trip_monogatari:_technical/shogun_crimson_iaido": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Ấn Tín Tướng Quân Shogun — tốc độ rút kiếm nhanh nhất chiến trường.",
+                  "text": "Rèn từ Ấn Tín Kiếm Thánh (Shogun — Master Samurai).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Cư Hợp Huyết Kiếm — Nhát chém tinh chuẩn gây Suy Yếu & +2.0 sát thương xuyên giáp",
+                  "text": "✦ [Xuyên Giáp & Combo 4] Nhất Kích Cư Hợp: +2.0 Xuyên Giáp & Weakness 3s. Đòn thứ 4 chém Huyết Phong Bão Kiếm (+5.5 Xuyên Giáp & Tốc Độ II 3s)!",
                   "color": "#DC2626",
                   "italic": false
+                },
+                {
+                  "text": "❝ Bốn đường kiếm trong chớp mắt — gió máu nổi lên khi vỏ đao còn chưa khép. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trip Monogatari Wiki — Bách Khoa Toàn Thư Paper 26.3 RPG</title>
+  <title>Trip Monogatari Wiki — Bách Khoa Toàn Thư RPG Paper 26.3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,13 +14,12 @@
     <div class="global-left">
       <button class="menu-btn" id="menuToggle" type="button" aria-label="Mở danh mục Wiki">☰</button>
       <div class="global-brand" data-nav="portal">
-        <span>🌿 TRIP MONOGATARI WIKI</span>
+        <span>TRIP MONOGATARI WIKI</span>
       </div>
       <span class="global-tag">PaperMC 26.3 • 100% Vanilla Client</span>
     </div>
     <div class="global-actions">
-      <a class="repo-link" href="https://github.com/Locgg1712/Trip-Monogatari" target="_blank" rel="noopener">GitHub ↗</a>
-      <button class="theme-btn" id="themeToggle" type="button">☀ Sáng / 🌙 Tối</button>
+      <button class="theme-btn" id="themeToggle" type="button">☀ Chế Độ Sáng / 🌙 Tối</button>
     </div>
   </header>
 
@@ -30,7 +29,7 @@
     <aside class="wiki-rail" id="sidebar" aria-label="Thanh điều hướng Wiki">
       <div class="rail-emblem-card" data-nav="portal" title="Về Trang Chính Wiki">
         <div class="rail-crest-frame">
-          <img class="px-icon" src="assets/icons/eyes/exotic_eye.png" width="54" height="54" alt="Trip Monogatari" />
+          <img src="assets/weapons/lux_sunbreak_greatsword.png" width="60" height="60" alt="Trip Monogatari" style="object-fit:contain" />
         </div>
         <div class="rail-site-name">Trip Monogatari</div>
         <div class="rail-site-sub">Bách Khoa RPG • Paper 26.3</div>
@@ -39,22 +38,20 @@
       <nav id="navList" aria-label="Danh mục trang"></nav>
 
       <div class="rail-meta">
-        <div>Tìm nhanh: <kbd>Ctrl + K</kbd></div>
-        <div style="margin-top:4px;opacity:0.8">Nhiệm vụ trong game: <kbd>L</kbd></div>
+        <div>Tìm nhanh: <code>Ctrl + K</code></div>
       </div>
     </aside>
 
     <div class="wiki-column">
       <div class="wiki-tabs-bar">
         <div class="wiki-tabs-group">
-          <button class="wiki-tab active" data-nav="portal" type="button">Trang Chính</button>
-          <button class="wiki-tab" data-nav="bosses" type="button">20 Boss 3D</button>
-          <button class="wiki-tab" data-nav="eyes" type="button">16 Mắt Ender</button>
-          <button class="wiki-tab" data-nav="weapons" type="button">24 Vũ Khí 3D</button>
+          <button class="wiki-tab active" id="tabArticle" data-nav="portal" type="button">Trang Chính</button>
+          <button class="wiki-tab" id="tabWeapons" data-nav="weapons" type="button">24 Thần Binh 3D</button>
+          <button class="wiki-tab" id="tabInstall" data-nav="install" type="button">Cài Đặt &amp; Credits</button>
         </div>
         <div class="wiki-live-search" id="liveSearchWrap">
           <span class="search-ico" aria-hidden="true">🔍</span>
-          <input type="search" id="liveSearchInput" placeholder="Tìm nhanh (boss, vũ khí, mắt ender, cá, cổ vật, lệnh)..." autocomplete="off" />
+          <input type="search" id="liveSearchInput" placeholder="Tìm mọi thứ (boss, thần binh, kỹ năng, mắt ender, cổ vật, cá, nhiệm vụ)..." autocomplete="off" />
           <button class="search-clear-btn" id="liveSearchClear" type="button" title="Xóa từ khóa" hidden>✕</button>
           <kbd class="search-kbd">Ctrl+K</kbd>
           <div class="live-search-dropdown" id="liveSearchDropdown" hidden></div>
@@ -69,27 +66,27 @@
     </div>
   </div>
 
-  <!-- Detail Infobox Modal -->
+  <!-- Wiki Article Detail Modal (Boss / Weapon / Artifact / Recipe Infobox) -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-label="Chi tiết bài viết">
     <div class="modal-panel">
       <div class="modal-head">
-        <strong id="detailTitle" class="wiki-serif modal-title">Chi tiết</strong>
-        <button class="pill-btn" id="closeDetailBtn" type="button">Đóng ✕</button>
+        <strong id="detailTitle" class="wiki-serif" style="flex:1;color:var(--gold-bright)">Chi tiết</strong>
+        <button class="pill-btn" id="closeDetailBtn" type="button">Đóng</button>
       </div>
       <div class="modal-body" id="detailBody"></div>
     </div>
   </div>
 
-  <!-- Lightbox Modal -->
+  <!-- Screenshot / 3D Model Lightbox Modal -->
   <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
     <div class="modal-panel lightbox-panel">
       <div class="modal-head">
-        <strong id="lightboxTitle" class="wiki-serif modal-title">Xem Trước Hình Ảnh</strong>
-        <button class="pill-btn" id="closeLightboxBtn" type="button">Đóng ✕</button>
+        <strong id="lightboxTitle" class="wiki-serif" style="flex:1;color:var(--gold-bright)">Xem Phóng To</strong>
+        <button class="pill-btn" id="closeLightboxBtn" type="button">Đóng</button>
       </div>
-      <div class="modal-body" style="padding:12px">
+      <div class="modal-body" style="padding:10px">
         <img class="lightbox-img" id="lightboxImg" src="" alt="" />
-        <div id="lightboxCaption" class="lightbox-caption"></div>
+        <div id="lightboxCaption" style="margin-top:8px;font-size:0.86rem;color:var(--text-muted);text-align:center"></div>
       </div>
     </div>
   </div>

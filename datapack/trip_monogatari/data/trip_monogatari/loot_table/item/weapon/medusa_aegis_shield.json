@@ -36,14 +36,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Khiên 3D cổ đại — +4 Giáp & +35% Kháng đẩy lùi.",
+                  "text": "Khiên Cổ Đại — +4 Giáp & +35% Kháng đẩy lùi.",
                   "color": "gray",
                   "italic": false
+                },
+                {
+                  "text": "✦ [Đỡ Đòn Khiên (1.5s CD)] Ánh Nhìn Hóa Đá: Đỡ đòn thành công hóa đá mọi quái áp sát trong 4.5b: Slowness IV 3s, Weakness I 3s, Mining Fatigue II 4s & 3.5 Phép!",
+                  "color": "#22C55E",
+                  "italic": false
+                },
+                {
+                  "text": "❝ Đừng nhìn thẳng vào mặt khiên khi lưỡi kiếm của ngươi vừa chạm phải nó. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

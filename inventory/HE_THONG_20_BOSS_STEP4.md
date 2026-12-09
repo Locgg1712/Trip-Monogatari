@@ -1,33 +1,286 @@
-# BƯỚC 4 — HỆ THỐNG 20 BOSS 3D (`MythicMobs 5.14` + `BetterModel 3.8` + Bàn Tế Triệu Hồi)
+# 🐉 BÁCH KHOA 20 BOSS 3D — SỨC MẠNH, KỸ NĂNG, 3 PHASE & RƠI ĐỒ (`Paper 26.3`)
 
-> **Kiến trúc:** 20 file `.bbmodel` chuẩn hóa trong `plugin-config/BetterModel/models/trip_*.bbmodel` + **22 cấu hình Mob** (20 Boss + 2 chị em Witch Coven) + **56 Skills có Telegraph/3 Phase** + **20 DropTables** liên kết thẳng 16 Mắt Ender (Bước 3) & 20 Chiến Lợi Phẩm (Bước 5) + **6 Nghi Thức Triệu Hồi 3 giây** qua `/trigger tm_dialog`.
+> **Kiến trúc kỹ thuật:** 20 model `.bbmodel` chuẩn hóa trong `plugin-config/BetterModel/models/trip_*.bbmodel` + **22 cấu hình Mob** (20 Boss chính + 2 chị em Witch Coven `Malificaia` & `Sylvanaia`) + **84 Skills MythicMobs 5.14** có **vòng Telegraph cảnh báo & hệ thống 3 Phase** + **20 DropTables** liên kết thẳng 16 Mắt Ender 3D & 24 Vũ Khí 3D + **6 Nghi Thức Triệu Hồi 3 giây** qua `/trigger tm_dialog`.  
+> Tài liệu liên quan: [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 24 Vũ Khí & 16 Cổ Vật](VU_KHI_VA_CO_VAT_STEP5.md)
 
-## Bảng Tổng Hợp 20 Boss 3D
+---
 
-| # | MythicMobs ID | BetterModel | Cấp / Tier | HP / DMG / Armor | Rơi Mắt Bước 3 | Cách gặp / Triệu hồi |
-|---|---|---|---|---|---|---|
-| 1 | `TRIP_BOSS_REDSTONE_GOLEM` | `trip_redstone_golem` | RAID_BOSS (Tier 2) | `900` / `14` / `10` | `corrupted_eye` (100%) | Đợt cuối Raid Làng / Pháo đài Illager |
-| 2 | `TRIP_BOSS_MEGA_KNIGHT` | `trip_mega_knight` | RAID_BOSS (Tier 2) | `680` / `13` / `12` | `corrupted_eye` (100%) | Raid Làng / Pillager Outpost Overhaul |
-| 3 | `TRIP_BOSS_SHOGUN` | `trip_master_samurai` | RAID_BOSS (Tier 3) | `1150` / `16` / `12` | `magical_eye` (100%) | Đợt cuối Raid / Woodland Mansion Overhaul |
-| 4 | `TRIP_BOSS_ROYAL_GUARD` | `trip_royal_guard` | MINI_BOSS (Tier 2) | `320` / `10` / `10` | Chiến lợi phẩm | Hộ vệ trong Pháo đài & Dinh thự Illager |
-| 5 | `TRIP_BOSS_THE_IMMORTAL` | `trip_the_immortal` | DUNGEON_BOSS (Tier 2) | `620` / `12` / `8` | `undead_eye` (100%) | Hầm mộ Undead & Dungeons & Taverns |
-| 6 | `TRIP_BOSS_VOID_WORM` | `trip_void_worm` | WORLD_BOSS (Tier 4) | `2600` / `20` / `14` | Chiến lợi phẩm | Triệu hồi tại The End bằng Trùng Hư Vô Bí Ẩn |
-| 7 | `TRIP_BOSS_WARPED_MOSCO` | `trip_warped_mosco` | WORLD_BOSS (Tier 3) | `1450` / `16` / `11` | `cursed_eye` (100%) | Triệu hồi tại Nether bằng Bọc Huyết Tương Biến Dị |
-| 8 | `TRIP_BOSS_THE_FORSAKEN` | `trip_forsaken` | DUNGEON_BOSS (Tier 4) | `1350` / `19` / `14` | `wither_eye` (100%) | Ancient City Overhaul / Hang Bóng Tối |
-| 9 | `TRIP_BOSS_TREMORZILLA` | `trip_tremorzilla` | WORLD_BOSS (Tier 4) | `2500` / `22` / `16` | `exotic_eye` (100%) | Triệu hồi bằng Thanh Nhiên Liệu Uranium |
-| 10 | `TRIP_BOSS_HULLBREAKER` | `trip_hullbreaker` | WORLD_BOSS (Tier 4) | `2200` / `18` / `14` | `guardian_eye` (100%) | Triệu hồi tại Đại Dương Sâu bằng Chuông Vực Thẳm |
-| 11 | `TRIP_BOSS_LUXTRUCTOSAURUS` | `trip_luxtructosaurus` | WORLD_BOSS (Tier 5) | `3200` / `24` / `18` | `nether_eye` (100%) | Triệu hồi bằng Hổ Phách Cổ Đại |
-| 12 | `TRIP_BOSS_BLAZING_DEVIL` | `trip_blazing_devil` | DUNGEON_BOSS (Tier 3) | `920` / `15` / `12` | `nether_eye` (100%) | Pháo đài Nether (DnT / Incendium) |
-| 13 | `TRIP_BOSS_GRIMGAR` | `trip_grimgar_bugbear` | DUNGEON_BOSS (Tier 2) | `680` / `14` / `10` | `evil_eye` (100%) | Hầm ngục Rừng & Dungeons & Taverns |
-| 14 | `TRIP_BOSS_BLIGHTED_MARROW` | `trip_blighted_marrow` | DUNGEON_BOSS (Tier 3) | `860` / `14` / `12` | `undead_eye` (100%) | Hầm mộ Cổ & Stronghold |
-| 15 | `TRIP_BOSS_MORBEX` | `trip_morbex_feared` | DUNGEON_BOSS (Tier 3) | `820` / `15` / `10` | `undead_eye` (100%) | Tháp Phù Thủy / Structory Towers / Dungeon |
-| 16 | `TRIP_BOSS_FAIR_CHALLENGER` | `trip_fair_challenger` | MINI_BOSS (Tier 2) | `360` / `11` / `10` | `cold_eye` (100%) | Tàn tích Hoàng gia / Tháp Tuyết |
-| 17 | `TRIP_BOSS_MAGNETRON` | `trip_magnetron` | MINI_BOSS (Tier 3) | `460` / `13` / `14` | `lost_eye` (100%) | Hầm mỏ sâu (Hopo Mineshaft) & Hang Từ |
-| 18 | `TRIP_BOSS_FARSEER` | `trip_farseer` | MINI_BOSS (Tier 3) | `420` / `12` / `8` | `cryptic_eye` (100%) | Vùng biên giới & The End / Tháp Cổ |
-| 19 | `TRIP_BOSS_MIMIC` | `trip_mimic` | MINI_BOSS (Tier 1) | `220` / `10` / `8` | `rogue_eye` (100%) | Hầm ngục, Đền Rừng & Hầm Mỏ (rơi Cổ Vật Bước 5) |
-| 20 | `TRIP_BOSS_WITCH_KAIDAIA` | `trip_witch_sister` | MINI_BOSS (Tier 2) | `320` / `10` / `6` | `witch_eye` (100%) | Túp Lều Đầm Lầy (DnT) hoặc Triệu hồi bằng Chén Độc Tam Tỷ (tự gọi đủ 3 chị em!) |
+## ⚙️ 1. Cơ Chế Chung Của Toàn Bộ Hệ Thống Boss
 
-## Lệnh Triệu Hồi & Kiểm Thử Nhanh cho Admin
-- Test từng Boss: `/mm mobs spawn TRIP_BOSS_VOID_WORM` *(hoặc bất kỳ ID nào trong bảng trên)*
-- Test lấy vật phẩm triệu hồi: `/loot give @s loot trip_monogatari:item/summon/mysterious_worm`
-- Chép toàn bộ `plugin-config/BetterModel/models/*.bbmodel` vào `plugins/BetterModel/models/` và `plugin-config/MythicMobs/*` vào `plugins/MythicMobs/` → chạy `/bm reload` & `/mm reload`.
+### A. Kháng Môi Trường & Chống "Đánh Lỗi / Cheese"
+Tất cả 20 Boss 3D đều có:
+- **Miễn nhiễm hoàn toàn (`0%` sát thương):** Rơi từ trên cao (`FALL`), kẹt tường (`SUFFOCATION`), ép đông (`CRAMMING`), chết đuối (`DROWNING`), không cháy nắng (`PreventSunburn`), không tự biến mất (`Despawn: false`).
+- **Giảm `65%` sát thương nổ** (`BLOCK_EXPLOSION` & `ENTITY_EXPLOSION` chỉ còn `0.35×` — không thể dùng giường/TNT cheese).
+- **Nhóm Boss Miễn Nhiễm Lửa/Dung Nham hoàn toàn (`FIRE / FIRE_TICK / LAVA / HOT_FLOOR = 0`):** `Redstone Golem`, `Void Worm`, `Warped Mosco`, `Tremorzilla`, `Luxtructosaurus`, `Blazing Devil`.
+
+### B. Hệ Thống 3 Phase Chiến Đấu (Áp dụng cho 14 Boss lớn: Raid, Dungeon & World Boss)
+- **Giai đoạn 1 (`100% → 65% HP`):** Đánh thường kết hợp luân phiên **2 Kỹ năng Chủ lực** (mỗi kỹ năng có vòng cảnh báo Telegraph **`0.8 giây` / `16 tick`** dưới chân Boss trước khi gây sát thương + **Làm chậm `Slowness II` 2 giây** + hất văng nhẹ `v=0.7, vy=0.35`).
+- **Giai đoạn 2 (`< 65% HP` — Kích hoạt 1 lần):** Boss gầm lớn, vẽ vòng `end_rod` bán kính `6 block`, **hất văng người chơi trong `7 block`** (`v=1.2, vy=0.5`) và tự nhận **Kháng Sát Thương IV (`Resistance IV`) trong `2.5 giây`**!
+- **Giai đoạn 3 — CUỒNG NỘ (`< 35% HP` — Kích hoạt 1 lần):** Boss gầm tiếng Wither, vẽ vòng `soul_fire_flame` bán kính `8 block`, **hất văng cực mạnh trong `8 block`** (`v=1.6, vy=0.65`), tự buff **Tốc Độ II (`Speed II`) + Sức Mạnh I (`Strength I`) suốt `30 giây`**!
+- **Tuyệt Kỹ Cuối (Mở khóa từ `< 45% HP`):** Boss kích hoạt **Kỹ năng Thứ 3 (Ultimate)** cực mạnh với vòng lửa cảnh báo kéo dài **`1.4 giây` (`28 tick`)**, sát thương `22 → 38`, **Làm chậm `Slowness II` 4 giây** và hất văng dữ dội (`v=1.4, vy=0.65`).
+
+### C. Cơ Chế Party Scaling Theo Số Người (1 → 10 Người Trong Bán Kính `48 block`)
+Được tính tự động bởi plugin Java `TripMonogatariCore` (`BossScalingCalculator`):
+- **Máu Boss:** `HP_final = HP_base × (1 + k_hp × (min(N, 10) - 1))` *(giữ nguyên % máu hiện tại khi có thêm người vào đánh giữa trận, Boss không bao giờ tự hồi máu bất công)*.
+  - `MINI_BOSS`: `k_hp = +30%` / người · `k_dmg = +6%` / người
+  - `RAID_BOSS` & `DUNGEON_BOSS`: `k_hp = +45%` / người · `k_dmg = +8%` / người
+  - `WORLD_BOSS`: `k_hp = +60%` / người · `k_dmg = +8%` / người
+- **Trần Sát Thương:** Chỉ cộng tối đa `6` người thêm (**tối đa `+48%` DMG** cho Boss lớn, `+36%` cho Mini-Boss) để tránh tình trạng 1-shot.
+- **Chia Thưởng & BXH DPS:** Người chơi gây từ **`>= 10%` tổng sát thương** được ghi danh lên bảng xếp hạng công bố toàn khu vực và đủ điều kiện nhận thưởng.
+
+| Hạng Boss (Ví dụ HP gốc) | 1 Người | 2 Người | 4 Người | 6 Người | 10 Người (Tối đa) |
+|---|---|---|---|---|---|
+| **Mini-Boss** *(VD: Magnetron `460 HP`)* | `460 HP` (`1.00×` DMG) | `598 HP` (`1.06×`) | `874 HP` (`1.18×`) | `1.150 HP` (`1.30×`) | `1.702 HP` (`1.36×` Trần) |
+| **Raid / Dungeon** *(VD: Shogun `1.150 HP`)* | `1.150 HP` (`1.00×` DMG) | `1.668 HP` (`1.08×`) | `2.703 HP` (`1.24×`) | `3.738 HP` (`1.40×`) | `5.808 HP` (`1.48×` Trần) |
+| **World Boss** *(VD: Void Worm `2.600 HP`)* | `2.600 HP` (`1.00×` DMG) | `4.160 HP` (`1.08×`) | `7.280 HP` (`1.24×`) | `10.400 HP` (`1.40×`) | `16.640 HP` (`1.48×` Trần) |
+| **Apex World Boss** *(Luxtructosaurus `3.200 HP`)* | `3.200 HP` (`1.00×` DMG) | `5.120 HP` (`1.08×`) | `8.960 HP` (`1.24×`) | `12.800 HP` (`1.40×`) | `20.480 HP` (`1.48×` Trần) |
+
+---
+
+## 📊 2. Bảng Xếp Hạng Nhanh Toàn Bộ 20 Boss 3D (Theo Độ Khó)
+
+| # | Boss | Hạng / Tier | HP | Đánh thường | Giáp | Tốc / KB | Rơi Mắt 100% | Vũ khí rơi trực tiếp (`25%`) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **Mimic** | Mini (T1) | `220` | `10` | `8` | `0.33 / 60%` | `rogue_eye` | Đoản Kiếm Răng Vàng Mimic **+ 100% Cổ Vật!** |
+| 2 | **Royal Guard** | Mini (T2) | `320` | `10` | `10` | `0.28 / 80%` | — | Đại Khiên Hoàng Gia Tyr |
+| 3 | **Tam Tỷ Phù Thủy (Kaidaia)** | Mini (T2) | `320` *(+2×260)* | `10` | `6` | `0.30 / 65%` | `witch_eye` | Quyền Trượng Tam Tỷ Phù Thủy |
+| 4 | **Fair Challenger** | Mini (T2) | `360` | `11` | `10` | `0.32 / 70%` | `cold_eye` | Đại Kiếm Vương Quyền Sa Ngã |
+| 5 | **Farseer** | Mini (T3) | `420` | `12` | `8` | `0.34 / 70%` | `cryptic_eye` | Trọng Kiếm Tiên Tri Farseer |
+| 6 | **Magnetron** | Mini (T3) | `460` | `13` | `14` | `0.26 / 90%` | `lost_eye` | Lôi Búa Từ Trường Mjolnir |
+| 7 | **The Immortal** | Dungeon (T2) | `620` | `12` | `8` | `0.30 / 75%` | `undead_eye` | Lichblade Bất Tử Thức Tỉnh |
+| 8 | **Mega Knight** | Raid (T2) | `680` | `13` | `12` | `0.28 / 85%` | `corrupted_eye` | Trọng Kiếm Hắc Kỵ Sĩ |
+| 9 | **Grimgar** | Dungeon (T2) | `680` | `14` | `10` | `0.30 / 85%` | `evil_eye` | Chiến Phủ Cuồng Nộ Grimgar |
+| 10 | **Morbex** | Dungeon (T3) | `820` | `15` | `10` | `0.32 / 80%` | `undead_eye` | Lưỡi Hái Tử Linh Morbex |
+| 11 | **Blighted Marrow** | Dungeon (T3) | `860` | `14` | `12` | `0.31 / 85%` | `undead_eye` | Trường Kiếm Dịch Bệnh Blighted |
+| 12 | **Redstone Golem** 🔥 | Raid (T2) | `900` | `14` | `10` | `0.25 / 90%` | `corrupted_eye` | Chiến Búa Lõi Redstone |
+| 13 | **Blazing Devil** 🔥 | Dungeon (T3) | `920` | `15` | `12` | `0.33 / 85%` | `nether_eye` | Đại Rìu Ác Quỷ Địa Ngục |
+| 14 | **Shogun — Kiếm Thánh** | Raid (T3) | `1.150` | `16` | `12` | `0.35 / 80%` | `magical_eye` | Yêu Đao Muramasa Của Shogun |
+| 15 | **The Forsaken** | Dungeon (T4) | `1.350` | `19` | `14` | `0.36 / 95%` | `wither_eye` | Lưỡi Hái Hắc Ám The Forsaken |
+| 16 | **Warped Mosco** 🔥 | World (T3) | `1.450` | `16` | `11` | `0.34 / 90%` | `cursed_eye` | Huyết Kiếm Warped Mosco |
+| 17 | **Hullbreaker** | World (T4) | `2.200` | `18` | `14` | `0.34 / 95%` | `guardian_eye` | Thánh Kiếm Vực Thẳm (`25%`) + Đinh Ba Aegir (`20%`) |
+| 18 | **Tremorzilla** 🔥 | World (T4) | `2.500` | `22` | `16` | `0.28 / 100%` | `exotic_eye` | Đại Đao Phản Ứng Hạt Nhân |
+| 19 | **Void Worm** 🔥 | World (T4) | `2.600` | `20` | `14` | `0.36 / 100%` | — | Lưỡi Kiếm Vết Nứt Hư Vô |
+| 20 | **Luxtructosaurus** 🔥 | World (T5) | **`3.200`** | **`24`** | **`18`** | `0.30 / 100%` | `nether_eye` | **Đại Kiếm Nhật Thực Sunbreak (Tier 5)** |
+
+*(🔥 = Miễn nhiễm hoàn toàn Lửa & Dung Nham. Tất cả 20 Boss đều rơi `450 EXP` + `100%` Chiến Lợi Phẩm Boss để rèn chắc chắn Vũ Khí tại Bàn Tế Rèn!)*
+
+---
+
+## ⚔️ 3. Chi Tiết Sức Mạnh & Bộ Kỹ Năng Từng Boss
+
+### NHÓM I — 6 MINI-BOSS (TIER 1–3 · Không có Phase 3, tập trung vào 2 kỹ năng đặc trưng)
+
+#### 1. Mimic (`TRIP_BOSS_MIMIC` · Tier 1)
+- **Chỉ số:** `220 HP` · `10 DMG` · `8 Giáp` · Tốc `0.33` · Kháng đẩy lùi `60%`
+- **Nơi gặp:** Hầm ngục, Đền Rừng & Hầm Mỏ.
+- **Kỹ năng:**
+  - **Quất Lưỡi (`MimicTongueLash`)** *(Chu kỳ `5.5s`)*: Telegraph `0.8s` → quất AoE **`6 block`**, gây **`12` sát thương** + Slowness II `2s` + hất văng.
+  - **Nhảy Vồ Ngoạm (`MimicLeapingChomp`)** *(Chu kỳ `8.5s`)*: Telegraph `0.8s` → táp AoE **`5 block`**, gây **`15` sát thương** + Slowness II `2s`.
+- **Phần thưởng nổi bật:** `100%` **Cổ Vật ngẫu nhiên (`random_artifact`)**, `100%` **Mắt Rừng Rậm (`rogue_eye`)**, `100%` Trophy, `25%` **Đoản Kiếm Răng Vàng Mimic**.
+
+#### 2. Royal Guard (`TRIP_BOSS_ROYAL_GUARD` · Tier 2)
+- **Chỉ số:** `320 HP` · `10 DMG` · `10 Giáp` · Tốc `0.28` · Kháng đẩy lùi `80%`
+- **Nơi gặp:** Pháo đài & Dinh thự Illager.
+- **Kỹ năng:**
+  - **Đâm Thương Hoàng Gia (`GuardSpearThrust`)** *(Chu kỳ `6.5s`)*: Telegraph `0.8s` → **`13` sát thương** trong `5 block` + Slowness II `2s`.
+  - **Tường Khiên Phalanx (`GuardPhalanxWall`)** *(Chu kỳ `11s`)*: Telegraph `0.8s` → húc khiên **`10` sát thương** trong `5 block` + hất văng & Slowness II `2s`.
+- **Phần thưởng:** `100%` Trophy, `25%` **Đại Khiên Hoàng Gia Tyr**.
+
+#### 3. Tam Tỷ Phù Thủy — Witch Sisters (`TRIP_BOSS_WITCH_KAIDAIA` · Tier 2)
+- **Chỉ số:** Chị cả **Kaidaia** `320 HP` (`10 DMG`, `6 Giáp`) + **ngay khi xuất hiện tự triệu hồi 2 chị em đồng minh**:
+  - **Malificaia** (`260 HP`, `10 DMG`, `5 Giáp`) — liên tục ném `WitchHexPotion` mỗi `7s`!
+  - **Sylvanaia** (`260 HP`, `9 DMG`, `5 Giáp`) — liên tục niệm `WitchCovenRitual` mỗi `9s`!
+  - *(Tổng máu cả 3 chị em: **`840 HP`**!)*
+- **Nơi gặp / Triệu hồi:** Túp Lều Đầm Lầy (DnT) hoặc chế **Chén Độc Tam Tỷ** triệu hồi qua `/trigger tm_dialog`.
+- **Kỹ năng:**
+  - **Gọi Tam Tỷ (`WitchSummonSisters`)** *(Ngay lúc xuất hiện)*: Gọi đồng thời `Malificaia` và `Sylvanaia` trong bán kính `3 block`.
+  - **Lọ Độc Nguyền (`WitchHexPotion`)** *(Chu kỳ `6.5s`)*: AoE rộng **`12 block`**, gây **`13` sát thương** + Slowness II `2s`.
+  - **Nghi Lễ Hắc Ám (`WitchCovenRitual`)** *(Chu kỳ `11s`)*: Nổ hơi rồng AoE **`10 block`**, gây **`15` sát thương** + Slowness II `2s`.
+- **Mẹo khắc chế:** Dồn sát thương hạ **Malificaia** và **Sylvanaia** trước để tránh bị chồng 3 vòng AoE cùng lúc.
+- **Phần thưởng (từ Kaidaia):** `100%` **Mắt Phù Thủy (`witch_eye`)**, `100%` Trophy, `25%` **Quyền Trượng Tam Tỷ Phù Thủy**.
+
+#### 4. Fair Challenger — Kỵ Sĩ Sa Ngã (`TRIP_BOSS_FAIR_CHALLENGER` · Tier 2)
+- **Chỉ số:** `360 HP` · `11 DMG` · `10 Giáp` · Tốc `0.32` · Kháng đẩy lùi `70%`
+- **Nơi gặp:** Tàn tích Hoàng gia / Tháp Tuyết.
+- **Kỹ năng:**
+  - **Trảm Vương Quyền (`ChallengerRoyalCleave`)** *(Chu kỳ `6.5s`)*: AoE `5 block`, **`14` sát thương** + Slowness II `2s`.
+  - **Đâm Phán Quyết (`ChallengerJudgmentThrust`)** *(Chu kỳ `10s`)*: AoE `6 block`, **`17` sát thương** + hất văng & Slowness II `2s`.
+- **Phần thưởng:** `100%` **Mắt Băng Giá (`cold_eye`)**, `100%` Trophy, `25%` **Đại Kiếm Vương Quyền Sa Ngã**.
+
+#### 5. Farseer — Nhà Tiên Tri Hư Không (`TRIP_BOSS_FARSEER` · Tier 3)
+- **Chỉ số:** `420 HP` · `12 DMG` · `8 Giáp` · Tốc `0.34` *(rất nhanh)* · Kháng đẩy lùi `70%`
+- **Nơi gặp:** Vùng biên giới, Tháp Cổ & The End.
+- **Kỹ năng:**
+  - **Tia Tâm Linh (`FarseerPsychicBeam`)** *(Chu kỳ `7s`)*: Tầm cực xa **`14 block`**, gây **`16` sát thương** + Slowness II `2s`.
+  - **Nghiền Nát Tâm Trí (`FarseerMindShatter`)** *(Chu kỳ `11s`)*: AoE **`9 block`**, gây **`15` sát thương** + Slowness II `2s`.
+- **Phần thưởng:** `100%` **Mắt Cổ Ngữ (`cryptic_eye`)**, `100%` Trophy, `25%` **Trọng Kiếm Tiên Tri Farseer**.
+
+#### 6. Magnetron — Khổng Lồ Từ Trường (`TRIP_BOSS_MAGNETRON` · Tier 3)
+- **Chỉ số:** `460 HP` · `13 DMG` · **`14 Giáp`** *(rất trâu)* · Tốc `0.26` · Kháng đẩy lùi `90%`
+- **Nơi gặp:** Hầm Mỏ Sâu (Hopo Mineshaft) & Hang Từ.
+- **Kỹ năng:**
+  - **Lực Hút Từ Trường (`MagnetronMagneticPull`)** *(Chu kỳ `7.5s`)*: AoE **`10 block`**, gây **`14` sát thương** điện + Slowness II `2s`.
+  - **Tia Phân Cực Sấm Sét (`MagnetronPolarityBeam`)** *(Chu kỳ `11s`)*: AoE **`12 block`**, gây **`18` sát thương** + Slowness II `2s`.
+- **Phần thưởng:** `100%` **Mắt Mỏ Cổ (`lost_eye`)**, `100%` Trophy, `25%` **Lôi Búa Từ Trường Mjolnir**.
+
+---
+
+### NHÓM II — 3 RAID BOSS (TIER 2–3 · Có đủ 3 Phase + Tuyệt Kỹ `<45% HP`)
+
+#### 7. Mega Knight (`TRIP_BOSS_MEGA_KNIGHT` · Raid Tier 2)
+- **Chỉ số:** `680 HP` · `13 DMG` · `12 Giáp` · Tốc `0.28` · Kháng đẩy lùi `85%`
+- **Nơi gặp:** Raid Làng / Pillager Outpost Overhaul.
+- **Bộ 3 Kỹ năng:**
+  - **Nhảy Đập Chùy (`MegaLeapSlam`)** *(Chu kỳ `8.5s`)*: AoE `6 block`, **`18` sát thương** + Slowness II `2s`.
+  - **Xung Phong Thiết Giáp (`MegaIronCharge`)** *(Chu kỳ `12s`)*: AoE `5 block`, **`16` sát thương** + hất văng.
+  - **💥 Tuyệt Kỹ `<45% HP` — Liên Hoàn Địa Chấn (`MegaQuakeCombo`)** *(Chu kỳ `24s`, Telegraph `1.4s`)*: AoE **`10 block`**, **`24` sát thương** + Slowness II `4s` + hất văng mạnh.
+- **Phần thưởng:** `100%` **Mắt Tha Hóa (`corrupted_eye`)**, `100%` Trophy, `25%` **Trọng Kiếm Hắc Kỵ Sĩ**.
+
+#### 8. Redstone Golem 🔥 (`TRIP_BOSS_REDSTONE_GOLEM` · Raid Tier 2)
+- **Chỉ số:** `900 HP` · `14 DMG` · `10 Giáp` · Tốc `0.25` · Kháng đẩy lùi `90%` · **Miễn nhiễm Lửa/Lava**
+- **Nơi gặp:** Đợt cuối Raid Làng / Pháo đài Illager.
+- **Bộ 3 Kỹ năng:**
+  - **Đập Đất Lõi Redstone (`RedstoneSlam`)** *(Chu kỳ `8s`)*: AoE `6 block`, **`16` sát thương** + tia dung nham.
+  - **Bãi Mìn Redstone (`RedstoneMineField`)** *(Chu kỳ `13s`)*: AoE **`9 block`**, **`18` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Quá Tải Lõi Lò (`RedstoneOverload`)** *(Chu kỳ `26s`, Telegraph `1.4s`)*: Sóng âm nổ AoE **`12 block`**, **`26` sát thương** + hất văng cực mạnh!
+- **Phần thưởng:** `100%` **Mắt Tha Hóa (`corrupted_eye`)**, `100%` Trophy, `25%` **Chiến Búa Lõi Redstone**.
+
+#### 9. Shogun — Kiếm Thánh (`TRIP_BOSS_SHOGUN` · Raid Tier 3)
+- **Chỉ số:** `1.150 HP` · `16 DMG` · `12 Giáp` · **Tốc `0.35`** *(cực cơ động)* · Kháng đẩy lùi `80%`
+- **Nơi gặp:** Đợt cuối Raid / Woodland Mansion Overhaul.
+- **Bộ 3 Kỹ năng:**
+  - **Lướt Cư Hợp (`ShogunIaidoDash`)** *(Chu kỳ `7.5s`)*: AoE `6 block`, **`20` sát thương**.
+  - **Phản Đòn Kiếm Thánh (`ShogunParryCounter`)** *(Chu kỳ `11s`)*: AoE `5 block`, **`18` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Huyết Phong Bão Kiếm (`ShogunCrimsonStorm`)** *(Chu kỳ `24s`, Telegraph `1.4s`)*: AoE **`11 block`**, **`28` sát thương** + Slowness II `4s`.
+- **Phần thưởng:** `100%` **Mắt Huyền Thuật (`magical_eye`)**, `100%` Trophy, `25%` **Yêu Đao Muramasa Của Shogun**.
+
+---
+
+### NHÓM III — 6 DUNGEON BOSS (TIER 2–4 · Có đủ 3 Phase + Tuyệt Kỹ `<45% HP`)
+
+#### 10. The Immortal (`TRIP_BOSS_THE_IMMORTAL` · Dungeon Tier 2)
+- **Chỉ số:** `620 HP` · `12 DMG` · `8 Giáp` · Tốc `0.30` · Kháng đẩy lùi `75%`
+- **Nơi gặp:** Hầm mộ Undead & Dungeons & Taverns.
+- **Bộ 3 Kỹ năng:**
+  - **Độn Thổ Tập Kích (`ImmortalBurrowAmbush`)** *(Chu kỳ `8.5s`)*: AoE `6 block`, **`15` sát thương**.
+  - **Cắn Xé Linh Hồn (`ImmortalSoulBite`)** *(Chu kỳ `11.5s`)*: AoE `5 block`, **`17` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Sóng Bất Tử (`ImmortalUndyingSurge`)** *(Chu kỳ `23s`, Telegraph `1.4s`)*: AoE **`10 block`**, **`22` sát thương**.
+- **Phần thưởng:** `100%` **Mắt Bất Tử (`undead_eye`)**, `100%` Trophy, `25%` **Lichblade Bất Tử Thức Tỉnh**.
+
+#### 11. Grimgar — Chiến Tướng Bugbear (`TRIP_BOSS_GRIMGAR` · Dungeon Tier 2)
+- **Chỉ số:** `680 HP` · `14 DMG` · `10 Giáp` · Tốc `0.30` · Kháng đẩy lùi `85%`
+- **Nơi gặp:** Hầm ngục Rừng & Dungeons & Taverns.
+- **Bộ 3 Kỹ năng:**
+  - **Chùy Nghiền Địa Chấn (`GrimgarEarthquakeSmash`)** *(Chu kỳ `7.5s`)*: AoE `7 block`, **`18` sát thương**.
+  - **Bổ Rìu Cuồng Nộ (`GrimgarFrenzyCleave`)** *(Chu kỳ `10s`)*: AoE `6 block`, **`16` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Chiến Tướng Càn Quét (`GrimgarWarlordRampage`)** *(Chu kỳ `22s`, Telegraph `1.4s`)*: AoE **`10 block`**, **`24` sát thương**.
+- **Phần thưởng:** `100%` **Mắt Tham Lam (`evil_eye`)**, `100%` Trophy, `25%` **Chiến Phủ Cuồng Nộ Grimgar**.
+
+#### 12. Morbex — Kẻ Gieo Kinh Hoàng (`TRIP_BOSS_MORBEX` · Dungeon Tier 3)
+- **Chỉ số:** `820 HP` · `15 DMG` · `10 Giáp` · Tốc `0.32` · Kháng đẩy lùi `80%`
+- **Nơi gặp:** Tháp Phù Thủy / Structory Towers / Dungeon.
+- **Bộ 3 Kỹ năng:**
+  - **Loạt Đạn Kinh Hoàng (`MorbexDreadBarrage`)** *(Chu kỳ `7.5s`)*: Tầm xa **`14 block`**, **`18` sát thương**.
+  - **Nghi Lễ Hư Không (`MorbexVoidRitual`)** *(Chu kỳ `11.5s`)*: AoE **`9 block`**, **`20` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Gặt Hái Linh Hồn (`MorbexSoulHarvest`)** *(Chu kỳ `23s`, Telegraph `1.4s`)*: AoE **`13 block`**, **`26` sát thương**.
+- **Phần thưởng:** `100%` **Mắt Bất Tử (`undead_eye`)**, `100%` Trophy, `25%` **Lưỡi Hái Tử Linh Morbex**.
+
+#### 13. Blighted Marrow — Xương Cốt Dịch Bệnh (`TRIP_BOSS_BLIGHTED_MARROW` · Dungeon Tier 3)
+- **Chỉ số:** `860 HP` · `14 DMG` · `12 Giáp` · Tốc `0.31` · Kháng đẩy lùi `85%`
+- **Nơi gặp:** Hầm Mộ Cổ & Stronghold.
+- **Bộ 3 Kỹ năng:**
+  - **Bùng Nổ Dịch Bệnh (`MarrowPlagueNova`)** *(Chu kỳ `8s`)*: AoE `8 block`, **`17` sát thương**.
+  - **Chém Mục Rữa (`MarrowBlightCleave`)** *(Chu kỳ `10.5s`)*: AoE `6 block`, **`18` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Bão Ôn Dịch (`MarrowPestilenceStorm`)** *(Chu kỳ `23s`, Telegraph `1.4s`)*: AoE **`12 block`**, **`25` sát thương**.
+- **Phần thưởng:** `100%` **Mắt Bất Tử (`undead_eye`)**, `100%` Trophy, `25%` **Trường Kiếm Dịch Bệnh Blighted**.
+
+#### 14. Blazing Devil — Ác Quỷ Địa Ngục 🔥 (`TRIP_BOSS_BLAZING_DEVIL` · Dungeon Tier 3)
+- **Chỉ số:** `920 HP` · `15 DMG` · `12 Giáp` · Tốc `0.33` · Kháng đẩy lùi `85%` · **Miễn nhiễm Lửa/Lava**
+- **Nơi gặp:** Pháo đài Nether (DnT / Incendium).
+- **Bộ 3 Kỹ năng:**
+  - **Đinh Ba Địa Ngục (`DevilHellfireTrident`)** *(Chu kỳ `7.5s`)*: Tầm xa **`12 block`**, **`19` sát thương**.
+  - **Lao Xuống Hỏa Ngục (`DevilInfernoDive`)** *(Chu kỳ `11s`)*: AoE `8 block`, **`20` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Tân Tinh Lưu Huỳnh (`DevilBrimstoneNova`)** *(Chu kỳ `23s`, Telegraph `1.4s`)*: AoE **`13 block`**, **`27` sát thương**.
+- **Phần thưởng:** `100%` **Mắt Địa Ngục (`nether_eye`)**, `100%` Trophy, `25%` **Đại Rìu Ác Quỷ Địa Ngục**.
+
+#### 15. The Forsaken — Kẻ Bị Ruồng Bỏ (`TRIP_BOSS_THE_FORSAKEN` · Dungeon Tier 4)
+- **Chỉ số:** **`1.350 HP`** · **`19 DMG`** · **`14 Giáp`** · **Tốc `0.36`** *(nhanh nhất game!)* · Kháng đẩy lùi `95%`
+- **Nơi gặp:** Ancient City Overhaul / Hang Bóng Tối Deep Dark.
+- **Bộ 3 Kỹ năng:**
+  - **Tiếng Thét Sóng Âm (`ForsakenSonicScreech`)** *(Chu kỳ `8s`)*: Tầm cực xa **`15 block`**, **`24` sát thương**!
+  - **Vồ Bóng Tối (`ForsakenShadowPounce`)** *(Chu kỳ `10.5s`)*: AoE `8 block`, **`22` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Bóng Tối Vực Thẳm (`ForsakenAbyssalDarkness`)** *(Chu kỳ `24s`, Telegraph `1.4s`)*: AoE **`14 block`**, **`30` sát thương**!
+- **Phần thưởng:** `100%` **Mắt Hắc Ám (`wither_eye`)**, `100%` Trophy, `25%` **Lưỡi Hái Hắc Ám The Forsaken**.
+
+---
+
+### NHÓM IV — 5 WORLD BOSS TỐI THƯỢNG (TIER 3–5 · Triệu Hồi Nghi Thức & Party Scaling `+60% HP/người`)
+
+#### 16. Warped Mosco — Quái Vật Huyết Tương 🔥 (`TRIP_BOSS_WARPED_MOSCO` · World Tier 3)
+- **Chỉ số:** `1.450 HP` · `16 DMG` · `11 Giáp` · Tốc `0.34` · Kháng đẩy lùi `90%` · **Miễn nhiễm Lửa/Lava**
+- **Cách triệu hồi:** Chế **Bọc Huyết Tương Biến Dị** (`4 Nấm Warped + 4 Nấm Crimson + 1 Que Quỷ Lửa`) → Triệu hồi tại **Nether** qua `/trigger tm_dialog`.
+- **Bộ 3 Kỹ năng:**
+  - **Vồ Đập Trọng Lực (`MoscoPounceSlam`)** *(Chu kỳ `7.5s`)*: AoE `7 block`, **`20` sát thương**.
+  - **Phun Tia Huyết Tương (`MoscoHemolymphSpray`)** *(Chu kỳ `11s`)*: Tầm **`12 block`**, **`18` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Cuồng Huyết (`MoscoBloodFrenzy`)** *(Chu kỳ `23s`, Telegraph `1.4s`)*: AoE **`11 block`**, **`28` sát thương**.
+- **Phần thưởng:** `100%` **Mắt Nguyền Rủa (`cursed_eye`)**, `100%` Trophy, `25%` **Huyết Kiếm Warped Mosco**.
+
+#### 17. Hullbreaker — Cự Thú Vực Thẳm (`TRIP_BOSS_HULLBREAKER` · World Tier 4)
+- **Chỉ số:** `2.200 HP` · `18 DMG` · `14 Giáp` · Tốc `0.34` · Kháng đẩy lùi `95%`
+- **Cách triệu hồi:** Chế **Chuông Vực Thẳm** (`4 Mảnh Prismarine + 4 Vỏ Ốc + 1 Trái Tim Đại Dương`) → Triệu hồi tại **Đại Dương Sâu** qua `/trigger tm_dialog`.
+- **Bộ 3 Kỹ năng:**
+  - **Lao Vực Sâu (`HullbreakerAbyssalLunge`)** *(Chu kỳ `8s`)*: AoE **`12 block`**, **`22` sát thương**.
+  - **Xoáy Nước Khổng Lồ (`HullbreakerMaelstrom`)** *(Chu kỳ `11s`)*: AoE `10 block`, **`20` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Áp Suất Hủy Diệt (`HullbreakerDepthCrush`)** *(Chu kỳ `25s`, Telegraph `1.4s`)*: AoE **`14 block`**, **`30` sát thương**.
+- **Phần thưởng:** `100%` **Mắt Biển Sâu (`guardian_eye`)**, `100%` Trophy, `25%` **Thánh Kiếm Vực Thẳm Hullbreaker** + **`20%` Đinh Ba Hải Thần Aegir (3D)**!
+
+#### 18. Tremorzilla — Quái Thú Hạt Nhân 🔥 (`TRIP_BOSS_TREMORZILLA` · World Tier 4)
+- **Chỉ số:** `2.500 HP` · `22 DMG` · **`16 Giáp`** · Tốc `0.28` · **Kháng đẩy lùi `100%`** · **Miễn nhiễm Lửa/Lava**
+- **Cách triệu hồi:** Chế **Thanh Nhiên Liệu Uranium** (`4 Ngọc Lục Bảo + 4 Bụi Đá Sáng + 1 Khối Kim Cương`) → Triệu hồi qua `/trigger tm_dialog`.
+- **Bộ 3 Kỹ năng:**
+  - **Hơi Thở Nguyên Tử (`TremorAtomicBreath`)** *(Chu kỳ `9s`)*: Tầm siêu xa **`18 block`** *(xa nhất game!)*, **`28` sát thương**!
+  - **Quất Đuôi Địa Chấn (`TremorTailQuake`)** *(Chu kỳ `12s`)*: AoE `10 block`, **`24` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Tan Chảy Lò Phản Ứng (`TremorNuclearMeltdown`)** *(Chu kỳ `27s`, Telegraph `1.4s`)*: AoE **`15 block`**, **`36` sát thương**!
+- **Phần thưởng:** `100%` **Mắt Kỳ Dị (`exotic_eye`)**, `100%` Trophy, `25%` **Đại Đao Phản Ứng Hạt Nhân**.
+
+#### 19. Void Worm — Cự Xà Hư Vô 🔥 (`TRIP_BOSS_VOID_WORM` · World Tier 4)
+- **Chỉ số:** `2.600 HP` · `20 DMG` · `14 Giáp` · **Tốc `0.36`** · **Kháng đẩy lùi `100%`** · **Miễn nhiễm Lửa/Lava** · BossBar `96 block`
+- **Cách triệu hồi:** Chế **Trùng Hư Vô Bí Ẩn** (`4 Ngọc Ender + 4 Quả Điệp Khúc Nổ + 1 Sao Địa Ngục`) → Triệu hồi tại **The End** qua `/trigger tm_dialog`.
+- **Bộ 3 Kỹ năng:**
+  - **Chùm Tia Hư Vô (`VoidWormBeam`)** *(Chu kỳ `8.5s`)*: Tầm **`16 block`**, **`26` sát thương**.
+  - **Siết Chặt Vòng Xà (`VoidWormCoilCrush`)** *(Chu kỳ `11.5s`)*: AoE `9 block`, **`24` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Sụp Đổ Không Gian (`VoidWormRiftCollapse`)** *(Chu kỳ `25s`, Telegraph `1.4s`)*: AoE **`15 block`**, **`34` sát thương**!
+- **Phần thưởng:** `100%` Trophy *(Hàm Răng Cự Xà Hư Vô — mốc Chương V.2)*, `25%` **Lưỡi Kiếm Vết Nứt Hư Vô**.
+
+#### 20. Luxtructosaurus — Bạo Chúa Dung Nham 🔥 (`TRIP_BOSS_LUXTRUCTOSAURUS` · Apex World Tier 5)
+- **Chỉ số:** **`3.200 HP`** · **`24 DMG`** · **`18 Giáp`** *(trâu & mạnh nhất toàn server!)* · Tốc `0.30` · **Kháng đẩy lùi `100%`** · **Miễn nhiễm Lửa/Lava**
+- **Cách triệu hồi:** Chế **Hổ Phách Cổ Đại** (`4 Khối Magma + 4 Khối Xương + 1 Thỏi Netherite`) → Triệu hồi qua `/trigger tm_dialog`.
+- **Bộ 3 Kỹ năng:**
+  - **Núi Lửa Phun Trào (`LuxVolcanicEruption`)** *(Chu kỳ `8.5s`)*: AoE **`12 block`**, **`28` sát thương**.
+  - **Giẫm Thiên Thạch (`LuxMeteorStomp`)** *(Chu kỳ `12s`)*: AoE `10 block`, **`26` sát thương**.
+  - **💥 Tuyệt Kỹ `<45% HP` — Đại Họa Diệt Chủng (`LuxExtinctionCataclysm`)** *(Chu kỳ `27s`, Telegraph `1.4s`)*: AoE cực đại **`16 block`**, **`38` sát thương** *(đòn đau nhất game!)* + Slowness II `4s` + hất văng dữ dội!
+- **Mẹo khắc chế:** Giáp `18` giảm phần lớn sát thương thường → **Cực kỳ nên dùng Lưỡi Kiếm Vết Nứt Hư Vô hoặc Yêu Đao Muramasa** có sát thương **Xuyên Giáp (`rpg_pierce`)**, kết hợp ăn **Obsidianfish** (`Kháng Sát Thương`) và **Blazefish** (`Kháng Lửa`)!
+- **Phần thưởng:** `100%` **Mắt Địa Ngục (`nether_eye`)**, `100%` Trophy *(Mảnh Kiến Tạo Địa Chấn — mốc Chương V.3)*, `25%` **Đại Kiếm Nhật Thực Sunbreak (Tier 5)**.
+
+---
+
+## 🕯️ 4. Bảng Công Thức 6 Vật Phẩm Triệu Hồi (Nghi Thức 3 Giây)
+
+> Chế tạo trên Bàn Chế Tạo → Cầm trên tay → Gõ **`/trigger tm_dialog`** → Chọn **Nghi Thức Triệu Hồi** (đếm ngược 3 giây kèm hiệu ứng vòng sáng rồi Boss hiện thân).
+
+| Vật Phẩm Triệu Hồi | Boss Gọi Ra | Công Thức 3×3 (4 Góc / 4 Cạnh / Tâm) |
+|---|---|---|
+| **Chén Độc Tam Tỷ** (`coven_chalice_summon`) | **Tam Tỷ Phù Thủy** (3 chị em) | `4 Mảnh Thạch Anh Tím` · `4 Bụi Đá Sáng` · `1 Mắt Nhện Lên Men` |
+| **Bọc Huyết Tương Biến Dị** (`hemolymph_sac`) | **Warped Mosco** *(Nether)* | `4 Nấm Warped` · `4 Nấm Crimson` · `1 Que Quỷ Lửa` |
+| **Chuông Vực Thẳm** (`abyssal_pearl_summon`) | **Hullbreaker** *(Đại Dương)* | `4 Mảnh Prismarine` · `4 Vỏ Ốc Nautilus` · `1 Trái Tim Đại Dương` |
+| **Thanh Nhiên Liệu Uranium** (`nuclear_core_summon`) | **Tremorzilla** | `4 Ngọc Lục Bảo` · `4 Bụi Đá Sáng` · `1 Khối Kim Cương` |
+| **Trùng Hư Vô Bí Ẩn** (`mysterious_worm`) | **Void Worm** *(The End)* | `4 Ngọc Ender` · `4 Quả Điệp Khúc Nổ` · `1 Sao Địa Ngục` |
+| **Hổ Phách Cổ Đại** (`amber_curiosity_summon`) | **Luxtructosaurus** *(Tier 5)* | `4 Khối Magma` · `4 Khối Xương` · `1 Thỏi Netherite` |
+
+---
+
+## 🛠️ Lệnh Kiểm Thử Nhanh Cho Admin
+- Triệu hồi bất kỳ Boss nào: `/mm mobs spawn TRIP_BOSS_LUXTRUCTOSAURUS` *(thay ID trong bảng mục 2)*
+- Lấy vật phẩm triệu hồi: `/loot give @s loot trip_monogatari:item/summon/mysterious_worm`
+- Nạp lại sau khi sửa config: `/bm reload` → `/mm reload`
+ 

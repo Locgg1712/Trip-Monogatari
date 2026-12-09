@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 4
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/sculk_resonance": 1
+                  "trip_monogatari:_technical/forsaken_sonic_execute": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 4 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 4 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Tinh Chất Hắc Ám — vang vọng tiếng thét sóng âm dưới vực sâu.",
+                  "text": "Rèn từ Tinh Chất Hắc Ám Deep Dark (The Forsaken).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Cộng Hưởng Sóng Âm — Bắn chấn động sóng âm +3.0 sát thương phép & Mù bóng tối",
+                  "text": "✦ [Sóng Âm & Hành Quyết] Tiếng Thét Sóng Âm: +3.0 Phép & Mù Darkness 3s. Hành Quyết mục tiêu <= 16 HP: nổ Sóng Âm +7.0 Xuyên Giáp & ban Hấp Thụ I 6s!",
                   "color": "#6366F1",
                   "italic": false
+                },
+                {
+                  "text": "❝ Trong bóng tối tuyệt đối của Thành Cổ, kẻ yếu ớt chỉ nghe thấy tiếng sóng âm cuối cùng. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

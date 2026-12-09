@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 2
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/plague_rot": 1
+                  "trip_monogatari:_technical/witch_coven_cauldron": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Bùa Nguyền Tam Tỷ — kết tinh cổ thuật độc dược & nguyền rủa.",
+                  "text": "Rèn từ Bùa Nguyền Tam Tỷ Đầm Lầy (Kaidaia, Malificaia & Sylvanaia).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Dịch Bệnh Héo Úa — Gây đồng thời Wither I & Poison I trong 4 giây",
-                  "color": "#84CC16",
+                  "text": "✦ [Ngẫu Nhiên 3 Chị Em] Vạc Độc Tam Tỷ: Ngẫu nhiên tung lời nguyền 1 trong 3 chị em: Kaidaia (Wither+2 Phép) / Malificaia (Độc II+Yếu) / Sylvanaia (Chậm+Mù+Hồi Máu)!",
+                  "color": "#C084FC",
                   "italic": false
+                },
+                {
+                  "text": "❝ Ba chị em, ba lời nguyền — chẳng ai đoán được vạc độc hôm nay sẽ rót thứ gì. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

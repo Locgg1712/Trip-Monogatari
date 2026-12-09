@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 1
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/hemolymph_leech": 1
+                  "trip_monogatari:_technical/mimic_golden_greed": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 1 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 1 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Chiếc Răng Vàng Mimic — cực nhanh và sắc bén trong cận chiến.",
+                  "text": "Rèn từ Chiếc Răng Vàng Kho Báu (Mimic).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Huyết Tương Hấp Huyết — Bùng phát bào tử huyết tương & gây suy yếu mục tiêu",
-                  "color": "#14B8A6",
+                  "text": "✦ [Siêu Nhanh & Combo 4] Tham Lam Hút Huyết: Hồi Regen I 2s mỗi đòn. Đòn thứ 4 ngoạm Răng Vàng (+3.0 Xuyên Giáp, Haste I 4s & 15% rơi Hạt Vàng thưởng)!",
+                  "color": "#F59E0B",
                   "italic": false
+                },
+                {
+                  "text": "❝ Lòng tham hóa thành tốc độ — vừa hút sinh lực vừa nhả vàng giữa chiến trận. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

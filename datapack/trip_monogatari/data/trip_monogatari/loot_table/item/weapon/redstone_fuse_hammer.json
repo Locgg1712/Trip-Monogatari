@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 2
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/thunder_strike": 1
+                  "trip_monogatari:_technical/redstone_core_overload": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Lõi Redstone Cổ Đại — đập vỡ đội hình bằng xung điện cao áp.",
+                  "text": "Rèn từ Lõi Lò Redstone Cổ Đại (Redstone Golem).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Lôi Điện Nam Châm — Tỉ lệ 25% giáng tia sét & phát xung điện +2.0 sát thương",
-                  "color": "#3B82F6",
+                  "text": "✦ [Lõi Lò & Combo 3] Quá Tải Lõi Lò: +2.0 Phép & tia lửa Redstone. Đòn thứ 3 kích nổ Bãi Mìn Redstone 4b (+4.0 Phép AoE & Slowness II 3s)!",
+                  "color": "#EF4444",
                   "italic": false
+                },
+                {
+                  "text": "❝ Mỗi cú đập tích nhiệt lõi lò cho tới khoảnh khắc bãi mìn bùng nổ. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

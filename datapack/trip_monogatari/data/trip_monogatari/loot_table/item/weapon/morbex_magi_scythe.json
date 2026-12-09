@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 3
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/soul_siphon": 1
+                  "trip_monogatari:_technical/morbex_soul_reaper": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Cổ Thư Hắc Ám Morbex — thu hoạch linh hồn và soi rọi bóng tối.",
+                  "text": "Rèn từ Cổ Thư Hắc Ám Tháp Phù Thủy (Morbex).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Thu Hoạch Linh Hồn — Đánh dấu mục tiêu (Glowing) & rút +2.0 sát thương linh hồn",
+                  "text": "✦ [Tử Linh & Hành Quyết] Gặt Hái Linh Hồn: +2.0 Phép & Glowing 5s. Hành Quyết mục tiêu <= 14 HP: gặt linh hồn +6.0 Xuyên Giáp, hồi Regen II 3s & Speed I 4s!",
                   "color": "#9333EA",
                   "italic": false
+                },
+                {
+                  "text": "❝ Kẻ gieo kinh hoàng không bao giờ bỏ sót một linh hồn hấp hối nào. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

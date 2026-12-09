@@ -5,7 +5,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:wind_charge",
+          "name": "minecraft:glass_bottle",
           "modifier": [
             {
               "type": "minecraft:set_components",
@@ -47,7 +47,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tương thích cả Tay phụ / Đầu & GUI Phụ Kiện (Bước 7)",
+                  "text": "Đeo trực tiếp hoặc gắn vào 6 Ô /trip curios",
                   "color": "aqua",
                   "italic": true
                 }

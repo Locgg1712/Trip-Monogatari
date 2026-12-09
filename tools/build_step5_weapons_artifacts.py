@@ -1,26 +1,25 @@
 #!/usr/bin/env python3
 """
-Step 5 Builder — 24 Vũ Khí Boss 3D (Blades of Majestica + Ranged/Shields),
-Zero-Tick _technical Enchantment Passives, Boss Altar Forging & 16 Artifacts/Relics (MC 26.3).
+Step 5 Builder (v2 — Stellarity-Inspired Signature Weapon Overhaul)
+24 Unique Lore-Accurate 3D Boss Weapons, Ranged & Shields + 16 Artifacts/Relics (MC 26.3).
 
 Generates:
-1. 12 Zero-Tick `_technical` Enchantments (`data/trip_monogatari/enchantment/_technical/*.json`)
-   + on-hit functions (`data/trip_monogatari/function/item/passive/*.mcfunction`) — ZERO tick polling!
-2. 24 Canonical MC 26.3 Boss Weapons / Ranged / Shields (`data/trip_monogatari/loot_table/item/weapon/*.json`)
-   balanced across Tier 1..5 using verified `trip_monogatari:weapon|ranged|shield/*` item_models.
-3. Boss Forging System (`data/trip_monogatari/function/forge/*`) + Dialog Menu (`dialog/forge_guide.json`):
-   Forge any Boss Trophy (Offhand) + Netherite/Diamond Base Gear (Mainhand) into its 3D Boss Weapon!
-4. 16 Artifacts & Relics (`data/trip_monogatari/loot_table/item/artifact/*.json` + `random_artifact.json`):
-   - 6 Equippable 3D RPG Hats (`swimming_goggles`, `witch_hat`, `miner_hat`, `boss_helmet`, `demon_horn`, `halo`)
-   - 10 Offhand/Curios Trinket Artifacts (ready for Step 7 Curios GUI)
-   - Zero-conflict Mimic drop + Dungeon chest discovery advancement!
-5. Updates `plugin-config/MythicMobs/DropTables/trip_boss_drops.yml` to add rare direct Boss Weapon drops
-   & guaranteed Mimic random Artifact drop!
-6. Writes `inventory/VU_KHI_VA_CO_VAT_STEP5.md`.
+1. 21 Zero-Tick `_technical` Enchantments (`data/trip_monogatari/enchantment/_technical/*.json`)
+   + on-hit / combo / execute / AoE sub-functions (`data/trip_monogatari/function/item/passive/*.mcfunction`)
+   covering 19 Melee Boss Weapons + 1 Trident (Melee & Thrown!) + 1 Celestial Bow (Arrow Impact!).
+2. 3 Zero-Tick Shield-Block Event Advancements (`data/trip_monogatari/advancement/event/shield_block_*.json`)
+   + holding predicates (`predicate/item/holding/shield_*.json`) + 1.5s gametime-cooldown counter functions
+   (`function/item/shield/*.mcfunction`) modeled on Stellarity's Starstruck Shield.
+3. 24 Canonical MC 26.3 Boss Weapons / Ranged / Shields (`data/trip_monogatari/loot_table/item/weapon/*.json`)
+   with unique boss-faithful mechanics and italicized lore flavor quotes.
+4. Boss Forging System (`data/trip_monogatari/function/forge/*`) + Dialog Menu (`dialog/forge_guide.json`).
+5. 16 Artifacts & Relics (`data/trip_monogatari/loot_table/item/artifact/*.json` + `random_artifact.json`).
+6. Syncs `plugin-config/MythicMobs/DropTables/trip_boss_drops.yml` safely.
 """
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 ROOT = Path(r"c:\Users\Admin\Downloads\Trip Monogatari")
@@ -28,143 +27,655 @@ DP = ROOT / "datapack" / "trip_monogatari"
 MM_DROPS = ROOT / "plugin-config" / "MythicMobs" / "DropTables" / "trip_boss_drops.yml"
 NS = "trip_monogatari"
 
+# Safe AoE enemy selector: never hits players, dropped items, displays, markers, or projectiles
+ENEMY_AOE = f"type=!#{NS}:invalid_targets,type=!player"
 
-# 12 Zero-Tick _technical Enchantments (post_attack -> run_function)
-PASSIVES = {
-    "void_rend": {
-        "name": "Hư Vô Phá Giáp",
-        "color": "#A855F7",
-        "desc": "Xuyên giáp +2.5 sát thương Hư Vô & nâng nhẹ mục tiêu",
-        "cmds": [
-            "particle minecraft:reverse_portal ~ ~1 ~ 0.35 0.5 0.35 0.08 16 force",
-            "playsound minecraft:entity.enderman.teleport player @a[distance=..16] ~ ~ ~ 0.6 1.6",
-            f"damage @s 2.5 {NS}:rpg_pierce",
-            "effect give @s minecraft:levitation 1 0 true",
-        ],
-    },
-    "hemolymph_leech": {
-        "name": "Huyết Tương Hấp Huyết",
-        "color": "#14B8A6",
-        "desc": "Bùng phát bào tử huyết tương & gây suy yếu mục tiêu",
-        "cmds": [
-            "particle minecraft:crimson_spore ~ ~1 ~ 0.4 0.5 0.4 0.05 18 force",
-            "playsound minecraft:entity.phantom.bite player @a[distance=..16] ~ ~ ~ 0.6 1.2",
-            "effect give @s minecraft:weakness 3 0 true",
-            "effect give @p[distance=..6] minecraft:regeneration 2 1 true",
-        ],
-    },
-    "sculk_resonance": {
-        "name": "Cộng Hưởng Sóng Âm",
-        "color": "#6366F1",
-        "desc": "Bắn chấn động sóng âm +3.0 sát thương phép & Mù bóng tối",
-        "cmds": [
-            "particle minecraft:sculk_soul ~ ~1 ~ 0.35 0.5 0.35 0.05 14 force",
-            "playsound minecraft:entity.warden.attack_impact player @a[distance=..16] ~ ~ ~ 0.7 1.3",
-            f"damage @s 3.0 {NS}:rpg_magic",
-            "effect give @s minecraft:darkness 3 0 true",
-        ],
-    },
-    "atomic_cleave": {
-        "name": "Phóng Xạ Hạt Nhân",
-        "color": "#22C55E",
-        "desc": "Nhiễm độc phóng xạ II & nổ chấn động xanh xung quanh",
-        "cmds": [
-            "particle minecraft:happy_villager ~ ~1 ~ 0.6 0.6 0.6 0.1 16 force",
-            "playsound minecraft:entity.generic.explode player @a[distance=..16] ~ ~ ~ 0.45 1.5",
-            "effect give @s minecraft:poison 4 1 true",
-            f"damage @s 2.0 {NS}:rpg_magic",
-        ],
-    },
-    "abyssal_surge": {
-        "name": "Triều Cường Vực Sâu",
-        "color": "#06B6D4",
-        "desc": "Xoáy nước làm chậm & gây +2.5 sát thương đại dương",
-        "cmds": [
-            "particle minecraft:splash ~ ~1 ~ 0.5 0.5 0.5 0.15 20 force",
-            "playsound minecraft:entity.player.splash player @a[distance=..16] ~ ~ ~ 0.6 1.3",
-            "effect give @s minecraft:slowness 3 1 true",
-            f"damage @s 2.5 {NS}:rpg_magic",
-        ],
-    },
-    "volcanic_cataclysm": {
-        "name": "Hỏa Ngục Dung Nham",
+
+# ==============================================================================
+# 24 UNIQUE LORE-ACCURATE SIGNATURE ABILITIES (21 _technical Enchants + 3 Shields)
+# ==============================================================================
+PASSIVES: dict[str, dict] = {
+    # --- TIER 5: LUXTRUCTOSAURUS ---
+    "sunbreak_cataclysm": {
+        "kind": "melee",
+        "trigger_label": "Cận Chiến & Combo 3",
+        "name": "Đại Họa Thiên Thạch",
         "color": "#F97316",
-        "desc": "Thiêu đốt 5 giây & nổ tia dung nham xuyên giáp +2.5",
+        "desc": "+2.5 Phép & Thiêu 5s. Đòn thứ 3 nổ Núi Lửa AoE 4.5b (+6.0 Phép, thiêu cả bầy & ban Kháng Lửa 6s)!",
         "cmds": [
             "particle minecraft:lava ~ ~1 ~ 0.4 0.4 0.4 0.05 10 force",
-            "particle minecraft:flame ~ ~1 ~ 0.4 0.5 0.4 0.06 16 force",
-            "playsound minecraft:item.firecharge.use player @a[distance=..16] ~ ~ ~ 0.6 0.9",
+            "particle minecraft:flame ~ ~1 ~ 0.4 0.5 0.4 0.06 14 force",
+            "playsound minecraft:item.firecharge.use player @a[distance=..16] ~ ~ ~ 0.55 0.9",
             "ignite @s 5",
             f"damage @s 2.5 {NS}:rpg_magic",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_sunbreak_burst",
         ],
+        "sub_funcs": {
+            "sub_sunbreak_burst": [
+                "# Combo 3/3: Núi Lửa Phun Trào (Luxtructosaurus)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:explosion_emitter ~ ~1 ~ 0.4 0.4 0.4 0 1 force",
+                "particle minecraft:lava ~ ~1 ~ 2.2 0.8 2.2 0.12 35 force",
+                "playsound minecraft:entity.generic.explode player @a[distance=..24] ~ ~ ~ 0.9 0.75",
+                "playsound minecraft:entity.blaze.shoot player @a[distance=..24] ~ ~ ~ 0.8 0.6",
+                f"execute as @e[{ENEMY_AOE},distance=..4.5] run ignite @s 6",
+                f"execute as @e[{ENEMY_AOE},distance=..4.5] run damage @s 6.0 {NS}:rpg_magic",
+                "effect give @p[distance=..7] minecraft:fire_resistance 6 0 true",
+            ]
+        },
     },
-    "thunder_strike": {
-        "name": "Lôi Điện Nam Châm",
+
+    # --- TIER 4: VOID WORM ---
+    "void_rift_rend": {
+        "kind": "melee",
+        "trigger_label": "Xuyên Giáp & Combo 3",
+        "name": "Xé Toạc Thực Tại",
+        "color": "#A855F7",
+        "desc": "+2.5 Xuyên Giáp & nâng nhẹ 1s. Đòn thứ 3 mở Vết Nứt Hư Vô hút quái 4.5b & chém +5.0 Xuyên Giáp AoE!",
+        "cmds": [
+            "particle minecraft:reverse_portal ~ ~1 ~ 0.35 0.5 0.35 0.08 16 force",
+            "playsound minecraft:entity.enderman.teleport player @a[distance=..16] ~ ~ ~ 0.55 1.55",
+            f"damage @s 2.5 {NS}:rpg_pierce",
+            "effect give @s minecraft:levitation 1 0 true",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_void_rift",
+        ],
+        "sub_funcs": {
+            "sub_void_rift": [
+                "# Combo 3/3: Vết Nứt Hư Vô (Void Worm)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "tag @s add tm.vortex_center",
+                "particle minecraft:portal ~ ~1 ~ 1.8 1.0 1.8 0.2 50 force",
+                "particle minecraft:dragon_breath ~ ~1 ~ 1.4 0.6 1.4 0.05 24 force",
+                "playsound minecraft:entity.enderman.scream player @a[distance=..24] ~ ~ ~ 0.7 1.3",
+                f"execute as @e[{ENEMY_AOE},tag=!tm.vortex_center,distance=0.5..4.5] at @s facing entity @n[tag=tm.vortex_center] feet run tp @s ^ ^0.15 ^1.1",
+                f"execute as @e[{ENEMY_AOE},distance=..4.5] run damage @s 5.0 {NS}:rpg_pierce",
+                "tag @s remove tm.vortex_center",
+            ]
+        },
+    },
+
+    # --- TIER 4: TREMORZILLA ---
+    "tremor_meltdown": {
+        "kind": "melee",
+        "trigger_label": "Phóng Xạ & Combo 3",
+        "name": "Tan Chảy Lò Phản Ứng",
+        "color": "#22C55E",
+        "desc": "+2.0 Phép & Độc Phóng Xạ II 4s. Đòn thứ 3 nổ Sóng Nguyên Tử 5b (+5.5 Phép, Độc II & Yếu 4s cả bầy)!",
+        "cmds": [
+            "particle minecraft:happy_villager ~ ~1 ~ 0.5 0.5 0.5 0.1 14 force",
+            "playsound minecraft:entity.creeper.primed player @a[distance=..16] ~ ~ ~ 0.45 1.7",
+            "effect give @s minecraft:poison 4 1 true",
+            f"damage @s 2.0 {NS}:rpg_magic",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_tremor_meltdown",
+        ],
+        "sub_funcs": {
+            "sub_tremor_meltdown": [
+                "# Combo 3/3: Tan Chảy Lò Phản Ứng (Tremorzilla)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:sonic_boom ~ ~1.1 ~ 0 0 0 0 1 force",
+                "particle minecraft:happy_villager ~ ~1 ~ 2.4 0.8 2.4 0.15 45 force",
+                "playsound minecraft:entity.generic.explode player @a[distance=..24] ~ ~ ~ 0.85 1.35",
+                f"execute as @e[{ENEMY_AOE},distance=..5.0] run effect give @s minecraft:poison 4 1 true",
+                f"execute as @e[{ENEMY_AOE},distance=..5.0] run effect give @s minecraft:weakness 4 0 true",
+                f"execute as @e[{ENEMY_AOE},distance=..5.0] run damage @s 5.5 {NS}:rpg_magic",
+            ]
+        },
+    },
+
+    # --- TIER 4: HULLBREAKER ---
+    "hullbreaker_maelstrom": {
+        "kind": "melee",
+        "trigger_label": "Vực Sâu & Combo 3",
+        "name": "Áp Suất Vực Thẳm",
+        "color": "#06B6D4",
+        "desc": "+2.5 Phép & Slowness II 3s. Đòn thứ 3 tạo Xoáy Nước hút quái 4.5b (+5.0 Phép AoE & Ân Huệ Cá Heo 4s)!",
+        "cmds": [
+            "particle minecraft:splash ~ ~1 ~ 0.5 0.5 0.5 0.15 20 force",
+            "playsound minecraft:entity.player.splash player @a[distance=..16] ~ ~ ~ 0.6 1.2",
+            "effect give @s minecraft:slowness 3 1 true",
+            f"damage @s 2.5 {NS}:rpg_magic",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_hullbreaker_vortex",
+        ],
+        "sub_funcs": {
+            "sub_hullbreaker_vortex": [
+                "# Combo 3/3: Xoáy Nước Áp Suất (Hullbreaker)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "tag @s add tm.vortex_center",
+                "particle minecraft:bubble_pop ~ ~1 ~ 2.0 0.8 2.0 0.1 40 force",
+                "particle minecraft:splash ~ ~1 ~ 2.0 0.8 2.0 0.2 35 force",
+                "playsound minecraft:entity.elder_guardian.curse player @a[distance=..20] ~ ~ ~ 0.55 1.3",
+                f"execute as @e[{ENEMY_AOE},tag=!tm.vortex_center,distance=0.5..4.5] at @s facing entity @n[tag=tm.vortex_center] feet run tp @s ^ ^0.1 ^1.0",
+                f"execute as @e[{ENEMY_AOE},distance=..4.5] run effect give @s minecraft:slowness 3 2 true",
+                f"execute as @e[{ENEMY_AOE},distance=..4.5] run damage @s 5.0 {NS}:rpg_magic",
+                "effect give @p[distance=..7] minecraft:dolphins_grace 4 0 true",
+                "tag @s remove tm.vortex_center",
+            ]
+        },
+    },
+
+    # --- TIER 4: THE FORSAKEN ---
+    "forsaken_sonic_execute": {
+        "kind": "melee",
+        "trigger_label": "Sóng Âm & Hành Quyết",
+        "name": "Tiếng Thét Sóng Âm",
+        "color": "#6366F1",
+        "desc": "+3.0 Phép & Mù Darkness 3s. Hành Quyết mục tiêu <= 16 HP: nổ Sóng Âm +7.0 Xuyên Giáp & ban Hấp Thụ I 6s!",
+        "cmds": [
+            "particle minecraft:sculk_soul ~ ~1 ~ 0.35 0.5 0.35 0.05 14 force",
+            "playsound minecraft:entity.warden.attack_impact player @a[distance=..16] ~ ~ ~ 0.65 1.3",
+            f"damage @s 3.0 {NS}:rpg_magic",
+            "effect give @s minecraft:darkness 3 0 true",
+            "execute store result score #hp tm.misc run data get entity @s Health 1",
+            f"execute if score #hp tm.misc matches 1..16 run function {NS}:item/passive/sub_forsaken_exec",
+        ],
+        "sub_funcs": {
+            "sub_forsaken_exec": [
+                "# Hành Quyết Sóng Âm (The Forsaken)",
+                "particle minecraft:sonic_boom ~ ~1.1 ~ 0 0 0 0 1 force",
+                "particle minecraft:sculk_charge_pop ~ ~1 ~ 0.8 0.8 0.8 0.1 24 force",
+                "playsound minecraft:entity.warden.sonic_boom player @a[distance=..24] ~ ~ ~ 0.85 1.15",
+                f"damage @s 7.0 {NS}:rpg_pierce",
+                "effect give @p[distance=..7] minecraft:absorption 6 0 true",
+            ]
+        },
+    },
+
+    # --- TIER 4: AEGIR OCEAN TRIDENT (BOTH MELEE & THROWN!) ---
+    "aegir_stormtide": {
+        "kind": "trident",
+        "trigger_label": "Cận Chiến & Ném Đinh Ba",
+        "name": "Lôi Triều Hải Thần",
+        "color": "#0EA5E9",
+        "desc": "Kích hoạt cả khi đánh lẫn ném! +2.5 Phép, Slowness II 3s & 35% gọi Sét Đại Dương (+3.0 Phép + Speed I 3s)!",
+        "cmds": [
+            "particle minecraft:splash ~ ~1 ~ 0.5 0.5 0.5 0.15 20 force",
+            "playsound minecraft:item.trident.thunder player @a[distance=..20] ~ ~ ~ 0.5 1.4",
+            "effect give @s minecraft:slowness 3 1 true",
+            f"damage @s 2.5 {NS}:rpg_magic",
+            "execute store result score #roll tm.misc run random value 1..100",
+            f"execute if score #roll tm.misc matches 1..35 run function {NS}:item/passive/sub_aegir_bolt",
+        ],
+        "sub_funcs": {
+            "sub_aegir_bolt": [
+                "# 35% Sét Đại Dương (Aegir Trident)",
+                "summon minecraft:lightning_bolt ~ ~ ~",
+                f"damage @s 3.0 {NS}:rpg_magic",
+                "effect give @p[distance=..28] minecraft:speed 3 0 true",
+            ]
+        },
+    },
+
+    # --- TIER 3: SHOGUN ---
+    "shogun_crimson_iaido": {
+        "kind": "melee",
+        "trigger_label": "Xuyên Giáp & Combo 4",
+        "name": "Nhất Kích Cư Hợp",
+        "color": "#DC2626",
+        "desc": "+2.0 Xuyên Giáp & Weakness 3s. Đòn thứ 4 chém Huyết Phong Bão Kiếm (+5.5 Xuyên Giáp & Tốc Độ II 3s)!",
+        "cmds": [
+            "particle minecraft:sweep_attack ~ ~1.1 ~ 0.3 0.2 0.3 0 2 force",
+            "playsound minecraft:entity.player.attack.sweep player @a[distance=..16] ~ ~ ~ 0.75 1.3",
+            "effect give @s minecraft:weakness 3 0 true",
+            f"damage @s 2.0 {NS}:rpg_pierce",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 4.. run function {NS}:item/passive/sub_shogun_storm",
+        ],
+        "sub_funcs": {
+            "sub_shogun_storm": [
+                "# Combo 4/4: Huyết Phong Bão Kiếm (Shogun)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:sweep_attack ~ ~1.1 ~ 1.2 0.3 1.2 0 6 force",
+                "particle minecraft:crimson_spore ~ ~1 ~ 1.4 0.5 1.4 0.08 30 force",
+                "playsound minecraft:entity.player.attack.crit player @a[distance=..20] ~ ~ ~ 1.0 0.9",
+                "playsound minecraft:entity.player.attack.sweep player @a[distance=..20] ~ ~ ~ 1.0 1.5",
+                f"damage @s 5.5 {NS}:rpg_pierce",
+                "effect give @p[distance=..7] minecraft:speed 3 1 true",
+            ]
+        },
+    },
+
+    # --- TIER 3: WARPED MOSCO ---
+    "mosco_blood_frenzy": {
+        "kind": "melee",
+        "trigger_label": "Hấp Huyết & Combo 3",
+        "name": "Cơn Đói Huyết Tương",
+        "color": "#14B8A6",
+        "desc": "Gây Weakness 3s & Hồi Máu Regen II 2s. Đòn thứ 3 hút cạn huyết tương (+4.0 Xuyên Giáp, Hồi Máu Tức Thì & Sức Mạnh I 3s)!",
+        "cmds": [
+            "particle minecraft:crimson_spore ~ ~1 ~ 0.4 0.5 0.4 0.05 16 force",
+            "playsound minecraft:entity.phantom.bite player @a[distance=..16] ~ ~ ~ 0.55 1.2",
+            "effect give @s minecraft:weakness 3 0 true",
+            "effect give @p[distance=..7] minecraft:regeneration 2 1 true",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_mosco_frenzy",
+        ],
+        "sub_funcs": {
+            "sub_mosco_frenzy": [
+                "# Combo 3/3: Cuồng Huyết Tương (Warped Mosco)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:warped_spore ~ ~1 ~ 1.0 0.8 1.0 0.1 28 force",
+                "particle minecraft:heart ~ ~1.8 ~ 0.4 0.3 0.4 0.05 5 force",
+                "playsound minecraft:entity.ravager.roar player @a[distance=..20] ~ ~ ~ 0.45 1.4",
+                f"damage @s 4.0 {NS}:rpg_pierce",
+                "effect give @p[distance=..7] minecraft:instant_health 1 0 true",
+                "effect give @p[distance=..7] minecraft:strength 3 0 true",
+            ]
+        },
+    },
+
+    # --- TIER 3: BLAZING DEVIL ---
+    "devil_brimstone_nova": {
+        "kind": "melee",
+        "trigger_label": "Hỏa Ngục & Combo 3",
+        "name": "Tân Tinh Lưu Huỳnh",
+        "color": "#EA580C",
+        "desc": "+2.5 Phép & Thiêu 5s. Đòn thứ 3 nổ Tân Tinh Lưu Huỳnh 4b (+4.5 Phép AoE & thiêu cháy toàn bộ mục tiêu gần)!",
+        "cmds": [
+            "particle minecraft:flame ~ ~1 ~ 0.4 0.5 0.4 0.06 16 force",
+            "playsound minecraft:item.firecharge.use player @a[distance=..16] ~ ~ ~ 0.55 1.0",
+            "ignite @s 5",
+            f"damage @s 2.5 {NS}:rpg_magic",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_devil_nova",
+        ],
+        "sub_funcs": {
+            "sub_devil_nova": [
+                "# Combo 3/3: Tân Tinh Lưu Huỳnh (Blazing Devil)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:soul_fire_flame ~ ~1 ~ 1.8 0.7 1.8 0.08 32 force",
+                "particle minecraft:lava ~ ~1 ~ 1.5 0.5 1.5 0.1 18 force",
+                "playsound minecraft:entity.blaze.shoot player @a[distance=..20] ~ ~ ~ 0.9 0.75",
+                f"execute as @e[{ENEMY_AOE},distance=..4.0] run ignite @s 5",
+                f"execute as @e[{ENEMY_AOE},distance=..4.0] run damage @s 4.5 {NS}:rpg_magic",
+            ]
+        },
+    },
+
+    # --- TIER 3: MAGNETRON ---
+    "magnetron_polarity_storm": {
+        "kind": "melee",
+        "trigger_label": "Lôi Từ & Combo 3",
+        "name": "Từ Trường Lôi Đình",
         "color": "#3B82F6",
-        "desc": "Tỉ lệ 25% giáng tia sét & phát xung điện +2.0 sát thương",
+        "desc": "+2.0 Phép & 30% giáng Sét. Đòn thứ 3 hút từ trường 4.5b rồi giáng Sét Lôi Đình (+4.5 Phép AoE)!",
         "cmds": [
             "particle minecraft:electric_spark ~ ~1 ~ 0.4 0.6 0.4 0.1 18 force",
             "execute store result score #roll tm.misc run random value 1..100",
-            "execute if score #roll tm.misc matches 1..25 run summon minecraft:lightning_bolt ~ ~ ~",
+            "execute if score #roll tm.misc matches 1..30 run summon minecraft:lightning_bolt ~ ~ ~",
             f"damage @s 2.0 {NS}:rpg_magic",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_magnetron_storm",
         ],
+        "sub_funcs": {
+            "sub_magnetron_storm": [
+                "# Combo 3/3: Từ Trường Lôi Đình (Magnetron)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "tag @s add tm.vortex_center",
+                "particle minecraft:electric_spark ~ ~1 ~ 2.0 1.0 2.0 0.2 42 force",
+                "playsound minecraft:entity.lightning_bolt.thunder player @a[distance=..24] ~ ~ ~ 0.7 1.3",
+                f"execute as @e[{ENEMY_AOE},tag=!tm.vortex_center,distance=0.5..4.5] at @s facing entity @n[tag=tm.vortex_center] feet run tp @s ^ ^0.1 ^1.0",
+                "summon minecraft:lightning_bolt ~ ~ ~",
+                f"execute as @e[{ENEMY_AOE},distance=..4.5] run damage @s 4.5 {NS}:rpg_magic",
+                "tag @s remove tm.vortex_center",
+            ]
+        },
     },
-    "crimson_iaido": {
-        "name": "Cư Hợp Huyết Kiếm",
-        "color": "#DC2626",
-        "desc": "Nhát chém tinh chuẩn gây Suy Yếu & +2.0 sát thương xuyên giáp",
-        "cmds": [
-            "particle minecraft:sweep_attack ~ ~1.1 ~ 0.3 0.2 0.3 0 2 force",
-            "playsound minecraft:entity.player.attack.sweep player @a[distance=..16] ~ ~ ~ 0.8 1.25",
-            "effect give @s minecraft:weakness 3 0 true",
-            f"damage @s 2.0 {NS}:rpg_pierce",
-        ],
-    },
-    "frost_judgment": {
-        "name": "Băng Giá Hoàng Gia",
-        "color": "#6AE4FF",
-        "desc": "Đóng băng mục tiêu (Slowness II 3s) & tia băng sắc lạnh",
-        "cmds": [
-            "particle minecraft:snowflake ~ ~1 ~ 0.4 0.5 0.4 0.05 18 force",
-            "playsound minecraft:block.glass.break player @a[distance=..16] ~ ~ ~ 0.5 1.5",
-            "effect give @s minecraft:slowness 3 1 true",
-        ],
-    },
-    "plague_rot": {
-        "name": "Dịch Bệnh Héo Úa",
+
+    # --- TIER 3: BLIGHTED MARROW ---
+    "marrow_pestilence_spread": {
+        "kind": "melee",
+        "trigger_label": "Ôn Dịch & Combo 3",
+        "name": "Ôn Dịch Lây Lan",
         "color": "#84CC16",
-        "desc": "Gây đồng thời Wither I & Poison I trong 4 giây",
+        "desc": "Gây kép Wither I + Poison I 4s. Đòn thứ 3 phát tán Bão Ôn Dịch 4.5b (+3.5 Phép & lây Wither + Poison cả bầy)!",
         "cmds": [
             "particle minecraft:sneeze ~ ~1 ~ 0.4 0.4 0.4 0.04 14 force",
             "effect give @s minecraft:wither 4 0 true",
             "effect give @s minecraft:poison 4 0 true",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_marrow_plague",
         ],
+        "sub_funcs": {
+            "sub_marrow_plague": [
+                "# Combo 3/3: Bão Ôn Dịch (Blighted Marrow)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:spore_blossom_air ~ ~1 ~ 2.2 0.8 2.2 0.05 40 force",
+                "particle minecraft:sneeze ~ ~1 ~ 2.0 0.6 2.0 0.08 26 force",
+                "playsound minecraft:entity.wither.shoot player @a[distance=..20] ~ ~ ~ 0.6 1.4",
+                f"execute as @e[{ENEMY_AOE},distance=..4.5] run effect give @s minecraft:wither 4 0 true",
+                f"execute as @e[{ENEMY_AOE},distance=..4.5] run effect give @s minecraft:poison 4 0 true",
+                f"execute as @e[{ENEMY_AOE},distance=..4.5] run damage @s 3.5 {NS}:rpg_magic",
+            ]
+        },
     },
-    "soul_siphon": {
-        "name": "Thu Hoạch Linh Hồn",
+
+    # --- TIER 3: MORBEX ---
+    "morbex_soul_reaper": {
+        "kind": "melee",
+        "trigger_label": "Tử Linh & Hành Quyết",
+        "name": "Gặt Hái Linh Hồn",
         "color": "#9333EA",
-        "desc": "Đánh dấu mục tiêu (Glowing) & rút +2.0 sát thương linh hồn",
+        "desc": "+2.0 Phép & Glowing 5s. Hành Quyết mục tiêu <= 14 HP: gặt linh hồn +6.0 Xuyên Giáp, hồi Regen II 3s & Speed I 4s!",
         "cmds": [
-            "particle minecraft:soul ~ ~1 ~ 0.35 0.5 0.35 0.05 12 force",
+            "particle minecraft:soul ~ ~1 ~ 0.35 0.5 0.35 0.05 14 force",
             "effect give @s minecraft:glowing 5 0 true",
             f"damage @s 2.0 {NS}:rpg_magic",
+            "execute store result score #hp tm.misc run data get entity @s Health 1",
+            f"execute if score #hp tm.misc matches 1..14 run function {NS}:item/passive/sub_morbex_reap",
+        ],
+        "sub_funcs": {
+            "sub_morbex_reap": [
+                "# Hành Quyết Tử Linh (Morbex)",
+                "particle minecraft:soul_fire_flame ~ ~1 ~ 0.7 0.9 0.7 0.08 28 force",
+                "playsound minecraft:particle.soul_escape player @a[distance=..20] ~ ~ ~ 1.2 0.85",
+                "playsound minecraft:entity.vex.death player @a[distance=..20] ~ ~ ~ 0.7 0.7",
+                f"damage @s 6.0 {NS}:rpg_pierce",
+                "effect give @p[distance=..7] minecraft:regeneration 3 1 true",
+                "effect give @p[distance=..7] minecraft:speed 4 0 true",
+            ]
+        },
+    },
+
+    # --- TIER 3: FARSEER ---
+    "farseer_foresight_pierce": {
+        "kind": "melee",
+        "trigger_label": "Tâm Linh & Combo 3",
+        "name": "Thấu Thị Đoạt Hồn",
+        "color": "#C084FC",
+        "desc": "+2.0 Phép, Glowing 6s & Slowness I 2s. Đòn thứ 3 phóng Tia Tâm Linh +4.5 Xuyên Giáp & Nhìn Đêm 8s!",
+        "cmds": [
+            "particle minecraft:enchant ~ ~1.2 ~ 0.4 0.5 0.4 0.5 18 force",
+            "effect give @s minecraft:glowing 6 0 true",
+            "effect give @s minecraft:slowness 2 0 true",
+            f"damage @s 2.0 {NS}:rpg_magic",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_farseer_beam",
+        ],
+        "sub_funcs": {
+            "sub_farseer_beam": [
+                "# Combo 3/3: Tia Tâm Linh Thấu Thị (Farseer)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:end_rod ~ ~1.1 ~ 0.8 0.8 0.8 0.08 26 force",
+                "playsound minecraft:entity.enderman.stare player @a[distance=..20] ~ ~ ~ 0.55 1.5",
+                f"damage @s 4.5 {NS}:rpg_pierce",
+                "effect give @p[distance=..7] minecraft:night_vision 8 0 true",
+            ]
+        },
+    },
+
+    # --- TIER 3: FREYA CELESTIAL BOW (RANGED ARROW IMPACT!) ---
+    "freya_starfall": {
+        "kind": "bow",
+        "trigger_label": "Bắn Tên Trúng Đích",
+        "name": "Mưa Sao Trời Freya",
+        "color": "#38BDF8",
+        "desc": "Mũi tên trúng đích gọi Ánh Sao Freya nổ AoE 3.5b gây +3.5 Phép & đánh dấu Glowing 6s mọi kẻ địch quanh tâm!",
+        "cmds": [
+            "particle minecraft:end_rod ~ ~1.2 ~ 1.4 0.9 1.4 0.08 28 force",
+            "particle minecraft:firework ~ ~1.2 ~ 1.0 0.6 1.0 0.1 18 force",
+            "playsound minecraft:block.amethyst_cluster.break player @a[distance=..24] ~ ~ ~ 1.0 1.4",
+            "playsound minecraft:entity.firework_rocket.twinkle player @a[distance=..24] ~ ~ ~ 0.7 1.3",
+            f"execute as @e[{ENEMY_AOE},distance=..3.5] run effect give @s minecraft:glowing 6 0 true",
+            f"execute as @e[{ENEMY_AOE},distance=..3.5] run damage @s 3.5 {NS}:rpg_magic",
         ],
     },
-    "shockwave_slam": {
-        "name": "Chấn Động Chiến Tướng",
-        "color": "#F59E0B",
-        "desc": "Đập choáng mục tiêu (Slowness II + Mining Fatigue) & nổ crit",
+
+    # --- TIER 2: REDSTONE GOLEM ---
+    "redstone_core_overload": {
+        "kind": "melee",
+        "trigger_label": "Lõi Lò & Combo 3",
+        "name": "Quá Tải Lõi Lò",
+        "color": "#EF4444",
+        "desc": "+2.0 Phép & tia lửa Redstone. Đòn thứ 3 kích nổ Bãi Mìn Redstone 4b (+4.0 Phép AoE & Slowness II 3s)!",
         "cmds": [
-            "particle minecraft:crit ~ ~1 ~ 0.5 0.5 0.5 0.15 18 force",
-            "playsound minecraft:entity.iron_golem.attack player @a[distance=..16] ~ ~ ~ 0.5 1.2",
+            "particle minecraft:flame ~ ~1 ~ 0.4 0.4 0.4 0.05 12 force",
+            "playsound minecraft:entity.iron_golem.attack player @a[distance=..16] ~ ~ ~ 0.5 1.1",
+            f"damage @s 2.0 {NS}:rpg_magic",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_redstone_mine",
+        ],
+        "sub_funcs": {
+            "sub_redstone_mine": [
+                "# Combo 3/3: Bãi Mìn Redstone (Redstone Golem)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:lava ~ ~0.6 ~ 1.8 0.4 1.8 0.1 24 force",
+                "particle minecraft:explosion ~ ~1 ~ 0.5 0.5 0.5 0 2 force",
+                "playsound minecraft:entity.generic.explode player @a[distance=..20] ~ ~ ~ 0.65 1.2",
+                f"execute as @e[{ENEMY_AOE},distance=..4.0] run effect give @s minecraft:slowness 3 1 true",
+                f"execute as @e[{ENEMY_AOE},distance=..4.0] run damage @s 4.0 {NS}:rpg_magic",
+            ]
+        },
+    },
+
+    # --- TIER 2: MEGA KNIGHT ---
+    "megaknight_quake_combo": {
+        "kind": "melee",
+        "trigger_label": "Địa Chấn & Combo 3",
+        "name": "Liên Hoàn Địa Chấn",
+        "color": "#F59E0B",
+        "desc": "Slowness II 2s & Mining Fatigue 3s. Đòn thứ 3 đập Địa Chấn 4b (+3.5 Phép AoE & ban Kháng Sát Thương I 2s)!",
+        "cmds": [
+            "particle minecraft:crit ~ ~1 ~ 0.5 0.5 0.5 0.15 16 force",
+            "playsound minecraft:entity.ravager.attack player @a[distance=..16] ~ ~ ~ 0.55 1.1",
             "effect give @s minecraft:slowness 2 1 true",
             "effect give @s minecraft:mining_fatigue 3 0 true",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_megaknight_quake",
+        ],
+        "sub_funcs": {
+            "sub_megaknight_quake": [
+                "# Combo 3/3: Liên Hoàn Địa Chấn (Mega Knight)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:crit ~ ~0.6 ~ 2.0 0.4 2.0 0.2 35 force",
+                "playsound minecraft:entity.iron_golem.damage player @a[distance=..20] ~ ~ ~ 0.9 0.7",
+                f"execute as @e[{ENEMY_AOE},distance=..4.0] run effect give @s minecraft:slowness 3 1 true",
+                f"execute as @e[{ENEMY_AOE},distance=..4.0] run damage @s 3.5 {NS}:rpg_magic",
+                "effect give @p[distance=..7] minecraft:resistance 2 0 true",
+            ]
+        },
+    },
+
+    # --- TIER 2: GRIMGAR ---
+    "grimgar_warlord_rage": {
+        "kind": "melee",
+        "trigger_label": "Cuồng Chiến & Combo 3",
+        "name": "Huyết Chiến Cuồng Nộ",
+        "color": "#D97706",
+        "desc": "+1.5 Phép & Mining Fatigue 3s. Đòn thứ 3 hóa Cuồng Nộ (+3.5 Phép, Sức Mạnh I 4s & Tốc Độ I 4s)!",
+        "cmds": [
+            "particle minecraft:angry_villager ~ ~1.3 ~ 0.4 0.3 0.4 0.05 5 force",
+            "effect give @s minecraft:mining_fatigue 3 0 true",
+            f"damage @s 1.5 {NS}:rpg_magic",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_grimgar_rage",
+        ],
+        "sub_funcs": {
+            "sub_grimgar_rage": [
+                "# Combo 3/3: Cuồng Nộ Chiến Tướng (Grimgar)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:crit ~ ~1 ~ 0.8 0.8 0.8 0.15 24 force",
+                "playsound minecraft:entity.ravager.roar player @a[distance=..20] ~ ~ ~ 0.5 1.15",
+                f"damage @s 3.5 {NS}:rpg_magic",
+                "effect give @p[distance=..7] minecraft:strength 4 0 true",
+                "effect give @p[distance=..7] minecraft:speed 4 0 true",
+            ]
+        },
+    },
+
+    # --- TIER 2: THE IMMORTAL ---
+    "immortal_undying_curse": {
+        "kind": "melee",
+        "trigger_label": "Héo Úa & Hành Quyết",
+        "name": "Lời Nguyền Mộ Cổ",
+        "color": "#4ADE80",
+        "desc": "+1.5 Phép & Wither I 4s. Hành Quyết mục tiêu <= 10 HP: hút sinh lực +4.5 Phép & ban Hấp Thụ I 5s!",
+        "cmds": [
+            "particle minecraft:soul ~ ~1 ~ 0.4 0.4 0.4 0.05 12 force",
+            "effect give @s minecraft:wither 4 0 true",
+            f"damage @s 1.5 {NS}:rpg_magic",
+            "execute store result score #hp tm.misc run data get entity @s Health 1",
+            f"execute if score #hp tm.misc matches 1..10 run function {NS}:item/passive/sub_immortal_exec",
+        ],
+        "sub_funcs": {
+            "sub_immortal_exec": [
+                "# Hành Quyết Mộ Cổ (The Immortal)",
+                "particle minecraft:totem_of_undying ~ ~1 ~ 0.6 0.6 0.6 0.12 20 force",
+                "playsound minecraft:entity.wither_skeleton.death player @a[distance=..20] ~ ~ ~ 0.7 0.8",
+                f"damage @s 4.5 {NS}:rpg_magic",
+                "effect give @p[distance=..7] minecraft:absorption 5 0 true",
+            ]
+        },
+    },
+
+    # --- TIER 2: FAIR CHALLENGER ---
+    "challenger_frost_judgment": {
+        "kind": "melee",
+        "trigger_label": "Băng Giá & Combo 3",
+        "name": "Phán Quyết Băng Vương",
+        "color": "#6AE4FF",
+        "desc": "+1.5 Phép & Slowness II 3s. Đòn thứ 3 giáng Phán Quyết Đóng Băng (Slowness IV 2.5s & +3.5 Xuyên Giáp)!",
+        "cmds": [
+            "particle minecraft:snowflake ~ ~1 ~ 0.4 0.5 0.4 0.05 16 force",
+            "playsound minecraft:block.glass.break player @a[distance=..16] ~ ~ ~ 0.4 1.5",
+            "effect give @s minecraft:slowness 3 1 true",
+            f"damage @s 1.5 {NS}:rpg_magic",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 3.. run function {NS}:item/passive/sub_challenger_judge",
+        ],
+        "sub_funcs": {
+            "sub_challenger_judge": [
+                "# Combo 3/3: Phán Quyết Băng Vương (Fair Challenger)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:snowflake ~ ~1 ~ 1.0 1.0 1.0 0.08 32 force",
+                "playsound minecraft:entity.player.hurt_freeze player @a[distance=..20] ~ ~ ~ 0.9 0.9",
+                "effect give @s minecraft:slowness 3 3 true",
+                f"damage @s 3.5 {NS}:rpg_pierce",
+            ]
+        },
+    },
+
+    # --- TIER 2: WITCH SISTERS ---
+    "witch_coven_cauldron": {
+        "kind": "melee",
+        "trigger_label": "Ngẫu Nhiên 3 Chị Em",
+        "name": "Vạc Độc Tam Tỷ",
+        "color": "#C084FC",
+        "desc": "Ngẫu nhiên tung lời nguyền 1 trong 3 chị em: Kaidaia (Wither+2 Phép) / Malificaia (Độc II+Yếu) / Sylvanaia (Chậm+Mù+Hồi Máu)!",
+        "cmds": [
+            "particle minecraft:witch ~ ~1 ~ 0.5 0.5 0.5 0.08 18 force",
+            "playsound minecraft:entity.witch.throw player @a[distance=..16] ~ ~ ~ 0.5 1.25",
+            "execute store result score #hex tm.misc run random value 1..3",
+            f"execute if score #hex tm.misc matches 1 run function {NS}:item/passive/sub_witch_kaidaia",
+            f"execute if score #hex tm.misc matches 2 run function {NS}:item/passive/sub_witch_malificaia",
+            f"execute if score #hex tm.misc matches 3 run function {NS}:item/passive/sub_witch_sylvanaia",
+        ],
+        "sub_funcs": {
+            "sub_witch_kaidaia": [
+                "# Kaidaia — Lời Nguyền Héo Úa",
+                "effect give @s minecraft:wither 4 0 true",
+                f"damage @s 2.0 {NS}:rpg_magic",
+            ],
+            "sub_witch_malificaia": [
+                "# Malificaia — Độc Dược Suy Nhược",
+                "effect give @s minecraft:poison 4 1 true",
+                "effect give @s minecraft:weakness 3 0 true",
+            ],
+            "sub_witch_sylvanaia": [
+                "# Sylvanaia — Màn Sương Rừng Sâu",
+                "effect give @s minecraft:slowness 3 2 true",
+                "effect give @s minecraft:darkness 3 0 true",
+                "effect give @p[distance=..7] minecraft:regeneration 3 0 true",
+            ],
+        },
+    },
+
+    # --- TIER 1: MIMIC ---
+    "mimic_golden_greed": {
+        "kind": "melee",
+        "trigger_label": "Siêu Nhanh & Combo 4",
+        "name": "Tham Lam Hút Huyết",
+        "color": "#F59E0B",
+        "desc": "Hồi Regen I 2s mỗi đòn. Đòn thứ 4 ngoạm Răng Vàng (+3.0 Xuyên Giáp, Haste I 4s & 15% rơi Hạt Vàng thưởng)!",
+        "cmds": [
+            "particle minecraft:crit ~ ~1 ~ 0.3 0.4 0.3 0.08 8 force",
+            "effect give @p[distance=..7] minecraft:regeneration 2 0 true",
+            "scoreboard players add @p[distance=..7] tm.combo 1",
+            f"execute if score @p[distance=..7] tm.combo matches 4.. run function {NS}:item/passive/sub_mimic_chomp",
+        ],
+        "sub_funcs": {
+            "sub_mimic_chomp": [
+                "# Combo 4/4: Ngoạm Răng Vàng (Mimic)",
+                "scoreboard players set @p[distance=..7] tm.combo 0",
+                "particle minecraft:wax_on ~ ~1 ~ 0.6 0.6 0.6 0.1 18 force",
+                "playsound minecraft:entity.evoker_fangs.attack player @a[distance=..16] ~ ~ ~ 0.65 1.3",
+                f"damage @s 3.0 {NS}:rpg_pierce",
+                "effect give @p[distance=..7] minecraft:haste 4 0 true",
+                "execute store result score #gold tm.misc run random value 1..100",
+                "execute if score #gold tm.misc matches 1..15 run summon minecraft:item ~ ~0.6 ~ {Item:{id:\"minecraft:gold_nugget\",count:1}}",
+            ]
+        },
+    },
+
+    # --- 3 SHIELDS (ZERO-TICK BLOCK EVENT ADVANCEMENTS — STELLARITY STARSTRUCK PATTERN!) ---
+    "tyr_phalanx_counter": {
+        "kind": "shield",
+        "trigger_label": "Đỡ Đòn Khiên (1.5s CD)",
+        "name": "Phản Xung Phalanx",
+        "color": "#FACC15",
+        "desc": "Đỡ đòn thành công phóng xung chấn 4b gây 4.0 Phép + Slowness II 3s lên kẻ tấn công & ban Kháng Sát Thương I 2s!",
+        "cmds": [
+            "particle minecraft:sweep_attack ~ ~1 ~ 1.4 0.3 1.4 0 5 force",
+            "particle minecraft:crit ~ ~1 ~ 1.6 0.5 1.6 0.15 24 force",
+            "playsound minecraft:item.shield.block player @a[distance=..16] ~ ~ ~ 1.0 0.8",
+            "playsound minecraft:entity.iron_golem.attack player @a[distance=..16] ~ ~ ~ 0.65 1.25",
+            f"execute as @e[{ENEMY_AOE},distance=..4.0] run effect give @s minecraft:slowness 3 1 true",
+            f"execute as @e[{ENEMY_AOE},distance=..4.0] run damage @s 4.0 {NS}:rpg_magic",
+            "effect give @s minecraft:resistance 2 0 true",
+        ],
+    },
+    "medusa_petrify_gaze": {
+        "kind": "shield",
+        "trigger_label": "Đỡ Đòn Khiên (1.5s CD)",
+        "name": "Ánh Nhìn Hóa Đá",
+        "color": "#22C55E",
+        "desc": "Đỡ đòn thành công hóa đá mọi quái áp sát trong 4.5b: Slowness IV 3s, Weakness I 3s, Mining Fatigue II 4s & 3.5 Phép!",
+        "cmds": [
+            "particle minecraft:happy_villager ~ ~1.2 ~ 1.8 0.6 1.8 0.1 28 force",
+            "particle minecraft:smoke ~ ~1 ~ 1.5 0.5 1.5 0.05 18 force",
+            "playsound minecraft:block.deepslate.break player @a[distance=..16] ~ ~ ~ 1.1 0.7",
+            "playsound minecraft:entity.elder_guardian.curse player @a[distance=..16] ~ ~ ~ 0.45 1.5",
+            f"execute as @e[{ENEMY_AOE},distance=..4.5] run effect give @s minecraft:slowness 3 3 true",
+            f"execute as @e[{ENEMY_AOE},distance=..4.5] run effect give @s minecraft:weakness 3 0 true",
+            f"execute as @e[{ENEMY_AOE},distance=..4.5] run effect give @s minecraft:mining_fatigue 4 1 true",
+            f"execute as @e[{ENEMY_AOE},distance=..4.5] run damage @s 3.5 {NS}:rpg_magic",
+        ],
+    },
+    "holy_well_radiance": {
+        "kind": "shield",
+        "trigger_label": "Đỡ Đòn Khiên (1.5s CD)",
+        "name": "Thánh Quang Hồi Sinh",
+        "color": "#FDE047",
+        "desc": "Đỡ đòn thành công bùng hào quang vàng hồi máu (Instant Health I + Regen II 3s) cho bạn & đồng đội 5b, thiêu đốt 5.0 Phép quái xung quanh!",
+        "cmds": [
+            "particle minecraft:end_rod ~ ~1.2 ~ 2.0 0.9 2.0 0.08 36 force",
+            "particle minecraft:heart ~ ~1.8 ~ 1.2 0.4 1.2 0.05 8 force",
+            "playsound minecraft:block.beacon.power_select player @a[distance=..20] ~ ~ ~ 0.8 1.5",
+            "playsound minecraft:entity.player.levelup player @a[distance=..16] ~ ~ ~ 0.55 1.6",
+            "effect give @a[distance=..5.0] minecraft:instant_health 1 0 true",
+            "effect give @a[distance=..5.0] minecraft:regeneration 3 1 true",
+            f"execute as @e[{ENEMY_AOE},distance=..5.0] run damage @s 5.0 {NS}:rpg_magic",
         ],
     },
 }
 
-# 24 Legendary 3D Boss Weapons, Ranged & Shields mapped 1-to-1 to our 20 Bosses!
-# All item_model refs strictly match verified Step 2 files!
+
+# ==============================================================================
+# 24 LEGENDARY 3D BOSS WEAPONS, RANGED & SHIELDS (100% UNIQUE PASSIVES + LORE)
+# ==============================================================================
 WEAPONS = [
     # --- Group 4B: 6 World / Deep Dungeon Bosses (Tier 3–5) ---
     {
@@ -177,8 +688,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/edgeoftheastralplane",
         "dmg": 11.5,
         "spd": -2.2,
-        "passive": "void_rend",
-        "lore": "Rèn từ Hàm Răng Cự Xà Hư Vô — cắt xuyên không gian và giáp dày.",
+        "passive": "void_rift_rend",
+        "lore": "Rèn từ Hàm Răng Cự Xà Hư Vô (Void Worm).",
+        "flavor": "❝ Nơi lưỡi kiếm lướt qua, không gian tự xé toạc nuốt chửng mọi giáp trụ. ❞",
     },
     {
         "id": "hemolymph_bloodedge",
@@ -190,8 +702,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/bloodedge",
         "dmg": 9.8,
         "spd": -2.3,
-        "passive": "hemolymph_leech",
-        "lore": "Rèn từ Túi Huyết Thanh Warped — mỗi nhát chém hút sinh lực hồi phục chủ nhân.",
+        "passive": "mosco_blood_frenzy",
+        "lore": "Rèn từ Túi Huyết Thanh Biến Dị (Warped Mosco).",
+        "flavor": "❝ Cơn khát huyết tương Nether không bao giờ ngủ yên trên lưỡi đao đỏ thẫm. ❞",
     },
     {
         "id": "forsaken_sculk_scythe",
@@ -203,8 +716,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/sculkscythe",
         "dmg": 11.2,
         "spd": -2.4,
-        "passive": "sculk_resonance",
-        "lore": "Rèn từ Tinh Chất Hắc Ám — vang vọng tiếng thét sóng âm dưới vực sâu.",
+        "passive": "forsaken_sonic_execute",
+        "lore": "Rèn từ Tinh Chất Hắc Ám Deep Dark (The Forsaken).",
+        "flavor": "❝ Trong bóng tối tuyệt đối của Thành Cổ, kẻ yếu ớt chỉ nghe thấy tiếng sóng âm cuối cùng. ❞",
     },
     {
         "id": "tremor_creation_splitter",
@@ -216,8 +730,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/creationsplitter",
         "dmg": 12.2,
         "spd": -2.8,
-        "passive": "atomic_cleave",
-        "lore": "Rèn từ Lõi Phản Ứng Tremorzilla — tích tụ năng lượng hạt nhân cực đại.",
+        "passive": "tremor_meltdown",
+        "lore": "Rèn từ Lõi Phản Ứng Hạt Nhân (Tremorzilla).",
+        "flavor": "❝ Ba nhịp rung chuyển mặt đất — và lò phản ứng nguyên tử sẽ tự tan chảy. ❞",
     },
     {
         "id": "hullbreaker_abyssal_blade",
@@ -229,8 +744,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/aquantic_sacred_blade",
         "dmg": 11.0,
         "spd": -2.2,
-        "passive": "abyssal_surge",
-        "lore": "Rèn từ Ngọc Trai Vực Thẳm — mang uy lực của cơn sóng thần đại dương.",
+        "passive": "hullbreaker_maelstrom",
+        "lore": "Rèn từ Ngọc Trai Vực Thẳm Đại Dương (Hullbreaker).",
+        "flavor": "❝ Không con tàu nào thoát khỏi vòng xoáy áp suất của cự thú đáy biển sâu. ❞",
     },
     {
         "id": "lux_sunbreak_greatsword",
@@ -242,8 +758,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/sunbreak",
         "dmg": 13.0,
         "spd": -2.5,
-        "passive": "volcanic_cataclysm",
-        "lore": "Vũ khí tối thượng rèn từ Mảnh Kiến Tạo Luxtructosaurus — thiêu rụi mọi kẻ địch.",
+        "passive": "sunbreak_cataclysm",
+        "lore": "Thần Binh Tối Thượng Tier 5 rèn từ Mảnh Kiến Tạo Địa Chấn (Luxtructosaurus).",
+        "flavor": "❝ Ngọn lửa đã xóa sổ kỷ nguyên cổ đại nay bùng cháy dưới lòng bàn tay bạn. ❞",
     },
 
     # --- Group 4A: 5 JAR Bosses (Tier 2–3) ---
@@ -257,8 +774,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/powerfusehammer",
         "dmg": 9.2,
         "spd": -2.8,
-        "passive": "thunder_strike",
-        "lore": "Rèn từ Lõi Redstone Cổ Đại — đập vỡ đội hình bằng xung điện cao áp.",
+        "passive": "redstone_core_overload",
+        "lore": "Rèn từ Lõi Lò Redstone Cổ Đại (Redstone Golem).",
+        "flavor": "❝ Mỗi cú đập tích nhiệt lõi lò cho tới khoảnh khắc bãi mìn bùng nổ. ❞",
     },
     {
         "id": "megaknight_fuse_blade",
@@ -270,8 +788,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/powerfusesword",
         "dmg": 8.6,
         "spd": -2.5,
-        "passive": "shockwave_slam",
-        "lore": "Rèn từ Huy Hiệu Hắc Kỵ Sĩ — tạo chấn động choáng mỗi cú bổ xuống.",
+        "passive": "megaknight_quake_combo",
+        "lore": "Rèn từ Huy Hiệu Thiết Giáp (Mega Knight).",
+        "flavor": "❝ Nặng như núi đá, giáng xuống như sấm rền nghiền nát cả đội hình. ❞",
     },
     {
         "id": "shogun_muramasa",
@@ -283,8 +802,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/muramasa",
         "dmg": 10.0,
         "spd": -1.9,
-        "passive": "crimson_iaido",
-        "lore": "Rèn từ Ấn Tín Tướng Quân Shogun — tốc độ rút kiếm nhanh nhất chiến trường.",
+        "passive": "shogun_crimson_iaido",
+        "lore": "Rèn từ Ấn Tín Kiếm Thánh (Shogun — Master Samurai).",
+        "flavor": "❝ Bốn đường kiếm trong chớp mắt — gió máu nổi lên khi vỏ đao còn chưa khép. ❞",
     },
     {
         "id": "royal_guard_tyr_shield",
@@ -296,8 +816,9 @@ WEAPONS = [
         "model": f"{NS}:shield/tyr_shield",
         "dmg": None,
         "spd": None,
-        "passive": None,
-        "lore": "Rèn từ Mảnh Khiên Cận Vệ Hoàng Gia — +3 Giáp & +25% Kháng đẩy lùi khi cầm.",
+        "passive": "tyr_phalanx_counter",
+        "lore": "Rèn từ Mảnh Khiên Cận Vệ (Royal Guard) — +3 Giáp & +25% Kháng đẩy lùi.",
+        "flavor": "❝ Tường khiên Phalanx bất bại — kẻ nào dám đánh vào sẽ tự lãnh sóng phản xung. ❞",
         "shield_armor": 3.0,
         "shield_kb": 0.25,
     },
@@ -311,8 +832,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/awakened_lichblade",
         "dmg": 8.8,
         "spd": -2.3,
-        "passive": "plague_rot",
-        "lore": "Rèn từ Trái Tim Bất Tử — thấm đẫm lời nguyền héo úa cổ xưa.",
+        "passive": "immortal_undying_curse",
+        "lore": "Rèn từ Trái Tim Mộ Cổ (The Immortal).",
+        "flavor": "❝ Cái chết không phải kết thúc — nó chỉ là bữa tiệc cho thanh kiếm bất tử. ❞",
     },
 
     # --- Group 4C: 4 Gravestone Dungeon Bosses (Tier 2–3) ---
@@ -326,8 +848,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/demonlordsgreataxe",
         "dmg": 10.6,
         "spd": -2.8,
-        "passive": "volcanic_cataclysm",
-        "lore": "Rèn từ Sừng Ác Quỷ Rực Cháy — ngọn lửa Nether không bao giờ tắt.",
+        "passive": "devil_brimstone_nova",
+        "lore": "Rèn từ Sừng Ác Quỷ Pháo Đài Nether (Blazing Devil).",
+        "flavor": "❝ Được tôi luyện giữa biển lưu huỳnh — thiêu rụi mọi sinh linh cản bước. ❞",
     },
     {
         "id": "grimgar_demonic_cleaver",
@@ -339,8 +862,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/demoniccleaver",
         "dmg": 9.4,
         "spd": -2.7,
-        "passive": "shockwave_slam",
-        "lore": "Rèn từ Nanh Chiến Tướng Grimgar — chém vỡ khiên và làm choáng kẻ thù.",
+        "passive": "grimgar_warlord_rage",
+        "lore": "Rèn từ Nanh Chiến Tướng Hầm Ngục (Grimgar).",
+        "flavor": "❝ Càng vung rìu càng điên cuồng — dòng máu chiến tướng sục sôi không ngừng. ❞",
     },
     {
         "id": "marrow_plague_longsword",
@@ -352,8 +876,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/toxic_longsword",
         "dmg": 9.8,
         "spd": -2.3,
-        "passive": "plague_rot",
-        "lore": "Rèn từ Tủy Xương Dịch Bệnh — gieo rắc kịch độc lên mọi mục tiêu trúng đòn.",
+        "passive": "marrow_pestilence_spread",
+        "lore": "Rèn từ Tủy Xương Ôn Dịch (Blighted Marrow).",
+        "flavor": "❝ Một vết cắt nhỏ đủ làm cả đạo quân ngã gục trong cơn bão dịch bệnh. ❞",
     },
     {
         "id": "morbex_magi_scythe",
@@ -365,8 +890,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/magiscythe",
         "dmg": 9.6,
         "spd": -2.2,
-        "passive": "soul_siphon",
-        "lore": "Rèn từ Cổ Thư Hắc Ám Morbex — thu hoạch linh hồn và soi rọi bóng tối.",
+        "passive": "morbex_soul_reaper",
+        "lore": "Rèn từ Cổ Thư Hắc Ám Tháp Phù Thủy (Morbex).",
+        "flavor": "❝ Kẻ gieo kinh hoàng không bao giờ bỏ sót một linh hồn hấp hối nào. ❞",
     },
 
     # --- Group 4D: 5 Mini-Bosses (Tier 1–3) ---
@@ -380,8 +906,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/ancient_royal_great_sword",
         "dmg": 8.6,
         "spd": -2.4,
-        "passive": "frost_judgment",
-        "lore": "Rèn từ Vương Miện Vị Vua Sa Ngã — uy nghiêm và lạnh giá như tuyết vĩnh cửu.",
+        "passive": "challenger_frost_judgment",
+        "lore": "Rèn từ Vương Miện Vị Vua Sa Ngã (Fair Challenger).",
+        "flavor": "❝ Lời thề danh dự của vị vua băng giá — phán quyết lạnh thấu xương tủy. ❞",
     },
     {
         "id": "magnetron_mjolnir",
@@ -393,8 +920,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/mjolnir",
         "dmg": 10.4,
         "spd": -2.6,
-        "passive": "thunder_strike",
-        "lore": "Rèn từ Lõi Nam Châm Magnetron — triệu gọi sấm sét mỗi lần vung búa.",
+        "passive": "magnetron_polarity_storm",
+        "lore": "Rèn từ Lõi Nam Châm Hầm Mỏ Sâu (Magnetron).",
+        "flavor": "❝ Kéo trọn kẻ thù vào tâm bão từ trường trước khi giáng búa lôi đình. ❞",
     },
     {
         "id": "farseer_watcher_claymore",
@@ -406,8 +934,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/watcher_claymore",
         "dmg": 9.6,
         "spd": -2.3,
-        "passive": "soul_siphon",
-        "lore": "Rèn từ Nhãn Cầu Tiên Tri — nhìn thấu điểm yếu kẻ địch trước khi ra đòn.",
+        "passive": "farseer_foresight_pierce",
+        "lore": "Rèn từ Nhãn Cầu Biên Giới (Farseer).",
+        "flavor": "❝ Nhìn thấy trước tương lai một giây là đủ để chém xuyên mọi lớp phòng ngự. ❞",
     },
     {
         "id": "mimic_vampiric_needle",
@@ -419,8 +948,9 @@ WEAPONS = [
         "model": f"{NS}:weapon/vampiricneedle",
         "dmg": 7.4,
         "spd": -1.6,
-        "passive": "hemolymph_leech",
-        "lore": "Rèn từ Chiếc Răng Vàng Mimic — cực nhanh và sắc bén trong cận chiến.",
+        "passive": "mimic_golden_greed",
+        "lore": "Rèn từ Chiếc Răng Vàng Kho Báu (Mimic).",
+        "flavor": "❝ Lòng tham hóa thành tốc độ — vừa hút sinh lực vừa nhả vàng giữa chiến trận. ❞",
     },
     {
         "id": "witch_coven_loki_staff",
@@ -432,11 +962,12 @@ WEAPONS = [
         "model": f"{NS}:ranged/loki_staff",
         "dmg": 8.2,
         "spd": -2.1,
-        "passive": "plague_rot",
-        "lore": "Rèn từ Bùa Nguyền Tam Tỷ — kết tinh cổ thuật độc dược & nguyền rủa.",
+        "passive": "witch_coven_cauldron",
+        "lore": "Rèn từ Bùa Nguyền Tam Tỷ Đầm Lầy (Kaidaia, Malificaia & Sylvanaia).",
+        "flavor": "❝ Ba chị em, ba lời nguyền — chẳng ai đoán được vạc độc hôm nay sẽ rót thứ gì. ❞",
     },
 
-    # --- 4 Bonus 3D Ranged / Shields from Step 2 Curated Pack (Craftable / Rare Boss Drops) ---
+    # --- 4 Bonus 3D Ranged / Shields from Step 2 Curated Pack ---
     {
         "id": "freya_celestial_bow",
         "boss_id": None,
@@ -447,8 +978,9 @@ WEAPONS = [
         "model": f"{NS}:ranged/freya_bow",
         "dmg": None,
         "spd": None,
-        "passive": None,
-        "lore": "Cung 3D huyền thoại tìm thấy trong rương Boss & Công trình cấp cao.",
+        "passive": "freya_starfall",
+        "lore": "Thần Cung 3D tìm thấy trong kho báu Boss & Công trình cấp cao.",
+        "flavor": "❝ Mỗi mũi tên rời dây là một vì sao băng giáng xuống giữa màn đêm. ❞",
     },
     {
         "id": "aegir_ocean_trident",
@@ -460,8 +992,9 @@ WEAPONS = [
         "model": f"{NS}:ranged/aegir_trident",
         "dmg": 10.5,
         "spd": -2.5,
-        "passive": "abyssal_surge",
-        "lore": "Đinh ba 3D của vực thẳm — rơi hiếm từ World Boss Hullbreaker.",
+        "passive": "aegir_stormtide",
+        "lore": "Thánh vật đại dương — rơi hiếm (20%) từ World Boss Hullbreaker.",
+        "flavor": "❝ Dù cầm trên tay hay phóng đi giữa bão tố, sấm sét đại dương vẫn tuân lệnh Aegir. ❞",
     },
     {
         "id": "medusa_aegis_shield",
@@ -473,8 +1006,9 @@ WEAPONS = [
         "model": f"{NS}:shield/medusa_shield",
         "dmg": None,
         "spd": None,
-        "passive": None,
-        "lore": "Khiên 3D cổ đại — +4 Giáp & +35% Kháng đẩy lùi.",
+        "passive": "medusa_petrify_gaze",
+        "lore": "Khiên Cổ Đại — +4 Giáp & +35% Kháng đẩy lùi.",
+        "flavor": "❝ Đừng nhìn thẳng vào mặt khiên khi lưỡi kiếm của ngươi vừa chạm phải nó. ❞",
         "shield_armor": 4.0,
         "shield_kb": 0.35,
     },
@@ -488,8 +1022,9 @@ WEAPONS = [
         "model": f"{NS}:shield/holy_well_shield",
         "dmg": None,
         "spd": None,
-        "passive": None,
-        "lore": "Khiên 3D thánh điện — +5 Giáp & +4 Max Health khi cầm.",
+        "passive": "holy_well_radiance",
+        "lore": "Khiên Thánh Điện — +5 Giáp & +4 Máu tối đa (+2 Tim).",
+        "flavor": "❝ Che chở đồng đội trong hiểm nguy, thánh quang sẽ chữa lành mọi vết thương. ❞",
         "shield_armor": 5.0,
         "shield_hp": 4.0,
     },
@@ -497,7 +1032,6 @@ WEAPONS = [
 
 # 16 Artifacts & Relics (6 Equippable 3D RPG Hats + 10 Offhand / Step 7 Curios Trinkets)
 ARTIFACTS = [
-    # 6 Equippable 3D RPG Hats (from Step 2 curated ServerPack extraction!)
     {
         "id": "scuba_goggles",
         "name": "Kính Lặn Biển Sâu (Scuba Gear)",
@@ -532,8 +1066,8 @@ ARTIFACTS = [
         "base": "minecraft:iron_helmet",
         "model": f"{NS}:hat/miner_hat",
         "attrs": [
-            {"id": f"{NS}:art_mine_spd", "attribute": "minecraft:block_break_speed", "amount": 0.30, "operation": "add_multiplied_base", "slot": "head"},
-            {"id": f"{NS}:art_mine_reach", "attribute": "minecraft:block_interaction_range", "amount": 1.0, "operation": "add_value", "slot": "head"},
+            {"id": f"{NS}:art_miner_speed", "attribute": "minecraft:block_break_speed", "amount": 0.30, "operation": "add_multiplied_base", "slot": "head"},
+            {"id": f"{NS}:art_miner_reach", "attribute": "minecraft:block_interaction_range", "amount": 1.0, "operation": "add_value", "slot": "head"},
         ],
         "desc": "Đội đầu: +30% tốc độ đào & +1 tầm với đặt/phá khối!",
     },
@@ -558,15 +1092,15 @@ ARTIFACTS = [
         "base": "minecraft:netherite_helmet",
         "model": f"{NS}:hat/demon_horn",
         "attrs": [
-            {"id": f"{NS}:art_horn_dmg", "attribute": "minecraft:attack_damage", "amount": 1.5, "operation": "add_value", "slot": "head"},
-            {"id": f"{NS}:art_horn_burn", "attribute": "minecraft:burning_time", "amount": -0.60, "operation": "add_multiplied_base", "slot": "head"},
+            {"id": f"{NS}:art_demon_dmg", "attribute": "minecraft:attack_damage", "amount": 1.5, "operation": "add_value", "slot": "head"},
+            {"id": f"{NS}:art_demon_fire", "attribute": "minecraft:burning_time", "amount": -0.60, "operation": "add_multiplied_base", "slot": "head"},
         ],
         "desc": "Đội đầu: +1.5 Sát thương & giảm 60% thời gian cháy!",
     },
     {
         "id": "seraph_halo",
         "name": "Hào Quang Thiên Sứ",
-        "color": "#FEF08A",
+        "color": "#FDE047",
         "slot": "head",
         "base": "minecraft:golden_helmet",
         "model": f"{NS}:hat/halo",
@@ -576,25 +1110,23 @@ ARTIFACTS = [
         ],
         "desc": "Đội đầu: Nhẹ bước trên không & tăng +6 block rơi an toàn!",
     },
-
-    # 10 Trinket Artifacts (work immediately in Offhand AND plug into Step 7 Curios GUI!)
     {
         "id": "running_shoes",
         "name": "Giày Lướt Gió Hermes",
-        "color": "#60A5FA",
+        "color": "#38BDF8",
         "slot": "boots",
-        "base": "minecraft:rabbit_foot",
+        "base": "minecraft:feather",
         "model": None,
         "attrs": [
-            {"id": f"{NS}:art_run_spd", "attribute": "minecraft:movement_speed", "amount": 0.16, "operation": "add_multiplied_base", "slot": "offhand"},
-            {"id": f"{NS}:art_step_h", "attribute": "minecraft:step_height", "amount": 0.5, "operation": "add_value", "slot": "offhand"},
+            {"id": f"{NS}:art_speed", "attribute": "minecraft:movement_speed", "amount": 0.16, "operation": "add_multiplied_base", "slot": "offhand"},
+            {"id": f"{NS}:art_step", "attribute": "minecraft:step_height", "amount": 0.5, "operation": "add_value", "slot": "offhand"},
         ],
         "desc": "Tay phụ / Ô Phụ Kiện: +16% Tốc chạy & bước lên bậc cao hơn!",
     },
     {
         "id": "power_glove",
         "name": "Găng Tay Cuồng Lực",
-        "color": "#F87171",
+        "color": "#EF4444",
         "slot": "hands",
         "base": "minecraft:blaze_powder",
         "model": None,
@@ -609,7 +1141,7 @@ ARTIFACTS = [
         "name": "Trái Tim Pha Lê",
         "color": "#FB7185",
         "slot": "necklace",
-        "base": "minecraft:heart_of_the_sea",
+        "base": "minecraft:amethyst_shard",
         "model": None,
         "attrs": [
             {"id": f"{NS}:art_heart_hp", "attribute": "minecraft:max_health", "amount": 4.0, "operation": "add_value", "slot": "offhand"},
@@ -621,7 +1153,7 @@ ARTIFACTS = [
         "name": "Đám Mây Trong Chai",
         "color": "#E0F2FE",
         "slot": "belt",
-        "base": "minecraft:wind_charge",
+        "base": "minecraft:glass_bottle",
         "model": None,
         "attrs": [
             {"id": f"{NS}:art_cloud_jump", "attribute": "minecraft:jump_strength", "amount": 0.25, "operation": "add_multiplied_base", "slot": "offhand"},
@@ -719,7 +1251,7 @@ def write_text(path: Path, text: str) -> None:
 
 
 def main() -> int:
-    # 1. Melee damage_type tag (used by zero-tick _technical enchantments)
+    # 1. Melee damage_type tag
     write_json(
         DP / f"data/{NS}/tags/damage_type/melee.json",
         {
@@ -733,19 +1265,95 @@ def main() -> int:
         },
     )
 
-    # 2. 12 Zero-Tick _technical Enchantments + On-Hit Functions
+    # Clean stale old _technical enchantments & passive functions before generating all 24 signature abilities
+    for stale_dir in [
+        DP / f"data/{NS}/enchantment/_technical",
+        DP / f"data/{NS}/function/item/passive",
+        DP / f"data/{NS}/function/item/shield",
+    ]:
+        if stale_dir.exists():
+            shutil.rmtree(stale_dir)
+
+    # 2. Generate 21 Zero-Tick `_technical` Enchantments (Melee + Trident + Bow) + Sub-Functions
+    ench_count = 0
+    shield_count = 0
     for pid, p in PASSIVES.items():
+        kind = p["kind"]
+        if kind == "shield":
+            shield_count += 1
+            continue
+
+        ench_count += 1
+        if kind == "bow":
+            supported = ["minecraft:bow"]
+            reqs = {
+                "type": "minecraft:damage_source_properties",
+                "predicate": {
+                    "tags": [
+                        {"id": "#minecraft:is_projectile", "expected": True},
+                        {"id": "#minecraft:bypasses_invulnerability", "expected": False},
+                    ]
+                },
+            }
+        elif kind == "trident":
+            supported = ["minecraft:trident"]
+            reqs = {
+                "type": "minecraft:all_of",
+                "terms": [
+                    {
+                        "type": "minecraft:damage_source_properties",
+                        "predicate": {
+                            "tags": [{"id": "#minecraft:bypasses_invulnerability", "expected": False}]
+                        },
+                    },
+                    {
+                        "type": "minecraft:any_of",
+                        "terms": [
+                            {
+                                "type": "minecraft:damage_source_properties",
+                                "predicate": {
+                                    "is_direct": True,
+                                    "tags": [{"id": f"#{NS}:melee", "expected": True}],
+                                },
+                            },
+                            {
+                                "type": "minecraft:damage_source_properties",
+                                "predicate": {
+                                    "tags": [{"id": "#minecraft:is_projectile", "expected": True}],
+                                },
+                            },
+                        ],
+                    },
+                ],
+            }
+        else:
+            supported = [
+                "minecraft:netherite_sword",
+                "minecraft:diamond_sword",
+                "minecraft:netherite_axe",
+                "minecraft:diamond_axe",
+            ]
+            reqs = {
+                "type": "minecraft:all_of",
+                "terms": [
+                    {
+                        "type": "minecraft:damage_source_properties",
+                        "predicate": {
+                            "is_direct": True,
+                            "tags": [
+                                {"id": f"#{NS}:melee", "expected": True},
+                                {"id": "#minecraft:bypasses_invulnerability", "expected": False},
+                            ],
+                        },
+                    }
+                ],
+            }
+
         write_json(
             DP / f"data/{NS}/enchantment/_technical/{pid}.json",
             {
                 "description": {"text": p["name"], "color": p["color"]},
-                "supported_items": [
-                    "minecraft:netherite_sword",
-                    "minecraft:diamond_sword",
-                    "minecraft:netherite_axe",
-                    "minecraft:diamond_axe",
-                    "minecraft:trident",
-                ],
+                "supported_items": supported,
                 "weight": 1,
                 "max_level": 1,
                 "min_cost": {"base": 0, "per_level_above_first": 0},
@@ -761,21 +1369,7 @@ def main() -> int:
                                 "type": "minecraft:run_function",
                                 "function": f"{NS}:item/passive/{pid}",
                             },
-                            "requirements": {
-                                "type": "minecraft:all_of",
-                                "terms": [
-                                    {
-                                        "type": "minecraft:damage_source_properties",
-                                        "predicate": {
-                                            "is_direct": True,
-                                            "tags": [
-                                                {"id": f"#{NS}:melee", "expected": True},
-                                                {"id": "#minecraft:bypasses_invulnerability", "expected": False},
-                                            ],
-                                        },
-                                    }
-                                ],
-                            },
+                            "requirements": reqs,
                         }
                     ]
                 },
@@ -783,13 +1377,20 @@ def main() -> int:
         )
         write_text(
             DP / f"data/{NS}/function/item/passive/{pid}.mcfunction",
-            "\n".join([f"# Zero-Tick Passive: {p['name']}", *p["cmds"]]),
+            "\n".join([f"# Zero-Tick Signature Ability: {p['name']} ({p['trigger_label']})", *p["cmds"]]),
         )
+        for sf_name, sf_cmds in p.get("sub_funcs", {}).items():
+            write_text(
+                DP / f"data/{NS}/function/item/passive/{sf_name}.mcfunction",
+                "\n".join(sf_cmds),
+            )
 
-    # 3. 24 Canonical 3D Boss Weapons, Shields & Ranged Relics (MC 26.3 "modifier" schema)
+    # 3. 24 Canonical 3D Boss Weapons, Shields & Ranged Relics + 3 Shield-Block Event Advancements
     boss_to_weapon: dict[str, dict] = {}
     for w in WEAPONS:
         wid = w["id"]
+        pid = w["passive"]
+        p = PASSIVES[pid]
         components: dict = {
             "minecraft:item_name": {"text": w["name"], "color": w["color"], "bold": True},
             "minecraft:item_model": w["model"],
@@ -802,16 +1403,73 @@ def main() -> int:
                 f"{NS}:tier": w["tier"],
             },
         }
-        if w["passive"]:
-            components["minecraft:enchantments"] = {f"{NS}:_technical/{w['passive']}": 1}
+        if p["kind"] != "shield":
+            components["minecraft:enchantments"] = {f"{NS}:_technical/{pid}": 1}
+        else:
+            # Zero-Tick Shield Block Event Advancement + Predicate (Stellarity Starstruck Shield pattern!)
+            write_json(
+                DP / f"data/{NS}/predicate/item/holding/shield_{wid}.json",
+                {
+                    "type": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "slots": {
+                            "weapon.*": {
+                                "predicates": {
+                                    "minecraft:custom_data": {f"{NS}:item": f"weapon_{wid}"}
+                                }
+                            }
+                        }
+                    },
+                },
+            )
+            write_json(
+                DP / f"data/{NS}/advancement/event/shield_block_{wid}.json",
+                {
+                    "parent": f"{NS}:event/root",
+                    "criteria": {
+                        "blocked": {
+                            "trigger": "minecraft:entity_hurt_player",
+                            "conditions": {
+                                "player": f"{NS}:item/holding/shield_{wid}",
+                                "damage": {"blocked": True},
+                            },
+                        }
+                    },
+                    "rewards": {"function": f"{NS}:item/shield/{wid}"},
+                },
+            )
+            write_text(
+                DP / f"data/{NS}/function/item/shield/{wid}.mcfunction",
+                "\n".join(
+                    [
+                        f"# Zero-Tick Shield Counter: {p['name']} (1.5s gametime cooldown)",
+                        f"advancement revoke @s only {NS}:event/shield_block_{wid}",
+                        "execute store result score #now tm.misc run time query gametime",
+                        "scoreboard players operation #diff tm.misc = #now tm.misc",
+                        "scoreboard players operation #diff tm.misc -= @s tm.shield_cd",
+                        f"execute if score #diff tm.misc matches 30.. run function {NS}:item/shield/exec_{wid}",
+                        f"execute unless score @s tm.shield_cd matches 1.. run function {NS}:item/shield/exec_{wid}",
+                    ]
+                ),
+            )
+            write_text(
+                DP / f"data/{NS}/function/item/shield/exec_{wid}.mcfunction",
+                "\n".join(
+                    [
+                        f"# Execute Shield Ability: {p['name']}",
+                        "execute store result score @s tm.shield_cd run time query gametime",
+                        *p["cmds"],
+                    ]
+                ),
+            )
 
         lore_lines = [
-            {"text": f"Cấp Trang Bị: Tier {w['tier']} • Vũ Khí Boss 3D", "color": "gold", "italic": False},
+            {"text": f"Cấp Trang Bị: Tier {w['tier']} • Thần Binh Boss 3D", "color": "gold", "italic": False},
             {"text": w["lore"], "color": "gray", "italic": False},
+            {"text": f"✦ [{p['trigger_label']}] {p['name']}: {p['desc']}", "color": p["color"], "italic": False},
+            {"text": w["flavor"], "color": "#AAAAAA", "italic": True},
         ]
-        if w["passive"]:
-            p = PASSIVES[w["passive"]]
-            lore_lines.append({"text": f"✦ Nội tại: {p['name']} — {p['desc']}", "color": p["color"], "italic": False})
 
         modifiers = [
             {"type": "minecraft:set_components", "components": components},
@@ -824,7 +1482,7 @@ def main() -> int:
                 {
                     "id": "minecraft:base_attack_damage",
                     "attribute": "minecraft:attack_damage",
-                    "amount": w["dmg"] - 1.0,  # player base fist damage = 1.0
+                    "amount": w["dmg"] - 1.0,
                     "operation": "add_value",
                     "slot": "mainhand",
                 }
@@ -886,7 +1544,7 @@ def main() -> int:
         if w["boss_id"]:
             boss_to_weapon[w["boss_id"]] = w
 
-    # 4. Boss Forging System (Forge Offhand Boss Trophy + Mainhand Diamond/Netherite Gear -> 3D Boss Weapon!)
+    # 4. Boss Forging System
     forge_dispatch = [
         "# Forge Boss Trophy (Offhand) + Matching Base Weapon (Mainhand) into 3D Boss Legendary!",
         "scoreboard players set #forged tm.misc 0",
@@ -908,15 +1566,10 @@ def main() -> int:
             DP / f"data/{NS}/function/forge/exec_{boss_id}.mcfunction",
             f"""
 scoreboard players set #forged tm.misc 1
-# Save player's existing weapon enchantments before forging
 data remove storage {NS}:forge saved_enchants
 execute store success score #has_ench tm.misc run data modify storage {NS}:forge saved_enchants set from entity @s SelectedItem.components."minecraft:enchantments"
-
-# Consume 1 Base Gear (mainhand) + 1 Boss Trophy (offhand)
 item replace entity @s weapon.mainhand with minecraft:air
 clear @s *[minecraft:custom_data~{{"{NS}:item":"trophy_{boss_id}"}}] 1
-
-# Grant forged 3D Boss Legendary directly into mainhand & copy saved enchantments if any!
 loot replace entity @s weapon.mainhand loot {NS}:item/weapon/{wid}
 playsound minecraft:block.smithing_table.use player @a[distance=..16] ~ ~ ~ 1.2 0.9
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.15
@@ -930,7 +1583,7 @@ tellraw @s [{{"text":"✦ [BÀN TẾ RÈN] ","color":"gold","bold":true}},{{"tex
     )
     write_text(DP / f"data/{NS}/function/forge/try_forge.mcfunction", "\n".join(forge_dispatch))
 
-    # 5. 16 Artifacts & Relics (6 3D Equippable Hats + 10 Offhand / Step 7 Curios Trinkets)
+    # 5. 16 Artifacts & Relics
     for art in ARTIFACTS:
         aid = art["id"]
         comps: dict = {
@@ -970,7 +1623,7 @@ tellraw @s [{{"text":"✦ [BÀN TẾ RÈN] ","color":"gold","bold":true}},{{"tex
                                         "lore": [
                                             {"text": f"Cổ Vật / Phụ Kiện ({art['slot'].upper()})", "color": "gold", "italic": False},
                                             {"text": art["desc"], "color": "gray", "italic": False},
-                                            {"text": "Tương thích cả Tay phụ / Đầu & GUI Phụ Kiện (Bước 7)", "color": "aqua", "italic": True},
+                                            {"text": "Đeo trực tiếp hoặc gắn vào 6 Ô /trip curios", "color": "aqua", "italic": True},
                                         ],
                                     },
                                     {"type": "minecraft:set_attributes", "modifiers": art["attrs"]},
@@ -982,7 +1635,6 @@ tellraw @s [{{"text":"✦ [BÀN TẾ RÈN] ","color":"gold","bold":true}},{{"tex
             },
         )
 
-    # Random Artifact loot table (100% dropped by Mimic + rare dungeon chest discovery!)
     write_json(
         DP / f"data/{NS}/loot_table/item/artifact/random_artifact.json",
         {
@@ -998,179 +1650,11 @@ tellraw @s [{{"text":"✦ [BÀN TẾ RÈN] ","color":"gold","bold":true}},{{"tex
         },
     )
 
-    # Zero-conflict dungeon chest rare artifact discovery (18% on treasure chests)
-    write_json(
-        DP / f"data/{NS}/advancement/event/artifact_chest.json",
-        {
-            "parent": f"{NS}:event/root",
-            "criteria": {
-                "c1": {"trigger": "minecraft:player_generates_container_loot", "conditions": {"loot_table": "minecraft:chests/simple_dungeon"}},
-                "c2": {"trigger": "minecraft:player_generates_container_loot", "conditions": {"loot_table": "minecraft:chests/abandoned_mineshaft"}},
-                "c3": {"trigger": "minecraft:player_generates_container_loot", "conditions": {"loot_table": "minecraft:chests/buried_treasure"}},
-                "c4": {"trigger": "minecraft:player_generates_container_loot", "conditions": {"loot_table": "minecraft:chests/ancient_city"}},
-                "c5": {"trigger": "minecraft:player_generates_container_loot", "conditions": {"loot_table": "minecraft:chests/bastion_treasure"}},
-            },
-            "requirements": [["c1", "c2", "c3", "c4", "c5"]],
-            "rewards": {"function": f"{NS}:item/artifact/chest_roll"},
-        },
+    print(
+        f"[OK] Step 5 v2 built: {ench_count} zero-tick _technical enchantments + "
+        f"{shield_count} zero-tick shield counters = {len(PASSIVES)} unique abilities "
+        f"for {len(WEAPONS)} 3D Boss weapons/shields, {len(boss_to_weapon)} forge recipes, {len(ARTIFACTS)} Artifacts!"
     )
-    write_text(
-        DP / f"data/{NS}/function/item/artifact/chest_roll.mcfunction",
-        f"""
-advancement revoke @s only {NS}:event/artifact_chest
-execute store result score #roll tm.misc run random value 1..100
-execute if score #roll tm.misc matches 1..18 run loot give @s loot {NS}:item/artifact/random_artifact
-execute if score #roll tm.misc matches 1..18 run playsound minecraft:entity.player.levelup master @s ~ ~ ~ 0.7 1.4
-execute if score #roll tm.misc matches 1..18 run tellraw @s [{{"text":"✦ [CỔ VẬT] ","color":"gold","bold":true}},{{"text":"Bạn vừa tìm thấy một Cổ Vật Huyền Thoại trong rương kho báu!","color":"yellow"}}]
-""",
-    )
-
-    # 6. Update MythicMobs DropTables: add 25% direct signature 3D weapon drop + 100% Mimic random artifact!
-    if MM_DROPS.exists():
-        txt = MM_DROPS.read_text(encoding="utf-8")
-        additions_done = 0
-        lines_out = []
-        current_boss = None
-        for line in txt.splitlines():
-            lines_out.append(line)
-            if line.startswith("TRIP_DROP_") and line.endswith(":"):
-                current_boss = line[len("TRIP_DROP_"):-1].lower()
-            elif current_boss and f"item/boss_trophy/{current_boss}" in line:
-                if current_boss in boss_to_weapon:
-                    wid = boss_to_weapon[current_boss]["id"]
-                    drop_line = f'    - cmd{{cmd="loot give <trigger.name> loot {NS}:item/weapon/{wid}"}} 0.25'
-                    if drop_line not in txt:
-                        lines_out.append(drop_line)
-                        additions_done += 1
-                if current_boss == "mimic":
-                    art_line = f'    - cmd{{cmd="loot give <trigger.name> loot {NS}:item/artifact/random_artifact"}} 1'
-                    if art_line not in txt:
-                        lines_out.append(art_line)
-                        additions_done += 1
-                if current_boss == "hullbreaker":
-                    tri_line = f'    - cmd{{cmd="loot give <trigger.name> loot {NS}:item/weapon/aegir_ocean_trident"}} 0.20'
-                    if tri_line not in txt:
-                        lines_out.append(tri_line)
-                        additions_done += 1
-        MM_DROPS.write_text("\n".join(lines_out) + "\n", encoding="utf-8")
-        print(f"[OK] Updated MythicMobs DropTables with {additions_done} direct 3D Weapon / Artifact drops.")
-
-    # 7. Update Dialog Menus: add Forge Menu (`dialog/forge_guide.json`) to `main.json` & `handle_trigger.mcfunction`
-    write_json(
-        DP / f"data/{NS}/dialog/forge_guide.json",
-        {
-            "type": "minecraft:multi_action",
-            "title": {"text": "Bàn Tế Rèn Vũ Khí Boss 3D", "color": "gold", "bold": True},
-            "body": [
-                {
-                    "type": "minecraft:plain_message",
-                    "contents": {
-                        "text": "Cầm Vũ Khí / Khiên nền (Kim Cương cho Boss Tier 1–2, Netherite cho Boss Tier 3–5) ở TAY CHÍNH và Chiến Lợi Phẩm Boss ở TAY PHỤ, sau đó bấm Rèn ngay bên dưới!",
-                        "color": "gray",
-                    },
-                }
-            ],
-            "columns": 1,
-            "actions": [
-                {
-                    "label": {"text": "⚒ RÈN VŨ KHÍ BOSS 3D NGAY (Tay Chính + Tay Phụ)", "color": "gold"},
-                    "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 51"},
-                },
-                {
-                    "label": {"text": "← Quay Lại Menu Chính", "color": "gray"},
-                    "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 1"},
-                },
-            ],
-        },
-    )
-
-    write_json(
-        DP / f"data/{NS}/dialog/main.json",
-        {
-            "type": "minecraft:multi_action",
-            "title": {"text": "Trip Monogatari — Sổ Tay & Cấu Hình", "color": "gold", "bold": True},
-            "body": [
-                {
-                    "type": "minecraft:plain_message",
-                    "contents": {
-                        "text": "Bảng điều khiển trung tâm Trip Monogatari (Paper 26.3). Chọn mục bên dưới:",
-                        "color": "gray",
-                    },
-                }
-            ],
-            "columns": 2,
-            "actions": [
-                {
-                    "label": {"text": "16 Mắt Ender 3D & Cổng End", "color": "light_purple"},
-                    "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 30"},
-                },
-                {
-                    "label": {"text": "20 Boss 3D & Bàn Tế Triệu Hồi", "color": "red"},
-                    "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 40"},
-                },
-                {
-                    "label": {"text": "⚒ Bàn Tế Rèn Vũ Khí Boss 3D", "color": "gold"},
-                    "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 50"},
-                },
-                {
-                    "label": {"text": "Xem Trạng Thái Hệ Thống", "color": "aqua"},
-                    "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 20"},
-                },
-                {
-                    "label": {"text": "Bật/Tắt Rụng Lá Nhanh", "color": "green"},
-                    "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 10"},
-                },
-            ],
-        },
-    )
-
-    # Patch handle_trigger.mcfunction to route 50 -> forge_guide & 51 -> try_forge
-    ht_path = DP / f"data/{NS}/function/dialog/handle_trigger.mcfunction"
-    ht_txt = ht_path.read_text(encoding="utf-8")
-    if "tm_dialog matches 50" not in ht_txt:
-        ht_txt = ht_txt.replace(
-            "scoreboard players set @s tm_dialog 0",
-            f"execute if score @s tm_dialog matches 50 run dialog show @s {NS}:forge_guide\n"
-            f"execute if score @s tm_dialog matches 51 at @s run function {NS}:forge/try_forge\n"
-            "scoreboard players set @s tm_dialog 0",
-        )
-        ht_path.write_text(ht_txt, encoding="utf-8")
-
-    # 8. Write Step 5 Documentation
-    doc = [
-        "# BƯỚC 5 — 24 VŨ KHÍ BOSS 3D, BÀN TẾ RÈN & 16 CỔ VẬT (ZERO-TICK • PAPER 26.3)",
-        "",
-        "> **Kiến trúc:** 100% Data Component & Zero-Tick `_technical` Enchantments (`post_attack` — **0 tick polling**), sử dụng bộ model 3D `Blades of Majestica` + Khiên/Cung/Đinh Ba/Mũ RPG 3D đã trích lọc ở Bước 2.",
-        "",
-        "## 1. 24 Vũ Khí & Khiên 3D Boss (Cân bằng theo Tier 1 → Tier 5)",
-        "",
-        "| # | ID (`trip_monogatari:item/weapon/*`) | Tên | Boss nguồn | Tier | DMG / SPD | Nội tại Zero-Tick |",
-        "|---|---|---|---|---|---|---|",
-    ]
-    for i, w in enumerate(WEAPONS, 1):
-        p_txt = PASSIVES[w["passive"]]["name"] if w["passive"] else "Chỉ số Giáp/Tầm xa"
-        dmg_txt = f"{w['dmg']} / {w['spd']}" if w["dmg"] is not None else "Khiên / Cung"
-        doc.append(f"| {i} | `{w['id']}` | **{w['name']}** | `{w['boss_id'] or 'Kho báu / Boss hiếm'}` | T{w['tier']} | `{dmg_txt}` | {p_txt} |")
-
-    doc += [
-        "",
-        "## 2. 16 Cổ Vật & Phụ Kiện (`trip_monogatari:item/artifact/*`)",
-        "",
-        "| # | ID | Tên | Ô Trang Bị | Hiệu ứng |",
-        "|---|---|---|---|---|",
-    ]
-    for i, a in enumerate(ARTIFACTS, 1):
-        doc.append(f"| {i} | `{a['id']}` | **{a['name']}** | `{a['slot']}` | {a['desc']} |")
-
-    doc += [
-        "",
-        "## 3. Cách Rèn & Test Nhanh",
-        "- **Bàn Tế Rèn Vũ Khí 3D:** Cầm Vũ khí/Khiên nền (Kim Cương cho Tier 1–2, Netherite cho Tier 3–5) ở **Tay Chính** + **Chiến Lợi Phẩm Boss** ở **Tay Phụ** → `/trigger tm_dialog` → **`⚒ Bàn Tế Rèn Vũ Khí Boss 3D`**.",
-        "- **Test nhanh:** `/loot give @s loot trip_monogatari:item/weapon/astral_void_blade` · `/loot give @s loot trip_monogatari:item/artifact/random_artifact`",
-    ]
-    (ROOT / "inventory" / "VU_KHI_VA_CO_VAT_STEP5.md").write_text("\n".join(doc) + "\n", encoding="utf-8")
-
-    print(f"[OK] Step 5 built: {len(PASSIVES)} zero-tick passives, {len(WEAPONS)} 3D Boss weapons/shields, {len(boss_to_weapon)} forge recipes, {len(ARTIFACTS)} Artifacts/Relics!")
     return 0
 
 

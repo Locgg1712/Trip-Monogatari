@@ -1,0 +1,17 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "blocked": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "player": "trip_monogatari:item/holding/shield_medusa_aegis_shield",
+        "damage": {
+          "blocked": true
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:item/shield/medusa_aegis_shield"
+  }
+}

@@ -9,7 +9,7 @@
 [![Bosses](https://img.shields.io/badge/3D%20Bosses-20%20Models%20(BetterModel)-a855f7?style=for-the-badge)](inventory/HE_THONG_20_BOSS_STEP4.md)
 [![Wiki](https://img.shields.io/badge/B%C3%A1ch%20Khoa%20Wiki-GitHub%20Pages-f59e0b?style=for-the-badge)](https://locgg1712.github.io/Trip-Monogatari/)
 
-**[📖 Mở Trang Wiki Bách Khoa Toàn Thư](https://locgg1712.github.io/Trip-Monogatari/)** · **[🚀 Hướng Dẫn Cài Đặt Server 4 Bước](INSTALL_PAPER_26_3.md)** · **[🗺️ Lộ Trình 8/8 Bước](TIEN_TRINH_TAI_HIEN_TRIP_MONOGATARI.md)**
+**[📖 Mở Trang Wiki Bách Khoa Toàn Thư](https://locgg1712.github.io/Trip-Monogatari/)** · **[🧭 Lộ Trình Người Chơi A–Z](inventory/LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md)** · **[🚀 Hướng Dẫn Cài Đặt Server 4 Bước](INSTALL_PAPER_26_3.md)** · **[🗺️ Lộ Trình 8/8 Bước](TIEN_TRINH_TAI_HIEN_TRIP_MONOGATARI.md)**
 
 </div>
 
@@ -24,7 +24,7 @@
 | **🌍 Thế giới & Công trình (25 Datapacks)** | `Terralith` (Overworld), `Incendium` (Nether), **`Stellarity 6.0.1 × Nullscape 2.0.1`** *(kèm bản vá cầu nối gộp đủ **28 biome The End** không lỗi đảo Rồng)*, `Dungeons & Taverns` + 8 gói Overhaul, `Towns & Towers`, `Tidal Towns`, `Hopo` (3 gói), `Structory` + `Towers`, `Explorify`, `Katter's Structures`, `Timber`. |
 | **👁️ 16 Mắt Ender 3D × Hoạt Ảnh Stellarity** | Chuẩn 1:1 **End Remastered** (Art gốc + 3 dạng hiển thị: 2D GUI, Khối Đá Mắt 3D lắp khung, Khối Cầu Mắt 3D cầm tay & bay xoay). Lắp trực tiếp **bất kỳ 12/16 Mắt khác nhau** vào 12 khung Stronghold để kích hoạt hoạt ảnh mở cổng 170 tick của `Stellarity` với đúng 12 Mắt 3D bạn chọn bay xoay quanh cổng! |
 | **🐉 20 Boss 3D & Bàn Tế Triệu Hồi** | **20 file `.bbmodel`** đạt chuẩn `0 lỗi / 0 cảnh báo` (`BetterModel 3.8`) + **22 Mob / 84 Skills** (`MythicMobs 5.14` Free-safe): Telegraph báo chiêu, 3 Phase theo % HP, BossBar, chống cheese, 6 Nghi thức Triệu hồi 3 giây qua `/trigger tm_dialog`. |
-| **⚔️ 24 Vũ Khí Boss 3D & 16 Cổ Vật** | Tích hợp 119 mẫu 3D từ `Blades of Majestica` + Cung/Khiên/Trượng/Đinh ba 3D, **12 nội tại chiến đấu Zero-Tick** (`_technical` enchantments — 0 polling TPS), **20 công thức Bàn Tế Rèn** và **16 Cổ Vật** (6 Mũ 3D đội được + 10 Phụ kiện tương thích `/trip curios`). |
+| **⚔️ 24 Thần Binh Boss 3D & 16 Cổ Vật** | Tích hợp 119 mẫu 3D từ `Blades of Majestica` + Cung/Khiên/Trượng/Đinh ba 3D, **24 kỹ năng cốt truyện độc bản chuẩn Stellarity** (21 `_technical` enchantments + 3 Khiên phản đòn Zero-Tick — 0 polling TPS), **20 công thức Bàn Tế Rèn** và **16 Cổ Vật** (6 Mũ 3D đội được + 10 Phụ kiện `/trip curios`). |
 | **🎣 Ẩm Thực (`SOL: Carrot`) & Câu Cá 3 Chiều** | `Crop & Kettle v1.4` (200+ món ăn & trạm bếp) + **40 món `SOL: Carrot`** zero-tick (+10 Tim tối đa) + **16 loài Cá Art gốc** (`Aquaculture 2` Overworld + `Nether Depths` Câu Dung Nham với `lava_fishing_rod`) + giữ nguyên 100% **Void Fishing của Stellarity** ở The End. |
 | **⚙️ Java Plugin `TripMonogatariCore`** | Chặn lắp mắt Ender vanilla, chặn craft item custom thành đồ thường, **Dynamic Boss Scaling (`N = 1..10`) + Bảng Xếp Hạng Top 3 & Instanced Loot**, **GUI 6 Ô Phụ Kiện `/trip curios`** chống dupe (SQLite bất đồng bộ), **Waystones**, **Mộ Giữ Đồ (`Corpse`)**, **Nhiệt Độ & Khát Nước**. |
 | **📖 5 Chương Nhiệm Vụ & Sổ Tay `dialog` 26.3** | Gom gọn 32 chương FTB Quests gốc thành **21 Advancements (5 Chương)** có thưởng EXP + Menu Sổ Tay native 26.3 (`/trigger tm_dialog`). |

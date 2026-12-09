@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 2
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/plague_rot": 1
+                  "trip_monogatari:_technical/immortal_undying_curse": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Trái Tim Bất Tử — thấm đẫm lời nguyền héo úa cổ xưa.",
+                  "text": "Rèn từ Trái Tim Mộ Cổ (The Immortal).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Dịch Bệnh Héo Úa — Gây đồng thời Wither I & Poison I trong 4 giây",
-                  "color": "#84CC16",
+                  "text": "✦ [Héo Úa & Hành Quyết] Lời Nguyền Mộ Cổ: +1.5 Phép & Wither I 4s. Hành Quyết mục tiêu <= 10 HP: hút sinh lực +4.5 Phép & ban Hấp Thụ I 5s!",
+                  "color": "#4ADE80",
                   "italic": false
+                },
+                {
+                  "text": "❝ Cái chết không phải kết thúc — nó chỉ là bữa tiệc cho thanh kiếm bất tử. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

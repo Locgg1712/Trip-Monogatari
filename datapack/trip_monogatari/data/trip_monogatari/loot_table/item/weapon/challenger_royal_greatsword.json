@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 2
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/frost_judgment": 1
+                  "trip_monogatari:_technical/challenger_frost_judgment": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Vương Miện Vị Vua Sa Ngã — uy nghiêm và lạnh giá như tuyết vĩnh cửu.",
+                  "text": "Rèn từ Vương Miện Vị Vua Sa Ngã (Fair Challenger).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Băng Giá Hoàng Gia — Đóng băng mục tiêu (Slowness II 3s) & tia băng sắc lạnh",
+                  "text": "✦ [Băng Giá & Combo 3] Phán Quyết Băng Vương: +1.5 Phép & Slowness II 3s. Đòn thứ 3 giáng Phán Quyết Đóng Băng (Slowness IV 2.5s & +3.5 Xuyên Giáp)!",
                   "color": "#6AE4FF",
                   "italic": false
+                },
+                {
+                  "text": "❝ Lời thề danh dự của vị vua băng giá — phán quyết lạnh thấu xương tủy. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

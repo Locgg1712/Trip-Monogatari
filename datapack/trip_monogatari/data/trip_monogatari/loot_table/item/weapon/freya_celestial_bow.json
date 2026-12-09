@@ -27,6 +27,9 @@
                   "trip_monogatari:item": "weapon_freya_celestial_bow",
                   "trip_monogatari:is_boss_weapon": true,
                   "trip_monogatari:tier": 3
+                },
+                "minecraft:enchantments": {
+                  "trip_monogatari:_technical/freya_starfall": 1
                 }
               }
             },
@@ -36,14 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Cung 3D huyền thoại tìm thấy trong rương Boss & Công trình cấp cao.",
+                  "text": "Thần Cung 3D tìm thấy trong kho báu Boss & Công trình cấp cao.",
                   "color": "gray",
                   "italic": false
+                },
+                {
+                  "text": "✦ [Bắn Tên Trúng Đích] Mưa Sao Trời Freya: Mũi tên trúng đích gọi Ánh Sao Freya nổ AoE 3.5b gây +3.5 Phép & đánh dấu Glowing 6s mọi kẻ địch quanh tâm!",
+                  "color": "#38BDF8",
+                  "italic": false
+                },
+                {
+                  "text": "❝ Mỗi mũi tên rời dây là một vì sao băng giáng xuống giữa màn đêm. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             }

@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Trip Monogatari Wiki — Interactive SPA Engine (Paper 26.3 RPG Encyclopedia)
+   Trip Monogatari Wiki — Dark Fantasy Encyclopedia Engine (Wiki.gg Style)
+   Modeled on EndlessTraveler Wiki.gg Layout • 100% Individual 3D Renders & Icons
    ========================================================================== */
 (function () {
   "use strict";
@@ -7,55 +8,60 @@
   const DATA = window.TM_WIKI_DATA;
   const appEl = document.getElementById("appContent");
   if (!DATA) {
-    appEl.innerHTML = '<div class="callout">Không tải được <code>data.js</code>. Hãy kiểm tra file nằm cùng thư mục với <code>index.html</code>.</div>';
+    appEl.innerHTML =
+      '<div class="callout warn"><h4>Không tải được data.js</h4><p>Hãy đảm bảo file <code>data.js</code> nằm cùng thư mục với <code>index.html</code>.</p></div>';
     return;
   }
 
   const NAV_GROUPS = [
     {
-      label: "Tổng Quan",
+      label: "Điều Hướng",
       items: [
         { id: "portal", label: "Trang Chính", badge: "Portal" },
-        { id: "guide", label: "Cẩm Nang & Lệnh", badge: "Tân Thủ" },
+        { id: "guide", label: "Lộ Trình Tân Thủ A–Z", badge: "5 Giai Đoạn" },
       ],
     },
     {
-      label: "Nội Dung Cốt Lõi",
+      label: "Trip Monogatari RPG",
       items: [
         { id: "bosses", label: "20 Boss 3D & Scaling", badge: DATA.meta.counts.bosses },
+        { id: "weapons", label: "24 Thần Binh 3D", badge: "24 Kỹ Năng" },
+        { id: "artifacts", label: "16 Cổ Vật & 6 Ô Curios", badge: "6 Mũ 3D" },
         { id: "eyes", label: "16 Mắt Ender 3D", badge: "12/16 Mở" },
-        { id: "weapons", label: "24 Vũ Khí Boss 3D", badge: "Tier 1–5" },
-        { id: "artifacts", label: "16 Cổ Vật & Curios", badge: "6 Ô GUI" },
-        { id: "fishing", label: "Ẩm Thực (SOL) & Câu Cá", badge: `${DATA.meta.counts.fish} Cá` },
+        { id: "fishing", label: "Ẩm Thực SOL & Câu Cá", badge: `${DATA.meta.counts.fish} Cá` },
         { id: "quests", label: "5 Chương Nhiệm Vụ", badge: `${DATA.meta.counts.quests} Mốc` },
       ],
     },
     {
       label: "Thế Giới & Triển Khai",
       items: [
-        { id: "worldgen", label: "Thế Giới & 25 Datapack", badge: "26.3" },
-        { id: "install", label: "Cài Đặt Server & Credits", badge: "4 Bước" },
+        { id: "worldgen", label: "Thế Giới & 26 Datapack", badge: "26.3" },
+        { id: "install", label: "Cài Đặt & Credits", badge: "4 Bước" },
       ],
     },
   ];
 
+  const ALL_SECTIONS = NAV_GROUPS.flatMap((g) => g.items);
+
   const state = {
     section: "portal",
+    globalQuery: "",
     bossTier: "ALL",
     bossQuery: "",
-    calcBossId: DATA.bosses.find((b) => b.id === "void_worm")?.id || DATA.bosses[0].id,
+    calcBossId: DATA.bosses.find((b) => b.id === "luxtructosaurus")?.id || DATA.bosses[0].id,
     calcPlayers: 3,
     weaponTier: "ALL",
     weaponQuery: "",
     artifactSlot: "ALL",
     fishZone: "ALL",
     questChapter: "ALL",
+    worldPack: "ALL",
     checkedEyes: loadCheckedEyes(),
   };
 
   function loadCheckedEyes() {
     try {
-      const raw = localStorage.getItem("tm_wiki_eyes");
+      const raw = localStorage.getItem("tm_wiki_eyes_v2");
       return raw ? new Set(JSON.parse(raw)) : new Set();
     } catch (_) {
       return new Set();
@@ -63,7 +69,7 @@
   }
   function saveCheckedEyes() {
     try {
-      localStorage.setItem("tm_wiki_eyes", JSON.stringify([...state.checkedEyes]));
+      localStorage.setItem("tm_wiki_eyes_v2", JSON.stringify([...state.checkedEyes]));
     } catch (_) {}
   }
 
@@ -82,95 +88,65 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
-  const fmt = (n) => Number(n || 0).toLocaleString("vi-VN", { maximumFractionDigits: 1 });
+  const fmt = (n) => {
+    const x = Number(n || 0);
+    return Number.isInteger(x)
+      ? x.toLocaleString("vi-VN")
+      : x.toLocaleString("vi-VN", { maximumFractionDigits: 1 });
+  };
 
   function tierBadgeClass(tierKey) {
-    if (tierKey === "WORLD_BOSS") return "world";
-    if (tierKey === "DUNGEON_BOSS") return "dungeon";
-    if (tierKey === "RAID_BOSS") return "raid";
-    return "mini";
+    if (tierKey === "WORLD_BOSS") return "crimson";
+    if (tierKey === "RAID_BOSS") return "gold";
+    if (tierKey === "DUNGEON_BOSS") return "burgundy";
+    return "steel";
   }
 
-  function renderCraftingGrid(pattern, keyMap, resultLabel, resultIcon) {
-    if (!pattern || !keyMap) return "";
-    const cells = [];
-    for (let r = 0; r < 3; r++) {
-      const row = (pattern[r] || "   ").padEnd(3, " ");
-      for (let c = 0; c < 3; c++) {
-        const ch = row[c];
-        const ing = ch !== " " ? keyMap[ch] : null;
-        const short = ing ? ing.replace("minecraft:", "").replace(/_/g, " ") : "";
-        cells.push(`<div class="mc-slot" title="${esc(ing || "Trống")}">${esc(short.slice(0, 12))}</div>`);
-      }
-    }
+  function weaponTierClass(tier) {
+    if (tier >= 5) return "crimson";
+    if (tier === 4) return "burgundy";
+    if (tier === 3) return "gold";
+    if (tier === 2) return "steel";
+    return "emerald";
+  }
+
+  function itemSlot(icon, alt, size = "", pixelated = false) {
+    if (!icon) return `<div class="item-slot ${size}"><span>✦</span></div>`;
+    return `<div class="item-slot ${size}"><img class="${pixelated ? "px-icon" : ""}" src="${esc(icon)}" alt="${esc(alt)}" loading="lazy" /></div>`;
+  }
+
+  function renderCraftingGui(grid, resultIcon, resultName, noteText = "") {
+    if (!grid || !grid.length) return "";
     return `
-      <div class="mc-craft-wrap">
-        <div class="mc-grid-3x3">${cells.join("")}</div>
-        <div class="mc-arrow">➔</div>
-        <div class="mc-slot out" title="${esc(resultLabel)}">
-          ${resultIcon ? `<img class="px-icon" src="${esc(resultIcon)}" width="36" height="36" alt="${esc(resultLabel)}" />` : "✦"}
+      <div>
+        <div class="mc-craft-wrap" title="Công thức Bàn Chế Tạo 3×3">
+          <div class="mc-grid-3x3">
+            ${grid
+              .map((cell) =>
+                cell
+                  ? `<div class="mc-slot filled" data-tip="${esc(cell.name)}" title="${esc(cell.name)}">${
+                      cell.icon
+                        ? `<img class="px-icon mc-ing-img" src="${esc(cell.icon)}" alt="${esc(cell.name)}" loading="lazy" />`
+                        : `<span style="color:${esc(cell.color)}">${esc(cell.short)}</span>`
+                    }</div>`
+                  : `<div class="mc-slot"></div>`
+              )
+              .join("")}
+          </div>
+          <div class="mc-arrow">➔</div>
+          <div class="mc-slot out" data-tip="${esc(resultName)}" title="${esc(resultName)}">
+            ${resultIcon ? `<img src="${esc(resultIcon)}" width="38" height="38" style="object-fit:contain" alt="${esc(resultName)}" loading="lazy" />` : "✦"}
+          </div>
         </div>
+        ${noteText ? `<div class="mc-unlock-note">${noteText}</div>` : ""}
       </div>`;
   }
 
-  function renderNav() {
-    const nav = document.getElementById("navList");
-    nav.innerHTML = NAV_GROUPS.map(
-      (g) => `
-      <div class="nav-group-label">${esc(g.label)}</div>
-      ${g.items
-        .map(
-          (it) => `
-        <button class="nav-item ${state.section === it.id ? "active" : ""}" data-nav="${esc(it.id)}" type="button">
-          <span>${esc(it.label)}</span>
-          <span class="nav-badge">${esc(it.badge)}</span>
-        </button>`
-        )
-        .join("")}`
-    ).join("");
-
-    document.querySelectorAll(".wiki-tab").forEach((tab) => {
-      tab.classList.toggle("active", tab.dataset.nav === state.section);
-    });
-  }
-
-  function footerHtml() {
+  function renderGallery(gallery) {
+    if (!gallery || !gallery.length) return "";
     return `
-      <footer class="wiki-footer">
-        <span>🌿 <strong>Trip Monogatari Wiki</strong> • PaperMC 26.3 • 100% Vanilla Client</span>
-        <span>Dữ liệu sinh trực tiếp từ mã nguồn (Single Source of Truth) • <a href="${esc(DATA.meta.repoUrl)}" target="_blank" rel="noopener">GitHub Repo</a></span>
-      </footer>`;
-  }
-
-  // ==================== SECTION RENDERERS ====================
-  function renderPortal() {
-    const c = DATA.meta.counts;
-    return `
-      <div class="hero-banner">
-        <h1 class="wiki-serif" style="color:var(--gold-bright)">Trip Monogatari — Bách Khoa Toàn Thư Paper 26.3</h1>
-        <p>Tái hiện trọn vẹn trải nghiệm phiêu lưu – săn Boss – nấu ăn – câu cá – khám phá hầm ngục của modpack <strong>Trip Monogatari</strong> ngay trên <strong>Paper 26.3</strong> mà người chơi chỉ cần vào bằng <strong>Minecraft Vanilla 26.3 sạch</strong>.</p>
-        <div class="badge-row" style="margin-top:12px">
-          <span class="badge ok">20 TPS Zero-Tick Architecture</span>
-          <span class="badge world">Stellarity × Nullscape (28 End Biomes)</span>
-          <span class="badge mini">BetterModel 3.8 + MythicMobs 5.14</span>
-          <span class="badge dungeon">TripMonogatariCore Java Plugin</span>
-        </div>
-      </div>
-
-      <div class="stat-grid">
-        <div class="stat-card" data-nav="bosses"><div class="stat-val">${c.bosses}</div><div class="stat-lbl">Boss 3D (.bbmodel)</div></div>
-        <div class="stat-card" data-nav="eyes"><div class="stat-val">${c.eyes}</div><div class="stat-lbl">Mắt Ender 3D (Chọn 12)</div></div>
-        <div class="stat-card" data-nav="weapons"><div class="stat-val">${c.weapons}</div><div class="stat-lbl">Vũ Khí & Khiên Boss 3D</div></div>
-        <div class="stat-card" data-nav="artifacts"><div class="stat-val">${c.artifacts}</div><div class="stat-lbl">Cổ Vật & Mũ RPG 3D</div></div>
-        <div class="stat-card" data-nav="fishing"><div class="stat-val">${c.fish} + ${c.rods}</div><div class="stat-lbl">Cá Đặc Sản & Cần Câu</div></div>
-        <div class="stat-card" data-nav="quests"><div class="stat-val">5 Chương</div><div class="stat-lbl">${c.quests} Mốc Nhiệm Vụ</div></div>
-        <div class="stat-card" data-nav="worldgen"><div class="stat-val">${c.datapacks}</div><div class="stat-lbl">Datapack 26.3 Đồng Bộ</div></div>
-        <div class="stat-card" data-nav="fishing"><div class="stat-val">+10 ❤</div><div class="stat-lbl">SOL: Carrot (${c.solFoods} Món)</div></div>
-      </div>
-
-      <h2>🖼️ Thư Viện Hình Ảnh Thực Tế (Nhấn Để Phóng To)</h2>
       <div class="wiki-gallery">
-        ${DATA.gallery
+        ${gallery
           .map(
             (g) => `
           <figure class="gallery-card" style="margin:0" data-lightbox-src="${esc(g.src)}" data-lightbox-caption="${esc(g.caption)}">
@@ -179,441 +155,933 @@
           </figure>`
           )
           .join("")}
-      </div>
-      ${footerHtml()}`;
+      </div>`;
   }
 
-  function renderGuide() {
+  function breadcrumbs(label) {
+    return `<div class="wiki-breadcrumbs"><a href="#portal" data-nav="portal">Trang Chính</a> <span>›</span> <span>${esc(label)}</span></div>`;
+  }
+
+  function renderNavboxAndFooter() {
     return `
-      <div class="wiki-breadcrumbs"><a href="#portal" data-nav="portal">Trang Chính</a> › Cẩm Nang Tân Thủ & Lệnh</div>
-      <h1>Cẩm Nang Tân Thủ & Hệ Thống Lệnh</h1>
-      <div class="callout gold">
-        <strong>Bắt đầu nhanh trong 30 giây:</strong> Khi vừa vào server, nhấn phím <kbd>L</kbd> xem <strong>5 Chương Nhiệm Vụ</strong>, gõ <code>/trigger tm_dialog</code> để mở bảng điều khiển trung tâm, và gõ <code>/trip</code> để mở <strong>6 Ô Phụ Kiện Cổ Vật</strong>!
+      <div class="wiki-navbox">
+        <div class="wiki-navbox-head">Bách Khoa Toàn Thư Trip Monogatari • PaperMC 26.3 (100% Vanilla Client)</div>
+        <div class="wiki-navbox-row">
+          <div class="wiki-navbox-key">Nội Dung RPG Cốt Lõi</div>
+          <div class="wiki-navbox-val">
+            <a href="#guide" data-nav="guide">Lộ Trình Tân Thủ A–Z</a>
+            <a href="#bosses" data-nav="bosses">20 Boss 3D &amp; Party Scaling</a>
+            <a href="#weapons" data-nav="weapons">24 Thần Binh 3D (24 Kỹ Năng)</a>
+            <a href="#artifacts" data-nav="artifacts">16 Cổ Vật &amp; 6 Ô Curios</a>
+            <a href="#eyes" data-nav="eyes">16 Mắt Ender 3D (12/16 Mở Cổng)</a>
+            <a href="#fishing" data-nav="fishing">40 Món SOL &amp; 16 Cá 2 Chiều</a>
+            <a href="#quests" data-nav="quests">5 Chương Nhiệm Vụ</a>
+          </div>
+        </div>
+        <div class="wiki-navbox-row">
+          <div class="wiki-navbox-key">Thế Giới 26.3</div>
+          <div class="wiki-navbox-val">
+            <a href="#worldgen" data-nav="worldgen">Stellarity 6.0.1 × Nullscape</a>
+            <a href="#worldgen" data-nav="worldgen">Terralith Overworld</a>
+            <a href="#worldgen" data-nav="worldgen">Incendium Nether</a>
+            <a href="#worldgen" data-nav="worldgen">Dungeons &amp; Taverns Overhauls</a>
+            <a href="#worldgen" data-nav="worldgen">Structory · Hopo · Crop &amp; Kettle</a>
+            <a href="#install" data-nav="install">Hướng Dẫn Cài Server &amp; Credits</a>
+          </div>
+        </div>
       </div>
 
-      <h2>1. Danh Sách Lệnh Quan Trọng</h2>
-      <div class="wiki-table-wrap">
-        <table class="wiki-table">
-          <thead><tr><th>Lệnh / Phím</th><th>Vai trò</th><th>Công dụng</th></tr></thead>
-          <tbody>
-            ${DATA.commands
+      <footer class="wiki-sources-footer">
+        <strong>Trip Monogatari Wiki (Paper 26.3):</strong>
+        Mọi chỉ số Boss, 24 kỹ năng Thần Binh Zero-Tick, 16 Mắt Ender 3D, 16 Cổ Vật &amp; 40 món SOL được đồng bộ trực tiếp từ mã nguồn
+        <a href="${esc(DATA.meta.repoUrl)}" target="_blank" rel="noopener">GitHub Trip-Monogatari</a>.
+        Kiến trúc giao diện lấy cảm hứng từ Dark Fantasy Wiki.gg.
+        <a href="#install" data-nav="install" style="margin-left:6px">Xem Cài Đặt &amp; Credits →</a>
+      </footer>`;
+  }
+
+  // ==================== NAVIGATION ====================
+  function navigate(sectionId) {
+    if (!ALL_SECTIONS.some((s) => s.id === sectionId)) sectionId = "portal";
+    state.section = sectionId;
+    window.location.hash = sectionId;
+    renderNav();
+    renderMain();
+    closeSidebarMobile();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderNav() {
+    document.getElementById("navList").innerHTML = NAV_GROUPS.map(
+      (g) => `
+      <div class="rail-box" style="margin-bottom:8px">
+        <div class="rail-box-head">${esc(g.label)}</div>
+        <div class="rail-links">
+          ${g.items
+            .map(
+              (s) => `
+            <button class="nav-item ${state.section === s.id ? "active" : ""}" data-nav="${s.id}" type="button">
+              <span>${esc(s.label)}</span>
+              <span class="nav-badge">${esc(s.badge)}</span>
+            </button>`
+            )
+            .join("")}
+        </div>
+      </div>`
+    ).join("");
+
+    const tabArt = document.getElementById("tabArticle");
+    const tabWep = document.getElementById("tabWeapons");
+    const tabIns = document.getElementById("tabInstall");
+    if (tabArt && tabWep && tabIns) {
+      const curLabel = ALL_SECTIONS.find((s) => s.id === state.section)?.label || "Trang Chính";
+      tabArt.textContent = state.section === "portal" ? "Trang Chính" : curLabel;
+      tabArt.setAttribute("data-nav", state.section);
+      tabArt.classList.toggle("active", state.section !== "weapons" && state.section !== "install");
+      tabWep.classList.toggle("active", state.section === "weapons");
+      tabIns.classList.toggle("active", state.section === "install");
+    }
+  }
+
+  // ==================== PAGE 1: PORTAL (ENDLESSTRAVELER WIKI.GG ARCHITECTURE) ====================
+  function renderPortal() {
+    const c = DATA.meta.counts;
+    const contentTiles = [
+      { nav: "bosses", icon: "assets/bosses/luxtructosaurus.png", title: "20 Boss 3D", sub: "3 Phase · Scaling" },
+      { nav: "weapons", icon: "assets/weapons/astral_void_blade.png", title: "24 Thần Binh 3D", sub: "24 Kỹ năng riêng" },
+      { nav: "eyes", icon: "assets/icons/eyes/exotic_eye.png", title: "16 Mắt Ender 3D", sub: "12/16 Mở Cổng", px: true },
+      { nav: "artifacts", icon: "assets/artifacts/royal_boss_helm.png", title: "16 Cổ Vật", sub: "6 Ô /trip curios" },
+      { nav: "fishing", icon: "assets/icons/rods/neptunium_fishing_rod.png", title: "SOL & Câu Cá", sub: `${c.solFoods} món · +10 Tim`, px: true },
+      { nav: "quests", icon: "assets/icons/eyes/magical_eye.png", title: "5 Chương Nhiệm Vụ", sub: `${c.quests} Mốc cốt truyện`, px: true },
+      { nav: "worldgen", icon: "assets/media/logo_stellarity.png", title: "26 Datapack 26.3", sub: "3 Chiều Không Gian" },
+    ];
+
+    const packTiles = [
+      { nav: "worldgen", logo: "assets/media/logo_stellarity.png", title: "Stellarity 6.0.1 × Nullscape", sub: "28 Biome The End · Cổng 170-tick đồng bộ 12 Mắt 3D" },
+      { nav: "worldgen", logo: "assets/media/logo_terralith.png", title: "Terralith (Overworld)", sub: "95+ Quần xã mới · Núi lửa · Đảo bay · Hang tinh thể" },
+      { nav: "worldgen", logo: "assets/media/logo_incendium.png", title: "Incendium (The Nether)", sub: "8 Quần xã 3D · Pháo đài Quỷ Lửa · Cá Dung Nham" },
+      { nav: "worldgen", logo: "assets/media/logo_dnt.png", title: "Dungeons & Taverns + Overhauls", sub: "100+ Hầm ngục · Đền cổ · Ancient City · Dinh Thự" },
+      { nav: "worldgen", logo: "assets/media/logo_structory.png", title: "Structory & Hopo Ruins", sub: "21 Ngọn tháp · Hầm mỏ sâu · Di tích đáy biển" },
+      { nav: "guide", logo: "assets/weapons/lux_sunbreak_greatsword.png", title: "Lộ Trình Tân Thủ A–Z", sub: "Hướng dẫn chi tiết 5 giai đoạn từ phút đầu đến Trùm Cuối" },
+    ];
+
+    const featuredBossIds = ["luxtructosaurus", "void_worm", "tremorzilla", "forsaken"];
+    const featuredBosses = featuredBossIds.map((id) => DATA.bosses.find((b) => b.id === id)).filter(Boolean);
+    const featuredWeaponIds = ["lux_sunbreak_greatsword", "astral_void_blade", "shogun_muramasa", "holy_well_aegis"];
+    const featuredWeapons = featuredWeaponIds.map((id) => DATA.weapons.find((w) => w.id === id)).filter(Boolean);
+    const portalShots = DATA.worldgenShowcases.slice(0, 4).map((s) => s.gallery[0]).filter(Boolean);
+
+    return `
+      ${breadcrumbs("Trang Chính")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>Trip Monogatari Wiki</h1>
+          <p class="wiki-subtitle">Bách khoa toàn thư RPG cho <strong>PaperMC 26.3</strong> — 100% Vanilla Client, 20 Boss 3D BetterModel, 24 Thần Binh 3D có kỹ năng cốt truyện riêng &amp; 16 Mắt Ender 3D.</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge gold">Paper 26.3 • Java 25</span>
+          <span class="badge emerald">100% Vanilla Client</span>
+        </div>
+      </div>
+
+      <section class="portal-banner">
+        <h2 class="hero-wordmark">TRIP MONOGATARI</h2>
+        <div class="hero-ornament"></div>
+        <p>Tái hiện trọn vẹn tinh hoa Modpack nhập vai phiêu lưu trên máy chủ Paper 26.3 nguyên bản: săn <strong>20 Boss 3D</strong> có 3 Phase &amp; Party Scaling, rèn <strong>24 Thần Binh 3D Zero-Tick</strong>, sưu tầm <strong>12/16 Mắt Ender 3D</strong> mở Cổng <strong>Stellarity × Nullscape</strong>, ăn 40 món SOL tăng <strong>+10 Tim</strong> &amp; đeo <strong>6 Ô Curios</strong>!</p>
+        <div class="portal-platform-links">
+          <button type="button" data-nav="guide">🧭 Lộ Trình Người Chơi A–Z</button>
+          <span>•</span>
+          <button type="button" data-nav="bosses">🐉 Tra Cứu 20 Boss 3D</button>
+          <span>•</span>
+          <button type="button" data-nav="weapons">⚔️ 24 Thần Binh &amp; Kỹ Năng</button>
+          <span>•</span>
+          <button type="button" data-nav="eyes">👁️ Checklist 16 Mắt Ender</button>
+          <span>•</span>
+          <a href="${esc(DATA.meta.repoUrl)}" target="_blank" rel="noopener">📦 GitHub Repository</a>
+        </div>
+      </section>
+
+      <div class="wiki-section-bar">✦ Nội Dung Cốt Lõi (Content) ✦</div>
+      <div class="content-strip">
+        ${contentTiles
+          .map(
+            (t) => `
+          <div class="content-tile" data-nav="${t.nav}">
+            <div class="content-tile-img">
+              <img class="${t.px ? "px-icon" : ""}" src="${esc(t.icon)}" alt="${esc(t.title)}" />
+            </div>
+            <div class="content-tile-title">${esc(t.title)}</div>
+            <div class="content-tile-sub">${esc(t.sub)}</div>
+          </div>`
+          )
+          .join("")}
+      </div>
+
+      <div class="wiki-section-bar">🐉 Tiêu Điểm Trùm Cuối &amp; Thần Binh 3D ✦</div>
+      <div class="grid-4" style="margin-bottom:12px">
+        ${featuredBosses
+          .map(
+            (b) => `
+          <div class="card clickable" data-boss-modal="${esc(b.id)}">
+            <div class="boss-card-stage" style="height:150px">
+              <span class="badge ${tierBadgeClass(b.tierKey)} boss-tier-ribbon">${esc(b.tier.split("(")[0].trim())}</span>
+              <span class="badge gold boss-hp-ribbon">${fmt(b.hp)} HP</span>
+              <img src="${esc(b.icon)}" alt="${esc(b.title)}" loading="lazy" />
+            </div>
+            <h3>${esc(b.title)}</h3>
+            <div class="sub-id">${esc(b.spawnNote)}</div>
+          </div>`
+          )
+          .join("")}
+      </div>
+      <div class="grid-4" style="margin-bottom:16px">
+        ${featuredWeapons
+          .map(
+            (w) => `
+          <div class="card clickable" data-weapon-modal="${esc(w.id)}">
+            <div class="card-title-row">
+              ${itemSlot(w.icon, w.name, "lg")}
+              <div style="min-width:0">
+                <h3 style="color:${esc(w.color)}">${esc(w.name)}</h3>
+                <div class="badge-row">
+                  <span class="badge ${weaponTierClass(w.tier)}">Tier ${w.tier}</span>
+                  <span class="badge gold">${esc(w.passiveName)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="sub-id">${esc(w.passiveDesc)}</div>
+          </div>`
+          )
+          .join("")}
+      </div>
+
+      <div class="portal-lower-grid">
+        <div>
+          <div class="wiki-section-bar" style="margin-top:0">❓ Câu Hỏi Thường Gặp (FAQ Tân Thủ)</div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-q">1. Người chơi có cần cài Mod hay OptiFine không?</div>
+              <p class="faq-a"><strong>KHÔNG!</strong> Chỉ cần mở Minecraft Java <strong>Vanilla 26.3</strong> sạch, vào server và bấm Đồng Ý tải <strong>Unified Resource Pack</strong> tự động là thấy đủ 20 Boss 3D, 24 Thần Binh 3D &amp; 16 Mắt Ender 3D.</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">2. Tại sao không chế tạo được Mắt Ender thường?</div>
+              <p class="faq-a">Server áp dụng chuẩn <strong>End Remastered 1:1</strong>: bạn đi phiêu lưu, săn Boss hoặc chế tạo để gom <strong>bất kỳ 12 trong 16 Mắt Ender 3D khác nhau</strong>. Đủ 6/16 Mắt sẽ tự tặng Bản Đồ Stronghold!</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">3. Cách rèn Vũ Khí Boss 3D và đeo 6 Ô Cổ Vật?</div>
+              <p class="faq-a">Cầm Kiếm/Rìu nền ở <strong>Tay Chính</strong> + Chiến Lợi Phẩm Boss ở <strong>Tay Phụ</strong> → gõ <code>/trigger tm_dialog</code> chọn <strong>Bàn Tế Rèn</strong>. Đeo Cổ Vật qua lệnh <code>/trip curios</code> (6 ô riêng biệt chống dupe).</p>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">4. Chết có bị mất đồ không? Làm sao tăng lên 20+ Tim?</div>
+              <p class="faq-a">Đồ được giữ an toàn trong <strong>Bia Mộ suốt 120 phút</strong> (đến gần gõ <code>/trip grave</code> nhận lại 100% đồ + 75% EXP). Ăn đủ <strong>40 món SOL</strong> tăng vĩnh viễn <strong>+10 Tim</strong>, cộng thêm Curios đạt tối đa <strong>26 Tim</strong>!</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="wiki-section-bar" style="margin-top:0">🌍 Thế Giới 26.3 &amp; Cẩm Nang</div>
+          <div class="packs-grid">
+            ${packTiles
               .map(
-                (c) => `
-              <tr>
-                <td><code>${esc(c.cmd)}</code></td>
-                <td><span class="badge ${c.role === "Admin" ? "raid" : "ok"}">${esc(c.role)}</span></td>
-                <td>${esc(c.desc)}</td>
-              </tr>`
+                (p) => `
+              <div class="pack-tile" data-nav="${p.nav}">
+                <img class="pack-logo sm" src="${esc(p.logo)}" alt="${esc(p.title)}" loading="lazy" />
+                <div class="pack-tile-meta">
+                  <div class="pack-tile-title">${esc(p.title)}</div>
+                  <div class="pack-tile-sub">${esc(p.sub)}</div>
+                </div>
+              </div>`
               )
               .join("")}
-          </tbody>
-        </table>
+          </div>
+        </div>
       </div>
 
-      <h2>2. Cơ Chế Sinh Tồn Độc Quyền (TripMonogatariCore + Datapack)</h2>
-      <div class="card-grid">
-        <div class="wiki-card" style="cursor:default">
-          <strong>🪓 Chặt Cây & Rụng Lá Nhanh</strong>
-          <p style="margin:0;color:var(--text-muted);font-size:0.86rem">Cài sẵn <code>Timber</code> + bộ <strong>Rụng Lá Nhanh 0-lag</strong> trong Datapack lõi (chỉ dọn lá tự nhiên, giữ nguyên lá trang trí người chơi đặt). Có thể bật/tắt trong <code>/trigger tm_dialog</code>.</p>
-        </div>
-        <div class="wiki-card" style="cursor:default">
-          <strong>🗿 Waystones Dịch Chuyển</strong>
-          <p style="margin:0;color:var(--text-muted);font-size:0.86rem"><code>Shift + Chuột phải</code> vào bất kỳ khối <strong>Lodestone</strong> nào để lưu điểm Waystone cá nhân (tối đa 16 điểm). Gõ <code>/trip waystone &lt;tên&gt;</code> để dịch chuyển xuyên chiều không gian!</p>
-        </div>
-        <div class="wiki-card" style="cursor:default">
-          <strong>✝ Mộ Giữ Đồ (Corpse Grave)</strong>
-          <p style="margin:0;color:var(--text-muted);font-size:0.86rem">Khi tử vong, toàn bộ đồ &amp; 75% EXP được cất an toàn vào SQLite thay vì văng mất. Quay lại tọa độ chết trong vòng 6 block và gõ <code>/trip grave</code> để nhận lại chống dupe!</p>
-        </div>
-        <div class="wiki-card" style="cursor:default">
-          <strong>☀ Nhiệt Độ & 💧 Khát Nước</strong>
-          <p style="margin:0;color:var(--text-muted);font-size:0.86rem">Hiển thị gọn trên ActionBar mỗi 2 giây (0 spam packet). Uống nước, mật ong, sữa hoặc ăn trái cây mọng để hồi độ khát; cẩn thận nóng ở Nether &amp; lạnh cóng ở đỉnh tuyết!</p>
+      <div class="wiki-section-bar">📸 Cảnh Quan Thế Giới Thực Tế (Nhấn Để Phóng To)</div>
+      ${renderGallery(portalShots)}
+
+      ${renderNavboxAndFooter()}`;
+  }
+
+  // ==================== PAGE 2: PLAYER GUIDE A-Z ====================
+  function renderGuide() {
+    const stages = [
+      {
+        num: "Giai Đoạn 1",
+        title: "Early Game — Sinh Tồn, Tích Máu & Câu Cá Overworld",
+        badge: "Chương I & II.1",
+        points: [
+          "Khám phá thế giới đại tu Terralith, Dungeons & Taverns, Towns & Towers; chặt nguyên cây nhanh với Timber & Fast Leaf Decay.",
+          "Theo dõi thanh ActionBar <code>☀ °C | 💧 20/20</code>: uống Chai Nước / Sữa / Mật Ong hồi +8 nước; ăn Dưa/Táo/Quả mọng hồi +2 nước.",
+          "Tìm hoặc craft <strong>Lodestone</strong> → <code>Shift + Chuột phải</code> lưu Waystone (tối đa 16 điểm, hồi chiêu 45s) và dùng <code>/trip grave</code> lấy đồ khi chết.",
+          "Ưu tiên ăn đa dạng <strong>40 món ăn SOL</strong> (24 món Vanilla + 16 loài Cá): cứ 4 món mới tăng vĩnh viễn <strong>+1 Tim</strong> (tối đa +10 Tim = 40 HP)!",
+          "Nâng cấp Cần Câu Sắt → Kim Cương → <strong>Cần Hải Thần Neptunium</strong> (+4 Luck, 65% cá đặc sản).",
+        ],
+      },
+      {
+        num: "Giai Đoạn 2",
+        title: "Early-Mid — Săn Mini-Boss, Nhặt Cổ Vật & Mặc 6 Ô Curios",
+        badge: "Chương III.1–III.2",
+        points: [
+          "Ưu tiên săn <strong>Mimic (220 HP)</strong> trong Hầm ngục/Đền rừng: rơi <strong>100% Cổ Vật ngẫu nhiên</strong> + Mắt Rừng Rậm + Đoản Kiếm Răng Vàng đánh siêu nhanh & hồi máu!",
+          "Tiếp tục hạ <strong>Royal Guard (320 HP)</strong> lấy Đại Khiên Tyr, <strong>Fair Challenger (360 HP)</strong> và <strong>Tam Tỷ Phù Thủy</strong>.",
+          "Mở <code>/trip curios</code> lắp đầy 6 ô phụ kiện (Head / Necklace / Ring / Belt / Hands / Boots) để cộng giáp, máu, sát thương & tốc chạy.",
+          "Rèn Thần Binh Tier 1–2 đầu tiên tại <strong>Bàn Tế Rèn</strong> (<code>/trigger tm_dialog</code>).",
+        ],
+      },
+      {
+        num: "Giai Đoạn 3",
+        title: "Mid Game — Nether Incendium, Cá Lửa & Boss Tier 2–3",
+        badge: "Chương II.2–III.3",
+        points: [
+          "Nether nóng mặc định <code>48°C</code> (gây Yếu nếu thiếu Kháng Lửa) → Chế <strong>Cần Câu Dung Nham</strong> thả thẳng xuống hồ Lava câu 6 loài Cá Lửa!",
+          "Tích trữ Cá Lửa làm thuốc buff di động: <strong>Blazefish</strong> (Kháng Lửa 45s), <strong>Obsidianfish</strong> (Kháng Sát Thương 30s), <strong>Magmacubefish</strong> (Sức Mạnh 30s), <strong>Soulsucker</strong> (Tốc Độ II 30s).",
+          "Chinh phục Raid Boss & Dungeon Boss: Mega Knight, Redstone Golem, Grimgar, The Immortal, Blighted Marrow, Morbex, Magnetron, Farseer, Blazing Devil, <strong>Shogun (1.150 HP)</strong> & triệu hồi <strong>Warped Mosco (1.450 HP)</strong>.",
+          "Lên đời bộ <strong>Thần Binh Tier 3</strong> nền Netherite (Muramasa Xuyên Giáp, Huyết Kiếm Hấp Huyết, Mjolnir Giáng Sét...).",
+        ],
+      },
+      {
+        num: "Giai Đoạn 4",
+        title: "Late Game — Sưu Tầm 12/16 Mắt Ender 3D & Mở Cổng Stellarity",
+        badge: "Chương IV & V.1",
+        points: [
+          "Gom <strong>bất kỳ 12 trong 16 Mắt Ender 3D khác nhau</strong> (chế Mắt Kỳ Dị 100%, Enchant lấy Mắt Cổ Ngữ, Trade lấy Mắt Tham Lam, mở rương công trình & hạ Boss).",
+          "Đủ <strong>6/16 Mắt</strong> hệ thống tự tặng <strong>Bản Đồ Stronghold</strong>.",
+          "Chuột phải lắp từng viên Mắt 3D lên 12 khung cổng → kích hoạt <strong>nghi thức 170-tick của Stellarity 6.0.1</strong> biến đúng 12 Mắt 3D của bạn bay xoay quanh cổng vĩnh viễn!",
+          "Tiến vào The End đại tu (<strong>28 quần xã Stellarity × Nullscape</strong>) & câu Cá Hư Không Stellarity nguyên bản.",
+        ],
+      },
+      {
+        num: "Giai Đoạn 5",
+        title: "End Game — Lập Party Săn 5 World Boss Tier 4–5 Tối Thượng",
+        badge: "Chương V.2–V.4",
+        points: [
+          "Lập tổ đội 2–10 người: Boss tự scale công bằng (<strong>+60% HP/người</strong> cho World Boss, DMG trần <strong>+48%</strong>). Gây <code>>= 10%</code> sát thương để lên BXH DPS & nhận thưởng.",
+          "Thứ tự chinh phục Trùm Cuối: <strong>The Forsaken</strong> (1.350 HP) → <strong>Hullbreaker</strong> (2.200 HP) → <strong>Tremorzilla</strong> (2.500 HP) → <strong>Void Worm</strong> (2.600 HP) → <strong>Luxtructosaurus</strong> (3.200 HP — Tier 5).",
+          "Rèn bộ Thần Binh Tier 4–5 tối thượng (Đại Kiếm Nhật Thực Sunbreak, Lưỡi Kiếm Vết Nứt Hư Vô, Lưỡi Hái Sóng Âm...) & hoàn thành <strong>20/20 Mốc Nhiệm Vụ</strong>!",
+        ],
+      },
+    ];
+
+    return `
+      ${breadcrumbs("Lộ Trình Tân Thủ A–Z")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>🧭 Lộ Trình Người Chơi Từ Phút Đầu Đến Trùm Cuối</h1>
+          <p class="wiki-subtitle">Hướng dẫn 5 giai đoạn dành cho người chơi bình thường trên Minecraft Vanilla 26.3.</p>
         </div>
       </div>
-      ${footerHtml()}`;
+
+      <div class="wiki-article-layout">
+        <div>
+          ${stages
+            .map(
+              (st) => `
+            <div class="card" style="margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+                <h3>${esc(st.num)}: ${esc(st.title)}</h3>
+                <span class="badge gold">${esc(st.badge)}</span>
+              </div>
+              <ul class="clean">
+                ${st.points.map((pt) => `<li>${pt}</li>`).join("")}
+              </ul>
+            </div>`
+            )
+            .join("")}
+
+          <h2 class="wiki-h2">⌨️ Bảng Lệnh Thiết Yếu Trong Game</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Lệnh / Phím</th><th>Đối tượng</th><th>Chức năng</th></tr></thead>
+              <tbody>
+                ${DATA.commands
+                  .map(
+                    (c) => `
+                  <tr>
+                    <td><code>${esc(c.cmd)}</code></td>
+                    <td><span class="badge ${c.role === "Admin" ? "crimson" : "emerald"}">${esc(c.role)}</span></td>
+                    <td style="color:var(--text-muted)">${esc(c.desc)}</td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="wiki-infobox">
+          <div class="infobox-banner">Tóm Tắt Sinh Tồn 26.3</div>
+          <div class="infobox-emblem">
+            <img src="assets/weapons/lux_sunbreak_greatsword.png" width="76" height="76" alt="Trip Monogatari" style="object-fit:contain" />
+            <span class="badge gold">Paper 26.3 • Vanilla Client</span>
+          </div>
+          <table class="infobox-table">
+            <tr><th>Máu Tối Đa</th><td>10 Tim gốc + <strong>10 Tim SOL</strong> + tối đa <strong>6 Tim Curios</strong> = <strong>26 Tim (52 HP)</strong></td></tr>
+            <tr><th>Độ Khát</th><td><code>20/20</code> · Hao mỗi 45s (×2 khi &ge;38°C). Nước/Sữa/Mật +8 · Dưa/Táo +2</td></tr>
+            <tr><th>Nhiệt Độ</th><td>Nether <code>48°C</code> (cần Kháng Lửa) · Tuyết &le;<code>-8°C</code> đóng băng</td></tr>
+            <tr><th>Bia Mộ</th><td>Tồn tại <strong>120 phút</strong> · Giữ 100% đồ &amp; 75% EXP (<code>/trip grave</code>)</td></tr>
+            <tr><th>Waystone</th><td>Tối đa <strong>16 điểm</strong> · Hồi chiêu <strong>45 giây</strong> (Lodestone)</td></tr>
+            <tr><th>Mở Cổng End</th><td>Cần bất kỳ <strong>12/16 Mắt Ender 3D</strong> khác nhau</td></tr>
+          </table>
+        </aside>
+      </div>
+
+      ${renderNavboxAndFooter()}`;
+  }
+
+  // ==================== PAGE 3: 20 BOSSES (INDIVIDUAL 3D RENDERS + SCALING CALCULATOR) ====================
+  function scaleBossStats(boss, players) {
+    const n = Math.max(1, Math.min(10, players));
+    const kHp = boss.tierKey === "WORLD_BOSS" ? 0.6 : boss.tierKey === "MINI_BOSS" ? 0.3 : 0.45;
+    const kDmg = boss.tierKey === "MINI_BOSS" ? 0.06 : 0.08;
+    const extraDmg = Math.min(n - 1, 6);
+    const hp = Math.round(boss.hp * (1 + kHp * (n - 1)));
+    const dmg = +(boss.dmg * (1 + kDmg * extraDmg)).toFixed(1);
+    const dmgMult = Math.round((1 + kDmg * extraDmg) * 100);
+    const minShare = Math.round(hp * 0.1);
+    return { hp, dmg, dmgMult, minShare };
   }
 
   function renderBosses() {
-    const selectedBoss = DATA.bosses.find((b) => b.id === state.calcBossId) || DATA.bosses[0];
-    const n = state.calcPlayers;
-    const kHp = selectedBoss.tierKey === "WORLD_BOSS" ? 0.6 : selectedBoss.tierKey === "MINI_BOSS" ? 0.3 : 0.45;
-    const kDmg = selectedBoss.tierKey === "MINI_BOSS" ? 0.06 : 0.08;
-    const scaledHp = Math.round(selectedBoss.hp * (1 + kHp * (Math.min(n, 10) - 1)));
-    const scaledDmg = (selectedBoss.dmg * (1 + kDmg * Math.min(n - 1, 6))).toFixed(1);
-    const minLootDmg = Math.round(scaledHp * 0.1);
-
+    const q = state.bossQuery.trim().toLowerCase();
     const filtered = DATA.bosses.filter((b) => {
       if (state.bossTier !== "ALL" && b.tierKey !== state.bossTier) return false;
-      if (state.bossQuery) {
-        const q = state.bossQuery.toLowerCase();
-        return `${b.title} ${b.mmId} ${b.tier} ${b.spawnNote} ${b.trophyName}`.toLowerCase().includes(q);
-      }
+      if (q && !(b.title.toLowerCase().includes(q) || b.mmId.toLowerCase().includes(q) || b.spawnNote.toLowerCase().includes(q))) return false;
       return true;
     });
+    const calcBoss = DATA.bosses.find((b) => b.id === state.calcBossId) || DATA.bosses[0];
+    const scaled = scaleBossStats(calcBoss, state.calcPlayers);
 
     return `
-      <div class="wiki-breadcrumbs"><a href="#portal" data-nav="portal">Trang Chính</a> › 20 Boss 3D</div>
-      <h1>🐉 20 Boss 3D (BetterModel 3.8 + MythicMobs 5.14)</h1>
-      <p style="color:var(--text-muted)">Toàn bộ 20 model <code>.bbmodel</code> đã được kiểm định 0 lỗi, tích hợp <strong>Telegraph báo chiêu</strong>, <strong>3 Phase theo % HP</strong>, <strong>BossBar</strong>, và <strong>Dynamic Scaling + Instanced Loot</strong> qua <code>TripMonogatariCore</code>. Nhấn vào từng Boss để xem chi tiết chiêu thức &amp; công thức triệu hồi!</p>
-
-      <div class="calc-box">
-        <strong style="color:var(--gold-bright)">🧮 Máy Tính Scaling Tổ Đội (Công Thức Thực Tế Từ BossScalingCalculator)</strong>
-        <div class="calc-controls">
-          <label>Chọn Boss:
-            <select id="calcBossSelect">
-              ${DATA.bosses.map((b) => `<option value="${esc(b.id)}" ${b.id === selectedBoss.id ? "selected" : ""}>#${b.index} ${esc(b.title)} (${esc(b.tierKey)})</option>`).join("")}
-            </select>
-          </label>
-          <label>Số người chơi (N = <strong id="calcNVal" style="color:var(--accent-bright)">${n}</strong>):
-            <input type="range" id="calcNSlider" min="1" max="10" value="${n}" />
-          </label>
-        </div>
-        <div class="calc-results">
-          <div class="calc-pill"><small>Máu Tối Đa Sau Scale</small><strong>${fmt(scaledHp)} HP</strong></div>
-          <div class="calc-pill"><small>Sát Thương Cơ Sở</small><strong>${scaledDmg} DMG</strong></div>
-          <div class="calc-pill"><small>Giáp / Kháng Đẩy Lùi</small><strong>${selectedBoss.armor} Armor · ${Math.round(selectedBoss.kbRes * 100)}% KB</strong></div>
-          <div class="calc-pill"><small>Ngưỡng 10% Nhận Instanced Loot</small><strong>≥ ${fmt(minLootDmg)} DMG</strong></div>
+      ${breadcrumbs("20 Boss 3D & Party Scaling")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>🐉 20 Boss 3D BetterModel &amp; Máy Tính Party Scaling</h1>
+          <p class="wiki-subtitle">Ảnh render 3D riêng cho từng Boss — bấm vào bất kỳ Boss nào để xem Infobox đầy đủ, 3 Phase, kỹ năng chi tiết &amp; công thức triệu hồi 3×3.</p>
         </div>
       </div>
+
+      <section class="calc-panel">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <img src="${esc(calcBoss.icon)}" width="56" height="56" alt="${esc(calcBoss.title)}" style="object-fit:contain;background:var(--surface-slot);border:1px solid var(--border-gold);border-radius:4px;padding:3px" />
+          <div style="flex:1;min-width:200px">
+            <h3 style="margin:0;color:var(--gold-bright)">⚖️ Máy Tính Party Scaling (1 → 10 Người Trong 48 Block)</h3>
+            <div class="sub-id">Tự động bảo toàn % máu hiện tại khi có thêm người vào trận · Trần sát thương tối đa +48%</div>
+          </div>
+          <select id="calcBossSelect" class="filter-select">
+            ${DATA.bosses.map((b) => `<option value="${esc(b.id)}" ${b.id === calcBoss.id ? "selected" : ""}>#${b.index} ${esc(b.title)} (${fmt(b.hp)} HP)</option>`).join("")}
+          </select>
+          <label style="font-size:0.84rem;display:flex;align-items:center;gap:8px;color:var(--gold-bright)">
+            <strong>Số người: <span id="calcPlayersVal">${state.calcPlayers}</span></strong>
+            <input id="calcPlayersRange" type="range" min="1" max="10" value="${state.calcPlayers}" style="accent-color:var(--gold)" />
+          </label>
+        </div>
+        <div class="calc-stats">
+          <div class="calc-stat-box"><div class="val" id="calcHpOut">${fmt(scaled.hp)}</div><div class="lbl">Máu Boss Thực Tế (HP)</div></div>
+          <div class="calc-stat-box"><div class="val" id="calcDmgOut">${scaled.dmg}</div><div class="lbl">Sát Thương Đánh Thường</div></div>
+          <div class="calc-stat-box"><div class="val" id="calcMultOut">${scaled.dmgMult}%</div><div class="lbl">Hệ Số Sát Thương</div></div>
+          <div class="calc-stat-box"><div class="val" id="calcShareOut">${fmt(scaled.minShare)}</div><div class="lbl">Ngưỡng 10% Chia Thưởng</div></div>
+        </div>
+      </section>
 
       <div class="filter-bar">
-        ${[
-          ["ALL", "Tất cả (20)"],
-          ["WORLD_BOSS", "World Boss"],
-          ["DUNGEON_BOSS", "Dungeon Boss"],
-          ["RAID_BOSS", "Raid Boss"],
-          ["MINI_BOSS", "Mini-Boss"],
-        ]
-          .map(([k, lbl]) => `<button class="pill-btn ${state.bossTier === k ? "active" : ""}" data-boss-tier="${k}" type="button">${lbl}</button>`)
-          .join("")}
-        <input class="filter-input" id="bossFilterInput" type="search" placeholder="Lọc tên Boss, nơi xuất hiện..." value="${esc(state.bossQuery)}" />
+        <input id="bossSearchInput" class="filter-input" type="search" placeholder="Tìm tên Boss, địa điểm, ID MythicMobs..." value="${esc(state.bossQuery)}" />
+        <div class="tab-pills">
+          ${[
+            ["ALL", `Tất cả (${DATA.bosses.length})`],
+            ["WORLD_BOSS", "World Boss (5)"],
+            ["RAID_BOSS", "Raid Boss (3)"],
+            ["DUNGEON_BOSS", "Dungeon Boss (6)"],
+            ["MINI_BOSS", "Mini-Boss (6)"],
+          ]
+            .map(([k, lbl]) => `<button class="tab-btn ${state.bossTier === k ? "active" : ""}" data-boss-tier="${k}" type="button">${lbl}</button>`)
+            .join("")}
+        </div>
       </div>
 
-      <div class="card-grid">
+      <div class="grid-3">
         ${filtered
           .map(
             (b) => `
-          <div class="wiki-card" data-open-boss="${esc(b.id)}">
-            <div class="badge-row">
-              <span class="badge ${tierBadgeClass(b.tierKey)}">${esc(b.tier)}</span>
-              ${b.hasPhases ? '<span class="badge">3 Phase</span>' : ""}
-              ${b.summon ? '<span class="badge ok">Triệu Hồi Altar</span>' : ""}
+          <div class="card clickable" data-boss-modal="${esc(b.id)}">
+            <div class="boss-card-stage">
+              <span class="badge ${tierBadgeClass(b.tierKey)} boss-tier-ribbon">${esc(b.tier)}</span>
+              <span class="badge gold boss-hp-ribbon">${fmt(b.hp)} HP</span>
+              <img src="${esc(b.icon)}" alt="${esc(b.title)}" loading="lazy" />
             </div>
-            <strong class="wiki-serif" style="font-size:1.18rem;color:${esc(b.trophyColor)}">#${b.index} ${esc(b.title)}</strong>
-            <div style="font-size:0.82rem;color:var(--text-muted)">
-              ❤ <strong>${fmt(b.hp)}</strong> HP · ⚔ <strong>${b.dmg}</strong> DMG · 🛡 <strong>${b.armor}</strong> Giáp
+            <h3>#${b.index} ${esc(b.title)}</h3>
+            <div class="badge-row" style="margin-bottom:7px">
+              <span class="badge">DMG: ${b.dmg}</span>
+              <span class="badge">Giáp: ${b.armor}</span>
+              <span class="badge">${b.hasPhases ? "3 Phase + Ult" : "2 Kỹ năng"}</span>
+              ${b.fireImmune ? '<span class="badge crimson">🔥 Miễn Lửa</span>' : ""}
             </div>
-            <div style="font-size:0.8rem;color:var(--text-muted)">📍 ${esc(b.spawnNote)}</div>
-            <div class="badge-row">
-              ${b.eyeDrop ? `<span class="badge world">👁 ${esc(b.eyeDrop)}</span>` : ""}
-              ${b.signatureWeapon ? `<span class="badge">⚔ ${esc(b.signatureWeapon)}</span>` : ""}
+            <div class="sub-id" style="margin-bottom:8px">📍 ${esc(b.spawnNote)}</div>
+            <div style="display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border)">
+              ${b.signatureWeaponIcon ? `<img src="${esc(b.signatureWeaponIcon)}" width="28" height="28" style="object-fit:contain" alt="" />` : ""}
+              <div style="font-size:0.78rem;min-width:0;flex:1">
+                <div style="color:var(--gold-bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.signatureWeapon || "Chiến lợi phẩm")}</div>
+                ${b.eyeDrop ? `<div style="color:var(--text-muted)">👁️ 100% ${esc(b.eyeDrop)}</div>` : `<div style="color:var(--text-dim)">Rơi 25% trực tiếp • 100% Trophy</div>`}
+              </div>
             </div>
           </div>`
           )
           .join("")}
       </div>
-      ${footerHtml()}`;
+
+      ${renderNavboxAndFooter()}`;
   }
 
-  function renderEyes() {
-    const doneCount = state.checkedEyes.size;
-    const pct = Math.min(100, Math.round((doneCount / 12) * 100));
+  // ==================== PAGE 4: 24 SIGNATURE 3D WEAPONS ====================
+  function renderWeapons() {
+    const q = state.weaponQuery.trim().toLowerCase();
+    const filtered = DATA.weapons.filter((w) => {
+      if (state.weaponTier !== "ALL" && String(w.tier) !== state.weaponTier) return false;
+      if (q && !(w.name.toLowerCase().includes(q) || w.passiveName.toLowerCase().includes(q) || w.passiveDesc.toLowerCase().includes(q) || w.bossTitle.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
     return `
-      <div class="wiki-breadcrumbs"><a href="#portal" data-nav="portal">Trang Chính</a> › 16 Mắt Ender 3D</div>
-      <h1>👁️ Hệ Thống 16 Mắt Ender 3D × Cổng Stellarity 6.0.1</h1>
-      <div class="callout purple">
-        <strong>Cơ chế End Remastered 1:1 × Stellarity:</strong> Mắt Ender thường đã bị khóa chế tạo &amp; bị <code>TripMonogatariCore</code> chặn lắp vào khung. Bạn chỉ cần sưu tầm &amp; chuột phải lắp <strong>bất kỳ 12 Mắt khác nhau</strong> (trong tổng 16 Mắt) vào 12 khung Stronghold để kích hoạt hoạt ảnh mở cổng 170 tick của Stellarity — <strong>đúng 12 Khối Cầu Mắt 3D bạn chọn</strong> sẽ bay xoay vĩnh viễn quanh Cổng The End!
+      ${breadcrumbs("24 Thần Binh Boss 3D")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>⚔️ 24 Thần Binh Boss 3D &amp; 24 Kỹ Năng Cốt Truyện Độc Bản</h1>
+          <p class="wiki-subtitle">Chuẩn thiết kế Stellarity 6.0.1: mỗi món có ảnh 3D riêng, Bất Hoại (<code>Unbreakable</code>), 24 kỹ năng Zero-Tick không trùng lặp (Combo AoE, Hành Quyết, Bắn Tên Mưa Sao, Phản Đòn Khiên) &amp; câu thoại cốt truyện!</p>
+        </div>
       </div>
 
-      <div class="calc-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <strong>📋 Checklist Cá Nhân (Nhấn vào từng Mắt để đánh dấu đã tìm thấy — tự lưu trên trình duyệt)</strong>
-          <button class="pill-btn" id="resetEyesBtn" type="button">Đặt lại Checklist</button>
-        </div>
-        <div style="margin-top:6px;font-size:0.88rem">
-          Đã thu thập: <strong style="color:var(--gold-bright)">${doneCount} / 16 Mắt</strong> —
-          ${doneCount >= 12 ? '<span style="color:var(--accent-bright);font-weight:700">✦ ĐỦ 12 MẮT KHAI MỞ CỔNG THE END!</span>' : doneCount >= 6 ? '<span style="color:var(--sky)">🗺 Đã mở khóa Bản Đồ Dẫn Đường Stronghold (≥ 6 Mắt)!</span>' : `<span style="color:var(--text-muted)">Cần thêm ${12 - doneCount} Mắt nữa để mở cổng.</span>`}
-        </div>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="callout">
+        <h4>⚒️ Cách Rèn Chắc Chắn 100% Tại Bàn Tế Rèn Vũ Khí Boss 3D</h4>
+        <p style="margin:0;font-size:0.85rem;color:var(--text-muted)">Ngoài tỉ lệ rơi thẳng <strong>25%</strong> khi hạ Boss: cầm Vũ Khí/Khiên nền (<strong>Kim Cương</strong> cho Tier 1–2, <strong>Netherite</strong> cho Tier 3–5, <strong>Khiên</strong> cho Royal Guard) ở <strong>Tay Chính</strong> + <strong>Chiến Lợi Phẩm Boss</strong> ở <strong>Tay Phụ</strong> → gõ <code>/trigger tm_dialog</code> → chọn <strong>Bàn Tế Rèn Vũ Khí Boss 3D</strong>.</p>
       </div>
 
-      <div class="card-grid">
-        ${DATA.eyes
-          .map((e) => {
-            const checked = state.checkedEyes.has(e.id);
+      <div class="filter-bar">
+        <input id="weaponSearchInput" class="filter-input" type="search" placeholder="Tìm tên vũ khí, kỹ năng (Xuyên Giáp, Hành Quyết, Khiên, Sét...), tên Boss..." value="${esc(state.weaponQuery)}" />
+        <div class="tab-pills">
+          ${[
+            ["ALL", `Tất cả (${DATA.weapons.length})`],
+            ["5", "Tier 5 (1)"],
+            ["4", "Tier 4 (6)"],
+            ["3", "Tier 3 (9)"],
+            ["2", "Tier 2 (7)"],
+            ["1", "Tier 1 (1)"],
+          ]
+            .map(([k, lbl]) => `<button class="tab-btn ${state.weaponTier === k ? "active" : ""}" data-weapon-tier="${k}" type="button">${lbl}</button>`)
+            .join("")}
+        </div>
+      </div>
+
+      <div class="grid-2">
+        ${filtered
+          .map((w) => {
+            const statLine =
+              w.dmg !== null
+                ? `<span class="badge gold">${w.dmg} DMG</span><span class="badge">${w.atkPerSec}/s</span>`
+                : `<span class="badge steel">${w.shieldArmor ? `+${w.shieldArmor} Giáp` : "Cung 3D Tầm Xa"}</span>${w.shieldHp ? `<span class="badge crimson">+${w.shieldHp / 2} Tim</span>` : ""}${w.shieldKb ? `<span class="badge">+${Math.round(w.shieldKb * 100)}% Kháng KB</span>` : ""}`;
             return `
-            <div class="wiki-card ${checked ? "checked" : ""}" data-toggle-eye="${esc(e.id)}">
-              <div class="card-head">
-                <div class="item-slot"><img class="px-icon" src="${esc(e.icon)}" alt="${esc(e.name)}" /></div>
-                <div style="flex:1">
-                  <strong style="color:${esc(e.color)}">#${e.index} ${esc(e.name)}</strong>
-                  <div style="font-size:0.77rem;color:var(--text-muted)">${esc(e.en)} • Tỉ lệ: ${e.chance}%</div>
+            <div class="card clickable" data-weapon-modal="${esc(w.id)}">
+              <div class="card-title-row">
+                ${itemSlot(w.icon, w.name, "xl")}
+                <div style="min-width:0;flex:1">
+                  <h3 style="color:${esc(w.color)}">${esc(w.name)}</h3>
+                  <div class="badge-row">
+                    <span class="badge ${weaponTierClass(w.tier)}">Tier ${w.tier}</span>
+                    ${statLine}
+                    <span class="badge burgundy">${esc(w.triggerLabel)}</span>
+                  </div>
+                  <div class="sub-id" style="margin-top:4px">Boss nguồn: <strong>${esc(w.bossTitle)}</strong></div>
                 </div>
-                <span class="badge ${checked ? "ok" : ""}">${checked ? "✔ Đã có" : "☐ Chưa"}</span>
               </div>
-              <div style="font-size:0.82rem;color:var(--text-muted)">📍 ${esc(e.hint)}</div>
+              <div class="lore-box">
+                <strong style="color:${esc(w.passiveColor)}">✦ ${esc(w.passiveName)}:</strong> ${esc(w.passiveDesc)}
+              </div>
+              <div class="weapon-flavor">${esc(w.flavor)}</div>
             </div>`;
           })
           .join("")}
       </div>
-      ${footerHtml()}`;
+
+      ${renderNavboxAndFooter()}`;
   }
 
-  function renderWeapons() {
-    const filtered = DATA.weapons.filter((w) => {
-      if (state.weaponTier !== "ALL" && String(w.tier) !== state.weaponTier) return false;
-      if (state.weaponQuery) {
-        const q = state.weaponQuery.toLowerCase();
-        return `${w.name} ${w.id} ${w.passiveName} ${w.lore} ${w.bossId || ""}`.toLowerCase().includes(q);
-      }
-      return true;
+  // ==================== PAGE 5: 16 ARTIFACTS & 6-SLOT CURIOS ====================
+  function renderArtifacts() {
+    const filtered = DATA.artifacts.filter((a) => state.artifactSlot === "ALL" || a.slot === state.artifactSlot);
+    return `
+      ${breadcrumbs("16 Cổ Vật & 6 Ô Curios")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>💍 16 Cổ Vật &amp; Hệ Thống 6 Ô Phụ Kiện (<code>/trip curios</code>)</h1>
+          <p class="wiki-subtitle">6 Mũ Cổ Vật 3D (hiển thị trực tiếp trên đầu!) &amp; 10 Phụ Kiện Curios lưu SQLite chống dupe. Hạ Mini-Boss <strong>Mimic (220 HP)</strong> rơi <strong>100% 1 Cổ Vật ngẫu nhiên</strong>!</p>
+        </div>
+      </div>
+
+      <div class="wiki-article-layout">
+        <div>
+          <div class="filter-bar">
+            <div class="tab-pills">
+              ${[
+                ["ALL", `Tất cả (${DATA.artifacts.length})`],
+                ["head", "Mũ 3D (6)"],
+                ["necklace", "Dây Chuyền (3)"],
+                ["ring", "Nhẫn (2)"],
+                ["belt", "Thắt Lưng (1)"],
+                ["hands", "Găng Tay (2)"],
+                ["boots", "Giày (2)"],
+              ]
+                .map(([k, lbl]) => `<button class="tab-btn ${state.artifactSlot === k ? "active" : ""}" data-art-slot="${k}" type="button">${lbl}</button>`)
+                .join("")}
+            </div>
+          </div>
+
+          <div class="grid-2">
+            ${filtered
+              .map(
+                (a) => `
+              <div class="card">
+                <div class="card-title-row">
+                  ${itemSlot(a.icon, a.name, "lg", !a.is3dHat)}
+                  <div style="min-width:0;flex:1">
+                    <h3 style="color:${esc(a.color)}">${esc(a.name)}</h3>
+                    <div class="badge-row">
+                      <span class="badge gold">Ô ${esc(a.slot.toUpperCase())}</span>
+                      <span class="badge ${a.is3dHat ? "burgundy" : "steel"}">${a.is3dHat ? "Model Mũ 3D" : "Phụ kiện Curios"}</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="font-size:0.84rem;color:var(--text-muted)">${esc(a.desc)}</div>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <aside class="wiki-infobox">
+          <div class="infobox-banner">Trần Chỉ Số 6 Ô Curios</div>
+          <div class="infobox-emblem">
+            <img src="assets/bosses/mimic.png" width="84" height="84" alt="Mimic" style="object-fit:contain" />
+            <div class="sub-id">Hạ <strong>Mimic</strong> → 100% Cổ Vật!</div>
+          </div>
+          <table class="infobox-table">
+            <tr><th>Máu tối đa</th><td>Tối đa <strong>+12 HP (+6 Tim)</strong></td></tr>
+            <tr><th>Sát thương</th><td>Tối đa <strong>+5.0 DMG</strong></td></tr>
+            <tr><th>Giáp cộng thêm</th><td>Tối đa <strong>+8.0 Giáp</strong></td></tr>
+            <tr><th>Tốc chạy</th><td>Tối đa <strong>+30%</strong></td></tr>
+            <tr><th>May Mắn (Luck)</th><td>Tối đa <strong>+6.0 Luck</strong></td></tr>
+            <tr><th>Lệnh mở GUI</th><td><code>/trip curios</code></td></tr>
+          </table>
+        </aside>
+      </div>
+
+      ${renderNavboxAndFooter()}`;
+  }
+
+  // ==================== PAGE 6: 16 ENDER EYES + CHECKLIST ====================
+  function renderEyes() {
+    const count = state.checkedEyes.size;
+    const pct = Math.min(100, Math.round((count / 12) * 100));
+    return `
+      ${breadcrumbs("16 Mắt Ender 3D")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>👁️ 16 Mắt Ender 3D × Nghi Thức Cổng Stellarity 6.0.1</h1>
+          <p class="wiki-subtitle">Chuẩn <strong>End Remastered 1:1</strong>: chỉ cần sưu tầm và lắp <strong>bất kỳ 12/16 Mắt khác nhau</strong> vào 12 khung cổng Stronghold để mở The End (Mắt Ender thường bị khóa).</p>
+        </div>
+      </div>
+
+      <div class="eye-progress-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div>
+            <strong style="color:var(--gold-bright)">Tiến độ sưu tầm của bạn: ${count} / 12 Mắt cần mở cổng</strong>
+            <span class="sub-id" style="margin-left:8px">${count >= 12 ? "✅ Đã đủ 12 Mắt — sẵn sàng kích hoạt Nghi thức 170-tick Stellarity!" : count >= 6 ? "🗺️ Đã qua mốc 6/16 — đã nhận Bản Đồ Stronghold!" : "(Bấm vào từng thẻ Mắt để đánh dấu đã tìm thấy)"}</span>
+          </div>
+          <button class="pill-btn" id="resetEyesBtn" type="button">Đặt lại Checklist</button>
+        </div>
+        <div class="eye-progress-track"><div class="eye-progress-fill" style="width:${pct}%"></div></div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:18px">
+        ${DATA.eyes
+          .map((e) => {
+            const checked = state.checkedEyes.has(e.id);
+            return `
+            <div class="card clickable ${checked ? "eye-checked" : ""}" data-eye-toggle="${esc(e.id)}">
+              <div class="card-title-row">
+                ${itemSlot(e.icon, e.name, "", true)}
+                <div style="min-width:0;flex:1">
+                  <h3 style="color:${esc(e.color)}">${checked ? "✓ " : ""}${esc(e.name)}</h3>
+                  <div class="badge-row">
+                    <span class="badge gold">${esc(e.rate)}</span>
+                    <span class="badge">${esc(e.en)}</span>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted)">${esc(e.source)}</div>
+            </div>`;
+          })
+          .join("")}
+      </div>
+
+      <h2 class="wiki-h2">⚒️ Công Thức Chế Tạo Mắt Kỳ Dị (Exotic Eye — 100%)</h2>
+      ${renderCraftingGui(DATA.exoticRecipe.grid, DATA.exoticRecipe.icon, DATA.exoticRecipe.name, DATA.exoticRecipe.note)}
+
+      ${renderNavboxAndFooter()}`;
+  }
+
+  // ==================== PAGE 7: SOL FOODS & 16 FISH + 4 RODS ====================
+  function renderFishing() {
+    const filteredFish = DATA.fish.filter((f) => {
+      if (state.fishZone === "ALL") return true;
+      if (state.fishZone === "NETHER") return f.zone === "nether_lava";
+      return f.zone !== "nether_lava";
     });
 
     return `
-      <div class="wiki-breadcrumbs"><a href="#portal" data-nav="portal">Trang Chính</a> › 24 Vũ Khí Boss 3D</div>
-      <h1>⚔️ 24 Vũ Khí, Khiên & Đinh Ba 3D Huyền Thoại</h1>
-      <div class="callout gold">
-        <strong>⚒ Bàn Tế Rèn Vũ Khí Boss 3D:</strong> Ngoài tỉ lệ <strong>25% rơi trực tiếp</strong> khi hạ Boss, bạn luôn có thể cầm Vũ khí/Khiên nền (<em>Kim Cương cho Tier 1–2, Netherite cho Tier 3–5</em>) ở <strong>Tay Chính</strong> + <strong>Chiến Lợi Phẩm Boss</strong> ở <strong>Tay Phụ</strong> → gõ <code>/trigger tm_dialog</code> → chọn <strong>Bàn Tế Rèn Vũ Khí</strong>! Toàn bộ 12 nội tại chạy <strong>Zero-Tick</strong> (0 lag TPS).
+      ${breadcrumbs("Ẩm Thực SOL & Câu Cá")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>🎣 Ẩm Thực SOL (+10 Tim) &amp; Câu Cá 2 Chiều (Overworld × Nether Lava)</h1>
+          <p class="wiki-subtitle">Ăn đa dạng <strong>40 món</strong> (24 món Vanilla + 16 loài Cá đặc sản) tăng vĩnh viễn <strong>+10 Tim</strong>! Tương thích 100% <code>Crop &amp; Kettle v1.4</code> và giữ nguyên <strong>Câu Cá Hư Không của Stellarity</strong> tại The End.</p>
+        </div>
       </div>
 
-      <div class="filter-bar">
-        ${[["ALL", "Tất cả (24)"], ["1", "Tier 1"], ["2", "Tier 2"], ["3", "Tier 3"], ["4", "Tier 4"], ["5", "Tier 5"]]
-          .map(([k, lbl]) => `<button class="pill-btn ${state.weaponTier === k ? "active" : ""}" data-weapon-tier="${k}" type="button">${lbl}</button>`)
-          .join("")}
-        <input class="filter-input" id="weaponFilterInput" type="search" placeholder="Tìm tên vũ khí, nội tại..." value="${esc(state.weaponQuery)}" />
-      </div>
-
-      <div class="wiki-table-wrap">
-        <table class="wiki-table">
-          <thead><tr><th>Tên Vũ Khí 3D</th><th>Tier</th><th>Chỉ Số</th><th>Nội Tại Zero-Tick</th><th>Boss Nguồn</th></tr></thead>
-          <tbody>
-            ${filtered
-              .map(
-                (w) => `
-              <tr style="cursor:pointer" data-open-weapon="${esc(w.id)}">
-                <td><strong style="color:${esc(w.color)}">${esc(w.name)}</strong><br/><code style="font-size:0.74em">${esc(w.id)}</code></td>
-                <td><span class="badge ${w.tier >= 4 ? "world" : w.tier === 3 ? "dungeon" : "mini"}">Tier ${w.tier}</span></td>
-                <td>${w.dmg != null ? `⚔ <strong>${w.dmg}</strong> DMG<br/><span style="color:var(--text-muted);font-size:0.78rem">SPD ${w.spd}</span>` : w.shieldArmor ? `🛡 +${w.shieldArmor} Armor` : "🏹 Tầm xa"}</td>
-                <td><strong style="color:${esc(w.passiveColor)}">${esc(w.passiveName)}</strong><br/><span style="color:var(--text-muted);font-size:0.78rem">${esc(w.passiveDesc)}</span></td>
-                <td>${w.bossId ? `<code>${esc(w.bossId)}</code>` : "Kho báu / Hiếm"}</td>
-              </tr>`
-              )
-              .join("")}
-          </tbody>
-        </table>
-      </div>
-      ${footerHtml()}`;
-  }
-
-  function renderArtifacts() {
-    const slots = ["ALL", "head", "necklace", "ring", "belt", "hands", "boots"];
-    const filtered = DATA.artifacts.filter((a) => state.artifactSlot === "ALL" || a.slot === state.artifactSlot);
-
-    return `
-      <div class="wiki-breadcrumbs"><a href="#portal" data-nav="portal">Trang Chính</a> › 16 Cổ Vật & Curios</div>
-      <h1>💎 16 Cổ Vật, Mũ RPG 3D & Khoang Phụ Kiện (<code>/trip curios</code>)</h1>
-      <div class="callout">
-        <strong>Chống phá cân bằng &amp; Chống Dupe:</strong> 6 Mũ RPG 3D đội trực tiếp trên đầu; 10 Phụ kiện dùng được ở <strong>Tay Phụ</strong> hoặc cắm vào <strong>GUI 6 Ô <code>/trip curios</code></strong> (lưu SQLite bất đồng bộ). Tổng chỉ số cộng dồn từ Curios được áp trần an toàn: <code>+12 HP</code>, <code>+5 DMG</code>, <code>+8 Armor</code>, <code>+30% Speed</code>, <code>+6 Luck</code>. Nguồn rơi: <strong>100% từ Mini-Boss Mimic</strong> &amp; 18% trong rương kho báu hầm ngục!
-      </div>
-
-      <div class="filter-bar">
-        ${slots.map((s) => `<button class="pill-btn ${state.artifactSlot === s ? "active" : ""}" data-art-slot="${s}" type="button">${s === "ALL" ? "Tất cả (16)" : s.toUpperCase()}</button>`).join("")}
-      </div>
-
-      <div class="card-grid">
-        ${filtered
-          .map(
-            (a) => `
-          <div class="wiki-card" style="cursor:default">
-            <div class="badge-row">
-              <span class="badge mini">${esc(a.slot.toUpperCase())}</span>
-              ${a.is3dHat ? '<span class="badge ok">Model Mũ 3D</span>' : '<span class="badge">Curios / Offhand</span>'}
-            </div>
-            <strong style="color:${esc(a.color)};font-size:1.02rem">${esc(a.name)}</strong>
-            <div style="font-size:0.83rem;color:var(--text-muted)">${esc(a.desc)}</div>
-            <code style="align-self:flex-start;font-size:0.74rem">trip_monogatari:item/artifact/${esc(a.id)}</code>
-          </div>`
-          )
-          .join("")}
-      </div>
-      ${footerHtml()}`;
-  }
-
-  function renderFishing() {
-    const zones = [
-      ["ALL", "Tất cả (16 Cá)"],
-      ["freshwater", "Sông / Rừng"],
-      ["jungle", "Rừng Rậm / Đầm Lầy"],
-      ["ocean", "Đại Dương"],
-      ["nether_lava", "🔥 Dung Nham Nether"],
-    ];
-    const filtered = DATA.fish.filter((f) => state.fishZone === "ALL" || f.zone === state.fishZone);
-
-    return `
-      <div class="wiki-breadcrumbs"><a href="#portal" data-nav="portal">Trang Chính</a> › Ẩm Thực (SOL) & Câu Cá</div>
-      <h1>🎣 Ẩm Thực Đa Dạng (SOL: Carrot) & Câu Cá 3 Chiều</h1>
-      <div class="callout">
-        <strong>Tách Sạch 3 Chiều Không Gian (0 xung đột):</strong>
-        <ul style="margin:6px 0 0 18px;padding:0">
-          <li><strong>Overworld:</strong> <code>Crop &amp; Kettle v1.4</code> (200+ món bếp) + <strong>10 loài cá <code>Aquaculture 2</code></strong> theo Biome (0 đè bảng loot vanilla).</li>
-          <li><strong>The Nether:</strong> <strong>6 loài Cá Dung Nham (<code>Nether Depths</code>)</strong> — chế tạo <code>Cần Câu Dung Nham</code> và thả phao thẳng xuống hồ Lava Nether!</li>
-          <li><strong>The End:</strong> Nhường <strong>100% nguyên bản cho <code>Stellarity 6.0.1</code> Void Fishing</strong> (12 loài cá Hư Vô).</li>
-        </ul>
-      </div>
-
-      <h2>❤️ Hệ Thống Ăn Đa Dạng — SOL: Carrot (Zero-Tick)</h2>
-      <p style="color:var(--text-muted)">Hệ thống theo dõi <strong>${DATA.meta.counts.solFoods} món ăn khác nhau</strong> (24 món Vanilla + 16 loài Cá đặc sản). Cứ mỗi <strong>4 món ăn mới</strong> chưa từng ăn sẽ tự động cộng <strong>+1 Tim (+2 HP)</strong> qua <code>attribute modifier</code> — tối đa <strong>+10 Tim (+20 HP)</strong> ở mốc 40 món!</p>
-
-      <h2>🎣 4 Cần Câu Nâng Cấp & Công Thức Chế Tạo</h2>
-      <div class="card-grid">
+      <h2 class="wiki-h2">🪝 4 Cần Câu Nâng Cấp &amp; Công Thức Chế Tạo 3×3</h2>
+      <div class="grid-2" style="margin-bottom:16px">
         ${DATA.rods
           .map(
             (r) => `
-          <div class="wiki-card" style="cursor:default">
-            <div class="card-head">
-              <div class="item-slot"><img class="px-icon" src="${esc(r.icon)}" alt="${esc(r.name)}" /></div>
+          <div class="card">
+            <div class="card-title-row">
+              ${itemSlot(r.icon, r.name, "lg", true)}
               <div>
-                <strong style="color:${esc(r.color)}">${esc(r.name)}</strong>
-                <div style="font-size:0.78rem;color:var(--text-muted)">+${r.luck} Luck · Độ bền ${r.durability}</div>
+                <h3 style="color:${esc(r.color)}">${esc(r.name)}</h3>
+                <div class="badge-row">
+                  <span class="badge gold">+${r.luck} Luck</span>
+                  <span class="badge">Độ bền: ${r.durability}</span>
+                </div>
               </div>
             </div>
-            <div style="font-size:0.82rem;color:var(--text-muted)">${esc(r.lore)}</div>
-            ${renderCraftingGrid(r.pattern, r.key, r.name, r.icon)}
+            <p style="font-size:0.83rem;color:var(--text-muted);margin:0 0 10px">${esc(r.lore)}</p>
+            ${renderCraftingGui(r.grid, r.icon, r.name)}
           </div>`
           )
           .join("")}
       </div>
 
-      <h2>🐟 Danh Mục 16 Loài Cá Đặc Sản (Art Gốc)</h2>
+      <h2 class="wiki-h2">🐟 16 Loài Cá Đặc Sản (Aquaculture 2 &amp; Nether Depths)</h2>
       <div class="filter-bar">
-        ${zones.map(([k, lbl]) => `<button class="pill-btn ${state.fishZone === k ? "active" : ""}" data-fish-zone="${k}" type="button">${lbl}</button>`).join("")}
+        <div class="tab-pills">
+          <button class="tab-btn ${state.fishZone === "ALL" ? "active" : ""}" data-fish-zone="ALL" type="button">Tất cả (16)</button>
+          <button class="tab-btn ${state.fishZone === "OVERWORLD" ? "active" : ""}" data-fish-zone="OVERWORLD" type="button">Overworld (10)</button>
+          <button class="tab-btn ${state.fishZone === "NETHER" ? "active" : ""}" data-fish-zone="NETHER" type="button">🔥 Dung Nham Nether (6)</button>
+        </div>
       </div>
-      <div class="card-grid">
-        ${filtered
+      <div class="grid-4" style="margin-bottom:18px">
+        ${filteredFish
           .map(
             (f) => `
-          <div class="wiki-card" style="cursor:default">
-            <div class="card-head">
-              <div class="item-slot"><img class="px-icon" src="${esc(f.icon)}" alt="${esc(f.name)}" /></div>
-              <div>
-                <strong style="color:${esc(f.color)}">${esc(f.name)}</strong>
-                <div style="font-size:0.77rem;color:var(--text-muted)">${esc(f.en)} • <code>${esc(f.zone)}</code></div>
+          <div class="card">
+            <div class="card-title-row">
+              ${itemSlot(f.icon, f.name, "", true)}
+              <div style="min-width:0">
+                <h3 style="color:${esc(f.color)}">${esc(f.name)}</h3>
+                <div class="sub-id">${esc(f.en)}</div>
               </div>
             </div>
-            <div style="font-size:0.82rem;color:var(--text-muted)">🍖 Hồi đói: <strong>${f.nutrition}</strong> · Bão hòa: <strong>${f.saturation}</strong> · ✨ Hiệu ứng: <strong>${esc(f.effect)}</strong></div>
+            <div class="badge-row">
+              <span class="badge ${f.zone === "nether_lava" ? "crimson" : "steel"}">${f.zone === "nether_lava" ? "🔥 Lava Nether" : "💧 Overworld"}</span>
+              <span class="badge gold">${esc(f.effect)}</span>
+            </div>
           </div>`
           )
           .join("")}
       </div>
-      ${footerHtml()}`;
-  }
 
-  function renderQuests() {
-    const chNames = {
-      1: "Chương I — Khởi Đầu & Sinh Tồn",
-      2: "Chương II — Nông Nghiệp, Ẩm Thực & Câu Cá",
-      3: "Chương III — Trang Bị 3D & Cổ Vật",
-      4: "Chương IV — 16 Mắt Ender 3D & Săn Boss",
-      5: "Chương V — Chinh Phục The End (Stellarity × Nullscape)",
-    };
-    const filtered = DATA.quests.filter((q) => state.questChapter === "ALL" || String(q.chapter) === state.questChapter);
-    return `
-      <div class="wiki-breadcrumbs"><a href="#portal" data-nav="portal">Trang Chính</a> › 5 Chương Nhiệm Vụ</div>
-      <h1>📖 Hệ Thống 5 Chương Nhiệm Vụ (20 Mốc Tiến Trình)</h1>
-      <p style="color:var(--text-muted)">Gom gọn từ 32 chương FTB Quests gốc thành 1 cây Advancement chuẩn 26.3 duy nhất (nhấn phím <kbd>L</kbd> → tab <strong>Trip Monogatari</strong> hoặc mở <code>/trigger tm_dialog</code>).</p>
-
-      <div class="filter-bar">
-        <button class="pill-btn ${state.questChapter === "ALL" ? "active" : ""}" data-q-ch="ALL" type="button">Tất cả (20)</button>
-        ${[1, 2, 3, 4, 5].map((n) => `<button class="pill-btn ${state.questChapter === String(n) ? "active" : ""}" data-q-ch="${n}" type="button">Chương ${n}</button>`).join("")}
+      <h2 class="wiki-h2">🍖 24 Món Ăn Vanilla Tính Điểm SOL: Carrot</h2>
+      <div class="card">
+        <div class="badge-row">
+          ${DATA.vanillaSolFoods.map((v) => `<span class="badge emerald">${esc(v.name)}</span>`).join("")}
+        </div>
       </div>
 
-      <div class="card-grid">
+      ${renderNavboxAndFooter()}`;
+  }
+
+  // ==================== PAGE 8: 5-CHAPTER QUESTS ====================
+  function renderQuests() {
+    const filtered = DATA.quests.filter((q) => state.questChapter === "ALL" || String(q.chapter) === state.questChapter);
+    return `
+      ${breadcrumbs("5 Chương Nhiệm Vụ")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>📜 5 Chương Nhiệm Vụ Cốt Truyện (20 Mốc — Phím <code>L</code>)</h1>
+          <p class="wiki-subtitle">Hệ thống nhiệm vụ native 26.3 dẫn dắt xuyên suốt từ Tân Thủ đến Huyền Thoại Trip Monogatari.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="tab-pills">
+          ${[
+            ["ALL", "Tất cả 5 Chương (20)"],
+            ["1", "Chương I · Sinh Tồn"],
+            ["2", "Chương II · Câu Cá"],
+            ["3", "Chương III · Boss & Vũ Khí"],
+            ["4", "Chương IV · 16 Mắt Ender"],
+            ["5", "Chương V · The End & Apex"],
+          ]
+            .map(([k, lbl]) => `<button class="tab-btn ${state.questChapter === k ? "active" : ""}" data-quest-ch="${k}" type="button">${lbl}</button>`)
+            .join("")}
+        </div>
+      </div>
+
+      <div class="grid-2">
         ${filtered
           .map(
             (q) => `
-          <div class="wiki-card" style="cursor:default">
-            <div class="badge-row">
-              <span class="badge ${q.frame === "challenge" ? "world" : q.frame === "goal" ? "dungeon" : "mini"}">${esc(chNames[q.chapter])}</span>
-              <span class="badge ok">+${q.xp} EXP</span>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px">
+              <h3 style="color:${esc(q.color)}">${esc(q.title)}</h3>
+              <span class="badge gold">+${fmt(q.xp)} XP</span>
             </div>
-            <strong style="color:${esc(q.color)};font-size:1.02rem">${esc(q.title)}</strong>
-            <div style="font-size:0.84rem;color:var(--text-muted)">${esc(q.desc)}</div>
+            <p style="margin:0 0 8px;font-size:0.84rem;color:var(--text-muted)">${esc(q.desc)}</p>
+            <div class="badge-row">
+              <span class="badge burgundy">Chương ${q.chapter}</span>
+              <span class="badge ${q.frame === "challenge" ? "crimson" : q.frame === "goal" ? "emerald" : "steel"}">${esc(q.frame.toUpperCase())}</span>
+            </div>
           </div>`
           )
           .join("")}
       </div>
-      ${footerHtml()}`;
+
+      ${renderNavboxAndFooter()}`;
   }
 
+  // ==================== PAGE 9: WORLDGEN & 26 DATAPACKS ====================
   function renderWorldgen() {
     return `
-      <div class="wiki-breadcrumbs"><a href="#portal" data-nav="portal">Trang Chính</a> › Thế Giới & 25 Datapack</div>
-      <h1>🌍 Thế Giới & 25 Bộ Datapack 26.3 Đã Kiểm Định Xung Đột</h1>
-      <div class="callout purple">
-        <strong>Bản Vá Cầu Nối Độc Quyền <code>zzz_trip_stellarity_nullscape_compat_26_3.zip</code>:</strong> Gộp sạch <strong>20 biome Stellarity + 4 biome Nullscape</strong> (<code>crystal_peaks</code>, <code>infestation</code>, <code>shadowlands</code>, <code>void_barrens</code>) + 4 biome Vanilla thành <strong>28 biome The End</strong>, hợp nhất <code>material_rule/end.json</code>, giữ nguyên đảo Rồng Ender chiều cao 384 &amp; làng <code>stellarity:village</code>!
+      ${breadcrumbs("Thế Giới & 26 Datapack 26.3")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>🌍 Thế Giới 3 Chiều Không Gian &amp; 26 Datapack MC 26.3</h1>
+          <p class="wiki-subtitle">Tất cả 24 Datapack chính chủ Modrinth 26.3 + 2 Datapack cốt lõi &amp; cầu tương thích (<code>Stellarity × Nullscape</code> = 28 biome The End, 0 xung đột).</p>
+        </div>
       </div>
 
-      <div class="wiki-table-wrap">
-        <table class="wiki-table">
-          <thead><tr><th>Datapack (Modrinth 26.3)</th><th>Nhóm</th><th>Phiên bản</th><th>Thay thế cho Mod gốc</th></tr></thead>
+      ${DATA.worldgenShowcases
+        .map(
+          (w) => `
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title-row" style="margin-bottom:12px">
+            <img class="pack-logo" src="${esc(w.logo)}" alt="${esc(w.name)}" loading="lazy" />
+            <div>
+              <h3 style="font-size:1.12rem">${esc(w.name)}</h3>
+              <div class="badge-row" style="margin-bottom:4px"><span class="badge gold">${esc(w.dim)}</span></div>
+              <div class="sub-id">${esc(w.sub)}</div>
+            </div>
+          </div>
+          ${renderGallery(w.gallery)}
+        </div>`
+        )
+        .join("")}
+
+      <h2 class="wiki-h2">📦 Danh Sách Đầy Đủ 26 Datapack Cài Đặt Trên Paper 26.3</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Datapack</th><th>Nhóm</th><th>Phiên bản</th><th>Vai trò / Thay thế</th></tr></thead>
           <tbody>
             ${DATA.datapacks
               .map(
-                (d) => `
+                (d, i) => `
               <tr>
-                <td><a href="${esc(d.source)}" target="_blank" rel="noopener"><strong>${esc(d.slug)}</strong> ↗</a></td>
-                <td><span class="badge">${esc(d.category)}</span></td>
+                <td>${i + 1}</td>
+                <td><strong>${esc(d.slug)}</strong></td>
+                <td><span class="badge steel">${esc(d.category)}</span></td>
                 <td><code>${esc(d.version)}</code></td>
-                <td style="color:var(--text-muted)">${esc(d.replaces)}</td>
+                <td style="color:var(--text-muted)">${esc(d.replaces || d.source)}</td>
               </tr>`
               )
               .join("")}
             <tr>
+              <td>25</td>
               <td><strong>zzz_trip_stellarity_nullscape_compat_26_3</strong></td>
-              <td><span class="badge world">compat_bridge</span></td>
-              <td><code>26.3</code></td>
-              <td style="color:var(--text-muted)">Cầu nối 28 biome The End (Stellarity × Nullscape) + 5 công thức Incendium</td>
+              <td><span class="badge gold">compat</span></td>
+              <td><code>1.0.0</code></td>
+              <td style="color:var(--text-muted)">Gộp sạch 28 quần xã The End giữa Stellarity 6.0.1 &amp; Nullscape (0 lỗi)</td>
             </tr>
             <tr>
+              <td>26</td>
               <td><strong>zzzz_trip_monogatari_26_3</strong></td>
-              <td><span class="badge ok">core_rpg</span></td>
-              <td><code>1.0.0</code></td>
-              <td style="color:var(--text-muted)">16 Mắt Ender 3D, 24 Vũ Khí Boss, 16 Cổ Vật, 40 món SOL, 16 Cá &amp; Lava Fishing, 5 Chương Nhiệm Vụ</td>
+              <td><span class="badge emerald">core_rpg</span></td>
+              <td><code>1.1.0</code></td>
+              <td style="color:var(--text-muted)">16 Mắt Ender 3D, 24 Thần Binh 3D (24 kỹ năng riêng), 16 Cổ Vật, 40 SOL, 16 Cá, 5 Chương Nhiệm Vụ</td>
             </tr>
           </tbody>
         </table>
       </div>
-      ${footerHtml()}`;
+
+      ${renderNavboxAndFooter()}`;
   }
 
+  // ==================== PAGE 10: INSTALL & CREDITS ====================
   function renderInstall() {
     return `
-      <div class="wiki-breadcrumbs"><a href="#portal" data-nav="portal">Trang Chính</a> › Cài Đặt Server & Credits</div>
-      <h1>🚀 Hướng Dẫn Cài Đặt Paper 26.3 (4 Bước) & Credits</h1>
-      <div class="callout gold">
-        <strong>Yêu cầu:</strong> <strong>PaperMC 26.3</strong> chạy trên <strong>Java 25 LTS</strong>. Người chơi vào bằng <strong>Minecraft Vanilla 26.3 sạch</strong> (tự động tải Unified Resource Pack <code>19.25 MB</code>).
+      ${breadcrumbs("Cài Đặt Server & Credits")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>🚀 Cài Đặt Server Paper 26.3 (4 Bước) &amp; Credits</h1>
+          <p class="wiki-subtitle">Yêu cầu <strong>PaperMC 26.3</strong> + <strong>Java 25 LTS</strong>. Người chơi chỉ cần Minecraft Vanilla 26.3 sạch (tải Unified RP <code>19.25 MB</code>).</p>
+        </div>
       </div>
-      <ol style="line-height:1.9">
-        <li><strong>Tải &amp; Đóng gói <code>dist/</code>:</strong> Chạy <code>python tools/download_modrinth_26_3.py</code>, <code>python tools/download_blades_of_majestica.py</code>, <code>python tools/build_step1_compat.py</code>, và <code>python tools/build_step8_quests_and_release.py</code>.</li>
-        <li><strong>Cài Plugins:</strong> Chép <code>MythicMobs 5.14</code>, <code>BetterModel 3.8</code>, <code>Oraxen</code>, <code>EssentialsX</code>, <code>PlaceholderAPI</code>, <code>VaultUnlocked</code>, <code>Multiverse-Core</code>, <code>Chunky</code>, <code>SkinsRestorer</code> và build <code>TripMonogatariCore</code> (JDK 25 <code>gradle build</code>) vào <code>plugins/</code>. Chép <code>dist/plugin-config/BetterModel</code> &amp; <code>MythicMobs</code> vào <code>plugins/</code>.</li>
-        <li><strong>Cài 26 Datapacks:</strong> Chép toàn bộ <code>dist/datapacks/*.zip</code> vào <code>&lt;world&gt;/datapacks/</code> trên world mới.</li>
-        <li><strong>Gắn Unified Resource Pack:</strong> Chọn <code>trip_monogatari_unified_rp_26_3.zip</code> hoặc bản <code>_noshaders.zip</code> (an toàn tuyệt đối cho Vulkan/Oraxen), sau đó khởi động server &amp; chạy <code>/bm reload</code> → <code>/mm reload</code>.</li>
-      </ol>
 
-      <h2>🙏 Nguồn Cộng Đồng & Credits</h2>
-      <ul style="color:var(--text-muted)">
-        <li><strong>Worldgen &amp; Structures (Modrinth 26.3):</strong> Stardust Labs (<code>Terralith</code>, <code>Incendium</code>, <code>Nullscape</code>), Kohara (<code>Stellarity 6.0.1</code>), NovaWostra (<code>Dungeons &amp; Taverns</code> + Overhauls), Biban_Auriu (<code>Towns &amp; Towers</code>), Hoponopono (<code>Hopo</code>), <code>Structory</code>, <code>Explorify</code>, <code>Katter's Structures</code>, <code>Tidal Towns</code>.</li>
-        <li><strong>Farming, 3D Weapons &amp; Model Engine:</strong> Creature Comforts (<code>Crop &amp; Kettle</code>), Eftann (<code>Blades of Majestica</code>), toxicity188 (<code>BetterModel 3.8</code> MIT), <code>Timber Datapack</code>.</li>
-        <li><strong>Cảm hứng &amp; Tài nguyên Modpack gốc (server cá nhân phi thương mại):</strong> Trip Monogatari Modpack (<code>End Remastered</code>, <code>Aquaculture 2</code>, <code>Nether Depths Upgrade</code>, <code>Alex's Mobs/Caves</code>, <code>Gravestone Dungeons</code>, <code>Illager Additions</code>, <code>The Undead Revamped</code>, <code>Artifacts</code>).</li>
-      </ul>
-      ${footerHtml()}`;
+      <div class="wiki-article-layout">
+        <div>
+          <div class="card" style="margin-bottom:14px">
+            <h3>4 Bước Triển Khai Máy Chủ</h3>
+            <ol style="line-height:1.85;color:var(--text-muted)">
+              <li><strong>Đóng gói <code>dist/</code>:</strong> Chạy <code>python tools/download_modrinth_26_3.py</code>, <code>python tools/download_blades_of_majestica.py</code>, <code>python tools/build_step1_compat.py</code>, và <code>python tools/build_step8_quests_and_release.py</code>.</li>
+              <li><strong>Cài Plugins:</strong> Chép <code>MythicMobs 5.14</code>, <code>BetterModel 3.8</code>, <code>Oraxen</code>, <code>EssentialsX</code>, <code>PlaceholderAPI</code>, <code>VaultUnlocked</code>, <code>Multiverse-Core</code>, <code>Chunky</code>, <code>SkinsRestorer</code> và build <code>TripMonogatariCore</code> (JDK 25 <code>gradle build</code>) vào <code>plugins/</code>. Chép <code>dist/plugin-config/BetterModel</code> &amp; <code>MythicMobs</code> vào <code>plugins/</code>.</li>
+              <li><strong>Cài 26 Datapacks:</strong> Chép toàn bộ <code>dist/datapacks/*.zip</code> vào <code>&lt;world&gt;/datapacks/</code> trên world mới.</li>
+              <li><strong>Gắn Unified Resource Pack:</strong> Chọn <code>trip_monogatari_unified_rp_26_3.zip</code> hoặc bản <code>_noshaders.zip</code> (an toàn tuyệt đối cho Vulkan/Oraxen), khởi động server &amp; chạy <code>/bm reload</code> → <code>/mm reload</code>.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>🙏 Nguồn Cộng Đồng &amp; Credits</h3>
+            <ul class="clean" style="line-height:1.75">
+              <li><strong>Worldgen &amp; Structures (Modrinth 26.3):</strong> Stardust Labs (<code>Terralith</code>, <code>Incendium</code>, <code>Nullscape</code>), Kohara (<code>Stellarity 6.0.1</code>), NovaWostra (<code>Dungeons &amp; Taverns</code> + Overhauls), Biban_Auriu (<code>Towns &amp; Towers</code>), Hoponopono (<code>Hopo</code>), <code>Structory</code>, <code>Explorify</code>, <code>Katter's Structures</code>, <code>Tidal Towns</code>.</li>
+              <li><strong>Farming, 3D Weapons &amp; Model Engine:</strong> Creature Comforts (<code>Crop &amp; Kettle</code>), Eftann (<code>Blades of Majestica</code>), toxicity188 (<code>BetterModel 3.8</code> MIT), <code>Timber Datapack</code>.</li>
+              <li><strong>Cảm hứng &amp; Tài nguyên Modpack gốc (server cá nhân phi thương mại):</strong> Trip Monogatari Modpack (<code>End Remastered</code>, <code>Aquaculture 2</code>, <code>Nether Depths Upgrade</code>, <code>Alex's Mobs/Caves</code>, <code>Gravestone Dungeons</code>, <code>Illager Additions</code>, <code>The Undead Revamped</code>, <code>Artifacts</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="wiki-infobox">
+          <div class="infobox-banner">Thông Số Hệ Thống</div>
+          <div class="infobox-emblem">
+            <img src="assets/bosses/void_worm.png" width="88" height="88" alt="Void Worm" style="object-fit:contain" />
+          </div>
+          <table class="infobox-table">
+            <tr><th>Nền tảng</th><td>PaperMC 26.3</td></tr>
+            <tr><th>Java</th><td>JDK 25 LTS</td></tr>
+            <tr><th>Client</th><td>100% Vanilla 26.3</td></tr>
+            <tr><th>Unified RP</th><td><code>19.25 MB</code> (Full / NoShader)</td></tr>
+            <tr><th>Datapacks</th><td>26 gói (0 lỗi 26.3)</td></tr>
+            <tr><th>Boss 3D</th><td>20 Boss • 84 Skills</td></tr>
+            <tr><th>Thần Binh 3D</th><td>24 món • 24 Kỹ năng riêng</td></tr>
+          </table>
+        </aside>
+      </div>
+
+      ${renderNavboxAndFooter()}`;
   }
 
-  // ==================== MODALS & LIGHTBOX ====================
+  // ==================== MODALS (BOSS & WEAPON INFOBOXES) & LIGHTBOX ====================
   const detailModal = document.getElementById("detailModal");
   const detailTitle = document.getElementById("detailTitle");
   const detailBody = document.getElementById("detailBody");
   const lightboxModal = document.getElementById("lightboxModal");
   const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxTitle = document.getElementById("lightboxTitle");
   const lightboxCaption = document.getElementById("lightboxCaption");
 
   function openBossModal(bossId) {
@@ -621,127 +1089,297 @@
     if (!b) return;
     detailTitle.textContent = `#${b.index} ${b.title} — ${b.tier}`;
     detailBody.innerHTML = `
-      <div class="badge-row" style="margin-bottom:10px">
-        <span class="badge ${tierBadgeClass(b.tierKey)}">${esc(b.tier)}</span>
-        <span class="badge">MythicMobs: <code>${esc(b.mmId)}</code></span>
-        <span class="badge">BetterModel: <code>${esc(b.modelId)}</code></span>
-        ${b.fireImmune ? '<span class="badge raid">🔥 Miễn Nhiễm Lửa/Lava</span>' : ""}
+      <div class="grid-2" style="align-items:start;margin-bottom:14px">
+        <div class="boss-card-stage" style="height:240px;margin:0;cursor:zoom-in" data-lightbox-src="${esc(b.icon)}" data-lightbox-caption="#${b.index} ${esc(b.title)} (${fmt(b.hp)} HP)">
+          <span class="badge ${tierBadgeClass(b.tierKey)} boss-tier-ribbon">${esc(b.tier)}</span>
+          <img src="${esc(b.icon)}" alt="${esc(b.title)}" />
+        </div>
+        <div class="wiki-infobox">
+          <div class="infobox-banner">Chỉ Số Chiến Đấu (1 Người)</div>
+          <table class="infobox-table">
+            <tr><th>Máu (HP)</th><td><strong>${fmt(b.hp)} HP</strong></td></tr>
+            <tr><th>Đánh thường</th><td><strong>${b.dmg} DMG</strong></td></tr>
+            <tr><th>Giáp / Tốc</th><td>${b.armor} Giáp · Tốc ${b.speed}</td></tr>
+            <tr><th>Kháng đẩy lùi</th><td>${Math.round(b.kbRes * 100)}% ${b.fireImmune ? "· 🔥 Miễn Lửa" : ""}</td></tr>
+            <tr><th>3 Phase</th><td>${b.hasPhases ? "Có (&lt;65% Phase 2 · &lt;35% Cuồng Nộ)" : "Mini-Boss (2 kỹ năng)"}</td></tr>
+            <tr><th>ID Triệu Hồi</th><td><code>${esc(b.mmId)}</code></td></tr>
+          </table>
+        </div>
       </div>
-      <img src="${esc(b.preview)}" alt="${esc(b.title)}" style="width:100%;max-height:260px;object-fit:contain;background:#0d1117;border-radius:6px;margin-bottom:12px;cursor:zoom-in" data-lightbox-src="${esc(b.preview)}" data-lightbox-caption="${esc(b.title)}" />
-      <div class="calc-results" style="margin-bottom:14px">
-        <div class="calc-pill"><small>HP Cơ Sở (Solo)</small><strong>${fmt(b.hp)} HP</strong></div>
-        <div class="calc-pill"><small>Sát Thương</small><strong>${b.dmg} DMG</strong></div>
-        <div class="calc-pill"><small>Giáp / Tốc Độ</small><strong>${b.armor} Armor · ${b.speed}</strong></div>
-        <div class="calc-pill"><small>Kháng Đẩy Lùi</small><strong>${Math.round(b.kbRes * 100)}%</strong></div>
+
+      <div class="callout">
+        <h4>📍 Nơi Gặp / Cách Triệu Hồi</h4>
+        <p style="margin:0;font-size:0.85rem;color:var(--text-muted)">${esc(b.spawnNote)}</p>
       </div>
-      <h3>⚡ Bộ Kỹ Năng (Có Telegraph Cảnh Báo)</h3>
-      <div class="wiki-table-wrap">
-        <table class="wiki-table">
-          <thead><tr><th>Kỹ năng</th><th>Loại</th><th>Sát thương</th><th>Bán kính</th><th>Hồi chiêu</th></tr></thead>
+
+      ${b.summon ? `<h4 class="wiki-h2" style="margin-top:12px">🕯️ Công Thức Chế Tạo Vật Phẩm Triệu Hồi: ${esc(b.summon.name)}</h4>${renderCraftingGui(b.summon.grid, b.icon, b.summon.name, "Cầm trên tay → <code>/trigger tm_dialog</code> để thực hiện Nghi Thức Triệu Hồi 3 giây.")}` : ""}
+
+      <h4 class="wiki-h2" style="margin-top:14px">⚔️ Bộ Kỹ Năng Chiến Đấu (Có Vòng Cảnh Báo Telegraph)</h4>
+      <div class="table-wrap" style="margin-bottom:14px">
+        <table>
+          <thead><tr><th>Kỹ năng</th><th>Loại</th><th>Sát thương</th><th>Bán kính AoE</th><th>Chu kỳ</th></tr></thead>
           <tbody>
-            ${b.skills.map((s) => `<tr><td><code>${esc(s.name)}</code></td><td>${esc(s.type)}</td><td><strong>${s.damage}</strong></td><td>${s.radius} block</td><td>${s.cooldown}s</td></tr>`).join("")}
+            ${b.skills
+              .map(
+                (s) => `
+              <tr>
+                <td><strong>${esc(s.name)}</strong></td>
+                <td><span class="badge ${s.type.includes("Tuyệt") ? "crimson" : "steel"}">${esc(s.type)}</span></td>
+                <td><strong style="color:var(--gold-bright)">${s.damage}</strong></td>
+                <td>${s.radius} block</td>
+                <td>${s.cooldown}s</td>
+              </tr>`
+              )
+              .join("")}
           </tbody>
         </table>
       </div>
-      <h3>🎁 Chiến Lợi Phẩm &amp; Drop</h3>
-      <ul style="color:var(--text-muted);margin:6px 0 12px 18px">
-        <li><strong>100% Rơi Chiến Lợi Phẩm:</strong> <span style="color:${esc(b.trophyColor)};font-weight:600">${esc(b.trophyName)}</span></li>
-        ${b.eyeDrop ? `<li><strong>100% Rơi Mắt Ender 3D:</strong> <strong>${esc(b.eyeDrop)}</strong></li>` : ""}
-        ${b.signatureWeapon ? `<li><strong>25% Rơi Trực Tiếp (hoặc Rèn Bàn Tế):</strong> <strong>${esc(b.signatureWeapon)}</strong></li>` : ""}
-      </ul>
-      ${
-        b.summon
-          ? `<h3>🕯️ Công Thức Vật Phẩm Triệu Hồi (${esc(b.summon.name)})</h3>
-             <p style="font-size:0.84rem;color:var(--text-muted);margin:4px 0 8px">Khu vực khuyến nghị: <strong>${esc(b.summon.biome_note)}</strong> • Cầm trên tay chính &amp; mở <code>/trigger tm_dialog</code> → <strong>Triệu Hồi ${esc(b.title)}</strong>.</p>
-             ${renderCraftingGrid(b.summon.recipe.pattern, b.summon.recipe.key, b.summon.name, null)}`
-          : `<div class="callout">📍 <strong>Nơi xuất hiện:</strong> ${esc(b.spawnNote)}</div>`
-      }`;
+
+      <h4 class="wiki-h2" style="margin-top:10px">🎁 Phần Thưởng Rơi Ra (DropTable)</h4>
+      <div class="grid-2">
+        <div class="card">
+          <div style="font-size:0.82rem;color:var(--text-muted)">
+            • <strong>450 EXP</strong> + <strong>100% Chiến Lợi Phẩm:</strong> <span style="color:${esc(b.trophyColor)}">${esc(b.trophyName)}</span><br/>
+            ${b.eyeDrop ? `• <strong>100% Mắt Ender 3D:</strong> ${esc(b.eyeDrop)}` : "• Dùng Trophy rèn Thần Binh 3D tại Bàn Tế Rèn"}
+          </div>
+        </div>
+        ${b.signatureWeapon
+          ? `<div class="card clickable" data-weapon-modal="${esc(b.signatureWeaponId)}">
+              <div class="card-title-row" style="margin:0">
+                ${itemSlot(b.signatureWeaponIcon, b.signatureWeapon)}
+                <div>
+                  <div style="font-size:0.74rem;color:var(--text-dim)">Thần Binh Đặc Trưng (25% rơi thẳng)</div>
+                  <strong style="color:var(--gold-bright)">${esc(b.signatureWeapon)} →</strong>
+                </div>
+              </div>
+            </div>`
+          : ""}
+      </div>`;
     detailModal.classList.add("open");
   }
 
   function openWeaponModal(weaponId) {
     const w = DATA.weapons.find((x) => x.id === weaponId);
     if (!w) return;
-    detailTitle.textContent = w.name;
+    detailTitle.textContent = `${w.name} (Tier ${w.tier})`;
     detailBody.innerHTML = `
-      <div class="badge-row" style="margin-bottom:12px">
-        <span class="badge ${w.tier >= 4 ? "world" : "dungeon"}">Tier ${w.tier}</span>
-        <span class="badge">Nền: <code>${esc(w.base)}</code></span>
-        <span class="badge">Model 3D: <code>${esc(w.model)}</code></span>
+      <div class="grid-2" style="align-items:start;margin-bottom:14px">
+        <div class="boss-card-stage" style="height:210px;margin:0;cursor:zoom-in" data-lightbox-src="${esc(w.icon)}" data-lightbox-caption="${esc(w.name)} (Tier ${w.tier})">
+          <span class="badge ${weaponTierClass(w.tier)} boss-tier-ribbon">Tier ${w.tier}</span>
+          <img src="${esc(w.icon)}" alt="${esc(w.name)}" />
+        </div>
+        <div class="wiki-infobox">
+          <div class="infobox-banner">Thông Số Thần Binh 3D</div>
+          <table class="infobox-table">
+            <tr><th>Cấp độ</th><td><strong>Tier ${w.tier}</strong> • Bất Hoại (<code>Unbreakable</code>)</td></tr>
+            <tr><th>Nền rèn</th><td><code>${esc(w.base)}</code></td></tr>
+            ${w.dmg !== null ? `<tr><th>Sát thương</th><td><strong>${w.dmg} DMG</strong> (${w.atkPerSec} đòn/giây)</td></tr>` : ""}
+            ${w.shieldArmor ? `<tr><th>Giáp Tay Phụ</th><td><strong>+${w.shieldArmor} Giáp</strong>${w.shieldHp ? ` · +${w.shieldHp / 2} Tim` : ""}${w.shieldKb ? ` · +${Math.round(w.shieldKb * 100)}% KB` : ""}</td></tr>` : ""}
+            <tr><th>Boss nguồn</th><td>${esc(w.bossTitle)}</td></tr>
+            <tr><th>ID Loot</th><td><code>${esc(w.id)}</code></td></tr>
+          </table>
+        </div>
       </div>
-      <p style="color:var(--text-muted)">${esc(w.lore)}</p>
-      <div class="callout gold">
-        <strong style="color:${esc(w.passiveColor)}">✦ Nội tại Zero-Tick — ${esc(w.passiveName)}:</strong><br/>${esc(w.passiveDesc)}
+
+      <div class="callout burgundy">
+        <h4 style="color:${esc(w.passiveColor)}">✦ [${esc(w.triggerLabel)}] ${esc(w.passiveName)}</h4>
+        <p style="margin:0 0 6px;font-size:0.87rem">${esc(w.passiveDesc)}</p>
+        <div class="weapon-flavor">${esc(w.flavor)}</div>
       </div>
-      <div style="font-size:0.86rem;color:var(--text-muted);margin-top:10px">
-        ${w.bossId ? `<div>🔨 <strong>Cách rèn đảm bảo:</strong> Cầm <code>${esc(w.base)}</code> ở Tay Chính + Chiến Lợi Phẩm của <code>${esc(w.bossId)}</code> ở Tay Phụ → <code>/trigger tm_dialog</code> → <strong>Bàn Tế Rèn Vũ Khí</strong>.</div>` : ""}
-        <div style="margin-top:6px">🧪 <strong>Lệnh test Admin:</strong> <code>/loot give @s loot trip_monogatari:item/weapon/${esc(w.id)}</code></div>
+
+      <div class="callout">
+        <h4>⚒️ Cách Sở Hữu &amp; Rèn Tại Bàn Tế</h4>
+        <p style="margin:0;font-size:0.84rem;color:var(--text-muted)">${esc(w.lore)}<br/>Cầm <code>${esc(w.base)}</code> ở <strong>Tay Chính</strong> + <strong>Chiến Lợi Phẩm Boss</strong> ở <strong>Tay Phụ</strong> → <code>/trigger tm_dialog</code> → <strong>Bàn Tế Rèn Vũ Khí Boss 3D</strong>.</p>
       </div>`;
     detailModal.classList.add("open");
   }
 
   function openLightbox(src, caption) {
     lightboxImg.src = src;
+    lightboxTitle.textContent = caption || "Xem Phóng To";
     lightboxCaption.textContent = caption || "";
     lightboxModal.classList.add("open");
   }
 
-  // ==================== LIVE SEARCH (Ctrl+K) ====================
-  const searchIndex = [
-    ...DATA.bosses.map((b) => ({ type: "Boss 3D", title: b.title, sub: `${b.tier} • ${b.hp} HP`, action: () => { navigate("bosses"); openBossModal(b.id); }, text: `${b.title} ${b.mmId} ${b.trophyName} ${b.spawnNote}` })),
-    ...DATA.weapons.map((w) => ({ type: "Vũ Khí 3D", title: w.name, sub: `Tier ${w.tier} • ${w.passiveName}`, action: () => { navigate("weapons"); openWeaponModal(w.id); }, text: `${w.name} ${w.id} ${w.passiveName} ${w.lore}` })),
-    ...DATA.eyes.map((e) => ({ type: "Mắt Ender 3D", title: `${e.name} (${e.en})`, sub: e.hint, action: () => navigate("eyes"), text: `${e.name} ${e.en} ${e.id} ${e.hint}` })),
-    ...DATA.artifacts.map((a) => ({ type: "Cổ Vật", title: a.name, sub: `${a.slot.toUpperCase()} • ${a.desc}`, action: () => navigate("artifacts"), text: `${a.name} ${a.id} ${a.slot} ${a.desc}` })),
-    ...DATA.fish.map((f) => ({ type: "Cá Đặc Sản", title: `${f.name} (${f.en})`, sub: `${f.zone} • ${f.effect}`, action: () => navigate("fishing"), text: `${f.name} ${f.en} ${f.zone} ${f.effect}` })),
-    ...DATA.rods.map((r) => ({ type: "Cần Câu", title: r.name, sub: r.lore, action: () => navigate("fishing"), text: `${r.name} ${r.id} ${r.lore}` })),
-    ...DATA.quests.map((q) => ({ type: "Nhiệm Vụ", title: q.title, sub: q.desc, action: () => navigate("quests"), text: `${q.title} ${q.desc}` })),
-    ...DATA.commands.map((c) => ({ type: "Lệnh", title: c.cmd, sub: c.desc, action: () => navigate("guide"), text: `${c.cmd} ${c.desc}` })),
-  ];
-
+  // ==================== INTEGRATED LIVE SEARCH DROPDOWN (ENDLESSTRAVELER UX) ====================
   const searchInput = document.getElementById("liveSearchInput");
   const searchClear = document.getElementById("liveSearchClear");
   const searchDrop = document.getElementById("liveSearchDropdown");
 
-  function updateSearchDropdown() {
-    const q = searchInput.value.trim().toLowerCase();
+  function renderLiveSearch(rawQuery) {
+    const q = (rawQuery || "").trim().toLowerCase();
     searchClear.hidden = !q;
     if (!q) {
       searchDrop.hidden = true;
       return;
     }
-    const hits = searchIndex.filter((x) => x.text.toLowerCase().includes(q)).slice(0, 12);
-    if (!hits.length) {
-      searchDrop.innerHTML = `<div class="search-hit"><span class="search-hit-sub">Không tìm thấy kết quả cho "${esc(q)}"</span></div>`;
+
+    const groups = [];
+    const bossHits = DATA.bosses.filter((b) => b.title.toLowerCase().includes(q) || b.mmId.toLowerCase().includes(q) || b.spawnNote.toLowerCase().includes(q)).slice(0, 5);
+    if (bossHits.length) {
+      groups.push({
+        label: "🐉 Boss 3D",
+        items: bossHits.map((b) => ({ icon: b.icon, title: b.title, sub: `${b.tier} · ${fmt(b.hp)} HP`, action: `data-boss-modal="${esc(b.id)}"` })),
+      });
+    }
+    const wepHits = DATA.weapons.filter((w) => w.name.toLowerCase().includes(q) || w.passiveName.toLowerCase().includes(q) || w.passiveDesc.toLowerCase().includes(q)).slice(0, 6);
+    if (wepHits.length) {
+      groups.push({
+        label: "⚔️ Thần Binh 3D",
+        items: wepHits.map((w) => ({ icon: w.icon, title: w.name, sub: `Tier ${w.tier} · ${w.passiveName}`, action: `data-weapon-modal="${esc(w.id)}"` })),
+      });
+    }
+    const eyeHits = DATA.eyes.filter((e) => e.name.toLowerCase().includes(q) || e.en.toLowerCase().includes(q) || e.source.toLowerCase().includes(q)).slice(0, 4);
+    if (eyeHits.length) {
+      groups.push({
+        label: "👁️ Mắt Ender 3D",
+        items: eyeHits.map((e) => ({ icon: e.icon, px: true, title: `${e.name} (${e.en})`, sub: `${e.rate} · ${e.source}`, action: `data-nav="eyes"` })),
+      });
+    }
+    const artHits = DATA.artifacts.filter((a) => a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)).slice(0, 4);
+    if (artHits.length) {
+      groups.push({
+        label: "💍 Cổ Vật & Curios",
+        items: artHits.map((a) => ({ icon: a.icon, px: !a.is3dHat, title: a.name, sub: a.desc, action: `data-nav="artifacts"` })),
+      });
+    }
+    const fishHits = DATA.fish.filter((f) => f.name.toLowerCase().includes(q) || f.en.toLowerCase().includes(q) || f.effect.toLowerCase().includes(q)).slice(0, 4);
+    if (fishHits.length) {
+      groups.push({
+        label: "🐟 Cá Đặc Sản",
+        items: fishHits.map((f) => ({ icon: f.icon, px: true, title: f.name, sub: f.effect, action: `data-nav="fishing"` })),
+      });
+    }
+
+    if (!groups.length) {
+      searchDrop.innerHTML = `<div style="padding:12px;text-align:center;color:var(--text-muted);font-size:0.84rem">Không tìm thấy kết quả cho "<strong>${esc(rawQuery)}</strong>".</div>`;
     } else {
-      searchDrop.innerHTML = hits
+      searchDrop.innerHTML = groups
         .map(
-          (h, idx) => `
-        <div class="search-hit" data-hit-idx="${idx}">
-          <div>
-            <div class="search-hit-title">${esc(h.title)}</div>
-            <div class="search-hit-sub">${esc(h.sub.slice(0, 72))}</div>
-          </div>
-          <span class="badge">${esc(h.type)}</span>
-        </div>`
+          (g) => `
+          <div class="ls-group-head"><span>${g.label}</span><span>${g.items.length}</span></div>
+          ${g.items
+            .map(
+              (it) => `
+            <div class="search-result" ${it.action}>
+              ${itemSlot(it.icon, it.title, "sm", it.px)}
+              <div style="min-width:0;flex:1">
+                <div style="font-weight:600;color:var(--gold-bright);font-size:0.85rem">${esc(it.title)}</div>
+                <div class="sub-id" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.sub)}</div>
+              </div>
+            </div>`
+            )
+            .join("")}`
         )
         .join("");
-      searchDrop.querySelectorAll(".search-hit").forEach((el) => {
-        el.addEventListener("click", () => {
-          const hit = hits[Number(el.dataset.hitIdx)];
-          if (hit) hit.action();
-          searchDrop.hidden = true;
-        });
-      });
     }
     searchDrop.hidden = false;
   }
 
-  searchInput.addEventListener("input", updateSearchDropdown);
+  // ==================== MAIN RENDER DISPATCH ====================
+  function renderMain() {
+    switch (state.section) {
+      case "guide": appEl.innerHTML = renderGuide(); break;
+      case "bosses": appEl.innerHTML = renderBosses(); break;
+      case "weapons": appEl.innerHTML = renderWeapons(); break;
+      case "artifacts": appEl.innerHTML = renderArtifacts(); break;
+      case "eyes": appEl.innerHTML = renderEyes(); break;
+      case "fishing": appEl.innerHTML = renderFishing(); break;
+      case "quests": appEl.innerHTML = renderQuests(); break;
+      case "worldgen": appEl.innerHTML = renderWorldgen(); break;
+      case "install": appEl.innerHTML = renderInstall(); break;
+      default: appEl.innerHTML = renderPortal(); break;
+    }
+    bindPageControls();
+  }
+
+  function bindPageControls() {
+    const calcSel = document.getElementById("calcBossSelect");
+    const calcRng = document.getElementById("calcPlayersRange");
+    if (calcSel && calcRng) {
+      const updateCalc = () => {
+        state.calcBossId = calcSel.value;
+        state.calcPlayers = parseInt(calcRng.value, 10) || 1;
+        renderMain();
+      };
+      calcSel.addEventListener("change", updateCalc);
+      calcRng.addEventListener("input", () => {
+        state.calcPlayers = parseInt(calcRng.value, 10) || 1;
+        const b = DATA.bosses.find((x) => x.id === state.calcBossId) || DATA.bosses[0];
+        const sc = scaleBossStats(b, state.calcPlayers);
+        document.getElementById("calcPlayersVal").textContent = state.calcPlayers;
+        document.getElementById("calcHpOut").textContent = fmt(sc.hp);
+        document.getElementById("calcDmgOut").textContent = sc.dmg;
+        document.getElementById("calcMultOut").textContent = `${sc.dmgMult}%`;
+        document.getElementById("calcShareOut").textContent = fmt(sc.minShare);
+      });
+    }
+
+    const bSearch = document.getElementById("bossSearchInput");
+    if (bSearch) {
+      bSearch.addEventListener("input", (e) => {
+        state.bossQuery = e.target.value;
+        renderMain();
+        const el = document.getElementById("bossSearchInput");
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      });
+    }
+
+    const wSearch = document.getElementById("weaponSearchInput");
+    if (wSearch) {
+      wSearch.addEventListener("input", (e) => {
+        state.weaponQuery = e.target.value;
+        renderMain();
+        const el = document.getElementById("weaponSearchInput");
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      });
+    }
+
+    const resetEyes = document.getElementById("resetEyesBtn");
+    if (resetEyes) {
+      resetEyes.addEventListener("click", () => {
+        state.checkedEyes.clear();
+        saveCheckedEyes();
+        renderMain();
+      });
+    }
+  }
+
+  // ==================== GLOBAL EVENTS ====================
+  const sidebar = document.getElementById("sidebar");
+  const scrim = document.getElementById("sidebarScrim");
+  function closeSidebarMobile() {
+    sidebar.classList.remove("open");
+    scrim.classList.remove("open");
+  }
+
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+    scrim.classList.toggle("open");
+  });
+  scrim.addEventListener("click", closeSidebarMobile);
+
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("tm_wiki_theme", next); } catch (_) {}
+  });
+
+  document.getElementById("closeDetailBtn").addEventListener("click", () => detailModal.classList.remove("open"));
+  detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.classList.remove("open"); });
+
+  document.getElementById("closeLightboxBtn").addEventListener("click", () => lightboxModal.classList.remove("open"));
+  lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) lightboxModal.classList.remove("open"); });
+
+  searchInput.addEventListener("input", (e) => renderLiveSearch(e.target.value));
+  searchInput.addEventListener("focus", (e) => { if (e.target.value.trim()) renderLiveSearch(e.target.value); });
   searchClear.addEventListener("click", () => {
     searchInput.value = "";
-    updateSearchDropdown();
+    searchClear.hidden = true;
+    searchDrop.hidden = true;
     searchInput.focus();
   });
+
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
@@ -753,149 +1391,66 @@
       searchDrop.hidden = true;
     }
   });
+
   document.addEventListener("click", (e) => {
     if (!e.target.closest("#liveSearchWrap")) searchDrop.hidden = true;
-  });
 
-  // ==================== ROUTING & EVENTS ====================
-  function render() {
-    renderNav();
-    const views = {
-      portal: renderPortal,
-      guide: renderGuide,
-      bosses: renderBosses,
-      eyes: renderEyes,
-      weapons: renderWeapons,
-      artifacts: renderArtifacts,
-      fishing: renderFishing,
-      quests: renderQuests,
-      worldgen: renderWorldgen,
-      install: renderInstall,
-    };
-    appEl.innerHTML = (views[state.section] || renderPortal)();
-    bindDynamicControls();
-  }
-
-  function bindDynamicControls() {
-    const bossSel = document.getElementById("calcBossSelect");
-    if (bossSel) {
-      bossSel.addEventListener("change", () => {
-        state.calcBossId = bossSel.value;
-        render();
-      });
-    }
-    const nSlider = document.getElementById("calcNSlider");
-    if (nSlider) {
-      nSlider.addEventListener("input", () => {
-        state.calcPlayers = Number(nSlider.value);
-        render();
-      });
-    }
-    const bf = document.getElementById("bossFilterInput");
-    if (bf) {
-      bf.addEventListener("input", () => {
-        state.bossQuery = bf.value;
-        render();
-        const el = document.getElementById("bossFilterInput");
-        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
-      });
-    }
-    const wf = document.getElementById("weaponFilterInput");
-    if (wf) {
-      wf.addEventListener("input", () => {
-        state.weaponQuery = wf.value;
-        render();
-        const el = document.getElementById("weaponFilterInput");
-        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
-      });
-    }
-    const resetEyes = document.getElementById("resetEyesBtn");
-    if (resetEyes) {
-      resetEyes.addEventListener("click", () => {
-        state.checkedEyes.clear();
-        saveCheckedEyes();
-        render();
-      });
-    }
-  }
-
-  function navigate(sectionId) {
-    state.section = sectionId;
-    window.location.hash = sectionId;
-    document.getElementById("sidebar").classList.remove("open");
-    document.getElementById("sidebarScrim").classList.remove("open");
-    render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  document.addEventListener("click", (e) => {
-    const navBtn = e.target.closest("[data-nav]");
-    if (navBtn) {
+    const navEl = e.target.closest("[data-nav]");
+    if (navEl) {
       e.preventDefault();
-      navigate(navBtn.dataset.nav);
+      searchDrop.hidden = true;
+      navigate(navEl.getAttribute("data-nav"));
       return;
     }
-    const lb = e.target.closest("[data-lightbox-src]");
-    if (lb) {
-      openLightbox(lb.dataset.lightboxSrc, lb.dataset.lightboxCaption);
+    const bossEl = e.target.closest("[data-boss-modal]");
+    if (bossEl) {
+      searchDrop.hidden = true;
+      openBossModal(bossEl.getAttribute("data-boss-modal"));
       return;
     }
-    const openBoss = e.target.closest("[data-open-boss]");
-    if (openBoss) {
-      openBossModal(openBoss.dataset.openBoss);
+    const wepEl = e.target.closest("[data-weapon-modal]");
+    if (wepEl) {
+      searchDrop.hidden = true;
+      openWeaponModal(wepEl.getAttribute("data-weapon-modal"));
       return;
     }
-    const openWeapon = e.target.closest("[data-open-weapon]");
-    if (openWeapon) {
-      openWeaponModal(openWeapon.dataset.openWeapon);
-      return;
-    }
-    const toggleEye = e.target.closest("[data-toggle-eye]");
-    if (toggleEye) {
-      const id = toggleEye.dataset.toggleEye;
-      if (state.checkedEyes.has(id)) state.checkedEyes.delete(id);
-      else state.checkedEyes.add(id);
-      saveCheckedEyes();
-      render();
+    const lbEl = e.target.closest("[data-lightbox-src]");
+    if (lbEl) {
+      openLightbox(lbEl.getAttribute("data-lightbox-src"), lbEl.getAttribute("data-lightbox-caption"));
       return;
     }
     const bTier = e.target.closest("[data-boss-tier]");
-    if (bTier) { state.bossTier = bTier.dataset.bossTier; render(); return; }
+    if (bTier) { state.bossTier = bTier.getAttribute("data-boss-tier"); renderMain(); return; }
     const wTier = e.target.closest("[data-weapon-tier]");
-    if (wTier) { state.weaponTier = wTier.dataset.weaponTier; render(); return; }
+    if (wTier) { state.weaponTier = wTier.getAttribute("data-weapon-tier"); renderMain(); return; }
     const aSlot = e.target.closest("[data-art-slot]");
-    if (aSlot) { state.artifactSlot = aSlot.dataset.artSlot; render(); return; }
+    if (aSlot) { state.artifactSlot = aSlot.getAttribute("data-art-slot"); renderMain(); return; }
     const fZone = e.target.closest("[data-fish-zone]");
-    if (fZone) { state.fishZone = fZone.dataset.fishZone; render(); return; }
-    const qCh = e.target.closest("[data-q-ch]");
-    if (qCh) { state.questChapter = qCh.dataset.qCh; render(); return; }
+    if (fZone) { state.fishZone = fZone.getAttribute("data-fish-zone"); renderMain(); return; }
+    const qCh = e.target.closest("[data-quest-ch]");
+    if (qCh) { state.questChapter = qCh.getAttribute("data-quest-ch"); renderMain(); return; }
+    const eyeEl = e.target.closest("[data-eye-toggle]");
+    if (eyeEl) {
+      const id = eyeEl.getAttribute("data-eye-toggle");
+      if (state.checkedEyes.has(id)) state.checkedEyes.delete(id);
+      else state.checkedEyes.add(id);
+      saveCheckedEyes();
+      renderMain();
+    }
   });
 
-  document.getElementById("closeDetailBtn").addEventListener("click", () => detailModal.classList.remove("open"));
-  detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.classList.remove("open"); });
-  document.getElementById("closeLightboxBtn").addEventListener("click", () => lightboxModal.classList.remove("open"));
-  lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) lightboxModal.classList.remove("open"); });
-
-  document.getElementById("themeToggle").addEventListener("click", () => {
-    const cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", cur);
-    try { localStorage.setItem("tm_wiki_theme", cur); } catch (_) {}
+  window.addEventListener("hashchange", () => {
+    const h = window.location.hash.replace(/^#/, "");
+    if (h && ALL_SECTIONS.some((s) => s.id === h) && h !== state.section) {
+      state.section = h;
+      renderNav();
+      renderMain();
+    }
   });
 
-  const sidebar = document.getElementById("sidebar");
-  const scrim = document.getElementById("sidebarScrim");
-  document.getElementById("menuToggle").addEventListener("click", () => {
-    sidebar.classList.toggle("open");
-    scrim.classList.toggle("open");
-  });
-  scrim.addEventListener("click", () => {
-    sidebar.classList.remove("open");
-    scrim.classList.remove("open");
-  });
-
-  const initialHash = (window.location.hash || "#portal").slice(1);
-  if (NAV_GROUPS.some((g) => g.items.some((i) => i.id === initialHash))) {
-    state.section = initialHash;
-  }
-  render();
+  // Boot
+  const initHash = window.location.hash.replace(/^#/, "");
+  if (initHash && ALL_SECTIONS.some((s) => s.id === initHash)) state.section = initHash;
+  renderNav();
+  renderMain();
 })();

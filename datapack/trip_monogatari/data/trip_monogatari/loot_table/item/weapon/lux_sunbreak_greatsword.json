@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 5
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/volcanic_cataclysm": 1
+                  "trip_monogatari:_technical/sunbreak_cataclysm": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 5 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 5 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Vũ khí tối thượng rèn từ Mảnh Kiến Tạo Luxtructosaurus — thiêu rụi mọi kẻ địch.",
+                  "text": "Thần Binh Tối Thượng Tier 5 rèn từ Mảnh Kiến Tạo Địa Chấn (Luxtructosaurus).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Hỏa Ngục Dung Nham — Thiêu đốt 5 giây & nổ tia dung nham xuyên giáp +2.5",
+                  "text": "✦ [Cận Chiến & Combo 3] Đại Họa Thiên Thạch: +2.5 Phép & Thiêu 5s. Đòn thứ 3 nổ Núi Lửa AoE 4.5b (+6.0 Phép, thiêu cả bầy & ban Kháng Lửa 6s)!",
                   "color": "#F97316",
                   "italic": false
+                },
+                {
+                  "text": "❝ Ngọn lửa đã xóa sổ kỷ nguyên cổ đại nay bùng cháy dưới lòng bàn tay bạn. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

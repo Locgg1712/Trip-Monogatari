@@ -51,7 +51,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tương thích cả Tay phụ / Đầu & GUI Phụ Kiện (Bước 7)",
+                  "text": "Đeo trực tiếp hoặc gắn vào 6 Ô /trip curios",
                   "color": "aqua",
                   "italic": true
                 }
@@ -61,14 +61,14 @@
               "type": "minecraft:set_attributes",
               "modifiers": [
                 {
-                  "id": "trip_monogatari:art_horn_dmg",
+                  "id": "trip_monogatari:art_demon_dmg",
                   "attribute": "minecraft:attack_damage",
                   "amount": 1.5,
                   "operation": "add_value",
                   "slot": "head"
                 },
                 {
-                  "id": "trip_monogatari:art_horn_burn",
+                  "id": "trip_monogatari:art_demon_fire",
                   "attribute": "minecraft:burning_time",
                   "amount": -0.6,
                   "operation": "add_multiplied_base",

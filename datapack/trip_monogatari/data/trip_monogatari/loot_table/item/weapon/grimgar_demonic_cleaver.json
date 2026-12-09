@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 2
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/shockwave_slam": 1
+                  "trip_monogatari:_technical/grimgar_warlord_rage": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Nanh Chiến Tướng Grimgar — chém vỡ khiên và làm choáng kẻ thù.",
+                  "text": "Rèn từ Nanh Chiến Tướng Hầm Ngục (Grimgar).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Chấn Động Chiến Tướng — Đập choáng mục tiêu (Slowness II + Mining Fatigue) & nổ crit",
-                  "color": "#F59E0B",
+                  "text": "✦ [Cuồng Chiến & Combo 3] Huyết Chiến Cuồng Nộ: +1.5 Phép & Mining Fatigue 3s. Đòn thứ 3 hóa Cuồng Nộ (+3.5 Phép, Sức Mạnh I 4s & Tốc Độ I 4s)!",
+                  "color": "#D97706",
                   "italic": false
+                },
+                {
+                  "text": "❝ Càng vung rìu càng điên cuồng — dòng máu chiến tướng sục sôi không ngừng. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

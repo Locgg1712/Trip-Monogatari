@@ -5,14 +5,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:rabbit_foot",
+          "name": "minecraft:feather",
           "modifier": [
             {
               "type": "minecraft:set_components",
               "components": {
                 "minecraft:item_name": {
                   "text": "Giày Lướt Gió Hermes",
-                  "color": "#60A5FA",
+                  "color": "#38BDF8",
                   "bold": true
                 },
                 "minecraft:max_stack_size": 1,
@@ -47,7 +47,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tương thích cả Tay phụ / Đầu & GUI Phụ Kiện (Bước 7)",
+                  "text": "Đeo trực tiếp hoặc gắn vào 6 Ô /trip curios",
                   "color": "aqua",
                   "italic": true
                 }
@@ -57,14 +57,14 @@
               "type": "minecraft:set_attributes",
               "modifiers": [
                 {
-                  "id": "trip_monogatari:art_run_spd",
+                  "id": "trip_monogatari:art_speed",
                   "attribute": "minecraft:movement_speed",
                   "amount": 0.16,
                   "operation": "add_multiplied_base",
                   "slot": "offhand"
                 },
                 {
-                  "id": "trip_monogatari:art_step_h",
+                  "id": "trip_monogatari:art_step",
                   "attribute": "minecraft:step_height",
                   "amount": 0.5,
                   "operation": "add_value",

@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 4
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/void_rend": 1
+                  "trip_monogatari:_technical/void_rift_rend": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 4 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 4 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Hàm Răng Cự Xà Hư Vô — cắt xuyên không gian và giáp dày.",
+                  "text": "Rèn từ Hàm Răng Cự Xà Hư Vô (Void Worm).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Hư Vô Phá Giáp — Xuyên giáp +2.5 sát thương Hư Vô & nâng nhẹ mục tiêu",
+                  "text": "✦ [Xuyên Giáp & Combo 3] Xé Toạc Thực Tại: +2.5 Xuyên Giáp & nâng nhẹ 1s. Đòn thứ 3 mở Vết Nứt Hư Vô hút quái 4.5b & chém +5.0 Xuyên Giáp AoE!",
                   "color": "#A855F7",
                   "italic": false
+                },
+                {
+                  "text": "❝ Nơi lưỡi kiếm lướt qua, không gian tự xé toạc nuốt chửng mọi giáp trụ. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

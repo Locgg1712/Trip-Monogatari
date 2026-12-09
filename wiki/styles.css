@@ -1,75 +1,86 @@
 /* ==========================================================================
-   Trip Monogatari Wiki — Primeval Fantasy Encyclopedia (Wiki.gg Style)
-   Deep Forest Slate · Emerald & Antique Gold Accents · Warm Parchment Light Mode
+   Trip Monogatari Wiki — Dark Fantasy Encyclopedia (Prismatic Shards Wiki.gg)
+   Deep Charcoal · Burgundy Accents · Antique Gold Details · Warm Parchment Light Mode
    ========================================================================== */
 :root {
-  --bg-void: #0b1014;
-  --bg-sheet: rgba(16, 22, 28, 0.97);
-  --surface: #151e26;
-  --surface-2: #1d2934;
-  --surface-hover: #253442;
-  --surface-slot: #0f161c;
+  --bg-void: #0d0c10;
+  --bg-sheet: rgba(21, 19, 25, 0.96);
+  --surface: #1b1820;
+  --surface-2: #24202b;
+  --surface-hover: #2d2735;
+  --surface-slot: #131117;
 
-  --border: #2a3946;
-  --border-strong: #3c5264;
-  --border-accent: #226652;
-  --border-gold: #9a7b3c;
+  --border: #342d37;
+  --border-strong: #4d3e49;
+  --border-burgundy: #632536;
+  --border-gold: #8c703c;
 
-  --text: #e8edf0;
-  --text-muted: #9eb0be;
-  --text-dim: #708392;
+  --text: #eae4d9;
+  --text-muted: #aba297;
+  --text-dim: #7b736b;
 
-  --accent: #1d7a5f;
-  --accent-bright: #34d399;
-  --accent-soft: rgba(52, 211, 153, 0.14);
+  --burgundy: #782237;
+  --burgundy-dark: #4f1726;
+  --burgundy-soft: rgba(120, 34, 55, 0.24);
 
-  --gold: #eab308;
-  --gold-bright: #fde047;
-  --purple: #c084fc;
-  --crimson: #f87171;
-  --sky: #38bdf8;
-  --link: #5eead4;
-  --link-hover: #fde047;
+  --gold: #cfa95e;
+  --gold-bright: #e4c583;
+  --link: #d4b06a;
+  --link-hover: #edd49b;
+
+  --emerald: #5ea67b;
+  --crimson: #c75a66;
+  --amber: #cc8b4c;
+  --steel: #7d9ab8;
+
+  --el-fire: #d96c4a;
+  --el-water: #5aa8b8;
+  --el-earth: #c89d43;
+  --el-wind: #5ea67b;
+  --el-darkness: #9d78b8;
+  --el-none: #8b878f;
 
   --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", Consolas, monospace;
 
-  --rail-w: 228px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --rail-w: 214px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
 }
 
 [data-theme="light"] {
-  --bg-void: #e6ebe6;
-  --bg-sheet: #fbfcf9;
-  --surface: #f1f5f1;
-  --surface-2: #e3ece5;
-  --surface-hover: #d5e4d9;
-  --surface-slot: #e6ede7;
+  --bg-void: #e6dfd2;
+  --bg-sheet: #fbf7ef;
+  --surface: #f2ece0;
+  --surface-2: #e7dfd0;
+  --surface-hover: #ddd3c0;
+  --surface-slot: #e2d9c8;
 
-  --border: #c5d4c8;
-  --border-strong: #9fb7a5;
-  --border-accent: #1d7a5f;
-  --border-gold: #a67c1e;
+  --border: #cfc4b0;
+  --border-strong: #b4a58d;
+  --border-burgundy: #873247;
+  --border-gold: #9a7430;
 
-  --text: #18231c;
-  --text-muted: #4b5e51;
-  --text-dim: #6c8073;
+  --text: #221d17;
+  --text-muted: #595045;
+  --text-dim: #7d7264;
 
-  --accent: #16654e;
-  --accent-bright: #0f766e;
-  --accent-soft: rgba(15, 118, 110, 0.10);
+  --burgundy: #7d2339;
+  --burgundy-dark: #5e1a2b;
+  --burgundy-soft: rgba(125, 35, 57, 0.11);
 
-  --gold: #9a6c08;
-  --gold-bright: #7a5204;
-  --purple: #7e22ce;
-  --crimson: #b91c1c;
-  --sky: #0369a1;
-  --link: #0f766e;
-  --link-hover: #9a6c08;
-  --shadow: 0 6px 20px rgba(15, 35, 25, 0.10);
+  --gold: #8c631d;
+  --gold-bright: #6e4c12;
+  --link: #7d2339;
+  --link-hover: #531424;
+
+  --emerald: #236e46;
+  --crimson: #9f2434;
+  --amber: #a35a1a;
+  --steel: #375c82;
+  --shadow: 0 4px 16px rgba(34, 24, 14, 0.1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -81,35 +92,52 @@ html, body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.62;
   -webkit-font-smoothing: antialiased;
 }
 
 body {
   min-height: 100vh;
   background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(29, 122, 95, 0.22) 0%, transparent 55%),
-    radial-gradient(ellipse at 85% 10%, rgba(168, 85, 247, 0.14) 0%, transparent 50%);
+    linear-gradient(180deg, rgba(13, 12, 16, 0.72) 0%, rgba(13, 12, 16, 0.90) 380px, rgba(13, 12, 16, 0.96) 100%),
+    url("assets/media/backdrop.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
 }
 
-h1, h2, h3, .wiki-serif { font-family: var(--font-serif); letter-spacing: 0.015em; }
-h1 { font-size: 2rem; margin: 0 0 8px; line-height: 1.2; }
-h2 { font-size: 1.48rem; margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--gold-bright); }
-h3 { font-size: 1.18rem; margin: 16px 0 8px; }
+[data-theme="light"] body {
+  background-image:
+    linear-gradient(180deg, rgba(235, 228, 214, 0.88) 0%, rgba(230, 223, 210, 0.96) 420px, var(--bg-void) 100%),
+    url("assets/media/backdrop.jpg");
+}
+
+h1, h2, h3, .wiki-serif {
+  font-family: var(--font-serif);
+  letter-spacing: 0.015em;
+}
 
 code, kbd {
   font-family: var(--font-mono);
   font-size: 0.84em;
   background: var(--surface-slot);
   color: var(--gold-bright);
-  padding: 2px 6px;
+  padding: 1px 6px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
 }
 
-a { color: var(--link); text-decoration: none; }
-a:hover { color: var(--link-hover); text-decoration: underline; }
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
 
+/* Pixel Art & Pack Logos */
 .px-icon {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
@@ -117,10 +145,49 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
   display: block;
 }
 
-/* Global Bar */
+.pack-logo {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-gold);
+  background: var(--surface-slot);
+  display: block;
+}
+
+.pack-logo.sm {
+  width: 48px;
+  height: 48px;
+}
+
+.item-slot {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-slot);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+[data-theme="light"] .item-slot {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.item-slot.sm { width: 34px; height: 34px; min-width: 34px; padding: 3px; }
+.item-slot.lg { width: 64px; height: 64px; min-width: 64px; padding: 7px; border-color: var(--border-gold); }
+.item-slot img { width: 100%; height: 100%; }
+
+/* --------------------------------------------------------------------------
+   Global Top Utility Bar (Wiki.gg Style)
+   -------------------------------------------------------------------------- */
 .wiki-global-bar {
-  height: 42px;
-  background: var(--surface);
+  height: 38px;
+  background: #100e14;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -129,498 +196,1381 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
   position: sticky;
   top: 0;
   z-index: 45;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
-.global-left, .global-actions { display: flex; align-items: center; gap: 12px; }
-.global-brand { font-weight: 700; letter-spacing: 0.05em; color: var(--gold-bright); cursor: pointer; }
-.global-tag {
-  font-size: 0.76rem;
-  color: var(--accent-bright);
-  background: var(--accent-soft);
-  border: 1px solid var(--border-accent);
-  padding: 2px 9px;
-  border-radius: 999px;
+
+[data-theme="light"] .wiki-global-bar {
+  background: #271f24;
+  color: #efe9de;
+  border-bottom-color: #4a353c;
 }
-.menu-btn {
-  display: none;
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 4px 9px;
+
+.global-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.global-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-bright);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
   cursor: pointer;
 }
-.theme-btn, .pill-btn {
-  background: var(--surface-2);
+
+[data-theme="light"] .global-brand { color: #e6c985; }
+
+.global-tag {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  border-left: 1px solid var(--border);
+  padding-left: 10px;
+}
+
+.global-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-btn {
+  display: none;
+  background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 4px 11px;
-  font-size: 0.8rem;
+  padding: 3px 9px;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  font-size: 0.95rem;
 }
-.theme-btn:hover, .pill-btn:hover { background: var(--surface-hover); border-color: var(--gold); }
-.pill-btn.active { background: var(--accent); color: #fff; border-color: var(--accent-bright); }
-.repo-link { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
 
-/* Layout */
+.theme-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--gold-bright);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 0.77rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--border-gold);
+  background: var(--burgundy-soft);
+}
+[data-theme="light"] .theme-btn {
+  color: #f3e4c3;
+  border-color: #6b4e57;
+}
+
+/* --------------------------------------------------------------------------
+   Centered Wiki Frame: MediaWiki Left Rail + Right Article Column
+   -------------------------------------------------------------------------- */
 .wiki-frame {
   max-width: 1380px;
   margin: 0 auto;
+  padding: 14px 16px 34px;
   display: grid;
   grid-template-columns: var(--rail-w) minmax(0, 1fr);
-  gap: 18px;
-  padding: 16px;
+  gap: 14px;
   align-items: start;
 }
 
+.sidebar-scrim { display: none; }
+
+/* Left MediaWiki Rail */
 .wiki-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   position: sticky;
-  top: 58px;
-  max-height: calc(100vh - 72px);
-  overflow-y: auto;
-  background: var(--bg-sheet);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 12px;
-  box-shadow: var(--shadow);
+  top: 50px;
 }
+
 .rail-emblem-card {
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-burgundy);
+  border-radius: var(--radius-sm);
+  padding: 12px 10px;
   text-align: center;
-  padding: 12px 8px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 10px;
   cursor: pointer;
+  transition: border-color 0.16s ease;
 }
+.rail-emblem-card:hover {
+  border-color: var(--border-gold);
+}
+
 .rail-crest-frame {
-  width: 68px;
-  height: 68px;
+  width: 78px;
+  height: 78px;
   margin: 0 auto 8px;
-  border-radius: 12px;
-  background: radial-gradient(circle, rgba(52, 211, 153, 0.22), var(--surface-slot));
+  background: radial-gradient(circle at 50% 40%, #2a1d24, #121015 85%);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 8px;
 }
-.rail-site-name { font-family: var(--font-serif); font-size: 1.24rem; font-weight: 700; color: var(--gold-bright); }
-.rail-site-sub { font-size: 0.76rem; color: var(--text-muted); }
 
-.nav-group-label {
-  font-size: 0.71rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-dim);
-  margin: 12px 6px 5px;
+.rail-site-name {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
   font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.03em;
 }
+
+.rail-site-sub {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.rail-box {
+  background: var(--bg-sheet);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.rail-box-head {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  padding: 6px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-burgundy);
+}
+
+.rail-links {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+
 .nav-item {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  padding: 5px 10px;
+  border: none;
+  border-left: 2px solid transparent;
   background: transparent;
-  color: var(--text);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  padding: 7px 9px;
-  font-size: 0.85rem;
-  text-align: left;
+  color: var(--text-muted);
   cursor: pointer;
-  margin-bottom: 2px;
-}
-.nav-item:hover { background: var(--surface-2); }
-.nav-item.active {
-  background: var(--accent-soft);
-  border-color: var(--border-accent);
-  color: var(--accent-bright);
-  font-weight: 600;
-}
-.nav-badge {
-  font-size: 0.7rem;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-}
-.rail-meta {
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  text-align: center;
+  text-align: left;
+  font-size: 0.805rem;
+  line-height: 1.32;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
-/* Main Column */
-.wiki-column { min-width: 0; }
+.nav-item:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--burgundy-soft);
+  color: var(--gold-bright);
+  border-left-color: var(--gold);
+  font-weight: 600;
+}
+
+.nav-badge {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.nav-item.active .nav-badge {
+  color: var(--gold);
+}
+
+.rail-meta {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-align: center;
+  padding: 4px 6px;
+  background: var(--bg-sheet);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Right Article Column & MediaWiki Tabs Strip */
+.wiki-column {
+  min-width: 0;
+}
+
 .wiki-tabs-bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  flex-wrap: wrap;
 }
-.wiki-tabs-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.wiki-tabs-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
 .wiki-tab {
   background: var(--surface);
   color: var(--text-muted);
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 7px 13px;
-  font-size: 0.84rem;
-  font-weight: 600;
+  border-bottom: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  padding: 6px 13px;
+  font-size: 0.81rem;
   cursor: pointer;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
 }
-.wiki-tab:hover { background: var(--surface-2); color: var(--text); }
-.wiki-tab.active { background: var(--accent); color: #fff; border-color: var(--accent-bright); }
+.wiki-tab:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.wiki-tab.active {
+  background: var(--bg-sheet);
+  color: var(--gold-bright);
+  border-color: var(--border-burgundy);
+  border-top: 2px solid var(--gold);
+  padding-top: 5px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 2;
+  font-weight: 600;
+}
 
-/* Live Search */
 .wiki-live-search {
   position: relative;
   display: flex;
   align-items: center;
+  gap: 7px;
+  min-width: 280px;
+  max-width: 460px;
   flex: 1;
-  min-width: 240px;
-  max-width: 440px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  padding: 0 8px;
+  background: var(--bg-sheet);
+  color: var(--text);
+  border: 1px solid var(--border-burgundy);
+  border-bottom-color: transparent;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  padding: 4px 10px;
 }
-.wiki-live-search:focus-within { border-color: var(--accent-bright); }
+.wiki-live-search:focus-within {
+  border-color: var(--border-gold);
+}
+.wiki-live-search .search-ico {
+  font-size: 0.86rem;
+  opacity: 0.85;
+}
 .wiki-live-search input {
   flex: 1;
+  min-width: 0;
   background: transparent;
-  border: 0;
+  border: none;
   color: var(--text);
-  padding: 8px 6px;
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   outline: none;
+  padding: 2px 0;
 }
-.search-clear-btn { background: transparent; border: 0; color: var(--text-muted); cursor: pointer; padding: 2px 5px; }
-.search-kbd { font-size: 0.72rem; margin-left: 4px; }
+.wiki-live-search input::placeholder {
+  color: var(--text-dim);
+}
+.search-clear-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 0.82rem;
+}
+.search-clear-btn:hover { color: var(--gold-bright); }
+.search-kbd { font-size: 0.72rem; }
+
 .live-search-dropdown {
   position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
+  top: calc(100% + 2px);
   right: 0;
+  width: min(620px, 92vw);
+  max-height: 74vh;
+  overflow-y: auto;
   background: var(--surface);
   border: 1px solid var(--border-gold);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow);
-  max-height: 390px;
-  overflow-y: auto;
-  z-index: 60;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+  z-index: 80;
+  padding: 10px;
 }
-.search-hit {
+[data-theme="light"] .live-search-dropdown {
+  box-shadow: 0 10px 28px rgba(34, 24, 14, 0.22);
+}
+
+.ls-chips {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 12px;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
   border-bottom: 1px solid var(--border);
+}
+.ls-chip {
+  background: var(--surface-slot);
+  color: var(--gold-bright);
+  border: 1px solid var(--border-burgundy);
+  border-radius: 2px;
+  padding: 3px 8px;
+  font-size: 0.73rem;
+  font-weight: 600;
   cursor: pointer;
 }
-.search-hit:hover { background: var(--surface-hover); }
-.search-hit-title { font-weight: 600; font-size: 0.88rem; }
-.search-hit-sub { font-size: 0.76rem; color: var(--text-muted); }
+.ls-chip:hover {
+  background: var(--burgundy-soft);
+  border-color: var(--border-gold);
+}
 
-/* Sheet */
+.ls-group-head {
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  background: var(--surface-2);
+  padding: 4px 8px;
+  margin: 6px 0 4px;
+  border-left: 3px solid var(--burgundy);
+  display: flex;
+  justify-content: space-between;
+}
+
+.ls-footer-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--burgundy);
+  color: #f6ede0;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-align: center;
+}
+.ls-footer-btn:hover {
+  background: #8f2a42;
+}
+
+/* Main Wiki Sheet */
 .wiki-sheet {
   background: var(--bg-sheet);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 24px 28px;
+  border: 1px solid var(--border-burgundy);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) var(--radius-sm);
+  padding: 20px 24px 26px;
   box-shadow: var(--shadow);
-  min-height: 70vh;
 }
-.wiki-breadcrumbs { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
-.hero-banner {
-  background: linear-gradient(135deg, rgba(29, 122, 95, 0.24), rgba(168, 85, 247, 0.16), var(--surface));
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-md);
-  padding: 22px 24px;
-  margin-bottom: 20px;
-}
-.hero-banner p { margin: 8px 0 0; color: var(--text-muted); max-width: 78ch; }
 
-/* Stats & Cards */
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  margin: 16px 0 22px;
+/* Breadcrumbs & Title Header */
+.wiki-breadcrumbs {
+  font-size: 0.77rem;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
-.stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 13px 14px;
+
+.wiki-title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-burgundy);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.wiki-title-bar h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.25;
+}
+
+.wiki-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Prismatic Shards Section Header Bar ("Content", "FAQ", etc.) */
+.wiki-section-bar {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border-burgundy);
+  border-left: 3px solid var(--burgundy);
+  border-right: 3px solid var(--burgundy);
+  padding: 7px 14px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  margin: 20px 0 12px;
+  border-radius: var(--radius-sm);
+}
+
+.wiki-h2 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  border-bottom: 1px solid var(--border-burgundy);
+  padding-bottom: 5px;
+  margin: 22px 0 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Prismatic Shards Portal Banner, 7-Column Icon Strip & 2-Col Lower Grid
+   -------------------------------------------------------------------------- */
+.portal-banner {
+  position: relative;
+  border: 1px solid var(--border-burgundy);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  padding: 26px 22px 20px;
+  text-align: center;
+  background-color: #141118;
+  background-image:
+    linear-gradient(180deg, rgba(18, 15, 22, 0.72) 0%, rgba(18, 15, 22, 0.90) 68%, rgba(20, 17, 24, 0.97) 100%),
+    url("assets/media/stellarity_central.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+[data-theme="light"] .portal-banner {
+  background-image:
+    linear-gradient(180deg, rgba(25, 19, 24, 0.76) 0%, rgba(25, 19, 24, 0.92) 72%, rgba(24, 18, 22, 0.96) 100%),
+    url("assets/media/stellarity_central.jpg");
+  color: #f4efe6;
+}
+
+.hero-wordmark {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #e6c67e;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  margin: 0;
+}
+
+.hero-ornament {
+  width: 180px;
+  height: 1px;
+  margin: 8px auto 12px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.portal-banner p {
+  max-width: 780px;
+  margin: 0 auto 12px;
+  font-size: 0.91rem;
+  color: #ded7cc;
+}
+
+.portal-platform-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.portal-platform-links a,
+.portal-platform-links button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #e4c583;
   cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.15s ease;
 }
-.stat-card:hover { transform: translateY(-2px); border-color: var(--gold); }
-.stat-val { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 700; color: var(--gold-bright); line-height: 1.1; }
-.stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+.portal-platform-links a:hover,
+.portal-platform-links button:hover {
+  text-decoration: underline;
+  color: #f6dfaa;
+}
 
-.card-grid {
+/* 7-Column Bordered Icon Strip (Matches Prismatic Shards "Content" Row) */
+.content-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-  gap: 13px;
-  margin: 14px 0;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
 }
-.wiki-card {
+
+.content-tile {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 14px;
+  border-radius: var(--radius-sm);
+  padding: 12px 8px 10px;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  text-align: center;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
-.wiki-card:hover { border-color: var(--gold); background: var(--surface-2); }
-.wiki-card.checked { border-color: var(--accent-bright); background: var(--accent-soft); }
-.card-head { display: flex; align-items: center; gap: 11px; }
-.item-slot {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-slot);
-  border: 1px solid var(--border-strong);
+
+.content-tile:hover {
+  background: var(--surface-2);
+  border-color: var(--border-gold);
+}
+
+.content-tile-img {
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
 }
-.item-slot img { width: 100%; height: 100%; }
 
-.badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.content-tile-img img {
+  width: 44px;
+  height: 44px;
+}
+
+.content-tile-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  line-height: 1.25;
+}
+
+.content-tile-sub {
+  font-size: 0.71rem;
+  color: var(--text-dim);
+}
+
+/* 2-Column Lower Portal Grid (FAQ Left + Datapacks Framed Grid Right) */
+.portal-lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+}
+
+.faq-q {
+  font-family: var(--font-serif);
+  font-size: 0.91rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-bottom: 3px;
+}
+
+.faq-a {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.packs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pack-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.pack-tile:hover {
+  background: var(--surface-2);
+  border-color: var(--border-gold);
+}
+
+.pack-tile-meta {
+  min-width: 0;
+}
+
+.pack-tile-title {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.25;
+}
+
+.pack-tile-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+   Real In-Game Screenshot Gallery + Lightbox
+   -------------------------------------------------------------------------- */
+.wiki-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.wiki-article-layout .wiki-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gallery-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color 0.16s ease;
+}
+
+.gallery-card:hover {
+  border-color: var(--border-gold);
+}
+
+.gallery-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-caption {
+  padding: 6px 10px;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface-slot);
+}
+
+/* --------------------------------------------------------------------------
+   Two-Column Article + Right Infobox (MediaWiki Layout)
+   -------------------------------------------------------------------------- */
+.wiki-article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+  gap: 20px;
+  align-items: start;
+}
+
+.wiki-infobox {
+  background: var(--surface);
+  border: 1px solid var(--border-burgundy);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  font-size: 0.83rem;
+}
+
+.infobox-banner {
+  background: linear-gradient(180deg, var(--burgundy), var(--burgundy-dark));
+  border-bottom: 1px solid var(--border-gold);
+  color: #f3e8d2;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-align: center;
+  padding: 9px 12px;
+}
+
+.infobox-emblem {
+  padding: 14px;
+  text-align: center;
+  background: var(--surface-slot);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.infobox-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.infobox-table th, .infobox-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  text-align: left;
+  font-size: 0.81rem;
+}
+.infobox-table th {
+  width: 38%;
+  color: var(--gold);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.02);
+}
+.infobox-table tr:last-child th,
+.infobox-table tr:last-child td { border-bottom: none; }
+
+/* MediaWiki Table of Contents */
+.wiki-toc {
+  display: inline-block;
+  min-width: 260px;
+  max-width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  margin: 10px 0 14px;
+  font-size: 0.84rem;
+}
+.wiki-toc-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+.wiki-toc ol { margin: 0; padding-left: 18px; color: var(--text-muted); }
+.wiki-toc li { margin: 2px 0; }
+
+/* --------------------------------------------------------------------------
+   Generic Grids, Flat Cards, Tables & Filter Controls
+   -------------------------------------------------------------------------- */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 13px 14px;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.card.clickable { cursor: pointer; }
+.card.clickable:hover {
+  border-color: var(--border-gold);
+  background: var(--surface-2);
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.3;
+}
+
+.sub-id { font-size: 0.76rem; color: var(--text-dim); }
+
+.badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.73rem;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-size: 0.72rem;
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
+  background: var(--surface-slot);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
 }
-.badge.world { border-color: #a855f7; color: #d8b4fe; }
-.badge.dungeon { border-color: #f97316; color: #fdba74; }
-.badge.raid { border-color: #ef4444; color: #fca5a5; }
-.badge.mini { border-color: #38bdf8; color: #7dd3fc; }
-.badge.ok { border-color: var(--accent-bright); color: var(--accent-bright); }
 
-/* Filters & Calculator */
+.badge.gold { color: var(--gold-bright); border-color: var(--border-gold); background: rgba(140, 112, 60, 0.14); }
+.badge.burgundy, .badge.purple { color: #e2b4bd; border-color: var(--border-burgundy); background: var(--burgundy-soft); }
+.badge.emerald { color: #9dd4b1; border-color: rgba(94, 166, 123, 0.45); background: rgba(94, 166, 123, 0.13); }
+.badge.crimson { color: #e89ba3; border-color: rgba(199, 90, 102, 0.45); background: rgba(199, 90, 102, 0.14); }
+.badge.steel, .badge.cyan { color: #adc4dc; border-color: rgba(125, 154, 184, 0.45); background: rgba(125, 154, 184, 0.13); }
+
+[data-theme="light"] .badge.burgundy,
+[data-theme="light"] .badge.purple { color: #6e1a2e; }
+[data-theme="light"] .badge.emerald { color: #1b5e38; }
+[data-theme="light"] .badge.crimson { color: #8f1d2b; }
+[data-theme="light"] .badge.steel,
+[data-theme="light"] .badge.cyan { color: #284b6e; }
+
+.badge.el-FIRE { color: #eb9b82; border-color: rgba(217, 108, 74, 0.48); background: rgba(217, 108, 74, 0.14); }
+.badge.el-WATER { color: #8fd2df; border-color: rgba(90, 168, 184, 0.48); background: rgba(90, 168, 184, 0.14); }
+.badge.el-EARTH { color: #e3c27d; border-color: rgba(200, 157, 67, 0.48); background: rgba(200, 157, 67, 0.14); }
+.badge.el-WIND { color: #94d2ac; border-color: rgba(94, 166, 123, 0.48); background: rgba(94, 166, 123, 0.14); }
+.badge.el-DARKNESS { color: #ccb2e0; border-color: rgba(157, 120, 184, 0.48); background: rgba(157, 120, 184, 0.14); }
+
+[data-theme="light"] .badge.el-FIRE { color: #9c3d1e; }
+[data-theme="light"] .badge.el-WATER { color: #1f6473; }
+[data-theme="light"] .badge.el-EARTH { color: #7a5813; }
+[data-theme="light"] .badge.el-WIND { color: #1f613b; }
+[data-theme="light"] .badge.el-DARKNESS { color: #5b3878; }
+
+.lore-box {
+  background: var(--surface-slot);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-burgundy);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  margin-bottom: 14px;
+}
+.callout.warn { border-left-color: var(--amber); }
+.callout.burgundy, .callout.purple { border-left-color: var(--burgundy); }
+.callout.success { border-left-color: var(--emerald); }
+.callout h4 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  color: var(--gold-bright);
+}
+
+ul.clean {
+  margin: 5px 0 0;
+  padding-left: 18px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+ul.clean li { margin: 2px 0; }
+
+/* Filter Bar */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 8px;
-  margin: 12px 0 16px;
-}
-.filter-input {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  padding: 6px 10px;
-  font-size: 0.85rem;
-  min-width: 220px;
-}
-.calc-box {
-  background: var(--surface);
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-md);
-  padding: 16px 18px;
-  margin: 16px 0 22px;
-}
-.calc-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
   align-items: center;
-  margin: 10px 0 12px;
+  margin-bottom: 14px;
 }
-.calc-controls select {
-  background: var(--surface-2);
+
+.filter-input, .filter-select {
+  background: var(--surface-slot);
   color: var(--text);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 6px 10px;
-  font-size: 0.86rem;
+  padding: 7px 11px;
+  font-size: 0.85rem;
 }
-.calc-results {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 10px;
+.filter-input { flex: 1; min-width: 210px; }
+.filter-input:focus, .filter-select:focus {
+  outline: none;
+  border-color: var(--border-gold);
 }
-.calc-pill {
-  background: var(--surface-slot);
+
+.tab-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.tab-btn {
+  background: var(--surface);
+  color: var(--text-muted);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 9px 12px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
 }
-.calc-pill small { display: block; color: var(--text-muted); font-size: 0.75rem; }
-.calc-pill strong { font-size: 1.15rem; color: var(--gold-bright); }
-
-/* Progress Bar */
-.progress-track {
-  width: 100%;
-  height: 12px;
-  background: var(--surface-slot);
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  overflow: hidden;
-  margin: 8px 0 12px;
-}
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--purple), var(--gold));
-  transition: width 0.25s ease;
+.tab-btn:hover { color: var(--text); border-color: var(--border-gold); }
+.tab-btn.active {
+  background: var(--burgundy);
+  color: #f6ede0;
+  border-color: var(--border-gold);
 }
 
-/* Gallery */
-.wiki-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 14px;
-  margin: 14px 0;
-}
-.gallery-card {
+.pill-btn {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  cursor: zoom-in;
-  transition: border-color 0.15s ease;
+  color: var(--gold-bright);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
 }
-.gallery-card:hover { border-color: var(--gold); }
-.gallery-card img { width: 100%; height: 185px; object-fit: cover; display: block; background: #0d1117; }
-.gallery-caption { padding: 8px 10px; font-size: 0.8rem; color: var(--text-muted); }
+.pill-btn:hover {
+  border-color: var(--border-gold);
+  background: var(--surface-2);
+}
 
 /* Tables */
-.wiki-table-wrap { overflow-x: auto; margin: 12px 0; }
-table.wiki-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-table.wiki-table th, table.wiki-table td {
-  padding: 9px 11px;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: middle;
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
 }
-table.wiki-table th { background: var(--surface-2); color: var(--gold-bright); font-weight: 600; }
-table.wiki-table tr:hover td { background: var(--surface-2); }
-
-/* Crafting 3x3 */
-.mc-craft-wrap { display: inline-flex; align-items: center; gap: 12px; padding: 10px; background: var(--surface-slot); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
-.mc-grid-3x3 { display: grid; grid-template-columns: repeat(3, 42px); gap: 4px; }
-.mc-slot {
-  width: 42px;
-  height: 42px;
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th, td { padding: 8px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+thead th {
   background: var(--surface-2);
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border-burgundy);
+}
+tbody tr:hover { background: rgba(140, 112, 60, 0.08); }
+th.sortable { cursor: pointer; }
+
+.mx-good { background: rgba(94, 166, 123, 0.16); color: #a7dbb9; font-weight: 700; text-align: center; }
+.mx-ok { background: rgba(94, 166, 123, 0.08); color: #8bc4a0; text-align: center; }
+.mx-bad { background: rgba(199, 90, 102, 0.18); color: #e8a0a8; font-weight: 700; text-align: center; }
+.mx-meh { background: rgba(204, 139, 76, 0.1); color: #deb182; text-align: center; }
+.mx-neutral { text-align: center; color: var(--text-dim); }
+[data-theme="light"] .mx-good { color: #195d36; }
+[data-theme="light"] .mx-ok { color: #246c44; }
+[data-theme="light"] .mx-bad { color: #8d1b29; }
+[data-theme="light"] .mx-meh { color: #8a4b15; }
+
+/* --------------------------------------------------------------------------
+   Minecraft 3x3 Crafting Table GUI (Authentic Slate Stone Frame)
+   -------------------------------------------------------------------------- */
+.mc-craft-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  background: #221f25;
   border: 1px solid var(--border-strong);
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+[data-theme="light"] .mc-craft-wrap { background: #c6bdb0; border-color: #8f8474; }
+
+.mc-grid-3x3 { display: grid; grid-template-columns: repeat(3, 38px); gap: 3px; }
+.mc-slot {
+  width: 38px;
+  height: 38px;
+  background: #141216;
+  border-top: 2px solid #09080b;
+  border-left: 2px solid #09080b;
+  border-right: 2px solid #3c3640;
+  border-bottom: 2px solid #3c3640;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.65rem;
+  font-size: 0.61rem;
+  font-weight: 700;
   text-align: center;
-  color: var(--text);
-  padding: 2px;
-  line-height: 1.1;
+  line-height: 1.05;
+  padding: 3px;
+  position: relative;
 }
-.mc-slot.out { width: 52px; height: 52px; border-color: var(--gold); background: var(--surface); }
-.mc-arrow { font-size: 1.3rem; color: var(--gold); }
+.mc-slot img.mc-ing-img {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  object-fit: contain;
+  display: block;
+}
+.mc-slot[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #120d16;
+  color: #f3e6cf;
+  border: 1px solid var(--border-gold);
+  border-radius: 2px;
+  padding: 3px 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  z-index: 50;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+}
+[data-theme="light"] .mc-slot {
+  background: #8b8378;
+  border-top-color: #544e46;
+  border-left-color: #544e46;
+  border-right-color: #ece6dc;
+  border-bottom-color: #ece6dc;
+  color: #fff;
+}
+.mc-slot.filled { background: #1d1a21; }
+[data-theme="light"] .mc-slot.filled { background: #756d63; }
 
-/* Callout */
-.callout {
-  background: var(--surface);
-  border-left: 4px solid var(--accent-bright);
+.mc-slot.out {
+  width: 48px;
+  height: 48px;
+  border-color: var(--border-gold);
+}
+.mc-arrow { font-size: 1.15rem; color: var(--gold); font-weight: 700; }
+.mc-count-badge {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+}
+.mc-unlock-note {
+  margin-top: 6px;
+  padding: 5px 8px;
+  background: var(--surface-slot);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
   border-radius: var(--radius-sm);
-  padding: 12px 15px;
-  margin: 14px 0;
-  font-size: 0.88rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
 }
-.callout.gold { border-left-color: var(--gold); }
-.callout.purple { border-left-color: var(--purple); }
+.mc-unlock-note strong {
+  color: var(--gold-bright);
+}
 
-/* Modals */
+/* --------------------------------------------------------------------------
+   MediaWiki Navbox & Official Attribution Footer
+   -------------------------------------------------------------------------- */
+.wiki-navbox {
+  margin-top: 24px;
+  border: 1px solid var(--border-burgundy);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface);
+  font-size: 0.8rem;
+}
+
+.wiki-navbox-head {
+  background: linear-gradient(180deg, var(--burgundy), var(--burgundy-dark));
+  color: #f3e6cf;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  padding: 7px 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.wiki-navbox-row {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  border-bottom: 1px solid var(--border);
+}
+.wiki-navbox-row:last-child { border-bottom: none; }
+.wiki-navbox-key {
+  background: var(--surface-2);
+  padding: 7px 10px;
+  font-weight: 600;
+  color: var(--gold);
+  border-right: 1px solid var(--border);
+}
+.wiki-navbox-val {
+  padding: 7px 11px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+
+.wiki-sources-footer {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--surface-slot);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.79rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Modals (Search, Article Detail & Screenshot Lightbox)
+   -------------------------------------------------------------------------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 8, 12, 0.78);
+  background: rgba(8, 7, 10, 0.8);
   display: none;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 16px;
-  z-index: 100;
+  padding: 5vh 14px;
+  z-index: 90;
 }
 .modal-backdrop.open { display: flex; }
+
 .modal-panel {
-  background: var(--bg-sheet);
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-md);
   width: min(760px, 100%);
-  max-height: 88vh;
+  max-height: 86vh;
+  background: var(--surface);
+  border: 1px solid var(--border-burgundy);
+  border-top: 2px solid var(--gold);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow);
+  overflow: hidden;
 }
-.lightbox-panel { width: min(1040px, 100%); }
+
+.modal-panel.lightbox-panel {
+  width: min(980px, 100%);
+}
+
 .modal-head {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
 }
-.modal-title { flex: 1; font-size: 1.2rem; color: var(--gold-bright); }
-.modal-body { padding: 18px; overflow-y: auto; }
-.lightbox-img { width: 100%; max-height: 72vh; object-fit: contain; display: block; border-radius: var(--radius-sm); background: #0d1117; }
-.lightbox-caption { margin-top: 8px; font-size: 0.86rem; color: var(--text-muted); text-align: center; }
 
-.wiki-footer {
-  margin-top: 30px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  font-size: 0.8rem;
-  color: var(--text-dim);
+.modal-head input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 0.96rem;
+  outline: none;
+}
+
+.modal-body { padding: 14px; overflow-y: auto; }
+
+.lightbox-img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  background: #0b0a0d;
+  border: 1px solid var(--border);
+}
+
+.search-result {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.search-result:hover {
+  background: var(--surface-2);
+  border-color: var(--border-gold);
 }
 
-.sidebar-scrim { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 50; }
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1140px) {
+  .content-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .wiki-article-layout { grid-template-columns: minmax(0, 1fr); }
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
-@media (max-width: 900px) {
-  .menu-btn { display: inline-block; }
+@media (max-width: 940px) {
+  .menu-btn { display: inline-flex; }
   .global-tag { display: none; }
-  .wiki-frame { grid-template-columns: 1fr; padding: 10px; }
+  .wiki-frame { grid-template-columns: minmax(0, 1fr); padding: 10px 10px 26px; }
   .wiki-rail {
     position: fixed;
-    top: 42px;
+    top: 38px;
     left: 0;
     bottom: 0;
-    width: 260px;
-    max-height: none;
-    border-radius: 0;
+    width: 245px;
+    padding: 12px;
+    background: var(--bg-void);
+    border-right: 1px solid var(--border-burgundy);
+    overflow-y: auto;
+    z-index: 60;
     transform: translateX(-105%);
-    transition: transform 0.2s ease;
-    z-index: 55;
+    transition: transform 0.22s ease;
   }
   .wiki-rail.open { transform: translateX(0); }
-  .sidebar-scrim.open { display: block; }
-  .wiki-sheet { padding: 16px; }
+  .sidebar-scrim.open {
+    display: block;
+    position: fixed;
+    inset: 38px 0 0 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 55;
+  }
+  .portal-lower-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  html, body { overflow-x: hidden; }
+  .wiki-global-bar { padding: 0 10px; gap: 6px; }
+  .global-left { gap: 6px; min-width: 0; }
+  .global-brand { font-size: 0.78rem; letter-spacing: 0.02em; white-space: nowrap; }
+  .theme-btn { padding: 3px 7px; font-size: 0.72rem; white-space: nowrap; }
+  .wiki-sheet { padding: 14px 12px 20px; }
+  .wiki-tabs-bar { flex-direction: column; align-items: stretch; gap: 6px; }
+  .wiki-tabs-group { flex-wrap: wrap; }
+  .wiki-tab { padding: 5px 9px; font-size: 0.77rem; }
+  .wiki-live-search { flex: none; max-width: none; min-width: 0; width: 100%; border-bottom: 1px solid var(--border-burgundy); border-radius: var(--radius-sm); }
+  .search-kbd { display: none; }
+  .live-search-dropdown { width: 100%; left: 0; right: 0; }
+  .portal-banner { padding: 18px 12px 16px; }
+  .hero-wordmark { font-size: 1.25rem; letter-spacing: 0.07em; }
+  .portal-banner p { font-size: 0.85rem; }
+  .content-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wiki-article-layout .wiki-gallery { grid-template-columns: minmax(0, 1fr); }
+  .packs-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .wiki-navbox-row { grid-template-columns: minmax(0, 1fr); }
+  .wiki-navbox-key { border-right: none; border-bottom: 1px solid var(--border); }
+}
+
+
+/* --------------------------------------------------------------------------
+   Trip Monogatari Additions: Individual 3D Boss Portraits, Weapon Showcase & Eye Checklist
+   -------------------------------------------------------------------------- */
+.boss-card-stage {
+  height: 178px;
+  background: radial-gradient(circle at 50% 58%, rgba(120, 34, 55, 0.28), var(--surface-slot) 78%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  padding: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.boss-card-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+  transition: transform 0.2s ease;
+}
+.card.clickable:hover .boss-card-stage img {
+  transform: scale(1.06);
+}
+.boss-tier-ribbon {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+}
+.boss-hp-ribbon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+.item-slot.xl {
+  width: 78px;
+  height: 78px;
+  min-width: 78px;
+  padding: 6px;
+  border-color: var(--border-gold);
+  background: radial-gradient(circle at 50% 45%, rgba(207, 169, 94, 0.14), var(--surface-slot) 82%);
+}
+.item-slot.xl img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.weapon-flavor {
+  font-style: italic;
+  font-size: 0.79rem;
+  color: var(--text-dim);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+.eye-progress-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border-burgundy);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.eye-progress-track {
+  height: 10px;
+  background: var(--surface-slot);
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.eye-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--burgundy), var(--gold));
+  transition: width 0.25s ease;
+}
+.card.eye-checked {
+  border-color: var(--emerald);
+  background: rgba(94, 166, 123, 0.08);
+}
+.calc-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-burgundy);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.calc-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.calc-stat-box {
+  background: var(--surface-slot);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  text-align: center;
+}
+.calc-stat-box .val {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+.calc-stat-box .lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+@media (max-width: 640px) {
+  .calc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

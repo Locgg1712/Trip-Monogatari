@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 3
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/hemolymph_leech": 1
+                  "trip_monogatari:_technical/mosco_blood_frenzy": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Túi Huyết Thanh Warped — mỗi nhát chém hút sinh lực hồi phục chủ nhân.",
+                  "text": "Rèn từ Túi Huyết Thanh Biến Dị (Warped Mosco).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Huyết Tương Hấp Huyết — Bùng phát bào tử huyết tương & gây suy yếu mục tiêu",
+                  "text": "✦ [Hấp Huyết & Combo 3] Cơn Đói Huyết Tương: Gây Weakness 3s & Hồi Máu Regen II 2s. Đòn thứ 3 hút cạn huyết tương (+4.0 Xuyên Giáp, Hồi Máu Tức Thì & Sức Mạnh I 3s)!",
                   "color": "#14B8A6",
                   "italic": false
+                },
+                {
+                  "text": "❝ Cơn khát huyết tương Nether không bao giờ ngủ yên trên lưỡi đao đỏ thẫm. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 3
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/volcanic_cataclysm": 1
+                  "trip_monogatari:_technical/devil_brimstone_nova": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Sừng Ác Quỷ Rực Cháy — ngọn lửa Nether không bao giờ tắt.",
+                  "text": "Rèn từ Sừng Ác Quỷ Pháo Đài Nether (Blazing Devil).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Hỏa Ngục Dung Nham — Thiêu đốt 5 giây & nổ tia dung nham xuyên giáp +2.5",
-                  "color": "#F97316",
+                  "text": "✦ [Hỏa Ngục & Combo 3] Tân Tinh Lưu Huỳnh: +2.5 Phép & Thiêu 5s. Đòn thứ 3 nổ Tân Tinh Lưu Huỳnh 4b (+4.5 Phép AoE & thiêu cháy toàn bộ mục tiêu gần)!",
+                  "color": "#EA580C",
                   "italic": false
+                },
+                {
+                  "text": "❝ Được tôi luyện giữa biển lưu huỳnh — thiêu rụi mọi sinh linh cản bước. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

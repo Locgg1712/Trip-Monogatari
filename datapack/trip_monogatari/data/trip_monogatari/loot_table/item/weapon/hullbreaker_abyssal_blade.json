@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 4
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/abyssal_surge": 1
+                  "trip_monogatari:_technical/hullbreaker_maelstrom": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 4 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 4 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Ngọc Trai Vực Thẳm — mang uy lực của cơn sóng thần đại dương.",
+                  "text": "Rèn từ Ngọc Trai Vực Thẳm Đại Dương (Hullbreaker).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Triều Cường Vực Sâu — Xoáy nước làm chậm & gây +2.5 sát thương đại dương",
+                  "text": "✦ [Vực Sâu & Combo 3] Áp Suất Vực Thẳm: +2.5 Phép & Slowness II 3s. Đòn thứ 3 tạo Xoáy Nước hút quái 4.5b (+5.0 Phép AoE & Ân Huệ Cá Heo 4s)!",
                   "color": "#06B6D4",
                   "italic": false
+                },
+                {
+                  "text": "❝ Không con tàu nào thoát khỏi vòng xoáy áp suất của cự thú đáy biển sâu. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

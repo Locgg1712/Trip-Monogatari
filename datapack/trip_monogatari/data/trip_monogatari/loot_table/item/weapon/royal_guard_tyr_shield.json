@@ -36,14 +36,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Mảnh Khiên Cận Vệ Hoàng Gia — +3 Giáp & +25% Kháng đẩy lùi khi cầm.",
+                  "text": "Rèn từ Mảnh Khiên Cận Vệ (Royal Guard) — +3 Giáp & +25% Kháng đẩy lùi.",
                   "color": "gray",
                   "italic": false
+                },
+                {
+                  "text": "✦ [Đỡ Đòn Khiên (1.5s CD)] Phản Xung Phalanx: Đỡ đòn thành công phóng xung chấn 4b gây 4.0 Phép + Slowness II 3s lên kẻ tấn công & ban Kháng Sát Thương I 2s!",
+                  "color": "#FACC15",
+                  "italic": false
+                },
+                {
+                  "text": "❝ Tường khiên Phalanx bất bại — kẻ nào dám đánh vào sẽ tự lãnh sóng phản xung. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },

@@ -29,7 +29,7 @@
                   "trip_monogatari:tier": 3
                 },
                 "minecraft:enchantments": {
-                  "trip_monogatari:_technical/thunder_strike": 1
+                  "trip_monogatari:_technical/magnetron_polarity_storm": 1
                 }
               }
             },
@@ -39,19 +39,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Vũ Khí Boss 3D",
+                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Lõi Nam Châm Magnetron — triệu gọi sấm sét mỗi lần vung búa.",
+                  "text": "Rèn từ Lõi Nam Châm Hầm Mỏ Sâu (Magnetron).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ Nội tại: Lôi Điện Nam Châm — Tỉ lệ 25% giáng tia sét & phát xung điện +2.0 sát thương",
+                  "text": "✦ [Lôi Từ & Combo 3] Từ Trường Lôi Đình: +2.0 Phép & 30% giáng Sét. Đòn thứ 3 hút từ trường 4.5b rồi giáng Sét Lôi Đình (+4.5 Phép AoE)!",
                   "color": "#3B82F6",
                   "italic": false
+                },
+                {
+                  "text": "❝ Kéo trọn kẻ thù vào tâm bão từ trường trước khi giáng búa lôi đình. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
                 }
               ]
             },
