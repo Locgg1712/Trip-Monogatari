@@ -3052,7 +3052,7 @@ window.TM_WIKI_DATA = {
       "color": "#FDE047",
       "tier": 4,
       "base": "warped_fungus_on_a_stick",
-      "model": "trip_monogatari:shield/holy_well_shield",
+      "model": "trip_monogatari:focus/holy_protective_seal",
       "icon": "assets/weapons/holy_well_aegis.png",
       "dmg": null,
       "spd": null,
@@ -5877,7 +5877,7 @@ window.TM_WIKI_DATA = {
       "source": "Trip Monogatari (Paper 26.3)",
       "title": "IX.3 • Thần Binh Netherite (Tier 3)",
       "color": "#EF4444",
-      "desc": "Sở hữu một Thần Binh Boss cấp Tier 3 (Muramasa, Huyết Kiếm, Mjolnir...).",
+      "desc": "Sở hữu một Thần Binh Boss cấp Tier 3 (Muramasa, Găng Huyết Tương, Mjolnir...).",
       "frame": "goal",
       "xp": 450
     },
@@ -5888,7 +5888,7 @@ window.TM_WIKI_DATA = {
       "source": "Trip Monogatari (Paper 26.3)",
       "title": "IX.4 • Sức Mạnh World Boss (Tier 4)",
       "color": "#A855F7",
-      "desc": "Sở hữu một Thần Binh World Boss cấp Tier 4!",
+      "desc": "Sở hữu một Phần Thưởng World Boss cấp Tier 4!",
       "frame": "challenge",
       "xp": 800
     },

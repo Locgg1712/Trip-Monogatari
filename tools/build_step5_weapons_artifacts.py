@@ -545,7 +545,7 @@ WEAPONS = [
         "color": "#FDE047",
         "tier": 4,
         "base": "minecraft:warped_fungus_on_a_stick",
-        "model": f"{NS}:shield/holy_well_shield",
+        "model": f"{NS}:focus/holy_protective_seal",
         "dmg": None,
         "spd": None,
         "passive": None,

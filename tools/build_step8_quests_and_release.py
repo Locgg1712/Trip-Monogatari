@@ -419,12 +419,12 @@ def build_5_chapter_quests() -> int:
         {"id": "a_freya_bow", "parent": f"{NS}:arsenal/root", "icon": {"id": "minecraft:bow", "components": {"minecraft:item_model": f"{NS}:ranged/freya_bow"}}, "title": "IX.7 • Thần Cung Freya (Mưa Sao Trời)", "color": "#38BDF8", "desc": "Chế tạo 3×3 hoặc nhặt Thần Cung Freya (rơi 20% từ Farseer / Void Worm).", "frame": "goal", "xp": 400, "criteria": {"c": inv_custom("item", "weapon_freya_celestial_bow")}},
         {"id": "a_aegir_trident", "parent": f"{NS}:arsenal/a_freya_bow", "icon": {"id": "minecraft:trident", "components": {"minecraft:item_model": f"{NS}:ranged/aegir_trident"}}, "title": "IX.8 • Đinh Ba Hải Thần Aegir", "color": "#06B6D4", "desc": "Chế tạo 3×3 hoặc nhặt Đinh Ba Aegir (20% từ Hullbreaker — gọi Sét Đại Dương!).", "frame": "challenge", "xp": 600, "criteria": {"c": inv_custom("item", "weapon_aegir_ocean_trident")}},
         {"id": "a_medusa_shield", "parent": f"{NS}:arsenal/root", "icon": {"id": "minecraft:shield", "components": {"minecraft:item_model": f"{NS}:shield/medusa_shield"}}, "title": "IX.9 • Khiên Hắc Xà Medusa (Hóa Đá)", "color": "#22C55E", "desc": "Chế tạo 3×3 hoặc nhặt Khiên Medusa (đỡ đòn hóa đá Slowness IV mọi quái áp sát!).", "frame": "goal", "xp": 420, "criteria": {"c": inv_custom("item", "weapon_medusa_aegis_shield")}},
-        {"id": "a_holy_shield", "parent": f"{NS}:arsenal/a_medusa_shield", "icon": {"id": "minecraft:shield", "components": {"minecraft:item_model": f"{NS}:shield/holy_well_shield"}}, "title": "IX.10 • Thánh Khiên Ánh Sáng", "color": "#FDE047", "desc": "Chế tạo 3×3 hoặc nhặt Thánh Khiên (+5 Giáp, +2 Tim, đỡ đòn hồi máu cả đội!).", "frame": "challenge", "xp": 750, "criteria": {"c": inv_custom("item", "weapon_holy_well_aegis")}},
+        {"id": "a_holy_shield", "parent": f"{NS}:arsenal/a_medusa_shield", "icon": {"id": "minecraft:warped_fungus_on_a_stick", "components": {"minecraft:item_model": f"{NS}:focus/holy_protective_seal"}}, "title": "IX.10 • Thánh Ấn Hộ Mệnh", "color": "#FDE047", "desc": "Chế tạo 3×3 hoặc nhặt Thánh Ấn Hộ Mệnh (chuột phải 12s CD dựng Vòng Thánh Quang hồi máu & kháng sát thương cả đội!).", "frame": "challenge", "xp": 750, "criteria": {"c": inv_custom("item", "weapon_holy_well_aegis")}},
         {
             "id": "a_all_3_shields", "parent": f"{NS}:arsenal/a_holy_shield",
             "icon": {"id": "minecraft:shield", "components": {"minecraft:item_model": f"{NS}:shield/tyr_shield"}},
-            "title": "IX.11 • Bất Khả Xâm Phạm (3/3 Khiên 3D)", "color": "#FACC15",
-            "desc": "Sưu tầm trọn bộ 3 Khiên Phản Đòn 3D: Đại Khiên Tyr, Khiên Medusa & Thánh Khiên Ánh Sáng!", "frame": "challenge", "xp": 1000,
+            "title": "IX.11 • Pháo Đài Hộ Vệ (Khiên & Thánh Ấn)", "color": "#FACC15",
+            "desc": "Sưu tầm trọn bộ 3 bảo vật hộ vệ: Đại Khiên Tyr, Khiên Medusa & Thánh Ấn Hộ Mệnh!", "frame": "challenge", "xp": 1000,
             "criteria": {
                 "tyr": inv_custom("item", "weapon_royal_guard_tyr_shield"),
                 "medusa": inv_custom("item", "weapon_medusa_aegis_shield"),

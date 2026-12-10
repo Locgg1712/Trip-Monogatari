@@ -2,18 +2,18 @@
   "parent": "trip_monogatari:arsenal/a_medusa_shield",
   "display": {
     "icon": {
-      "id": "minecraft:shield",
+      "id": "minecraft:warped_fungus_on_a_stick",
       "components": {
-        "minecraft:item_model": "trip_monogatari:shield/holy_well_shield"
+        "minecraft:item_model": "trip_monogatari:focus/holy_protective_seal"
       }
     },
     "title": {
-      "text": "IX.10 • Thánh Khiên Ánh Sáng",
+      "text": "IX.10 • Thánh Ấn Hộ Mệnh",
       "color": "#FDE047",
       "bold": true
     },
     "description": {
-      "text": "Chế tạo 3×3 hoặc nhặt Thánh Khiên (+5 Giáp, +2 Tim, đỡ đòn hồi máu cả đội!).",
+      "text": "Chế tạo 3×3 hoặc nhặt Thánh Ấn Hộ Mệnh (chuột phải 12s CD dựng Vòng Thánh Quang hồi máu & kháng sát thương cả đội!).",
       "color": "gray"
     },
     "frame": "challenge",

@@ -21,7 +21,7 @@
         "color": "#FDE047",
         "bold": true
       },
-      "minecraft:item_model": "trip_monogatari:shield/holy_well_shield",
+      "minecraft:item_model": "trip_monogatari:focus/holy_protective_seal",
       "minecraft:max_stack_size": 1,
       "minecraft:rarity": "epic",
       "minecraft:unbreakable": {},
