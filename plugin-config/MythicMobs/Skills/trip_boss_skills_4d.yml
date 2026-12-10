@@ -1,216 +1,280 @@
-# Group 4D — Signature Readable Mini-Boss & 3 Separate Witch Sisters Skills
-# Fair Challenger (Cards + Royal Greatsword), Magnetron (Magnetic Rings), Farseer (Galaxy Halo),
-# Mimic (Tongue + Gold), Kaidaia (Chaos Purple), Malificaia (Crimson Blood-Fire), Sylvanaia (Soul-Cyan Necro)
+# Group 4D — 5-Stage Spec-Compliant Mini-Boss & 3 Separate Witch Sisters Skills + Projectile Trail Helpers
 
-# ==================== 16. FAIR CHALLENGER (Fallen King + Floating Cards + Royal Greatsword) ====================
+# ==================== 4. FAIR CHALLENGER (Mini T2) ====================
+# 4.1 ChallengerRoyalCleave: 6.5s | 5b front arc (not 360!) | 14 DMG | 0.8s (16t)
 ChallengerRoyalCleave:
-  Cooldown: 5
+  Cooldown: 6
   Conditions:
-    - targetwithin{14}
+    - targetwithin{9}
   Skills:
     - state{mid=trip_fair_challenger;s=skill_royal_cleave;li=2;lo=3} @Self
-    - actionmessage{m="&b&l👑 FAIR CHALLENGER — &eVòng Bài & Hoàng Kiếm Trảm! &7(Né vòng sáng!)"} @PlayersInRadius{r=34}
+    - actionmessage{m="&b&l👑 FAIR CHALLENGER — &fTrảm Vương Quyền! &7(Né lùi hoặc vòng sau lưng!)"} @PlayersInRadius{r=32}
     - sound{s=entity.illusioner.cast_spell;v=1.5;p=1.2} @Self
-    - effect:particleorbital{p=dust;color=#38BDF8;size=1.6;r=4.2;points=18;t=18;i=1;oy=1.6} @Self
-    - effect:particlering{p=dust;color=#FACC15;size=1.6;r=7.5;points=48;y=0.35} @Self
+    - effect:particleline{p=dust;color=#6AE4FF;size=1.6;db=0.4;fromOrigin=true;yOffset=1.2} @Target
     - delay 16
     - sound{s=entity.player.attack.sweep;v=1.8;p=1.05} @Self
-    - effect:particles{p=sweep_attack;a=12;hs=3.8;vs=0.8;s=0.05;y=1.2} @Self
-    - effect:particles{p=enchant;a=36;hs=4.0;vs=1.2;s=0.14;y=1.2} @Self
-    - damage{a=15} @PlayersInRadius{r=7.5}
-    - throw{v=0.8;vy=0.35} @PlayersInRadius{r=7.5}
+    - effect:particles{p=sweep_attack;a=10;hs=2.6;vs=0.5;s=0.05;y=1.2} @Self
+    - effect:particles{p=snowflake;a=20;hs=2.6;vs=0.6;s=0.06;y=1.1} @Self
+    - damage{a=14} @PlayersInCone{a=120;r=5}
 
+# 4.2 ChallengerJudgmentThrust: 10s | 6b narrow locked thrust line | 17 DMG | 0.8s (16t)
 ChallengerJudgmentThrust:
-  Cooldown: 6
-  Conditions:
-    - targetwithin{15}
-  Skills:
-    - state{mid=trip_fair_challenger;s=skill_judgment_thrust;li=2;lo=3} @Self
-    - actionmessage{m="&b&l👑 FAIR CHALLENGER — &3Kiếm Phán Xét Hoàng Gia! &7(Né ngang tia lam!)"} @PlayersInRadius{r=34}
-    - sound{s=block.amethyst_cluster.hit;v=1.6;p=1.25} @Self
-    - effect:particleline{p=dust;color=#6AE4FF;size=1.8;db=0.4;fromOrigin=true;yOffset=1.35} @Target
-    - delay 15
-    - lunge{v=1.9;vy=0.18} @Target
-    - sound{s=entity.player.attack.crit;v=1.8;p=1.2} @Self
-    - effect:particleline{p=end_rod;db=0.45;fromOrigin=true;yOffset=1.35} @Target
-    - damage{a=16} @PlayersInRadius{r=6}
-    - potion{t=GLOWING;d=60;l=0} @PlayersInRadius{r=6}
-
-# ==================== 17. MAGNETRON (Magnetic Golem + Orbiting Waist Rings & Broken Sword) ====================
-MagnetronMagneticPull:
-  Cooldown: 6
-  Conditions:
-    - targetwithin{16}
-  Skills:
-    - state{mid=trip_magnetron;s=skill_1;li=2;lo=3} @Self
-    - actionmessage{m="&9&l⚡ MAGNETRON — &bTrường Lực Hút Từ Tính! &7(Sắp bị kéo vào & giật sét!)"} @PlayersInRadius{r=36}
-    - sound{s=block.beacon.ambient;v=1.8;p=1.3} @Self
-    - effect:particleorbital{p=dust;color=#3B82F6;size=1.8;r=9.0;points=30;t=18;i=1;oy=1.3} @Self
-    - effect:particlering{p=electric_spark;r=10;points=56;y=0.5} @Self
-    - delay 14
-    - pull{v=9.5} @PlayersInRadius{r=12}
-    - delay 6
-    - sound{s=entity.lightning_bolt.impact;v=1.5;p=1.35} @Self
-    - effect:particlesphere{p=electric_spark;r=5.0;a=56;y=1.4} @Self
-    - damage{a=15} @PlayersInRadius{r=7}
-    - potion{t=SLOWNESS;d=50;l=1} @PlayersInRadius{r=7}
-
-MagnetronPolarityBeam:
-  Cooldown: 6
-  Conditions:
-    - targetwithin{16}
-  Skills:
-    - state{mid=trip_magnetron;s=skill_2;li=2;lo=3} @Self
-    - actionmessage{m="&9&l⚡ MAGNETRON — &bTia Đảo Cực Điện Từ! &7(Né ngang đường tia điện!)"} @PlayersInRadius{r=36}
-    - sound{s=block.copper_bulb.turn_on;v=1.8;p=0.8} @Self
-    - effect:particleline{p=dust;color=#60A5FA;size=1.8;db=0.4;fromOrigin=true;yOffset=1.6} @Target
-    - delay 16
-    - sound{s=entity.trident.thunder;v=1.5;p=1.4} @Self
-    - effect:particleline{p=electric_spark;db=0.35;fromOrigin=true;yOffset=1.6} @Target
-    - damage{a=17} @PlayersInRadius{r=10}
-    - throw{v=1.2;vy=0.45} @PlayersInRadius{r=10}
-
-# ==================== 18. FARSEER (Void Prophet + Orbiting Galaxy Halo & Eyes) ====================
-FarseerPsychicBeam:
-  Cooldown: 5
-  Conditions:
-    - targetwithin{20}
-  Skills:
-    - state{mid=trip_farseer;s=skill_1;li=2;lo=3} @Self
-    - actionmessage{m="&d&l👁 FARSEER — &5Nhãn Quang Thiên Hà! &7(Né ngang chùm tia tâm linh!)"} @PlayersInRadius{r=38}
-    - sound{s=entity.enderman.stare;v=1.6;p=1.15} @Self
-    - effect:particleline{p=dust;color=#A855F7;size=1.8;db=0.45;fromOrigin=true;yOffset=2.0} @Target
-    - effect:particleorbital{p=end_rod;r=2.2;points=16;t=16;i=1;oy=2.2} @Self
-    - delay 17
-    - sound{s=entity.warden.sonic_boom;v=1.4;p=1.45} @Self
-    - effect:particleline{p=end_rod;db=0.4;fromOrigin=true;yOffset=2.0} @Target
-    - effect:particleline{p=portal;db=0.45;fromOrigin=true;yOffset=2.0} @Target
-    - damage{a=16} @PlayersInRadius{r=14}
-    - potion{t=LEVITATION;d=22;l=1} @PlayersInRadius{r=14}
-
-FarseerMindShatter:
-  Cooldown: 6
-  Conditions:
-    - targetwithin{16}
-  Skills:
-    - state{mid=trip_farseer;s=skill_2;li=2;lo=3} @Self
-    - actionmessage{m="&d&l👁 FARSEER — &5Vỡ Vụn Tâm Trí! &7(Rời khỏi vòng sao tím!)"} @PlayersInRadius{r=36}
-    - sound{s=entity.elder_guardian.curse;v=1.5;p=1.15} @Self
-    - effect:particleorbital{p=dust;color=#E879F9;size=1.7;r=5.5;points=22;t=18;i=1;oy=1.2} @Target
-    - effect:particlering{p=enchant;r=8.5;points=48;y=0.4} @Self
-    - delay 18
-    - sound{s=block.amethyst_block.break;v=1.8;p=0.8} @Self
-    - effect:particles{p=dragon_breath;a=36;hs=4.0;vs=1.4;s=0.1;y=1.0} @Self
-    - damage{a=15} @PlayersInRadius{r=8.5}
-    - potion{t=NAUSEA;d=80;l=0} @PlayersInRadius{r=8.5}
-    - potion{t=GLOWING;d=80;l=0} @PlayersInRadius{r=8.5}
-
-# ==================== 19. MIMIC (Toothed Treasure Chest + Whipping Tongue & Gold Coins) ====================
-MimicTongueLash:
-  Cooldown: 4
-  Conditions:
-    - targetwithin{12}
-  Skills:
-    - state{mid=trip_mimic;s=skill_1;li=2;lo=3} @Self
-    - actionmessage{m="&6&l📦 MIMIC — &cQuất Lưỡi Bắt Mồi! &7(Né tia hồng kẻo bị kéo!)"} @PlayersInRadius{r=26}
-    - sound{s=block.chest.open;v=1.6;p=0.75} @Self
-    - effect:particleline{p=dust;color=#F43F5E;size=1.8;db=0.35;fromOrigin=true;yOffset=0.9} @Target
-    - delay 13
-    - sound{s=entity.frog.tongue;v=1.8;p=0.7} @Self
-    - pull{v=8.0} @PlayersInRadius{r=9}
-    - damage{a=12} @PlayersInRadius{r=7}
-
-MimicLeapingChomp:
-  Cooldown: 5
+  Cooldown: 9
   Conditions:
     - targetwithin{11}
   Skills:
-    - state{mid=trip_mimic;s=skill_2;li=2;lo=3} @Self
-    - actionmessage{m="&6&l📦 MIMIC — &eBật Nhảy Ngoạm Vàng! &7(Tránh điểm rơi!)"} @PlayersInRadius{r=26}
-    - sound{s=entity.evoker_fangs.attack;v=1.5;p=0.85} @Self
-    - effect:particlering{p=dust;color=#F59E0B;size=1.7;r=5.5;points=36;y=0.25} @Target
-    - delay 14
-    - leap{v=230} @Target
-    - delay 7
-    - sound{s=block.chest.close;v=1.8;p=0.65} @Self
-    - effect:particles{p=wax_on;a=32;hs=2.5;vs=1.2;s=0.12;y=0.7} @Self
-    - effect:particles{p=crit;a=24;hs=2.2;vs=0.8;s=0.1;y=0.7} @Self
-    - damage{a=15} @PlayersInRadius{r=5.5}
-    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=5.5}
+    - state{mid=trip_fair_challenger;s=skill_judgment_thrust;li=2;lo=3} @Self
+    - actionmessage{m="&b&l👑 FAIR CHALLENGER — &fĐâm Phán Quyết! &7(Né ngang đường trắng-xanh!)"} @PlayersInRadius{r=34}
+    - sound{s=block.amethyst_cluster.hit;v=1.6;p=1.25} @Self
+    - skill{s=ChallengerJudgmentThrust_Locked} @TargetLocation
 
-# ==================== 20-22. TAM TỶ PHÙ THỦY (3 SEPARATE SISTERS — 3 DISTINCT ELEMENTAL PALETTES!) ====================
-# 20. KAIDAIA — Eldest Sister (CHAOS PURPLE)
-WitchHexPotion:
-  Cooldown: 5
-  Conditions:
-    - targetwithin{18}
+ChallengerJudgmentThrust_Locked:
   Skills:
-    - state{mid=trip_witch_kaidaia;s=skill_1;li=2;lo=3} @Self
-    - actionmessage{m="&5&l✦ KAIDAIA (Hỗn Mang) — &dBình Nguyền Hỗn Mang! &7(Né vòng thuốc tím!)"} @PlayersInRadius{r=34}
-    - sound{s=entity.witch.throw;v=1.6;p=0.85} @Self
-    - effect:particleline{p=dust;color=#C084FC;size=1.7;db=0.4;fromOrigin=true;yOffset=1.5} @Target
-    - effect:particlering{p=witch;r=6.5;points=40;y=0.3} @Target
+    - effect:particleline{p=dust;color=#BAE6FD;size=1.7;db=0.35;fromOrigin=true;yOffset=1.25} @Origin
     - delay 16
-    - sound{s=entity.splash_potion.break;v=1.7;p=0.9} @Target
-    - effect:particles{p=witch;a=42;hs=3.8;vs=1.2;s=0.12;y=0.8} @Target
-    - effect:particlering{p=dust;color=#A855F7;size=1.8;r=6.5;points=48;y=0.6} @Target
-    - damage{a=13} @PlayersInRadius{r=10}
-    - potion{t=POISON;d=80;l=0} @PlayersInRadius{r=10}
-    - potion{t=SLOWNESS;d=60;l=0} @PlayersInRadius{r=10}
+    - lunge{v=1.8;vy=0.14} @Origin
+    - sound{s=entity.player.attack.crit;v=1.8;p=1.2} @Self
+    - projectile{v=28;i=1;hR=0.95;vR=1.5;mr=6.5;sb=true;hnp=true;syo=1.25;tyo=1.0;sE=false;onTick=VfxLineIce;onHit=ChallengerJudgmentThrust_Hit} @Origin
 
-WitchCovenRitual:
-  Cooldown: 8
+ChallengerJudgmentThrust_Hit:
+  Skills:
+    - damage{a=17} @Target
+
+# ==================== 6. MAGNETRON (Mini T3) ====================
+# 6.1 MagnetronMagneticPull: 7.5s | 10b + 6x 3D Converging Iron Shards + bounded pull | 14 DMG | 0.8s (16t)
+MagnetronMagneticPull:
+  Cooldown: 7
+  Conditions:
+    - targetwithin{14}
+  Skills:
+    - state{mid=trip_magnetron;s=skill_1;li=2;lo=3} @Self
+    - actionmessage{m="&9&l⚡ MAGNETRON — &bLực Hút Từ Trường! &7(Chạy ra rìa vòng 10b!)"} @PlayersInRadius{r=36}
+    - sound{s=block.beacon.ambient;v=1.7;p=1.25} @Self
+    - command{c="execute positioned <caster.l.x> <caster.l.y> <caster.l.z> rotated <caster.l.yaw> 0 run function trip_monogatari:boss_vfx/magnetron_shards"} @Self
+    - effect:particlering{p=dust;color=#3B82F6;size=1.8;r=10;points=60;y=0.2} @Self
+    - delay 10
+    - pull{v=5.5} @PlayersInRadius{r=10}
+    - delay 6
+    - sound{s=entity.lightning_bolt.impact;v=1.5;p=1.35} @Self
+    - effect:particlesphere{p=electric_spark;r=4.2;a=44;y=1.4} @Self
+    - damage{a=14} @PlayersInRadius{r=10}
+
+# 6.2 MagnetronPolarityBeam: 11s | 12b locked electric beam | 18 DMG | 0.8s (16t)
+MagnetronPolarityBeam:
+  Cooldown: 10
+  Conditions:
+    - targetwithin{15}
+  Skills:
+    - state{mid=trip_magnetron;s=skill_2;li=2;lo=3} @Self
+    - actionmessage{m="&9&l⚡ MAGNETRON — &bTia Phân Cực Sấm Sét! &7(Né ngang trục tia điện 12b!)"} @PlayersInRadius{r=36}
+    - sound{s=block.copper_bulb.turn_on;v=1.8;p=0.85} @Self
+    - skill{s=MagnetronPolarityBeam_Locked} @TargetLocation
+
+MagnetronPolarityBeam_Locked:
+  Skills:
+    - effect:particleline{p=dust;color=#60A5FA;size=1.7;db=0.4;fromOrigin=true;yOffset=1.55} @Origin
+    - effect:particlering{p=dust;color=#EF4444;size=1.3;r=1.8;points=16;y=1.6} @Self
+    - delay 16
+    - sound{s=entity.trident.thunder;v=1.5;p=1.4} @Self
+    - projectile{v=30;i=1;hR=1.0;vR=1.5;mr=12;sb=true;hnp=true;syo=1.55;tyo=1.0;sE=false;onTick=VfxLineElectric;onHit=MagnetronPolarityBeam_Hit} @Origin
+
+MagnetronPolarityBeam_Hit:
+  Skills:
+    - effect:particles{p=electric_spark;a=18;hs=0.8;vs=0.8;s=0.1;y=1.0} @Target
+    - damage{a=18} @Target
+
+# ==================== 5. FARSEER (Mini T3) ====================
+# 5.1 FarseerPsychicBeam: 7s | 14b narrow locked psychic beam | 16 DMG | 0.8s (16t)
+FarseerPsychicBeam:
+  Cooldown: 6
   Conditions:
     - targetwithin{16}
   Skills:
-    - state{mid=trip_witch_kaidaia;s=skill_2;li=2;lo=3} @Self
-    - actionmessage{m="&5&l✦ KAIDAIA (Hỗn Mang) — &dPháp Trận Tam Tỷ! &7(Nổ vòng tím & hồi máu đồng đội!)"} @PlayersInRadius{r=36}
-    - sound{s=entity.witch.celebrate;v=1.6;p=0.85} @Self
-    - effect:particleorbital{p=dust;color=#C084FC;size=1.8;r=7.0;points=26;t=20;i=1;oy=1.0} @Self
-    - effect:particlering{p=dragon_breath;r=10;points=60;y=0.35} @Self
-    - delay 18
-    - sound{s=entity.evoker.cast_spell;v=1.7;p=0.9} @Self
-    - effect:particles{p=dragon_breath;a=38;hs=4.5;vs=1.2;s=0.12;y=0.9} @Self
-    - damage{a=15} @PlayersInRadius{r=10}
-    - heal{a=22} @Self
-    - throw{v=0.7;vy=0.35} @PlayersInRadius{r=10}
+    - state{mid=trip_farseer;s=skill_1;li=2;lo=3} @Self
+    - actionmessage{m="&d&l👁 FARSEER — &5Tia Tâm Linh! &7(Né ngang đường ngắm tím 14b!)"} @PlayersInRadius{r=38}
+    - sound{s=entity.enderman.stare;v=1.6;p=1.15} @Self
+    - skill{s=FarseerPsychicBeam_Locked} @TargetLocation
 
-# 21. MALIFICAIA — Middle Sister (CRIMSON BLOOD-FIRE)
-MalificaiaBloodHex:
+FarseerPsychicBeam_Locked:
+  Skills:
+    - effect:particlesphere{p=dust;color=#A855F7;size=1.4;r=1.5;a=20;y=1.9} @Self
+    - effect:particleline{p=dust;color=#C084FC;size=1.6;db=0.45;fromOrigin=true;yOffset=1.9} @Origin
+    - delay 16
+    - sound{s=entity.warden.sonic_boom;v=1.4;p=1.45} @Self
+    - projectile{v=30;i=1;hR=0.9;vR=1.5;mr=14;sb=true;hnp=true;syo=1.9;tyo=1.0;sE=false;onTick=VfxLineVoid;onHit=FarseerPsychicBeam_Hit} @Origin
+
+FarseerPsychicBeam_Hit:
+  Skills:
+    - effect:particles{p=end_rod;a=14;hs=0.7;vs=0.7;s=0.08;y=1.0} @Target
+    - damage{a=16} @Target
+
+# 5.2 FarseerMindShatter: 11s | 9b expanding psychic pulse ring | 15 DMG | 0.8s (16t)
+FarseerMindShatter:
+  Cooldown: 10
+  Conditions:
+    - targetwithin{14}
+  Skills:
+    - state{mid=trip_farseer;s=skill_2;li=2;lo=3} @Self
+    - actionmessage{m="&d&l👁 FARSEER — &5Nghiền Nát Tâm Trí! &7(Rút khỏi vòng sóng 9b!)"} @PlayersInRadius{r=36}
+    - sound{s=entity.elder_guardian.curse;v=1.5;p=1.15} @Self
+    - effect:particlering{p=dust;color=#E879F9;size=1.8;r=9;points=56;y=0.2} @Self
+    - delay 8
+    - effect:particlering{p=end_rod;r=9;points=56;y=0.25} @Self
+    - delay 8
+    - sound{s=block.amethyst_block.break;v=1.8;p=0.8} @Self
+    - effect:particlering{p=witch;r=9;points=60;y=0.8} @Self
+    - damage{a=15} @PlayersInRadius{r=9}
+
+# ==================== 1. MIMIC (Mini T1) ====================
+# 1.1 MimicTongueLash: 5.5s | 6b front sweep arc + 3D Crimson Tongue! | 12 DMG | 0.8s (16t)
+MimicTongueLash:
   Cooldown: 5
   Conditions:
-    - targetwithin{18}
+    - targetwithin{9}
   Skills:
-    - state{mid=trip_witch_malificaia;s=skill_1;li=2;lo=3} @Self
-    - actionmessage{m="&c&l🔥 MALIFICAIA (Huyết Hỏa) — &4Huyết Hỏa Đốt Hồn! &7(Né cột lửa máu đỏ!)"} @PlayersInRadius{r=34}
-    - sound{s=entity.witch.throw;v=1.5;p=0.75} @Self
-    - effect:particleline{p=dust;color=#EF4444;size=1.8;db=0.4;fromOrigin=true;yOffset=1.5} @Target
-    - effect:particlering{p=dust;color=#DC2626;size=1.6;r=6.5;points=40;y=0.3} @Target
+    - state{mid=trip_mimic;s=skill_1;li=2;lo=3} @Self
+    - actionmessage{m="&6&l📦 MIMIC — &cQuất Lưỡi! &7(Né sang hai bên hoặc lùi khỏi cung 6b!)"} @PlayersInRadius{r=26}
+    - sound{s=block.chest.open;v=1.6;p=0.75} @Self
+    - effect:particleline{p=dust;color=#BE123C;size=1.6;db=0.4;fromOrigin=true;yOffset=0.85} @Target
     - delay 16
-    - sound{s=entity.blaze.shoot;v=1.7;p=1.05} @Self
-    - effect:particles{p=flame;a=38;hs=3.2;vs=1.8;s=0.12;y=0.9} @Target
-    - effect:particles{p=crimson_spore;a=36;hs=3.5;vs=1.4;s=0.12;y=0.9} @Target
-    - damage{a=14} @PlayersInRadius{r=10}
-    - ignite{ticks=70} @PlayersInRadius{r=10}
-    - potion{t=WITHER;d=60;l=0} @PlayersInRadius{r=10}
-    - heal{a=16} @Self
+    - command{c="execute positioned <caster.l.x> <caster.l.y> <caster.l.z> rotated <caster.l.yaw> 0 run function trip_monogatari:boss_vfx/mimic_tongue"} @Self
+    - sound{s=entity.frog.tongue;v=1.8;p=0.7} @Self
+    - effect:particles{p=sweep_attack;a=6;hs=2.2;vs=0.4;s=0.05;y=0.9} @Self
+    - damage{a=12} @PlayersInCone{a=100;r=6}
 
-# 22. SYLVANAIA — Youngest Sister (SOUL-CYAN DEATH-FROST)
-SylvanaiaDeathRitual:
+# 1.2 MimicLeapingChomp: 8.5s | 5b target-locked landing circle | 15 DMG | 0.8s (16t)
+MimicLeapingChomp:
+  Cooldown: 8
+  Conditions:
+    - targetwithin{10}
+  Skills:
+    - state{mid=trip_mimic;s=skill_2;li=2;lo=3} @Self
+    - actionmessage{m="&6&l📦 MIMIC — &eNhảy Vồ Ngoạm! &7(Né khỏi vòng đáp 5b!)"} @PlayersInRadius{r=26}
+    - sound{s=entity.evoker_fangs.attack;v=1.5;p=0.85} @Self
+    - skill{s=MimicLeapingChomp_Locked} @TargetLocation
+
+MimicLeapingChomp_Locked:
+  Skills:
+    - effect:particlering{p=dust;color=#F59E0B;size=1.7;r=5;points=36;y=0.2} @Origin
+    - delay 8
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.7;r=5;points=36;y=0.25} @Origin
+    - delay 8
+    - leap{v=220} @Origin
+    - sound{s=block.chest.close;v=1.8;p=0.65} @Origin
+    - effect:particles{p=crit;a=22;hs=2.0;vs=0.6;s=0.08;y=0.6} @Origin
+    - damage{a=15} @PlayersNearOrigin{r=5}
+
+# ==================== 3. TAM TỶ PHÙ THỦY (3 Separate Models!) ====================
+# 3.2 WitchHexPotion: 6.5s | 12b target-locked 3D Lobbed Splash Potion! | 13 DMG | 0.8s (16t)
+WitchHexPotion:
   Cooldown: 6
   Conditions:
-    - targetwithin{18}
+    - targetwithin{14}
+  Skills:
+    - state{mid=trip_witch_kaidaia;s=skill_1;li=2;lo=3} @Self
+    - actionmessage{m="&5&l✦ TAM TỶ PHÙ THỦY — &aLọ Độc Nguyền! &7(Né khỏi điểm rơi lọ độc 3D!)"} @PlayersInRadius{r=34}
+    - sound{s=entity.witch.throw;v=1.6;p=0.85} @Self
+    - skill{s=WitchHexPotion_Locked} @TargetLocation
+
+WitchHexPotion_Locked:
+  Skills:
+    - command{c="execute positioned <origin.x> <origin.y> <origin.z> run function trip_monogatari:boss_vfx/witch_potion_drop"} @Origin
+    - effect:particlering{p=dust;color=#84CC16;size=1.7;r=4.5;points=36;y=0.2} @Origin
+    - delay 8
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.6;r=4.5;points=36;y=0.25} @Origin
+    - delay 8
+    - sound{s=entity.splash_potion.break;v=1.7;p=0.9} @Origin
+    - effect:particles{p=witch;a=32;hs=2.4;vs=0.8;s=0.08;y=0.5} @Origin
+    - damage{a=13} @PlayersNearOrigin{r=4.5}
+
+# 3.3 WitchCovenRitual: 11s | 10b ground rune circle + enchant/dragon_breath | 15 DMG | 0.8s (16t)
+WitchCovenRitual:
+  Cooldown: 10
+  Conditions:
+    - targetwithin{14}
+  Skills:
+    - state{mid=trip_witch_kaidaia;s=skill_2;li=2;lo=3} @Self
+    - actionmessage{m="&5&l✦ TAM TỶ PHÙ THỦY — &dNghi Lễ Hắc Ám! &7(Rời khỏi vòng rune tím 10b!)"} @PlayersInRadius{r=36}
+    - sound{s=entity.witch.celebrate;v=1.6;p=0.85} @Self
+    - effect:particlering{p=dust;color=#C084FC;size=1.8;r=10;points=64;y=0.2} @Self
+    - effect:particles{p=enchant;a=28;hs=3.0;vs=1.2;s=0.1;y=1.0} @Self
+    - delay 8
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.8;r=10;points=64;y=0.25} @Self
+    - delay 8
+    - sound{s=entity.evoker.cast_spell;v=1.7;p=0.9} @Self
+    - effect:particlering{p=dragon_breath;r=10;points=64;y=0.6} @Self
+    - damage{a=15} @PlayersInRadius{r=10}
+
+# Malificaia (Middle Sister — Lobbed 3D Hex Potion + Crimson Blood Hex)
+MalificaiaBloodHex:
+  Cooldown: 6
+  Conditions:
+    - targetwithin{14}
+  Skills:
+    - state{mid=trip_witch_malificaia;s=skill_1;li=2;lo=3} @Self
+    - actionmessage{m="&c&l🔥 MALIFICAIA — &aLọ Độc Huyết Nguyền! &7(Né khỏi điểm rơi lọ 3D!)"} @PlayersInRadius{r=34}
+    - sound{s=entity.witch.throw;v=1.6;p=0.8} @Self
+    - skill{s=WitchHexPotion_Locked} @TargetLocation
+
+# Sylvanaia (Youngest Sister — Ground Coven Ritual with Soul-Cyan/Purple Runes)
+SylvanaiaDeathRitual:
+  Cooldown: 10
+  Conditions:
+    - targetwithin{14}
   Skills:
     - state{mid=trip_witch_sylvanaia;s=skill_2;li=2;lo=3} @Self
-    - actionmessage{m="&b&l❄ SYLVANAIA (Tử Linh) — &3Khúc Cầu Hồn Băng Tử! &7(Rời khỏi vòng lửa linh hồn!)"} @PlayersInRadius{r=34}
+    - actionmessage{m="&b&l❄ SYLVANAIA — &dNghi Lễ Hắc Ám! &7(Rời khỏi vòng rune 10b!)"} @PlayersInRadius{r=34}
     - sound{s=entity.wither.ambient;v=1.4;p=1.2} @Self
-    - effect:particleorbital{p=dust;color=#22D3EE;size=1.7;r=6.0;points=24;t=18;i=1;oy=1.1} @Self
-    - effect:particlering{p=soul_fire_flame;r=9.5;points=56;y=0.35} @Self
-    - delay 18
+    - effect:particlering{p=dust;color=#22D3EE;size=1.8;r=10;points=64;y=0.2} @Self
+    - effect:particles{p=enchant;a=26;hs=3.0;vs=1.2;s=0.1;y=1.0} @Self
+    - delay 8
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.8;r=10;points=64;y=0.25} @Self
+    - delay 8
     - sound{s=entity.evoker.cast_spell;v=1.6;p=0.85} @Self
-    - effect:particles{p=soul_fire_flame;a=36;hs=4.2;vs=1.4;s=0.1;y=0.8} @Self
-    - effect:particles{p=snowflake;a=44;hs=4.5;vs=1.6;s=0.08;y=1.0} @Self
-    - damage{a=14} @PlayersInRadius{r=9.5}
-    - potion{t=SLOWNESS;d=80;l=1} @PlayersInRadius{r=9.5}
-    - potion{t=WEAKNESS;d=80;l=0} @PlayersInRadius{r=9.5}
-    - potion{t=DARKNESS;d=40;l=0} @PlayersInRadius{r=9.5}
+    - effect:particlering{p=dragon_breath;r=10;points=64;y=0.6} @Self
+    - damage{a=15} @PlayersInRadius{r=10}
+
+# ==================== PROJECTILE TRAIL VFX HELPERS (Lightweight 1-particle ticks) ====================
+VfxLineGold:
+  Skills:
+    - effect:particles{p=dust;color=#FDE047;size=1.5;a=2;hs=0.1;vs=0.1;s=0.01} @Origin
+    - effect:particles{p=end_rod;a=1;hs=0.05;vs=0.05;s=0.01} @Origin
+
+VfxLineCrimson:
+  Skills:
+    - effect:particles{p=dust;color=#EF4444;size=1.6;a=2;hs=0.12;vs=0.12;s=0.01} @Origin
+    - effect:particles{p=crit;a=1;hs=0.08;vs=0.08;s=0.01} @Origin
+
+VfxLineAmber:
+  Skills:
+    - effect:particles{p=dust;color=#F59E0B;size=1.7;a=2;hs=0.15;vs=0.15;s=0.01} @Origin
+
+VfxLineIce:
+  Skills:
+    - effect:particles{p=dust;color=#BAE6FD;size=1.5;a=2;hs=0.1;vs=0.1;s=0.01} @Origin
+    - effect:particles{p=snowflake;a=1;hs=0.08;vs=0.08;s=0.01} @Origin
+
+VfxLineElectric:
+  Skills:
+    - effect:particles{p=dust;color=#60A5FA;size=1.6;a=2;hs=0.12;vs=0.12;s=0.01} @Origin
+    - effect:particles{p=electric_spark;a=2;hs=0.1;vs=0.1;s=0.02} @Origin
+
+VfxLineVoid:
+  Skills:
+    - effect:particles{p=dust;color=#C084FC;size=1.6;a=2;hs=0.12;vs=0.12;s=0.01} @Origin
+    - effect:particles{p=dragon_breath;a=1;hs=0.08;vs=0.08;s=0.01} @Origin
+
+VfxLineAtomic:
+  Skills:
+    - effect:particles{p=dust;color=#4ADE80;size=2.1;a=3;hs=0.18;vs=0.18;s=0.01} @Origin
+    - effect:particles{p=happy_villager;a=1;hs=0.15;vs=0.15;s=0.01} @Origin
+
+VfxLineOcean:
+  Skills:
+    - effect:particles{p=dust;color=#0EA5E9;size=1.9;a=2;hs=0.2;vs=0.2;s=0.01} @Origin
+    - effect:particles{p=bubble_pop;a=2;hs=0.2;vs=0.2;s=0.02} @Origin
+
+VfxLineFlame:
+  Skills:
+    - effect:particles{p=flame;a=3;hs=0.12;vs=0.12;s=0.02} @Origin
+    - effect:particles{p=dust;color=#F97316;size=1.5;a=2;hs=0.1;vs=0.1;s=0.01} @Origin

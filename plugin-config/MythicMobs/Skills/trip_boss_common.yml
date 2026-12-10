@@ -1,19 +1,23 @@
-# Common cinematic announcements & Coven multi-sister summoning (22 Boss Models)
+# Common cinematic death announcement & Coven 3-Sister triangle summoning
 TripBossDeathAnnounce:
   Skills:
     - sound{s=ui.toast.challenge_complete;v=1.3;p=1.0} @PlayersInRadius{r=48}
     - effect:particlesphere{p=dust;color=#FDE047;size=1.6;r=3.5;a=40;y=1.5} @Self
-    - effect:particles{p=totem_of_undying;a=65;hs=2.2;vs=2.2;s=0.22;y=1.4} @Self
+    - effect:particles{p=totem_of_undying;a=60;hs=2.0;vs=2.0;s=0.2;y=1.4} @Self
     - message{m="&6&l✦ [TRIP BOSS] &eMột Boss 3D huyền thoại vừa bị hạ gục! Chiến Lợi Phẩm & Ấn Ký Rèn đang rơi xuống..."} @PlayersInRadius{r=56}
 
+# 3.1 Gọi Tam Tỷ (WitchSummonSisters) — 3-layer rune circle + 3 distinct columns + triangle formation (0 DMG)
 WitchSummonSisters:
   Cooldown: 9999
   Skills:
-    - effect:particlering{p=dust;color=#C084FC;size=1.7;r=4.5;points=36;y=0.25} @Self
-    - effect:particlering{p=dust;color=#EF4444;size=1.5;r=3.2;points=28;y=0.45} @Self
-    - effect:particlering{p=dust;color=#22D3EE;size=1.5;r=2.0;points=20;y=0.65} @Self
+    - state{mid=trip_witch_kaidaia;s=spawn;li=2;lo=4} @Self
+    - sound{s=entity.evoker.prepare_summon;v=1.6;p=0.85} @Self
+    - effect:particlering{p=dust;color=#C084FC;size=1.7;r=3.5;points=36;y=0.2} @Self
+    - effect:particlering{p=dust;color=#EF4444;size=1.5;r=2.5;points=28;y=0.4} @Self
+    - effect:particlering{p=dust;color=#22D3EE;size=1.5;r=1.5;points=20;y=0.6} @Self
+    - delay 12
     - summon{type=TRIP_BOSS_WITCH_MALIFICAIA;amount=1;radius=3} @Self
     - summon{type=TRIP_BOSS_WITCH_SYLVANAIA;amount=1;radius=3} @Self
     - sound{s=entity.witch.celebrate;v=1.6;p=0.82} @Self
-    - effect:particles{p=witch;a=40;hs=2.5;vs=1.5;s=0.1;y=1.2} @Self
-    - message{m="&5&l✦ [TAM TỶ PHÙ THỦY] &dKaidaia (Hỗn Mang)&7, &cMalificaia (Huyết Hỏa) &7& &bSylvanaia (Tử Linh) &7đã cùng hiện thân!"} @PlayersInRadius{r=48}
+    - effect:particles{p=witch;a=36;hs=2.8;vs=1.8;s=0.08;y=1.2} @Self
+    - message{m="&5&l✦ [TAM TỶ PHÙ THỦY] &dKaidaia (Trưởng Tỷ)&7, &cMalificaia (Lọ Độc Nguyền) &7& &bSylvanaia (Nghi Lễ Hắc Ám) &7đã lập trận tam giác!"} @PlayersInRadius{r=48}

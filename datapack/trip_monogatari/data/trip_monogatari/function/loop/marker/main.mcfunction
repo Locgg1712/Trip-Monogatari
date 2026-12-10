@@ -5,3 +5,5 @@ execute if entity @s[tag=tm.summon_ritual] run function trip_monogatari:boss/rit
 execute if entity @s[tag=tm.forge_altar] run function trip_monogatari:altar/tick
 execute if entity @s[tag=tm.summon_altar] run function trip_monogatari:summon_altar/tick
 execute if entity @s[tag=tm.lava_fish_node] run function trip_monogatari:fishing/lava_node/tick
+execute if entity @s[tag=tm.vfx_ctrl] run function trip_monogatari:boss_vfx/tick_ctrl
+execute if entity @s[tag=tm.vfx_ctrl] run function trip_monogatari:boss_vfx/tick_ctrl

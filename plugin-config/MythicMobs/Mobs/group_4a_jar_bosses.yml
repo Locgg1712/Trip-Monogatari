@@ -118,11 +118,11 @@ TRIP_BOSS_SHOGUN:
     - model{mid=trip_master_samurai;damagetint=true} @Self ~onSpawn
     - state{mid=trip_master_samurai;s=awaken;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_master_samurai;s=attack;li=1;lo=2} @Self ~onAttack
-    - skill{s=ShogunIaidoDash} @Target ~onTimer:140
+    - skill{s=ShogunIaidoDash} @Target ~onTimer:150
     - skill{s=ShogunParryCounter} @Target ~onTimer:220
     - skill{s=TripPhase2Shift_master_samurai} @Self ~onDamaged <65% 1
     - skill{s=TripPhase3Enrage_master_samurai} @Self ~onDamaged <35% 1
-    - skill{s=ShogunCrimsonStorm} @Target ~onTimer:460 <45%
+    - skill{s=ShogunCrimsonStorm} @Target ~onTimer:480 <45%
     - state{mid=trip_master_samurai;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
@@ -200,6 +200,6 @@ TRIP_BOSS_THE_IMMORTAL:
     - skill{s=ImmortalSoulBite} @Target ~onTimer:230
     - skill{s=TripPhase2Shift_the_immortal} @Self ~onDamaged <65% 1
     - skill{s=TripPhase3Enrage_the_immortal} @Self ~onDamaged <35% 1
-    - skill{s=ImmortalUndyingSurge} @Target ~onTimer:480 <45%
+    - skill{s=ImmortalUndyingSurge} @Target ~onTimer:460 <45%
     - state{mid=trip_the_immortal;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath

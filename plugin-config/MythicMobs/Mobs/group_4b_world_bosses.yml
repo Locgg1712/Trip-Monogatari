@@ -38,7 +38,7 @@ TRIP_BOSS_VOID_WORM:
     - model{mid=trip_void_worm;damagetint=true} @Self ~onSpawn
     - state{mid=trip_void_worm;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_void_worm;s=attack;li=1;lo=2} @Self ~onAttack
-    - skill{s=VoidWormBeam} @Target ~onTimer:160
+    - skill{s=VoidWormBeam} @Target ~onTimer:170
     - skill{s=VoidWormCoilCrush} @Target ~onTimer:230
     - skill{s=TripPhase2Shift_void_worm} @Self ~onDamaged <65% 1
     - skill{s=TripPhase3Enrage_void_worm} @Self ~onDamaged <35% 1

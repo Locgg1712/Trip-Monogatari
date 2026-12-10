@@ -10,6 +10,7 @@ scoreboard objectives add tm.got_sh_map dummy
 scoreboard objectives add tm_dialog trigger
 scoreboard objectives add tm.sol_count dummy
 scoreboard objectives add tm.lava_bite dummy
+scoreboard objectives add tm.vfx_ttl dummy
 scoreboard objectives add tm.lava_window dummy
 scoreboard objectives add tm.lava_timer dummy
 scoreboard objectives add tm.combo dummy

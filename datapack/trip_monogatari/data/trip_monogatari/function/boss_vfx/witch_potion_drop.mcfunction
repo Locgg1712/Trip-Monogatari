@@ -1,0 +1,3 @@
+summon minecraft:marker ~ ~ ~ {Tags:["tm.marker","tm.vfx_ctrl","tm.vfx_potion","smithed.entity"]}
+scoreboard players set @n[type=minecraft:marker,tag=tm.vfx_potion,distance=..1] tm.vfx_ttl 15
+summon minecraft:item_display ~ ~5.5 ~ {Tags:["tm.vfx_potion_part","smithed.entity"],item:{id:"minecraft:splash_potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:poison"}}},item_display:"fixed",Glowing:1b,brightness:{block:15,sky:15},teleport_duration:2,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[1.1f,1.1f,1.1f]}}

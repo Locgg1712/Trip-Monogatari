@@ -1,326 +1,343 @@
-# Group 4C — Signature Readable Dungeon Boss Skills (Blazing Devil, Grimgar Bugbear, Blighted Marrow, Morbex The Feared)
+# Group 4C — 5-Stage Spec-Compliant Dungeon Boss Skills (Blazing Devil, Grimgar, Blighted Marrow, Morbex)
 
-# ==================== 12. BLAZING DEVIL (Winged Nether Demon + Hellfire Trident) ====================
+# ==================== 14. BLAZING DEVIL (Dungeon T3) ====================
+# 14.1 DevilHellfireTrident: 7.5s | 12b 3D Flying Trident straight projectile | 19 DMG | 0.8s (16t)
 DevilHellfireTrident:
-  Cooldown: 5
-  Conditions:
-    - targetwithin{18}
-  Skills:
-    - state{mid=trip_blazing_devil;s=skill_hellfire_trident;li=2;lo=3} @Self
-    - actionmessage{m="&6&l🔥 BLAZING DEVIL — &cPhóng Đinh Ba Hỏa Ngục! &7(Né ngang đường lửa!)"} @PlayersInRadius{r=38}
-    - sound{s=item.trident.throw;v=1.7;p=0.7} @Self
-    - effect:particleline{p=dust;color=#EA580C;size=1.9;db=0.4;fromOrigin=true;yOffset=1.8} @Target
-    - delay 16
-    - sound{s=entity.blaze.shoot;v=1.9;p=0.8} @Self
-    - effect:particleline{p=flame;db=0.35;fromOrigin=true;yOffset=1.8} @Target
-    - effect:particles{p=lava;a=36;hs=2.8;vs=1.8;s=0.14;y=1.0} @Target
-    - damage{a=18} @PlayersInRadius{r=10}
-    - ignite{ticks=90} @PlayersInRadius{r=10}
-
-DevilInfernoDive:
-  Cooldown: 6
-  Conditions:
-    - targetwithin{16}
-  Skills:
-    - state{mid=trip_blazing_devil;s=fly;li=2;lo=3} @Self
-    - actionmessage{m="&6&l🔥 BLAZING DEVIL — &cHỏa Dục Bổ Nhào! &7(Tránh vòng lửa rơi!)"} @PlayersInRadius{r=38}
-    - sound{s=entity.ghast.scream;v=1.5;p=0.85} @Self
-    - effect:particlering{p=dust;color=#F97316;size=1.8;r=7.5;points=48;y=0.3} @Target
-    - delay 16
-    - state{mid=trip_blazing_devil;s=skill_2;li=2;lo=3} @Self
-    - leap{v=255} @Target
-    - delay 8
-    - sound{s=entity.generic.explode;v=1.7;p=0.9} @Self
-    - effect:particlering{p=flame;r=7.5;points=56;y=0.5} @Self
-    - effect:particles{p=lava;a=32;hs=4.0;vs=1.4;s=0.14;y=0.6} @Self
-    - damage{a=19} @PlayersInRadius{r=7.5}
-    - throw{v=0.9;vy=0.45} @PlayersInRadius{r=7.5}
-    - ignite{ticks=70} @PlayersInRadius{r=7.5}
-
-DevilBrimstoneNova:
-  Cooldown: 11
-  Conditions:
-    - targetwithin{18}
-  Skills:
-    - state{mid=trip_blazing_devil;s=phase_enrage;li=2;lo=4} @Self
-    - actionmessage{m="&4&l🔥 BLAZING DEVIL — &cBÃO LƯU HUỲNH HỎA NGỤC! &7(Lùi >11 block!)"} @PlayersInRadius{r=42}
-    - sound{s=entity.blaze.ambient;v=2.0;p=0.6} @Self
-    - effect:particlesphere{p=dust;color=#DC2626;size=2.0;r=4.2;a=50;y=2.0} @Self
-    - effect:particlering{p=flame;r=11;points=68;y=0.35} @Self
-    - delay 22
-    - sound{s=entity.generic.explode;v=2.0;p=0.7} @Self
-    - effect:particlering{p=flame;r=6.5;points=48;y=0.7} @Self
-    - damage{a=15} @PlayersInRadius{r=6.5}
-    - delay 8
-    - effect:particlering{p=soul_fire_flame;r=11.5;points=72;y=0.7} @Self
-    - damage{a=20} @PlayersInRadius{r=11.5}
-    - throw{v=1.1;vy=0.5} @PlayersInRadius{r=11.5}
-    - ignite{ticks=100} @PlayersInRadius{r=11.5}
-
-# ==================== 13. GRIMGAR BUGBEAR (Forest Warlord + Giant Jagged Cleaver) ====================
-GrimgarEarthquakeSmash:
-  Cooldown: 5
-  Conditions:
-    - targetwithin{13}
-  Skills:
-    - state{mid=trip_grimgar_bugbear;s=skill_earthquake_smash;li=2;lo=3} @Self
-    - actionmessage{m="&6&l🪓 GRIMGAR — &eBúa Rìu Nứt Đất! &7(Né khỏi vòng đất cam!)"} @PlayersInRadius{r=34}
-    - sound{s=entity.ravager.roar;v=1.6;p=0.75} @Self
-    - effect:particlering{p=dust;color=#D97706;size=1.8;r=7.5;points=48;y=0.25} @Self
-    - effect:particles{p=campfire_cosy_smoke;a=18;hs=2.0;vs=0.6;s=0.04;y=0.3} @Self
-    - delay 18
-    - sound{s=entity.generic.explode;v=1.8;p=0.8} @Self
-    - effect:particlering{p=dust;color=#B45309;size=2.0;r=7.5;points=56;y=0.5} @Self
-    - effect:particles{p=explosion;a=6;hs=3.5;vs=0.8;s=0.05;y=0.4} @Self
-    - damage{a=17} @PlayersInRadius{r=7.5}
-    - throw{v=0.95;vy=0.55} @PlayersInRadius{r=7.5}
-    - potion{t=SLOWNESS;d=50;l=1} @PlayersInRadius{r=7.5}
-
-GrimgarFrenzyCleave:
-  Cooldown: 6
-  Conditions:
-    - targetwithin{13}
-  Skills:
-    - state{mid=trip_grimgar_bugbear;s=skill_frenzy_cleave;li=2;lo=3} @Self
-    - actionmessage{m="&6&l🪓 GRIMGAR — &cLiên Trảm Cuồng Chiến! &7(2 nhát chém quét!)"} @PlayersInRadius{r=34}
-    - sound{s=entity.player.attack.sweep;v=1.7;p=0.7} @Self
-    - effect:particleline{p=dust;color=#EA580C;size=1.7;db=0.4;fromOrigin=true;yOffset=1.3} @Target
-    - delay 14
-    - lunge{v=1.5;vy=0.2} @Target
-    - sound{s=entity.player.attack.sweep;v=1.9;p=0.85} @Self
-    - effect:particles{p=sweep_attack;a=10;hs=3.2;vs=0.6;s=0.05;y=1.2} @Self
-    - damage{a=14} @PlayersInRadius{r=6.5}
-    - delay 10
-    - sound{s=entity.player.attack.sweep;v=2.0;p=0.75} @Self
-    - effect:particles{p=sweep_attack;a=12;hs=3.8;vs=0.8;s=0.05;y=1.3} @Self
-    - damage{a=16} @PlayersInRadius{r=7}
-    - throw{v=0.85;vy=0.35} @PlayersInRadius{r=7}
-
-GrimgarWarlordRampage:
-  Cooldown: 11
-  Conditions:
-    - targetwithin{15}
-  Skills:
-    - state{mid=trip_grimgar_bugbear;s=phase_enrage;li=2;lo=4} @Self
-    - actionmessage{m="&c&l🪓 GRIMGAR — &6BẠO NỘ CHIẾN TƯỚNG! &7(Điên cuồng càn quét!)"} @PlayersInRadius{r=38}
-    - sound{s=entity.ravager.celebrate;v=1.8;p=0.7} @Self
-    - effect:particleorbital{p=dust;color=#D97706;size=1.8;r=5.5;points=24;t=22;i=1;oy=1.2} @Self
-    - potion{t=SPEED;d=120;l=1} @Self
-    - delay 20
-    - sound{s=entity.generic.explode;v=1.8;p=0.75} @Self
-    - effect:particlering{p=dust;color=#DC2626;size=2.0;r=9.5;points=60;y=0.6} @Self
-    - effect:particles{p=sweep_attack;a=16;hs=4.5;vs=0.8;s=0.06;y=1.2} @Self
-    - damage{a=20} @PlayersInRadius{r=9.5}
-    - throw{v=1.1;vy=0.5} @PlayersInRadius{r=9.5}
-
-# ==================== 14. BLIGHTED MARROW (Venomous Skeletal Colossus dripping Lime Plague) ====================
-MarrowPlagueNova:
-  Cooldown: 5
-  Conditions:
-    - targetwithin{15}
-  Skills:
-    - state{mid=trip_blighted_marrow;s=skill_1;li=2;lo=3} @Self
-    - actionmessage{m="&a&l☣ BLIGHTED MARROW — &2Nổ Bào Tử Ôn Dịch! &7(Chạy khỏi vòng khói độc!)"} @PlayersInRadius{r=36}
-    - sound{s=entity.witch.ambient;v=1.6;p=0.65} @Self
-    - effect:particlering{p=dust;color=#84CC16;size=1.9;r=8.5;points=52;y=0.3} @Self
-    - effect:particles{p=spore_blossom_air;a=30;hs=2.5;vs=1.6;s=0.06;y=1.2} @Self
-    - delay 18
-    - sound{s=entity.splash_potion.break;v=1.8;p=0.7} @Self
-    - effect:particlering{p=dust;color=#A3E635;size=2.0;r=8.5;points=64;y=0.8} @Self
-    - effect:particles{p=sneeze;a=45;hs=4.5;vs=1.4;s=0.08;y=1.0} @Self
-    - damage{a=16} @PlayersInRadius{r=8.5}
-    - potion{t=POISON;d=100;l=1} @PlayersInRadius{r=8.5}
-    - potion{t=HUNGER;d=140;l=1} @PlayersInRadius{r=8.5}
-
-MarrowBlightCleave:
-  Cooldown: 6
-  Conditions:
-    - targetwithin{13}
-  Skills:
-    - state{mid=trip_blighted_marrow;s=skill_2;li=2;lo=3} @Self
-    - actionmessage{m="&a&l☣ BLIGHTED MARROW — &2Lưỡi Hái Xương Độc! &7(Né ngang vệt xanh chanh!)"} @PlayersInRadius{r=34}
-    - sound{s=entity.skeleton.hurt;v=1.6;p=0.6} @Self
-    - effect:particleline{p=dust;color=#84CC16;size=1.8;db=0.4;fromOrigin=true;yOffset=1.4} @Target
-    - delay 15
-    - lunge{v=1.4;vy=0.18} @Target
-    - sound{s=entity.player.attack.sweep;v=1.8;p=0.8} @Self
-    - effect:particles{p=sweep_attack;a=10;hs=3.2;vs=0.8;s=0.05;y=1.2} @Self
-    - effect:particles{p=dust;color=#65A30D;size=1.8;a=32;hs=3.0;vs=1.0;s=0.1;y=1.2} @Self
-    - damage{a=17} @PlayersInRadius{r=7}
-    - potion{t=WITHER;d=80;l=0} @PlayersInRadius{r=7}
-    - potion{t=NAUSEA;d=80;l=0} @PlayersInRadius{r=7}
-
-MarrowPestilenceStorm:
-  Cooldown: 11
-  Conditions:
-    - targetwithin{18}
-  Skills:
-    - state{mid=trip_blighted_marrow;s=phase_enrage;li=2;lo=4} @Self
-    - actionmessage{m="&2&l☣ BLIGHTED MARROW — &aBÃO BỆNH DỊCH CỔ ĐẠI! &7(Lốc độc 2 đợt!)"} @PlayersInRadius{r=40}
-    - sound{s=entity.wither.ambient;v=1.8;p=0.75} @Self
-    - effect:particleorbital{p=dust;color=#84CC16;size=2.0;r=7.5;points=30;t=24;i=1;oy=1.3} @Self
-    - delay 20
-    - sound{s=entity.wither.shoot;v=1.8;p=0.7} @Self
-    - effect:particlering{p=sneeze;r=7;points=48;y=0.9} @Self
-    - damage{a=14} @PlayersInRadius{r=7.5}
-    - delay 10
-    - effect:particlering{p=dust;color=#A3E635;size=2.1;r=11.5;points=72;y=0.9} @Self
-    - damage{a=18} @PlayersInRadius{r=11.5}
-    - potion{t=POISON;d=120;l=1} @PlayersInRadius{r=11.5}
-    - potion{t=WEAKNESS;d=100;l=1} @PlayersInRadius{r=11.5}
-
-# ==================== 15. MORBEX THE FEARED (Shadow-Reaper with Giant Void Scythe) ====================
-MorbexDreadBarrage:
-  Cooldown: 5
-  Conditions:
-    - targetwithin{18}
-  Skills:
-    - state{mid=trip_morbex_feared;s=skill_dread_barrage;li=2;lo=3} @Self
-    - actionmessage{m="&5&l💀 MORBEX — &dLoạt Sóng Kinh Hoàng! &7(Né 2 tia tím đen liên tiếp!)"} @PlayersInRadius{r=40}
-    - sound{s=entity.evoker.cast_spell;v=1.6;p=0.65} @Self
-    - effect:particleline{p=dust;color=#9333EA;size=1.8;db=0.4;fromOrigin=true;yOffset=1.6} @Target
-    - delay 14
-    - sound{s=entity.wither.shoot;v=1.7;p=0.9} @Self
-    - effect:particleline{p=soul;db=0.45;fromOrigin=true;yOffset=1.6} @Target
-    - damage{a=14} @PlayersInRadius{r=11}
-    - delay 10
-    - sound{s=entity.wither.shoot;v=1.8;p=0.75} @Self
-    - effect:particleline{p=dust;color=#C084FC;size=2.0;db=0.35;fromOrigin=true;yOffset=1.6} @Target
-    - damage{a=15} @PlayersInRadius{r=11}
-    - potion{t=WITHER;d=80;l=0} @PlayersInRadius{r=11}
-    - potion{t=BLINDNESS;d=35;l=0} @PlayersInRadius{r=11}
-
-MorbexVoidRitual:
   Cooldown: 7
   Conditions:
     - targetwithin{16}
   Skills:
-    - state{mid=trip_morbex_feared;s=skill_void_ritual;li=2;lo=3} @Self
-    - actionmessage{m="&5&l💀 MORBEX — &dNghi Thức Triệu Vực! &7(Hút nhẹ rồi nổ pháp trận tím!)"} @PlayersInRadius{r=40}
-    - sound{s=block.respawn_anchor.charge;v=1.8;p=0.65} @Self
-    - effect:particleorbital{p=dust;color=#7E22CE;size=1.8;r=8.0;points=28;t=22;i=1;oy=0.7} @Self
-    - effect:particlering{p=portal;r=9.5;points=56;y=0.3} @Self
-    - delay 15
-    - pull{v=5.5} @PlayersInRadius{r=10}
-    - delay 7
-    - sound{s=block.respawn_anchor.deplete;v=1.9;p=0.65} @Self
-    - effect:particlesphere{p=soul;r=5.2;a=54;y=1.4} @Self
-    - damage{a=19} @PlayersInRadius{r=9.5}
-    - potion{t=DARKNESS;d=70;l=0} @PlayersInRadius{r=9.5}
+    - state{mid=trip_blazing_devil;s=skill_hellfire_trident;li=2;lo=3} @Self
+    - actionmessage{m="&6&l🔥 BLAZING DEVIL — &cĐinh Ba Địa Ngục! &7(Né ngang đường bay đinh ba 3D!)"} @PlayersInRadius{r=38}
+    - sound{s=item.trident.throw;v=1.7;p=0.75} @Self
+    - skill{s=DevilHellfireTrident_Locked} @TargetLocation
 
-MorbexSoulHarvest:
+DevilHellfireTrident_Locked:
+  Skills:
+    - effect:particleline{p=dust;color=#EA580C;size=1.8;db=0.45;fromOrigin=true;yOffset=1.7} @Origin
+    - delay 16
+    - sound{s=entity.blaze.shoot;v=1.8;p=0.85} @Self
+    - command{c="execute positioned <caster.l.x> <caster.l.y> <caster.l.z> rotated <caster.l.yaw> 0 run function trip_monogatari:boss_vfx/devil_trident"} @Self
+    - projectile{v=24;i=1;hR=1.1;vR=1.5;mr=12;sb=true;hnp=true;syo=1.7;tyo=1.0;sE=true;onTick=VfxLineFlame;onHit=DevilHellfireTrident_Hit} @Origin
+
+DevilHellfireTrident_Hit:
+  Skills:
+    - effect:particlering{p=flame;r=2.5;points=20;y=0.5} @Target
+    - damage{a=19} @Target
+
+# 14.2 DevilInfernoDive: 11s | 8b target-locked dive circle | 20 DMG | 0.8s (16t)
+DevilInfernoDive:
+  Cooldown: 10
+  Conditions:
+    - targetwithin{16}
+  Skills:
+    - state{mid=trip_blazing_devil;s=fly;li=2;lo=3} @Self
+    - actionmessage{m="&6&l🔥 BLAZING DEVIL — &cLao Xuống Hỏa Ngục! &7(Rời khỏi vòng lửa đáp 8b!)"} @PlayersInRadius{r=38}
+    - sound{s=entity.ghast.scream;v=1.5;p=0.85} @Self
+    - skill{s=DevilInfernoDive_Locked} @TargetLocation
+
+DevilInfernoDive_Locked:
+  Skills:
+    - effect:particlering{p=dust;color=#F97316;size=1.8;r=8;points=52;y=0.2} @Origin
+    - effect:particleline{p=flame;db=0.6;fromOrigin=true;yOffset=1.6} @Origin
+    - delay 8
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.8;r=8;points=52;y=0.25} @Origin
+    - delay 8
+    - state{mid=trip_blazing_devil;s=skill_2;li=2;lo=3} @Self
+    - leap{v=250} @Origin
+    - sound{s=entity.generic.explode;v=1.7;p=0.9} @Origin
+    - effect:particlering{p=flame;r=8;points=56;y=0.45} @Origin
+    - damage{a=20} @PlayersNearOrigin{r=8}
+    - throw{v=0.85;vy=0.4} @PlayersNearOrigin{r=8}
+
+# 14.3 DevilBrimstoneNova (Ultimate <45% HP): 23s | 13b | 27 DMG once | 1.4s (28t)
+DevilBrimstoneNova:
+  Cooldown: 21
+  Conditions:
+    - targetwithin{18}
+  Skills:
+    - state{mid=trip_blazing_devil;s=phase_enrage;li=2;lo=4} @Self
+    - actionmessage{m="&4&l🔥 BLAZING DEVIL — &eTÂN TINH LƯU HUỲNH! &7(Thoát vòng 13b trong 1.4s!)"} @PlayersInRadius{r=44}
+    - sound{s=entity.blaze.ambient;v=1.9;p=0.6} @Self
+    - effect:particlesphere{p=dust;color=#FACC15;size=2.0;r=3.6;a=44;y=1.9} @Self
+    - effect:particlering{p=dust;color=#EA580C;size=1.9;r=13;points=76;y=0.2} @Self
+    - delay 14
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.9;r=13;points=76;y=0.25} @Self
+    - delay 14
+    - sound{s=entity.generic.explode;v=2.0;p=0.7} @Self
+    - effect:particlering{p=flame;r=13;points=76;y=0.6} @Self
+    - effect:particlering{p=soul_fire_flame;r=7;points=44;y=0.6} @Self
+    - damage{a=27} @PlayersInRadius{r=13}
+    - throw{v=1.05;vy=0.45} @PlayersInRadius{r=13}
+
+# ==================== 11. GRIMGAR (Dungeon T2) ====================
+# 11.1 GrimgarEarthquakeSmash: 7.5s | 7b slam + forward fissure | 18 DMG | 0.8s (16t)
+GrimgarEarthquakeSmash:
+  Cooldown: 7
+  Conditions:
+    - targetwithin{12}
+  Skills:
+    - state{mid=trip_grimgar_bugbear;s=skill_earthquake_smash;li=2;lo=3} @Self
+    - actionmessage{m="&6&l🪓 GRIMGAR — &eChùy Nghiền Địa Chấn! &7(Né khỏi vòng đất 7b!)"} @PlayersInRadius{r=34}
+    - sound{s=entity.ravager.roar;v=1.6;p=0.75} @Self
+    - effect:particlering{p=dust;color=#D97706;size=1.8;r=7;points=48;y=0.2} @Self
+    - effect:particleline{p=dust;color=#B45309;size=1.6;db=0.5;fromOrigin=true;yOffset=0.25} @Target
+    - delay 16
+    - sound{s=entity.generic.explode;v=1.8;p=0.75} @Self
+    - effect:particlering{p=dust;color=#92400E;size=2.0;r=7;points=52;y=0.4} @Self
+    - effect:particles{p=campfire_cosy_smoke;a=26;hs=3.5;vs=0.5;s=0.05;y=0.3} @Self
+    - damage{a=18} @PlayersInRadius{r=7}
+    - throw{v=0.85;vy=0.45} @PlayersInRadius{r=7}
+
+# 11.2 GrimgarFrenzyCleave: 10s | 6b front cleave arc (8 + 8 = 16 DMG total!) | 0.8s (16t)
+GrimgarFrenzyCleave:
+  Cooldown: 9
+  Conditions:
+    - targetwithin{11}
+  Skills:
+    - state{mid=trip_grimgar_bugbear;s=skill_frenzy_cleave;li=2;lo=3} @Self
+    - actionmessage{m="&6&l🪓 GRIMGAR — &cBổ Rìu Cuồng Nộ! &7(Né khỏi cung chém phía trước!)"} @PlayersInRadius{r=34}
+    - sound{s=entity.player.attack.sweep;v=1.7;p=0.7} @Self
+    - effect:particleline{p=dust;color=#EA580C;size=1.7;db=0.4;fromOrigin=true;yOffset=1.25} @Target
+    - delay 16
+    - sound{s=entity.player.attack.sweep;v=1.9;p=0.85} @Self
+    - effect:particles{p=sweep_attack;a=8;hs=2.8;vs=0.5;s=0.05;y=1.2} @Self
+    - damage{a=8} @PlayersInCone{a=125;r=6}
+    - delay 8
+    - sound{s=entity.player.attack.sweep;v=2.0;p=0.75} @Self
+    - effect:particles{p=sweep_attack;a=10;hs=3.2;vs=0.6;s=0.05;y=1.3} @Self
+    - damage{a=8} @PlayersInCone{a=125;r=6}
+
+# 11.3 GrimgarWarlordRampage (Ultimate <45% HP): 22s | 10b | 3-beat (8 + 16 = 24 DMG total!) | 1.4s (28t)
+GrimgarWarlordRampage:
+  Cooldown: 20
+  Conditions:
+    - targetwithin{14}
+  Skills:
+    - state{mid=trip_grimgar_bugbear;s=phase_enrage;li=2;lo=4} @Self
+    - actionmessage{m="&c&l🪓 GRIMGAR — &6CHIẾN TƯỚNG CÀN QUÉT! &7(Tránh đường lao & cú bổ cuối 10b!)"} @PlayersInRadius{r=38}
+    - sound{s=entity.ravager.celebrate;v=1.8;p=0.7} @Self
+    - effect:particlering{p=dust;color=#DC2626;size=1.8;r=10;points=64;y=0.2} @Self
+    - delay 14
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.8;r=10;points=64;y=0.25} @Self
+    - delay 14
+    # Beat 1: Stomp + Charge (8 DMG)
+    - sound{s=entity.ravager.attack;v=1.8;p=0.8} @Self
+    - lunge{v=1.5;vy=0.18} @Target
+    - effect:particlering{p=dust;color=#D97706;size=1.9;r=6;points=40;y=0.35} @Self
+    - damage{a=8} @PlayersInRadius{r=6}
+    - delay 10
+    # Beat 2: Final Finisher Cleave (16 DMG -> max total 24 DMG!)
+    - sound{s=entity.generic.explode;v=1.9;p=0.75} @Self
+    - effect:particlering{p=dust;color=#DC2626;size=2.0;r=10;points=64;y=0.5} @Self
+    - effect:particles{p=sweep_attack;a=14;hs=4.5;vs=0.7;s=0.05;y=1.2} @Self
+    - damage{a=16} @PlayersInRadius{r=10}
+    - throw{v=1.0;vy=0.45} @PlayersInRadius{r=10}
+
+# ==================== 13. BLIGHTED MARROW (Dungeon T3) ====================
+# 13.1 MarrowPlagueNova: 8s | 8b lime plague nova ring | 17 DMG | 0.8s (16t)
+MarrowPlagueNova:
+  Cooldown: 7
+  Conditions:
+    - targetwithin{14}
+  Skills:
+    - state{mid=trip_blighted_marrow;s=skill_1;li=2;lo=3} @Self
+    - actionmessage{m="&a&l☣ BLIGHTED MARROW — &2Bùng Nổ Dịch Bệnh! &7(Rút khỏi vòng xanh 8b!)"} @PlayersInRadius{r=36}
+    - sound{s=entity.witch.ambient;v=1.6;p=0.65} @Self
+    - effect:particlering{p=dust;color=#84CC16;size=1.8;r=8;points=52;y=0.2} @Self
+    - delay 8
+    - effect:particlering{p=dust;color=#ECFCCB;size=1.8;r=8;points=52;y=0.25} @Self
+    - delay 8
+    - sound{s=entity.splash_potion.break;v=1.8;p=0.7} @Self
+    - effect:particlering{p=sneeze;r=8;points=56;y=0.6} @Self
+    - damage{a=17} @PlayersInRadius{r=8}
+
+# 13.2 MarrowBlightCleave: 10.5s | 6b front diagonal bone cleave arc | 18 DMG | 0.8s (16t)
+MarrowBlightCleave:
+  Cooldown: 10
+  Conditions:
+    - targetwithin{10}
+  Skills:
+    - state{mid=trip_blighted_marrow;s=skill_2;li=2;lo=3} @Self
+    - actionmessage{m="&a&l☣ BLIGHTED MARROW — &2Chém Mục Rữa! &7(Né khỏi cung chém 6b!)"} @PlayersInRadius{r=34}
+    - sound{s=entity.skeleton.hurt;v=1.6;p=0.6} @Self
+    - effect:particleline{p=dust;color=#A3E635;size=1.7;db=0.4;fromOrigin=true;yOffset=1.3} @Target
+    - delay 16
+    - sound{s=entity.player.attack.sweep;v=1.8;p=0.8} @Self
+    - effect:particles{p=sweep_attack;a=10;hs=2.8;vs=0.7;s=0.05;y=1.2} @Self
+    - effect:particles{p=dust;color=#84CC16;size=1.7;a=24;hs=2.4;vs=0.8;s=0.08;y=1.1} @Self
+    - damage{a=18} @PlayersInCone{a=120;r=6}
+
+# 13.3 MarrowPestilenceStorm (Ultimate <45% HP): 23s | 12b spore ring | 25 DMG once | 1.4s (28t)
+MarrowPestilenceStorm:
+  Cooldown: 21
+  Conditions:
+    - targetwithin{16}
+  Skills:
+    - state{mid=trip_blighted_marrow;s=phase_enrage;li=2;lo=4} @Self
+    - actionmessage{m="&2&l☣ BLIGHTED MARROW — &aBÃO ÔN DỊCH! &7(Thoát vòng bào tử 12b trong 1.4s!)"} @PlayersInRadius{r=42}
+    - sound{s=entity.wither.ambient;v=1.8;p=0.75} @Self
+    - effect:particlering{p=dust;color=#A3E635;size=1.9;r=12;points=72;y=0.2} @Self
+    - effect:particleorbital{p=sneeze;r=7;points=22;t=26;i=1;oy=1.2} @Self
+    - delay 14
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.9;r=12;points=72;y=0.25} @Self
+    - delay 14
+    - sound{s=entity.wither.shoot;v=1.8;p=0.7} @Self
+    - effect:particlering{p=dust;color=#84CC16;size=2.0;r=12;points=76;y=0.7} @Self
+    - effect:particles{p=sneeze;a=44;hs=5.5;vs=1.4;s=0.08;y=0.9} @Self
+    - damage{a=25} @PlayersInRadius{r=12}
+
+# ==================== 12. MORBEX (Dungeon T3) ====================
+# 12.1 MorbexDreadBarrage: 7.5s | 14b 3-orb narrow fan with safe gaps | 18 DMG | 0.8s (16t)
+MorbexDreadBarrage:
+  Cooldown: 7
+  Conditions:
+    - targetwithin{16}
+  Skills:
+    - state{mid=trip_morbex_feared;s=skill_dread_barrage;li=2;lo=3} @Self
+    - actionmessage{m="&5&l💀 MORBEX — &dLoạt Đạn Kinh Hoàng! &7(Luồn khe giữa 3 cầu tím!)"} @PlayersInRadius{r=40}
+    - sound{s=entity.evoker.cast_spell;v=1.6;p=0.65} @Self
+    - skill{s=MorbexDreadBarrage_Locked} @TargetLocation
+
+MorbexDreadBarrage_Locked:
+  Skills:
+    - effect:particleline{p=dust;color=#C084FC;size=1.6;db=0.5;fromOrigin=true;yOffset=1.5} @Origin
+    - delay 16
+    - sound{s=entity.wither.shoot;v=1.7;p=0.85} @Self
+    - projectile{v=18;i=1;hR=0.8;vR=1.3;mr=14;sb=true;hnp=true;syo=1.5;tyo=1.0;sE=true;sO=-15;onTick=VfxLineVoid;onHit=MorbexDreadBarrage_Hit} @Origin
+    - projectile{v=18;i=1;hR=0.8;vR=1.3;mr=14;sb=true;hnp=true;syo=1.5;tyo=1.0;sE=true;sO=0;onTick=VfxLineVoid;onHit=MorbexDreadBarrage_Hit} @Origin
+    - projectile{v=18;i=1;hR=0.8;vR=1.3;mr=14;sb=true;hnp=true;syo=1.5;tyo=1.0;sE=true;sO=15;onTick=VfxLineVoid;onHit=MorbexDreadBarrage_Hit} @Origin
+
+MorbexDreadBarrage_Hit:
+  Skills:
+    - effect:particles{p=soul;a=14;hs=0.7;vs=0.7;s=0.06;y=1.0} @Target
+    - damage{a=18} @Target
+
+# 12.2 MorbexVoidRitual: 11.5s | 9b target-locked dark rune circle | 20 DMG | 0.8s (16t)
+MorbexVoidRitual:
   Cooldown: 11
   Conditions:
     - targetwithin{16}
   Skills:
+    - state{mid=trip_morbex_feared;s=skill_void_ritual;li=2;lo=3} @Self
+    - actionmessage{m="&5&l💀 MORBEX — &dNghi Lễ Hư Không! &7(Rời khỏi vòng rune tím 9b!)"} @PlayersInRadius{r=40}
+    - sound{s=block.respawn_anchor.charge;v=1.7;p=0.65} @Self
+    - skill{s=MorbexVoidRitual_Locked} @TargetLocation
+
+MorbexVoidRitual_Locked:
+  Skills:
+    - effect:particlering{p=dust;color=#C084FC;size=1.8;r=9;points=56;y=0.2} @Origin
+    - effect:particlering{p=portal;r=4.5;points=32;y=0.3} @Origin
+    - delay 8
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.8;r=9;points=56;y=0.25} @Origin
+    - delay 8
+    - sound{s=block.respawn_anchor.deplete;v=1.9;p=0.65} @Origin
+    - effect:particlesphere{p=soul;r=4.2;a=44;y=1.2} @Origin
+    - damage{a=20} @PlayersNearOrigin{r=9}
+
+# 12.3 MorbexSoulHarvest (Ultimate <45% HP): 23s | 13b GIANT 3D SWEEPING SCYTHE front arc | 26 DMG | 1.4s (28t)
+MorbexSoulHarvest:
+  Cooldown: 21
+  Conditions:
+    - targetwithin{16}
+  Skills:
     - state{mid=trip_morbex_feared;s=phase_enrage;li=2;lo=4} @Self
-    - actionmessage{m="&d&l💀 MORBEX — &5GẶT HỒN ĐOẠT MỆNH! &7(Đại lưỡi hái quét 2 vòng!)"} @PlayersInRadius{r=42}
+    - actionmessage{m="&d&l💀 MORBEX — &5GẶT HÁI LINH HỒN! &7(Lưỡi hái 3D khổng lồ — vòng ra sau lưng Boss!)"} @PlayersInRadius{r=44}
     - sound{s=entity.phantom.swoop;v=1.8;p=0.55} @Self
-    - effect:particlering{p=dust;color=#9333EA;size=2.0;r=10.5;points=68;y=1.1} @Self
-    - delay 20
+    - effect:particlering{p=dust;color=#C084FC;size=1.9;r=13;points=76;y=0.2} @Self
+    - delay 14
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.9;r=13;points=76;y=0.25} @Self
+    - delay 14
+    - command{c="execute positioned <caster.l.x> <caster.l.y> <caster.l.z> rotated <caster.l.yaw> 0 run function trip_monogatari:boss_vfx/morbex_scythe_sweep"} @Self
     - sound{s=entity.player.attack.sweep;v=2.0;p=0.65} @Self
-    - effect:particles{p=sweep_attack;a=18;hs=5.0;vs=0.8;s=0.05;y=1.2} @Self
-    - effect:particlering{p=soul;r=10.5;points=64;y=1.2} @Self
-    - damage{a=22} @PlayersInRadius{r=10.5}
-    - heal{a=42} @Self
-    - potion{t=WITHER;d=100;l=1} @PlayersInRadius{r=10.5}
+    - effect:particles{p=sweep_attack;a=16;hs=5.0;vs=0.7;s=0.05;y=1.3} @Self
+    - effect:particlering{p=soul;r=13;points=72;y=1.0} @Self
+    - damage{a=26} @PlayersInCone{a=140;r=13}
 TripPhase2Shift_blazing_devil:
   Cooldown: 9999
   Skills:
     - state{mid=trip_blazing_devil;s=phase_enrage;li=2;lo=4} @Self
     - sound{s=entity.blaze.ambient;v=1.8;p=0.85} @Self
-    - effect:particlesphere{p=dust;color=#EA580C;size=1.8;r=4.2;a=48;y=1.8} @Self
-    - effect:particlering{p=dust;color=#FACC15;size=1.6;r=6;points=40;y=0.3} @Self
-    - effect:particles{p=flame;a=45;hs=2.5;vs=1.8;s=0.14;y=1.4} @Self
-    - potion{t=SPEED;d=240;l=0} @Self
-    - potion{t=STRENGTH;d=240;l=0} @Self
-    - message{m="&6&l🔥 [PHASE 2] Blazing Devil — &cĐôi cánh địa ngục bùng cháy — hỏa ngục giáng thế!"} @PlayersInRadius{r=48}
+    - effect:particlering{p=end_rod;r=6;points=48;y=0.35} @Self
+    - effect:particlesphere{p=dust;color=#EA580C;size=1.7;r=3.6;a=40;y=1.6} @Self
+    - throw{v=0.85;vy=0.4} @PlayersInRadius{r=7}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+    - message{m="&6&l🔥 [PHASE 2] Blazing Devil — &cHỏa ngục bùng cháy (Kháng Thương IV 2.5s)!"} @PlayersInRadius{r=48}
 
 TripPhase3Enrage_blazing_devil:
   Cooldown: 9999
   Skills:
     - state{mid=trip_blazing_devil;s=phase_enrage;li=2;lo=4} @Self
-    - sound{s=entity.ghast.scream;v=2.0;p=0.65} @Self
-    - effect:lightning @Self
-    - effect:particlesphere{p=dust;color=#EA580C;size=2.0;r=5.2;a=64;y=2.0} @Self
-    - effect:particlering{p=dust;color=#FACC15;size=1.8;r=8;points=56;y=0.35} @Self
-    - effect:particleorbital{p=flame;r=4.5;points=22;t=40;i=1;oy=1.4} @Self
-    - potion{t=SPEED;d=360;l=1} @Self
-    - potion{t=STRENGTH;d=360;l=1} @Self
-    - throw{v=0.9;vy=0.45} @PlayersInRadius{r=7}
-    - message{m="&4&l🔥 [CUỒNG NỘ PHASE 3] Blazing Devil — &6THIÊU RỤI TẤT CẢ THÀNH TRO BỤI!"} @PlayersInRadius{r=56}
+    - sound{s=entity.wither.spawn;v=1.7;p=0.95} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=64;y=0.35} @Self
+    - effect:particlesphere{p=dust;color=#EA580C;size=1.9;r=4.2;a=48;y=1.8} @Self
+    - throw{v=1.0;vy=0.45} @PlayersInRadius{r=8}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self
+    - message{m="&4&l🔥 [PHASE 3] Blazing Devil — &6CUỒNG NỘ ĐỊA NGỤC (Tốc II + Sức Mạnh I)!"} @PlayersInRadius{r=56}
 TripPhase2Shift_grimgar_bugbear:
   Cooldown: 9999
   Skills:
     - state{mid=trip_grimgar_bugbear;s=phase_enrage;li=2;lo=4} @Self
     - sound{s=entity.ravager.roar;v=1.8;p=0.85} @Self
-    - effect:particlesphere{p=dust;color=#D97706;size=1.8;r=4.2;a=48;y=1.8} @Self
-    - effect:particlering{p=dust;color=#EF4444;size=1.6;r=6;points=40;y=0.3} @Self
-    - effect:particles{p=crit;a=45;hs=2.5;vs=1.8;s=0.14;y=1.4} @Self
-    - potion{t=SPEED;d=240;l=0} @Self
-    - potion{t=STRENGTH;d=240;l=0} @Self
-    - message{m="&6&l🪓 [PHASE 2] Grimgar — &eChiến ý bùng nổ — mỗi nhát rìu chấn động khu rừng!"} @PlayersInRadius{r=48}
+    - effect:particlering{p=end_rod;r=6;points=48;y=0.35} @Self
+    - effect:particlesphere{p=dust;color=#D97706;size=1.7;r=3.6;a=40;y=1.6} @Self
+    - throw{v=0.85;vy=0.4} @PlayersInRadius{r=7}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+    - message{m="&6&l🪓 [PHASE 2] Grimgar — &eChiến ý bùng nổ (Kháng Thương IV 2.5s)!"} @PlayersInRadius{r=48}
 
 TripPhase3Enrage_grimgar_bugbear:
   Cooldown: 9999
   Skills:
     - state{mid=trip_grimgar_bugbear;s=phase_enrage;li=2;lo=4} @Self
-    - sound{s=entity.ravager.celebrate;v=2.0;p=0.65} @Self
-    - effect:lightning @Self
-    - effect:particlesphere{p=dust;color=#D97706;size=2.0;r=5.2;a=64;y=2.0} @Self
-    - effect:particlering{p=dust;color=#EF4444;size=1.8;r=8;points=56;y=0.35} @Self
-    - effect:particleorbital{p=crit;r=4.5;points=22;t=40;i=1;oy=1.4} @Self
-    - potion{t=SPEED;d=360;l=1} @Self
-    - potion{t=STRENGTH;d=360;l=1} @Self
-    - throw{v=0.9;vy=0.45} @PlayersInRadius{r=7}
-    - message{m="&c&l🪓 [CUỒNG NỘ PHASE 3] Grimgar — &6CHIẾN TƯỚNG KHÔNG BAO GIỜ LÙI BƯỚC!"} @PlayersInRadius{r=56}
+    - sound{s=entity.wither.spawn;v=1.7;p=0.95} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=64;y=0.35} @Self
+    - effect:particlesphere{p=dust;color=#D97706;size=1.9;r=4.2;a=48;y=1.8} @Self
+    - throw{v=1.0;vy=0.45} @PlayersInRadius{r=8}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self
+    - message{m="&c&l🪓 [PHASE 3] Grimgar — &6CHIẾN TƯỚNG CUỒNG NỘ (Tốc II + Sức Mạnh I)!"} @PlayersInRadius{r=56}
 TripPhase2Shift_blighted_marrow:
   Cooldown: 9999
   Skills:
     - state{mid=trip_blighted_marrow;s=phase_enrage;li=2;lo=4} @Self
     - sound{s=entity.skeleton.ambient;v=1.8;p=0.85} @Self
-    - effect:particlesphere{p=dust;color=#84CC16;size=1.8;r=4.2;a=48;y=1.8} @Self
-    - effect:particlering{p=dust;color=#22C55E;size=1.6;r=6;points=40;y=0.3} @Self
-    - effect:particles{p=sneeze;a=45;hs=2.5;vs=1.8;s=0.14;y=1.4} @Self
-    - potion{t=SPEED;d=240;l=0} @Self
-    - potion{t=STRENGTH;d=240;l=0} @Self
-    - message{m="&a&l☣ [PHASE 2] Blighted Marrow — &2Độc tố cổ đại rỉ ra khắp khung xương!"} @PlayersInRadius{r=48}
+    - effect:particlering{p=end_rod;r=6;points=48;y=0.35} @Self
+    - effect:particlesphere{p=dust;color=#84CC16;size=1.7;r=3.6;a=40;y=1.6} @Self
+    - throw{v=0.85;vy=0.4} @PlayersInRadius{r=7}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+    - message{m="&a&l☣ [PHASE 2] Blighted Marrow — &2Dịch bệnh bùng phát (Kháng Thương IV 2.5s)!"} @PlayersInRadius{r=48}
 
 TripPhase3Enrage_blighted_marrow:
   Cooldown: 9999
   Skills:
     - state{mid=trip_blighted_marrow;s=phase_enrage;li=2;lo=4} @Self
-    - sound{s=entity.wither.ambient;v=2.0;p=0.65} @Self
-    - effect:lightning @Self
-    - effect:particlesphere{p=dust;color=#84CC16;size=2.0;r=5.2;a=64;y=2.0} @Self
-    - effect:particlering{p=dust;color=#22C55E;size=1.8;r=8;points=56;y=0.35} @Self
-    - effect:particleorbital{p=sneeze;r=4.5;points=22;t=40;i=1;oy=1.4} @Self
-    - potion{t=SPEED;d=360;l=1} @Self
-    - potion{t=STRENGTH;d=360;l=1} @Self
-    - throw{v=0.9;vy=0.45} @PlayersInRadius{r=7}
-    - message{m="&2&l☣ [CUỒNG NỘ PHASE 3] Blighted Marrow — &aCƠN BÃO ÔN DỊCH NUỐT CHỬNG SỰ SỐNG!"} @PlayersInRadius{r=56}
+    - sound{s=entity.wither.spawn;v=1.7;p=0.95} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=64;y=0.35} @Self
+    - effect:particlesphere{p=dust;color=#84CC16;size=1.9;r=4.2;a=48;y=1.8} @Self
+    - throw{v=1.0;vy=0.45} @PlayersInRadius{r=8}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self
+    - message{m="&2&l☣ [PHASE 3] Blighted Marrow — &aCƠN BÃO ÔN DỊCH (Tốc II + Sức Mạnh I)!"} @PlayersInRadius{r=56}
 TripPhase2Shift_morbex_feared:
   Cooldown: 9999
   Skills:
     - state{mid=trip_morbex_feared;s=phase_enrage;li=2;lo=4} @Self
     - sound{s=entity.evoker.prepare_summon;v=1.8;p=0.85} @Self
-    - effect:particlesphere{p=dust;color=#9333EA;size=1.8;r=4.2;a=48;y=1.8} @Self
-    - effect:particlering{p=dust;color=#C084FC;size=1.6;r=6;points=40;y=0.3} @Self
-    - effect:particles{p=soul;a=45;hs=2.5;vs=1.8;s=0.14;y=1.4} @Self
-    - potion{t=SPEED;d=240;l=0} @Self
-    - potion{t=STRENGTH;d=240;l=0} @Self
-    - message{m="&5&l💀 [PHASE 2] Morbex — &dĐại lưỡi hái rung chuyển — linh hồn bắt đầu kêu khóc!"} @PlayersInRadius{r=48}
+    - effect:particlering{p=end_rod;r=6;points=48;y=0.35} @Self
+    - effect:particlesphere{p=dust;color=#9333EA;size=1.7;r=3.6;a=40;y=1.6} @Self
+    - throw{v=0.85;vy=0.4} @PlayersInRadius{r=7}
+    - potion{t=RESISTANCE;d=50;l=3} @Self
+    - message{m="&5&l💀 [PHASE 2] Morbex — &dLinh hồn gào thét (Kháng Thương IV 2.5s)!"} @PlayersInRadius{r=48}
 
 TripPhase3Enrage_morbex_feared:
   Cooldown: 9999
   Skills:
     - state{mid=trip_morbex_feared;s=phase_enrage;li=2;lo=4} @Self
-    - sound{s=entity.wither.spawn;v=2.0;p=0.65} @Self
-    - effect:lightning @Self
-    - effect:particlesphere{p=dust;color=#9333EA;size=2.0;r=5.2;a=64;y=2.0} @Self
-    - effect:particlering{p=dust;color=#C084FC;size=1.8;r=8;points=56;y=0.35} @Self
-    - effect:particleorbital{p=soul;r=4.5;points=22;t=40;i=1;oy=1.4} @Self
-    - potion{t=SPEED;d=360;l=1} @Self
-    - potion{t=STRENGTH;d=360;l=1} @Self
-    - throw{v=0.9;vy=0.45} @PlayersInRadius{r=7}
-    - message{m="&d&l💀 [CUỒNG NỘ PHASE 3] Morbex — &5ĐẾN GIỜ GẶT HỒN RỒI!"} @PlayersInRadius{r=56}
+    - sound{s=entity.wither.spawn;v=1.7;p=0.95} @Self
+    - effect:particlering{p=soul_fire_flame;r=8;points=64;y=0.35} @Self
+    - effect:particlesphere{p=dust;color=#9333EA;size=1.9;r=4.2;a=48;y=1.8} @Self
+    - throw{v=1.0;vy=0.45} @PlayersInRadius{r=8}
+    - potion{t=SPEED;d=600;l=1} @Self
+    - potion{t=STRENGTH;d=600;l=0} @Self
+    - message{m="&d&l💀 [PHASE 3] Morbex — &5ĐẾN GIỜ GẶT HỒN (Tốc II + Sức Mạnh I)!"} @PlayersInRadius{r=56}
