@@ -238,7 +238,7 @@ def main() -> int:
     eye_by_id = {e["id"]: e for e in eyes_data}
 
     BOSS_HABITAT = {
-        "tremorzilla": ("assets/media/tremorzilla_arena.png", "Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37 — Jigsaw 2 mảnh West+East)", "Giữa vùng đất sét đỏ hoặc núi cao sừng sững đấu trường La Mã cổ bằng đá nhiều tầng treo cờ đỏ — chính giữa sân cát có bệ đá tím phát sáng xanh."),
+        "tremorzilla": ("assets/media/tremorzilla_arena.jpg", "Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37 — Jigsaw 2 mảnh West+East)", "Giữa vùng đất sét đỏ hoặc núi cao sừng sững đấu trường La Mã cổ bằng đá nhiều tầng treo cờ đỏ — chính giữa sân cát có bệ đá tím phát sáng xanh."),
         "luxtructosaurus": ("assets/media/incendium_2.jpg", "Thành Cấm Địa & Bàn Tế Địa Ngục (Incendium Nether)", "Nơi nóng nhất Địa Ngục: tòa thành đá đen viền vàng đồ sộ, hay lò nham thạch có bệ tế cổ."),
         "void_worm": ("assets/media/stellarity_dragon.jpg", "Đảo Xa The End — Xương Rồng Hư Vô, Vết Nứt & Lâu Đài End", "Ngoài các hòn đảo xa The End: bộ xương rồng khổng lồ, vết nứt tím xé mặt đất, hay lâu đài đá tím."),
         "warped_mosco": ("assets/media/structory_warped.jpg", "Tiền Đồn & Tháp Rừng Nấm Xanh Warped (The Nether)", "Giữa rừng nấm xanh phát sáng ở Địa Ngục có ngọn tháp gỗ xanh treo đèn nấm vàng."),
@@ -707,7 +707,7 @@ def main() -> int:
             "sub": "95+ quần xã mới hoàn toàn bằng khối Vanilla — núi lửa, hẻm núi, rừng cổ đại, hang tinh thể",
             "gallery": [
                 {"src": "assets/media/terralith_volcano.jpg", "caption": "Núi lửa & Cao nguyên địa chất của Terralith"},
-                {"src": "assets/media/tremorzilla_arena.png", "caption": "Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37 (Trip Monogatari Worldgen!)"},
+                {"src": "assets/media/tremorzilla_arena.jpg", "caption": "Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37 (Nguồn: PlanetMinecraft — Arena - Roman style)"},
                 {"src": "assets/media/terralith_oasis.jpg", "caption": "Ốc đảo sa mạc & Cảnh quan đại lục mới"},
                 {"src": "assets/media/terralith_yellowstone.jpg", "caption": "Hồ khoáng nhiệt Yellowstone tuyệt mỹ"},
             ],

@@ -37,7 +37,7 @@
 
 ### 🏛️ Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37) & Địa Hình 3 Chiều Không Gian
 <p align="center">
-  <img src="wiki/assets/media/tremorzilla_arena.png" width="48%" alt="Đấu Trường La Mã Cổ Đại Tremorzilla 51x23x37 (Jigsaw 2 mảnh West+East)" />
+  <img src="wiki/assets/media/tremorzilla_arena.jpg" width="48%" alt="Đấu Trường La Mã Cổ Đại Tremorzilla 51x23x37 (Jigsaw 2 mảnh West+East)" />
   <img src="wiki/assets/media/incendium_2.jpg" width="48%" alt="Thành Cấm Địa & Bàn Tế Địa Ngục (Incendium)" />
 </p>
 <p align="center">
@@ -123,4 +123,5 @@ Xem chi tiết cài đặt máy chủ tại **[INSTALL_PAPER_26_3.md](INSTALL_PA
 
 - **Thế giới, Công trình & Vật phẩm (Modrinth 26.3):** Stardust Labs (`Terralith`, `Incendium`, `Nullscape`), Kohara (`Stellarity 6.0.1`), NovaWostra (`Dungeons & Taverns` + 8 Overhauls), Biban_Auriu (`Towns & Towers`), Hoponopono (`Hopo` Mineshaft / Portals / Underwater Ruins), `Structory` & `Structory: Towers`, `Explorify`, Katter (`Katter's Structures v2.9`), `Tidal Towns`, Creature Comforts (`Crop & Kettle v1.4`), `Timber`.
 - **Model 3D & Plugins Nền:** Eftann (`Blades of Majestica`), toxicity188 (`BetterModel 3.8` MIT), Lumine (`MythicMobs 5.14`), Ranull / Legoman99573 (`GravesX` Modrinth).
+- **Schematic Đấu Trường La Mã Tremorzilla:** [Arena - Roman style (Survival Friendly)](https://www.planetminecraft.com/project/arena-roman-style-survival-friendly/) (PlanetMinecraft).
 - **Trang Wiki Live (Auto-deploy GitHub Pages):** https://locgg1712.github.io/Trip-Monogatari/

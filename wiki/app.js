@@ -1287,6 +1287,7 @@
             <ul class="clean" style="line-height:1.75">
               <li><strong>Worldgen &amp; Structures (Modrinth 26.3):</strong> Stardust Labs (<code>Terralith</code>, <code>Incendium</code>, <code>Nullscape</code>), Kohara (<code>Stellarity 6.0.1</code>), NovaWostra (<code>Dungeons &amp; Taverns</code> + Overhauls), Biban_Auriu (<code>Towns &amp; Towers</code>), Hoponopono (<code>Hopo</code>), <code>Structory</code>, <code>Explorify</code>, <code>Katter's Structures</code>, <code>Tidal Towns</code>.</li>
               <li><strong>Farming, 3D Weapons &amp; Model Engine:</strong> Creature Comforts (<code>Crop &amp; Kettle</code>), Eftann (<code>Blades of Majestica</code>), toxicity188 (<code>BetterModel 3.8</code> MIT), Ranull / Legoman99573 (<code>GravesX</code>), <code>Timber Datapack</code>.</li>
+              <li><strong>Schematic Đấu Trường La Mã Tremorzilla:</strong> <a href="https://www.planetminecraft.com/project/arena-roman-style-survival-friendly/" target="_blank" rel="noopener">Arena - Roman style (Survival Friendly)</a> (PlanetMinecraft).</li>
               <li><strong>Cảm hứng &amp; Tài nguyên Modpack gốc (server cá nhân phi thương mại):</strong> Trip Monogatari Modpack (<code>End Remastered</code>, <code>Aquaculture 2</code>, <code>Nether Depths Upgrade</code>, <code>Alex's Mobs/Caves</code>, <code>Gravestone Dungeons</code>, <code>Illager Additions</code>, <code>The Undead Revamped</code>, <code>Artifacts</code>).</li>
             </ul>
           </div>

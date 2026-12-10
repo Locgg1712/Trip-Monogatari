@@ -1424,7 +1424,7 @@ window.TM_WIKI_DATA = {
         "nova_structures:badlands_miner_outpost"
       ],
       "sanctuaryName": "Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37)",
-      "habitatImg": "assets/media/tremorzilla_arena.png",
+      "habitatImg": "assets/media/tremorzilla_arena.jpg",
       "habitatCaption": "Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37 — Jigsaw 2 mảnh West+East)",
       "bookHint": "Giữa vùng đất sét đỏ hoặc núi cao sừng sững đấu trường La Mã cổ bằng đá nhiều tầng treo cờ đỏ — chính giữa sân cát có bệ đá tím phát sáng xanh.",
       "summon": {
@@ -7856,8 +7856,8 @@ window.TM_WIKI_DATA = {
           "caption": "Núi lửa & Cao nguyên địa chất của Terralith"
         },
         {
-          "src": "assets/media/tremorzilla_arena.png",
-          "caption": "Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37 (Trip Monogatari Worldgen!)"
+          "src": "assets/media/tremorzilla_arena.jpg",
+          "caption": "Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37 (Nguồn: PlanetMinecraft — Arena - Roman style)"
         },
         {
           "src": "assets/media/terralith_oasis.jpg",
