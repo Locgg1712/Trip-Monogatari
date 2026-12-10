@@ -141,7 +141,7 @@ Nếu hạ Boss mà chưa may mắn rơi thẳng vũ khí (`25%`), bạn luôn n
 ### 2. Săn dàn Boss Trung Cấp (Raid Boss & Dungeon Boss Tier 2–3)
 Chuẩn bị giáp Kim Cương/Netherite phù phép Bảo Vệ IV + 1 Vũ Khí Tier 2 + Curios để chinh phục:
 - **Nhóm Raid & Hầm Ngục Overworld (Tier 2–3):**
-  - **Mega Knight (`680 HP`)** & **Redstone Golem (`900 HP`)** (Raid / Pillager Outpost) → `100%` **Mắt Tha Hóa** + **Giáp Vai Hắc Kỵ Sĩ** (`+8 Giáp, +2 Độ cứng`) / **Chiến Búa Lõi Redstone** (`1.0s` Mìn nổ).
+  - **Mega Knight (`680 HP`)** & **Redstone Golem (`900 HP`)** (Raid / Pillager Outpost) → `100%` **Mắt Tha Hóa** + **Bao Tay Thiết Kỵ** *(`HANDS`: chịu đòn tích 3 tầng Chấn Lực rồi cận chiến nổ sóng phản chấn `10s CD`)* / **Chiến Búa Lõi Redstone** (`1.0s` Mìn nổ).
   - **Grimgar (`680 HP`)** & **The Immortal (`620 HP`)** (Hầm ngục Rừng / Hầm mộ Undead) → **Mắt Tham Lam** (`Chiến Phủ Grimgar`) / **Mắt Bất Tử** (`Lõi Linh Hồn Bất Tử` cứu nguy `45s CD`).
   - **Magnetron (`460 HP`)** & **Farseer (`420 HP`)** (Hầm mỏ sâu / Tháp cổ) → **Lôi Búa Mjolnir** (`5s CD` hút từ & giáng sét) / **Nhãn Cầu Tiên Tri Farseer** (`Curio Necklace`: `+0.4` tầm đánh, Glowing `14b`).
   - **Blighted Marrow (`860 HP`)** & **Morbex (`820 HP`)** (Hầm mộ Cổ / Tháp Phù Thủy) → **Chuông Ôn Dịch Blighted** (`Pháp khí 12s CD`) / **Ấn Ký Gặt Hồn Morbex** (`Curio Ring`: `+1.0 DMG`, hạ quái `10s CD`).

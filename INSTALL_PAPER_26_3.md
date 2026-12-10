@@ -25,8 +25,8 @@
 
 | Phiên bản | File | Số file / Dung lượng | SHA-1 (dán vào `server.properties`) |
 |---|---|---|---|
-| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4354` files · `19.29 MB` | `33d2d9f1dd7347b54373b20b98b99e10f4a60d05` |
-| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4350` files · `19.28 MB` | `1749384d453cee76c98a3efd7da5fb06c61fb4c4` |
+| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4354` files · `19.29 MB` | `0f9a1b53da11dc673f513cdf055faf13bc1ce69c` |
+| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4350` files · `19.28 MB` | `89e5bb32e902a953ca2c3175be7dd826eaa7396a` |
 
 > **Gợi ý:** Nếu gộp qua Oraxen (`pack.import.exclude: ['**/shaders/**']`) hoặc gặp cảnh báo shader trên client, dùng ngay bản **`_noshaders.zip`** để đảm bảo client 26.3 tải pack sạch 100%!
 

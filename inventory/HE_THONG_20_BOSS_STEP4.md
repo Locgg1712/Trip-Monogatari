@@ -48,7 +48,7 @@ Tất cả 20 Boss 3D đều có:
 | 5 | **Farseer** | Mini (T3) | `420` | `12` | `8` | `0.34 / 70%` | `cryptic_eye` | Nhãn Cầu Tiên Tri Farseer *(Curio Necklace)* |
 | 6 | **Magnetron** | Mini (T3) | `460` | `13` | `14` | `0.26 / 90%` | `lost_eye` | Lôi Búa Từ Trường Mjolnir |
 | 7 | **The Immortal** | Dungeon (T2) | `620` | `12` | `8` | `0.30 / 75%` | `undead_eye` | Lõi Linh Hồn Bất Tử *(Curio Belt)* |
-| 8 | **Mega Knight** | Raid (T2) | `680` | `13` | `12` | `0.28 / 85%` | `corrupted_eye` | Giáp Vai Hắc Kỵ Sĩ *(Giáp Ngực Nặng)* |
+| 8 | **Mega Knight** | Raid (T2) | `680` | `13` | `12` | `0.28 / 85%` | `corrupted_eye` | Bao Tay Thiết Kỵ *(Curio Hands — Phản công)* |
 | 9 | **Grimgar** | Dungeon (T2) | `680` | `14` | `10` | `0.30 / 85%` | `evil_eye` | Chiến Phủ Cuồng Nộ Grimgar |
 | 10 | **Morbex** | Dungeon (T3) | `820` | `15` | `10` | `0.32 / 80%` | `undead_eye` | Ấn Ký Gặt Hồn Morbex *(Curio Ring)* |
 | 11 | **Blighted Marrow** | Dungeon (T3) | `860` | `14` | `12` | `0.31 / 85%` | `undead_eye` | Chuông Ôn Dịch Blighted *(Pháp Khí 12s CD)* |
@@ -134,7 +134,7 @@ Tất cả 20 Boss 3D đều có:
   - **Nhảy Đập Chùy (`MegaLeapSlam`)** *(Chu kỳ `8.5s`)*: AoE `6 block`, **`18` sát thương** + Slowness II `2s`.
   - **Xung Phong Thiết Giáp (`MegaIronCharge`)** *(Chu kỳ `12s`)*: AoE `5 block`, **`16` sát thương** + hất văng.
   - **💥 Tuyệt Kỹ `<45% HP` — Liên Hoàn Địa Chấn (`MegaQuakeCombo`)** *(Chu kỳ `24s`, Telegraph `1.4s`)*: AoE **`10 block`**, **`24` sát thương** + Slowness II `4s` + hất văng mạnh.
-- **Phần thưởng:** `100%` **Mắt Tha Hóa (`corrupted_eye`)**, `100%` Trophy, `25%` **Giáp Vai Hắc Kỵ Sĩ** *(Giáp Ngực Nặng)*.
+- **Phần thưởng:** `100%` **Mắt Tha Hóa (`corrupted_eye`)**, `100%` Trophy, `25%` **Bao Tay Thiết Kỵ** *(Curio Hands — chịu đòn tích 3 Chấn Lực & phản chấn `10s CD`)*.
 
 #### 8. Redstone Golem 🔥 (`TRIP_BOSS_REDSTONE_GOLEM` · Raid Tier 2)
 - **Chỉ số:** `900 HP` · `14 DMG` · `10 Giáp` · Tốc `0.25` · Kháng đẩy lùi `90%` · **Miễn nhiễm Lửa/Lava**

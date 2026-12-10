@@ -3,6 +3,7 @@ package com.tripmonogatari.core;
 import com.tripmonogatari.core.boss.BossCombatListener;
 import com.tripmonogatari.core.command.TripCommand;
 import com.tripmonogatari.core.curios.CuriosGuiManager;
+import com.tripmonogatari.core.curios.IroncladCounterListener;
 import com.tripmonogatari.core.db.DatabaseManager;
 import com.tripmonogatari.core.guard.CustomItemCraftGuard;
 import com.tripmonogatari.core.guard.EndPortalGuardListener;
@@ -26,6 +27,7 @@ public final class TripMonogatariPlugin extends JavaPlugin {
     private DatabaseManager database;
     private BossCombatListener bossCombat;
     private CuriosGuiManager curiosGui;
+    private IroncladCounterListener ironcladCounter;
     private WaystoneManager waystones;
     private CorpseGraveManager graves;
     private ThirstTempTask thirstTemp;
@@ -49,10 +51,13 @@ public final class TripMonogatariPlugin extends JavaPlugin {
             pm.registerEvents(bossCombat, this);
         }
 
-        // 3. Curios 6-Slot Accessory GUI
+        // 3. Curios 6-Slot Accessory GUI + Bao Tay Thiết Kỵ counter-shockwave mechanics
         this.curiosGui = new CuriosGuiManager(this, database);
+        this.ironcladCounter = new IroncladCounterListener(this, curiosGui);
         if (getConfig().getBoolean("curios.enabled", true)) {
             pm.registerEvents(curiosGui, this);
+            pm.registerEvents(ironcladCounter, this);
+            curiosGui.setOnCuriosChanged(ironcladCounter::handleCuriosChanged);
         }
 
         // 4. Toggleable Survival Modules

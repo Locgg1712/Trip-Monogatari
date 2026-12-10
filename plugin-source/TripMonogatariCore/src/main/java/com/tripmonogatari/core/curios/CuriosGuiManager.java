@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 
 /**
  * Anti-dupe 6-Slot Curios Accessory GUI (/trip curios) backed by async SQLite.
@@ -92,10 +93,28 @@ public final class CuriosGuiManager implements Listener {
     private final TripMonogatariPlugin plugin;
     private final DatabaseManager db;
     private final Map<UUID, Map<CurioSlot, ItemStack>> cache = new ConcurrentHashMap<>();
+    private Consumer<Player> onCuriosChanged;
 
     public CuriosGuiManager(TripMonogatariPlugin plugin, DatabaseManager db) {
         this.plugin = plugin;
         this.db = db;
+    }
+
+    public void setOnCuriosChanged(Consumer<Player> listener) {
+        this.onCuriosChanged = listener;
+    }
+
+    public boolean hasEquippedCurio(Player player, CurioSlot slot, String customItemKey) {
+        Map<CurioSlot, ItemStack> eq = cache.get(player.getUniqueId());
+        if (eq == null) {
+            return false;
+        }
+        ItemStack item = eq.get(slot);
+        if (item == null || item.getType().isAir()) {
+            return false;
+        }
+        var raw = item.getData(DataComponentTypes.CUSTOM_DATA);
+        return raw != null && String.valueOf(raw).contains(customItemKey);
     }
 
     public void openGui(Player player) {
@@ -184,6 +203,9 @@ public final class CuriosGuiManager implements Listener {
         cache.put(holder.owner, updated);
         applyCappedModifiers(player, updated);
         savePlayerAsync(holder.owner, updated);
+        if (onCuriosChanged != null) {
+            onCuriosChanged.accept(player);
+        }
     }
 
     @EventHandler

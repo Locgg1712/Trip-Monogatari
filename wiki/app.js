@@ -676,7 +676,7 @@
       <div class="wiki-title-bar">
         <div>
           <h1>⚔️ 24 Phần Thưởng Boss Độc Bản (Bản Cân Bằng V2 × Stellarity 6.0.1)</h1>
-          <p class="wiki-subtitle">Không còn làm lỗi thời đồ Stellarity! 24 món được chia vai trò rõ ràng: <strong>${combatCnt} Vũ Khí &amp; Khiên Sidegrade</strong> (cân DPS theo chuẩn Stellarity 6.0.1, giới hạn cooldown, không execute Boss), <strong>${focusCnt} Pháp Khí Chuột Phải</strong> (<code>use_cooldown</code>) và <strong>${relicCnt} Di Vật Curios &amp; Giáp Nặng Boss</strong>.</p>
+          <p class="wiki-subtitle">Không còn làm lỗi thời đồ Stellarity! 24 món được chia vai trò rõ ràng: <strong>${combatCnt} Vũ Khí &amp; Khiên Sidegrade</strong> (cân DPS theo chuẩn Stellarity 6.0.1, giới hạn cooldown, không execute Boss), <strong>${focusCnt} Pháp Khí Chuột Phải</strong> (<code>use_cooldown</code>) và <strong>${relicCnt} Di Vật Curios Boss</strong>.</p>
         </div>
       </div>
 
@@ -704,7 +704,7 @@
             ["ALL", `Tất cả (${DATA.weapons.length})`],
             ["COMBAT", `Vũ Khí & Khiên (${combatCnt})`],
             ["FOCUS", `Pháp Khí Chuột Phải (${focusCnt})`],
-            ["RELIC", `Di Vật & Giáp Boss (${relicCnt})`],
+            ["RELIC", `Di Vật Curios (${relicCnt})`],
           ]
             .map(([k, lbl]) => `<button class="tab-btn ${state.weaponCat === k ? "active" : ""}" data-weapon-cat="${k}" type="button">${lbl}</button>`)
             .join("")}

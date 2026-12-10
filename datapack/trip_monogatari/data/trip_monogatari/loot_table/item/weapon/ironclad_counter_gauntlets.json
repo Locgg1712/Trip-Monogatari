@@ -1,0 +1,74 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Bao Tay Thiết Kỵ",
+                  "color": "#38BDF8",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:relic/ironclad_counter_gauntlets",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "rare",
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "weapon_ironclad_counter_gauntlets",
+                  "trip_monogatari:is_boss_weapon": true,
+                  "trip_monogatari:tier": 2,
+                  "trip_monogatari:reward_category": "relic",
+                  "trip_monogatari:curio_slot": "hands"
+                },
+                "minecraft:enchantment_glint_override": true
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Tier 2 • Găng Phản Công (HANDS · 10s CD) • Phần Thưởng Boss V2",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Rèn từ Huy Hiệu Thiết Giáp (Mega Knight) trên nền Thỏi Sắt — chuyển từ giáp nặng sang lối chơi chịu đòn & phản công.",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Thiết Giáp Tích Chấn → Phản Chấn Thiết Kỵ (10s CD): Đeo ở ô HANDS (/trip curios). Nhận đòn hợp lệ từ quái/Boss tích Chấn Lực (tối đa 3 tầng, tồn tại 10s, tối đa 1 tầng/1.5s mỗi kẻ địch). Đủ 3 tầng: đòn cận chiến kế tiếp gây +3.0 Phép mục tiêu chính & sóng phản chấn 3b (+2.0 Phép + đẩy nhẹ tối đa 3 mục tiêu phụ, không choáng/ngắt phase Boss, hồi chiêu 10s).",
+                  "color": "#38BDF8",
+                  "italic": false
+                },
+                {
+                  "text": "Di Vật Boss (HANDS) — Trang bị vào ô Hands trong /trip curios",
+                  "color": "aqua",
+                  "italic": false
+                },
+                {
+                  "text": "❝ Chịu ba đòn thép, trả một nhịp chấn động. ❞",
+                  "color": "#AAAAAA",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -788,7 +788,7 @@ def main() -> int:
         "freya_celestial_bow": "A",
         "medusa_aegis_shield": "A",
         "redstone_fuse_hammer": "B",
-        "megaknight_fuse_blade": "B",
+        "ironclad_counter_gauntlets": "B",
         "grimgar_demonic_cleaver": "B",
         "immortal_lichblade": "B",
         "challenger_royal_greatsword": "B",

@@ -789,28 +789,24 @@ WEAPONS = [
         "flavor": "❝ Chậm rãi gài mìn, khống chế địa bàn thay vì vung búa mù quáng. ❞",
     },
     {
-        "id": "megaknight_fuse_blade",
+        "id": "ironclad_counter_gauntlets",
         "boss_id": "mega_knight",
-        "category": "armor",
-        "role_label": "Giáp Ngực Hắc Kỵ Sĩ",
-        "name": "Giáp Vai Hắc Kỵ Sĩ",
-        "color": "#F59E0B",
+        "category": "relic",
+        "curio_slot": "hands",
+        "role_label": "Găng Phản Công (HANDS · 10s CD)",
+        "name": "Bao Tay Thiết Kỵ",
+        "color": "#38BDF8",
         "tier": 2,
-        "base": "minecraft:diamond_chestplate",
-        "model": f"{NS}:armor/megaknight_pauldron",
+        "base": "minecraft:iron_ingot",
+        "model": f"{NS}:relic/ironclad_counter_gauntlets",
         "dmg": None,
         "spd": None,
         "passive": None,
-        "ability_title": "Thiết Giáp Bất Chấp (-5% Tốc Đổi Lấy +15% Kháng Đẩy)",
-        "ability_desc": "Mặc ô Áo Giáp: +8 Giáp, +2 Độ Cứng & +15% Kháng Đẩy Lùi — đánh đổi -5% Tốc Chạy (không còn trùng kiếm!).",
-        "armor_attrs": [
-            {"id": f"{NS}:mk_armor", "attribute": "minecraft:armor", "amount": 8.0, "operation": "add_value", "slot": "chest"},
-            {"id": f"{NS}:mk_tough", "attribute": "minecraft:armor_toughness", "amount": 2.0, "operation": "add_value", "slot": "chest"},
-            {"id": f"{NS}:mk_kb", "attribute": "minecraft:knockback_resistance", "amount": 0.15, "operation": "add_value", "slot": "chest"},
-            {"id": f"{NS}:mk_spd", "attribute": "minecraft:movement_speed", "amount": -0.05, "operation": "add_multiplied_base", "slot": "chest"},
-        ],
-        "lore": "Rèn từ Huy Hiệu Thiết Giáp (Mega Knight) trên nền Áo Giáp Kim Cương (giữ nguyên Bảo Hộ!).",
-        "flavor": "❝ Đứng vững giữa tâm địa chấn như một pháo đài thép. ❞",
+        "ability_title": "Thiết Giáp Tích Chấn → Phản Chấn Thiết Kỵ (10s CD)",
+        "ability_desc": "Đeo ở ô HANDS (/trip curios). Nhận đòn hợp lệ từ quái/Boss tích Chấn Lực (tối đa 3 tầng, tồn tại 10s, tối đa 1 tầng/1.5s mỗi kẻ địch). Đủ 3 tầng: đòn cận chiến kế tiếp gây +3.0 Phép mục tiêu chính & sóng phản chấn 3b (+2.0 Phép + đẩy nhẹ tối đa 3 mục tiêu phụ, không choáng/ngắt phase Boss, hồi chiêu 10s).",
+        "relic_attrs": [],
+        "lore": "Rèn từ Huy Hiệu Thiết Giáp (Mega Knight) trên nền Thỏi Sắt — chuyển từ giáp nặng sang lối chơi chịu đòn & phản công.",
+        "flavor": "❝ Chịu ba đòn thép, trả một nhịp chấn động. ❞",
     },
     {
         "id": "grimgar_demonic_cleaver",
@@ -1715,9 +1711,12 @@ def main() -> int:
             {"text": ab_line, "color": p["color"] if p else w["color"], "italic": False},
         ]
         if w.get("curio_slot"):
-            lore_lines.append(
-                {"text": f"Di Vật Boss ({w['curio_slot'].upper()}) — Đeo ở /trip curios hoặc cầm Tay Phụ", "color": "aqua", "italic": False}
+            curio_txt = (
+                f"Di Vật Boss ({w['curio_slot'].upper()}) — Trang bị vào ô Hands trong /trip curios"
+                if w["id"] == "ironclad_counter_gauntlets"
+                else f"Di Vật Boss ({w['curio_slot'].upper()}) — Đeo ở /trip curios hoặc cầm Tay Phụ"
             )
+            lore_lines.append({"text": curio_txt, "color": "aqua", "italic": False})
         lore_lines.append({"text": w["flavor"], "color": "#AAAAAA", "italic": True})
 
         modifiers = [
@@ -2200,7 +2199,7 @@ tellraw @a[distance=..18] [{{"text":"✦ [BÀN TẾ RÈN V2] ","color":"gold","b
 
     print(
         f"[OK] Step 5 V2 built: {ench_count} _technical enchants + {shield_count} shields + 4 right-click Focuses "
-        f"+ 5 Curio Boss Relics + 1 Heavy Armor = {len(WEAPONS)} V2 Boss Rewards, {len(boss_to_weapon)} forge recipes, {len(ARTIFACTS)} Artifacts!"
+        f"+ 6 Curio Boss Relics = {len(WEAPONS)} V2 Boss Rewards, {len(boss_to_weapon)} forge recipes, {len(ARTIFACTS)} Artifacts!"
     )
     return 0
 

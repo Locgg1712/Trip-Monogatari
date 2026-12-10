@@ -1,7 +1,7 @@
 # ⚔️ BÁCH KHOA 24 PHẦN THƯỞNG BOSS V2 (CÂN BẰNG CÙNG STELLARITY 6.0.1) & 16 CỔ VẬT (`Paper 26.3`)
 
 > **Bản V2 — Rework theo hệ sinh thái toàn Server (`TRIP_MONOGATARI_REWORK_VU_KHI_VA_CAN_BANG_V2_STELLARITY.md`):**  
-> 24 phần thưởng Boss không còn là 24 cây kiếm/búa trùng vai trò hay làm lỗi thời trang bị **Stellarity 6.0.1** & **Incendium 5.5.4**. Chúng được chia thành **4 vai trò sidegrade chuyên biệt** (**12 Vũ Khí & Khiên · 4 Pháp Khí Chuột Phải · 5 Di Vật Curios · 1 Giáp Nặng · 1 Găng Hấp Huyết · 1 Cung Hỗ Trợ**), vận hành 100% Zero-Tick trên Vanilla Client 26.3.  
+> 24 phần thưởng Boss không còn là 24 cây kiếm/búa trùng vai trò hay làm lỗi thời trang bị **Stellarity 6.0.1** & **Incendium 5.5.4**. Chúng được chia thành **4 vai trò sidegrade chuyên biệt** (**12 Vũ Khí & Khiên · 4 Pháp Khí Chuột Phải · 6 Di Vật Curios · 1 Găng Hấp Huyết · 1 Cung Hỗ Trợ**), vận hành 100% Zero-Tick trên Vanilla Client 26.3.  
 > Tài liệu liên quan: [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 20 Boss 3D & Kỹ năng](HE_THONG_20_BOSS_STEP4.md) · [Báo cáo thiết kế V2](../TRIP_MONOGATARI_REWORK_VU_KHI_VA_CAN_BANG_V2_STELLARITY.md)
 
 ---
@@ -67,7 +67,7 @@ Kiểm tra trực tiếp file `.zip` thực tế trong `dist/datapacks/` để �
 
 ---
 
-### 🛡️ Nhóm C — 1 Giáp Nặng & 5 Di Vật Boss Tương Thích `/trip curios`
+### 🛡️ Nhóm C — 6 Di Vật Boss Tương Thích `/trip curios`
 
 | Tier | Tên Vật Phẩm (`ID`) | Boss Nguồn & Nền Rèn | Ô Đeo | Hiệu Ứng & Đánh Đổi |
 |---|---|---|---|---|
@@ -76,12 +76,12 @@ Kiểm tra trực tiếp file `.zip` thực tế trong `dist/datapacks/` để �
 | **T3** | **Nhãn Cầu Tiên Tri Farseer** (`farseer_watcher_claymore`) | **Farseer** *(Ender Eye)* | `NECKLACE` / Tay Phụ | `+0.4 Tầm Đánh`, `+1.5 May Mắn`. Tự động đánh dấu Glowing + Weakness I mọi quái `14b` mỗi `8s` khi cầm Tay Phụ. |
 | **T2** | **Lõi Linh Hồn Bất Tử** (`immortal_lichblade`) | **The Immortal** *(Echo Shard)* | `BELT` / Tay Phụ | `+2.0 HP`, `+1.0 Giáp`. Khi tụt `<= 3 Tim` (**`45s CD`**): lập tức cứu nguy **Absorption II (`6s`) + Resistance II (`3s`)**! |
 | **T2** | **Ấn Tín Đấu Trường Sa Ngã** (`challenger_royal_greatsword`) | **Fair Challenger** *(Gold Ingot)* | `RING` / Tay Phụ | `+1.0 DMG`, `+1.0 Giáp`. Thưởng đấu solo (không đồng đội `16b`): tự nhận **Resistance I**. |
-| **T2** | **Giáp Vai Hắc Kỵ Sĩ** (`megaknight_fuse_blade`) | **Mega Knight** *(Diamond Chestplate)* | **Áo Giáp Ngực** | **`+8 Giáp`, `+2 Độ Cứng`, `+15% Kháng Đẩy Lùi`** — đánh đổi **`-5% Tốc Chạy`** (rèn giữ Bảo Hộ IV / Mending!). |
+| **T2** | **Bao Tay Thiết Kỵ** (`ironclad_counter_gauntlets`) | **Mega Knight** *(Iron Ingot)* | **`HANDS` (`/trip curios`)** | **0 chỉ số thụ động.** Nhận đòn quái/Boss tích **Chấn Lực (`1..3`, 10s, ICD 1.5s)**. Đủ 3 tầng → đòn cận chiến tiếp nổ **`+3.0` Phép** mục tiêu chính & sóng phản chấn `3b` (**`+2.0` Phép** + đẩy nhẹ tối đa 3 quái, `10s CD`, không ngắt Boss!). |
 
 ---
 
 ## 🔨 4. Bàn Tế Rèn 3D & Thần Binh Cổ Thư V2
-- Cách thức hoạt động giữ nguyên 100% (tự mọc sau khi hạ Boss hoặc dựng tại căn cứ bằng **Lõi Bàn Tế**, **giữ nguyên 100% Phù Phép** của vật phẩm nền), nhưng bạn hãy xem **Thần Binh Cổ Thư V2** để biết đúng **Vật Phẩm Nền** cho từng món mới (`Kiếm/Rìu/Giáp Ngực/Warped Fungus Stick/Heart of the Sea/Ender Eye/Echo Shard/...`).
+- Cách thức hoạt động giữ nguyên 100% (tự mọc sau khi hạ Boss hoặc dựng tại căn cứ bằng **Lõi Bàn Tế**, **giữ nguyên 100% Phù Phép** của vật phẩm nền), nhưng bạn hãy xem **Thần Binh Cổ Thư V2** để biết đúng **Vật Phẩm Nền** cho từng món mới (`Kiếm/Rìu/Thỏi Sắt/Warped Fungus Stick/Heart of the Sea/Ender Eye/Echo Shard/...`).
 - Bàn Tế Rèn Trip hoàn toàn độc lập với **Altar of the Accursed** của **Stellarity 6.0.1**.
 
 ---

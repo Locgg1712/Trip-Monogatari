@@ -361,6 +361,23 @@
                         "color": "gray"
                       },
                       {
+                        "text": "Bao Tay Thiết Kỵ\n",
+                        "color": "dark_red",
+                        "bold": true
+                      },
+                      {
+                        "text": "• Nền: iron_ingot\n",
+                        "color": "dark_blue"
+                      },
+                      {
+                        "text": "• Boss: Huy Hiệu Hắc Kỵ Sĩ (Mega Knight)\n",
+                        "color": "dark_green"
+                      },
+                      {
+                        "text": "• Vai trò: Thiết Giáp Tích Chấn → Phản Chấn Thiết Kỵ (10s CD)\n\n",
+                        "color": "black"
+                      },
+                      {
                         "text": "Chiến Búa Lõi Redstone\n",
                         "color": "dark_red",
                         "bold": true
@@ -376,6 +393,17 @@
                       {
                         "text": "• Vai trò: Mìn Lõi Redstone\n\n",
                         "color": "black"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "✦ BÀN TẾ · TIER 2\n",
+                        "color": "dark_purple",
+                        "bold": true
+                      },
+                      {
+                        "text": "━━━━━━━━━━━━━━\n",
+                        "color": "gray"
                       },
                       {
                         "text": "Chiến Phủ Cuồng Nộ Grimgar\n",
@@ -392,34 +420,6 @@
                       },
                       {
                         "text": "• Vai trò: Cuồng Chiến Đổi Máu\n\n",
-                        "color": "black"
-                      }
-                    ],
-                    [
-                      {
-                        "text": "✦ BÀN TẾ · TIER 2\n",
-                        "color": "dark_purple",
-                        "bold": true
-                      },
-                      {
-                        "text": "━━━━━━━━━━━━━━\n",
-                        "color": "gray"
-                      },
-                      {
-                        "text": "Giáp Vai Hắc Kỵ Sĩ\n",
-                        "color": "dark_red",
-                        "bold": true
-                      },
-                      {
-                        "text": "• Nền: Giáp Ngực Kim Cương\n",
-                        "color": "dark_blue"
-                      },
-                      {
-                        "text": "• Boss: Huy Hiệu Hắc Kỵ Sĩ (Mega Knight)\n",
-                        "color": "dark_green"
-                      },
-                      {
-                        "text": "• Vai trò: Thiết Giáp Bất Chấp (-5% Tốc Đổi Lấy +15% Kháng Đẩy)\n\n",
                         "color": "black"
                       },
                       {

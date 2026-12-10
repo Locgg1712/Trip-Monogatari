@@ -11,7 +11,7 @@ TRIP_DROP_MEGA_KNIGHT:
   Drops:
     - exp 450 1
     - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/boss_trophy/mega_knight"} 1
-    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/megaknight_fuse_blade"} 0.25
+    - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/weapon/ironclad_counter_gauntlets"} 0.25
     - cmd{cmd="loot give <trigger.name> loot trip_monogatari:item/eye/corrupted_eye"} 1
 
 TRIP_DROP_MASTER_SAMURAI:
