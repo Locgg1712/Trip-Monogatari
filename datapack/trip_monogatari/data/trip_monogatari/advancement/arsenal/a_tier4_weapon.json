@@ -2,9 +2,9 @@
   "parent": "trip_monogatari:arsenal/a_tier3_weapon",
   "display": {
     "icon": {
-      "id": "minecraft:netherite_sword",
+      "id": "minecraft:warped_fungus_on_a_stick",
       "components": {
-        "minecraft:item_model": "trip_monogatari:weapon/edgeoftheastralplane"
+        "minecraft:item_model": "trip_monogatari:focus/void_rift_orb"
       }
     },
     "title": {
@@ -13,7 +13,7 @@
       "bold": true
     },
     "description": {
-      "text": "Sở hữu một Thần Binh World Boss cấp Tier 4!",
+      "text": "Sở hữu một Phần Thưởng World Boss cấp Tier 4!",
       "color": "gray"
     },
     "frame": "challenge",

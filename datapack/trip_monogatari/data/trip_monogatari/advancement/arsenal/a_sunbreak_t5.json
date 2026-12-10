@@ -4,7 +4,7 @@
     "icon": {
       "id": "minecraft:netherite_sword",
       "components": {
-        "minecraft:item_model": "trip_monogatari:weapon/sunbreak"
+        "minecraft:item_model": "trip_monogatari:weapon/dragonslayingblade"
       }
     },
     "title": {

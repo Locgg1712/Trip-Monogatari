@@ -2,9 +2,9 @@
   "parent": "trip_monogatari:boss_hunter/b_grimgar",
   "display": {
     "icon": {
-      "id": "minecraft:netherite_sword",
+      "id": "minecraft:amethyst_shard",
       "components": {
-        "minecraft:item_model": "trip_monogatari:weapon/magiscythe"
+        "minecraft:item_model": "trip_monogatari:relic/morbex_soul_ring"
       }
     },
     "title": {

@@ -15,7 +15,7 @@
                   "color": "#84CC16",
                   "bold": true
                 },
-                "minecraft:item_model": "trip_monogatari:weapon/toxic_longsword",
+                "minecraft:item_model": "trip_monogatari:focus/blighted_plague_bell",
                 "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},

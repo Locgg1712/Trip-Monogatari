@@ -15,7 +15,7 @@
                   "color": "#4ADE80",
                   "bold": true
                 },
-                "minecraft:item_model": "trip_monogatari:weapon/awakened_lichblade",
+                "minecraft:item_model": "trip_monogatari:relic/immortal_soul_core",
                 "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},

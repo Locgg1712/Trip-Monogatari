@@ -2,9 +2,9 @@
   "parent": "trip_monogatari:boss_hunter/b_magnetron",
   "display": {
     "icon": {
-      "id": "minecraft:netherite_sword",
+      "id": "minecraft:ender_eye",
       "components": {
-        "minecraft:item_model": "trip_monogatari:weapon/watcher_claymore"
+        "minecraft:item_model": "trip_monogatari:relic/farseer_oracle_eye"
       }
     },
     "title": {

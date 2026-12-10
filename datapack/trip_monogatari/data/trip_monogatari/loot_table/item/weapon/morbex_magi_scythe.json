@@ -15,7 +15,7 @@
                   "color": "#9333EA",
                   "bold": true
                 },
-                "minecraft:item_model": "trip_monogatari:weapon/magiscythe",
+                "minecraft:item_model": "trip_monogatari:relic/morbex_soul_ring",
                 "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},

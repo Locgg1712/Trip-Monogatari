@@ -4,7 +4,7 @@
     "icon": {
       "id": "minecraft:diamond_axe",
       "components": {
-        "minecraft:item_model": "trip_monogatari:weapon/demoniccleaver"
+        "minecraft:item_model": "trip_monogatari:weapon/grimgar_battleaxe"
       }
     },
     "title": {

@@ -15,7 +15,7 @@
                   "color": "#22C55E",
                   "bold": true
                 },
-                "minecraft:item_model": "trip_monogatari:weapon/creationsplitter",
+                "minecraft:item_model": "trip_monogatari:focus/tremor_reactor_core",
                 "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "epic",
                 "minecraft:unbreakable": {},

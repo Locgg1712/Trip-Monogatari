@@ -15,7 +15,7 @@
                   "color": "#F59E0B",
                   "bold": true
                 },
-                "minecraft:item_model": "trip_monogatari:weapon/vampiricneedle",
+                "minecraft:item_model": "trip_monogatari:weapon/mimic_fang_dagger",
                 "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "uncommon",
                 "minecraft:unbreakable": {},

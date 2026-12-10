@@ -2,9 +2,9 @@
   "parent": "trip_monogatari:boss_hunter/root",
   "display": {
     "icon": {
-      "id": "minecraft:diamond_sword",
+      "id": "minecraft:diamond_chestplate",
       "components": {
-        "minecraft:item_model": "trip_monogatari:weapon/powerfusesword"
+        "minecraft:item_model": "trip_monogatari:armor/megaknight_pauldron"
       }
     },
     "title": {

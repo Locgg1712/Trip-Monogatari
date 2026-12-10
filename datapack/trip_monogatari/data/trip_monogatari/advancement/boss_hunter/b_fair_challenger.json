@@ -2,9 +2,9 @@
   "parent": "trip_monogatari:boss_hunter/b_royal_guard",
   "display": {
     "icon": {
-      "id": "minecraft:diamond_sword",
+      "id": "minecraft:gold_ingot",
       "components": {
-        "minecraft:item_model": "trip_monogatari:weapon/ancient_royal_great_sword"
+        "minecraft:item_model": "trip_monogatari:relic/challenger_arena_ring"
       }
     },
     "title": {

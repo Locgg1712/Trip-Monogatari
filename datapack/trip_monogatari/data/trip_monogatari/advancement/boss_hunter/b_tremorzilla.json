@@ -2,9 +2,9 @@
   "parent": "trip_monogatari:boss_hunter/b_hullbreaker",
   "display": {
     "icon": {
-      "id": "minecraft:netherite_axe",
+      "id": "minecraft:warped_fungus_on_a_stick",
       "components": {
-        "minecraft:item_model": "trip_monogatari:weapon/creationsplitter"
+        "minecraft:item_model": "trip_monogatari:focus/tremor_reactor_core"
       }
     },
     "title": {

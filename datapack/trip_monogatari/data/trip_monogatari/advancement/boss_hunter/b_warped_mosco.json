@@ -4,7 +4,7 @@
     "icon": {
       "id": "minecraft:netherite_sword",
       "components": {
-        "minecraft:item_model": "trip_monogatari:weapon/bloodedge"
+        "minecraft:item_model": "trip_monogatari:weapon/hemolymph_claws"
       }
     },
     "title": {

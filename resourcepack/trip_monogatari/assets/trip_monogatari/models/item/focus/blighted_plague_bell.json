@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "trip_monogatari:item/focus/blighted_plague_bell"
+  }
+}

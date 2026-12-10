@@ -15,7 +15,7 @@
                   "color": "#14B8A6",
                   "bold": true
                 },
-                "minecraft:item_model": "trip_monogatari:weapon/bloodedge",
+                "minecraft:item_model": "trip_monogatari:weapon/hemolymph_claws",
                 "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},

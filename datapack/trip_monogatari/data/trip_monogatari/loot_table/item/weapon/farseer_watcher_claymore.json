@@ -15,7 +15,7 @@
                   "color": "#C084FC",
                   "bold": true
                 },
-                "minecraft:item_model": "trip_monogatari:weapon/watcher_claymore",
+                "minecraft:item_model": "trip_monogatari:relic/farseer_oracle_eye",
                 "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},

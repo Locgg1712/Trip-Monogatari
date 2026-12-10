@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "trip_monogatari:item/focus/void_rift_orb"
+  }
+}
