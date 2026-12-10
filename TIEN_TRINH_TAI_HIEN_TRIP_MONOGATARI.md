@@ -7,7 +7,7 @@
 >   1. **Datapack 26.3 có sẵn trên mạng** cho Worldgen, Công trình, Nông nghiệp/Nấu ăn, QoL chặt cây/rụng lá *(không làm lại từ đầu)*.
 > - **Datapack + Resource Pack lõi `trip_monogatari` (26.3)** cho cơ chế độc quyền, **16 Mắt Ender 3D × Stellarity**, `SOL: Carrot`, **28 Loài Cá 3 Chiều & VFX Câu Dung Nham**, **24 Phần Thưởng Boss V2** & **16 Cổ Vật** zero-tick, Bàn Tế triệu hồi/rèn 3D, **4 Tab Nhiệm vụ (92 mốc / 10 Chương)** & Menu `dialog`.
 > - **`MythicMobs 5.14.0` + `BetterModel 3.8.0` (Paper 26.3)** cho **20 Boss 3D** (**22 model `.bbmodel` QA 93–98/100**, tách riêng 3 chị em Phù Thủy + **129 Skills VFX**).
-> - **`Oraxen 1.221.0` + `GravesX 2026.4.9.3` + Java Plugin `TripMonogatariCore`** cho Vũ khí/Trang bị 3D, Dynamic Boss Scaling/Instanced Loot, Khoang Phụ kiện 6 ô Curios (V2 caps: tối đa +4 Tim Curios → 24 Tim tổng), Bia Mộ 3D `GravesX`, Waystones và Nhiệt Độ/Độ Khát.
+> - **`Oraxen 1.221.0` + `GravesX 2026.4.9.3` + Java Plugin `TripMonogatariCore`** cho Vũ khí/Trang bị 3D, Dynamic Boss Scaling/Instanced Loot, Khoang Phụ kiện 6 ô Curios (**mở trần không giới hạn Máu tối đa & Sát thương** sau khi bỏ cộng máu SOL), Bia Mộ 3D `GravesX`, Waystones và Nhiệt Độ/Độ Khát.
 > - **Nguyên tắc làm việc:** Làm **từng bước một (Bước 1 → Bước 8)**, kiểm chứng sạch lỗi sau mỗi bước rồi mới chuyển bước kế tiếp.
 
 ---
@@ -21,8 +21,8 @@
 | **Bước 3** | Hệ thống **16 Mắt Ender 3D** (`End Remastered`) | `[TỰ DỰNG]` (Datapack 26.3 + RP 3D) | **16 Mắt Ender 3D** (2D GUI + Khối Đá lắp khung + Khối Cầu bay xoay), khóa chế tạo mắt vanilla, zero-conflict chest/mob discovery, tự cấp Bản Đồ Stronghold ở mốc 6/16, Nghi thức Mở Cổng Stellarity 170-tick (`12/16` mắt bất kỳ) — **0 errors** | ✅ Hoàn tất |
 | **Bước 4** | Hệ thống **20 Boss 3D** (`MythicMobs` + `BetterModel`) | `[TỰ DỰNG]` (**22 `.bbmodel` QA 93–98/100**) | **22 `.bbmodel`** (19 Boss + 3 Chị Em Phù Thủy riêng `Kaidaia`/`Malificaia`/`Sylvanaia`), **22 Mob** + **129 Skills VFX** + **20 DropTables**, Đấu Trường La Mã `51×23×37`, **14 Thủ Hộ Công Trình + 6 Bàn Tế Triệu Hồi Cố Định** — **0 errors** | ✅ Hoàn tất |
 | **Bước 5** | **24 Phần Thưởng Boss V2 & 16 Cổ Vật** (`Blades of Majestica`) | `[REWORK V2]` (Cân bằng cùng `Stellarity 6.0.1`) | **24 Phần Thưởng Boss V2** (12 Vũ khí/Khiên sidegrade + 4 Pháp Khí Chuột Phải `use_cooldown` + 6 Di Vật Curios gồm **Bao Tay Thiết Kỵ** + 1 Găng Hấp Huyết + 1 Cung Hỗ Trợ), Bàn Tế Rèn 3D (giữ 100% Phù Phép) + Thần Binh Cổ Thư + 16 Cổ Vật V2 — **0 errors** | ✅ Hoàn tất |
-| **Bước 6** | **Ăn Đa Dạng (`SOL: Carrot`) & 28 Loài Cá 3 Chiều** | `[BỔ SUNG TRÊN Crop & Kettle + Stellarity]` | **40 món `SOL: Carrot`** zero-tick (+10 Tim tối đa) + **28 Loài Cá 3 Chiều** (10 Overworld + 6 Nether Lava có **VFX bọt lửa & sóng nổ 360°** + 12 The End Void Stellarity) + **5 Cần Câu** — **0 errors** | ✅ Hoàn tất |
-| **Bước 7** | **Java Plugin `TripMonogatariCore` & `GravesX`** (Paper 26.3) | `[JAVA JDK 25 + GravesX Modrinth]` | `plugin-source/TripMonogatariCore/` (SQLite v2 WAL, **Diminishing-Return Boss Scaling V1 + Multi-Role Anti-Abuse Contribution**, **8 Tộc × 9 Nguyên Tố V0.2** `/trip character` + `/trip skill`, 6-ô Curios V2 caps `+8 HP/+2.5 DMG/+6 Armor`, Guards, Waystones, Thirst/Temp HUD) + **`GravesX 2026.4.9.3`** (`IMPLEMENTED`, chờ compile/playtest JDK 25) | ✅ Đã triển khai |
+| **Bước 6** | **Sưu Tầm Ẩm Thực (`SOL: Carrot`) & 28 Loài Cá 3 Chiều** | `[BỔ SUNG TRÊN Crop & Kettle + Stellarity]` | **40 món `SOL: Carrot`** zero-tick *(đã bỏ cộng máu, giữ làm bộ sưu tập thưởng EXP kỷ niệm)* + **28 Loài Cá 3 Chiều** (10 Overworld + 6 Nether Lava có **VFX bọt lửa & sóng nổ 360°** + 12 The End Void Stellarity) + **5 Cần Câu** — **0 errors** | ✅ Hoàn tất |
+| **Bước 7** | **Java Plugin `TripMonogatariCore` & `GravesX`** (Paper 26.3) | `[JAVA JDK 25 + GravesX Modrinth]` | `plugin-source/TripMonogatariCore/` (SQLite v2 WAL, **Diminishing-Return Boss Scaling V1 + Multi-Role Anti-Abuse Contribution**, **8 Tộc × 9 Nguyên Tố V0.2** `/trip character` + `/trip skill`, 6-ô Curios **mở trần không giới hạn Max-HP & Attack-Damage**, giữ trần Armor/Speed/Luck/Reach, Guards, Waystones, Thirst/Temp HUD) + **`GravesX 2026.4.9.3`** (`IMPLEMENTED`, chờ compile/playtest JDK 25) | ✅ Đã triển khai |
 | **Bước 8** | **4 Tab Thành Tựu (92 mốc / 10 Chương), Wiki & Phát hành** | `[TỰ DỰNG + QA + GITHUB PAGES]` | **4 Tab Thành Tựu (92 mốc / 10 Chương)** + Dialog `tm_dialog` (4 nhánh V2.1) + **Wiki GitHub Pages 12 trang** (thêm trang **8 Tộc & 9 Nguyên Tố** + Scaling V1) + đóng gói **`dist/`** + `INSTALL_PAPER_26_3.md` — `validate.py` **0 errors** | ✅ Hoàn tất |
 
 ---
@@ -85,7 +85,7 @@ Triển khai tuần tự 4 nhóm để kiểm soát chất lượng kỹ từng 
 ---
 
 ### Bước 6 — Ăn Đa Dạng (`SOL: Carrot`) & Câu Cá Mở Rộng (`Aquaculture` + `Nether Depths`)
-- **`SOL: Carrot` (Datapack 26.3 zero-tick):** Theo dõi danh sách món ăn khác nhau người chơi đã ăn (tương thích cả vanilla + `Crop & Kettle` + đặc sản Trip Monogatari) → mỗi mốc cộng `+2 HP` (tối đa `+20 HP` / +10 tim) bằng `attribute modifier` sạch.
+- **`SOL: Carrot` (Datapack 26.3 zero-tick):** Theo dõi danh sách 40 món ăn khác nhau người chơi đã thưởng thức (24 Vanilla + 16 loài Cá đặc sản) như một bộ sưu tập Lifestyle/Collection tùy chọn → mỗi 4 món thưởng EXP kỷ niệm (**đã bỏ cơ chế cộng `+2 HP` / `+10 Tim` tối đa**, tự động gỡ modifier `trip_monogatari:sol_hearts` cũ nếu còn).
 - **Câu Cá Mở Rộng + Câu Dung Nham Nether:**
   - Loot table câu cá theo nhóm Biome (Sông/Biển/Rừng/Đầm lầy/Băng/Nấm/The End) + bảng cá đặc biệt cho **Câu Dung Nham Nether**.
   - Cần câu nâng cấp (Sắt / Vàng / Kim cương / Netherite / Cần Dung Nham) & Mồi câu tận dụng bộ texture `rods/` trong `ServerPack.zip`.
@@ -97,7 +97,7 @@ Triển khai tuần tự 4 nhóm để kiểm soát chất lượng kỹ từng 
 Chỉ viết những tính năng cần API Paper để mượt, chống dupe và dễ bảo trì:
 1. **Boss Companion Engine:** Dynamic Scaling HP/DMG theo số người (`N = 1..10`), khóa đấu trường chống cheese (chặn phá/đặt block, chặn Ender Pearl xuyên tường), **Instanced Loot** (túi thưởng cá nhân theo % sát thương đóng góp), bảng xếp hạng sát thương & lưu Cooldown hồi sinh bằng SQLite bất đồng bộ.
 2. **Item Guard:** Chặn dùng item custom (Oraxen / Datapack) làm nguyên liệu craft đồ vanilla.
-3. **GUI Khoang Phụ kiện (`Curios`):** 6 ô phụ kiện (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày) lưu SQLite chống dupe + trần V2 (`+8.0 HP`, `+2.5 DMG`, `+6.0 Giáp`, `+20% Tốc chạy`, `+4.0 May Mắn`, `+0.5 Tầm đánh`) + chặn đưa trinket Stellarity vào Curios.
+3. **GUI Khoang Phụ kiện (`Curios`):** 6 ô phụ kiện (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày) lưu SQLite chống dupe — **đã mở trần không giới hạn Max Health & Attack Damage**, chỉ giữ trần `+6.0 Giáp`, `+20% Tốc chạy`, `+4.0 May Mắn`, `+0.5 Tầm đánh` và chặn đưa trinket Stellarity vào Curios.
 4. **Module Sinh tồn mở rộng (bật/tắt trong `config.yml`):** Waystones dịch chuyển, ủy quyền Bia Mộ 3D cho **GravesX** *(giữ `CorpseGraveManager` làm fallback nếu tắt GravesX)*, và Nhiệt độ / Khát nước / 4 Mùa (HUD ActionBar gọn, không spam packet).
 - **Nghiệm thu Bước 7:** Gradle build sạch + Unit Test logic scaling/loot/chống dupe pass 100%.
 

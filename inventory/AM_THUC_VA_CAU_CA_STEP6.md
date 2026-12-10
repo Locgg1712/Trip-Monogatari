@@ -3,10 +3,10 @@
 > **Tương thích 100% `Crop & Kettle v1.4` & `Stellarity 6.0.1`** (0 đè bảng loot câu cá vanilla/Stellarity, 0 polling cho SOL).  
 > **Xem trước 16 Loài Cá & 4 Cần Câu Art gốc:** [preview_step6_fishing.png](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/models/previews/preview_step6_fishing.png)
 
-## 1. Hệ thống Ăn Đa Dạng (`SOL: Carrot` — Zero-Tick)
+## 1. Hệ thống Sưu Tầm Ẩm Thực (`SOL: Carrot` — Zero-Tick Lifestyle/Collection)
 - Theo dõi **40 món ăn khác nhau** (**24 món Vanilla + 16 loài Cá đặc sản**) bằng advancement `minecraft:consume_item` (0 lag TPS).
-- Cứ mỗi **4 món ăn mới** chưa từng ăn → cộng **`+2 HP` (+1 Tim tối đa)** bằng `attribute modifier` (`trip_monogatari:sol_hearts`), tối đa **`+20 HP` (+10 Tim)** ở mốc 40 món!
-- Khi kết hợp cùng trần V2 của 6 ô `/trip curios` (`+8.0 HP = +4 Tim`), lượng máu tối đa của nhân vật đạt **`24 Tim (48 HP)`**.
+- **Đã bỏ cơ chế ăn đủ món để tăng máu tối đa (`sol_hearts`):** hàm `sol/apply_hearts` tự động gỡ bỏ `trip_monogatari:sol_hearts` nếu có và chuyển thành mốc sưu tầm Lifestyle thuần túy (mỗi **4 món ăn mới** thưởng `+40 EXP`, mốc `40/40` thưởng `+200 EXP`).
+- Nhờ bỏ cộng máu từ ăn uống, **6 ô phụ kiện `/trip curios` cũng đã mở trần không giới hạn Máu tối đa & Sát thương**.
 
 ## 2. 28 Loài Cá & 5 Cần Câu Trên 3 Chiều Không Gian
 - **Overworld (`Aquaculture 2` — 10 loài Cá đặc sản):**

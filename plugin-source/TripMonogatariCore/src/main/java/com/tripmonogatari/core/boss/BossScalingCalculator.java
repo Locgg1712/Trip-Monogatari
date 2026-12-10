@@ -112,9 +112,13 @@ public final class BossScalingCalculator {
     }
 
     /**
-     * Clamps stacked Curios attribute totals so no combination of Artifacts breaks PvE balance.
+     * Clamps stacked Curios attribute totals when hardCap > 0.0;
+     * values <= 0.0 mean uncapped.
      */
     public static double clampStat(double rawTotal, double hardCap) {
+        if (hardCap <= 0.0) {
+            return rawTotal;
+        }
         if (rawTotal <= 0.0) {
             return Math.max(-hardCap, rawTotal);
         }

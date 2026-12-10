@@ -94,7 +94,7 @@ Nhìn vào bảng đối chiếu 32 chương ở trên, **70% số nhiệm vụ 
 
 | Tab Advancement (`Phím L`) | Bao Phủ Các Chương | Số Mốc | Nội Dung Đã Triển Khai Thực Tế |
 |---|---|---:|---|
-| **`quests`** (*Hành Trình & Phiêu Lưu*) | Chương I, II, VI, X | `26 mốc` | Sinh tồn (Giáp, Waystone, `/graves` / SOL 8–40 món = +10 Tim), Hội Cần Thủ 3 Chiều (4 Cần câu + Cá Overworld + 6 Cá Lửa + Void Stellarity), Cổng The End & Rồng Ender, **Khảo Cổ & Đĩa Nhạc Vanilla** (`Brush`, `Pottery Sherd`, `Armor Trim`, `Trial Chamber`, Đĩa nhạc) |
+| **`quests`** (*Hành Trình & Phiêu Lưu*) | Chương I, II, VI, X | `26 mốc` | Sinh tồn (Giáp, Waystone, `/graves` / sưu tầm 40 món SOL lấy EXP — đã bỏ cộng máu), Hội Cần Thủ 3 Chiều (4 Cần câu + Cá Overworld + 6 Cá Lửa + Void Stellarity), Cổng The End & Rồng Ender, **Khảo Cổ & Đĩa Nhạc Vanilla** (`Brush`, `Pottery Sherd`, `Armor Trim`, `Trial Chamber`, Đĩa nhạc) |
 | **`boss_hunter`** (*Săn 20 Boss 3D*) | Chương III, IV, V, VIII | `25 mốc` | Theo dõi hạ đủ từng con trong **20 Boss 3D** (6 Mini-Boss, 3 Raid Boss, 6 Dungeon Boss, 5 World Boss Tier 3–5 + Bàn Tế Triệu Hồi & Đấu Trường La Mã Tremorzilla `51×23×37`) |
 | **`arsenal`** (*Thần Binh & Cổ Vật*) | Chương III, IX | `23 mốc` | Mốc rèn/sở hữu **24 Phần Thưởng Boss V2** (Tier 1→5, Pháp Khí Chuột Phải, Di Vật Curios) & **16 Cổ Vật `/trip curios`** (mốc `1 / 6 / đủ 16`) |
 | **`end_remastered`** (*16 Mắt Ender 3D*) | Chương VII | `18 mốc` | Root + **16 Mắt Ender 3D** độc bản + mốc **12/16 Mắt** khai mở Cổng **Stellarity × Nullscape** (`Bản đồ Stronghold` tự tặng ở mốc 6/16) |

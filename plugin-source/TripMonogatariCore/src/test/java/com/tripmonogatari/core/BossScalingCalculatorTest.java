@@ -67,5 +67,8 @@ class BossScalingCalculatorTest {
     void curiosStatCapClampsHighStackedValues() {
         assertEquals(12.0, BossScalingCalculator.clampStat(24.0, 12.0), 0.001);
         assertEquals(6.0, BossScalingCalculator.clampStat(6.0, 12.0), 0.001);
+        // <= 0 disables cap (uncapped HP & attack damage)
+        assertEquals(24.0, BossScalingCalculator.clampStat(24.0, 0.0), 0.001);
+        assertEquals(12.5, BossScalingCalculator.clampStat(12.5, -1.0), 0.001);
     }
 }

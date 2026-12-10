@@ -5485,7 +5485,7 @@ window.TM_WIKI_DATA = {
       "source": "Trip Monogatari (Paper 26.3)",
       "title": "II.2 • Mẻ Cá Đặc Sản Đầu Tiên",
       "color": "#38BDF8",
-      "desc": "Câu được 1 trong 16 loài Cá đặc sản (ăn để cộng Tim tối đa SOL: Carrot!).",
+      "desc": "Câu được 1 trong 16 loài Cá đặc sản (sưu tầm Ẩm Thực 40 món & nhận hiệu ứng!).",
       "frame": "task",
       "xp": 120
     },

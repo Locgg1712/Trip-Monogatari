@@ -21,14 +21,14 @@ Trip Monogatari hỗ trợ **4 phong cách chơi song song** trong cùng một t
 [Giai đoạn 0: Mới vào Server]
   └─ Nhận Resource Pack + sách "Biên Niên Sử 20 Boss" → Nhấn phím L mở 4 Tab Thành Tựu (92 mốc / 10 Chương)
         │
-[Giai đoạn 1: Early Game — Sinh tồn & Tích máu]
+[Giai đoạn 1: Early Game — Sinh tồn, Khám phá & Sưu tầm]
   ├─ Chặt nguyên cây (Timber), chống Khát/Nhiệt độ, lưu Waystone (Lodestone), giữ đồ bằng Bia Mộ 3D GravesX (/graves)
-  ├─ Ăn đa dạng 40 món (SOL: Carrot) → Tăng vĩnh viễn +10 Tim tối đa (tổng 20 Tim = 40 HP)
+  ├─ Sưu tầm 40 món Ẩm Thực (SOL: Carrot) tùy chọn lấy EXP kỷ niệm (đã bỏ cơ chế ăn tăng máu!)
   └─ Nấu ăn (Crop & Kettle) & Câu cá Overworld (Cần Sắt → Kim Cương → Neptunium)
         │
 [Giai đoạn 2: Early-Mid — Săn Mini-Boss & Mặc 6 Ô Curios]
   ├─ Khám phá Dungeon/Mỏ cổ/Đền rừng → Hạ Mimic (100% rơi Cổ Vật!), Fair Challenger, Royal Guard, Tam Tỷ Phù Thủy
-  ├─ Mở /trip curios đeo 6 phụ kiện (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày — trần V2 +4 Tim → tối đa 24 Tim)
+  ├─ Mở /trip curios đeo 6 phụ kiện (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày — KHÔNG giới hạn Máu & Sát thương!)
   └─ Hạ Boss → Bàn Tế Rèn 3D tự mọc tại chỗ + rơi Sách Trống (ném lên bệ lấy Thần Binh Cổ Thư, ném Vật phẩm nền + Trophy để rèn giữ 100% Phù Phép!)
         │
 [Giai đoạn 3: Mid Game — Nether Incendium & Raid/Dungeon Boss]
@@ -92,11 +92,10 @@ Trên thanh ActionBar phía trên thanh máu luôn hiện **Nhiệt độ môi t
 - **Khi tử nạn (`GravesX`):** Toàn bộ đồ đạc & giáp không rơi vãi cháy mất mà được gói an toàn vào **Bia Mộ 3D** tồn tại suốt **`120 phút`** (2 tiếng), có **Hologram hiển thị thời gian/người sở hữu**, **bảo vệ chủ mộ** và **La bàn chỉ đường** khi hồi sinh! Quay lại **chuột phải trực tiếp vào Bia Mộ** (hoặc gõ `/graves` / `/trip grave`) để lấy lại **100% đồ + 75% EXP** *(6 ô Curios nằm trong SQLite nên vẫn nguyên vẹn trên người, không rơi vào mộ)*.
 - **Lưu điểm Waystone:** Tìm hoặc chế tạo `Lodestone` đặt tại nhà/cổng hầm ngục/làng → **`Shift + Chuột phải`** để đặt tên. Lưu được tối đa **`16 Waystone`**, thời gian hồi chiêu dịch chuyển **`45 giây`**.
 
-### 4. Việc ưu tiên số 1: Tích Máu tối đa bằng Ăn Đa Dạng (`SOL: Carrot`)
+### 4. Bộ sưu tập Ẩm Thực Đa Dạng (`SOL: Carrot` — Tùy Chọn)
 - Server theo dõi **40 món ăn khác nhau**: **24 món Vanilla** (thịt bò, lợn, cừu, gà, thỏ, bánh mì, khoai nướng, súp nấm, súp củ dền, súp thỏ, bánh bí ngô, táo vàng, cà rốt vàng, mật ong, cá hồi, cá tuyết...) + **16 loài Cá đặc sản**.
-- **Cứ ăn đủ 4 món mới chưa từng ăn → Tăng vĩnh viễn `+1 Tim` (`+2 HP`)!**
-- Ăn đủ cả 40 món → Nhận tối đa **`+10 Tim` (`+20 HP`)**, nâng thanh máu cơ bản từ `10 Tim (20 HP)` lên **`20 Tim (40 HP)`** trước cả khi đeo Cổ Vật!
-- Kết hợp trồng trọt & nấu món từ **`Crop & Kettle v1.4`** để nguồn thực phẩm luôn dồi dào.
+- **Đã bỏ cộng máu tối đa khi ăn:** Mỗi 4 món mới trong danh sách thưởng **`+40 EXP`** (mốc `40/40` thưởng `+200 EXP`) làm mục tiêu sưu tầm Lifestyle thuần túy — người chơi thích săn Boss không còn bị áp lực ăn đủ món để tích tim!
+- Kết hợp trồng trọt & nấu món từ **`Crop & Kettle v1.4`** để nguồn thực phẩm hồi no/buff luôn dồi dào.
 
 ### 5. Lộ trình Câu Cá Overworld (`Aquaculture 2`)
 Nâng cấp cần câu tại Bàn Chế Tạo để câu đủ **10 loài Cá Overworld** (vừa để ăn tăng Tim SOL vừa dễ kiếm kho báu):
@@ -108,7 +107,7 @@ Nâng cấp cần câu tại Bàn Chế Tạo để câu đủ **10 loài Cá Ov
   - *Rừng rậm / Đầm lầy:* `Arapaima`, `Piranha`, `Gar`
   - *Đại dương / Vùng băng:* `Tuna`, `Atlantic Halibut`, `Pink Salmon`
 
-> **Mốc hoàn thành Giai đoạn 1 (Chương I & II.1):** Bộ giáp Sắt/Kim Cương + đã ăn tối thiểu 12–20 món SOL (`+3` đến `+5 Tim`) + đặt Waystone ở nhà + có ít nhất 1 cần câu nâng cấp.
+> **Mốc hoàn thành Giai đoạn 1 (Chương I & II.1):** Bộ giáp Sắt/Kim Cương + đặt Waystone ở nhà + có ít nhất 1 cần câu nâng cấp.
 
 ---
 
@@ -127,7 +126,7 @@ Khi đã có giáp Kim Cương và tầm `14–16 Tim`, bạn bắt đầu càn 
 - Gõ **`/trip curios`** để gắn phụ kiện vào **6 ô riêng biệt**: `Head (Mũ)`, `Necklace (Dây chuyền)`, `Ring (Nhẫn)`, `Belt (Thắt lưng)`, `Hands (Găng tay)`, `Boots (Giày)`.
 - **6 Mũ 3D** có thể đội thẳng lên đầu hoặc nhét ô `Head` trong `/trip curios` (ví dụ: *Chiến Khôi Đại Đế* `+3.0 Giáp +2 Tim`, *Vương Miện Sừng Ác Quỷ* `+1.0 Sát thương`, *Mũ Thợ Mỏ Dạ Quang* `+25% Tốc đào +1.0b Tầm đào`).
 - **10 Phụ kiện** còn lại đeo trong `/trip curios` (hoặc cầm tay phụ) giúp tăng máu, sát thương, tốc độ chạy, nhảy cao, giảm cháy, kháng đẩy lùi...
-- *Lưu ý cân bằng V2 (Stat Caps & Chống cộng dồn Stellarity):* Hệ thống tự từ chối đưa trinket của `Stellarity` vào `/trip curios`, và siết trần 6 ô ở **`+8.0 HP (+4 Tim)`** *(tổng tối đa 10 gốc + 10 SOL + 4 Curios = **24 Tim / 48 HP**)*, **`+2.5 Sát thương`**, **`+6.0 Giáp`**, **`+20% Tốc chạy`**, **`+4.0 May Mắn`** và **`+0.5 Tầm đánh`**.
+- *Lưu ý cân bằng Curios & Stellarity:* Hệ thống từ chối đưa trinket của `Stellarity` vào `/trip curios` để tránh lắp trùng slot. Do **đã bỏ cơ chế ăn SOL tăng máu**, 6 ô Curios **được mở trần hoàn toàn cho Máu tối đa & Sát thương** (`max-health: 0.0`, `attack-damage: 0.0`), chỉ giữ trần `+6.0 Giáp`, `+20% Tốc chạy`, `+4.0 May Mắn` và `+0.5 Tầm đánh`.
 
 ### 3. Cách rèn Vũ Khí Boss 3D tại Bàn Tế Rèn Thế Giới *(Chuẩn Stellarity — 0 Lệnh!)*
 Nếu hạ Boss mà chưa may mắn rơi thẳng vũ khí (`25%`), bạn luôn nhận **100% Chiến Lợi Phẩm Boss**, **Sách Ấn Ký Trống**, và một **Bàn Tế Rèn 3D** phát sáng mọc ngay tại chỗ Boss ngã *(hoặc chế **Lõi Bàn Tế** 3×3 ném lên `Smithing Table`/`Lodestone` để dựng cố định ở nhà)*:
@@ -222,7 +221,7 @@ Khi bạn đã chinh phục đồng thời **20 Boss 3D**, sưu tầm đủ bộ
 
 ## 💡 8 Mẹo Sinh Tồn & Chiến Đấu Quan Trọng Nhất Cho Người Mới
 
-1. **Ăn 40 món SOL càng sớm càng tốt:** Có thêm `+10 Tim` (tổng 20 Tim) cộng với trần Curios V2 (`+4 Tim`) giúp bạn đạt tới **`24 Tim (48 HP)`** — đủ sức trụ vững trước Tuyệt Kỹ Phase 3 của Luxtructosaurus!
+1. **Săn Cổ Vật & nâng đồ tự do (Không giới hạn HP / DMG Curios):** Sau khi bỏ cộng máu ăn SOL, toàn bộ chỉ số Máu tối đa & Sát thương trên 6 ô `/trip curios` được mở trần hoàn toàn để tối ưu build!
 2. **Săn Mimic đầu tiên:** Mimic chỉ có `220 HP` nhưng rơi `100%` Cổ Vật, giúp bạn lấp đầy 6 ô `/trip curios` cực nhanh.
 3. **Luôn mang Cá Lửa khi đi Boss:** Ăn **Obsidianfish** (`Kháng Sát Thương 30s`) + **Magmacubefish** (`Sức Mạnh 30s`) + **Soulsucker** (`Tốc Độ II 30s`) mạnh ngang thuốc cao cấp mà rất dễ câu ở Nether.
 4. **Đừng cố tank chay Tuyệt Kỹ Phase 3:** Khi Boss dưới `45%` HP và vẽ vòng lửa/hạt sáng kéo dài `1.4 giây` (`28 tick`), hãy chạy ngay ra khỏi vòng (`10–16 block`) vì đòn đó gây `22–38` sát thương kèm đẩy văng mạnh.

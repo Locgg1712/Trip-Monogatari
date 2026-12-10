@@ -178,7 +178,7 @@ def build_5_chapter_quests() -> int:
             "id": "ch2_first_fish", "parent": f"{NS}:quests/ch2_iron_rod",
             "icon": {"id": "minecraft:cooked_salmon", "components": {"minecraft:item_model": f"{NS}:fish/rainbow_trout"}},
             "title": "II.2 • Mẻ Cá Đặc Sản Đầu Tiên", "color": "#38BDF8",
-            "desc": "Câu được 1 trong 16 loài Cá đặc sản (ăn để cộng Tim tối đa SOL: Carrot!).", "frame": "task", "xp": 120,
+            "desc": "Câu được 1 trong 16 loài Cá đặc sản (sưu tầm Ẩm Thực 40 món & nhận hiệu ứng!).", "frame": "task", "xp": 120,
             "criteria": {"c": inv_custom("is_custom_fish", True)},
         },
         {

@@ -335,10 +335,10 @@ public final class CuriosGuiManager implements Listener {
         }
 
         setMod(player, Attribute.MAX_HEALTH, "curios_hp",
-            BossScalingCalculator.clampStat(addHp, plugin.getConfig().getDouble("curios.caps.max-health", 8.0)),
+            BossScalingCalculator.clampStat(addHp, plugin.getConfig().getDouble("curios.caps.max-health", 0.0)),
             AttributeModifier.Operation.ADD_NUMBER);
         setMod(player, Attribute.ATTACK_DAMAGE, "curios_dmg",
-            BossScalingCalculator.clampStat(addDmg, plugin.getConfig().getDouble("curios.caps.attack-damage", 2.5)),
+            BossScalingCalculator.clampStat(addDmg, plugin.getConfig().getDouble("curios.caps.attack-damage", 0.0)),
             AttributeModifier.Operation.ADD_NUMBER);
         setMod(player, Attribute.ARMOR, "curios_armor",
             BossScalingCalculator.clampStat(addArmor, plugin.getConfig().getDouble("curios.caps.armor", 6.0)),

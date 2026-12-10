@@ -214,7 +214,7 @@ def main() -> int:
                                             "mode": "replace_all",
                                             "lore": [
                                                 {"text": f"Vùng câu: {zone_vn}", "color": "gray", "italic": False},
-                                                {"text": "Ăn để tính điểm Ăn Đa Dạng (SOL: Carrot) & nhận hiệu ứng!", "color": "green", "italic": True},
+                                                {"text": "Ăn để sưu tầm Ẩm Thực (40 món) & nhận hiệu ứng!", "color": "green", "italic": True},
                                             ],
                                         },
                                     ],
@@ -456,13 +456,13 @@ execute if score #sol_carrot tm.cfg matches 1 run scoreboard players set @s tm.s
 """,
         )
 
-    # Every 4 unique foods eaten -> +2 Max Health (+1 Heart), up to +20 HP (+10 Hearts) at 40 foods!
+    # Every 4 unique foods eaten -> celebratory EXP milestone (NO max_health bonus) + clean up legacy sol_hearts modifier!
     write_text(
         DP / f"data/{NS}/function/sol/unlock_new.mcfunction",
         f"""
 scoreboard players add @s tm.sol_count 1
 playsound minecraft:entity.player.burp master @s ~ ~ ~ 0.6 1.25
-tellraw @s [{{"text":"✦ [Ăn Đa Dạng • SOL] ","color":"green","bold":true}},{{"text":"Món ăn mới! Đã thưởng thức ","color":"gray"}},{{"score":{{"name":"@s","objective":"tm.sol_count"}},"color":"gold","bold":true}},{{"text":"/40 món (mỗi 4 món +1 Tim tối đa).","color":"gray"}}]
+tellraw @s [{{"text":"✦ [Ăn Đa Dạng • SOL] ","color":"green","bold":true}},{{"text":"Món ăn mới! Đã thưởng thức ","color":"gray"}},{{"score":{{"name":"@s","objective":"tm.sol_count"}},"color":"gold","bold":true}},{{"text":"/40 món (bộ sưu tập ẩm thực tùy chọn — mốc mỗi 4 món thưởng EXP).","color":"gray"}}]
 function {NS}:sol/apply_hearts
 """,
     )
@@ -471,16 +471,15 @@ function {NS}:sol/apply_hearts
         f"attribute @s minecraft:max_health modifier remove {NS}:sol_hearts",
     ]
     for tier_idx in range(1, 11):
-        lo = tier_idx * 4
-        hi = lo + 3 if tier_idx < 10 else ""
-        hp_bonus = tier_idx * 2
-        rng = f"{lo}..{hi}" if hi else f"{lo}.."
-        heart_lines.append(
-            f"execute if score @s tm.sol_count matches {rng} run attribute @s minecraft:max_health modifier add {NS}:sol_hearts {hp_bonus} add_value"
+        milestone = tier_idx * 4
+        xp_pts = 200 if milestone == 40 else 40
+        msg_expr = (
+            f'[{{"text":"★ [Ẩm Thực Gia] ","color":"gold","bold":true}},{{"text":"Hoàn thành trọn bộ 40/40 món ăn đa dạng! (+{xp_pts} EXP)","color":"yellow"}}]'
+            if milestone == 40
+            else f'[{{"text":"✦ [Bộ Sưu Tập Ẩm Thực] ","color":"green","bold":true}},{{"text":"Đã đạt mốc {milestone}/40 món ăn đa dạng! (+{xp_pts} EXP)","color":"white"}}]'
         )
-        heart_lines.append(
-            f'execute if score @s tm.sol_count matches {lo} run tellraw @s [{{"text":"❤ [Ăn Đa Dạng • SOL] ","color":"red","bold":true}},{{"text":"Chúc mừng! Tổng thưởng máu tối đa: ","color":"white"}},{{"text":"+{tier_idx} Tim (+{hp_bonus} HP)!","color":"red","bold":true}}]'
-        )
+        heart_lines.append(f"execute if score @s tm.sol_count matches {milestone} run xp add @s {xp_pts} points")
+        heart_lines.append(f"execute if score @s tm.sol_count matches {milestone} run tellraw @s {msg_expr}")
     write_text(DP / f"data/{NS}/function/sol/apply_hearts.mcfunction", "\n".join(heart_lines))
 
     write_text(
@@ -488,7 +487,7 @@ function {NS}:sol/apply_hearts
         """
 tellraw @s [{"text":"=== ĂN ĐA DẠNG (SOL: CARROT) & CÂU CÁ ===","color":"green","bold":true}]
 tellraw @s [{"text":" • Số món ăn khác nhau đã thưởng thức: ","color":"gray"},{"score":{"name":"@s","objective":"tm.sol_count"},"color":"gold","bold":true},{"text":"/40 món","color":"gold"}]
-tellraw @s [{"text":" • Quy tắc thưởng: ","color":"gray"},{"text":"Mỗi 4 món ăn mới → +1 Tim tối đa (tối đa +10 Tim ở 40 món)!","color":"yellow"}]
+tellraw @s [{"text":" • Quy tắc thưởng: ","color":"gray"},{"text":"Bộ sưu tập ẩm thực Lifestyle tùy chọn (không cộng máu; mỗi 4 món thưởng EXP kỷ niệm).","color":"yellow"}]
 tellraw @s [{"text":" • Câu Dung Nham Nether: ","color":"gray"},{"text":"Chế tạo Cần Câu Dung Nham (3 Blaze Rod + 1 Magma Cream + 2 String) và thả phao thẳng xuống hồ Lava Nether!","color":"aqua"}]
 """,
     )
@@ -597,7 +596,7 @@ tellraw @s [{"text":" • Câu Dung Nham Nether: ","color":"gray"},{"text":"Ch�
     # Update show_status.mcfunction
     st_path = DP / f"data/{NS}/function/dialog/show_status.mcfunction"
     st_txt = st_path.read_text(encoding="utf-8")
-    st_txt = st_txt.replace('Sẵn sàng (Bước 6)","color":"yellow"', 'BẬT (+10 Tim tối đa)","color":"green"')
+    st_txt = st_txt.replace('Sẵn sàng (Bước 6)","color":"yellow"', 'BẬT (Sưu tầm 40 món — Không cộng máu)","color":"green"')
     st_path.write_text(st_txt, encoding="utf-8")
 
     # 8. Visual Preview Board (5x4 grid = 16 Official Fish + 4 Upgraded Fishing Rods!)

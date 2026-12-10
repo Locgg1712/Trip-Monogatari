@@ -300,7 +300,7 @@
       <section class="portal-banner">
         <h2 class="hero-wordmark">TRIP MONOGATARI</h2>
         <div class="hero-ornament"></div>
-        <p>Tái hiện trọn vẹn tinh hoa Modpack nhập vai phiêu lưu trên máy chủ Paper 26.3 nguyên bản: săn <strong>20 Boss 3D</strong> có 3 Phase &amp; Party Scaling, rèn <strong>24 Thần Binh 3D Zero-Tick</strong>, sưu tầm <strong>12/16 Mắt Ender 3D</strong> mở Cổng <strong>Stellarity × Nullscape</strong>, ăn 40 món SOL tăng <strong>+10 Tim</strong> &amp; đeo <strong>6 Ô Curios</strong>!</p>
+        <p>Tái hiện trọn vẹn tinh hoa Modpack nhập vai phiêu lưu trên máy chủ Paper 26.3 nguyên bản: săn <strong>20 Boss 3D</strong> có 3 Phase &amp; Party Scaling, rèn <strong>24 Thần Binh 3D Zero-Tick</strong>, sưu tầm <strong>12/16 Mắt Ender 3D</strong> mở Cổng <strong>Stellarity × Nullscape</strong>, sưu tầm 40 món Ẩm Thực &amp; 28 loài Cá 3 chiều tùy chọn, và đeo <strong>6 Ô Curios</strong> (<strong>không giới hạn Máu &amp; Sát thương</strong>)!</p>
         <div class="portal-platform-links">
           <button type="button" data-nav="guide">🧭 Lộ Trình Người Chơi A–Z</button>
           <span>•</span>
@@ -401,8 +401,8 @@
               <p class="faq-a"><strong>100% không cần lệnh!</strong> 14 Boss tự canh giữ công trình khổng lồ; 6 World Boss có <strong>Bàn Tế Triệu Hồi cố định tại Đền / Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37</strong> (chỉ cần ném Vật Phẩm Triệu Hồi lên bệ). Hạ Boss xong ném <strong>Sách Ấn Ký Trống</strong> lên Bàn Tế Rèn để nhận <strong>Thần Binh Cổ Thư</strong>, rồi ném Vũ Khí Nền + Trophy để rèn 3D (<strong>giữ nguyên Phù Phép</strong>). Đeo Cổ Vật qua <code>/trip curios</code>.</p>
             </div>
             <div class="faq-item">
-              <div class="faq-q">4. Chết có bị mất đồ không? Làm sao tăng lên 20+ Tim?</div>
-              <p class="faq-a">Đồ được giữ an toàn trong <strong>Bia Mộ 3D <code>GravesX</code> suốt 120 phút</strong> kèm Hologram, bảo vệ chủ mộ &amp; La bàn chỉ đường (chuột phải vào bia mộ hoặc gõ <code>/graves</code> / <code>/trip grave</code> để nhận lại 100% đồ + 75% EXP). Ăn đủ <strong>40 món SOL</strong> tăng vĩnh viễn <strong>+10 Tim</strong>, cộng thêm Curios đạt tối đa <strong>26 Tim</strong>!</p>
+              <div class="faq-q">4. Chết có bị mất đồ không? Máu &amp; Sát thương từ 6 Ô Curios có bị giới hạn không?</div>
+              <p class="faq-a">Đồ được giữ an toàn trong <strong>Bia Mộ 3D <code>GravesX</code> suốt 120 phút</strong> kèm Hologram, bảo vệ chủ mộ &amp; La bàn chỉ đường (chuột phải vào bia mộ hoặc gõ <code>/graves</code> / <code>/trip grave</code> để nhận lại 100% đồ + 75% EXP). Server đã <strong>bỏ cơ chế ăn món tăng máu (SOL)</strong> (40 món SOL chỉ còn tính sưu tầm &amp; thưởng EXP), đồng thời <strong>mở trần không giới hạn Máu tối đa &amp; Sát thương</strong> trên 6 Ô Curios (<code>/trip curios</code>)!</p>
             </div>
           </div>
         </div>
@@ -444,7 +444,7 @@
           "Khám phá thế giới đại tu Terralith, Dungeons & Taverns, Towns & Towers; chặt nguyên cây nhanh với Timber & Fast Leaf Decay.",
           "Theo dõi thanh ActionBar <code>☀ °C | 💧 20/20 | [Nguyên Tố]</code>: uống Chai Nước / Sữa / Mật Ong hồi +8 nước; ăn Dưa/Táo/Quả mọng hồi +2 nước.",
           "Tìm hoặc craft <strong>Lodestone</strong> → <code>Shift + Chuột phải</code> lưu Waystone (tối đa 16 điểm, hồi chiêu 45s); khi chết đồ được giữ trong <strong>Bia Mộ 3D GravesX</strong> (chuột phải mộ hoặc <code>/graves</code>).",
-          "Nhánh Lifestyle/SOL: ăn đa dạng <strong>40 món ăn SOL</strong> (24 Vanilla + 16 Cá) là mục tiêu tùy chọn (+1 Tim mỗi 4 món), không khóa tiến trình săn Boss; <strong>Crop & Kettle v1.4</strong> giữ nguyên 100% cơ chế gốc.",
+          "Nhánh Lifestyle/SOL: sưu tầm <strong>40 món ăn SOL</strong> (24 Vanilla + 16 Cá) là mục tiêu tùy chọn thưởng EXP kỷ niệm (đã bỏ cộng máu tối đa), không khóa tiến trình săn Boss; <strong>Crop & Kettle v1.4</strong> giữ nguyên 100% cơ chế gốc.",
           "Nâng cấp Cần Câu Sắt → Kim Cương → <strong>Cần Hải Thần Neptunium</strong> (+4 Luck, 65% cá đặc sản).",
         ],
       },
@@ -546,7 +546,7 @@
             <span class="badge gold">Paper 26.3 • Vanilla Client</span>
           </div>
           <table class="infobox-table">
-            <tr><th>Máu Tối Đa</th><td>10 Tim gốc + <strong>10 Tim SOL</strong> + tối đa <strong>6 Tim Curios</strong> = <strong>26 Tim (52 HP)</strong></td></tr>
+            <tr><th>Máu &amp; Sát Thương</th><td>10 Tim gốc + <strong>Không giới hạn</strong> từ 6 Ô Curios &amp; trang bị (đã bỏ cộng máu SOL)</td></tr>
             <tr><th>Độ Khát</th><td><code>20/20</code> · Hao mỗi 45s (×2 khi &ge;38°C). Nước/Sữa/Mật +8 · Dưa/Táo +2</td></tr>
             <tr><th>Nhiệt Độ</th><td>Nether <code>48°C</code> (cần Kháng Lửa) · Tuyết &le;<code>-8°C</code> đóng băng</td></tr>
             <tr><th>Bia Mộ</th><td><strong>GravesX 3D</strong> (<strong>120 phút</strong>) · Giữ 100% đồ &amp; 75% EXP (<code>/graves</code>)</td></tr>
@@ -1109,11 +1109,12 @@
             <div class="sub-id">Hạ <strong>Mimic</strong> → 100% Cổ Vật TM!</div>
           </div>
           <table class="infobox-table">
-            <tr><th>Máu tối đa</th><td>Tối đa <strong>+12 HP (+6 Tim)</strong></td></tr>
-            <tr><th>Sát thương</th><td>Tối đa <strong>+5.0 DMG</strong></td></tr>
-            <tr><th>Giáp cộng thêm</th><td>Tối đa <strong>+8.0 Giáp</strong></td></tr>
-            <tr><th>Tốc chạy</th><td>Tối đa <strong>+30%</strong></td></tr>
-            <tr><th>May Mắn (Luck)</th><td>Tối đa <strong>+6.0 Luck</strong></td></tr>
+            <tr><th>Máu tối đa</th><td><strong>Không giới hạn</strong> (đã mở trần)</td></tr>
+            <tr><th>Sát thương</th><td><strong>Không giới hạn</strong> (đã mở trần)</td></tr>
+            <tr><th>Giáp cộng thêm</th><td>Tối đa <strong>+6.0 Giáp</strong></td></tr>
+            <tr><th>Tốc chạy</th><td>Tối đa <strong>+20%</strong></td></tr>
+            <tr><th>May Mắn (Luck)</th><td>Tối đa <strong>+4.0 Luck</strong></td></tr>
+            <tr><th>Tầm đánh</th><td>Tối đa <strong>+0.5 block</strong></td></tr>
             <tr><th>Lệnh mở GUI</th><td><code>/trip curios</code></td></tr>
           </table>
         </aside>
@@ -1190,8 +1191,8 @@
       ${breadcrumbs("Ẩm Thực SOL & Câu Cá 3 Chiều")}
       <div class="wiki-title-bar">
         <div>
-          <h1>🎣 Ẩm Thực SOL (+10 Tim) &amp; Câu Cá 3 Chiều (${DATA.fish.length} Loài Cá · ${DATA.rods.length} Cần Câu)</h1>
-          <p class="wiki-subtitle">Ăn đa dạng <strong>40 món SOL</strong> tăng vĩnh viễn <strong>+10 Tim</strong>! Câu cá hoàn toàn tách biệt 3 chiều không gian: <strong>Overworld (Aquaculture 2)</strong> · <strong>Nether Lava (Nether Depths)</strong> · <strong>The End Void Fishing (Stellarity 6.0.1)</strong>!</p>
+          <h1>🎣 Sưu Tầm Ẩm Thực (40 Món SOL) &amp; Câu Cá 3 Chiều (${DATA.fish.length} Loài Cá · ${DATA.rods.length} Cần Câu)</h1>
+          <p class="wiki-subtitle">Bộ sưu tập <strong>40 món SOL</strong> tùy chọn thưởng EXP kỷ niệm (đã bỏ cộng máu tối đa). Câu cá hoàn toàn tách biệt 3 chiều không gian: <strong>Overworld (Aquaculture 2)</strong> · <strong>Nether Lava (Nether Depths)</strong> · <strong>The End Void Fishing (Stellarity 6.0.1)</strong>!</p>
         </div>
       </div>
 
