@@ -1,7 +1,7 @@
 {
   "type": "minecraft:multi_action",
   "title": {
-    "text": "Sổ Tay Thành Tựu — 10 Chương (4 Tab Phím L)",
+    "text": "4 Nhánh Gameplay V2.1 & 10 Chương Thành Tựu",
     "color": "gold",
     "bold": true
   },
@@ -9,13 +9,23 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Nhấn phím [L] để mở 4 Tab Thành Tựu chính chủ (~89 mốc thuộc 10 Chương):\n• Tab 1 — Hành Trình & Phiêu Lưu: Sinh Tồn, Cần Thủ 3 Chiều, Cổng The End & Khảo Cổ/Đĩa Nhạc\n• Tab 2 — Săn 20 Boss 3D: Theo dõi riêng từng Boss (6 Mini, 3 Raid, 6 Dungeon, 5 World Boss Tier 4–5)\n• Tab 3 — Thần Binh & Cổ Vật: 24 Thần Binh 3D, 3 Khiên Phản Đòn, 6 Mũ 3D & 16 Cổ Vật\n• Tab 4 — End Remastered: Theo dõi chi tiết từng viên trong 16 Mắt Ender 3D!",
+        "text": "Trip Monogatari V2.1 hỗ trợ 4 nhánh trải nghiệm song song — KHÔNG khóa chéo lẫn nhau:\n• Combat (Tab Boss & Thần Binh): 20 Boss 3D, 24 Thần Binh V2, Tộc & Nguyên Tố (không ép cày nông/câu cá).\n• Lifestyle (Crop & Kettle v1.4 nguyên bản, SOL 40 món tùy chọn, 28 Loài Cá): thư giãn, không ép săn Boss.\n• Exploration: Terralith, Incendium, Nullscape × Stellarity (28 Biome), 16 Mắt Ender 3D.\n• Collection (Phím L): 4 Tab Thành Tựu (~89 mốc / 10 Chương), Cổ Vật, Đĩa Nhạc & Gốm Cổ — hoàn toàn tùy chọn!",
         "color": "gray"
       }
     }
   ],
   "columns": 1,
   "actions": [
+    {
+      "label": {
+        "text": "Mở Hồ Sơ Tộc & Nguyên Tố (/trip character)",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:suggest_command",
+        "command": "/trip character"
+      }
+    },
     {
       "label": {
         "text": "Xem Tiến Trình 16 Mắt Ender",
@@ -28,7 +38,7 @@
     },
     {
       "label": {
-        "text": "Xem Tiến Độ Ăn Đa Dạng (SOL) & Câu Cá",
+        "text": "Xem Tiến Độ Ăn Đa Dạng (SOL) & Câu Cá (Tùy Chọn)",
         "color": "green"
       },
       "action": {

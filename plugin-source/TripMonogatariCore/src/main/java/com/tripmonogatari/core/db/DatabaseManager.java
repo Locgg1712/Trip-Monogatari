@@ -21,7 +21,7 @@ import java.util.function.Function;
  */
 public final class DatabaseManager {
 
-    private static final int SCHEMA_VERSION = 1;
+    private static final int SCHEMA_VERSION = 2;
 
     private final TripMonogatariPlugin plugin;
     private final ExecutorService dbExecutor;
@@ -79,6 +79,29 @@ public final class DatabaseManager {
                         items_blob BLOB NOT NULL,
                         created_at BIGINT NOT NULL,
                         claimed INTEGER NOT NULL DEFAULT 0
+                    );
+                """);
+                // Schema v2: Race & Element player profiles + audit trail
+                st.execute("""
+                    CREATE TABLE IF NOT EXISTS player_profiles (
+                        player_uuid TEXT PRIMARY KEY,
+                        race TEXT,
+                        element TEXT,
+                        race_selected_at BIGINT NOT NULL DEFAULT 0,
+                        element_awakened_at BIGINT NOT NULL DEFAULT 0,
+                        element_cooldown_until BIGINT NOT NULL DEFAULT 0,
+                        profile_version INTEGER NOT NULL DEFAULT 1
+                    );
+                """);
+                st.execute("""
+                    CREATE TABLE IF NOT EXISTS profile_audit_log (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        player_uuid TEXT NOT NULL,
+                        actor TEXT NOT NULL,
+                        action TEXT NOT NULL,
+                        old_value TEXT,
+                        new_value TEXT,
+                        created_at BIGINT NOT NULL
                     );
                 """);
                 st.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('schema_version', '" + SCHEMA_VERSION + "');");

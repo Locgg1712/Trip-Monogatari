@@ -18,13 +18,20 @@ class BossScalingCalculatorTest {
     }
 
     @Test
-    void partyScalingCapsAtMaxPlayers() {
-        double fourPlayers = BossScalingCalculator.scaledMaxHealth(1000.0, 4, BossTier.WORLD_BOSS, 10);
-        assertEquals(2800.0, fourPlayers, 0.001);
+    void diminishingReturnScalingIncreasesSubLinearlyAndCapsAtMaxPlayers() {
+        double hp1 = BossScalingCalculator.scaledMaxHealth(1000.0, 1, BossTier.WORLD_BOSS, 10);
+        double hp2 = BossScalingCalculator.scaledMaxHealth(1000.0, 2, BossTier.WORLD_BOSS, 10);
+        double hp4 = BossScalingCalculator.scaledMaxHealth(1000.0, 4, BossTier.WORLD_BOSS, 10);
+        double hp6 = BossScalingCalculator.scaledMaxHealth(1000.0, 6, BossTier.WORLD_BOSS, 10);
+        double hp10 = BossScalingCalculator.scaledMaxHealth(1000.0, 10, BossTier.WORLD_BOSS, 10);
+        double hp20 = BossScalingCalculator.scaledMaxHealth(1000.0, 20, BossTier.WORLD_BOSS, 10);
 
-        double tenPlayers = BossScalingCalculator.scaledMaxHealth(1000.0, 10, BossTier.WORLD_BOSS, 10);
-        double twentyPlayers = BossScalingCalculator.scaledMaxHealth(1000.0, 20, BossTier.WORLD_BOSS, 10);
-        assertEquals(tenPlayers, twentyPlayers, 0.001);
+        // Formula: 1000 * (1 + 0.65 * (N - 1)^0.75)
+        assertEquals(1000.0, hp1, 0.001);
+        assertEquals(1650.0, hp2, 0.001);
+        assertTrue(hp4 < 2950.0, "4-player scaling must stay below old linear 1+0.60*3=2.8x? Actually 1+0.65*3^0.75=2.48x < 2.8x");
+        assertTrue(hp6 < hp10 && hp10 < 1000.0 * 7.0);
+        assertEquals(hp10, hp20, 0.001);
     }
 
     @Test

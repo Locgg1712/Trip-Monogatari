@@ -25,8 +25,8 @@
 
 | Phiên bản | File | Số file / Dung lượng | SHA-1 (dán vào `server.properties`) |
 |---|---|---|---|
-| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4354` files · `19.29 MB` | `0f9a1b53da11dc673f513cdf055faf13bc1ce69c` |
-| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4350` files · `19.28 MB` | `89e5bb32e902a953ca2c3175be7dd826eaa7396a` |
+| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4354` files · `19.29 MB` | `12f2a2fdc0b0aebe17f6835c6c71c3e60c6e4daa` |
+| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4350` files · `19.28 MB` | `e710bbfb3667d37fd2fc3317dae859136ff5f2e8` |
 
 > **Gợi ý:** Nếu gộp qua Oraxen (`pack.import.exclude: ['**/shaders/**']`) hoặc gặp cảnh báo shader trên client, dùng ngay bản **`_noshaders.zip`** để đảm bảo client 26.3 tải pack sạch 100%!
 
@@ -39,9 +39,10 @@
 ## 2. Lệnh Kiểm Thử Nhanh Trong Game (Admin QA Checklist)
 - **Mở Sổ Tay & Cấu hình (Native 26.3 Dialog):** `/trigger tm_dialog`
 - **Xem Cây 4 Tab Thành Tựu (92 mốc / 10 Chương):** Nhấn phím **`L`** → tab **`Trip Monogatari`**
-- **Mở Khoang 6 Ô Phụ Kiện & Cổ Vật / Kiểm tra Bia Mộ GravesX:** `/trip` (`/curios`) · `/graves` (`/trip grave`)
+- **Mở Khoang 6 Ô Phụ Kiện Curios & Bia Mộ GravesX:** `/trip` (`/trip curios`) · `/graves` (`/trip grave`)
+- **Tộc & Nguyên Tố (8 Tộc × 9 Nguyên Tố — V0.2):** `/trip character` (chọn Tộc / Thức Tỉnh Nguyên Tố) · `/trip skill` hoặc **`Shift + F`** (thi triển 1 kỹ năng Nguyên Tố) · Admin override có audit log: `/trip admin race <player> <RACE>` · `/trip admin element <player> <ELEMENT>`
 - **Test 16 Mắt Ender 3D × Cổng Stellarity:** `/loot give @s loot trip_monogatari:item/eye/all_16_bundle` → chuột phải 12 viên khác nhau vào 12 khung Stronghold!
-- **Test 20 Boss 3D:** `/mm mobs spawn TRIP_BOSS_VOID_WORM` · `/mm mobs spawn TRIP_BOSS_WITCH_KAIDAIA` · `/mm mobs spawn TRIP_BOSS_TREMORZILLA`
+- **Test 20 Boss 3D & Scaling V1 (`HP = Base × (1 + a×(N-1)^b)`):** `/mm mobs spawn TRIP_BOSS_VOID_WORM` · `/mm mobs spawn TRIP_BOSS_WITCH_KAIDAIA` · `/mm mobs spawn TRIP_BOSS_TREMORZILLA`
 - **Test Phần Thưởng Boss V2 & Cổ Vật:** `/loot give @s loot trip_monogatari:item/weapon/lux_sunbreak_greatsword` · `/loot give @s loot trip_monogatari:item/weapon/astral_void_blade` · `/loot give @s loot trip_monogatari:item/artifact/random_artifact`
-- **Test Câu Dung Nham & SOL:** `/loot give @s loot trip_monogatari:item/rods/lava_fishing_rod` · `/loot give @s loot trip_monogatari:fishing/nether_lava`
-- **Kiểm tra tĩnh lại sau mỗi lần chỉnh sửa:** `python tests/validate.py`
+- **Test Câu Dung Nham & SOL (40 món tùy chọn — giữ nguyên Crop & Kettle v1.4):** `/loot give @s loot trip_monogatari:item/rods/lava_fishing_rod` · `/loot give @s loot trip_monogatari:fishing/nether_lava`
+- **Kiểm tra tĩnh & biên dịch plugin:** `python tests/validate.py` và chạy `gradle test build` trên máy có **JDK 25** trong `plugin-source/TripMonogatariCore/`.

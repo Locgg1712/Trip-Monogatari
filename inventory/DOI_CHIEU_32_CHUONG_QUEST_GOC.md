@@ -100,3 +100,17 @@ Nhìn vào bảng đối chiếu 32 chương ở trên, **70% số nhiệm vụ 
 | **`end_remastered`** (*16 Mắt Ender 3D*) | Chương VII | `18 mốc` | Root + **16 Mắt Ender 3D** độc bản + mốc **12/16 Mắt** khai mở Cổng **Stellarity × Nullscape** (`Bản đồ Stronghold` tự tặng ở mốc 6/16) |
 
 > **Tổng cộng thực tế trong `datapack/trip_monogatari/data/trip_monogatari/advancement/`:** **`92` mốc hiển thị (`4` Tab · `10` Chương)** — cộng thêm `40` advancement ẩn theo dõi món ăn `SOL: Carrot` và `43` advancement sự kiện chiến đấu/rèn/câu cá (tổng **`175` file advancement JSON**), đi cùng hơn **158 thành tựu** của `Stellarity`, `Incendium` & `Dungeons & Taverns`!
+
+---
+
+## ⚖️ Kiểm Toán Phụ Thuộc Chéo & Phân Nhánh V2.1 (`GAMEPLAY REWORK V1 — Mục 8`)
+
+> **Trạng thái:** `IMPLEMENTED` *(tự do 4 nhánh Combat / Lifestyle / Exploration / Collection — không nhánh nào khóa tiến trình nhánh khác)*.
+
+| Nhóm Gốc (5 Nhóm / 32 Chương) | Nhánh Gameplay V2.1 | Chính Tuyến Hay Tùy Chọn | Khóa Chéo Tiến Trình Khác? | Tuyến Thay Thế / Ghi Chú Bảo Toàn |
+|---|---|---|---|---|
+| **1. Khởi Đầu & Tổng Hợp (`Ch. 1–7`)** | `Exploration` + `Collection` | **Tùy chọn** *(riêng `16 Mắt Ender` là tuyến mở The End)* | **KHÔNG** *(khảo cổ/đĩa nhạc không khóa Boss)* | 12/16 Mắt Ender cho phép chọn linh hoạt nguồn rương, giao dịch, enchant hoặc săn Boss |
+| **2. Trang Bị & Chiến Đấu (`Ch. 8–10`)** | `Combat` + `Collection` | **Tùy chọn theo tiến độ săn Boss** | **KHÔNG** *(không đòi Lifestyle mới được săn Boss)* | Hỗ trợ nhiều build (V2 Sidegrade, Pháp Khí, Khiên, Curios, Stellarity, Tộc Hệ) |
+| **3. Trang Trí & Nội Thất (`Ch. 11`)** | `Lifestyle` + `Collection` | **Hoàn toàn tùy chọn** | **KHÔNG** | Giá trị xây dựng & trưng bày cá nhân |
+| **4. Nông Nghiệp, Ẩm Thực & Câu Cá (`Ch. 12–31`)** | `Lifestyle` + `Collection` | **Hoàn toàn tùy chọn** *(200+ món Crop & Kettle · 40 món SOL · 28 Cá)* | **KHÔNG** *(không khóa Boss, Stronghold hay Tộc Hệ)* | Giữ nguyên 100% **Crop & Kettle v1.4**, **Stellarity Void Fishing** & phạm vi 40 món SOL |
+| **5. Chiều Không Gian & Trùm Cuối (`Ch. 32`)** | `Combat` + `Exploration` | **Chính tuyến Combat / End Game** | **KHÔNG** *(chỉ cần chuẩn bị trang bị, không đòi Lifestyle/Tộc cố định)* | Mọi Tộc/Nguyên Tố và mọi phong cách trang bị đều tham gia được Boss |

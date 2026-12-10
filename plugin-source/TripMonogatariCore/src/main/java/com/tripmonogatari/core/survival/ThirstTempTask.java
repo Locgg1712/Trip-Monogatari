@@ -1,6 +1,10 @@
 package com.tripmonogatari.core.survival;
 
 import com.tripmonogatari.core.TripMonogatariPlugin;
+import com.tripmonogatari.core.character.CooldownManager;
+import com.tripmonogatari.core.character.PlayerProfile;
+import com.tripmonogatari.core.character.ProfileStorage;
+import com.tripmonogatari.core.character.RaceManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -23,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Lightweight Thirst & Biome Temperature HUD (runs once every 2 seconds = 0 packet spam).
- * Toggleable cleanly in config.yml (`survival.thirst-temp.enabled`).
+ * Integrates Demon Nether-heat resilience and compact Element Skill cooldown indicator.
  */
 public final class ThirstTempTask extends BukkitRunnable implements Listener {
 
@@ -31,10 +35,19 @@ public final class ThirstTempTask extends BukkitRunnable implements Listener {
 
     private final TripMonogatariPlugin plugin;
     private final Map<UUID, Integer> thirst = new ConcurrentHashMap<>();
+    private RaceManager raceManager;
+    private ProfileStorage profileStorage;
+    private CooldownManager cooldownManager;
     private long cycleCount = 0;
 
     public ThirstTempTask(TripMonogatariPlugin plugin) {
         this.plugin = plugin;
+    }
+
+    public void attachCharacterSystems(RaceManager raceManager, ProfileStorage profileStorage, CooldownManager cooldownManager) {
+        this.raceManager = raceManager;
+        this.profileStorage = profileStorage;
+        this.cooldownManager = cooldownManager;
     }
 
     @Override
@@ -42,6 +55,7 @@ public final class ThirstTempTask extends BukkitRunnable implements Listener {
         cycleCount++;
         long drainCycles = Math.max(5L, plugin.getConfig().getLong("survival.thirst-temp.thirst-drain-seconds", 45L) / 2L);
         boolean showHud = plugin.getConfig().getBoolean("survival.thirst-temp.show-actionbar", true);
+        long now = System.currentTimeMillis();
 
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.getGameMode() != GameMode.SURVIVAL && p.getGameMode() != GameMode.ADVENTURE) {
@@ -59,7 +73,8 @@ public final class ThirstTempTask extends BukkitRunnable implements Listener {
             if (curThirst <= 3) {
                 p.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 60, 0, true, false));
             }
-            if (tempC >= 46 && !p.hasPotionEffect(PotionEffectType.FIRE_RESISTANCE)) {
+            boolean demonResistant = raceManager != null && raceManager.isDemonHeatResistant(p);
+            if (tempC >= 46 && !demonResistant && !p.hasPotionEffect(PotionEffectType.FIRE_RESISTANCE)) {
                 p.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 60, 0, true, false));
             } else if (tempC <= -8) {
                 p.setFreezeTicks(Math.min(140, p.getFreezeTicks() + 20));
@@ -68,11 +83,18 @@ public final class ThirstTempTask extends BukkitRunnable implements Listener {
             if (showHud) {
                 NamedTextColor tCol = tempC >= 38 ? NamedTextColor.RED : (tempC <= 4 ? NamedTextColor.AQUA : NamedTextColor.GREEN);
                 NamedTextColor wCol = curThirst <= 5 ? NamedTextColor.RED : NamedTextColor.AQUA;
-                p.sendActionBar(
-                    Component.text("☀ " + tempC + "°C", tCol)
-                        .append(Component.text("  |  ", NamedTextColor.DARK_GRAY))
-                        .append(Component.text("💧 " + curThirst + "/" + MAX_THIRST, wCol))
-                );
+                Component bar = Component.text("☀ " + tempC + "°C", tCol)
+                    .append(Component.text("  |  ", NamedTextColor.DARK_GRAY))
+                    .append(Component.text("💧 " + curThirst + "/" + MAX_THIRST, wCol));
+
+                if (profileStorage != null && cooldownManager != null) {
+                    PlayerProfile profile = profileStorage.getCached(p.getUniqueId());
+                    Component skillComp = cooldownManager.formatActionBarComponent(profile, now);
+                    if (skillComp != null) {
+                        bar = bar.append(Component.text("  |  ", NamedTextColor.DARK_GRAY)).append(skillComp);
+                    }
+                }
+                p.sendActionBar(bar);
             }
         }
     }

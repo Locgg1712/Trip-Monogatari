@@ -5,6 +5,16 @@
 
 ---
 
+## 🧭 4 Nhánh Chơi Tự Do (Gameplay V2.1 — Không Ép Buộc Chéo)
+
+Trip Monogatari hỗ trợ **4 phong cách chơi song song** trong cùng một thế giới (`IMPLEMENTED`):
+- **Combat:** Săn 20 Boss 3D, nhận Thần Binh V2, Curios & chọn **Tộc Hệ (`/trip character`)** — *không ép cày đủ 200+ món ăn hay 28 loài cá*.
+- **Lifestyle:** Nông trại & **Crop & Kettle v1.4** nguyên bản, **40 món SOL** tùy chọn, xây dựng — *không ép săn Boss*.
+- **Exploration:** Terralith, Incendium, Stellarity × Nullscape (28 Biome), Stronghold 16 Mắt Ender & Khảo cổ.
+- **Collection:** Cá 3 chiều, món ăn, 19 Đĩa nhạc, Pottery Sherds, Armor Trims & 4 Tab Thành Tựu (Phím `L`).
+
+---
+
 ## 🗺️ Sơ Đồ Tiến Trình Tổng Quan (5 Giai Đoạn)
 
 ```text
@@ -48,7 +58,8 @@ Ngay khi đặt chân vào thế giới **Trip Monogatari**, bạn có sẵn **4
 | **📖 `Biên Niên Sử 20 Boss`** | Tự tặng khi vào server lần đầu *(chế lại: `1 Sách + 1 La Bàn`)* — 12 trang gợi ý nhận diện địa hình & công trình của cả 20 Boss (0 dòng lệnh!) |
 | **Phím `L` (Advancements)** | Mở **4 Tab Thành Tựu Trip Monogatari (92 Mốc / 10 Chương)** cùng thành tựu của Stellarity, Incendium & Dungeons & Taverns |
 | **`/trigger tm_dialog`** | Sổ tay tra cứu nhanh 26.3 *(tùy chọn — không bắt buộc dùng khi rèn đồ hay triệu hồi Boss)* |
-| **`/trip curios`** *(hoặc `/curios`)* | Mở túi **6 Ô Phụ Kiện Cổ Vật** (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày) lưu riêng trong SQLite |
+| **`/trip character`** *(hoặc `/trip race`)* | Chọn **1 trong 8 Chủng Tộc** & **Thức Tỉnh 1/9 Nguyên Tố** (lưu SQLite bền vững, kích hoạt bằng `Shift + F` hoặc `/trip skill`) |
+| **`/trip curios`** *(hoặc `/trip`)* | Mở túi **6 Ô Phụ Kiện Cổ Vật** (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày) lưu riêng trong SQLite |
 | **`/trip waystone [tên]`** | Dịch chuyển nhanh giữa các điểm **Waystone** bạn đã đánh dấu (`Shift + Chuột phải` vào khối `Lodestone`) |
 | **`/graves`** *(hoặc `/trip grave`)* | Mở GUI **Bia Mộ 3D `GravesX`** *(kèm Hologram, bảo vệ chủ mộ & La bàn chỉ đường; chuột phải trực tiếp vào mộ lấy 100% đồ & 75% EXP)* |
 

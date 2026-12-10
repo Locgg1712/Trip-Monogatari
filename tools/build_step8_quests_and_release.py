@@ -512,20 +512,21 @@ def build_5_chapter_quests() -> int:
         DP / f"data/{NS}/dialog/quest_book.json",
         {
             "type": "minecraft:multi_action",
-            "title": {"text": "Sổ Tay Thành Tựu — 10 Chương (4 Tab Phím L)", "color": "gold", "bold": True},
+            "title": {"text": "4 Nhánh Gameplay V2.1 & 10 Chương Thành Tựu", "color": "gold", "bold": True},
             "body": [
                 {
                     "type": "minecraft:plain_message",
                     "contents": {
-                        "text": "Nhấn phím [L] để mở 4 Tab Thành Tựu chính chủ (~89 mốc thuộc 10 Chương):\n• Tab 1 — Hành Trình & Phiêu Lưu: Sinh Tồn, Cần Thủ 3 Chiều, Cổng The End & Khảo Cổ/Đĩa Nhạc\n• Tab 2 — Săn 20 Boss 3D: Theo dõi riêng từng Boss (6 Mini, 3 Raid, 6 Dungeon, 5 World Boss Tier 4–5)\n• Tab 3 — Thần Binh & Cổ Vật: 24 Thần Binh 3D, 3 Khiên Phản Đòn, 6 Mũ 3D & 16 Cổ Vật\n• Tab 4 — End Remastered: Theo dõi chi tiết từng viên trong 16 Mắt Ender 3D!",
+                        "text": "Trip Monogatari V2.1 hỗ trợ 4 nhánh trải nghiệm song song — KHÔNG khóa chéo lẫn nhau:\n• Combat (Tab Boss & Thần Binh): 20 Boss 3D, 24 Thần Binh V2, Tộc & Nguyên Tố (không ép cày nông/câu cá).\n• Lifestyle (Crop & Kettle v1.4 nguyên bản, SOL 40 món tùy chọn, 28 Loài Cá): thư giãn, không ép săn Boss.\n• Exploration: Terralith, Incendium, Nullscape × Stellarity (28 Biome), 16 Mắt Ender 3D.\n• Collection (Phím L): 4 Tab Thành Tựu (~89 mốc / 10 Chương), Cổ Vật, Đĩa Nhạc & Gốm Cổ — hoàn toàn tùy chọn!",
                         "color": "gray",
                     },
                 }
             ],
             "columns": 1,
             "actions": [
+                {"label": {"text": "Mở Hồ Sơ Tộc & Nguyên Tố (/trip character)", "color": "aqua"}, "action": {"type": "minecraft:suggest_command", "command": "/trip character"}},
                 {"label": {"text": "Xem Tiến Trình 16 Mắt Ender", "color": "light_purple"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 31"}},
-                {"label": {"text": "Xem Tiến Độ Ăn Đa Dạng (SOL) & Câu Cá", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 61"}},
+                {"label": {"text": "Xem Tiến Độ Ăn Đa Dạng (SOL) & Câu Cá (Tùy Chọn)", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 61"}},
                 {"label": {"text": "← Quay Lại Menu Chính", "color": "gray"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 1"}},
             ],
         },
@@ -535,24 +536,24 @@ def build_5_chapter_quests() -> int:
         DP / f"data/{NS}/dialog/main.json",
         {
             "type": "minecraft:multi_action",
-            "title": {"text": "Trip Monogatari — Sổ Tay & Cấu Hình", "color": "gold", "bold": True},
+            "title": {"text": "Trip Monogatari — Sổ Tay & 4 Nhánh V2.1", "color": "gold", "bold": True},
             "body": [
                 {
                     "type": "minecraft:plain_message",
                     "contents": {
-                        "text": "Chào mừng tới Trip Monogatari (Paper 26.3)! Gõ /trip để mở 6 Ô Cổ Vật Curios, nhấn phím [L] để mở 4 Tab Thành Tựu (10 Chương ~89 mốc), hoặc chọn mục bên dưới:",
+                        "text": "Chào mừng tới Trip Monogatari (Paper 26.3)! Chọn nhánh chơi bạn yêu thích (Combat · Lifestyle · Exploration · Collection):\n• /trip — Mở 6 Ô Cổ Vật Curios  |  /trip character — Chọn 1 trong 8 Tộc & Thức Tỉnh 1/9 Nguyên Tố\n• Shift + F (hoặc /trip skill) — Thi triển Kỹ Năng Nguyên Tố duy nhất  |  Phím [L] — 4 Tab Thành Tựu",
                         "color": "gray",
                     },
                 }
             ],
             "columns": 2,
             "actions": [
-                {"label": {"text": "📖 Sổ Tay 10 Chương Thành Tựu", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 70"}},
+                {"label": {"text": "📖 4 Nhánh V2.1 & 10 Chương Thành Tựu", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 70"}},
+                {"label": {"text": "🧬 Hồ Sơ Tộc & Nguyên Tố (/trip character)", "color": "aqua"}, "action": {"type": "minecraft:suggest_command", "command": "/trip character"}},
                 {"label": {"text": "16 Mắt Ender 3D & Cổng End", "color": "light_purple"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 30"}},
                 {"label": {"text": "20 Boss 3D & Bàn Tế Triệu Hồi", "color": "red"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 40"}},
                 {"label": {"text": "⚒ Bàn Tế Rèn Vũ Khí Boss 3D", "color": "yellow"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 50"}},
-                {"label": {"text": "Ẩm Thực (SOL) & Câu Cá", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 60"}},
-                {"label": {"text": "Xem Trạng Thái & Rụng Lá Nhanh", "color": "aqua"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 20"}},
+                {"label": {"text": "Ẩm Thực (SOL) & Câu Cá 3 Chiều", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 60"}},
             ],
         },
     )
@@ -733,12 +734,13 @@ def write_install_guide(rel: dict) -> None:
         "## 2. Lệnh Kiểm Thử Nhanh Trong Game (Admin QA Checklist)",
         "- **Mở Sổ Tay & Cấu hình (Native 26.3 Dialog):** `/trigger tm_dialog`",
         "- **Xem Cây 4 Tab Thành Tựu (92 mốc / 10 Chương):** Nhấn phím **`L`** → tab **`Trip Monogatari`**",
-        "- **Mở Khoang 6 Ô Phụ Kiện & Cổ Vật / Kiểm tra Bia Mộ GravesX:** `/trip` (`/curios`) · `/graves` (`/trip grave`)",
+        "- **Mở Khoang 6 Ô Phụ Kiện Curios & Bia Mộ GravesX:** `/trip` (`/trip curios`) · `/graves` (`/trip grave`)",
+        "- **Tộc & Nguyên Tố (8 Tộc × 9 Nguyên Tố — V0.2):** `/trip character` (chọn Tộc / Thức Tỉnh Nguyên Tố) · `/trip skill` hoặc **`Shift + F`** (thi triển 1 kỹ năng Nguyên Tố) · Admin override có audit log: `/trip admin race <player> <RACE>` · `/trip admin element <player> <ELEMENT>`",
         "- **Test 16 Mắt Ender 3D × Cổng Stellarity:** `/loot give @s loot trip_monogatari:item/eye/all_16_bundle` → chuột phải 12 viên khác nhau vào 12 khung Stronghold!",
-        "- **Test 20 Boss 3D:** `/mm mobs spawn TRIP_BOSS_VOID_WORM` · `/mm mobs spawn TRIP_BOSS_WITCH_KAIDAIA` · `/mm mobs spawn TRIP_BOSS_TREMORZILLA`",
+        "- **Test 20 Boss 3D & Scaling V1 (`HP = Base × (1 + a×(N-1)^b)`):** `/mm mobs spawn TRIP_BOSS_VOID_WORM` · `/mm mobs spawn TRIP_BOSS_WITCH_KAIDAIA` · `/mm mobs spawn TRIP_BOSS_TREMORZILLA`",
         "- **Test Phần Thưởng Boss V2 & Cổ Vật:** `/loot give @s loot trip_monogatari:item/weapon/lux_sunbreak_greatsword` · `/loot give @s loot trip_monogatari:item/weapon/astral_void_blade` · `/loot give @s loot trip_monogatari:item/artifact/random_artifact`",
-        "- **Test Câu Dung Nham & SOL:** `/loot give @s loot trip_monogatari:item/rods/lava_fishing_rod` · `/loot give @s loot trip_monogatari:fishing/nether_lava`",
-        "- **Kiểm tra tĩnh lại sau mỗi lần chỉnh sửa:** `python tests/validate.py`",
+        "- **Test Câu Dung Nham & SOL (40 món tùy chọn — giữ nguyên Crop & Kettle v1.4):** `/loot give @s loot trip_monogatari:item/rods/lava_fishing_rod` · `/loot give @s loot trip_monogatari:fishing/nether_lava`",
+        "- **Kiểm tra tĩnh & biên dịch plugin:** `python tests/validate.py` và chạy `gradle test build` trên máy có **JDK 25** trong `plugin-source/TripMonogatariCore/`.",
     ]
     (ROOT / "INSTALL_PAPER_26_3.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

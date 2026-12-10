@@ -7,36 +7,56 @@ import java.util.UUID;
 
 /**
  * Pure, framework-independent mathematical engine for Trip Monogatari Boss Scaling
- * and Fair Instanced Loot distribution (per BOSS_SYSTEM_SPECIFICATION.md Section 5.3).
+ * and Fair Instanced Loot distribution (Gameplay Rework V1: diminishing-return curve).
  */
 public final class BossScalingCalculator {
 
     private BossScalingCalculator() {}
 
     public enum BossTier {
-        MINI_BOSS(0.30, 0.06),
-        DUNGEON_BOSS(0.45, 0.08),
-        RAID_BOSS(0.45, 0.08),
-        WORLD_BOSS(0.60, 0.08);
+        MINI_BOSS(0.35, 0.70, 0.06),
+        DUNGEON_BOSS(0.50, 0.72, 0.08),
+        RAID_BOSS(0.55, 0.72, 0.08),
+        WORLD_BOSS(0.65, 0.75, 0.08);
 
-        public final double hpPerExtraPlayer;
+        public final double hpCoeffA;
+        public final double hpExponentB;
         public final double dmgPerExtraPlayer;
 
-        BossTier(double hpPerExtraPlayer, double dmgPerExtraPlayer) {
-            this.hpPerExtraPlayer = hpPerExtraPlayer;
+        BossTier(double hpCoeffA, double hpExponentB, double dmgPerExtraPlayer) {
+            this.hpCoeffA = hpCoeffA;
+            this.hpExponentB = hpExponentB;
             this.dmgPerExtraPlayer = dmgPerExtraPlayer;
         }
     }
 
     /**
-     * HP_final = HP_base * (1 + k_hp * (min(N, maxPlayers) - 1))
+     * HP_final = HP_base * (1 + a * (min(N, maxPlayers) - 1)^b), where b < 1 for diminishing returns.
      */
     public static double scaledMaxHealth(double baseHp, int playerCount, BossTier tier, int maxPlayers) {
+        return scaledMaxHealth(baseHp, playerCount, tier.hpCoeffA, tier.hpExponentB, maxPlayers);
+    }
+
+    /**
+     * Configurable overload for HP_final = HP_base * (1 + a * (min(N, maxPlayers) - 1)^b).
+     */
+    public static double scaledMaxHealth(
+        double baseHp,
+        int playerCount,
+        double coeffA,
+        double exponentB,
+        int maxPlayers
+    ) {
         if (baseHp <= 0) {
             throw new IllegalArgumentException("baseHp must be positive");
         }
         int clamped = Math.max(1, Math.min(playerCount, Math.max(1, maxPlayers)));
-        return baseHp * (1.0 + tier.hpPerExtraPlayer * (clamped - 1));
+        if (clamped <= 1) {
+            return baseHp;
+        }
+        double a = Math.max(0.0, coeffA);
+        double b = Math.max(0.05, Math.min(1.0, exponentB));
+        return baseHp * (1.0 + a * Math.pow(clamped - 1, b));
     }
 
     /**
@@ -51,19 +71,30 @@ public final class BossScalingCalculator {
     }
 
     /**
-     * DMG_final = DMG_base * (1 + 0.08 * min(N - 1, 6))  (capped at +48% to avoid unfair 1-shots).
+     * DMG_final = DMG_base * (1 + k_dmg * min(N - 1, maxExtraPlayers)).
      */
     public static double scaledDamage(double baseDamage, int playerCount, BossTier tier, int maxExtraPlayers) {
+        return scaledDamage(baseDamage, playerCount, tier.dmgPerExtraPlayer, maxExtraPlayers);
+    }
+
+    /**
+     * Configurable overload for DMG_final.
+     */
+    public static double scaledDamage(
+        double baseDamage,
+        int playerCount,
+        double dmgPerExtra,
+        int maxExtraPlayers
+    ) {
         if (baseDamage <= 0) {
             return 0.0;
         }
         int extra = Math.max(0, Math.min(playerCount - 1, Math.max(0, maxExtraPlayers)));
-        return baseDamage * (1.0 + tier.dmgPerExtraPlayer * extra);
+        return baseDamage * (1.0 + Math.max(0.0, dmgPerExtra) * extra);
     }
 
     /**
-     * Returns all player UUIDs meeting the minimum contribution percentage for fair instanced loot,
-     * sorted descending by damage dealt.
+     * Returns all player UUIDs meeting the minimum contribution percentage, sorted descending.
      */
     public static List<Map.Entry<UUID, Double>> eligibleContributors(
         Map<UUID, Double> damageByPlayer,

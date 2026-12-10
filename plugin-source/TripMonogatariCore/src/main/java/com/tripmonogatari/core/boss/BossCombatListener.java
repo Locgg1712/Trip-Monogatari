@@ -1,38 +1,48 @@
 package com.tripmonogatari.core.boss;
 
 import com.tripmonogatari.core.TripMonogatariPlugin;
+import com.tripmonogatari.core.boss.BossContributionTracker.ContributionSummary;
 import com.tripmonogatari.core.boss.BossScalingCalculator.BossTier;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.Boss;
+import org.bukkit.entity.ElderGuardian;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
+import org.bukkit.entity.Warden;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.EntityRegainHealthEvent;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Tracks combat for Trip Monogatari MythicMobs Bosses:
- * - Dynamic HP/Damage scaling based on nearby combat players (N = 1..10)
- * - Damage contribution table per boss UUID
- * - Broadcasts Top-3 Damage Leaderboard on death & awards fair instanced bonus loot
+ * Tracks combat for Trip Monogatari MythicMobs Bosses (Gameplay Rework V1):
+ * - Diminishing-return HP/Damage scaling based on high-water active participants (no abrupt drops on disconnect/death)
+ * - Multi-role anti-abuse contribution (Effective Damage, Missing-HP Healing, Mitigation/Shielding)
+ * - Broadcasts Top-3 Contribution Leaderboard on death & awards fair instanced co-op bonus loot
  */
 public final class BossCombatListener implements Listener {
 
     private final TripMonogatariPlugin plugin;
     private final Map<UUID, Double> baseHpCache = new ConcurrentHashMap<>();
-    private final Map<UUID, Map<UUID, Double>> damageBoards = new ConcurrentHashMap<>();
+    private final Map<UUID, BossContributionTracker> trackers = new ConcurrentHashMap<>();
+    private final Map<UUID, Integer> peakParticipants = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastScaleTime = new ConcurrentHashMap<>();
 
     public BossCombatListener(TripMonogatariPlugin plugin) {
@@ -40,28 +50,117 @@ public final class BossCombatListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onBossDamaged(EntityDamageByEntityEvent event) {
-        if (!(event.getEntity() instanceof LivingEntity boss)) {
-            return;
-        }
-        BossTier tier = detectTripBossTier(boss);
-        if (tier == null) {
-            return;
+    public void onCombatDamage(EntityDamageByEntityEvent event) {
+        Entity victimEntity = event.getEntity();
+        Entity rawDamager = event.getDamager();
+
+        // 1. Track self-damage (thorns/arrow/pearl/custom) for anti-abuse healing lockout
+        if (victimEntity instanceof Player victim) {
+            Player damagerPlayer = resolvePlayerAttacker(rawDamager);
+            if (damagerPlayer != null && damagerPlayer.getUniqueId().equals(victim.getUniqueId())) {
+                long now = System.currentTimeMillis();
+                for (BossContributionTracker t : trackers.values()) {
+                    t.recordSelfDamage(victim.getUniqueId(), now);
+                }
+            }
         }
 
-        Player attacker = resolvePlayerAttacker(event.getDamager());
-        if (attacker != null) {
-            damageBoards
-                .computeIfAbsent(boss.getUniqueId(), k -> new ConcurrentHashMap<>())
-                .merge(attacker.getUniqueId(), event.getFinalDamage(), Double::sum);
+        // 2. Player hitting a Boss -> record effective damage & apply diminishing-return HP scaling
+        if (victimEntity instanceof LivingEntity boss) {
+            BossTier tier = detectTripBossTier(boss);
+            if (tier != null) {
+                BossContributionTracker tracker = getOrCreateTracker(boss);
+                Player attacker = resolvePlayerAttacker(rawDamager);
+                if (attacker != null && event.getFinalDamage() > 0.0) {
+                    tracker.recordDamage(attacker.getUniqueId(), event.getFinalDamage());
+                }
+
+                long now = System.currentTimeMillis();
+                long prev = lastScaleTime.getOrDefault(boss.getUniqueId(), 0L);
+                if (now - prev >= 5000L) {
+                    lastScaleTime.put(boss.getUniqueId(), now);
+                    applyDynamicScaling(boss, tier);
+                }
+                return;
+            }
         }
 
-        // Scale dynamically at most once every 5 seconds to prevent attribute thrashing
+        // 3. Boss hitting a Player -> record shield / blocking / armor mitigation contribution
+        if (victimEntity instanceof Player defender && rawDamager instanceof LivingEntity attackerMob) {
+            BossTier bossTier = detectTripBossTier(attackerMob);
+            if (bossTier != null) {
+                double blocked = Math.max(0.0, -event.getDamage(EntityDamageEvent.DamageModifier.BLOCKING));
+                double absorbed = Math.max(0.0, -event.getDamage(EntityDamageEvent.DamageModifier.ABSORPTION));
+                double prevented = blocked + absorbed;
+                if (prevented > 0.0) {
+                    getOrCreateTracker(attackerMob).recordDamagePrevented(defender.getUniqueId(), prevented);
+                }
+            }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onSelfEnvironmentalDamage(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player)) {
+            return;
+        }
+        DamageCause cause = event.getCause();
+        if (cause == DamageCause.FALL || cause == DamageCause.FIRE || cause == DamageCause.FIRE_TICK
+            || cause == DamageCause.LAVA || cause == DamageCause.DROWNING || cause == DamageCause.SUFFOCATION) {
+            long now = System.currentTimeMillis();
+            for (BossContributionTracker t : trackers.values()) {
+                t.recordSelfDamage(player.getUniqueId(), now);
+            }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPlayerRegainHealth(EntityRegainHealthEvent event) {
+        if (!(event.getEntity() instanceof Player healed) || event.getAmount() <= 0.0) {
+            return;
+        }
+        var maxHpAttr = healed.getAttribute(Attribute.MAX_HEALTH);
+        if (maxHpAttr == null) {
+            return;
+        }
+        double missingHp = Math.max(0.0, maxHpAttr.getValue() - healed.getHealth());
+        if (missingHp <= 0.0) {
+            return;
+        }
+        // Only credit healing while engaged near an active tracked Boss encounter
+        if (trackers.isEmpty()) {
+            return;
+        }
+        double radius = plugin.getConfig().getDouble("boss-system.combat-radius", 48.0);
+        double maxDistSq = radius * radius;
         long now = System.currentTimeMillis();
-        long prev = lastScaleTime.getOrDefault(boss.getUniqueId(), 0L);
-        if (now - prev >= 5000L) {
-            lastScaleTime.put(boss.getUniqueId(), now);
-            applyDynamicScaling(boss, tier);
+        for (var entry : trackers.entrySet()) {
+            Entity bossEntity = Bukkit.getEntity(entry.getKey());
+            if (bossEntity == null || !bossEntity.getWorld().equals(healed.getWorld())) {
+                continue;
+            }
+            if (bossEntity.getLocation().distanceSquared(healed.getLocation()) <= maxDistSq) {
+                entry.getValue().recordHealing(healed.getUniqueId(), healed.getUniqueId(), event.getAmount(), missingHp, now);
+            }
+        }
+    }
+
+    /**
+     * Allows external combat systems (e.g. Element Stone Guard or Holy Seal) to credit mitigated damage
+     * to any nearby active Boss encounter tracker.
+     */
+    public void recordMitigationNearActiveBoss(Player player, double preventedAmount) {
+        if (player == null || preventedAmount <= 0.0 || trackers.isEmpty()) {
+            return;
+        }
+        double radius = plugin.getConfig().getDouble("boss-system.combat-radius", 48.0);
+        double maxDistSq = radius * radius;
+        for (var entry : trackers.entrySet()) {
+            Entity bossEntity = Bukkit.getEntity(entry.getKey());
+            if (bossEntity != null && bossEntity.getWorld().equals(player.getWorld())
+                && bossEntity.getLocation().distanceSquared(player.getLocation()) <= maxDistSq) {
+                entry.getValue().recordDamagePrevented(player.getUniqueId(), preventedAmount);
+            }
         }
     }
 
@@ -69,43 +168,48 @@ public final class BossCombatListener implements Listener {
     public void onBossDeath(EntityDeathEvent event) {
         LivingEntity boss = event.getEntity();
         UUID bossId = boss.getUniqueId();
-        Map<UUID, Double> board = damageBoards.remove(bossId);
+        BossContributionTracker tracker = trackers.remove(bossId);
         baseHpCache.remove(bossId);
+        peakParticipants.remove(bossId);
         lastScaleTime.remove(bossId);
 
-        if (board == null || board.isEmpty()) {
+        if (tracker == null || tracker.isEmpty()) {
             return;
         }
 
-        double minShare = plugin.getConfig().getDouble("boss-system.min-contribution-percent", 0.10);
-        var contributors = BossScalingCalculator.eligibleContributors(board, minShare);
+        double minShare = plugin.getConfig().getDouble("boss-system.contribution.min-contribution-percent", 0.10);
+        double minScore = plugin.getConfig().getDouble("boss-system.contribution.min-effective-score", 25.0);
+        List<ContributionSummary> contributors = tracker.eligibleContributors(minShare, minScore);
         if (contributors.isEmpty()) {
             return;
         }
 
-        double totalDmg = board.values().stream().mapToDouble(Double::doubleValue).sum();
         Component bossName = boss.customName() != null
             ? boss.customName()
             : Component.text(boss.getName(), NamedTextColor.GOLD);
 
         if (plugin.getConfig().getBoolean("boss-system.broadcast-leaderboard", true)) {
-            Component header = Component.text("✦ [BẢNG XẾP HẠNG SÁT THƯƠNG] ", NamedTextColor.GOLD, TextDecoration.BOLD)
+            Component header = Component.text("✦ [BẢNG ĐÓNG GÓP TỔ ĐỘI] ", NamedTextColor.GOLD, TextDecoration.BOLD)
                 .append(bossName);
             for (var entry : contributors) {
-                Player p = Bukkit.getPlayer(entry.getKey());
+                Player p = Bukkit.getPlayer(entry.playerId());
                 if (p != null && p.isOnline()) {
                     p.sendMessage(header);
                 }
             }
             int rank = 1;
             for (var entry : contributors.stream().limit(3).toList()) {
-                Player p = Bukkit.getPlayer(entry.getKey());
-                String pname = p != null ? p.getName() : entry.getKey().toString().substring(0, 8);
-                int pct = (int) Math.round((entry.getValue() / totalDmg) * 100.0);
+                Player p = Bukkit.getPlayer(entry.playerId());
+                String pname = p != null ? p.getName() : entry.playerId().toString().substring(0, 8);
+                int pct = (int) Math.round(entry.shareRatio() * 100.0);
                 Component row = Component.text("  #" + rank + " " + pname + " ", NamedTextColor.YELLOW)
-                    .append(Component.text(String.format("— %.0f DMG (%d%%)", entry.getValue(), pct), NamedTextColor.GRAY));
+                    .append(Component.text(
+                        String.format("— %.0fđ (%d%% · DMG %.0f / Heal %.0f / Tank %.0f)",
+                            entry.totalScore(), pct, entry.effectiveDamage(), entry.effectiveHealing(), entry.damagePrevented()),
+                        NamedTextColor.GRAY
+                    ));
                 for (var c : contributors) {
-                    Player target = Bukkit.getPlayer(c.getKey());
+                    Player target = Bukkit.getPlayer(c.playerId());
                     if (target != null && target.isOnline()) {
                         target.sendMessage(row);
                     }
@@ -114,23 +218,42 @@ public final class BossCombatListener implements Listener {
             }
         }
 
-        // Fair Instanced Loot bonus for all eligible non-killer co-op contributors (>= 10% damage)
+        // Fair Instanced Loot bonus for all eligible non-killer co-op contributors (>= 10% share & min score)
         Player killer = boss.getKiller();
         for (var entry : contributors) {
-            Player p = Bukkit.getPlayer(entry.getKey());
+            Player p = Bukkit.getPlayer(entry.playerId());
             if (p == null || !p.isOnline()) {
                 continue;
             }
             if (killer != null && killer.getUniqueId().equals(p.getUniqueId())) {
                 continue; // Killer already receives primary MythicMobs drop table
             }
-            // Award instanced bonus XP + random Artifact roll on multi-player boss kills
             p.giveExp(300);
             p.sendMessage(
                 Component.text("✦ [Thưởng Tổ Đội] ", NamedTextColor.AQUA, TextDecoration.BOLD)
                     .append(Component.text("Bạn nhận phần thưởng đóng góp cá nhân (+300 EXP)!", NamedTextColor.GRAY))
             );
         }
+    }
+
+    private BossContributionTracker getOrCreateTracker(LivingEntity boss) {
+        return trackers.computeIfAbsent(boss.getUniqueId(), id -> {
+            var maxHpAttr = boss.getAttribute(Attribute.MAX_HEALTH);
+            double baseHp = baseHpCache.computeIfAbsent(
+                id,
+                k -> maxHpAttr != null ? maxHpAttr.getBaseValue() : Math.max(100.0, boss.getHealth())
+            );
+            var cfg = plugin.getConfig();
+            return new BossContributionTracker(
+                baseHp,
+                cfg.getDouble("boss-system.contribution.damage-weight", 1.0),
+                cfg.getDouble("boss-system.contribution.heal-weight", 0.65),
+                cfg.getDouble("boss-system.contribution.heal-max-share-of-base", 0.35),
+                cfg.getDouble("boss-system.contribution.mitigation-weight", 0.55),
+                cfg.getDouble("boss-system.contribution.mitigation-max-share-of-base", 0.30),
+                cfg.getLong("boss-system.contribution.self-damage-heal-lockout-ms", 4000L)
+            );
+        });
     }
 
     private void applyDynamicScaling(LivingEntity boss, BossTier tier) {
@@ -143,11 +266,23 @@ public final class BossCombatListener implements Listener {
         int maxPlayers = plugin.getConfig().getInt("boss-system.max-scaling-players", 10);
 
         int nearbyPlayers = (int) boss.getWorld().getNearbyPlayers(boss.getLocation(), radius).stream()
-            .filter(p -> !p.isDead() && p.getGameMode().name().equals("SURVIVAL"))
+            .filter(p -> !p.isDead() && p.getGameMode() == GameMode.SURVIVAL)
             .count();
 
+        // High-water mark participant count prevents abrupt HP drops when someone dies or disconnects mid-fight
+        int effectiveCount = peakParticipants.merge(boss.getUniqueId(), Math.max(1, nearbyPlayers), Math::max);
+
+        String tierKey = switch (tier) {
+            case MINI_BOSS -> "mini-boss";
+            case DUNGEON_BOSS -> "dungeon-boss";
+            case RAID_BOSS -> "raid-boss";
+            case WORLD_BOSS -> "world-boss";
+        };
+        double a = plugin.getConfig().getDouble("boss-system.scaling." + tierKey + ".a", tier.hpCoeffA);
+        double b = plugin.getConfig().getDouble("boss-system.scaling." + tierKey + ".b", tier.hpExponentB);
+
         double oldMax = maxHpAttr.getBaseValue();
-        double newMax = BossScalingCalculator.scaledMaxHealth(baseHp, Math.max(1, nearbyPlayers), tier, maxPlayers);
+        double newMax = BossScalingCalculator.scaledMaxHealth(baseHp, effectiveCount, a, b, maxPlayers);
         if (Math.abs(newMax - oldMax) < 1.0) {
             return;
         }
@@ -157,28 +292,46 @@ public final class BossCombatListener implements Listener {
     }
 
     public int getActiveTrackedBossCount() {
-        return damageBoards.size();
+        return trackers.size();
     }
 
-    private static BossTier detectTripBossTier(LivingEntity entity) {
-        Component custom = entity.customName();
-        if (custom == null) {
+    /**
+     * Canonical Trip Monogatari Boss / Mini-Boss detector shared with RaceManager & ElementSkillManager.
+     */
+    public static BossTier detectTripBossTier(LivingEntity entity) {
+        if (entity == null) {
             return null;
         }
-        String plain = PlainTextComponentSerializer.plainText().serialize(custom);
-        if (plain.contains("[World Boss]")) {
-            return BossTier.WORLD_BOSS;
-        }
-        if (plain.contains("[Raid Boss]")) {
-            return BossTier.RAID_BOSS;
-        }
-        if (plain.contains("[Dungeon Boss]")) {
-            return BossTier.DUNGEON_BOSS;
-        }
-        if (plain.contains("[Mini-Boss]") || plain.contains("[Elite Mini-Boss]") || plain.contains("[Coven")) {
-            return BossTier.MINI_BOSS;
+        Component custom = entity.customName();
+        if (custom != null) {
+            String plain = PlainTextComponentSerializer.plainText().serialize(custom);
+            if (plain.contains("[World Boss]")) {
+                return BossTier.WORLD_BOSS;
+            }
+            if (plain.contains("[Raid Boss]")) {
+                return BossTier.RAID_BOSS;
+            }
+            if (plain.contains("[Dungeon Boss]")) {
+                return BossTier.DUNGEON_BOSS;
+            }
+            if (plain.contains("[Mini-Boss]") || plain.contains("[Elite Mini-Boss]") || plain.contains("[Coven")) {
+                return BossTier.MINI_BOSS;
+            }
         }
         return null;
+    }
+
+    public static boolean isBossOrMiniboss(LivingEntity entity) {
+        if (entity == null) {
+            return false;
+        }
+        if (detectTripBossTier(entity) != null) {
+            return true;
+        }
+        if (entity instanceof Boss || entity instanceof Warden || entity instanceof ElderGuardian) {
+            return true;
+        }
+        return entity.getScoreboardTags().contains("trip_boss") || entity.getScoreboardTags().contains("trip_pull_immune");
     }
 
     private static Player resolvePlayerAttacker(Entity damager) {

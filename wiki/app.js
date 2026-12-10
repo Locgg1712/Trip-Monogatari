@@ -24,6 +24,7 @@
     {
       label: "Trip Monogatari RPG",
       items: [
+        { id: "races", label: "8 Tộc & 9 Nguyên Tố", badge: `${DATA.meta.counts.raceCombos || 72} Kết Hợp` },
         { id: "bosses", label: "20 Boss 3D & Scaling", badge: DATA.meta.counts.bosses },
         { id: "weapons", label: "24 Phần Thưởng Boss V2", badge: "V2 Balance" },
         { id: "tierlist", label: "Xếp Hạng Vũ Khí (Tier S+)", badge: `${DATA.meta.counts.tierTotal} Món` },
@@ -51,6 +52,8 @@
     bossQuery: "",
     calcBossId: DATA.bosses.find((b) => b.id === "luxtructosaurus")?.id || DATA.bosses[0].id,
     calcPlayers: 3,
+    selectedRaceId: (DATA.races && DATA.races[0]?.id) || "HUMAN",
+    selectedElementId: (DATA.elements && DATA.elements[0]?.id) || "FIRE",
     weaponTier: "ALL",
     weaponCat: "ALL",
     weaponQuery: "",
@@ -177,6 +180,7 @@
           <div class="wiki-navbox-key">Nội Dung RPG Cốt Lõi</div>
           <div class="wiki-navbox-val">
             <a href="#guide" data-nav="guide">Lộ Trình Tân Thủ A–Z</a>
+            <a href="#races" data-nav="races">8 Tộc &amp; 9 Nguyên Tố (72 Kết Hợp)</a>
             <a href="#bosses" data-nav="bosses">20 Boss 3D &amp; Party Scaling</a>
             <a href="#weapons" data-nav="weapons">24 Thần Binh 3D (24 Kỹ Năng)</a>
             <a href="#tierlist" data-nav="tierlist">Xếp Hạng 50 Vũ Khí Toàn Server (Tier S+)</a>
@@ -255,11 +259,12 @@
   function renderPortal() {
     const c = DATA.meta.counts;
     const contentTiles = [
-      { nav: "bosses", icon: "assets/bosses/luxtructosaurus.png", title: "20 Boss 3D", sub: "3 Phase · Scaling" },
+      { nav: "races", icon: "assets/mc/emerald.png", title: "8 Tộc × 9 Nguyên Tố", sub: "72 Kết hợp · 1 Kỹ năng", px: true },
+      { nav: "bosses", icon: "assets/bosses/luxtructosaurus.png", title: "20 Boss 3D", sub: "3 Phase · Scaling V1" },
       { nav: "weapons", icon: "assets/weapons/astral_void_blade.png", title: "24 Thần Binh 3D", sub: "24 Kỹ năng riêng" },
       { nav: "eyes", icon: "assets/icons/eyes/exotic_eye.png", title: "16 Mắt Ender 3D", sub: "12/16 Mở Cổng", px: true },
       { nav: "artifacts", icon: "assets/artifacts/royal_boss_helm.png", title: "Cổ Vật & Phụ Kiện", sub: `${c.artifacts} món · 6 Ô Curios` },
-      { nav: "fishing", icon: "assets/icons/rods/neptunium_fishing_rod.png", title: "SOL & Câu Cá 3 Chiều", sub: `${c.fish} Cá · 5 Cần Câu`, px: true },
+      { nav: "fishing", icon: "assets/icons/rods/neptunium_fishing_rod.png", title: "SOL & Câu Cá 3 Chiều", sub: `${c.fish} Cá · Tùy chọn`, px: true },
       { nav: "quests", icon: "assets/icons/eyes/magical_eye.png", title: "Thành Tựu Phím L", sub: `${c.quests} Thành tựu`, px: true },
       { nav: "worldgen", icon: "assets/media/logo_stellarity.png", title: "26 Datapack 26.3", sub: "3 Chiều Không Gian" },
     ];
@@ -310,6 +315,20 @@
           <a href="${esc(DATA.meta.repoUrl)}" target="_blank" rel="noopener">📦 GitHub Repository</a>
         </div>
       </section>
+
+      <div class="wiki-section-bar">🧭 4 Nhánh Gameplay Song Song (Thiết Kế V2.1 — Không Khóa Chéo) ✦</div>
+      <div class="grid-4" style="margin-bottom:14px">
+        ${(DATA.gameplayBranches || [])
+          .map(
+            (br) => `
+          <div class="card">
+            <h3 style="color:${esc(br.color)};font-size:0.96rem">${esc(br.title)}</h3>
+            <p style="margin:6px 0;font-size:0.82rem;color:var(--text-muted);line-height:1.55">${esc(br.summary)}</p>
+            <div class="sub-id" style="color:var(--gold-bright)">✦ ${esc(br.rule)}</div>
+          </div>`
+          )
+          .join("")}
+      </div>
 
       <div class="wiki-section-bar">✦ Nội Dung Cốt Lõi (Content) ✦</div>
       <div class="content-strip">
@@ -421,10 +440,11 @@
         title: "Early Game — Sinh Tồn, Tích Máu & Câu Cá Overworld",
         badge: "Chương I & II.1",
         points: [
+          "Mở <code>/trip character</code> (hoặc <code>/trip race</code>) để chọn 1 trong <strong>8 Tộc</strong> &amp; <strong>Thức Tỉnh 1/9 Nguyên Tố</strong> (dùng bằng <code>Shift + F</code> hoặc <code>/trip skill</code> — hoàn toàn tùy chọn, không ép buộc).",
           "Khám phá thế giới đại tu Terralith, Dungeons & Taverns, Towns & Towers; chặt nguyên cây nhanh với Timber & Fast Leaf Decay.",
-          "Theo dõi thanh ActionBar <code>☀ °C | 💧 20/20</code>: uống Chai Nước / Sữa / Mật Ong hồi +8 nước; ăn Dưa/Táo/Quả mọng hồi +2 nước.",
+          "Theo dõi thanh ActionBar <code>☀ °C | 💧 20/20 | [Nguyên Tố]</code>: uống Chai Nước / Sữa / Mật Ong hồi +8 nước; ăn Dưa/Táo/Quả mọng hồi +2 nước.",
           "Tìm hoặc craft <strong>Lodestone</strong> → <code>Shift + Chuột phải</code> lưu Waystone (tối đa 16 điểm, hồi chiêu 45s); khi chết đồ được giữ trong <strong>Bia Mộ 3D GravesX</strong> (chuột phải mộ hoặc <code>/graves</code>).",
-          "Ưu tiên ăn đa dạng <strong>40 món ăn SOL</strong> (24 món Vanilla + 16 loài Cá): cứ 4 món mới tăng vĩnh viễn <strong>+1 Tim</strong> (tối đa +10 Tim = 40 HP)!",
+          "Nhánh Lifestyle/SOL: ăn đa dạng <strong>40 món ăn SOL</strong> (24 Vanilla + 16 Cá) là mục tiêu tùy chọn (+1 Tim mỗi 4 món), không khóa tiến trình săn Boss; <strong>Crop & Kettle v1.4</strong> giữ nguyên 100% cơ chế gốc.",
           "Nâng cấp Cần Câu Sắt → Kim Cương → <strong>Cần Hải Thần Neptunium</strong> (+4 Luck, 65% cá đặc sản).",
         ],
       },
@@ -466,7 +486,7 @@
         title: "End Game — Lập Party Săn 5 World Boss Tier 4–5 Tối Thượng",
         badge: "Chương V.2–V.4",
         points: [
-          "Lập tổ đội 2–10 người: Boss tự scale công bằng (<strong>+60% HP/người</strong> cho World Boss, DMG trần <strong>+48%</strong>). Gây <code>>= 10%</code> sát thương để lên BXH DPS & nhận thưởng.",
+          "Lập tổ đội 2–10 người: Boss scale theo đường cong giảm dần <strong>V1</strong> (<code>HP = Base × (1 + a×(N-1)^b)</code>, DMG trần <strong>+48%</strong>). Đóng góp công bằng tính cả <strong>Sát thương thực + Hồi máu thực (chống overheal) + Chống chịu Tank</strong> (<code>>= 10%</code> tổng điểm).",
           "Thứ tự chinh phục Trùm Cuối (tìm Đền / Đấu Trường riêng, ném Vật Phẩm Triệu Hồi lên Bàn Tế — 0 dòng lệnh!): <strong>The Forsaken</strong> (Ancient City) → <strong>Hullbreaker</strong> (Đền Đinh Ba / Thành Phố Biển) → <strong>Tremorzilla</strong> (<strong>Đấu Trường La Mã Cổ Đại 51×23×37</strong>) → <strong>Void Worm</strong> (Xương Rồng / Vết Nứt Nullscape) → <strong>Luxtructosaurus</strong> (Bàn Tế Địa Ngục / Thành Cấm Địa Incendium).",
           "Rèn bộ Thần Binh Tier 4–5 tối thượng trên Bàn Tế Rèn 3D (giữ nguyên Phù Phép!) & hoàn thành trọn <strong>4 Tab Thành Tựu (Phím L)</strong>!",
         ],
@@ -539,15 +559,152 @@
       ${renderNavboxAndFooter()}`;
   }
 
+  // ==================== PAGE 2B: 8 RACES & 9 ELEMENTS (72 COMBINATIONS — V0.2) ====================
+  function renderRaces() {
+    const races = DATA.races || [];
+    const elements = DATA.elements || [];
+    const selRace = races.find((r) => r.id === state.selectedRaceId) || races[0];
+    const selEl = elements.find((e) => e.id === state.selectedElementId) || elements[0];
+
+    const finalCd = selRace && selEl
+      ? (selRace.id === "HUMAN" ? Math.max(8.0, +(selEl.baseCd * 0.85).toFixed(1)) : selEl.baseCd)
+      : 0;
+
+    return `
+      ${breadcrumbs("8 Tộc & 9 Nguyên Tố (72 Kết Hợp)")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>🧬 8 Chủng Tộc &amp; 9 Nguyên Tố (72 Kết Hợp — V0.2)</h1>
+          <p class="wiki-subtitle">Định hình bản sắc nhân vật + <strong>1 Kỹ Năng Nguyên Tố chủ động duy nhất</strong> (0 Ultimate · 0 Cây Kỹ Năng · 0 Cấp Nguyên Tố). Vũ khí, Curios và kỹ năng người chơi vẫn là nền tảng chiến đấu chính!</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge emerald">IMPLEMENTED (TripMonogatariCore)</span>
+          <span class="badge gold">Chờ Playtest Paper 26.3</span>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-bottom:14px">
+        <h4>⚖️ Nguyên Tắc Tộc Hệ V0.2 &amp; Gameplay Đa Nhánh V2.1</h4>
+        <p style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.68">
+          • <strong>Không khóa chéo:</strong> Không có Tộc hoặc Nguyên Tố nào là điều kiện bắt buộc để đánh Boss, mở Cổng End hay chơi Lifestyle/Collection.<br/>
+          • <strong>Quy tắc không cộng dồn mù (Non-stacking):</strong> Các chỉ số phòng thủ trùng loại từ Tộc + Giáp + Curios chỉ lấy <strong>mức mạnh nhất</strong> hoặc có trần cứng, tránh cộng dồn vô hạn.<br/>
+          • <strong>Cách dùng trong game:</strong> Gõ <code>/trip character</code> (hoặc <code>/trip race</code>) để chọn Tộc &amp; Thức Tỉnh 1/9 Nguyên Tố (lưu SQLite bền vững theo UUID, giữ nguyên hồi chiêu qua relog/restart). Thi triển kỹ năng bằng <strong><code>Shift + F</code></strong> hoặc <code>/trip skill</code>.
+        </p>
+      </div>
+
+      ${selRace && selEl ? `
+      <section class="calc-panel" style="margin-bottom:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <h3 style="margin:0;color:var(--gold-bright)">🔮 Bộ Ghép Thử 72 Tổ Hợp (Tộc × Nguyên Tố)</h3>
+            <div class="sub-id">Công thức Nhân Tộc: <code>FinalCD = max(BaseCD × 0.85, 8.0s)</code></div>
+          </div>
+          <span class="badge gold">${esc(selRace.name)} × ${esc(selEl.name)}</span>
+        </div>
+        <div class="grid-2" style="gap:10px;margin-bottom:12px">
+          <div>
+            <div class="sub-id" style="margin-bottom:5px">1. Chọn Chủng Tộc (8 Tộc):</div>
+            <div class="tab-pills">
+              ${races.map((r) => `<button class="tab-btn ${r.id === selRace.id ? "active" : ""}" data-race-pick="${esc(r.id)}" type="button">${esc(r.name)}</button>`).join("")}
+            </div>
+          </div>
+          <div>
+            <div class="sub-id" style="margin-bottom:5px">2. Chọn Nguyên Tố Thức Tỉnh (9 Nguyên Tố):</div>
+            <div class="tab-pills">
+              ${elements.map((e) => `<button class="tab-btn ${e.id === selEl.id ? "active" : ""}" data-element-pick="${esc(e.id)}" type="button">${esc(e.name)}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:12px">
+          <div class="card">
+            <div class="card-title-row">
+              ${itemSlot(selRace.icon, selRace.name, "md", true)}
+              <div>
+                <h3 style="color:${esc(selRace.color)}">${esc(selRace.name)} (${esc(selRace.en)})</h3>
+                <div class="sub-id">${esc(selRace.identity)}</div>
+              </div>
+            </div>
+            <p style="margin:4px 0;font-size:0.83rem"><strong>• Nội tại:</strong> ${esc(selRace.passive)}</p>
+            <p style="margin:4px 0;font-size:0.83rem"><strong>• Tiện ích:</strong> ${esc(selRace.utility)}</p>
+            <div class="sub-id" style="color:#f87171">⚠ ${esc(selRace.restriction)}</div>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              ${itemSlot(selEl.icon, selEl.name, "md", true)}
+              <div>
+                <h3 style="color:${esc(selEl.color)}">[${esc(selEl.name)}] ${esc(selEl.skill)}</h3>
+                <div class="sub-id">Hồi chiêu thực tế: <strong style="color:var(--gold-bright)">${finalCd}s</strong>${selRace.id === "HUMAN" ? ` (giảm từ ${selEl.baseCd}s)` : ""}</div>
+              </div>
+            </div>
+            <p style="margin:4px 0;font-size:0.83rem">${esc(selEl.desc)}</p>
+            <div class="sub-id" style="color:var(--gold-bright)">🛡 Boss/PvP Safeguard: ${esc(selEl.safeguard)}</div>
+          </div>
+        </div>
+      </section>` : ""}
+
+      <h2 class="wiki-h2">🧬 Danh Sách 8 Chủng Tộc (Đã Tách Trùng Lặp)</h2>
+      <div class="grid-2" style="margin-bottom:16px">
+        ${races
+          .map(
+            (r) => `
+          <div class="card">
+            <div class="card-title-row">
+              ${itemSlot(r.icon, r.name, "md", true)}
+              <div>
+                <h3 style="color:${esc(r.color)}">${esc(r.name)} (${esc(r.en)})</h3>
+                <div class="sub-id">${esc(r.identity)}</div>
+              </div>
+            </div>
+            <p style="margin:4px 0;font-size:0.83rem"><strong>• Nội tại:</strong> ${esc(r.passive)}</p>
+            <p style="margin:4px 0;font-size:0.83rem"><strong>• Tiện ích:</strong> ${esc(r.utility)}</p>
+            <div class="sub-id" style="color:#f87171">⚠ ${esc(r.restriction)}</div>
+          </div>`
+          )
+          .join("")}
+      </div>
+
+      <h2 class="wiki-h2">⚡ Danh Sách 9 Nguyên Tố (1 Kỹ Năng Chủ Động / Nguyên Tố)</h2>
+      <div class="grid-3">
+        ${elements
+          .map(
+            (e) => `
+          <div class="card">
+            <div class="card-title-row">
+              ${itemSlot(e.icon, e.name, "md", true)}
+              <div>
+                <h3 style="color:${esc(e.color)}">${esc(e.name)} · ${esc(e.skill)}</h3>
+                <div class="badge-row">
+                  <span class="badge gold">CD gốc: ${e.baseCd}s</span>
+                  <span class="badge">Nhân Tộc: ${Math.max(8, +(e.baseCd * 0.85).toFixed(1))}s</span>
+                </div>
+              </div>
+            </div>
+            <p style="margin:6px 0;font-size:0.82rem;color:var(--text-muted)">${esc(e.desc)}</p>
+            <div class="sub-id" style="color:var(--gold-bright)">🛡 ${esc(e.safeguard)}</div>
+          </div>`
+          )
+          .join("")}
+      </div>
+
+      ${renderNavboxAndFooter()}`;
+  }
+
   // ==================== PAGE 3: 20 BOSSES (INDIVIDUAL 3D RENDERS + SCALING CALCULATOR) ====================
   function scaleBossStats(boss, players) {
     const n = Math.max(1, Math.min(10, players));
-    const kHp = boss.tierKey === "WORLD_BOSS" ? 0.6 : boss.tierKey === "MINI_BOSS" ? 0.3 : 0.45;
-    const kDmg = boss.tierKey === "MINI_BOSS" ? 0.06 : 0.08;
+    // Rework V1 diminishing-return curve: HP_final = HP_base * (1 + a * (N - 1)^b)
+    const params =
+      boss.tierKey === "WORLD_BOSS"
+        ? { a: 0.65, b: 0.75, kDmg: 0.08 }
+        : boss.tierKey === "RAID_BOSS"
+        ? { a: 0.55, b: 0.72, kDmg: 0.08 }
+        : boss.tierKey === "DUNGEON_BOSS"
+        ? { a: 0.50, b: 0.72, kDmg: 0.08 }
+        : { a: 0.35, b: 0.70, kDmg: 0.06 };
     const extraDmg = Math.min(n - 1, 6);
-    const hp = Math.round(boss.hp * (1 + kHp * (n - 1)));
-    const dmg = +(boss.dmg * (1 + kDmg * extraDmg)).toFixed(1);
-    const dmgMult = Math.round((1 + kDmg * extraDmg) * 100);
+    const hp = n <= 1 ? Math.round(boss.hp) : Math.round(boss.hp * (1 + params.a * Math.pow(n - 1, params.b)));
+    const dmg = +(boss.dmg * (1 + params.kDmg * extraDmg)).toFixed(1);
+    const dmgMult = Math.round((1 + params.kDmg * extraDmg) * 100);
     const minShare = Math.round(hp * 0.1);
     return { hp, dmg, dmgMult, minShare };
   }
@@ -584,8 +741,8 @@
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
           <img src="${esc(calcBoss.icon)}" width="56" height="56" alt="${esc(calcBoss.title)}" style="object-fit:contain;background:var(--surface-slot);border:1px solid var(--border-gold);border-radius:4px;padding:3px" />
           <div style="flex:1;min-width:200px">
-            <h3 style="margin:0;color:var(--gold-bright)">⚖️ Máy Tính Party Scaling (1 → 10 Người Trong 48 Block)</h3>
-            <div class="sub-id">Tự động bảo toàn % máu hiện tại khi có thêm người vào trận · Trần sát thương tối đa +48%</div>
+            <h3 style="margin:0;color:var(--gold-bright)">⚖️ Máy Tính Party Scaling V1 (Đường Cong Giảm Dần · 1 → 10 Người)</h3>
+            <div class="sub-id">Công thức <code>HP = Base × (1 + a×(N-1)^b)</code> · Bảo toàn % máu · Trần DMG +48% · Đóng góp tính cả Sát thương + Hồi máu thực + Chống chịu Tank</div>
           </div>
           <select id="calcBossSelect" class="filter-select">
             ${DATA.bosses.map((b) => `<option value="${esc(b.id)}" ${b.id === calcBoss.id ? "selected" : ""}>#${b.index} ${esc(b.title)} (${fmt(b.hp)} HP)</option>`).join("")}
@@ -1468,6 +1625,20 @@
     }
 
     const groups = [];
+    const raceHits = (DATA.races || []).filter((r) => r.name.toLowerCase().includes(q) || r.en.toLowerCase().includes(q) || r.passive.toLowerCase().includes(q) || r.utility.toLowerCase().includes(q));
+    if (raceHits.length) {
+      groups.push({
+        label: "🧬 Chủng Tộc (Tộc Hệ V0.2)",
+        items: raceHits.slice(0, 4).map((r) => ({ icon: r.icon, px: true, title: `${r.name} (${r.en})`, sub: r.passive, action: `data-nav="races"` })),
+      });
+    }
+    const elHits = (DATA.elements || []).filter((e) => e.name.toLowerCase().includes(q) || e.en.toLowerCase().includes(q) || e.skill.toLowerCase().includes(q) || e.desc.toLowerCase().includes(q));
+    if (elHits.length) {
+      groups.push({
+        label: "⚡ Nguyên Tố (Kỹ Năng Chủ Động)",
+        items: elHits.slice(0, 4).map((e) => ({ icon: e.icon, px: true, title: `${e.name} — ${e.skill} (${e.baseCd}s)`, sub: e.desc, action: `data-nav="races"` })),
+      });
+    }
     const bossHits = DATA.bosses.filter((b) => b.title.toLowerCase().includes(q) || b.mmId.toLowerCase().includes(q) || b.spawnNote.toLowerCase().includes(q)).slice(0, 5);
     if (bossHits.length) {
       groups.push({
@@ -1533,6 +1704,7 @@
   function renderMain() {
     switch (state.section) {
       case "guide": appEl.innerHTML = renderGuide(); break;
+      case "races": appEl.innerHTML = renderRaces(); break;
       case "bosses": appEl.innerHTML = renderBosses(); break;
       case "weapons": appEl.innerHTML = renderWeapons(); break;
       case "tierlist": appEl.innerHTML = renderTierList(); break;
@@ -1695,6 +1867,10 @@
     }
     const bTier = e.target.closest("[data-boss-tier]");
     if (bTier) { state.bossTier = bTier.getAttribute("data-boss-tier"); renderMain(); return; }
+    const rPick = e.target.closest("[data-race-pick]");
+    if (rPick) { state.selectedRaceId = rPick.getAttribute("data-race-pick"); renderMain(); return; }
+    const ePick = e.target.closest("[data-element-pick]");
+    if (ePick) { state.selectedElementId = ePick.getAttribute("data-element-pick"); renderMain(); return; }
     const wTier = e.target.closest("[data-weapon-tier]");
     if (wTier) { state.weaponTier = wTier.getAttribute("data-weapon-tier"); renderMain(); return; }
     const wCat = e.target.closest("[data-weapon-cat]");

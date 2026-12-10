@@ -2,7 +2,7 @@
 window.TM_WIKI_DATA = {
   "meta": {
     "name": "Trip Monogatari",
-    "version": "1.2.0 • Paper 26.3",
+    "version": "1.3.0 • Paper 26.3 (V2.1 + Tộc Hệ V0.2)",
     "repoUrl": "https://github.com/Locgg1712/Trip-Monogatari",
     "counts": {
       "bosses": 20,
@@ -15,9 +15,233 @@ window.TM_WIKI_DATA = {
       "quests": 246,
       "datapacks": 26,
       "solFoods": 52,
-      "recipes": 15
+      "recipes": 15,
+      "races": 8,
+      "elements": 9,
+      "raceCombos": 72
     }
   },
+  "races": [
+    {
+      "id": "ELF",
+      "name": "Tiên Tộc",
+      "en": "Elf",
+      "color": "#4ade80",
+      "icon": "assets/mc/ender_pearl.png",
+      "identity": "Cơ động & vượt địa hình hoang dã",
+      "passive": "Giảm 20% sát thương rơi ngã (không cộng dồn vượt chuẩn mạnh nhất).",
+      "utility": "+0.5 block bước chân (vượt bậc thềm mượt; thay thế tốc độ bơi để tránh trùng Hải Tộc).",
+      "restriction": "Không cộng dồn thêm giảm rơi khi đã có Feather Falling cao hơn."
+    },
+    {
+      "id": "DWARF",
+      "name": "Người Lùn",
+      "en": "Dwarf",
+      "color": "#94a3b8",
+      "icon": "assets/mc/iron_ingot.png",
+      "identity": "Khai thác mỏ & chống chịu địa hình nổ",
+      "passive": "Giảm 15% sát thương nổ (TNT, Creeper, Blast).",
+      "utility": "+10% tốc độ đào block (BLOCK_BREAK_SPEED).",
+      "restriction": "Không bỏ qua quy tắc bảo vệ công trình / vùng server."
+    },
+    {
+      "id": "HUMAN",
+      "name": "Nhân Tộc",
+      "en": "Human",
+      "color": "#facc15",
+      "icon": "assets/mc/emerald.png",
+      "identity": "Thích nghi linh hoạt & dùng kỹ năng đều hơn",
+      "passive": "Giảm 15% hồi chiêu Kỹ Năng Nguyên Tố (sàn tối thiểu 8.0s).",
+      "utility": "+15% EXP từ Thành Tựu / Nhiệm Vụ Trip Monogatari.",
+      "restriction": "Không tăng sát thương trực tiếp; thưởng EXP chỉ tính nguồn Trip quest."
+    },
+    {
+      "id": "DEMON",
+      "name": "Ác Quỷ",
+      "en": "Demon",
+      "color": "#ef4444",
+      "icon": "assets/mc/blaze_powder.png",
+      "identity": "Sinh tồn bền bỉ trước hiệu ứng thiêu đốt Nether",
+      "passive": "Giảm 25% thời gian Bị Đốt Cháy (Burning).",
+      "utility": "Kháng suy nhược do kiệt sức nhiệt Nether (48°C).",
+      "restriction": "Không miễn nhiễm hoàn toàn Lửa hay Dung Nham."
+    },
+    {
+      "id": "CELESTIAL",
+      "name": "Thiên Tộc",
+      "en": "Celestial",
+      "color": "#fde047",
+      "icon": "assets/mc/glowstone_dust.png",
+      "identity": "Kháng nguyền rủa & hiệu ứng suy thoái",
+      "passive": "Giảm 15% thời lượng hiệu ứng Khô Héo (Wither).",
+      "utility": "Giảm 20% thời lượng Nguyền Rủa (Darkness, Blindness, Poison; đã tách khỏi giảm rơi của Tiên Tộc).",
+      "restriction": "Không miễn nhiễm sát thương Boss hoặc hiệu ứng tức thời."
+    },
+    {
+      "id": "MERFOLK",
+      "name": "Hải Tộc",
+      "en": "Merfolk",
+      "color": "#38bdf8",
+      "icon": "assets/icons/eyes/guardian_eye.png",
+      "identity": "Thám hiểm đại dương & tàn tích đáy biển",
+      "passive": "+20% tốc độ bơi dưới nước (WATER_MOVEMENT_EFFICIENCY).",
+      "utility": "+15% thời lượng thở dưới nước (345 ticks thay vì 300).",
+      "restriction": "Không cộng dồn vô hạn với trang bị bơi theo quy tắc mạnh nhất."
+    },
+    {
+      "id": "DRAGONKIN",
+      "name": "Long Duệ",
+      "en": "Dragonkin",
+      "color": "#f97316",
+      "icon": "assets/mc/magma_cream.png",
+      "identity": "Kháng nhiệt Lửa & Dung Nham tách biệt nguồn",
+      "passive": "Giảm 15% sát thương Lửa (Fire / Fire Tick / Hot Floor).",
+      "utility": "Giảm 10% sát thương Dung Nham (Lava).",
+      "restriction": "Lửa và Dung Nham tính riêng nguồn; không miễn nhiễm hoàn toàn."
+    },
+    {
+      "id": "BEASTKIN",
+      "name": "Thú Nhân",
+      "en": "Beastkin",
+      "color": "#e879f9",
+      "icon": "assets/mc/amethyst_shard.png",
+      "identity": "Bản năng săn mồi mở màn & cơ động không giáp",
+      "passive": "+12% sát thương mở màn lên quái thường đang trên 80% HP.",
+      "utility": "+10% tốc độ di chuyển khi cả 4 ô giáp Vanilla đều trống (phụ kiện /trip curios vẫn đeo bình thường).",
+      "restriction": "Cấm áp dụng +12% sát thương lên Boss, Mini-Boss hoặc PvP."
+    }
+  ],
+  "elements": [
+    {
+      "id": "FIRE",
+      "name": "Hỏa",
+      "en": "Fire",
+      "skill": "Flame Burst",
+      "baseCd": 14.0,
+      "color": "#ef4444",
+      "icon": "assets/mc/fire_charge.png",
+      "desc": "Bùng nổ vòng lửa cự ly gần (3.5b), gây sát thương diện hẹp & đốt nhẹ quái thường. Sát thương Boss tính hệ số 0.75×, không ngắt chiêu Boss.",
+      "safeguard": "Không ngắt động tác lớn của Boss; PvP giảm 50% sát thương."
+    },
+    {
+      "id": "WATER",
+      "name": "Thủy",
+      "en": "Water",
+      "skill": "Water Pulse",
+      "baseCd": 16.0,
+      "color": "#38bdf8",
+      "icon": "assets/mc/prismarine_crystals.png",
+      "desc": "Phóng sóng nước hình nón 6.5b về phía trước, đẩy lùi và làm chậm quái thường.",
+      "safeguard": "Boss miễn đẩy lùi & không bị khóa di chuyển."
+    },
+    {
+      "id": "WIND",
+      "name": "Phong",
+      "en": "Wind",
+      "skill": "Gale Dash",
+      "baseCd": 18.0,
+      "color": "#f8fafc",
+      "icon": "assets/mc/string.png",
+      "desc": "Lướt gió tối đa 5.5b theo hướng nhìn để né đòn hoặc đổi vị trí, lướt nhẹ qua quái thường.",
+      "safeguard": "Raycast chặn tường — không xuyên tường hoặc rào đấu trường Boss."
+    },
+    {
+      "id": "EARTH",
+      "name": "Thổ",
+      "en": "Earth",
+      "skill": "Stone Guard",
+      "baseCd": 22.0,
+      "color": "#f59e0b",
+      "icon": "assets/mc/obsidian.png",
+      "desc": "Dựng khiên đá tạm thời trong 6 giây, hấp thụ tối đa 8.0 sát thương nhận vào.",
+      "safeguard": "Có hạn mức hấp thụ & thời hạn rõ; không cộng dồn vô hạn hay tạo bất tử."
+    },
+    {
+      "id": "LIGHTNING",
+      "name": "Lôi",
+      "en": "Lightning",
+      "skill": "Thunder Strike",
+      "baseCd": 14.0,
+      "color": "#fde047",
+      "icon": "assets/mc/glowstone_dust.png",
+      "desc": "Giáng tia sét đơn mục tiêu trong tầm nhìn (14b), khựng nhẹ quái thường 0.6s. Không mất CD nếu hụt mục tiêu.",
+      "safeguard": "Không làm choáng Boss; dừng ngay khi chạm tường."
+    },
+    {
+      "id": "ICE",
+      "name": "Băng",
+      "en": "Ice",
+      "skill": "Frost Lance",
+      "baseCd": 15.0,
+      "color": "#60a5fa",
+      "icon": "assets/mc/blue_ice.png",
+      "desc": "Bắn thương băng thẳng 16b, gây sát thương đơn mục tiêu & làm chậm quái thường 3s.",
+      "safeguard": "Boss kháng làm chậm (chỉ 25% thời lượng) & không đóng băng cứng."
+    },
+    {
+      "id": "LIGHT",
+      "name": "Quang",
+      "en": "Light",
+      "skill": "Holy Ray",
+      "baseCd": 12.0,
+      "color": "#fef08a",
+      "icon": "assets/mc/gold_ingot.png",
+      "desc": "Chiếu tia quang năng thẳng 14b xuyên quái trong tầm nhìn (+20% lên Undead thường).",
+      "safeguard": "Không hồi máu diện rộng; dừng khi gặp khối đặc."
+    },
+    {
+      "id": "SHADOW",
+      "name": "Ảnh",
+      "en": "Shadow",
+      "skill": "Shadow Step",
+      "baseCd": 20.0,
+      "color": "#a855f7",
+      "icon": "assets/mc/ender_pearl.png",
+      "desc": "Dịch chuyển tức thời cự ly ngắn 7b theo hướng nhìn để thoát hiểm hoặc chọn góc đánh.",
+      "safeguard": "Raycast kiểm tra chân/đầu — cấm xuyên tường, cửa khóa hay rào Boss."
+    },
+    {
+      "id": "VOID",
+      "name": "Hư Không",
+      "en": "Void",
+      "skill": "Rift Pull",
+      "baseCd": 20.0,
+      "color": "#c084fc",
+      "icon": "assets/icons/eyes/end_eye.png",
+      "desc": "Tạo khe nứt Hư Không gom quái thường trong bán kính 5b về tâm để dọn quái thuận tiện.",
+      "safeguard": "Boss, Mini-Boss, PvP & thực thể miễn dịch hoàn toàn không bị kéo."
+    }
+  ],
+  "gameplayBranches": [
+    {
+      "id": "combat",
+      "title": "1. Combat — Chiến Đấu & Chinh Phục",
+      "color": "#ef4444",
+      "summary": "20 Boss 3D (3 Phase + Telegraph), 24 Phần Thưởng Boss V2, Curios, Tộc Hệ & Stellarity The End.",
+      "rule": "Không ép hoàn thành 200+ món ăn hay 28 loài cá mới được đánh Boss!"
+    },
+    {
+      "id": "lifestyle",
+      "title": "2. Lifestyle — Sinh Hoạt & Ẩm Thực",
+      "color": "#4ade80",
+      "summary": "Crop & Kettle v1.4 nguyên bản (200+ món), 40 món SOL: Carrot tùy chọn & 28 Loài Cá 3 Chiều thư giãn.",
+      "rule": "Giữ nguyên Crop & Kettle — không thêm cấp đầu bếp hay ép săn Boss."
+    },
+    {
+      "id": "exploration",
+      "title": "3. Exploration — Khám Phá Thế Giới",
+      "color": "#38bdf8",
+      "summary": "Terralith, Incendium, Nullscape × Stellarity (28 Biome), 100+ Dungeon, 16 Mắt Ender 3D & Khảo Cổ.",
+      "rule": "Tự do khám phá theo nhịp riêng — không biến mọi địa danh thành checklist ép buộc."
+    },
+    {
+      "id": "collection",
+      "title": "4. Collection — Sưu Tầm & Thành Tựu",
+      "color": "#facc15",
+      "summary": "Cá 3 chiều, món ăn, 19 đĩa nhạc, Pottery Sherds, Armor Trims, Cổ Vật & 4 Tab Thành Tựu (Phím L).",
+      "rule": "Hoàn toàn tùy chọn — tập trung danh hiệu, kỷ niệm & vật phẩm trưng bày."
+    }
+  ],
   "tierList": [
     {
       "id": "lux_sunbreak_greatsword",
@@ -8111,7 +8335,17 @@ window.TM_WIKI_DATA = {
     {
       "cmd": "/trigger tm_dialog",
       "role": "Người chơi",
-      "desc": "Mở Sổ Tay & Bảng Điều Khiển RPG 26.3 (4 Tab Thành Tựu 89 Mốc, 16 Mắt Ender, Triệu Hồi World Boss, Bàn Tế Rèn 3D)"
+      "desc": "Mở Sổ Tay 4 Nhánh V2.1 & Bảng Điều Khiển RPG 26.3 (4 Tab Thành Tựu, 16 Mắt Ender, World Boss, Bàn Tế Rèn 3D)"
+    },
+    {
+      "cmd": "/trip character (hoặc /trip race)",
+      "role": "Người chơi",
+      "desc": "Mở Hồ Sơ Nhân Vật — chọn 1/8 Tộc & Thức Tỉnh ngẫu nhiên 1/9 Nguyên Tố (lưu SQLite theo UUID)"
+    },
+    {
+      "cmd": "/trip skill (hoặc Shift + F)",
+      "role": "Người chơi",
+      "desc": "Thi triển Kỹ Năng Nguyên Tố duy nhất (hồi chiêu lưu bền vững qua relog/restart, tuân thủ giới hạn Boss & PvP)"
     },
     {
       "cmd": "Phím L (Advancements)",
@@ -8119,7 +8353,7 @@ window.TM_WIKI_DATA = {
       "desc": "Mở cây 4 Tab Thành Tựu Trip Monogatari (89 Mốc / 10 Chương) cùng Thành Tựu Stellarity, Incendium & Dungeons & Taverns"
     },
     {
-      "cmd": "/trip curios (hoặc /curios)",
+      "cmd": "/trip curios (hoặc /trip)",
       "role": "Người chơi",
       "desc": "Mở giao diện 6 Ô Cổ Vật & Phụ Kiện (Head, Necklace, Ring, Belt, Hands, Boots) lưu SQLite chống dupe"
     },
@@ -8132,6 +8366,11 @@ window.TM_WIKI_DATA = {
       "cmd": "/graves (hoặc /trip grave)",
       "role": "Người chơi",
       "desc": "Mở GUI Bia Mộ 3D GravesX (Hologram, bảo vệ chủ mộ & La bàn chỉ đường; chuột phải trực tiếp vào mộ nhận 100% đồ & 75% EXP, tồn tại 120 phút)"
+    },
+    {
+      "cmd": "/trip admin <race|element> <player> <VAL>",
+      "role": "Admin",
+      "desc": "Ghi đè Tộc hoặc Nguyên Tố cho người chơi (có ghi audit log SQLite)"
     },
     {
       "cmd": "/mm mobs spawn TRIP_BOSS_<ID>",

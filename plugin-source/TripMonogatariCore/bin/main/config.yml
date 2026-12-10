@@ -1,7 +1,7 @@
 # ==============================================================================
 # TripMonogatariCore — Paper 26.3 RPG Companion Plugin Configuration
 # ==============================================================================
-schema-version: 1
+schema-version: 2
 
 guards:
   # Block right-clicking vanilla Eye of Ender onto End Portal Frames (enforces 16 3D Eyes!)
@@ -13,11 +13,34 @@ boss-system:
   enabled: true
   combat-radius: 48.0
   max-scaling-players: 10
-  hp-scale-dungeon: 0.45
-  hp-scale-world: 0.60
-  damage-scale-per-player: 0.08
+  # Diminishing-return curve (Rework V1): HP_final = HP_base * (1 + a * (min(N, maxPlayers) - 1)^b)
+  scaling:
+    mini-boss:
+      a: 0.35
+      b: 0.70
+      dmg-per-extra: 0.06
+    dungeon-boss:
+      a: 0.50
+      b: 0.72
+      dmg-per-extra: 0.08
+    raid-boss:
+      a: 0.55
+      b: 0.72
+      dmg-per-extra: 0.08
+    world-boss:
+      a: 0.65
+      b: 0.75
+      dmg-per-extra: 0.08
   damage-scale-max-extra-players: 6
-  min-contribution-percent: 0.10
+  contribution:
+    damage-weight: 1.0
+    heal-weight: 0.65
+    heal-max-share-of-base: 0.35
+    mitigation-weight: 0.55
+    mitigation-max-share-of-base: 0.30
+    self-damage-heal-lockout-ms: 4000
+    min-contribution-percent: 0.10
+    min-effective-score: 25.0
   broadcast-leaderboard: true
 
 curios:
@@ -30,6 +53,56 @@ curios:
     movement-speed-mult: 0.20
     luck: 4.0
     entity-interaction-range: 0.5
+
+race-element:
+  enabled: true
+  enable-sneak-swap-cast: true
+  activation-rate-limit-ms: 300
+  human-cooldown-multiplier: 0.85
+  min-cooldown-ms: 8000
+  human-quest-exp-bonus: 0.15
+  beastkin-opening-damage-bonus: 0.12
+  beastkin-opening-hp-threshold: 0.80
+  pvp-damage-multiplier: 0.50
+  pvp-cc-multiplier: 0.50
+  boss-damage-multiplier: 0.75
+  allow-pvp-skills: true
+  skills:
+    fire:
+      damage: 7.0
+      radius: 3.5
+      burn-ticks: 60
+    water:
+      damage: 5.5
+      range: 6.5
+      cone-half-angle-deg: 55.0
+      knockback: 0.65
+      slow-ticks: 50
+    wind:
+      dash-distance: 5.5
+      pass-damage: 2.5
+    earth:
+      duration-ms: 6000
+      max-absorb: 8.0
+    lightning:
+      damage: 8.5
+      range: 14.0
+      micro-slow-ticks: 12
+    ice:
+      damage: 7.5
+      range: 16.0
+      slow-ticks: 60
+      freeze-ticks: 60
+    light:
+      damage: 7.0
+      range: 14.0
+      undead-bonus: 0.20
+    shadow:
+      blink-distance: 7.0
+    void:
+      damage: 3.5
+      cast-range: 10.0
+      pull-radius: 5.0
 
 survival:
   waystones:

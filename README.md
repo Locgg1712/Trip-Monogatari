@@ -58,7 +58,8 @@
 | **👁️ 16 Mắt Ender 3D × Cổng Stellarity** | Chuẩn 1:1 **End Remastered** (2D GUI, Khối Đá Mắt 3D lắp khung, Khối Cầu Mắt 3D bay xoay). Lắp bất kỳ **12/16 Mắt khác nhau** kích hoạt hoạt ảnh mở cổng 170-tick của `Stellarity` với đúng 12 Mắt 3D bạn lắp! |
 | **🎣 Ẩm Thực SOL (+10 Tim) & 28 Loài Cá 3 Chiều** | `Crop & Kettle v1.4` + **40 món `SOL: Carrot`** (+10 Tim vĩnh viễn) + **28 Loài Cá & 5 Cần Câu** tách biệt 3 chiều: Overworld (`Aquaculture 2`, 10 cá), Nether Lava (**vệt bọt lửa bơi vào phao + nổ sóng dung nham 360° chuẩn Stellarity**, 6 cá lửa), The End Void Fishing (`Stellarity 6.0.1`, 12 cá hư không + `Fisher of Voids`). |
 | **🏆 4 Tab Thành Tựu Chuẩn MC 26.3 (`Phím L`)** | **4 Tab riêng (92 mốc thuộc 10 Chương):** *Hành Trình & Phiêu Lưu*, *Săn 20 Boss 3D*, *Thần Binh & Cổ Vật*, *16 Mắt Ender 3D* — cùng hơn **158 thành tựu** từ `Stellarity`, `Incendium`, `Dungeons & Taverns`! |
-| **⚙️ Java Plugin `TripMonogatariCore` & `GravesX`** | Dynamic Boss Scaling (`N = 1..10`) + BXH DPS Top 3 & Instanced Loot, GUI 6 Ô Phụ Kiện `/trip curios` (SQLite chống dupe), Waystones, ủy quyền **Bia Mộ 3D `GravesX`** (`/graves` hoặc `/trip grave`, giữ 100% đồ + 75% EXP trong 120 phút), Nhiệt Độ & Khát Nước, chặn lắp mắt Ender thường. |
+| **⚙️ Java Plugin `TripMonogatariCore` & `GravesX`** | **Diminishing-Return Boss Scaling V1** (`HP = Base × (1 + a×(N-1)^b)`, high-water mark) + **Đóng góp đa vai trò chống abuse** (DMG + Hồi máu thực + Chống chịu Tank, anti-overheal), **8 Tộc × 9 Nguyên Tố (72 kết hợp — V0.2)** lưu SQLite (`/trip character`, `/trip skill`), GUI 6 Ô Phụ Kiện `/trip curios` (V2 caps), Waystones, ủy quyền **Bia Mộ 3D `GravesX`**, Nhiệt Độ & Khát Nước, chặn lắp mắt Ender thường. |
+| **🧭 4 Nhánh Gameplay V2.1** | `Combat · Lifestyle · Exploration · Collection` hoạt động song song, **KHÔNG khóa chéo lẫn nhau** — giữ nguyên `Crop & Kettle v1.4`, `SOL 40 món` & `28 Loài Cá` tùy chọn (`IMPLEMENTED`, chờ playtest cân bằng số liệu trên Paper 26.3). |
 
 ---
 
@@ -113,7 +114,9 @@ Xem chi tiết cài đặt máy chủ tại **[INSTALL_PAPER_26_3.md](INSTALL_PA
 | **Phím `L` (Advancements)** | Mở **4 Tab Thành Tựu Trip Monogatari (92 mốc / 10 Chương)** cùng Thành Tựu Stellarity / Incendium / Dungeons & Taverns |
 | **📖 `Biên Niên Sử 20 Boss`** | Tự tặng khi vào server lần đầu *(chế lại: `1 Sách + 1 La Bàn`)* — gợi ý nhận diện 20 Boss & 6 Đền Triệu Hồi |
 | **Ném (`Q`) lên Bàn Tế** | Ném Di Vật lên **Bàn Tế Triệu Hồi tại Đền** để gọi Boss · Ném Sách / Vũ Khí + Trophy lên **Bàn Tế Rèn 3D** để lấy Cổ Thư & rèn (giữ 100% Phù Phép!) |
-| `/trip curios` *(hoặc `/curios`)* | Mở **GUI 6 Ô Phụ Kiện & Cổ Vật** (Head, Necklace, Ring, Belt, Hands, Boots — lưu SQLite chống dupe) |
+| `/trip curios` *(hoặc `/trip`)* | Mở **GUI 6 Ô Phụ Kiện & Cổ Vật** (Head, Necklace, Ring, Belt, Hands, Boots — lưu SQLite chống dupe) |
+| `/trip character` *(hoặc `/trip race`)* | Mở **Hồ Sơ Nhân Vật** — chọn **1/8 Chủng Tộc** & **Thức Tỉnh ngẫu nhiên 1/9 Nguyên Tố** *(lưu SQLite bền vững)* |
+| `/trip skill` *(hoặc `Shift + F`)* | Thi triển **1 Kỹ Năng Nguyên Tố duy nhất** *(hồi chiêu lưu qua relog, tuân thủ giới hạn Boss & PvP)* |
 | `/trip waystone [tên]` | Dịch chuyển nhanh giữa tối đa 16 **Waystone** *(Shift + Chuột phải Lodestone để lưu, hồi chiêu 45s)* |
 | `/graves` *(hoặc `/trip grave`)* | Mở GUI **Bia Mộ 3D `GravesX`** *(hỗ trợ Hologram, bảo vệ chủ mộ & La bàn chỉ đường; chuột phải vào mộ lấy 100% đồ & 75% EXP trong 120 phút)* |
 | `/trigger tm_dialog` | Sổ tay tra cứu nhanh 26.3 *(không bắt buộc dùng khi đánh Boss hay rèn đồ)* |

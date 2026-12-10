@@ -1,7 +1,7 @@
 {
   "type": "minecraft:multi_action",
   "title": {
-    "text": "Trip Monogatari — Sổ Tay & Cấu Hình",
+    "text": "Trip Monogatari — Sổ Tay & 4 Nhánh V2.1",
     "color": "gold",
     "bold": true
   },
@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Chào mừng tới Trip Monogatari (Paper 26.3)! Gõ /trip để mở 6 Ô Cổ Vật Curios, nhấn phím [L] để mở 4 Tab Thành Tựu (10 Chương ~89 mốc), hoặc chọn mục bên dưới:",
+        "text": "Chào mừng tới Trip Monogatari (Paper 26.3)! Chọn nhánh chơi bạn yêu thích (Combat · Lifestyle · Exploration · Collection):\n• /trip — Mở 6 Ô Cổ Vật Curios  |  /trip character — Chọn 1 trong 8 Tộc & Thức Tỉnh 1/9 Nguyên Tố\n• Shift + F (hoặc /trip skill) — Thi triển Kỹ Năng Nguyên Tố duy nhất  |  Phím [L] — 4 Tab Thành Tựu",
         "color": "gray"
       }
     }
@@ -18,12 +18,22 @@
   "actions": [
     {
       "label": {
-        "text": "📖 Sổ Tay 10 Chương Thành Tựu",
+        "text": "📖 4 Nhánh V2.1 & 10 Chương Thành Tựu",
         "color": "gold"
       },
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_dialog set 70"
+      }
+    },
+    {
+      "label": {
+        "text": "🧬 Hồ Sơ Tộc & Nguyên Tố (/trip character)",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:suggest_command",
+        "command": "/trip character"
       }
     },
     {
@@ -58,22 +68,12 @@
     },
     {
       "label": {
-        "text": "Ẩm Thực (SOL) & Câu Cá",
+        "text": "Ẩm Thực (SOL) & Câu Cá 3 Chiều",
         "color": "green"
       },
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_dialog set 60"
-      }
-    },
-    {
-      "label": {
-        "text": "Xem Trạng Thái & Rụng Lá Nhanh",
-        "color": "aqua"
-      },
-      "action": {
-        "type": "minecraft:run_command",
-        "command": "trigger tm_dialog set 20"
       }
     }
   ]

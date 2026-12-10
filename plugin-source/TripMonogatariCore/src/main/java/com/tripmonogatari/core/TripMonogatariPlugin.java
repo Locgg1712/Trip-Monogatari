@@ -1,6 +1,13 @@
 package com.tripmonogatari.core;
 
 import com.tripmonogatari.core.boss.BossCombatListener;
+import com.tripmonogatari.core.character.AwakeningManager;
+import com.tripmonogatari.core.character.CharacterGui;
+import com.tripmonogatari.core.character.CooldownManager;
+import com.tripmonogatari.core.character.ElementManager;
+import com.tripmonogatari.core.character.ElementSkillManager;
+import com.tripmonogatari.core.character.ProfileStorage;
+import com.tripmonogatari.core.character.RaceManager;
 import com.tripmonogatari.core.command.TripCommand;
 import com.tripmonogatari.core.curios.CuriosGuiManager;
 import com.tripmonogatari.core.curios.IroncladCounterListener;
@@ -18,8 +25,9 @@ import org.bukkit.plugin.java.JavaPlugin;
  * Handles systems beyond Vanilla Datapack / MythicMobs Free:
  *  - Vanilla End Portal Eye Guard (enforces 16 3D Ender Eyes)
  *  - Custom Item Vanilla Craft Guard
- *  - Dynamic Boss HP/DMG Scaling & Fair Instanced Loot Leaderboard
+ *  - Diminishing-Return Boss Scaling & Multi-Role Anti-Abuse Contribution Leaderboard
  *  - Anti-Dupe 6-Slot Curios Accessory GUI (SQLite)
+ *  - 8 Races x 9 Elements System V0.2 (1 active skill per Element, SQLite persistence, Character GUI)
  *  - Toggleable Waystones, Corpse Graves (fallback when GravesX absent) & Thirst/Temperature HUD
  */
 public final class TripMonogatariPlugin extends JavaPlugin {
@@ -28,6 +36,13 @@ public final class TripMonogatariPlugin extends JavaPlugin {
     private BossCombatListener bossCombat;
     private CuriosGuiManager curiosGui;
     private IroncladCounterListener ironcladCounter;
+    private ProfileStorage profileStorage;
+    private CooldownManager cooldownManager;
+    private RaceManager raceManager;
+    private ElementManager elementManager;
+    private AwakeningManager awakeningManager;
+    private ElementSkillManager elementSkillManager;
+    private CharacterGui characterGui;
     private WaystoneManager waystones;
     private CorpseGraveManager graves;
     private ThirstTempTask thirstTemp;
@@ -45,7 +60,7 @@ public final class TripMonogatariPlugin extends JavaPlugin {
         pm.registerEvents(new EndPortalGuardListener(this), this);
         pm.registerEvents(new CustomItemCraftGuard(this), this);
 
-        // 2. Boss Companion (Scaling + Leaderboard + Instanced Loot)
+        // 2. Boss Companion (Diminishing-Return Scaling + Multi-Role Contribution Leaderboard)
         this.bossCombat = new BossCombatListener(this);
         if (getConfig().getBoolean("boss-system.enabled", true)) {
             pm.registerEvents(bossCombat, this);
@@ -60,7 +75,21 @@ public final class TripMonogatariPlugin extends JavaPlugin {
             curiosGui.setOnCuriosChanged(ironcladCounter::handleCuriosChanged);
         }
 
-        // 4. Toggleable Survival Modules
+        // 4. Race & Element System V0.2 (8 Races x 9 Elements)
+        this.profileStorage = new ProfileStorage(this, database);
+        this.cooldownManager = new CooldownManager(this, profileStorage);
+        this.raceManager = new RaceManager(this, profileStorage, cooldownManager);
+        this.elementManager = new ElementManager(profileStorage);
+        this.awakeningManager = new AwakeningManager(this, profileStorage, elementManager);
+        this.elementSkillManager = new ElementSkillManager(this, profileStorage, cooldownManager, bossCombat);
+        this.characterGui = new CharacterGui(profileStorage, raceManager, awakeningManager, cooldownManager, elementSkillManager);
+        if (getConfig().getBoolean("race-element.enabled", true)) {
+            pm.registerEvents(raceManager, this);
+            pm.registerEvents(elementSkillManager, this);
+            pm.registerEvents(characterGui, this);
+        }
+
+        // 5. Toggleable Survival Modules
         this.waystones = new WaystoneManager(this, database);
         if (getConfig().getBoolean("survival.waystones.enabled", true)) {
             pm.registerEvents(waystones, this);
@@ -75,14 +104,20 @@ public final class TripMonogatariPlugin extends JavaPlugin {
         }
 
         this.thirstTemp = new ThirstTempTask(this);
+        if (getConfig().getBoolean("race-element.enabled", true)) {
+            this.thirstTemp.attachCharacterSystems(raceManager, profileStorage, cooldownManager);
+        }
         if (getConfig().getBoolean("survival.thirst-temp.enabled", true)) {
             long interval = Math.max(20L, getConfig().getLong("survival.thirst-temp.tick-interval", 40L));
             thirstTemp.runTaskTimer(this, interval, interval);
             pm.registerEvents(thirstTemp, this);
         }
 
-        // 5. Register unified /trip command via Paper Lifecycle / Brigadier or Bukkit alias
-        TripCommand.register(this, curiosGui, waystones, graves, bossCombat);
+        // 6. Register unified /trip command via Paper Lifecycle / Brigadier
+        TripCommand.register(
+            this, curiosGui, waystones, graves, bossCombat,
+            characterGui, raceManager, elementManager, awakeningManager, elementSkillManager, profileStorage
+        );
 
         getLogger().info("TripMonogatariCore v" + getPluginMeta().getVersion() + " enabled for Paper 26.3!");
     }
@@ -97,6 +132,9 @@ public final class TripMonogatariPlugin extends JavaPlugin {
         }
         if (curiosGui != null) {
             curiosGui.saveAllOnlineSync();
+        }
+        if (profileStorage != null) {
+            profileStorage.saveAllOnlineSync();
         }
         if (database != null) {
             database.shutdown();
