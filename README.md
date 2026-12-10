@@ -58,7 +58,7 @@
 | **👁️ 16 Mắt Ender 3D × Cổng Stellarity** | Chuẩn 1:1 **End Remastered** (2D GUI, Khối Đá Mắt 3D lắp khung, Khối Cầu Mắt 3D bay xoay). Lắp bất kỳ **12/16 Mắt khác nhau** kích hoạt hoạt ảnh mở cổng 170-tick của `Stellarity` với đúng 12 Mắt 3D bạn lắp! |
 | **🎣 Ẩm Thực SOL (+10 Tim) & 28 Loài Cá 3 Chiều** | `Crop & Kettle v1.4` + **40 món `SOL: Carrot`** (+10 Tim vĩnh viễn) + **28 Loài Cá & 5 Cần Câu** tách biệt 3 chiều: Overworld (`Aquaculture 2`, 10 cá), Nether Lava (**vệt bọt lửa bơi vào phao + nổ sóng dung nham 360° chuẩn Stellarity**, 6 cá lửa), The End Void Fishing (`Stellarity 6.0.1`, 12 cá hư không + `Fisher of Voids`). |
 | **🏆 4 Tab Thành Tựu Chuẩn MC 26.3 (`Phím L`)** | **4 Tab riêng (91 mốc thuộc 10 Chương):** *Hành Trình & Phiêu Lưu*, *Săn 20 Boss 3D*, *Thần Binh & Cổ Vật*, *16 Mắt Ender 3D* — cùng hơn **158 thành tựu** từ `Stellarity`, `Incendium`, `Dungeons & Taverns` (tổng **246 thành tựu toàn server** trên Wiki!). |
-| **⚙️ Java Plugin `TripMonogatariCore`** | Dynamic Boss Scaling (`N = 1..10`) + BXH DPS Top 3 & Instanced Loot, GUI 6 Ô Phụ Kiện `/trip curios` (SQLite chống dupe), Waystones, Bia Mộ Giữ Đồ (`/trip grave`), Nhiệt Độ & Khát Nước, chặn lắp mắt Ender thường. |
+| **⚙️ Java Plugin `TripMonogatariCore` & `GravesX`** | Dynamic Boss Scaling (`N = 1..10`) + BXH DPS Top 3 & Instanced Loot, GUI 6 Ô Phụ Kiện `/trip curios` (SQLite chống dupe), Waystones, ủy quyền **Bia Mộ 3D `GravesX`** (`/graves` hoặc `/trip grave`, giữ 100% đồ + 75% EXP trong 120 phút), Nhiệt Độ & Khát Nước, chặn lắp mắt Ender thường. |
 
 ---
 
@@ -114,7 +114,7 @@ Xem chi tiết cài đặt máy chủ tại **[INSTALL_PAPER_26_3.md](INSTALL_PA
 | **Ném (`Q`) lên Bàn Tế** | Ném Di Vật lên **Bàn Tế Triệu Hồi tại Đền** để gọi Boss · Ném Sách / Vũ Khí + Trophy lên **Bàn Tế Rèn 3D** để lấy Cổ Thư & rèn (giữ 100% Phù Phép!) |
 | `/trip curios` *(hoặc `/curios`)* | Mở **GUI 6 Ô Phụ Kiện & Cổ Vật** (Head, Necklace, Ring, Belt, Hands, Boots — lưu SQLite chống dupe) |
 | `/trip waystone [tên]` | Dịch chuyển nhanh giữa tối đa 16 **Waystone** *(Shift + Chuột phải Lodestone để lưu, hồi chiêu 45s)* |
-| `/trip grave` | Nhận lại 100% đồ & 75% EXP tại **Bia Mộ Giữ Đồ** gần nhất (tồn tại 120 phút) |
+| `/graves` *(hoặc `/trip grave`)* | Mở GUI **Bia Mộ 3D `GravesX`** *(hỗ trợ Hologram, bảo vệ chủ mộ & La bàn chỉ đường; chuột phải vào mộ lấy 100% đồ & 75% EXP trong 120 phút)* |
 | `/trigger tm_dialog` | Sổ tay tra cứu nhanh 26.3 *(không bắt buộc dùng khi đánh Boss hay rèn đồ)* |
 
 ---
@@ -122,5 +122,5 @@ Xem chi tiết cài đặt máy chủ tại **[INSTALL_PAPER_26_3.md](INSTALL_PA
 ## 🙏 Nguồn Cộng Đồng & Credits
 
 - **Thế giới, Công trình & Vật phẩm (Modrinth 26.3):** Stardust Labs (`Terralith`, `Incendium`, `Nullscape`), Kohara (`Stellarity 6.0.1`), NovaWostra (`Dungeons & Taverns` + 8 Overhauls), Biban_Auriu (`Towns & Towers`), Hoponopono (`Hopo` Mineshaft / Portals / Underwater Ruins), `Structory` & `Structory: Towers`, `Explorify`, Katter (`Katter's Structures v2.9`), `Tidal Towns`, Creature Comforts (`Crop & Kettle v1.4`), `Timber`.
-- **Model 3D & Engine:** Eftann (`Blades of Majestica`), toxicity188 (`BetterModel 3.8` MIT), Lumine (`MythicMobs 5.14`).
+- **Model 3D & Plugins Nền:** Eftann (`Blades of Majestica`), toxicity188 (`BetterModel 3.8` MIT), Lumine (`MythicMobs 5.14`), Ranull / Legoman99573 (`GravesX` Modrinth).
 - **Trang Wiki Live (Auto-deploy GitHub Pages):** https://locgg1712.github.io/Trip-Monogatari/

@@ -10,6 +10,7 @@ import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.Collection;
@@ -76,7 +77,16 @@ public final class TripCommand implements BasicCommand {
                 }
             }
             case "grave" -> {
-                if (sender instanceof Player p) graves.reclaimNearestGrave(p);
+                if (sender instanceof Player p) {
+                    var pm = Bukkit.getPluginManager();
+                    if (pm.isPluginEnabled("GravesX") || pm.isPluginEnabled("Graves")) {
+                        p.performCommand("graves");
+                    } else if (plugin.getConfig().getBoolean("survival.corpse-graves.enabled", false)) {
+                        graves.reclaimNearestGrave(p);
+                    } else {
+                        p.sendMessage(Component.text("✝ [Mộ Giữ Đồ] Hệ thống bia mộ do plugin GravesX quản lý (gõ /graves hoặc chuột phải vào bia mộ).", NamedTextColor.YELLOW));
+                    }
+                }
             }
             case "status" -> sender.sendMessage(
                 Component.text("[TripMonogatariCore 26.3] ", NamedTextColor.GOLD)

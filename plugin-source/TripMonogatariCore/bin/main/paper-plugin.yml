@@ -19,3 +19,11 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: true
+    GravesX:
+      load: BEFORE
+      required: false
+      join-classpath: false
+    Graves:
+      load: BEFORE
+      required: false
+      join-classpath: false

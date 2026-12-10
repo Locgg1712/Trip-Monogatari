@@ -73,6 +73,7 @@ SEARCH_DATAPACKS = [
 
 PLUGIN_SPECS = [
     {"slug": "bettermodel", "loader": "paper", "category": "boss_model_engine", "replaces": "3D .bbmodel renderer for MythicMobs"},
+    {"slug": "gravesx", "loader": "paper", "category": "death_graves", "replaces": "Corpse / Tombstone Mod (Bia Mộ Giữ Đồ 3D khi chết)"},
 ]
 
 
@@ -108,17 +109,23 @@ def download_file(url: str, dest: Path, expected_sha512: str | None = None) -> b
     return True
 
 
-def fetch_latest_version(slug: str, loader: str, game_version: str = GAME_VERSION) -> dict | None:
-    params = urllib.parse.urlencode(
-        {
-            "loaders": json.dumps([loader]),
-            "game_versions": json.dumps([game_version]),
-        }
-    )
+def fetch_latest_version(slug: str, loader: str, game_version: str | None = GAME_VERSION) -> dict | None:
+    query: dict[str, str] = {"loaders": json.dumps([loader])}
+    if game_version:
+        query["game_versions"] = json.dumps([game_version])
+    params = urllib.parse.urlencode(query)
     url = f"https://api.modrinth.com/v2/project/{slug}/version?{params}"
     versions = api_get(url)
     if not versions:
         return None
+    if not game_version:
+        # Prefer versions targeting 26.x or 1.21.11 first, then release > beta > alpha
+        for target_prefix in ("26.", "1.21.11"):
+            for vtype in ("release", "beta", "alpha"):
+                for v in versions:
+                    gvs = v.get("game_versions") or []
+                    if v.get("version_type") == vtype and any(g.startswith(target_prefix) for g in gvs):
+                        return v
     # Prefer release over beta/alpha
     for vtype in ("release", "beta", "alpha"):
         for v in versions:
@@ -255,15 +262,18 @@ def main() -> int:
 
     # 4. Also check if Crop & Kettle has a separate companion resourcepack project or link
     # (already checked all attached files in ver['files'], plus check dependencies)
-    print("\n=== Downloading Paper 26.3 Plugins (BetterModel) ===")
+    print("\n=== Downloading Paper 26.3 Plugins (BetterModel, GravesX) ===")
     for spec in PLUGIN_SPECS:
         slug = spec["slug"]
         print(f"-> {slug} ({spec['loader']})")
         try:
             ver = fetch_latest_version(slug, spec["loader"], GAME_VERSION)
             if not ver:
-                print(f"  [WARN]   No 26.3 {spec['loader']} version for {slug}")
-                manifest["failures"].append({"slug": slug, "reason": "no 26.3 plugin version"})
+                print(f"  [INFO]   No exact {GAME_VERSION} filter match for {slug}; falling back to latest {spec['loader']} release...")
+                ver = fetch_latest_version(slug, spec["loader"], None)
+            if not ver:
+                print(f"  [WARN]   No {spec['loader']} version found for {slug}")
+                manifest["failures"].append({"slug": slug, "reason": "no plugin version"})
                 continue
             files = [f for f in (ver.get("files") or []) if f["filename"].lower().endswith(".jar")]
             primary = next((f for f in files if f.get("primary")), files[0] if files else None)

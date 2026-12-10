@@ -913,7 +913,7 @@ def main() -> int:
             {"cmd": "Phím L (Advancements)", "role": "Người chơi", "desc": "Mở cây 4 Tab Thành Tựu Trip Monogatari (89 Mốc / 10 Chương) cùng Thành Tựu Stellarity, Incendium & Dungeons & Taverns"},
             {"cmd": "/trip curios (hoặc /curios)", "role": "Người chơi", "desc": "Mở giao diện 6 Ô Cổ Vật & Phụ Kiện (Head, Necklace, Ring, Belt, Hands, Boots) lưu SQLite chống dupe"},
             {"cmd": "/trip waystone [tên]", "role": "Người chơi", "desc": "Dịch chuyển nhanh giữa tối đa 16 Waystone (Shift + Chuột phải Lodestone để lưu, CD 45s)"},
-            {"cmd": "/trip grave", "role": "Người chơi", "desc": "Nhận lại 100% đồ & 75% EXP tại Bia Mộ Giữ Đồ gần nhất (tồn tại 120 phút, bán kính 6 block)"},
+            {"cmd": "/graves (hoặc /trip grave)", "role": "Người chơi", "desc": "Mở GUI Bia Mộ 3D GravesX (Hologram, bảo vệ chủ mộ & La bàn chỉ đường; chuột phải trực tiếp vào mộ nhận 100% đồ & 75% EXP, tồn tại 120 phút)"},
             {"cmd": "/mm mobs spawn TRIP_BOSS_<ID>", "role": "Admin", "desc": "Triệu hồi kiểm thử nhanh bất kỳ Boss nào trong 20 Boss 3D"},
             {"cmd": "/loot give @s loot trip_monogatari:item/...", "role": "Admin", "desc": "Lấy nhanh Thần Binh 3D, 16 Mắt Ender (`eye/all_16_bundle`) hoặc Cổ Vật (`artifact/random_artifact`)"},
         ],

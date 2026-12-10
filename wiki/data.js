@@ -8129,9 +8129,9 @@ window.TM_WIKI_DATA = {
       "desc": "Dịch chuyển nhanh giữa tối đa 16 Waystone (Shift + Chuột phải Lodestone để lưu, CD 45s)"
     },
     {
-      "cmd": "/trip grave",
+      "cmd": "/graves (hoặc /trip grave)",
       "role": "Người chơi",
-      "desc": "Nhận lại 100% đồ & 75% EXP tại Bia Mộ Giữ Đồ gần nhất (tồn tại 120 phút, bán kính 6 block)"
+      "desc": "Mở GUI Bia Mộ 3D GravesX (Hologram, bảo vệ chủ mộ & La bàn chỉ đường; chuột phải trực tiếp vào mộ nhận 100% đồ & 75% EXP, tồn tại 120 phút)"
     },
     {
       "cmd": "/mm mobs spawn TRIP_BOSS_<ID>",

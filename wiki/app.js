@@ -383,7 +383,7 @@
             </div>
             <div class="faq-item">
               <div class="faq-q">4. Chết có bị mất đồ không? Làm sao tăng lên 20+ Tim?</div>
-              <p class="faq-a">Đồ được giữ an toàn trong <strong>Bia Mộ suốt 120 phút</strong> (đến gần gõ <code>/trip grave</code> nhận lại 100% đồ + 75% EXP). Ăn đủ <strong>40 món SOL</strong> tăng vĩnh viễn <strong>+10 Tim</strong>, cộng thêm Curios đạt tối đa <strong>26 Tim</strong>!</p>
+              <p class="faq-a">Đồ được giữ an toàn trong <strong>Bia Mộ 3D <code>GravesX</code> suốt 120 phút</strong> kèm Hologram, bảo vệ chủ mộ &amp; La bàn chỉ đường (chuột phải vào bia mộ hoặc gõ <code>/graves</code> / <code>/trip grave</code> để nhận lại 100% đồ + 75% EXP). Ăn đủ <strong>40 món SOL</strong> tăng vĩnh viễn <strong>+10 Tim</strong>, cộng thêm Curios đạt tối đa <strong>26 Tim</strong>!</p>
             </div>
           </div>
         </div>
@@ -423,7 +423,7 @@
         points: [
           "Khám phá thế giới đại tu Terralith, Dungeons & Taverns, Towns & Towers; chặt nguyên cây nhanh với Timber & Fast Leaf Decay.",
           "Theo dõi thanh ActionBar <code>☀ °C | 💧 20/20</code>: uống Chai Nước / Sữa / Mật Ong hồi +8 nước; ăn Dưa/Táo/Quả mọng hồi +2 nước.",
-          "Tìm hoặc craft <strong>Lodestone</strong> → <code>Shift + Chuột phải</code> lưu Waystone (tối đa 16 điểm, hồi chiêu 45s) và dùng <code>/trip grave</code> lấy đồ khi chết.",
+          "Tìm hoặc craft <strong>Lodestone</strong> → <code>Shift + Chuột phải</code> lưu Waystone (tối đa 16 điểm, hồi chiêu 45s); khi chết đồ được giữ trong <strong>Bia Mộ 3D GravesX</strong> (chuột phải mộ hoặc <code>/graves</code>).",
           "Ưu tiên ăn đa dạng <strong>40 món ăn SOL</strong> (24 món Vanilla + 16 loài Cá): cứ 4 món mới tăng vĩnh viễn <strong>+1 Tim</strong> (tối đa +10 Tim = 40 HP)!",
           "Nâng cấp Cần Câu Sắt → Kim Cương → <strong>Cần Hải Thần Neptunium</strong> (+4 Luck, 65% cá đặc sản).",
         ],
@@ -529,7 +529,7 @@
             <tr><th>Máu Tối Đa</th><td>10 Tim gốc + <strong>10 Tim SOL</strong> + tối đa <strong>6 Tim Curios</strong> = <strong>26 Tim (52 HP)</strong></td></tr>
             <tr><th>Độ Khát</th><td><code>20/20</code> · Hao mỗi 45s (×2 khi &ge;38°C). Nước/Sữa/Mật +8 · Dưa/Táo +2</td></tr>
             <tr><th>Nhiệt Độ</th><td>Nether <code>48°C</code> (cần Kháng Lửa) · Tuyết &le;<code>-8°C</code> đóng băng</td></tr>
-            <tr><th>Bia Mộ</th><td>Tồn tại <strong>120 phút</strong> · Giữ 100% đồ &amp; 75% EXP (<code>/trip grave</code>)</td></tr>
+            <tr><th>Bia Mộ</th><td><strong>GravesX 3D</strong> (<strong>120 phút</strong>) · Giữ 100% đồ &amp; 75% EXP (<code>/graves</code>)</td></tr>
             <tr><th>Waystone</th><td>Tối đa <strong>16 điểm</strong> · Hồi chiêu <strong>45 giây</strong> (Lodestone)</td></tr>
             <tr><th>Mở Cổng End</th><td>Cần bất kỳ <strong>12/16 Mắt Ender 3D</strong> khác nhau</td></tr>
           </table>
@@ -1276,7 +1276,7 @@
             <h3>4 Bước Triển Khai Máy Chủ</h3>
             <ol style="line-height:1.85;color:var(--text-muted)">
               <li><strong>Đóng gói <code>dist/</code>:</strong> Chạy <code>python tools/download_modrinth_26_3.py</code>, <code>python tools/download_blades_of_majestica.py</code>, <code>python tools/build_step1_compat.py</code>, và <code>python tools/build_step8_quests_and_release.py</code>.</li>
-              <li><strong>Cài Plugins:</strong> Chép <code>MythicMobs 5.14</code>, <code>BetterModel 3.8</code>, <code>Oraxen</code>, <code>EssentialsX</code>, <code>PlaceholderAPI</code>, <code>VaultUnlocked</code>, <code>Multiverse-Core</code>, <code>Chunky</code>, <code>SkinsRestorer</code> và build <code>TripMonogatariCore</code> (JDK 25 <code>gradle build</code>) vào <code>plugins/</code>. Chép <code>dist/plugin-config/BetterModel</code> &amp; <code>MythicMobs</code> vào <code>plugins/</code>.</li>
+              <li><strong>Cài Plugins:</strong> Chép <code>MythicMobs 5.14</code>, <code>BetterModel 3.8</code>, <code>GravesX 2026.4.9.3</code>, <code>Oraxen</code>, <code>EssentialsX</code>, <code>PlaceholderAPI</code>, <code>VaultUnlocked</code>, <code>Multiverse-Core</code>, <code>Chunky</code>, <code>SkinsRestorer</code> và build <code>TripMonogatariCore</code> (JDK 25 <code>gradle build</code>) vào <code>plugins/</code>. Chép <code>dist/plugin-config/BetterModel</code>, <code>MythicMobs</code> &amp; <code>GravesX</code> vào <code>plugins/</code>.</li>
               <li><strong>Cài 26 Datapacks:</strong> Chép toàn bộ <code>dist/datapacks/*.zip</code> vào <code>&lt;world&gt;/datapacks/</code> trên world mới.</li>
               <li><strong>Gắn Unified Resource Pack:</strong> Chọn <code>trip_monogatari_unified_rp_26_3.zip</code> hoặc bản <code>_noshaders.zip</code> (an toàn tuyệt đối cho Vulkan/Oraxen), khởi động server &amp; chạy <code>/bm reload</code> → <code>/mm reload</code>.</li>
             </ol>
@@ -1286,7 +1286,7 @@
             <h3>🙏 Nguồn Cộng Đồng &amp; Credits</h3>
             <ul class="clean" style="line-height:1.75">
               <li><strong>Worldgen &amp; Structures (Modrinth 26.3):</strong> Stardust Labs (<code>Terralith</code>, <code>Incendium</code>, <code>Nullscape</code>), Kohara (<code>Stellarity 6.0.1</code>), NovaWostra (<code>Dungeons &amp; Taverns</code> + Overhauls), Biban_Auriu (<code>Towns &amp; Towers</code>), Hoponopono (<code>Hopo</code>), <code>Structory</code>, <code>Explorify</code>, <code>Katter's Structures</code>, <code>Tidal Towns</code>.</li>
-              <li><strong>Farming, 3D Weapons &amp; Model Engine:</strong> Creature Comforts (<code>Crop &amp; Kettle</code>), Eftann (<code>Blades of Majestica</code>), toxicity188 (<code>BetterModel 3.8</code> MIT), <code>Timber Datapack</code>.</li>
+              <li><strong>Farming, 3D Weapons &amp; Model Engine:</strong> Creature Comforts (<code>Crop &amp; Kettle</code>), Eftann (<code>Blades of Majestica</code>), toxicity188 (<code>BetterModel 3.8</code> MIT), Ranull / Legoman99573 (<code>GravesX</code>), <code>Timber Datapack</code>.</li>
               <li><strong>Cảm hứng &amp; Tài nguyên Modpack gốc (server cá nhân phi thương mại):</strong> Trip Monogatari Modpack (<code>End Remastered</code>, <code>Aquaculture 2</code>, <code>Nether Depths Upgrade</code>, <code>Alex's Mobs/Caves</code>, <code>Gravestone Dungeons</code>, <code>Illager Additions</code>, <code>The Undead Revamped</code>, <code>Artifacts</code>).</li>
             </ul>
           </div>

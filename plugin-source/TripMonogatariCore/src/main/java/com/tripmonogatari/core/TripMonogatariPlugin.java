@@ -19,7 +19,7 @@ import org.bukkit.plugin.java.JavaPlugin;
  *  - Custom Item Vanilla Craft Guard
  *  - Dynamic Boss HP/DMG Scaling & Fair Instanced Loot Leaderboard
  *  - Anti-Dupe 6-Slot Curios Accessory GUI (SQLite)
- *  - Toggleable Waystones, Corpse Graves & Thirst/Temperature HUD
+ *  - Toggleable Waystones, Corpse Graves (fallback when GravesX absent) & Thirst/Temperature HUD
  */
 public final class TripMonogatariPlugin extends JavaPlugin {
 
@@ -61,9 +61,12 @@ public final class TripMonogatariPlugin extends JavaPlugin {
             pm.registerEvents(waystones, this);
         }
 
+        boolean hasGravesX = pm.getPlugin("GravesX") != null || pm.getPlugin("Graves") != null;
         this.graves = new CorpseGraveManager(this, database);
-        if (getConfig().getBoolean("survival.corpse-graves.enabled", true)) {
+        if (getConfig().getBoolean("survival.corpse-graves.enabled", false) && !hasGravesX) {
             pm.registerEvents(graves, this);
+        } else if (hasGravesX) {
+            getLogger().info("Detected GravesX — delegating death graves to GravesX (built-in corpse-graves disabled).");
         }
 
         this.thirstTemp = new ThirstTempTask(this);

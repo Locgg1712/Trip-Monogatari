@@ -8,13 +8,13 @@
 ## 1. Cài đặt Server trong 4 Bước Nhanh
 
 ### Bước A — Cài Plugins (`plugins/`)
-1. Chép toàn bộ 9 plugin `.jar` từ [`server-plugins/`](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/server-plugins/) vào `plugins/`:
-   - `MythicMobs-5.14.0.jar`, `bettermodel-3.8.0-paper.jar`, `oraxen-1.221.0.jar`, `EssentialsX-2.22.0.jar`, `PlaceholderAPI-2.12.3.jar`, `VaultUnlocked-2.20.3.jar`, `multiverse-core-5.8.2.jar`, `Chunky-Paper-1.5.66.jar`, `SkinsRestorer.jar`.
+1. Chép toàn bộ 10 plugin `.jar` từ [`server-plugins/`](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/server-plugins/) vào `plugins/`:
+   - `MythicMobs-5.14.0.jar`, `bettermodel-3.8.0-paper.jar`, `GravesX-2026.4.9.3.jar`, `oraxen-1.221.0.jar`, `EssentialsX-2.22.0.jar`, `PlaceholderAPI-2.12.3.jar`, `VaultUnlocked-2.20.3.jar`, `multiverse-core-5.8.2.jar`, `Chunky-Paper-1.5.66.jar`, `SkinsRestorer.jar`.
 2. Build Java Plugin [`plugin-source/TripMonogatariCore/`](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/plugin-source/TripMonogatariCore/README.md) trên JDK 25 (`gradle build`) rồi chép `TripMonogatariCore-1.0.0.jar` vào `plugins/`.
-3. Chép cấu hình từ `dist/plugin-config/BetterModel/` → `plugins/BetterModel/` và `dist/plugin-config/MythicMobs/` → `plugins/MythicMobs/`.
+3. Chép cấu hình từ `dist/plugin-config/BetterModel/` → `plugins/BetterModel/`, `dist/plugin-config/MythicMobs/` → `plugins/MythicMobs/`, và `dist/plugin-config/GravesX/` → `plugins/GravesX/`.
 
 ### Bước B — Cài Bộ Datapack 26.3 (`world/datapacks/`)
-- Chép toàn bộ **26 file `.zip`** trong `dist/datapacks/` vào `<world>/datapacks/` **(tạo world MỚI để Terralith + Incendium + Stellarity × Nullscape + Dungeons & Taverns sinh địa hình sạch 100%!)**.
+- Chép toàn bộ **27 file `.zip`** trong `dist/datapacks/` vào `<world>/datapacks/` **(tạo world MỚI để Terralith + Incendium + Stellarity × Nullscape + Dungeons & Taverns sinh địa hình sạch 100%!)**.
 - Thứ tự ưu tiên đã được đảm bảo tự động nhờ tiền tố tên file:
   1. 24 Datapack Modrinth 26.3 (`Terralith`, `Incendium`, `Nullscape`, `Stellarity`, `Dungeons & Taverns` + 8 Overhauls, `Towns & Towers`, `Tidal Towns`, `Hopo` x3, `Structory` + `Towers`, `Explorify`, `Katters Structures`, `Crop & Kettle`, `Timber`)
   2. `zzz_trip_stellarity_nullscape_compat_26_3.zip` *(cầu nối gộp 28 biome The End + material rules + recipes)*
@@ -25,8 +25,8 @@
 
 | Phiên bản | File | Số file / Dung lượng | SHA-1 (dán vào `server.properties`) |
 |---|---|---|---|
-| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4315` files · `19.25 MB` | `ee755084ab241d8cd3cbe9b43a8ccc34d9085c95` |
-| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4311` files · `19.25 MB` | `d2435fac734f3a5f204e4e7da3cfa3f0c7d71b0f` |
+| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4315` files · `19.25 MB` | `e5094d5e4d77ddd5fbcd35f342c0ddebed9fbc90` |
+| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4311` files · `19.25 MB` | `0bde00764ae69b6eb1f670071b8661f1d58081b8` |
 
 > **Gợi ý:** Nếu gộp qua Oraxen (`pack.import.exclude: ['**/shaders/**']`) hoặc gặp cảnh báo shader trên client, dùng ngay bản **`_noshaders.zip`** để đảm bảo client 26.3 tải pack sạch 100%!
 

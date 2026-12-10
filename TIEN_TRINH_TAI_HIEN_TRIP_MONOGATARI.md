@@ -98,7 +98,7 @@ Chỉ viết những tính năng cần API Paper để mượt, chống dupe và
 1. **Boss Companion Engine:** Dynamic Scaling HP/DMG theo số người (`N = 1..10`), khóa đấu trường chống cheese (chặn phá/đặt block, chặn Ender Pearl xuyên tường), **Instanced Loot** (túi thưởng cá nhân theo % sát thương đóng góp), bảng xếp hạng sát thương & lưu Cooldown hồi sinh bằng SQLite bất đồng bộ.
 2. **Item Guard:** Chặn dùng item custom (Oraxen / Datapack) làm nguyên liệu craft đồ vanilla.
 3. **GUI Khoang Phụ kiện (`Curios`):** 6 ô phụ kiện (Nhẫn, Dây chuyền, Thắt lưng, Giày, Găng tay, Bùa) lưu SQLite chống dupe + áp trần chỉ số.
-4. **Module Sinh tồn mở rộng (bật/tắt trong `config.yml`):** Waystones dịch chuyển, Mộ giữ đồ khi chết (`Corpse`), và Nhiệt độ / Khát nước / 4 Mùa (HUD ActionBar gọn, không spam packet).
+4. **Module Sinh tồn mở rộng (bật/tắt trong `config.yml`):** Waystones dịch chuyển, ủy quyền Bia Mộ 3D cho **GravesX** *(giữ `CorpseGraveManager` làm fallback nếu tắt GravesX)*, và Nhiệt độ / Khát nước / 4 Mùa (HUD ActionBar gọn, không spam packet).
 - **Nghiệm thu Bước 7:** Gradle build sạch + Unit Test logic scaling/loot/chống dupe pass 100%.
 
 ---

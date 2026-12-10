@@ -36,8 +36,9 @@ survival:
     enabled: true
     teleport-cooldown-seconds: 45
     max-waystones-per-player: 16
+  # Delegated to GravesX by default (no PlayerDeathEvent conflict); set enabled: true only if GravesX is uninstalled
   corpse-graves:
-    enabled: true
+    enabled: false
     expire-minutes: 120
     keep-xp-percent: 0.75
   thirst-temp:

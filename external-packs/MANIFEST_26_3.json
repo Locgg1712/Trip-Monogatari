@@ -55,7 +55,8 @@
       "replaces": "Dungeons & Taverns / IDAS",
       "version_number": "6.2.0",
       "game_versions": [
-        "26.3"
+        "26.3",
+        "26.4"
       ],
       "file": "external-packs/datapacks-26.3/Dungeons and Taverns v6.2.0.zip",
       "sha512": "baadb520b0c5b8c6265291841927ad0ff7de58c814b7592e219ce7d6fa72ddb5a67f5e657413eeaa5818c3146e16087712976dae9b3dfa0d3cbae9e3672d072b",
@@ -81,7 +82,8 @@
       "replaces": "D&T Pillager Outpost",
       "version_number": "3.4.2",
       "game_versions": [
-        "26.3"
+        "26.3",
+        "26.4"
       ],
       "file": "external-packs/datapacks-26.3/DnT Pillager Outpost Overhaul 3.4.2.zip",
       "sha512": "72310e3abd40d177e26429fdf7490641f1f620050d0410d3762d2dcee532ad27045318499a07acca077feb16f25ff2fadb07acb2b2cc26de30263b50ea0ebf1d",
@@ -107,7 +109,8 @@
       "replaces": "YUNG's Better Nether Fortresses",
       "version_number": "3.2.1",
       "game_versions": [
-        "26.3"
+        "26.3",
+        "26.4"
       ],
       "file": "external-packs/datapacks-26.3/DnT Nether Fortress Overhaul 3.2.1.zip",
       "sha512": "76c66f9d29230ef49319ea5723234f17d6ebd0bf7eaf612cf67c7ff727d0140ccd10e68814faf5325d6ad4ac3bb19c08955ab0804eb527583dd5cd5fbe8cfc80",
@@ -120,7 +123,8 @@
       "replaces": "YUNG's Better Desert Temples",
       "version_number": "2.2",
       "game_versions": [
-        "26.3"
+        "26.3",
+        "26.4"
       ],
       "file": "external-packs/datapacks-26.3/DnT Desert Temple Overhaul v2.2.zip",
       "sha512": "86d55697354be6aab6f8976874e65fa45b0b5cb231b2480115bdcf4a2cc4acd7226e597578fb9b8a0df2bee78da7770bc623d92e21325883b03c14b4ee14f785",
@@ -133,7 +137,8 @@
       "replaces": "YUNG's Better Jungle Temples",
       "version_number": "2.2",
       "game_versions": [
-        "26.3"
+        "26.3",
+        "26.4"
       ],
       "file": "external-packs/datapacks-26.3/DnT Jungle Temple Overhaul v2.2.zip",
       "sha512": "7f28fe630f97b2e9ef38c68c53ca62e5a6fd31f5896beb89a8e616df31b45b199429b894e09c38b690a3d2b537d9c6b05e2df12a9ac6977b3e0a261e70554ced",
@@ -146,7 +151,8 @@
       "replaces": "YUNG's Better Ocean Monuments",
       "version_number": "2.3",
       "game_versions": [
-        "26.3"
+        "26.3",
+        "26.4"
       ],
       "file": "external-packs/datapacks-26.3/DnT Ocean Monument Overhaul v2.3.zip",
       "sha512": "2e48dc3bd284439068b91f32aacb59e433de82ad62fb6a11bdb014dddc1cf2e348447c579207aaa72938803b4072b969957750327b7eaec359de25f3e30a0b03",
@@ -159,7 +165,8 @@
       "replaces": "YUNG's Better Witch Huts",
       "version_number": "3",
       "game_versions": [
-        "26.3"
+        "26.3",
+        "26.4"
       ],
       "file": "external-packs/datapacks-26.3/DnT Swamp Hut Overhaul v3.zip",
       "sha512": "7ee85e91e9278c22b65af8366962d0565c0d12fbdfd71538a31b7bb0552337f14a583640996899c9dff3f6d85a9f20c0d728a11a8674c028ed54a5e94c65b0ba",
@@ -172,7 +179,8 @@
       "replaces": "Woodland Mansion Overhaul",
       "version_number": "2.2.1",
       "game_versions": [
-        "26.3"
+        "26.3",
+        "26.4"
       ],
       "file": "external-packs/datapacks-26.3/DnT Woodland Mansion Overhaul 2.2.1.zip",
       "sha512": "b471ceb5c059af3725d8ab1ea659553ec9c1d3b0da30d315f7216ab601174896f5d0b1df6d4030df8b25cbd77bc815e5121cc426eaaee524c4e878d165003213",
@@ -395,28 +403,6 @@
       "sha512": "d53e6fb9cd72a83b1cadc74352ffaae9279a6de374b03091dd1e1b3e7930d88250ce8464e5c44c41b7e5f418bf58d86a2a4da7257bd7520615943385d0bcd86e",
       "url": "https://cdn.modrinth.com/data/hd2YH2vf/versions/Xjhk5z7K/CropAndKettle-v1.4-Resource-Pack.zip",
       "source": "https://modrinth.com/datapack/crop-and-kettle"
-    },
-    {
-      "slug": "blades-of-majestica",
-      "category": "weapons_3d",
-      "replaces": "90+ 3D Melee Boss Weapons (Simply Swords / Vanity)",
-      "version_number": "2.0.1",
-      "game_versions": [
-        "1.21.10",
-        "1.21.11",
-        "1.21.6",
-        "1.21.7",
-        "1.21.8",
-        "1.21.9",
-        "26.1",
-        "26.1.1",
-        "26.1.2",
-        "26.2"
-      ],
-      "file": "external-packs/resourcepacks-26.3/Blades Of Majestica.zip",
-      "sha512": "ee0ba3556e197cdfa1354363c59d58774dd465f453606e585e91907ed049573ae9cd3b82951cc32b56439dc125ef3a80efe6f98fb487d08d81b316028efcbb36",
-      "url": "https://cdn.modrinth.com/data/3tXcbjvK/versions/xofWliUw/Blades%20Of%20Majestica.zip",
-      "source": "https://modrinth.com/resourcepack/blades-of-majestica"
     }
   ],
   "plugins": [
@@ -444,6 +430,50 @@
       "sha512": "8d72d9132ff8d7c895ef7fc339811b67b893e531ca1a17ddaf9a4c3c1a0405e81162480e1dbba1348ba777c90b16173a21265ab7049da827cbb42785c25f2f6e",
       "url": "https://cdn.modrinth.com/data/4h8rX3rt/versions/50Z2mzEV/bettermodel-3.8.0-paper.jar",
       "source": "https://modrinth.com/plugin/bettermodel"
+    },
+    {
+      "slug": "gravesx",
+      "category": "death_graves",
+      "replaces": "Corpse / Tombstone Mod (Bia Mộ Giữ Đồ 3D khi chết)",
+      "version_number": "2026.4.9.3",
+      "game_versions": [
+        "26.3",
+        "26.2",
+        "26.1.2",
+        "26.1.1",
+        "26.1",
+        "1.21.11",
+        "1.21.10",
+        "1.21.9",
+        "1.21.8",
+        "1.21.7",
+        "1.21.6",
+        "1.21.5",
+        "1.21.4",
+        "1.21.3",
+        "1.21.2",
+        "1.21.1",
+        "1.21",
+        "1.20.6",
+        "1.20.5",
+        "1.20.4",
+        "1.20.3",
+        "1.20.2",
+        "1.20.1",
+        "1.20",
+        "1.19.4",
+        "1.19.3",
+        "1.19.2",
+        "1.19.1",
+        "1.19",
+        "1.18.2",
+        "1.18.1",
+        "1.18"
+      ],
+      "file": "server-plugins/GravesX-2026.4.9.3.jar",
+      "sha512": "df380d04acfe6f11e0a01d0b8df9eff9df78a3b7ff7a12b0ba3c460838f42931928029f96b37451884c454c074395fe59eb4ad014a6e74b7541aa59fef0ae205",
+      "url": "https://cdn.modrinth.com/data/vCFaodCy/versions/4n77mgrV/GravesX-2026.4.9.3.jar",
+      "source": "https://modrinth.com/plugin/gravesx"
     }
   ],
   "failures": [
