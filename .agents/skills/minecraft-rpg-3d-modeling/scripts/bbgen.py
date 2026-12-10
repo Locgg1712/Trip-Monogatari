@@ -129,9 +129,15 @@ class Model:
     def cube(self, group, name, frm, to, uv=None, rotation=(0, 0, 0), origin=None, inflate=0):
         origin = origin or [(frm[i] + to[i]) / 2 for i in range(3)]
         uv = uv or {f: [0, 0, 1, 1] for f in FACES}
+        # Blockbench 5.0 requires ALL 6 face keys on every cube; omitted faces must have texture: None
+        faces = {
+            f: ({"uv": uv[f], "texture": 0} if f in uv else {"uv": [0, 0, 0, 0], "texture": None})
+            for f in FACES
+        }
         e = {"name": name, "type": "cube", "uuid": _uid(), "from": list(frm), "to": list(to),
-             "origin": list(origin), "rotation": list(rotation), "inflate": inflate, "box_uv": False,
-             "faces": {f: {"uv": uv[f], "texture": 0} for f in FACES if f in uv}}
+             "origin": list(origin), "rotation": list(rotation), "inflate": inflate,
+             "box_uv": False, "rescale": False, "locked": False, "autouv": 0, "color": 0,
+             "faces": faces}
         self.elements.append(e)
         self.groups[group]["children"].append(e["uuid"])
         return e["uuid"]

@@ -142,7 +142,7 @@ WitchHexPotion:
     - targetwithin{18}
   Skills:
     # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
-    - state{mid=trip_witch_sister;s=skill_1;li=2;lo=3} @Self
+    - state{mid=trip_witch_kaidaia;s=skill_1;li=2;lo=3} @Self
     - sound{s=entity.witch.throw;v=1.4;p=0.75} @Self
     - effect:particlering{p=crit;r=12;points=72} @Self
     - delay 16
@@ -159,7 +159,7 @@ WitchCovenRitual:
     - targetwithin{16}
   Skills:
     # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
-    - state{mid=trip_witch_sister;s=skill_2;li=2;lo=3} @Self
+    - state{mid=trip_witch_kaidaia;s=skill_2;li=2;lo=3} @Self
     - sound{s=entity.witch.celebrate;v=1.4;p=0.75} @Self
     - effect:particlering{p=crit;r=10;points=60} @Self
     - delay 16
@@ -169,3 +169,31 @@ WitchCovenRitual:
     - damage{a=15} @PlayersInRadius{r=10}
     - throw{v=0.7;vy=0.35} @PlayersInRadius{r=10}
     - potion{t=SLOWNESS;d=40;l=1} @PlayersInRadius{r=10}
+
+MalificaiaBloodHex:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{18}
+  Skills:
+    - state{mid=trip_witch_malificaia;s=skill_1;li=2;lo=3} @Self
+    - sound{s=entity.witch.throw;v=1.4;p=0.8} @Self
+    - effect:particlering{p=crimson_spore;r=10;points=60} @Self
+    - delay 16
+    - sound{s=entity.blaze.shoot;v=1.5;p=1.1} @Self
+    - effect:particles{p=flame;a=32;hs=4.5;vs=1.2;s=0.12} @Self
+    - damage{a=13} @PlayersInRadius{r=10}
+    - potion{t=WITHER;d=60;l=0} @PlayersInRadius{r=10}
+
+SylvanaiaDeathRitual:
+  Cooldown: 4
+  Conditions:
+    - targetwithin{16}
+  Skills:
+    - state{mid=trip_witch_sylvanaia;s=skill_2;li=2;lo=3} @Self
+    - sound{s=entity.wither.ambient;v=1.3;p=1.1} @Self
+    - effect:particlering{p=soul_fire_flame;r=10;points=60} @Self
+    - delay 16
+    - sound{s=entity.evoker.cast_spell;v=1.5;p=0.9} @Self
+    - effect:particles{p=soul;a=36;hs=4.5;vs=1.2;s=0.12} @Self
+    - damage{a=14} @PlayersInRadius{r=10}
+    - potion{t=SLOWNESS;d=60;l=1} @PlayersInRadius{r=10}

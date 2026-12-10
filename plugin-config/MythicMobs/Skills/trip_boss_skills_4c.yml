@@ -1,4 +1,4 @@
-# Trip Monogatari Boss Skills — Group 4C
+﻿# Trip Monogatari Boss Skills — Group 4C
 
 DevilHellfireTrident:
   Cooldown: 4
@@ -150,7 +150,7 @@ MarrowPlagueNova:
     - targetwithin{14}
   Skills:
     # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
-    - state{mid=trip_blighted_marrow;s=skill_plague_nova;li=2;lo=3} @Self
+    - state{mid=trip_blighted_marrow;s=skill_1;li=2;lo=3} @Self
     - sound{s=entity.wither.shoot;v=1.4;p=0.75} @Self
     - effect:particlering{p=crit;r=8;points=48} @Self
     - delay 16
@@ -167,7 +167,7 @@ MarrowBlightCleave:
     - targetwithin{12}
   Skills:
     # Phase 1: Telegraph (Anticipation animation + ground warning ring + sound)
-    - state{mid=trip_blighted_marrow;s=skill_blight_cleave;li=2;lo=3} @Self
+    - state{mid=trip_blighted_marrow;s=skill_2;li=2;lo=3} @Self
     - sound{s=entity.skeleton.hurt;v=1.4;p=0.75} @Self
     - effect:particlering{p=crit;r=6;points=36} @Self
     - delay 16

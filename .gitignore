@@ -29,3 +29,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Raw Blockbench working folder (production rigs live in models/bosses/ & plugin-config/BetterModel/models/)
+out/

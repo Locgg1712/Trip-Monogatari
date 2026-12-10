@@ -56,9 +56,12 @@ def main():
     if len(groups) > bmax: W(f"{len(groups)} bones, budget {bmin}-{bmax}")
     if n and planes / n > 0.35: W(f"{planes}/{n} cubes are zero-thickness planes (>35%)")
 
-    # geometry
-    tiny = 0; rot_bad = 0; rng_bad = 0; dens = []
+    # geometry + Blockbench 5.0 6-face completeness check
+    tiny = 0; rot_bad = 0; rng_bad = 0; face_bad = 0; dens = []
+    ALL_FACES = {"north", "east", "south", "west", "up", "down"}
     for e in els:
+        if set(e.get("faces", {}).keys()) != ALL_FACES:
+            face_bad += 1
         size = [e["to"][i] - e["from"][i] for i in range(3)]
         nz = [s for s in size if s > 0]
         if nz and min(nz) < 1 - 1e-6: tiny += 1
@@ -69,20 +72,23 @@ def main():
                 rot_bad += 1
             if any(v < -16 or v > 32 for v in e["from"] + e["to"]): rng_bad += 1
         for f, fd in e.get("faces", {}).items():
+            if fd.get("texture") is None: continue
             w, h = face_dims(e, f)
             uv = fd.get("uv")
             if not uv or w == 0 or h == 0: continue
             uw, uh = abs(uv[2] - uv[0]), abs(uv[3] - uv[1])
             if any(abs(x - round(x)) > 1e-6 for x in uv): W(f"{e['name']}.{f}: UV not pixel-aligned"); break
             dens.append(((uw / w) + (uh / h)) / 2)
+    if face_bad: E(f"{face_bad} cubes missing required Blockbench 5.0 faces (must include all 6: north/east/south/west/up/down, use texture:null for hidden faces)")
     if tiny: W(f"{tiny} cubes have a side < 1 unit (sub-pixel detail)")
     if rot_bad: E(f"{rot_bad} cubes break Java rule: single axis, multiples of 22.5 deg, within +-45")
     if rng_bad: E(f"{rng_bad} cubes outside -16..32 range")
     if dens:
         dens.sort(); med = dens[len(dens) // 2]
-        off = sum(1 for d in dens if abs(d - med) / med > 0.25)
-        if off / len(dens) > 0.1: W(f"texel density inconsistent: {off}/{len(dens)} faces deviate >25% from median {med:.2f}px/unit")
-        score["texel_density"] = 2 if off / len(dens) <= 0.1 else 1 if off / len(dens) <= 0.25 else 0
+        if med > 0:
+            off = sum(1 for d in dens if abs(d - med) / med > 0.25)
+            if off / len(dens) > 0.1: W(f"texel density inconsistent: {off}/{len(dens)} faces deviate >25% from median {med:.2f}px/unit")
+            score["texel_density"] = 2 if off / len(dens) <= 0.1 else 1 if off / len(dens) <= 0.25 else 0
     res = m.get("resolution", {}).get("width")
     if res and res not in texs: W(f"texture {res}px not in {texs} for tier {a.tier}")
 

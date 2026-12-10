@@ -195,13 +195,13 @@ TRIP_BOSS_WITCH_KAIDAIA:
   Drops:
     - TRIP_DROP_WITCH_SISTER
   Skills:
-    - model{mid=trip_witch_sister;damagetint=true} @Self ~onSpawn
-    - state{mid=trip_witch_sister;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - model{mid=trip_witch_kaidaia;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_witch_kaidaia;s=spawn;li=2;lo=4} @Self ~onSpawn
     - skill{s=WitchSummonSisters} @Self ~onSpawn
-    - state{mid=trip_witch_sister;s=attack;li=1;lo=2} @Self ~onAttack
+    - state{mid=trip_witch_kaidaia;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=WitchHexPotion} @Target ~onTimer:130
     - skill{s=WitchCovenRitual} @Target ~onTimer:220
-    - state{mid=trip_witch_sister;s=death;li=1;lo=0} @Self ~onDeath
+    - state{mid=trip_witch_kaidaia;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
 TRIP_BOSS_WITCH_MALIFICAIA:
@@ -223,10 +223,11 @@ TRIP_BOSS_WITCH_MALIFICAIA:
     - FIRE 0
     - LAVA 0
   Skills:
-    - model{mid=trip_witch_sister;damagetint=true} @Self ~onSpawn
-    - state{mid=trip_witch_sister;s=spawn;li=2;lo=4} @Self ~onSpawn
-    - skill{s=WitchHexPotion} @Target ~onTimer:140
-    - state{mid=trip_witch_sister;s=death;li=1;lo=0} @Self ~onDeath
+    - model{mid=trip_witch_malificaia;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_witch_malificaia;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_witch_malificaia;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=MalificaiaBloodHex} @Target ~onTimer:140
+    - state{mid=trip_witch_malificaia;s=death;li=1;lo=0} @Self ~onDeath
 
 TRIP_BOSS_WITCH_SYLVANAIA:
   Type: WITCH
@@ -246,7 +247,8 @@ TRIP_BOSS_WITCH_SYLVANAIA:
     - FALL 0
     - FREEZE 0
   Skills:
-    - model{mid=trip_witch_sister;damagetint=true} @Self ~onSpawn
-    - state{mid=trip_witch_sister;s=spawn;li=2;lo=4} @Self ~onSpawn
-    - skill{s=WitchCovenRitual} @Target ~onTimer:180
-    - state{mid=trip_witch_sister;s=death;li=1;lo=0} @Self ~onDeath
+    - model{mid=trip_witch_sylvanaia;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_witch_sylvanaia;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - state{mid=trip_witch_sylvanaia;s=attack;li=1;lo=2} @Self ~onAttack
+    - skill{s=SylvanaiaDeathRitual} @Target ~onTimer:180
+    - state{mid=trip_witch_sylvanaia;s=death;li=1;lo=0} @Self ~onDeath
