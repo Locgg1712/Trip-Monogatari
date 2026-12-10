@@ -1,7 +1,9 @@
-# Zero-Tick Signature Ability: Lôi Triều Hải Thần (Cận Chiến & Ném Đinh Ba)
-particle minecraft:splash ~ ~1 ~ 0.5 0.5 0.5 0.15 20 force
-playsound minecraft:item.trident.thunder player @a[distance=..20] ~ ~ ~ 0.5 1.4
-effect give @s minecraft:slowness 3 1 true
-damage @s 2.5 trip_monogatari:rpg_magic
-execute store result score #roll tm.misc run random value 1..100
-execute if score #roll tm.misc matches 1..35 run function trip_monogatari:item/passive/sub_aegir_bolt
+# Zero-Tick V2 Ability: Áp Suất Hải Thần (Thủy Áp & Nước (4s CD))
+particle minecraft:splash ~ ~1 ~ 0.45 0.45 0.45 0.14 16 force
+execute store result score #now tm.misc run time query gametime
+scoreboard players set #cd_ok tm.misc 0
+execute unless score @p[distance=..8] tm.wp_cd matches 1.. run scoreboard players set #cd_ok tm.misc 1
+scoreboard players operation #diff tm.misc = #now tm.misc
+scoreboard players operation #diff tm.misc -= @p[distance=..8] tm.wp_cd
+execute if score #diff tm.misc matches 80.. run scoreboard players set #cd_ok tm.misc 1
+execute if score #cd_ok tm.misc matches 1 run function trip_monogatari:item/passive/sub_aegir_pressure

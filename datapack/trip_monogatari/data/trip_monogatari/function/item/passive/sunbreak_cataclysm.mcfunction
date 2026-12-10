@@ -1,8 +1,11 @@
-# Zero-Tick Signature Ability: Đại Họa Thiên Thạch (Cận Chiến & Combo 3)
-particle minecraft:lava ~ ~1 ~ 0.4 0.4 0.4 0.05 10 force
-particle minecraft:flame ~ ~1 ~ 0.4 0.5 0.4 0.06 14 force
-playsound minecraft:item.firecharge.use player @a[distance=..16] ~ ~ ~ 0.55 0.9
-ignite @s 5
-damage @s 2.5 trip_monogatari:rpg_magic
+# Zero-Tick V2 Ability: Nhật Thực Có Báo Trước (Bùng Nổ Có Báo Trước 0.8s (6s CD))
+particle minecraft:flame ~ ~1 ~ 0.35 0.45 0.35 0.05 10 force
+ignite @s 4
 scoreboard players add @p[distance=..7] tm.combo 1
-execute if score @p[distance=..7] tm.combo matches 3.. run function trip_monogatari:item/passive/sub_sunbreak_burst
+execute store result score #now tm.misc run time query gametime
+scoreboard players set #cd_ok tm.misc 0
+execute unless score @p[distance=..8] tm.wp_cd matches 1.. run scoreboard players set #cd_ok tm.misc 1
+scoreboard players operation #diff tm.misc = #now tm.misc
+scoreboard players operation #diff tm.misc -= @p[distance=..8] tm.wp_cd
+execute if score #diff tm.misc matches 120.. run scoreboard players set #cd_ok tm.misc 1
+execute if score #cd_ok tm.misc matches 1 run function trip_monogatari:item/passive/sub_sunbreak_gate

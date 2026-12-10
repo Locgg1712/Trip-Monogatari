@@ -16,6 +16,7 @@
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:shield/medusa_shield",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_medusa_aegis_shield",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 3
+                  "trip_monogatari:tier": 3,
+                  "trip_monogatari:reward_category": "shield"
                 }
               }
             },
@@ -36,22 +38,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
+                  "text": "Tier 3 • Khiên Khống Chế (6s CD) • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Chế tạo 3×3 hoặc rơi 20% từ Blighted Marrow & The Immortal (+4 Giáp, +35% KB).",
+                  "text": "Chế tạo 3×3 hoặc rơi 20% từ Blighted Marrow & The Immortal (+3 Giáp, +25% KB Res).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Đỡ Đòn Khiên (1.5s CD)] Ánh Nhìn Hóa Đá: Đỡ đòn thành công hóa đá mọi quái áp sát trong 4.5b: Slowness IV 3s, Weakness I 3s, Mining Fatigue II 4s & 3.5 Phép!",
+                  "text": "✦ [Đỡ Đòn Hóa Đá (6s CD)] Ánh Nhìn Hóa Đá: Khiên khống chế (6s CD): đỡ đòn thành công hóa đá quái trong 4.0b bằng Slowness III (2.5s) & +2.5 Phép.",
                   "color": "#22C55E",
                   "italic": false
                 },
                 {
-                  "text": "❝ Đừng nhìn thẳng vào mặt khiên khi lưỡi kiếm của ngươi vừa chạm phải nó. ❞",
+                  "text": "❝ Hóa đá một nhịp đủ để đồng đội lật ngược thế trận. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -63,14 +65,14 @@
                 {
                   "id": "trip_monogatari:shield_armor",
                   "attribute": "minecraft:armor",
-                  "amount": 4.0,
+                  "amount": 3.0,
                   "operation": "add_value",
                   "slot": "offhand"
                 },
                 {
                   "id": "trip_monogatari:shield_kb",
                   "attribute": "minecraft:knockback_resistance",
-                  "amount": 0.35,
+                  "amount": 0.25,
                   "operation": "add_value",
                   "slot": "offhand"
                 }

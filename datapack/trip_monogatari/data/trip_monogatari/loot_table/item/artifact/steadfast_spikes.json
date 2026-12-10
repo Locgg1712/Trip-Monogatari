@@ -42,7 +42,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tay phụ / Ô Phụ Kiện: +50% Kháng đẩy lùi & +2 Giáp.",
+                  "text": "Tay phụ / Ô Phụ Kiện: +35% Kháng đẩy lùi & +2 Giáp.",
                   "color": "gray",
                   "italic": false
                 },
@@ -59,7 +59,7 @@
                 {
                   "id": "trip_monogatari:art_kb",
                   "attribute": "minecraft:knockback_resistance",
-                  "amount": 0.5,
+                  "amount": 0.35,
                   "operation": "add_value",
                   "slot": "offhand"
                 },

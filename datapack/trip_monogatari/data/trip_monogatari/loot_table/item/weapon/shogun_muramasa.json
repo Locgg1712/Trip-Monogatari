@@ -11,11 +11,12 @@
               "type": "minecraft:set_components",
               "components": {
                 "minecraft:item_name": {
-                  "text": "Yêu Đao Muramasa Của Shogun",
+                  "text": "Yêu Đao Muramasa",
                   "color": "#DC2626",
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/muramasa",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_shogun_muramasa",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 3
+                  "trip_monogatari:tier": 3,
+                  "trip_monogatari:reward_category": "weapon"
                 },
                 "minecraft:enchantments": {
                   "trip_monogatari:_technical/shogun_crimson_iaido": 1
@@ -39,22 +41,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
+                  "text": "Tier 3 • Katana Kỹ Thuật (Combo 4) • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Ấn Tín Kiếm Thánh (Shogun — Master Samurai).",
+                  "text": "Rèn từ Ấn Tín Kiếm Thánh (Shogun) — đòi hỏi giữ nhịp 4 đòn để tung Nhất Kích Xuyên Giáp.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Xuyên Giáp & Combo 4] Nhất Kích Cư Hợp: +2.0 Xuyên Giáp & Weakness 3s. Đòn thứ 4 chém Huyết Phong Bão Kiếm (+5.5 Xuyên Giáp & Tốc Độ II 3s)!",
+                  "text": "✦ [Kỹ Thuật Combo 4 (4s CD)] Nhất Kích Cư Hợp: 3 đòn đầu tích thế không xuyên giáp. Đòn 4 (4s CD): tung Nhất Kích Cư Hợp (+4.5 Xuyên Giáp & Speed II 2.5s)!",
                   "color": "#DC2626",
                   "italic": false
                 },
                 {
-                  "text": "❝ Bốn đường kiếm trong chớp mắt — gió máu nổi lên khi vỏ đao còn chưa khép. ❞",
+                  "text": "❝ Bốn nhát chém kỷ luật hơn ngàn vết chém loạn. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -66,14 +68,14 @@
                 {
                   "id": "minecraft:base_attack_damage",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 9.0,
+                  "amount": 6.2,
                   "operation": "add_value",
                   "slot": "mainhand"
                 },
                 {
                   "id": "minecraft:base_attack_speed",
                   "attribute": "minecraft:attack_speed",
-                  "amount": -1.9,
+                  "amount": -2.15,
                   "operation": "add_value",
                   "slot": "mainhand"
                 }

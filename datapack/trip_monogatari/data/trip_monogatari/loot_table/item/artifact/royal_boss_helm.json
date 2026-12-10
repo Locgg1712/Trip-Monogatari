@@ -46,7 +46,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Đội đầu: +4 Giáp & +2 Tim tối đa.",
+                  "text": "Đội đầu: +3 Giáp & +2 Tim tối đa.",
                   "color": "gray",
                   "italic": false
                 },
@@ -63,7 +63,7 @@
                 {
                   "id": "trip_monogatari:art_helm_armor",
                   "attribute": "minecraft:armor",
-                  "amount": 4.0,
+                  "amount": 3.0,
                   "operation": "add_value",
                   "slot": "head"
                 },

@@ -1,4 +1,4 @@
-# Sylvanaia — Màn Sương Rừng Sâu
-effect give @s minecraft:slowness 3 2 true
-effect give @s minecraft:darkness 3 0 true
-effect give @p[distance=..7] minecraft:regeneration 3 0 true
+scoreboard players set @p[distance=..7] tm.combo 0
+particle minecraft:snowflake ~ ~1 ~ 0.45 0.5 0.45 0.05 14 force
+effect give @s minecraft:slowness 3 1 true
+damage @s 2.5 trip_monogatari:rpg_magic

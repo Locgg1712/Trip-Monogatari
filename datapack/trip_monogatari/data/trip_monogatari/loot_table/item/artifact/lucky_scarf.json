@@ -42,7 +42,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tay phụ / Ô Phụ Kiện: +3 May Mắn khi mở rương & câu cá!",
+                  "text": "Tay phụ / Ô Phụ Kiện: +2 May Mắn khi mở rương & câu cá.",
                   "color": "gray",
                   "italic": false
                 },
@@ -59,7 +59,7 @@
                 {
                   "id": "trip_monogatari:art_luck",
                   "attribute": "minecraft:luck",
-                  "amount": 3.0,
+                  "amount": 2.0,
                   "operation": "add_value",
                   "slot": "offhand"
                 }

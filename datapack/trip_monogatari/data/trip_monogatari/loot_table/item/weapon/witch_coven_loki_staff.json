@@ -16,6 +16,7 @@
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:ranged/loki_staff",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_witch_coven_loki_staff",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 2
+                  "trip_monogatari:tier": 2,
+                  "trip_monogatari:reward_category": "weapon"
                 },
                 "minecraft:enchantments": {
                   "trip_monogatari:_technical/witch_coven_cauldron": 1
@@ -39,22 +41,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
+                  "text": "Tier 2 • Pháp Trượng Cận Chiến 3 Nhánh • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Bùa Nguyền Tam Tỷ Đầm Lầy (Kaidaia, Malificaia & Sylvanaia).",
+                  "text": "Rèn từ Bùa Nguyền Tam Tỷ (Kaidaia, Malificaia & Sylvanaia) — xoay vòng 3 lời nguyền.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Ngẫu Nhiên 3 Chị Em] Vạc Độc Tam Tỷ: Ngẫu nhiên tung lời nguyền 1 trong 3 chị em: Kaidaia (Wither+2 Phép) / Malificaia (Độc II+Yếu) / Sylvanaia (Chậm+Mù+Hồi Máu)!",
+                  "text": "✦ [Luân Phiên 3 Chị Em] Tam Nguyền Cận Chiến: Xoay vòng 3 lời nguyền qua nhịp đánh (khác Sách Phép Stellarity): 1=Kaidaia (Wither 3s) → 2=Malificaia (Độc 3s) → 3=Sylvanaia (Slow II + 2.5 Phép)!",
                   "color": "#C084FC",
                   "italic": false
                 },
                 {
-                  "text": "❝ Ba chị em, ba lời nguyền — chẳng ai đoán được vạc độc hôm nay sẽ rót thứ gì. ❞",
+                  "text": "❝ Đánh đủ 3 nhịp để khép kín vòng nguyền của cả ba chị em. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -66,14 +68,14 @@
                 {
                   "id": "minecraft:base_attack_damage",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 7.199999999999999,
+                  "amount": 5.5,
                   "operation": "add_value",
                   "slot": "mainhand"
                 },
                 {
                   "id": "minecraft:base_attack_speed",
                   "attribute": "minecraft:attack_speed",
-                  "amount": -2.1,
+                  "amount": -2.4,
                   "operation": "add_value",
                   "slot": "mainhand"
                 }

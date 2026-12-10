@@ -5,17 +5,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_sword",
+          "name": "minecraft:heart_of_the_sea",
           "modifier": [
             {
               "type": "minecraft:set_components",
               "components": {
                 "minecraft:item_name": {
-                  "text": "Thánh Kiếm Vực Thẳm Hullbreaker",
+                  "text": "Lõi Thủy Triều Vực Thẳm",
                   "color": "#06B6D4",
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/aquantic_sacred_blade",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "epic",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,11 +27,11 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_hullbreaker_abyssal_blade",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 4
+                  "trip_monogatari:tier": 4,
+                  "trip_monogatari:reward_category": "relic",
+                  "trip_monogatari:curio_slot": "necklace"
                 },
-                "minecraft:enchantments": {
-                  "trip_monogatari:_technical/hullbreaker_maelstrom": 1
-                }
+                "minecraft:enchantment_glint_override": true
               }
             },
             {
@@ -39,22 +40,27 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 4 • Thần Binh Boss 3D",
+                  "text": "Tier 4 • Di Vật Thủy Triều (NECKLACE) • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Ngọc Trai Vực Thẳm Đại Dương (Hullbreaker).",
+                  "text": "Rèn từ Ngọc Trai Vực Thẳm (Hullbreaker) — thay vũ khí trùng để tôn vinh Đinh Ba Aegir!",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Vực Sâu & Combo 3] Áp Suất Vực Thẳm: +2.5 Phép & Slowness II 3s. Đòn thứ 3 tạo Xoáy Nước hút quái 4.5b (+5.0 Phép AoE & Ân Huệ Cá Heo 4s)!",
+                  "text": "✦ Ân Huệ Vực Thẳm (Tay Phụ / NECKLACE): Đeo ở NECKLACE hoặc Tay Phụ: +4.0 Oxy, +35% Bơi nhanh, +2.0 Độ Cứng Giáp; kích hoạt Dolphin's Grace khi chạm nước.",
                   "color": "#06B6D4",
                   "italic": false
                 },
                 {
-                  "text": "❝ Không con tàu nào thoát khỏi vòng xoáy áp suất của cự thú đáy biển sâu. ❞",
+                  "text": "Di Vật Boss (NECKLACE) — Đeo ở /trip curios hoặc cầm Tay Phụ",
+                  "color": "aqua",
+                  "italic": false
+                },
+                {
+                  "text": "❝ Nhịp thở bất tận của đáy đại dương tăm tối. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -64,18 +70,25 @@
               "type": "minecraft:set_attributes",
               "modifiers": [
                 {
-                  "id": "minecraft:base_attack_damage",
-                  "attribute": "minecraft:attack_damage",
-                  "amount": 10.0,
+                  "id": "trip_monogatari:rel_hull_oxy",
+                  "attribute": "minecraft:oxygen_bonus",
+                  "amount": 4.0,
                   "operation": "add_value",
-                  "slot": "mainhand"
+                  "slot": "offhand"
                 },
                 {
-                  "id": "minecraft:base_attack_speed",
-                  "attribute": "minecraft:attack_speed",
-                  "amount": -2.2,
+                  "id": "trip_monogatari:rel_hull_swim",
+                  "attribute": "minecraft:water_movement_efficiency",
+                  "amount": 0.35,
                   "operation": "add_value",
-                  "slot": "mainhand"
+                  "slot": "offhand"
+                },
+                {
+                  "id": "trip_monogatari:rel_hull_tough",
+                  "attribute": "minecraft:armor_toughness",
+                  "amount": 2.0,
+                  "operation": "add_value",
+                  "slot": "offhand"
                 }
               ]
             }

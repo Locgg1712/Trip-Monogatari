@@ -42,7 +42,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tay phụ / Ô Phụ Kiện: +25% Độ cao nhảy & +4 block rơi an toàn.",
+                  "text": "Tay phụ / Ô Phụ Kiện: +22% Độ cao nhảy & +4 block rơi an toàn.",
                   "color": "gray",
                   "italic": false
                 },
@@ -59,7 +59,7 @@
                 {
                   "id": "trip_monogatari:art_cloud_jump",
                   "attribute": "minecraft:jump_strength",
-                  "amount": 0.25,
+                  "amount": 0.22,
                   "operation": "add_multiplied_base",
                   "slot": "offhand"
                 },

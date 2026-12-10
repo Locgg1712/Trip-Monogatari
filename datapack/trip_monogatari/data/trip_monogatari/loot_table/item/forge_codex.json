@@ -11,7 +11,7 @@
               "type": "minecraft:set_components",
               "components": {
                 "minecraft:item_name": {
-                  "text": "Thần Binh Cổ Thư (Forge Codex)",
+                  "text": "Thần Binh Cổ Thư (Forge Codex V2)",
                   "color": "#FACC15",
                   "bold": true
                 },
@@ -40,7 +40,7 @@
                         "bold": true
                       },
                       {
-                        "text": "  Trip Monogatari\n",
+                        "text": " Phiên Bản V2 Cân Bằng\n",
                         "color": "dark_gray",
                         "italic": true
                       },
@@ -49,20 +49,15 @@
                         "color": "dark_purple"
                       },
                       {
-                        "text": "Cách rèn trên Bàn Tế:\n",
-                        "color": "dark_blue",
-                        "bold": true
-                      },
-                      {
-                        "text": "1. Hạ Boss → Bàn Tế hiện ngay tại chỗ (hoặc chế Lõi Bàn Tế ném lên Smithing Table).\n",
+                        "text": "24 Phần Thưởng Boss V2 gồm Vũ Khí, Khiên, Giáp, Pháp Khí & Di Vật Curios.\n\n",
                         "color": "black"
                       },
                       {
-                        "text": "2. Ném (Q) ",
+                        "text": "Ném (Q) ",
                         "color": "black"
                       },
                       {
-                        "text": "Vũ Khí Nền",
+                        "text": "Vật Phẩm Nền",
                         "color": "dark_aqua",
                         "bold": true
                       },
@@ -71,16 +66,16 @@
                         "color": "black"
                       },
                       {
-                        "text": "Chiến Lợi Phẩm Boss",
+                        "text": "Trophy Boss",
                         "color": "dark_red",
                         "bold": true
                       },
                       {
-                        "text": " lên mặt Bàn Tế.\n",
+                        "text": " lên Bàn Tế Rèn.\n",
                         "color": "black"
                       },
                       {
-                        "text": "✦ Giữ nguyên 100% Phù Phép!",
+                        "text": "✦ Giữ 100% Phù Phép!",
                         "color": "dark_green",
                         "bold": true
                       }
@@ -109,8 +104,81 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Đại Họa Thiên Thạch\n\n",
+                        "text": "• Vai trò: Nhật Thực Có Báo Trước\n\n",
                         "color": "black"
+                      },
+                      {
+                        "text": "Cầu Dẫn Khe Nứt Void\n",
+                        "color": "dark_red",
+                        "bold": true
+                      },
+                      {
+                        "text": "• Nền: Warped Fungus Stick\n",
+                        "color": "dark_blue"
+                      },
+                      {
+                        "text": "• Boss: Hàm Răng Cự Xà Hư Vô (Void Worm)\n",
+                        "color": "dark_green"
+                      },
+                      {
+                        "text": "• Vai trò: Mở Khe Nứt Thực Tại (10s CD)\n\n",
+                        "color": "black"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "✦ BÀN TẾ · TIER 4\n",
+                        "color": "dark_purple",
+                        "bold": true
+                      },
+                      {
+                        "text": "━━━━━━━━━━━━━━\n",
+                        "color": "gray"
+                      },
+                      {
+                        "text": "Lõi Phản Ứng Sơ Khai Tremor\n",
+                        "color": "dark_red",
+                        "bold": true
+                      },
+                      {
+                        "text": "• Nền: Warped Fungus Stick\n",
+                        "color": "dark_blue"
+                      },
+                      {
+                        "text": "• Boss: Lõi Phản Ứng Hạt Nhân (Tremorzilla)\n",
+                        "color": "dark_green"
+                      },
+                      {
+                        "text": "• Vai trò: Xả Lò Hạt Nhân 1.0s (14s CD)\n\n",
+                        "color": "black"
+                      },
+                      {
+                        "text": "Lõi Thủy Triều Vực Thẳm\n",
+                        "color": "dark_red",
+                        "bold": true
+                      },
+                      {
+                        "text": "• Nền: Trái Tim Biển\n",
+                        "color": "dark_blue"
+                      },
+                      {
+                        "text": "• Boss: Ngọc Trai Vực Thẳm (Hullbreaker)\n",
+                        "color": "dark_green"
+                      },
+                      {
+                        "text": "• Vai trò: Ân Huệ Vực Thẳm (Tay Phụ / NECKLACE)\n\n",
+                        "color": "black"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "✦ BÀN TẾ · TIER 4\n",
+                        "color": "dark_purple",
+                        "bold": true
+                      },
+                      {
+                        "text": "━━━━━━━━━━━━━━\n",
+                        "color": "gray"
                       },
                       {
                         "text": "Lưỡi Hái Hắc Ám The Forsaken\n",
@@ -126,97 +194,24 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Tiếng Thét Sóng Âm\n\n",
+                        "text": "• Vai trò: Tiếng Thét Sóng Âm\n\n",
                         "color": "black"
-                      }
-                    ],
-                    [
-                      {
-                        "text": "✦ BÀN TẾ · TIER 4\n",
-                        "color": "dark_purple",
-                        "bold": true
                       },
                       {
-                        "text": "━━━━━━━━━━━━━━\n",
-                        "color": "gray"
-                      },
-                      {
-                        "text": "Lưỡi Kiếm Vết Nứt Hư Vô\n",
+                        "text": "Chuông Ôn Dịch Blighted\n",
                         "color": "dark_red",
                         "bold": true
                       },
                       {
-                        "text": "• Nền: Kiếm Netherite\n",
+                        "text": "• Nền: Warped Fungus Stick\n",
                         "color": "dark_blue"
                       },
                       {
-                        "text": "• Boss: Hàm Răng Cự Xà Hư Vô (Void Worm)\n",
+                        "text": "• Boss: Tủy Xương Dịch Bệnh (The Blighted Marrow)\n",
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Xé Toạc Thực Tại\n\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "Thánh Kiếm Vực Thẳm Hullbreaker\n",
-                        "color": "dark_red",
-                        "bold": true
-                      },
-                      {
-                        "text": "• Nền: Kiếm Netherite\n",
-                        "color": "dark_blue"
-                      },
-                      {
-                        "text": "• Boss: Ngọc Trai Vực Thẳm (Hullbreaker)\n",
-                        "color": "dark_green"
-                      },
-                      {
-                        "text": "• Skill: Áp Suất Vực Thẳm\n\n",
-                        "color": "black"
-                      }
-                    ],
-                    [
-                      {
-                        "text": "✦ BÀN TẾ · TIER 4\n",
-                        "color": "dark_purple",
-                        "bold": true
-                      },
-                      {
-                        "text": "━━━━━━━━━━━━━━\n",
-                        "color": "gray"
-                      },
-                      {
-                        "text": "Đại Đao Phản Ứng Hạt Nhân\n",
-                        "color": "dark_red",
-                        "bold": true
-                      },
-                      {
-                        "text": "• Nền: Rìu Netherite\n",
-                        "color": "dark_blue"
-                      },
-                      {
-                        "text": "• Boss: Lõi Phản Ứng Hạt Nhân (Tremorzilla)\n",
-                        "color": "dark_green"
-                      },
-                      {
-                        "text": "• Skill: Tan Chảy Lò Phản Ứng\n\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "Huyết Kiếm Warped Mosco\n",
-                        "color": "dark_red",
-                        "bold": true
-                      },
-                      {
-                        "text": "• Nền: Kiếm Netherite\n",
-                        "color": "dark_blue"
-                      },
-                      {
-                        "text": "• Boss: Túi Huyết Thanh Warped (Warped Mosco)\n",
-                        "color": "dark_green"
-                      },
-                      {
-                        "text": "• Skill: Cơn Đói Huyết Tương\n\n",
+                        "text": "• Vai trò: Hồi Chuông Vùng Dịch 1.0s (12s CD)\n\n",
                         "color": "black"
                       }
                     ],
@@ -229,6 +224,23 @@
                       {
                         "text": "━━━━━━━━━━━━━━\n",
                         "color": "gray"
+                      },
+                      {
+                        "text": "Găng Tay Huyết Tương Mosco\n",
+                        "color": "dark_red",
+                        "bold": true
+                      },
+                      {
+                        "text": "• Nền: Kiếm Netherite\n",
+                        "color": "dark_blue"
+                      },
+                      {
+                        "text": "• Boss: Túi Huyết Thanh Warped (Warped Mosco)\n",
+                        "color": "dark_green"
+                      },
+                      {
+                        "text": "• Vai trò: Hút Huyết Có Giới Hạn\n\n",
+                        "color": "black"
                       },
                       {
                         "text": "Lôi Búa Từ Trường Mjolnir\n",
@@ -244,24 +256,7 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Từ Trường Lôi Đình\n\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "Lưỡi Hái Tử Linh Morbex\n",
-                        "color": "dark_red",
-                        "bold": true
-                      },
-                      {
-                        "text": "• Nền: Kiếm Netherite\n",
-                        "color": "dark_blue"
-                      },
-                      {
-                        "text": "• Boss: Cổ Thư Hắc Ám Morbex (Morbex the Feared One)\n",
-                        "color": "dark_green"
-                      },
-                      {
-                        "text": "• Skill: Gặt Hái Linh Hồn\n\n",
+                        "text": "• Vai trò: Từ Trường Lôi Đình\n\n",
                         "color": "black"
                       }
                     ],
@@ -276,29 +271,12 @@
                         "color": "gray"
                       },
                       {
-                        "text": "Trường Kiếm Dịch Bệnh Blighted\n",
+                        "text": "Nhãn Cầu Tiên Tri Farseer\n",
                         "color": "dark_red",
                         "bold": true
                       },
                       {
-                        "text": "• Nền: Kiếm Netherite\n",
-                        "color": "dark_blue"
-                      },
-                      {
-                        "text": "• Boss: Tủy Xương Dịch Bệnh (The Blighted Marrow)\n",
-                        "color": "dark_green"
-                      },
-                      {
-                        "text": "• Skill: Ôn Dịch Lây Lan\n\n",
-                        "color": "black"
-                      },
-                      {
-                        "text": "Trọng Kiếm Tiên Tri Farseer\n",
-                        "color": "dark_red",
-                        "bold": true
-                      },
-                      {
-                        "text": "• Nền: Kiếm Netherite\n",
+                        "text": "• Nền: Mắt Ender\n",
                         "color": "dark_blue"
                       },
                       {
@@ -306,22 +284,11 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Thấu Thị Đoạt Hồn\n\n",
+                        "text": "• Vai trò: Soi Điểm Yếu (Mỗi 8s)\n\n",
                         "color": "black"
-                      }
-                    ],
-                    [
-                      {
-                        "text": "✦ BÀN TẾ · TIER 3\n",
-                        "color": "dark_purple",
-                        "bold": true
                       },
                       {
-                        "text": "━━━━━━━━━━━━━━\n",
-                        "color": "gray"
-                      },
-                      {
-                        "text": "Yêu Đao Muramasa Của Shogun\n",
+                        "text": "Yêu Đao Muramasa\n",
                         "color": "dark_red",
                         "bold": true
                       },
@@ -334,8 +301,19 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Nhất Kích Cư Hợp\n\n",
+                        "text": "• Vai trò: Nhất Kích Cư Hợp\n\n",
                         "color": "black"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "✦ BÀN TẾ · TIER 3\n",
+                        "color": "dark_purple",
+                        "bold": true
+                      },
+                      {
+                        "text": "━━━━━━━━━━━━━━\n",
+                        "color": "gray"
                       },
                       {
                         "text": "Đại Rìu Ác Quỷ Địa Ngục\n",
@@ -351,7 +329,24 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Tân Tinh Lưu Huỳnh\n\n",
+                        "text": "• Vai trò: Trừng Phạt Lưu Huỳnh\n\n",
+                        "color": "black"
+                      },
+                      {
+                        "text": "Ấn Ký Gặt Hồn Morbex\n",
+                        "color": "dark_red",
+                        "bold": true
+                      },
+                      {
+                        "text": "• Nền: Mảnh Thạch Anh Tím\n",
+                        "color": "dark_blue"
+                      },
+                      {
+                        "text": "• Boss: Cổ Thư Hắc Ám Morbex (Morbex the Feared One)\n",
+                        "color": "dark_green"
+                      },
+                      {
+                        "text": "• Vai trò: Thu Hoạch Mảnh Hồn (10s CD)\n\n",
                         "color": "black"
                       }
                     ],
@@ -379,7 +374,7 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Quá Tải Lõi Lò\n\n",
+                        "text": "• Vai trò: Mìn Lõi Redstone\n\n",
                         "color": "black"
                       },
                       {
@@ -396,7 +391,7 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Huyết Chiến Cuồng Nộ\n\n",
+                        "text": "• Vai trò: Cuồng Chiến Đổi Máu\n\n",
                         "color": "black"
                       }
                     ],
@@ -411,12 +406,29 @@
                         "color": "gray"
                       },
                       {
-                        "text": "Lichblade Bất Tử Thức Tỉnh\n",
+                        "text": "Giáp Vai Hắc Kỵ Sĩ\n",
                         "color": "dark_red",
                         "bold": true
                       },
                       {
-                        "text": "• Nền: Kiếm Kim Cương\n",
+                        "text": "• Nền: Giáp Ngực Kim Cương\n",
+                        "color": "dark_blue"
+                      },
+                      {
+                        "text": "• Boss: Huy Hiệu Hắc Kỵ Sĩ (Mega Knight)\n",
+                        "color": "dark_green"
+                      },
+                      {
+                        "text": "• Vai trò: Thiết Giáp Bất Chấp (-5% Tốc Đổi Lấy +15% Kháng Đẩy)\n\n",
+                        "color": "black"
+                      },
+                      {
+                        "text": "Lõi Linh Hồn Bất Tử\n",
+                        "color": "dark_red",
+                        "bold": true
+                      },
+                      {
+                        "text": "• Nền: Mảnh Echo\n",
                         "color": "dark_blue"
                       },
                       {
@@ -424,8 +436,19 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Lời Nguyền Mộ Cổ\n\n",
+                        "text": "• Vai trò: Khiên Hộ Mệnh Tối Đa 1 Lần / 45s\n\n",
                         "color": "black"
+                      }
+                    ],
+                    [
+                      {
+                        "text": "✦ BÀN TẾ · TIER 2\n",
+                        "color": "dark_purple",
+                        "bold": true
+                      },
+                      {
+                        "text": "━━━━━━━━━━━━━━\n",
+                        "color": "gray"
                       },
                       {
                         "text": "Quyền Trượng Tam Tỷ Phù Thủy\n",
@@ -441,35 +464,7 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Vạc Độc Tam Tỷ\n\n",
-                        "color": "black"
-                      }
-                    ],
-                    [
-                      {
-                        "text": "✦ BÀN TẾ · TIER 2\n",
-                        "color": "dark_purple",
-                        "bold": true
-                      },
-                      {
-                        "text": "━━━━━━━━━━━━━━\n",
-                        "color": "gray"
-                      },
-                      {
-                        "text": "Trọng Kiếm Hắc Kỵ Sĩ\n",
-                        "color": "dark_red",
-                        "bold": true
-                      },
-                      {
-                        "text": "• Nền: Kiếm Kim Cương\n",
-                        "color": "dark_blue"
-                      },
-                      {
-                        "text": "• Boss: Huy Hiệu Hắc Kỵ Sĩ (Mega Knight)\n",
-                        "color": "dark_green"
-                      },
-                      {
-                        "text": "• Skill: Liên Hoàn Địa Chấn\n\n",
+                        "text": "• Vai trò: Tam Nguyền Cận Chiến\n\n",
                         "color": "black"
                       },
                       {
@@ -486,7 +481,7 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Phản Xung Phalanx\n\n",
+                        "text": "• Vai trò: Phản Xung Phalanx\n\n",
                         "color": "black"
                       }
                     ],
@@ -501,12 +496,12 @@
                         "color": "gray"
                       },
                       {
-                        "text": "Đại Kiếm Vương Quyền Sa Ngã\n",
+                        "text": "Ấn Tín Đấu Trường Sa Ngã\n",
                         "color": "dark_red",
                         "bold": true
                       },
                       {
-                        "text": "• Nền: Kiếm Kim Cương\n",
+                        "text": "• Nền: Thỏi Vàng\n",
                         "color": "dark_blue"
                       },
                       {
@@ -514,7 +509,7 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Phán Quyết Băng Vương\n\n",
+                        "text": "• Vai trò: Danh Dự Đấu Sĩ Solo (8s CD)\n\n",
                         "color": "black"
                       },
                       {
@@ -531,7 +526,7 @@
                         "color": "dark_green"
                       },
                       {
-                        "text": "• Skill: Tham Lam Hút Huyết\n\n",
+                        "text": "• Vai trò: Tham Lam Săn Kho Báu\n\n",
                         "color": "black"
                       }
                     ],
@@ -546,20 +541,20 @@
                         "color": "gray"
                       },
                       {
-                        "text": "4 Thần Binh rèn trực tiếp trên Bàn Chế Tạo (hoặc 20% rơi Boss):\n\n",
+                        "text": "4 Phần Thưởng chế trên Bàn Chế Tạo (hoặc 20% rơi Boss):\n\n",
                         "color": "black"
                       },
                       {
-                        "text": "• Cung Thiên Giới Freya\n",
+                        "text": "• Cung Hỗ Trợ Freya\n",
                         "color": "dark_purple",
                         "bold": true
                       },
                       {
-                        "text": "  (Cung + Nether Star + Amethyst)\n",
+                        "text": "  (Cung + Ngọc Ender + Amethyst)\n",
                         "color": "dark_gray"
                       },
                       {
-                        "text": "• Đinh Ba Đại Dương Aegir\n",
+                        "text": "• Đinh Ba Hải Thần Aegir\n",
                         "color": "dark_blue",
                         "bold": true
                       },
@@ -577,12 +572,12 @@
                         "color": "dark_gray"
                       },
                       {
-                        "text": "• Thánh Khiên Ánh Sáng\n",
+                        "text": "• Thánh Ấn Hộ Mệnh\n",
                         "color": "gold",
                         "bold": true
                       },
                       {
-                        "text": "  (Khiên + Nether Star + Gold)\n",
+                        "text": "  (Warped Stick + Nether Star)\n",
                         "color": "dark_gray"
                       }
                     ]
@@ -590,12 +585,12 @@
                 },
                 "minecraft:lore": [
                   {
-                    "text": "Sách Hướng Dẫn Rèn 24 Thần Binh 3D",
+                    "text": "Sách Hướng Dẫn Rèn 24 Phần Thưởng Boss V2",
                     "color": "gold",
                     "italic": false
                   },
                   {
-                    "text": "Mở đọc toàn bộ công thức Bàn Tế Rèn & Bàn Chế Tạo!",
+                    "text": "Mở đọc đủ Vũ Khí, Giáp, Pháp Khí & Di Vật Curios!",
                     "color": "gray",
                     "italic": false
                   }

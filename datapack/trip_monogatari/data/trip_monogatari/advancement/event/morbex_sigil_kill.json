@@ -1,0 +1,28 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "slots": {
+              "weapon.*": {
+                "predicates": {
+                  "minecraft:custom_data": {
+                    "trip_monogatari:item": "weapon_morbex_magi_scythe"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:item/relic/morbex_sigil_kill"
+  }
+}

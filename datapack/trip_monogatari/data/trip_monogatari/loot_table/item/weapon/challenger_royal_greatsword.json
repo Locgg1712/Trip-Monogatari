@@ -5,17 +5,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond_sword",
+          "name": "minecraft:gold_ingot",
           "modifier": [
             {
               "type": "minecraft:set_components",
               "components": {
                 "minecraft:item_name": {
-                  "text": "Đại Kiếm Vương Quyền Sa Ngã",
+                  "text": "Ấn Tín Đấu Trường Sa Ngã",
                   "color": "#EAB308",
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/ancient_royal_great_sword",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,11 +27,11 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_challenger_royal_greatsword",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 2
+                  "trip_monogatari:tier": 2,
+                  "trip_monogatari:reward_category": "relic",
+                  "trip_monogatari:curio_slot": "ring"
                 },
-                "minecraft:enchantments": {
-                  "trip_monogatari:_technical/challenger_frost_judgment": 1
-                }
+                "minecraft:enchantment_glint_override": true
               }
             },
             {
@@ -39,22 +40,27 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
+                  "text": "Tier 2 • Ấn Đấu Tay Đôi (RING) • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Vương Miện Vị Vua Sa Ngã (Fair Challenger).",
+                  "text": "Rèn từ Vương Miện Vị Vua Sa Ngã (Fair Challenger) — thưởng riêng cho lối chơi solo kỹ năng.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Băng Giá & Combo 3] Phán Quyết Băng Vương: +1.5 Phép & Slowness II 3s. Đòn thứ 3 giáng Phán Quyết Đóng Băng (Slowness IV 2.5s & +3.5 Xuyên Giáp)!",
-                  "color": "#6AE4FF",
+                  "text": "✦ Danh Dự Đấu Sĩ Solo (8s CD): Đeo ở RING hoặc Tay Phụ (+1.0 DMG, +1.0 Giáp). Cầm Tay Phụ khi chiến đấu đơn độc (không đồng đội 16b) tự nhận Resistance I (2s)!",
+                  "color": "#EAB308",
                   "italic": false
                 },
                 {
-                  "text": "❝ Lời thề danh dự của vị vua băng giá — phán quyết lạnh thấu xương tủy. ❞",
+                  "text": "Di Vật Boss (RING) — Đeo ở /trip curios hoặc cầm Tay Phụ",
+                  "color": "aqua",
+                  "italic": false
+                },
+                {
+                  "text": "❝ Vinh quang thuộc về người dám đứng một mình trước vương quyền. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -64,18 +70,18 @@
               "type": "minecraft:set_attributes",
               "modifiers": [
                 {
-                  "id": "minecraft:base_attack_damage",
+                  "id": "trip_monogatari:rel_chal_dmg",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 7.6,
+                  "amount": 1.0,
                   "operation": "add_value",
-                  "slot": "mainhand"
+                  "slot": "offhand"
                 },
                 {
-                  "id": "minecraft:base_attack_speed",
-                  "attribute": "minecraft:attack_speed",
-                  "amount": -2.4,
+                  "id": "trip_monogatari:rel_chal_arm",
+                  "attribute": "minecraft:armor",
+                  "amount": 1.0,
                   "operation": "add_value",
-                  "slot": "mainhand"
+                  "slot": "offhand"
                 }
               ]
             }

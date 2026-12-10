@@ -11,11 +11,12 @@
               "type": "minecraft:set_components",
               "components": {
                 "minecraft:item_name": {
-                  "text": "Huyết Kiếm Warped Mosco",
+                  "text": "Găng Tay Huyết Tương Mosco",
                   "color": "#14B8A6",
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/bloodedge",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_hemolymph_bloodedge",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 3
+                  "trip_monogatari:tier": 3,
+                  "trip_monogatari:reward_category": "weapon"
                 },
                 "minecraft:enchantments": {
                   "trip_monogatari:_technical/mosco_blood_frenzy": 1
@@ -39,22 +41,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
+                  "text": "Tier 3 • Găng Hấp Huyết Giới Hạn • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Túi Huyết Thanh Biến Dị (Warped Mosco).",
+                  "text": "Rèn từ Túi Huyết Thanh Biến Dị (Warped Mosco) — đánh gần (-0.25 tầm) đổi lấy hồi 4 HP mỗi 6s.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Hấp Huyết & Combo 3] Cơn Đói Huyết Tương: Gây Weakness 3s & Hồi Máu Regen II 2s. Đòn thứ 3 hút cạn huyết tương (+4.0 Xuyên Giáp, Hồi Máu Tức Thì & Sức Mạnh I 3s)!",
+                  "text": "✦ [Găng Hấp Huyết (6s CD)] Hút Huyết Có Giới Hạn: Găng tay tốc độ cao (-0.25 tầm đánh): Đòn 3 (6s CD) hút sinh lực (+2.0 Phép & hồi đúng 4 HP — KHÔNG Regen vô hạn!).",
                   "color": "#14B8A6",
                   "italic": false
                 },
                 {
-                  "text": "❝ Cơn khát huyết tương Nether không bao giờ ngủ yên trên lưỡi đao đỏ thẫm. ❞",
+                  "text": "❝ Áp sát lấy máu đổi máu, nhưng không thể bất tử nhờ tốc đánh. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -66,14 +68,21 @@
                 {
                   "id": "minecraft:base_attack_damage",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 8.8,
+                  "amount": 5.8,
                   "operation": "add_value",
                   "slot": "mainhand"
                 },
                 {
                   "id": "minecraft:base_attack_speed",
                   "attribute": "minecraft:attack_speed",
-                  "amount": -2.3,
+                  "amount": -2.2,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "trip_monogatari:wp_reach",
+                  "attribute": "minecraft:entity_interaction_range",
+                  "amount": -0.25,
                   "operation": "add_value",
                   "slot": "mainhand"
                 }

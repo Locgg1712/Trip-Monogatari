@@ -16,6 +16,7 @@
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/mjolnir",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_magnetron_mjolnir",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 3
+                  "trip_monogatari:tier": 3,
+                  "trip_monogatari:reward_category": "weapon"
                 },
                 "minecraft:enchantments": {
                   "trip_monogatari:_technical/magnetron_polarity_storm": 1
@@ -39,22 +41,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
+                  "text": "Tier 3 • Búa Lôi Từ (Hút & Sét) • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Lõi Nam Châm Hầm Mỏ Sâu (Magnetron).",
+                  "text": "Rèn từ Lõi Nam Châm (Magnetron) — hút gọn đội hình rồi giáng sét có kiểm soát (5s CD).",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Lôi Từ & Combo 3] Từ Trường Lôi Đình: +2.0 Phép & 30% giáng Sét. Đòn thứ 3 hút từ trường 4.5b rồi giáng Sét Lôi Đình (+4.5 Phép AoE)!",
+                  "text": "✦ [Hút Từ & Sét Combo 3 (5s CD)] Từ Trường Lôi Đình: Đánh dấu Glowing (4s). Đòn 3 (5s CD): hút quái trong 4.0b về tâm rồi giáng 1 tia Sét chuẩn xác (+4.0 Phép AoE 3.5b)!",
                   "color": "#3B82F6",
                   "italic": false
                 },
                 {
-                  "text": "❝ Kéo trọn kẻ thù vào tâm bão từ trường trước khi giáng búa lôi đình. ❞",
+                  "text": "❝ Khác biệt với Fluffy Hammer: Mjolnir gom từ trường và gọi lôi đình theo nhịp. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -66,14 +68,14 @@
                 {
                   "id": "minecraft:base_attack_damage",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 9.4,
+                  "amount": 8.2,
                   "operation": "add_value",
                   "slot": "mainhand"
                 },
                 {
                   "id": "minecraft:base_attack_speed",
                   "attribute": "minecraft:attack_speed",
-                  "amount": -2.6,
+                  "amount": -3.0,
                   "operation": "add_value",
                   "slot": "mainhand"
                 }

@@ -42,7 +42,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tay phụ / Ô Phụ Kiện: +1.2 Sát thương & +1 Tim tối đa.",
+                  "text": "Tay phụ / Ô Phụ Kiện: +0.8 Sát thương & +1 Tim tối đa.",
                   "color": "gray",
                   "italic": false
                 },
@@ -59,7 +59,7 @@
                 {
                   "id": "trip_monogatari:art_vamp_dmg",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 1.2,
+                  "amount": 0.8,
                   "operation": "add_value",
                   "slot": "offhand"
                 },

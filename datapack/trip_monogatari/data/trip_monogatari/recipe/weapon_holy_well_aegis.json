@@ -3,25 +3,26 @@
   "category": "equipment",
   "pattern": [
     "GNG",
-    "DSD",
+    "DWD",
     "GDG"
   ],
   "key": {
     "G": "minecraft:gold_block",
     "N": "minecraft:nether_star",
     "D": "minecraft:diamond",
-    "S": "minecraft:shield"
+    "W": "minecraft:warped_fungus_on_a_stick"
   },
   "result": {
-    "id": "minecraft:shield",
+    "id": "minecraft:warped_fungus_on_a_stick",
     "count": 1,
     "components": {
       "minecraft:item_name": {
-        "text": "Thánh Khiên Ánh Sáng (3D)",
+        "text": "Thánh Ấn Hộ Mệnh (3D)",
         "color": "#FDE047",
         "bold": true
       },
       "minecraft:item_model": "trip_monogatari:shield/holy_well_shield",
+      "minecraft:max_stack_size": 1,
       "minecraft:rarity": "epic",
       "minecraft:unbreakable": {},
       "minecraft:tooltip_display": {
@@ -32,44 +33,34 @@
       "minecraft:custom_data": {
         "trip_monogatari:item": "weapon_holy_well_aegis",
         "trip_monogatari:is_boss_weapon": true,
-        "trip_monogatari:tier": 4
+        "trip_monogatari:tier": 4,
+        "trip_monogatari:reward_category": "focus"
       },
+      "minecraft:use_cooldown": {
+        "seconds": 12.0,
+        "cooldown_group": "trip_monogatari:focus_holy_well_aegis"
+      },
+      "minecraft:enchantment_glint_override": true,
       "minecraft:lore": [
         {
-          "text": "Cấp Trang Bị: Tier 4 • Thần Binh Boss 3D",
+          "text": "Tier 4 • Thánh Ấn Bảo Vệ Party (12s CD) • Phần Thưởng Boss V2",
           "color": "gold",
           "italic": false
         },
         {
-          "text": "Chế tạo 3×3 hoặc rơi từ Luxtructosaurus (20%) & Fair Challenger (15%) (+5 Giáp, +2 Tim).",
+          "text": "Chế tạo 3×3 hoặc rơi 20% từ Luxtructosaurus & 15% Fair Challenger.",
           "color": "gray",
           "italic": false
         },
         {
-          "text": "✦ [Đỡ Đòn Khiên (1.5s CD)] Thánh Quang Hồi Sinh: Đỡ đòn thành công bùng hào quang vàng hồi máu (Instant Health I + Regen II 3s) cho bạn & đồng đội 5b, thiêu đốt 5.0 Phép quái xung quanh!",
+          "text": "✦ Vòng Thánh Quang Hộ Đội (12s CD): Chuột Phải (12s CD): dựng vòng Thánh Quang 5b hồi Regen I (4s) + Resistance I (3s) cho đồng đội (không trùng Starstruck Shield!).",
           "color": "#FDE047",
           "italic": false
         },
         {
-          "text": "❝ Che chở đồng đội trong hiểm nguy, thánh quang sẽ chữa lành mọi vết thương. ❞",
+          "text": "❝ Giữ nhịp sống cho cả tổ đội giữa cơn bão tuyệt kỹ Boss. ❞",
           "color": "#AAAAAA",
           "italic": true
-        }
-      ],
-      "minecraft:attribute_modifiers": [
-        {
-          "type": "minecraft:armor",
-          "id": "trip_monogatari:shield_armor",
-          "amount": 5.0,
-          "operation": "add_value",
-          "slot": "offhand"
-        },
-        {
-          "type": "minecraft:max_health",
-          "id": "trip_monogatari:shield_hp",
-          "amount": 4.0,
-          "operation": "add_value",
-          "slot": "offhand"
         }
       ]
     }

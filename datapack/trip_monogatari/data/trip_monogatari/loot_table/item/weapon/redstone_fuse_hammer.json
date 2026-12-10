@@ -16,6 +16,7 @@
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/powerfusehammer",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_redstone_fuse_hammer",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 2
+                  "trip_monogatari:tier": 2,
+                  "trip_monogatari:reward_category": "weapon"
                 },
                 "minecraft:enchantments": {
                   "trip_monogatari:_technical/redstone_core_overload": 1
@@ -39,22 +41,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
+                  "text": "Tier 2 • Búa Đặt Mìn (5s CD) • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Lõi Lò Redstone Cổ Đại (Redstone Golem).",
+                  "text": "Rèn từ Lõi Lò Redstone (Redstone Golem) — kiểm soát khu vực bằng mìn hẹn giờ 1.0s.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Lõi Lò & Combo 3] Quá Tải Lõi Lò: +2.0 Phép & tia lửa Redstone. Đòn thứ 3 kích nổ Bãi Mìn Redstone 4b (+4.0 Phép AoE & Slowness II 3s)!",
+                  "text": "✦ [Đặt Mìn Hẹn Giờ 1s (5s CD)] Mìn Lõi Redstone: Nặng nhưng chắc chắn: Đòn 3 (5s CD) gài Mìn Redstone tại chân mục tiêu — nháy vòng cảnh báo 1.0s rồi nổ 3.5b (+4.0 Phép & Slowness II 2.5s)!",
                   "color": "#EF4444",
                   "italic": false
                 },
                 {
-                  "text": "❝ Mỗi cú đập tích nhiệt lõi lò cho tới khoảnh khắc bãi mìn bùng nổ. ❞",
+                  "text": "❝ Chậm rãi gài mìn, khống chế địa bàn thay vì vung búa mù quáng. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -66,14 +68,14 @@
                 {
                   "id": "minecraft:base_attack_damage",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 8.2,
+                  "amount": 8.5,
                   "operation": "add_value",
                   "slot": "mainhand"
                 },
                 {
                   "id": "minecraft:base_attack_speed",
                   "attribute": "minecraft:attack_speed",
-                  "amount": -2.8,
+                  "amount": -3.15,
                   "operation": "add_value",
                   "slot": "mainhand"
                 }

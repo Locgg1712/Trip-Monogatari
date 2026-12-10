@@ -25,7 +25,7 @@
       label: "Trip Monogatari RPG",
       items: [
         { id: "bosses", label: "20 Boss 3D & Scaling", badge: DATA.meta.counts.bosses },
-        { id: "weapons", label: "24 Thần Binh 3D", badge: "24 Kỹ Năng" },
+        { id: "weapons", label: "24 Phần Thưởng Boss V2", badge: "V2 Balance" },
         { id: "tierlist", label: "Xếp Hạng Vũ Khí (Tier S+)", badge: `${DATA.meta.counts.tierTotal} Món` },
         { id: "artifacts", label: "Cổ Vật & Phụ Kiện", badge: `${DATA.meta.counts.artifacts} Món` },
         { id: "eyes", label: "16 Mắt Ender 3D", badge: "12/16 Mở" },
@@ -52,6 +52,7 @@
     calcBossId: DATA.bosses.find((b) => b.id === "luxtructosaurus")?.id || DATA.bosses[0].id,
     calcPlayers: 3,
     weaponTier: "ALL",
+    weaponCat: "ALL",
     weaponQuery: "",
     tierRank: "ALL",
     tierSource: "ALL",
@@ -654,33 +655,40 @@
       ${renderNavboxAndFooter()}`;
   }
 
-  // ==================== PAGE 4: 24 SIGNATURE 3D WEAPONS ====================
+  // ==================== PAGE 4: 24 V2 BOSS REWARDS ====================
   function renderWeapons() {
     const q = state.weaponQuery.trim().toLowerCase();
     const filtered = DATA.weapons.filter((w) => {
       if (state.weaponTier !== "ALL" && String(w.tier) !== state.weaponTier) return false;
-      if (q && !(w.name.toLowerCase().includes(q) || w.passiveName.toLowerCase().includes(q) || w.passiveDesc.toLowerCase().includes(q) || w.bossTitle.toLowerCase().includes(q))) return false;
+      if (state.weaponCat === "COMBAT" && !(w.category === "weapon" || w.category === "shield")) return false;
+      if (state.weaponCat === "FOCUS" && w.category !== "focus") return false;
+      if (state.weaponCat === "RELIC" && !(w.category === "relic" || w.category === "armor")) return false;
+      if (q && !(w.name.toLowerCase().includes(q) || (w.roleLabel || "").toLowerCase().includes(q) || w.passiveName.toLowerCase().includes(q) || w.passiveDesc.toLowerCase().includes(q) || w.bossTitle.toLowerCase().includes(q))) return false;
       return true;
     });
 
+    const combatCnt = DATA.weapons.filter((w) => w.category === "weapon" || w.category === "shield").length;
+    const focusCnt = DATA.weapons.filter((w) => w.category === "focus").length;
+    const relicCnt = DATA.weapons.filter((w) => w.category === "relic" || w.category === "armor").length;
+
     return `
-      ${breadcrumbs("24 Thần Binh Boss 3D")}
+      ${breadcrumbs("24 Phần Thưởng Boss Độc Bản V2")}
       <div class="wiki-title-bar">
         <div>
-          <h1>⚔️ 24 Thần Binh Boss 3D &amp; 24 Kỹ Năng Cốt Truyện Độc Bản</h1>
-          <p class="wiki-subtitle">Chuẩn thiết kế Stellarity 6.0.1: mỗi món có ảnh 3D riêng, Bất Hoại (<code>Unbreakable</code>), 24 kỹ năng Zero-Tick không trùng lặp (Combo AoE, Hành Quyết, Bắn Tên Mưa Sao, Phản Đòn Khiên) &amp; câu thoại cốt truyện!</p>
+          <h1>⚔️ 24 Phần Thưởng Boss Độc Bản (Bản Cân Bằng V2 × Stellarity 6.0.1)</h1>
+          <p class="wiki-subtitle">Không còn làm lỗi thời đồ Stellarity! 24 món được chia vai trò rõ ràng: <strong>${combatCnt} Vũ Khí &amp; Khiên Sidegrade</strong> (cân DPS theo chuẩn Stellarity 6.0.1, giới hạn cooldown, không execute Boss), <strong>${focusCnt} Pháp Khí Chuột Phải</strong> (<code>use_cooldown</code>) và <strong>${relicCnt} Di Vật Curios &amp; Giáp Nặng Boss</strong>.</p>
         </div>
       </div>
 
       <div class="callout" style="margin-bottom:14px">
-        <h4>⚒️ Cơ Chế Bàn Tế Rèn Thần Binh 3D &amp; Thần Binh Cổ Thư (Chuẩn Stellarity 6.0.1)</h4>
+        <h4>⚒️ Cơ Chế Bàn Tế Rèn 3D &amp; Thần Binh Cổ Thư V2 (Chuẩn Stellarity 6.0.1)</h4>
         <div class="grid-2" style="gap:14px;align-items:start;margin-top:8px">
           <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.7">
             <p style="margin:0 0 6px">Ngoài tỉ lệ rơi thẳng <strong>25%</strong> khi hạ Boss, bạn có thể rèn chắc chắn <strong>100%</strong> ngay trong thế giới:</p>
             <ol style="margin:0;padding-left:18px">
               <li><strong>Dựng Bàn Tế Rèn:</strong> Ngay khi hạ bất kỳ Boss nào, một <strong>Bàn Tế Rèn Thần Binh</strong> phát sáng tự hiện ra tại chỗ! Hoặc chế tạo <strong>Lõi Bàn Tế</strong> (bên cạnh) rồi ném (<code>Q</code>) lên khối <code>Smithing Table</code> / <code>Lodestone</code> để dựng cố định ở căn cứ.</li>
-              <li><strong>Lấy Sách Công Thức (như Endonomicon):</strong> Boss rơi <strong>Sách Ấn Ký Trống</strong> (hoặc dùng <code>Book</code> thường) → ném lên mặt Bàn Tế → biến thành <strong>Thần Binh Cổ Thư</strong> chứa trọn bộ 24 công thức rèn!</li>
-              <li><strong>Rèn Thần Binh 3D (Giữ Nguyên 100% Phù Phép!):</strong> Ném (<code>Q</code>) <strong>Vũ Khí / Khiên nền</strong> + <strong>Chiến Lợi Phẩm Boss</strong> lên mặt Bàn Tế → Bàn Tế tự động hợp nhất &amp; chuyển toàn bộ Enchantments (Sharpness V, Mending...) sang Thần Binh 3D mới!</li>
+              <li><strong>Lấy Sách Công Thức:</strong> Boss rơi <strong>Sách Ấn Ký Trống</strong> (hoặc dùng <code>Book</code> thường) → ném lên mặt Bàn Tế → biến thành <strong>Thần Binh Cổ Thư V2</strong> ghi rõ Vật Phẩm Nền chuẩn của từng món!</li>
+              <li><strong>Rèn Trên Bàn Tế (Giữ 100% Phù Phép!):</strong> Ném (<code>Q</code>) đúng <strong>Vật Phẩm Nền</strong> (<code>Kiếm/Rìu/Giáp/Warped Stick/Ngọc...</code>) + <strong>Chiến Lợi Phẩm Boss</strong> lên Bàn Tế → hợp nhất tức thì &amp; giữ nguyên Phù Phép! (Hoàn toàn tách biệt với <em>Altar of the Accursed</em> của Stellarity.)</li>
             </ol>
           </div>
           <div>
@@ -690,10 +698,20 @@
       </div>
 
       <div class="filter-bar">
-        <input id="weaponSearchInput" class="filter-input" type="search" placeholder="Tìm tên vũ khí, kỹ năng (Xuyên Giáp, Hành Quyết, Khiên, Sét...), tên Boss..." value="${esc(state.weaponQuery)}" />
+        <input id="weaponSearchInput" class="filter-input" type="search" placeholder="Tìm tên phần thưởng, vai trò (Pháp Khí, Di Vật, Giáp, Katana, Mìn...), tên Boss..." value="${esc(state.weaponQuery)}" />
         <div class="tab-pills">
           ${[
             ["ALL", `Tất cả (${DATA.weapons.length})`],
+            ["COMBAT", `Vũ Khí & Khiên (${combatCnt})`],
+            ["FOCUS", `Pháp Khí Chuột Phải (${focusCnt})`],
+            ["RELIC", `Di Vật & Giáp Boss (${relicCnt})`],
+          ]
+            .map(([k, lbl]) => `<button class="tab-btn ${state.weaponCat === k ? "active" : ""}" data-weapon-cat="${k}" type="button">${lbl}</button>`)
+            .join("")}
+        </div>
+        <div class="tab-pills">
+          ${[
+            ["ALL", "Mọi Tier"],
             ["5", "Tier 5 (1)"],
             ["4", "Tier 4 (6)"],
             ["3", "Tier 3 (9)"],
@@ -711,7 +729,15 @@
             const statLine =
               w.dmg !== null
                 ? `<span class="badge gold">${w.dmg} DMG</span><span class="badge">${w.atkPerSec}/s</span>`
-                : `<span class="badge steel">${w.shieldArmor ? `+${w.shieldArmor} Giáp` : "Cung 3D Tầm Xa"}</span>${w.shieldHp ? `<span class="badge crimson">+${w.shieldHp / 2} Tim</span>` : ""}${w.shieldKb ? `<span class="badge">+${Math.round(w.shieldKb * 100)}% Kháng KB</span>` : ""}`;
+                : w.shieldArmor
+                ? `<span class="badge steel">+${w.shieldArmor} Giáp</span>${w.shieldKb ? `<span class="badge">+${Math.round(w.shieldKb * 100)}% Kháng KB</span>` : ""}`
+                : w.category === "focus"
+                ? `<span class="badge burgundy">Pháp Khí · ${w.useCd || 10}s CD</span>`
+                : w.category === "armor"
+                ? `<span class="badge steel">+8 Giáp · +2 Toughness</span>`
+                : w.category === "relic"
+                ? `<span class="badge emerald">Di Vật (${(w.curioSlot || "OFFHAND").toUpperCase()})</span>`
+                : `<span class="badge steel">Cung Hỗ Trợ Party</span>`;
             return `
             <div class="card clickable" data-weapon-modal="${esc(w.id)}">
               <div class="card-title-row">
@@ -720,10 +746,11 @@
                   <h3 style="color:${esc(w.color)}">${esc(w.name)}</h3>
                   <div class="badge-row">
                     <span class="badge ${weaponTierClass(w.tier)}">Tier ${w.tier}</span>
+                    <span class="badge">${esc(w.roleLabel || w.categoryLabel || "Phần Thưởng")}</span>
                     ${statLine}
                     <span class="badge burgundy">${esc(w.triggerLabel)}</span>
                   </div>
-                  <div class="sub-id" style="margin-top:4px">Boss nguồn: <strong>${esc(w.bossTitle)}</strong></div>
+                  <div class="sub-id" style="margin-top:4px">Boss nguồn: <strong>${esc(w.bossTitle)}</strong> · Nền: <code>${esc(w.base)}</code></div>
                 </div>
               </div>
               <div class="lore-box">
@@ -1388,12 +1415,16 @@
           <img src="${esc(w.icon)}" alt="${esc(w.name)}" />
         </div>
         <div class="wiki-infobox">
-          <div class="infobox-banner">Thông Số Thần Binh 3D</div>
+          <div class="infobox-banner">Thông Số Phần Thưởng Boss V2</div>
           <table class="infobox-table">
+            <tr><th>Phân loại</th><td><strong>${esc(w.categoryLabel || "Vũ Khí")}</strong> · ${esc(w.roleLabel || "")}</td></tr>
             <tr><th>Cấp độ</th><td><strong>Tier ${w.tier}</strong> • Bất Hoại (<code>Unbreakable</code>)</td></tr>
-            <tr><th>Nền rèn</th><td><code>${esc(w.base)}</code></td></tr>
-            ${w.dmg !== null ? `<tr><th>Sát thương</th><td><strong>${w.dmg} DMG</strong> (${w.atkPerSec} đòn/giây)</td></tr>` : ""}
-            ${w.shieldArmor ? `<tr><th>Giáp Tay Phụ</th><td><strong>+${w.shieldArmor} Giáp</strong>${w.shieldHp ? ` · +${w.shieldHp / 2} Tim` : ""}${w.shieldKb ? ` · +${Math.round(w.shieldKb * 100)}% KB` : ""}</td></tr>` : ""}
+            <tr><th>Vật phẩm nền</th><td><code>${esc(w.base)}</code></td></tr>
+            ${w.dmg !== null ? `<tr><th>Sát thương</th><td><strong>${w.dmg} DMG</strong> (${w.atkPerSec} đòn/giây${w.reach ? ` · ${w.reach > 0 ? `+${w.reach}` : w.reach} tầm đánh` : ""})</td></tr>` : ""}
+            ${w.shieldArmor ? `<tr><th>Giáp Tay Phụ</th><td><strong>+${w.shieldArmor} Giáp</strong>${w.shieldKb ? ` · +${Math.round(w.shieldKb * 100)}% KB` : ""}</td></tr>` : ""}
+            ${w.category === "focus" ? `<tr><th>Hồi chiêu (CD)</th><td><strong>${w.useCd || 10} giây</strong> (Chuột Phải · <code>use_cooldown</code>)</td></tr>` : ""}
+            ${w.category === "armor" ? `<tr><th>Chỉ số Giáp</th><td><strong>+8 Giáp · +2 Toughness · +15% KB</strong> (đánh đổi <code>-5% Tốc chạy</code>)</td></tr>` : ""}
+            ${w.curioSlot ? `<tr><th>Ô Phụ Kiện</th><td><code>/trip curios</code> → <strong>${esc(w.curioSlot.toUpperCase())}</strong> hoặc Tay Phụ</td></tr>` : ""}
             <tr><th>Boss nguồn</th><td>${esc(w.bossTitle)}</td></tr>
             <tr><th>ID Loot</th><td><code>${esc(w.id)}</code></td></tr>
           </table>
@@ -1665,6 +1696,8 @@
     if (bTier) { state.bossTier = bTier.getAttribute("data-boss-tier"); renderMain(); return; }
     const wTier = e.target.closest("[data-weapon-tier]");
     if (wTier) { state.weaponTier = wTier.getAttribute("data-weapon-tier"); renderMain(); return; }
+    const wCat = e.target.closest("[data-weapon-cat]");
+    if (wCat) { state.weaponCat = wCat.getAttribute("data-weapon-cat"); renderMain(); return; }
     const tRank = e.target.closest("[data-tier-rank]");
     if (tRank) { state.tierRank = tRank.getAttribute("data-tier-rank"); renderMain(); return; }
     const tSrc = e.target.closest("[data-tier-src]");

@@ -16,6 +16,7 @@
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:shield/tyr_shield",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_royal_guard_tyr_shield",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 2
+                  "trip_monogatari:tier": 2,
+                  "trip_monogatari:reward_category": "shield"
                 }
               }
             },
@@ -36,22 +38,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
+                  "text": "Tier 2 • Khiên Phòng Thủ Phalanx (3s CD) • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Mảnh Khiên Cận Vệ (Royal Guard) — +3 Giáp & +25% Kháng đẩy lùi.",
+                  "text": "Rèn từ Mảnh Khiên Cận Vệ (Royal Guard) — +2.5 Giáp & +20% Kháng đẩy lùi.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Đỡ Đòn Khiên (1.5s CD)] Phản Xung Phalanx: Đỡ đòn thành công phóng xung chấn 4b gây 4.0 Phép + Slowness II 3s lên kẻ tấn công & ban Kháng Sát Thương I 2s!",
+                  "text": "✦ [Đỡ Đòn Khiên (3s CD)] Phản Xung Phalanx: Đỡ đòn (3s CD) phóng xung chấn 3.5b gây 3.0 Phép + Slowness I (2.5s) & ban Kháng Thương I (2s).",
                   "color": "#FACC15",
                   "italic": false
                 },
                 {
-                  "text": "❝ Tường khiên Phalanx bất bại — kẻ nào dám đánh vào sẽ tự lãnh sóng phản xung. ❞",
+                  "text": "❝ Phòng tuyến vững chãi bảo vệ tuyến sau mà không làm hỏng cân bằng hồi máu. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -63,14 +65,14 @@
                 {
                   "id": "trip_monogatari:shield_armor",
                   "attribute": "minecraft:armor",
-                  "amount": 3.0,
+                  "amount": 2.5,
                   "operation": "add_value",
                   "slot": "offhand"
                 },
                 {
                   "id": "trip_monogatari:shield_kb",
                   "attribute": "minecraft:knockback_resistance",
-                  "amount": 0.25,
+                  "amount": 0.2,
                   "operation": "add_value",
                   "slot": "offhand"
                 }

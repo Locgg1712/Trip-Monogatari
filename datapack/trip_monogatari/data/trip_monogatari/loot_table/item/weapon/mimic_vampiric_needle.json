@@ -16,6 +16,7 @@
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/vampiricneedle",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "uncommon",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_mimic_vampiric_needle",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 1
+                  "trip_monogatari:tier": 1,
+                  "trip_monogatari:reward_category": "weapon"
                 },
                 "minecraft:enchantments": {
                   "trip_monogatari:_technical/mimic_golden_greed": 1
@@ -39,22 +41,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 1 • Thần Binh Boss 3D",
+                  "text": "Tier 1 • Dao Săn Kho Báu (Luck II) • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Chiếc Răng Vàng Kho Báu (Mimic).",
+                  "text": "Rèn từ Chiếc Răng Vàng (Mimic) — dao săn kho báu tăng Luck II, không còn hồi máu vô hạn.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Siêu Nhanh & Combo 4] Tham Lam Hút Huyết: Hồi Regen I 2s mỗi đòn. Đòn thứ 4 ngoạm Răng Vàng (+3.0 Xuyên Giáp, Haste I 4s & 15% rơi Hạt Vàng thưởng)!",
+                  "text": "✦ [Đánh Dấu & Combo 4 (4s CD)] Tham Lam Săn Kho Báu: Đánh dấu mục tiêu (Glowing 5s). Đòn 4 (4s CD): +2.5 Phép, ban Luck II (8s) & 20% rơi thưởng Hạt Vàng!",
                   "color": "#F59E0B",
                   "italic": false
                 },
                 {
-                  "text": "❝ Lòng tham hóa thành tốc độ — vừa hút sinh lực vừa nhả vàng giữa chiến trận. ❞",
+                  "text": "❝ Đánh dấu con mồi và gom vàng — đúng bản chất kẻ săn rương. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -66,14 +68,14 @@
                 {
                   "id": "minecraft:base_attack_damage",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 6.4,
+                  "amount": 5.0,
                   "operation": "add_value",
                   "slot": "mainhand"
                 },
                 {
                   "id": "minecraft:base_attack_speed",
                   "attribute": "minecraft:attack_speed",
-                  "amount": -1.6,
+                  "amount": -2.0,
                   "operation": "add_value",
                   "slot": "mainhand"
                 }

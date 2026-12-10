@@ -46,7 +46,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Đội đầu: Tăng gấp 3 thời gian thở & bơi nhanh dưới nước!",
+                  "text": "Đội đầu: Tăng thời gian thở & bơi nhanh dưới nước.",
                   "color": "gray",
                   "italic": false
                 },
@@ -70,7 +70,7 @@
                 {
                   "id": "trip_monogatari:art_water_speed",
                   "attribute": "minecraft:water_movement_efficiency",
-                  "amount": 0.45,
+                  "amount": 0.4,
                   "operation": "add_value",
                   "slot": "head"
                 }

@@ -16,6 +16,7 @@
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/demonlordsgreataxe",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_blazing_demon_greataxe",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 3
+                  "trip_monogatari:tier": 3,
+                  "trip_monogatari:reward_category": "weapon"
                 },
                 "minecraft:enchantments": {
                   "trip_monogatari:_technical/devil_brimstone_nova": 1
@@ -39,22 +41,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
+                  "text": "Tier 3 • Đại Rìu Thiêu Đốt Đơn Mục Tiêu • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Sừng Ác Quỷ Pháo Đài Nether (Blazing Devil).",
+                  "text": "Rèn từ Sừng Ác Quỷ (Blazing Devil) — trừng phạt đơn mục tiêu đang bốc cháy.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Hỏa Ngục & Combo 3] Tân Tinh Lưu Huỳnh: +2.5 Phép & Thiêu 5s. Đòn thứ 3 nổ Tân Tinh Lưu Huỳnh 4b (+4.5 Phép AoE & thiêu cháy toàn bộ mục tiêu gần)!",
+                  "text": "✦ [Thiêu Đốt & Trừng Phạt (3.5s CD)] Trừng Phạt Lưu Huỳnh: Thiêu cháy đơn mục tiêu (4s). Chém trúng kẻ đang bốc cháy (3.5s CD): kích nổ tia lửa đơn mục tiêu +2.5 Phép!",
                   "color": "#EA580C",
                   "italic": false
                 },
                 {
-                  "text": "❝ Được tôi luyện giữa biển lưu huỳnh — thiêu rụi mọi sinh linh cản bước. ❞",
+                  "text": "❝ Chém thẳng vào ngọn lửa — không lan AoE bừa bãi. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -66,14 +68,14 @@
                 {
                   "id": "minecraft:base_attack_damage",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 9.6,
+                  "amount": 9.0,
                   "operation": "add_value",
                   "slot": "mainhand"
                 },
                 {
                   "id": "minecraft:base_attack_speed",
                   "attribute": "minecraft:attack_speed",
-                  "amount": -2.8,
+                  "amount": -3.05,
                   "operation": "add_value",
                   "slot": "mainhand"
                 }

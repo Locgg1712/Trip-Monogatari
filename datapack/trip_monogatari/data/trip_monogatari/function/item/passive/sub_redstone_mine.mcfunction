@@ -1,7 +1,5 @@
-# Combo 3/3: Bãi Mìn Redstone (Redstone Golem)
 scoreboard players set @p[distance=..7] tm.combo 0
-particle minecraft:lava ~ ~0.6 ~ 1.8 0.4 1.8 0.1 24 force
-particle minecraft:explosion ~ ~1 ~ 0.5 0.5 0.5 0 2 force
-playsound minecraft:entity.generic.explode player @a[distance=..20] ~ ~ ~ 0.65 1.2
-execute as @e[type=!#trip_monogatari:invalid_targets,type=!player,distance=..4.0] run effect give @s minecraft:slowness 3 1 true
-execute as @e[type=!#trip_monogatari:invalid_targets,type=!player,distance=..4.0] run damage @s 4.0 trip_monogatari:rpg_magic
+execute store result score @p[distance=..7] tm.wp_cd run time query gametime
+summon minecraft:marker ~ ~0.1 ~ {Tags:["tm.marker","tm.wp_telegraph","tm.wp_mine","smithed.entity"]}
+scoreboard players set @n[type=minecraft:marker,tag=tm.wp_mine,distance=..1] tm.vfx_ttl 20
+playsound minecraft:block.lever.click player @a[distance=..20] ~ ~ ~ 1.1 1.4

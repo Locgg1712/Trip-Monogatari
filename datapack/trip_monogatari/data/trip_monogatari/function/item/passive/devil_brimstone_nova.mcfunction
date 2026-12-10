@@ -1,7 +1,11 @@
-# Zero-Tick Signature Ability: Tân Tinh Lưu Huỳnh (Hỏa Ngục & Combo 3)
-particle minecraft:flame ~ ~1 ~ 0.4 0.5 0.4 0.06 16 force
-playsound minecraft:item.firecharge.use player @a[distance=..16] ~ ~ ~ 0.55 1.0
-ignite @s 5
-damage @s 2.5 trip_monogatari:rpg_magic
-scoreboard players add @p[distance=..7] tm.combo 1
-execute if score @p[distance=..7] tm.combo matches 3.. run function trip_monogatari:item/passive/sub_devil_nova
+# Zero-Tick V2 Ability: Trừng Phạt Lưu Huỳnh (Thiêu Đốt & Trừng Phạt (3.5s CD))
+particle minecraft:flame ~ ~1 ~ 0.35 0.45 0.35 0.05 12 force
+execute store result score #onfire tm.misc run data get entity @s Fire 1
+ignite @s 4
+execute store result score #now tm.misc run time query gametime
+scoreboard players set #cd_ok tm.misc 0
+execute unless score @p[distance=..8] tm.wp_cd matches 1.. run scoreboard players set #cd_ok tm.misc 1
+scoreboard players operation #diff tm.misc = #now tm.misc
+scoreboard players operation #diff tm.misc -= @p[distance=..8] tm.wp_cd
+execute if score #diff tm.misc matches 70.. run scoreboard players set #cd_ok tm.misc 1
+execute if score #cd_ok tm.misc matches 1 run function trip_monogatari:item/passive/sub_devil_gate

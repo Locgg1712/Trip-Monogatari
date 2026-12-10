@@ -1,7 +1,10 @@
-# Zero-Tick Signature Ability: Cơn Đói Huyết Tương (Hấp Huyết & Combo 3)
-particle minecraft:crimson_spore ~ ~1 ~ 0.4 0.5 0.4 0.05 16 force
-playsound minecraft:entity.phantom.bite player @a[distance=..16] ~ ~ ~ 0.55 1.2
-effect give @s minecraft:weakness 3 0 true
-effect give @p[distance=..7] minecraft:regeneration 2 1 true
+# Zero-Tick V2 Ability: Hút Huyết Có Giới Hạn (Găng Hấp Huyết (6s CD))
+particle minecraft:crimson_spore ~ ~1 ~ 0.35 0.45 0.35 0.04 10 force
 scoreboard players add @p[distance=..7] tm.combo 1
-execute if score @p[distance=..7] tm.combo matches 3.. run function trip_monogatari:item/passive/sub_mosco_frenzy
+execute store result score #now tm.misc run time query gametime
+scoreboard players set #cd_ok tm.misc 0
+execute unless score @p[distance=..8] tm.wp_cd matches 1.. run scoreboard players set #cd_ok tm.misc 1
+scoreboard players operation #diff tm.misc = #now tm.misc
+scoreboard players operation #diff tm.misc -= @p[distance=..8] tm.wp_cd
+execute if score #diff tm.misc matches 120.. run scoreboard players set #cd_ok tm.misc 1
+execute if score #cd_ok tm.misc matches 1 run function trip_monogatari:item/passive/sub_mosco_gate

@@ -42,7 +42,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tay phụ / Ô Phụ Kiện: +40% Tốc độ đào khối.",
+                  "text": "Tay phụ / Ô Phụ Kiện: +35% Tốc độ đào khối.",
                   "color": "gray",
                   "italic": false
                 },
@@ -59,7 +59,7 @@
                 {
                   "id": "trip_monogatari:art_dig_spd",
                   "attribute": "minecraft:block_break_speed",
-                  "amount": 0.4,
+                  "amount": 0.35,
                   "operation": "add_multiplied_base",
                   "slot": "offhand"
                 }

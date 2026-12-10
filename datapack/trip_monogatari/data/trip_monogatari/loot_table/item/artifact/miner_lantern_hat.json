@@ -46,7 +46,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Đội đầu: +30% tốc độ đào & +1 tầm với đặt/phá khối!",
+                  "text": "Đội đầu: +25% tốc độ đào & +1 tầm với đặt/phá khối.",
                   "color": "gray",
                   "italic": false
                 },
@@ -63,7 +63,7 @@
                 {
                   "id": "trip_monogatari:art_miner_speed",
                   "attribute": "minecraft:block_break_speed",
-                  "amount": 0.3,
+                  "amount": 0.25,
                   "operation": "add_multiplied_base",
                   "slot": "head"
                 },

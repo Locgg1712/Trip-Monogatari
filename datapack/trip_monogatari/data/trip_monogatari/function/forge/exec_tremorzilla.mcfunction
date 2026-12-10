@@ -7,4 +7,4 @@ loot replace entity @s weapon.mainhand loot trip_monogatari:item/weapon/tremor_c
 playsound minecraft:block.smithing_table.use player @a[distance=..16] ~ ~ ~ 1.2 0.9
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.9 1.15
 particle minecraft:totem_of_undying ~ ~1.2 ~ 0.5 0.6 0.5 0.15 40 force
-tellraw @s [{"text":"✦ [BÀN TẾ RÈN] ","color":"gold","bold":true},{"text":"Đã rèn thành công ","color":"gray"},{"text":"Đại Đao Phản Ứng Hạt Nhân","color":"#22C55E","bold":true},{"text":"!","color":"gold"}]
+tellraw @s [{"text":"✦ [BÀN TẾ RÈN] ","color":"gold","bold":true},{"text":"Đã rèn thành công ","color":"gray"},{"text":"Lõi Phản Ứng Sơ Khai Tremor","color":"#22C55E","bold":true},{"text":"!","color":"gold"}]

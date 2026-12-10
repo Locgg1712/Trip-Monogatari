@@ -16,6 +16,7 @@
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/demoniccleaver",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_grimgar_demonic_cleaver",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 2
+                  "trip_monogatari:tier": 2,
+                  "trip_monogatari:reward_category": "weapon"
                 },
                 "minecraft:enchantments": {
                   "trip_monogatari:_technical/grimgar_warlord_rage": 1
@@ -39,22 +41,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 2 • Thần Binh Boss 3D",
+                  "text": "Tier 2 • Rìu Berserker (<7 Tim) • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Nanh Chiến Tướng Hầm Ngục (Grimgar).",
+                  "text": "Rèn từ Nanh Chiến Tướng (Grimgar) — càng ít máu càng mạnh, đánh đổi an toàn lấy burst!",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Cuồng Chiến & Combo 3] Huyết Chiến Cuồng Nộ: +1.5 Phép & Mining Fatigue 3s. Đòn thứ 3 hóa Cuồng Nộ (+3.5 Phép, Sức Mạnh I 4s & Tốc Độ I 4s)!",
+                  "text": "✦ [Cuồng Chiến (<=7 Tim · 4s CD)] Cuồng Chiến Đổi Máu: Gây Mining Fatigue I (2.5s). Khi HP người cầm <= 14 (<=7 Tim · 4s CD): bùng Cuồng Nộ +3.0 Phép & ban Strength I (3s)!",
                   "color": "#D97706",
                   "italic": false
                 },
                 {
-                  "text": "❝ Càng vung rìu càng điên cuồng — dòng máu chiến tướng sục sôi không ngừng. ❞",
+                  "text": "❝ Chỉ khi đứng bên bờ vực ngã xuống, lưỡi rìu mới gầm thét thực sự. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -66,14 +68,14 @@
                 {
                   "id": "minecraft:base_attack_damage",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 8.4,
+                  "amount": 7.5,
                   "operation": "add_value",
                   "slot": "mainhand"
                 },
                 {
                   "id": "minecraft:base_attack_speed",
                   "attribute": "minecraft:attack_speed",
-                  "amount": -2.7,
+                  "amount": -2.95,
                   "operation": "add_value",
                   "slot": "mainhand"
                 }

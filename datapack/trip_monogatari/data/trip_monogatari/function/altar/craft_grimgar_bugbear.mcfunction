@@ -1,4 +1,3 @@
-# World-Space Altar Forge: minecraft:diamond_axe + trophy_grimgar_bugbear -> Chiến Phủ Cuồng Nộ Grimgar (Preserves Enchantments!)
 scoreboard players set #altar_crafted tm.misc 1
 data remove storage trip_monogatari:altar saved_enchants
 execute store success score #has_ench tm.misc run data modify storage trip_monogatari:altar saved_enchants set from entity @n[type=item,distance=..1.6,nbt={Item:{id:"minecraft:diamond_axe"}}] Item.components."minecraft:enchantments"
@@ -12,4 +11,4 @@ particle minecraft:totem_of_undying ~ ~0.6 ~ 0.6 0.6 0.6 0.16 50 force
 particle minecraft:end_rod ~ ~0.5 ~ 0.5 0.5 0.5 0.1 25 force
 playsound minecraft:block.smithing_table.use player @a[distance=..24] ~ ~ ~ 1.3 0.85
 playsound minecraft:ui.toast.challenge_complete player @a[distance=..24] ~ ~ ~ 0.9 1.15
-tellraw @a[distance=..18] [{"text":"✦ [BÀN TẾ RÈN 3D] ","color":"gold","bold":true},{"text":"Đã rèn thành công ","color":"gray"},{"text":"Chiến Phủ Cuồng Nộ Grimgar","color":"#D97706","bold":true},{"text":" (giữ nguyên toàn bộ Phù Phép)!","color":"green"}]
+tellraw @a[distance=..18] [{"text":"✦ [BÀN TẾ RÈN V2] ","color":"gold","bold":true},{"text":"Đã rèn thành công ","color":"gray"},{"text":"Chiến Phủ Cuồng Nộ Grimgar","color":"#D97706","bold":true},{"text":" (giữ nguyên Phù Phép)!","color":"green"}]

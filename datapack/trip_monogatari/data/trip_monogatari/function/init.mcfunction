@@ -15,6 +15,10 @@ scoreboard objectives add tm.lava_window dummy
 scoreboard objectives add tm.lava_timer dummy
 scoreboard objectives add tm.combo dummy
 scoreboard objectives add tm.shield_cd dummy
+scoreboard objectives add tm.used_stick minecraft.used:minecraft.warped_fungus_on_a_stick
+scoreboard objectives add tm.relic_cd dummy
+scoreboard objectives add tm.soul_cd dummy
+scoreboard objectives add tm.wp_cd dummy
 scoreboard objectives add tm.sa_cd dummy
 scoreboard objectives add tm.sol_v_apple dummy
 scoreboard objectives add tm.sol_v_baked_potato dummy

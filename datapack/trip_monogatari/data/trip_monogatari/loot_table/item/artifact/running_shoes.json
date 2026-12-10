@@ -42,7 +42,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tay phụ / Ô Phụ Kiện: +16% Tốc chạy & bước lên bậc cao hơn!",
+                  "text": "Tay phụ / Ô Phụ Kiện: +12% Tốc chạy & bước lên bậc cao hơn.",
                   "color": "gray",
                   "italic": false
                 },
@@ -59,7 +59,7 @@
                 {
                   "id": "trip_monogatari:art_speed",
                   "attribute": "minecraft:movement_speed",
-                  "amount": 0.16,
+                  "amount": 0.12,
                   "operation": "add_multiplied_base",
                   "slot": "offhand"
                 },

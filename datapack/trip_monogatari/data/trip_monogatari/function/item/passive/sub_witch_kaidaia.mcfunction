@@ -1,3 +1,2 @@
-# Kaidaia — Lời Nguyền Héo Úa
-effect give @s minecraft:wither 4 0 true
-damage @s 2.0 trip_monogatari:rpg_magic
+particle minecraft:smoke ~ ~1 ~ 0.35 0.4 0.35 0.03 8 force
+effect give @s minecraft:wither 3 0 true

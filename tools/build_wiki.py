@@ -412,16 +412,35 @@ def main() -> int:
             }
         )
 
-    # 5. Build 24 Weapons Data (EACH WITH ITS OWN INDIVIDUAL 3D RENDER + UNIQUE ABILITY + FLAVOR!)
+    # 5. Build 24 Boss Rewards Data (V2 Ecosystem Rebalance alongside Stellarity 6.0.1!)
     weapons_data = []
     for w in WEAPONS:
-        p = PASSIVES[w["passive"]]
+        pid = w.get("passive")
+        p = PASSIVES[pid] if pid else None
         boss_obj = next((b for b in bosses_data if b["id"] == w["boss_id"]), None)
-        atk_per_sec = round(4.0 + w["spd"], 2) if w["spd"] is not None else None
+        atk_per_sec = round(4.0 + w["spd"], 2) if w.get("spd") is not None else None
+        cat = w.get("category", "weapon")
+        cat_label_map = {
+            "weapon": "Vũ Khí",
+            "shield": "Khiên",
+            "focus": "Pháp Khí Chuột Phải",
+            "relic": "Di Vật Curio",
+            "armor": "Giáp Nặng",
+        }
+        trig_lbl = p["trigger_label"] if p else ("Mặc Áo Giáp" if cat == "armor" else ("Chuột Phải" if cat == "focus" else "Đeo Curio / Tay Phụ"))
+        p_name = p["name"] if p else w["ability_title"]
+        p_desc = p["desc"] if p else w["ability_desc"]
+        p_col = p["color"] if p else w["color"]
+        p_kind = p["kind"] if p else cat
         weapons_data.append(
             {
                 "id": w["id"],
                 "name": w["name"],
+                "category": cat,
+                "categoryLabel": cat_label_map.get(cat, "Phần Thưởng"),
+                "roleLabel": w.get("role_label", ""),
+                "curioSlot": w.get("curio_slot"),
+                "useCd": w.get("use_cd"),
                 "bossId": w["boss_id"],
                 "bossTitle": boss_obj["title"] if boss_obj else "Kho báu / Boss hiếm",
                 "bossIcon": boss_obj["icon"] if boss_obj else None,
@@ -430,14 +449,15 @@ def main() -> int:
                 "base": w["base"].replace("minecraft:", ""),
                 "model": w["model"],
                 "icon": f"assets/weapons/{w['id']}.png",
-                "dmg": w["dmg"],
-                "spd": w["spd"],
+                "dmg": w.get("dmg"),
+                "spd": w.get("spd"),
                 "atkPerSec": atk_per_sec,
-                "passiveKind": p["kind"],
-                "triggerLabel": p["trigger_label"],
-                "passiveName": p["name"],
-                "passiveDesc": p["desc"],
-                "passiveColor": p["color"],
+                "reach": w.get("reach"),
+                "passiveKind": p_kind,
+                "triggerLabel": trig_lbl,
+                "passiveName": p_name,
+                "passiveDesc": p_desc,
+                "passiveColor": p_col,
                 "lore": w["lore"],
                 "flavor": w["flavor"],
                 "shieldArmor": w.get("shield_armor"),
@@ -687,7 +707,7 @@ def main() -> int:
             "sub": "95+ quần xã mới hoàn toàn bằng khối Vanilla — núi lửa, hẻm núi, rừng cổ đại, hang tinh thể",
             "gallery": [
                 {"src": "assets/media/terralith_volcano.jpg", "caption": "Núi lửa & Cao nguyên địa chất của Terralith"},
-                {"src": "assets/media/tremorzilla_arena.png", "caption": "Đấu Trường Lò Phản Ứng Tremorzilla 29×29 (Trip Monogatari Worldgen độc quyền!)"},
+                {"src": "assets/media/tremorzilla_arena.png", "caption": "Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37 (Trip Monogatari Worldgen!)"},
                 {"src": "assets/media/terralith_oasis.jpg", "caption": "Ốc đảo sa mạc & Cảnh quan đại lục mới"},
                 {"src": "assets/media/terralith_yellowstone.jpg", "caption": "Hồ khoáng nhiệt Yellowstone tuyệt mỹ"},
             ],
@@ -749,17 +769,17 @@ def main() -> int:
                 }
             )
 
-    # 10. Unified Server-Wide Weapon Tier List (50 Weapons: Trip Monogatari 24 + Stellarity 15 + Incendium 11)
+    # 10. Unified Server-Wide Weapon & Reward Tier List (V2 Sidegrade Parity alongside Stellarity & Incendium!)
     tier_map_tm = {
         "lux_sunbreak_greatsword": "S+",
-        "astral_void_blade": "S+",
         "forsaken_sculk_scythe": "S+",
-        "hullbreaker_abyssal_blade": "S",
+        "astral_void_blade": "S",
         "tremor_creation_splitter": "S",
-        "holy_well_aegis": "S+",
-        "shogun_muramasa": "S",
-        "hemolymph_bloodedge": "S",
         "aegir_ocean_trident": "S",
+        "holy_well_aegis": "S",
+        "hullbreaker_abyssal_blade": "S",
+        "shogun_muramasa": "S",
+        "hemolymph_bloodedge": "A",
         "magnetron_mjolnir": "A",
         "blazing_demon_greataxe": "A",
         "marrow_plague_longsword": "A",
@@ -778,16 +798,28 @@ def main() -> int:
     }
     tier_list = []
     for w in weapons_data:
+        if w["dmg"] is not None:
+            st_lbl = f"{w['dmg']} DMG • {w['atkPerSec']}/s"
+        elif w["shieldArmor"]:
+            st_lbl = f"+{w['shieldArmor']} Giáp • +{int(round((w.get('shieldKb') or 0)*100))}% KB"
+        elif w["category"] == "focus":
+            st_lbl = f"Pháp Khí • {int(w.get('useCd') or 10)}s CD"
+        elif w["category"] == "armor":
+            st_lbl = "+8 Giáp • +2 Toughness • -5% Tốc"
+        elif w["category"] == "relic":
+            st_lbl = f"Di Vật ({(w.get('curioSlot') or 'OFFHAND').upper()})"
+        else:
+            st_lbl = "Cung Hỗ Trợ 3D"
         tier_list.append(
             {
                 "id": w["id"],
                 "name": w["name"],
                 "rank": tier_map_tm.get(w["id"], "B"),
-                "source": "Trip Monogatari",
+                "source": "Trip Monogatari V2",
                 "sourceKey": "TM",
                 "icon": w["icon"],
                 "px": False,
-                "stats": f"{w['dmg']} DMG • {w['atkPerSec']}/s" if w["dmg"] is not None else (f"+{w['shieldArmor']} Giáp" if w["shieldArmor"] else "Cung 3D"),
+                "stats": st_lbl,
                 "power": f"{w['passiveName']}: {w['passiveDesc']}",
                 "obtain": w["lore"],
                 "weaponModalId": w["id"],

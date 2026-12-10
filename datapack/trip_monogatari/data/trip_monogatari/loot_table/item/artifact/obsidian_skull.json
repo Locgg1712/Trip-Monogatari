@@ -42,7 +42,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tay phụ / Ô Phụ Kiện: +3 Độ cứng giáp & giảm 75% cháy.",
+                  "text": "Tay phụ / Ô Phụ Kiện: +2 Độ cứng giáp & giảm 60% cháy.",
                   "color": "gray",
                   "italic": false
                 },
@@ -59,14 +59,14 @@
                 {
                   "id": "trip_monogatari:art_obs_armor",
                   "attribute": "minecraft:armor_toughness",
-                  "amount": 3.0,
+                  "amount": 2.0,
                   "operation": "add_value",
                   "slot": "offhand"
                 },
                 {
                   "id": "trip_monogatari:art_obs_burn",
                   "attribute": "minecraft:burning_time",
-                  "amount": -0.75,
+                  "amount": -0.6,
                   "operation": "add_multiplied_base",
                   "slot": "offhand"
                 }

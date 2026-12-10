@@ -17,11 +17,12 @@
     "count": 1,
     "components": {
       "minecraft:item_name": {
-        "text": "Thần Cung Freya (3D)",
+        "text": "Thần Cung Hỗ Trợ Freya (3D)",
         "color": "#38BDF8",
         "bold": true
       },
       "minecraft:item_model": "trip_monogatari:ranged/freya_bow",
+      "minecraft:max_stack_size": 1,
       "minecraft:rarity": "rare",
       "minecraft:unbreakable": {},
       "minecraft:tooltip_display": {
@@ -32,29 +33,30 @@
       "minecraft:custom_data": {
         "trip_monogatari:item": "weapon_freya_celestial_bow",
         "trip_monogatari:is_boss_weapon": true,
-        "trip_monogatari:tier": 3
+        "trip_monogatari:tier": 3,
+        "trip_monogatari:reward_category": "weapon"
       },
       "minecraft:enchantments": {
         "trip_monogatari:_technical/freya_starfall": 1
       },
       "minecraft:lore": [
         {
-          "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
+          "text": "Tier 3 • Cung Hỗ Trợ Party (4s CD) • Phần Thưởng Boss V2",
           "color": "gold",
           "italic": false
         },
         {
-          "text": "Chế tạo 3×3 hoặc rơi 20% từ Boss Farseer & Void Worm.",
+          "text": "Chế tạo 3×3 hoặc rơi 20% từ Farseer & Void Worm — không trùng vai trò sát thương với Sharanga.",
           "color": "gray",
           "italic": false
         },
         {
-          "text": "✦ [Bắn Tên Trúng Đích] Mưa Sao Trời Freya: Mũi tên trúng đích gọi Ánh Sao Freya nổ AoE 3.5b gây +3.5 Phép & đánh dấu Glowing 6s mọi kẻ địch quanh tâm!",
+          "text": "✦ [Cung Hỗ Trợ Party (4s CD)] Dấu Ấn Thiên Giới: Khác hoàn toàn Sharanga/Clockwork (4s CD): Tên trúng đích đánh dấu Glowing (6s) + Weakness I (4s) & tăng Tốc Độ I (4s) cho đồng đội 8b!",
           "color": "#38BDF8",
           "italic": false
         },
         {
-          "text": "❝ Mỗi mũi tên rời dây là một vì sao băng giáng xuống giữa màn đêm. ❞",
+          "text": "❝ Ánh sao không hủy diệt một mình — nó thắp sáng mục tiêu cho cả tổ đội. ❞",
           "color": "#AAAAAA",
           "italic": true
         }

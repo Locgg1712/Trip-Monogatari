@@ -42,7 +42,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tay phụ / Ô Phụ Kiện: +0.65 tầm đánh cận chiến & +8% tốc chạy!",
+                  "text": "Tay phụ / Ô Phụ Kiện: +0.45 tầm đánh cận chiến & +6% tốc chạy.",
                   "color": "gray",
                   "italic": false
                 },
@@ -59,14 +59,14 @@
                 {
                   "id": "trip_monogatari:art_scarab_reach",
                   "attribute": "minecraft:entity_interaction_range",
-                  "amount": 0.65,
+                  "amount": 0.45,
                   "operation": "add_value",
                   "slot": "offhand"
                 },
                 {
                   "id": "trip_monogatari:art_scarab_spd",
                   "attribute": "minecraft:movement_speed",
-                  "amount": 0.08,
+                  "amount": 0.06,
                   "operation": "add_multiplied_base",
                   "slot": "offhand"
                 }

@@ -22,13 +22,14 @@ boss-system:
 
 curios:
   enabled: true
-  # Hard attribute caps across all 6 Curios slots to prevent balance exploits
+  # V2 hard attribute caps across all 6 Curios slots (calibrated alongside Stellarity 6.0.1 & SOL)
   caps:
-    max-health: 12.0
-    attack-damage: 5.0
-    armor: 8.0
-    movement-speed-mult: 0.30
-    luck: 6.0
+    max-health: 8.0
+    attack-damage: 2.5
+    armor: 6.0
+    movement-speed-mult: 0.20
+    luck: 4.0
+    entity-interaction-range: 0.5
 
 survival:
   waystones:

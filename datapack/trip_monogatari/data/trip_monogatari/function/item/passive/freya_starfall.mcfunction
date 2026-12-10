@@ -1,7 +1,9 @@
-# Zero-Tick Signature Ability: Mưa Sao Trời Freya (Bắn Tên Trúng Đích)
-particle minecraft:end_rod ~ ~1.2 ~ 1.4 0.9 1.4 0.08 28 force
-particle minecraft:firework ~ ~1.2 ~ 1.0 0.6 1.0 0.1 18 force
-playsound minecraft:block.amethyst_cluster.break player @a[distance=..24] ~ ~ ~ 1.0 1.4
-playsound minecraft:entity.firework_rocket.twinkle player @a[distance=..24] ~ ~ ~ 0.7 1.3
-execute as @e[type=!#trip_monogatari:invalid_targets,type=!player,distance=..3.5] run effect give @s minecraft:glowing 6 0 true
-execute as @e[type=!#trip_monogatari:invalid_targets,type=!player,distance=..3.5] run damage @s 3.5 trip_monogatari:rpg_magic
+# Zero-Tick V2 Ability: Dấu Ấn Thiên Giới (Cung Hỗ Trợ Party (4s CD))
+particle minecraft:end_rod ~ ~1.2 ~ 0.7 0.5 0.7 0.04 14 force
+execute store result score #now tm.misc run time query gametime
+scoreboard players set #cd_ok tm.misc 0
+execute unless score @p[distance=..8] tm.wp_cd matches 1.. run scoreboard players set #cd_ok tm.misc 1
+scoreboard players operation #diff tm.misc = #now tm.misc
+scoreboard players operation #diff tm.misc -= @p[distance=..8] tm.wp_cd
+execute if score #diff tm.misc matches 80.. run scoreboard players set #cd_ok tm.misc 1
+execute if score #cd_ok tm.misc matches 1 run function trip_monogatari:item/passive/sub_freya_mark

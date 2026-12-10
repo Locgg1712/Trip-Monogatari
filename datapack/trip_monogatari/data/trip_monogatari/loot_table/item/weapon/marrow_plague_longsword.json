@@ -5,17 +5,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_sword",
+          "name": "minecraft:warped_fungus_on_a_stick",
           "modifier": [
             {
               "type": "minecraft:set_components",
               "components": {
                 "minecraft:item_name": {
-                  "text": "Trường Kiếm Dịch Bệnh Blighted",
+                  "text": "Chuông Ôn Dịch Blighted",
                   "color": "#84CC16",
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/toxic_longsword",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "rare",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,11 +27,14 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_marrow_plague_longsword",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 3
+                  "trip_monogatari:tier": 3,
+                  "trip_monogatari:reward_category": "focus"
                 },
-                "minecraft:enchantments": {
-                  "trip_monogatari:_technical/marrow_pestilence_spread": 1
-                }
+                "minecraft:use_cooldown": {
+                  "seconds": 12.0,
+                  "cooldown_group": "trip_monogatari:focus_marrow_plague_longsword"
+                },
+                "minecraft:enchantment_glint_override": true
               }
             },
             {
@@ -39,43 +43,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 3 • Thần Binh Boss 3D",
+                  "text": "Tier 3 • Chuông Vùng Dịch (12s CD) • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Tủy Xương Ôn Dịch (Blighted Marrow).",
+                  "text": "Rèn từ Tủy Xương Ôn Dịch (Blighted Marrow) trên nền Warped Fungus Stick.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Ôn Dịch & Combo 3] Ôn Dịch Lây Lan: Gây kép Wither I + Poison I 4s. Đòn thứ 3 phát tán Bão Ôn Dịch 4.5b (+3.5 Phép & lây Wither + Poison cả bầy)!",
+                  "text": "✦ Hồi Chuông Vùng Dịch 1.0s (12s CD): Chuột Phải (12s CD): rung chuông đặt Vùng Dịch cảnh báo 1.0s (4.5b) trước mặt → nổ Độc I (4s) + 5.0 Phép tổng cộng (không phá khối)!",
                   "color": "#84CC16",
                   "italic": false
                 },
                 {
-                  "text": "❝ Một vết cắt nhỏ đủ làm cả đạo quân ngã gục trong cơn bão dịch bệnh. ❞",
+                  "text": "❝ Tiếng chuông vang lên trước khi làn khói xanh nuốt trọn khu vực. ❞",
                   "color": "#AAAAAA",
                   "italic": true
-                }
-              ]
-            },
-            {
-              "type": "minecraft:set_attributes",
-              "modifiers": [
-                {
-                  "id": "minecraft:base_attack_damage",
-                  "attribute": "minecraft:attack_damage",
-                  "amount": 8.8,
-                  "operation": "add_value",
-                  "slot": "mainhand"
-                },
-                {
-                  "id": "minecraft:base_attack_speed",
-                  "attribute": "minecraft:attack_speed",
-                  "amount": -2.3,
-                  "operation": "add_value",
-                  "slot": "mainhand"
                 }
               ]
             }

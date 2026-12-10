@@ -16,6 +16,7 @@
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/sunbreak",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "epic",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_lux_sunbreak_greatsword",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 5
+                  "trip_monogatari:tier": 5,
+                  "trip_monogatari:reward_category": "weapon"
                 },
                 "minecraft:enchantments": {
                   "trip_monogatari:_technical/sunbreak_cataclysm": 1
@@ -39,22 +41,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 5 • Thần Binh Boss 3D",
+                  "text": "Tier 5 • Đại Kiếm Lửa Tối Thượng • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Thần Binh Tối Thượng Tier 5 rèn từ Mảnh Kiến Tạo Địa Chấn (Luxtructosaurus).",
+                  "text": "Rèn từ Mảnh Kiến Tạo Địa Chấn (Luxtructosaurus) — Sidegrade ngang tầm đồ cuối Stellarity.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Cận Chiến & Combo 3] Đại Họa Thiên Thạch: +2.5 Phép & Thiêu 5s. Đòn thứ 3 nổ Núi Lửa AoE 4.5b (+6.0 Phép, thiêu cả bầy & ban Kháng Lửa 6s)!",
+                  "text": "✦ [Bùng Nổ Có Báo Trước 0.8s (6s CD)] Nhật Thực Có Báo Trước: Thiêu mục tiêu 4s. Đòn 3 (6s CD): đánh dấu Hố Nắng 0.8s dưới đất rồi bùng nổ 4.0b (+5.5 Phép & Fire Resistance 5s)!",
                   "color": "#F97316",
                   "italic": false
                 },
                 {
-                  "text": "❝ Ngọn lửa đã xóa sổ kỷ nguyên cổ đại nay bùng cháy dưới lòng bàn tay bạn. ❞",
+                  "text": "❝ Ngọn lửa đã xóa sổ kỷ nguyên cổ đại nay chờ đúng nhịp để bùng cháy. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -66,14 +68,14 @@
                 {
                   "id": "minecraft:base_attack_damage",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 12.0,
+                  "amount": 9.5,
                   "operation": "add_value",
                   "slot": "mainhand"
                 },
                 {
                   "id": "minecraft:base_attack_speed",
                   "attribute": "minecraft:attack_speed",
-                  "amount": -2.5,
+                  "amount": -2.95,
                   "operation": "add_value",
                   "slot": "mainhand"
                 }

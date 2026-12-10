@@ -295,7 +295,7 @@ public final class CuriosGuiManager implements Listener {
      * Reads equipped Curio artifacts and applies a single capped modifier per stat so stacking cannot break balance.
      */
     private void applyCappedModifiers(Player player, Map<CurioSlot, ItemStack> equipped) {
-        double addHp = 0.0, addDmg = 0.0, addArmor = 0.0, addSpeed = 0.0, addLuck = 0.0;
+        double addHp = 0.0, addDmg = 0.0, addArmor = 0.0, addSpeed = 0.0, addLuck = 0.0, addReach = 0.0;
         for (ItemStack item : equipped.values()) {
             if (item == null || item.getType().isAir()) continue;
             var attrData = item.getData(DataComponentTypes.ATTRIBUTE_MODIFIERS);
@@ -308,23 +308,27 @@ public final class CuriosGuiManager implements Listener {
                 else if (attr == Attribute.ARMOR) addArmor += amt;
                 else if (attr == Attribute.MOVEMENT_SPEED) addSpeed += amt;
                 else if (attr == Attribute.LUCK) addLuck += amt;
+                else if (attr == Attribute.ENTITY_INTERACTION_RANGE) addReach += amt;
             }
         }
 
         setMod(player, Attribute.MAX_HEALTH, "curios_hp",
-            BossScalingCalculator.clampStat(addHp, plugin.getConfig().getDouble("curios.caps.max-health", 12.0)),
+            BossScalingCalculator.clampStat(addHp, plugin.getConfig().getDouble("curios.caps.max-health", 8.0)),
             AttributeModifier.Operation.ADD_NUMBER);
         setMod(player, Attribute.ATTACK_DAMAGE, "curios_dmg",
-            BossScalingCalculator.clampStat(addDmg, plugin.getConfig().getDouble("curios.caps.attack-damage", 5.0)),
+            BossScalingCalculator.clampStat(addDmg, plugin.getConfig().getDouble("curios.caps.attack-damage", 2.5)),
             AttributeModifier.Operation.ADD_NUMBER);
         setMod(player, Attribute.ARMOR, "curios_armor",
-            BossScalingCalculator.clampStat(addArmor, plugin.getConfig().getDouble("curios.caps.armor", 8.0)),
+            BossScalingCalculator.clampStat(addArmor, plugin.getConfig().getDouble("curios.caps.armor", 6.0)),
             AttributeModifier.Operation.ADD_NUMBER);
         setMod(player, Attribute.MOVEMENT_SPEED, "curios_spd",
-            BossScalingCalculator.clampStat(addSpeed, plugin.getConfig().getDouble("curios.caps.movement-speed-mult", 0.30)),
+            BossScalingCalculator.clampStat(addSpeed, plugin.getConfig().getDouble("curios.caps.movement-speed-mult", 0.20)),
             AttributeModifier.Operation.ADD_SCALAR);
         setMod(player, Attribute.LUCK, "curios_luck",
-            BossScalingCalculator.clampStat(addLuck, plugin.getConfig().getDouble("curios.caps.luck", 6.0)),
+            BossScalingCalculator.clampStat(addLuck, plugin.getConfig().getDouble("curios.caps.luck", 4.0)),
+            AttributeModifier.Operation.ADD_NUMBER);
+        setMod(player, Attribute.ENTITY_INTERACTION_RANGE, "curios_reach",
+            BossScalingCalculator.clampStat(addReach, plugin.getConfig().getDouble("curios.caps.entity-interaction-range", 0.5)),
             AttributeModifier.Operation.ADD_NUMBER);
     }
 
@@ -342,12 +346,21 @@ public final class CuriosGuiManager implements Listener {
         if (item == null || item.getType().isAir() || !item.hasItemMeta()) {
             return false;
         }
+        // Prevent double-stacking Stellarity trinkets inside Trip's Curios GUI
+        String rawCustom = String.valueOf(item.getData(DataComponentTypes.CUSTOM_DATA));
+        if (rawCustom.contains("stellarity")) {
+            return false;
+        }
         ItemMeta meta = item.getItemMeta();
         List<Component> lore = meta.lore();
         if (lore == null) return false;
         String marker = "(" + slot.id.toUpperCase() + ")";
         for (Component line : lore) {
-            if (net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(line).contains(marker)) {
+            String plain = net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(line);
+            if (plain.toLowerCase().contains("stellarity")) {
+                return false;
+            }
+            if (plain.contains(marker)) {
                 return true;
             }
         }

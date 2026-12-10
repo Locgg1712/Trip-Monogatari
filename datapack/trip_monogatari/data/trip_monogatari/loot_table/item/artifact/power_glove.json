@@ -42,7 +42,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Tay phụ / Ô Phụ Kiện: +2.0 Sát thương & +10% Tốc đánh.",
+                  "text": "Tay phụ / Ô Phụ Kiện: +1.2 Sát thương & +8% Tốc đánh.",
                   "color": "gray",
                   "italic": false
                 },
@@ -59,14 +59,14 @@
                 {
                   "id": "trip_monogatari:art_glove_dmg",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 2.0,
+                  "amount": 1.2,
                   "operation": "add_value",
                   "slot": "offhand"
                 },
                 {
                   "id": "trip_monogatari:art_glove_spd",
                   "attribute": "minecraft:attack_speed",
-                  "amount": 0.1,
+                  "amount": 0.08,
                   "operation": "add_multiplied_base",
                   "slot": "offhand"
                 }

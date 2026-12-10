@@ -16,6 +16,7 @@
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/sculkscythe",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "epic",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_forsaken_sculk_scythe",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 4
+                  "trip_monogatari:tier": 4,
+                  "trip_monogatari:reward_category": "weapon"
                 },
                 "minecraft:enchantments": {
                   "trip_monogatari:_technical/forsaken_sonic_execute": 1
@@ -39,22 +41,22 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 4 • Thần Binh Boss 3D",
+                  "text": "Tier 4 • Lưỡi Hái Chủ Lực • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Tinh Chất Hắc Ám Deep Dark (The Forsaken).",
+                  "text": "Rèn từ Tinh Chất Hắc Ám (The Forsaken) — Scythe duy nhất của Trip Monogatari.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Sóng Âm & Hành Quyết] Tiếng Thét Sóng Âm: +3.0 Phép & Mù Darkness 3s. Hành Quyết mục tiêu <= 16 HP: nổ Sóng Âm +7.0 Xuyên Giáp & ban Hấp Thụ I 6s!",
+                  "text": "✦ [Hành Quyết Quái / Stagger Boss (5s CD)] Tiếng Thét Sóng Âm: Sidegrade Starless Scythe (+0.3 tầm đánh, 5s CD): Hành Quyết quái thường (<=60 MaxHP & <=14 HP) +6.5 Xuyên Giáp + Hấp Thụ; gặp Boss gây Stagger (+3.0 Phép + Slow I)!",
                   "color": "#6366F1",
                   "italic": false
                 },
                 {
-                  "text": "❝ Trong bóng tối tuyệt đối của Thành Cổ, kẻ yếu ớt chỉ nghe thấy tiếng sóng âm cuối cùng. ❞",
+                  "text": "❝ Kẻ yếu bị nuốt bởi sóng âm; Trùm lớn sẽ chao đảo trước tiếng gầm Sculk. ❞",
                   "color": "#AAAAAA",
                   "italic": true
                 }
@@ -66,14 +68,21 @@
                 {
                   "id": "minecraft:base_attack_damage",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 10.2,
+                  "amount": 8.0,
                   "operation": "add_value",
                   "slot": "mainhand"
                 },
                 {
                   "id": "minecraft:base_attack_speed",
                   "attribute": "minecraft:attack_speed",
-                  "amount": -2.4,
+                  "amount": -2.9,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "trip_monogatari:wp_reach",
+                  "attribute": "minecraft:entity_interaction_range",
+                  "amount": 0.3,
                   "operation": "add_value",
                   "slot": "mainhand"
                 }

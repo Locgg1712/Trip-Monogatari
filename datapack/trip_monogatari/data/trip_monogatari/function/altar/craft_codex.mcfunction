@@ -8,4 +8,4 @@ particle minecraft:enchant ~ ~0.6 ~ 0.6 0.6 0.6 0.15 45 force
 particle minecraft:end_rod ~ ~0.5 ~ 0.5 0.5 0.5 0.1 24 force
 playsound minecraft:block.enchantment_table.use player @a[distance=..20] ~ ~ ~ 1.2 1.0
 playsound minecraft:ui.toast.challenge_complete player @a[distance=..20] ~ ~ ~ 0.8 1.2
-tellraw @a[distance=..16] [{"text":"📖 [THẦN BINH CỔ THƯ] ","color":"gold","bold":true},{"text":"Bàn Tế đã khai ấn quyển ","color":"gray"},{"text":"Thần Binh Cổ Thư","color":"yellow","bold":true},{"text":" — mở đọc trọn bộ công thức rèn 24 Thần Binh 3D!","color":"gray"}]
+tellraw @a[distance=..16] [{"text":"📖 [THẦN BINH CỔ THƯ V2] ","color":"gold","bold":true},{"text":"Đã khai ấn ","color":"gray"},{"text":"Thần Binh Cổ Thư V2","color":"yellow","bold":true},{"text":" — đủ 24 công thức Vũ Khí, Giáp, Pháp Khí & Di Vật!","color":"gray"}]

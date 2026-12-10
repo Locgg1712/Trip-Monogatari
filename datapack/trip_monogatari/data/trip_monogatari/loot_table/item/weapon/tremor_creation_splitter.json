@@ -5,17 +5,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_axe",
+          "name": "minecraft:warped_fungus_on_a_stick",
           "modifier": [
             {
               "type": "minecraft:set_components",
               "components": {
                 "minecraft:item_name": {
-                  "text": "Đại Đao Phản Ứng Hạt Nhân",
+                  "text": "Lõi Phản Ứng Sơ Khai Tremor",
                   "color": "#22C55E",
                   "bold": true
                 },
                 "minecraft:item_model": "trip_monogatari:weapon/creationsplitter",
+                "minecraft:max_stack_size": 1,
                 "minecraft:rarity": "epic",
                 "minecraft:unbreakable": {},
                 "minecraft:tooltip_display": {
@@ -26,11 +27,14 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "weapon_tremor_creation_splitter",
                   "trip_monogatari:is_boss_weapon": true,
-                  "trip_monogatari:tier": 4
+                  "trip_monogatari:tier": 4,
+                  "trip_monogatari:reward_category": "focus"
                 },
-                "minecraft:enchantments": {
-                  "trip_monogatari:_technical/tremor_meltdown": 1
-                }
+                "minecraft:use_cooldown": {
+                  "seconds": 14.0,
+                  "cooldown_group": "trip_monogatari:focus_tremor_creation_splitter"
+                },
+                "minecraft:enchantment_glint_override": true
               }
             },
             {
@@ -39,43 +43,24 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Cấp Trang Bị: Tier 4 • Thần Binh Boss 3D",
+                  "text": "Tier 4 • Lõi Phóng Xạ (14s CD) • Phần Thưởng Boss V2",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "Rèn từ Lõi Phản Ứng Hạt Nhân (Tremorzilla).",
+                  "text": "Rèn từ Lõi Phản Ứng Hạt Nhân (Tremorzilla) trên nền Warped Fungus Stick.",
                   "color": "gray",
                   "italic": false
                 },
                 {
-                  "text": "✦ [Phóng Xạ & Combo 3] Tan Chảy Lò Phản Ứng: +2.0 Phép & Độc Phóng Xạ II 4s. Đòn thứ 3 nổ Sóng Nguyên Tử 5b (+5.5 Phép, Độc II & Yếu 4s cả bầy)!",
+                  "text": "✦ Xả Lò Hạt Nhân 1.0s (14s CD): Chuột Phải (14s CD): tụ áp suất 1.0s rồi nổ Sóng Nguyên Tử 5b (+8.0 Phép + Weakness I 4s) — đánh đổi tự dính Quá Nhiệt (Wither I + Slow I 2s)!",
                   "color": "#22C55E",
                   "italic": false
                 },
                 {
-                  "text": "❝ Ba nhịp rung chuyển mặt đất — và lò phản ứng nguyên tử sẽ tự tan chảy. ❞",
+                  "text": "❝ Năng lượng hủy diệt luôn đòi cái giá từ chính người khai hỏa. ❞",
                   "color": "#AAAAAA",
                   "italic": true
-                }
-              ]
-            },
-            {
-              "type": "minecraft:set_attributes",
-              "modifiers": [
-                {
-                  "id": "minecraft:base_attack_damage",
-                  "attribute": "minecraft:attack_damage",
-                  "amount": 11.2,
-                  "operation": "add_value",
-                  "slot": "mainhand"
-                },
-                {
-                  "id": "minecraft:base_attack_speed",
-                  "attribute": "minecraft:attack_speed",
-                  "amount": -2.8,
-                  "operation": "add_value",
-                  "slot": "mainhand"
                 }
               ]
             }

@@ -46,7 +46,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Đội đầu: +1.5 Sát thương & giảm 60% thời gian cháy!",
+                  "text": "Đội đầu: +1.0 Sát thương & giảm 50% thời gian cháy.",
                   "color": "gray",
                   "italic": false
                 },
@@ -63,14 +63,14 @@
                 {
                   "id": "trip_monogatari:art_demon_dmg",
                   "attribute": "minecraft:attack_damage",
-                  "amount": 1.5,
+                  "amount": 1.0,
                   "operation": "add_value",
                   "slot": "head"
                 },
                 {
                   "id": "trip_monogatari:art_demon_fire",
                   "attribute": "minecraft:burning_time",
-                  "amount": -0.6,
+                  "amount": -0.5,
                   "operation": "add_multiplied_base",
                   "slot": "head"
                 }

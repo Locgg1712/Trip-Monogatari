@@ -46,7 +46,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Đội đầu: Nhẹ bước trên không & tăng +6 block rơi an toàn!",
+                  "text": "Đội đầu: Nhẹ bước trên không & tăng +5 block rơi an toàn.",
                   "color": "gray",
                   "italic": false
                 },
@@ -63,14 +63,14 @@
                 {
                   "id": "trip_monogatari:art_halo_fall",
                   "attribute": "minecraft:safe_fall_distance",
-                  "amount": 6.0,
+                  "amount": 5.0,
                   "operation": "add_value",
                   "slot": "head"
                 },
                 {
                   "id": "trip_monogatari:art_halo_grav",
                   "attribute": "minecraft:gravity",
-                  "amount": -0.18,
+                  "amount": -0.15,
                   "operation": "add_multiplied_base",
                   "slot": "head"
                 }
