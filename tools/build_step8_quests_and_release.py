@@ -257,8 +257,8 @@ def build_5_chapter_quests() -> int:
         },
         {
             "id": "ch6_tremorzilla_arena", "parent": f"{NS}:quests/ch6_summon_relic",
-            "icon": {"id": "minecraft:crying_obsidian"}, "title": "VI.5 • Đấu Trường Hạt Nhân Tremorzilla", "color": "#4ADE80",
-            "desc": "Đặt chân tới Đấu Trường Lò Phản Ứng Tremorzilla 29×29 ngoài trời (Badlands / Núi đá)!", "frame": "goal", "xp": 450,
+            "icon": {"id": "minecraft:crying_obsidian"}, "title": "VI.5 • Đấu Trường La Mã Cổ Đại Tremorzilla", "color": "#4ADE80",
+            "desc": "Đặt chân tới Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37) ngoài trời ở vùng Badlands / Núi đá!", "frame": "goal", "xp": 450,
             "criteria": {
                 "loc": {
                     "trigger": "minecraft:location",

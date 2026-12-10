@@ -1,19 +1,19 @@
-# Shared Utility Skills for Trip Monogatari 20 Bosses (MythicMobs 5.14 Free)
-
+# Common cinematic announcements & Coven multi-sister summoning (22 Boss Models)
 TripBossDeathAnnounce:
   Skills:
-    - sound{s=ui.toast.challenge_complete;v=1.5;p=0.9} @PlayersInRadius{r=64}
-    - effect:particles{p=totem_of_undying;a=60;hs=1.5;vs=1.5;s=0.25} @Self
-    - message{m="&6&l✦ [CHIẾN CÔNG] &e<caster.name> &7đã bị hạ gục!"} @PlayersInRadius{r=96}
-    - command{c="execute at <caster.uuid> run function trip_monogatari:altar/spawn_victory_altar"} @Self
-    - command{c="loot give <target.name> loot trip_monogatari:item/blank_codex_book"} @PlayersInRadius{r=32}
-    - message{m="&d&l✦ [BÀN TẾ RÈN 3D] &7Một &eBàn Tế Rèn Thần Binh &7vừa hiện ra tại nơi Boss ngã! Ném &dSách Ấn Ký Trống &7lên Bàn Tế để mở &6Thần Binh Cổ Thư&7, rồi ném &bVũ Khí Nền + Chiến Lợi Phẩm Boss &7để rèn 3D (giữ nguyên Phù Phép)!"} @PlayersInRadius{r=64}
+    - sound{s=ui.toast.challenge_complete;v=1.3;p=1.0} @PlayersInRadius{r=48}
+    - effect:particlesphere{p=dust;color=#FDE047;size=1.6;r=3.5;a=40;y=1.5} @Self
+    - effect:particles{p=totem_of_undying;a=65;hs=2.2;vs=2.2;s=0.22;y=1.4} @Self
+    - message{m="&6&l✦ [TRIP BOSS] &eMột Boss 3D huyền thoại vừa bị hạ gục! Chiến Lợi Phẩm & Ấn Ký Rèn đang rơi xuống..."} @PlayersInRadius{r=56}
 
 WitchSummonSisters:
   Cooldown: 9999
   Skills:
+    - effect:particlering{p=dust;color=#C084FC;size=1.7;r=4.5;points=36;y=0.25} @Self
+    - effect:particlering{p=dust;color=#EF4444;size=1.5;r=3.2;points=28;y=0.45} @Self
+    - effect:particlering{p=dust;color=#22D3EE;size=1.5;r=2.0;points=20;y=0.65} @Self
     - summon{type=TRIP_BOSS_WITCH_MALIFICAIA;amount=1;radius=3} @Self
     - summon{type=TRIP_BOSS_WITCH_SYLVANAIA;amount=1;radius=3} @Self
-    - sound{s=entity.witch.celebrate;v=1.5;p=0.85} @Self
-    - effect:particlering{p=witch;r=5;points=30} @Self
-    - message{m="&5&l[TAM TỶ PHÙ THỦY] &dKaidaia, Malificaia & Sylvanaia &7đã hiện thân!"} @PlayersInRadius{r=48}
+    - sound{s=entity.witch.celebrate;v=1.6;p=0.82} @Self
+    - effect:particles{p=witch;a=40;hs=2.5;vs=1.5;s=0.1;y=1.2} @Self
+    - message{m="&5&l✦ [TAM TỶ PHÙ THỦY] &dKaidaia (Hỗn Mang)&7, &cMalificaia (Huyết Hỏa) &7& &bSylvanaia (Tử Linh) &7đã cùng hiện thân!"} @PlayersInRadius{r=48}

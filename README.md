@@ -35,9 +35,9 @@
   <img src="wiki/assets/weapons/holy_well_aegis.png" width="19%" alt="Thánh Khiên Ánh Sáng 3D" />
 </p>
 
-### 🏛️ Đấu Trường Tremorzilla 29×29 & Địa Hình Công Trình 3 Chiều Không Gian
+### 🏛️ Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37) & Địa Hình 3 Chiều Không Gian
 <p align="center">
-  <img src="wiki/assets/media/tremorzilla_arena.png" width="48%" alt="Đấu Trường Lò Phản Ứng Tremorzilla 29x29 (Worldgen Độc Quyền)" />
+  <img src="wiki/assets/media/tremorzilla_arena.png" width="48%" alt="Đấu Trường La Mã Cổ Đại Tremorzilla 51x23x37 (Jigsaw 2 mảnh West+East)" />
   <img src="wiki/assets/media/incendium_2.jpg" width="48%" alt="Thành Cấm Địa & Bàn Tế Địa Ngục (Incendium)" />
 </p>
 <p align="center">
@@ -51,12 +51,12 @@
 
 | Trụ cột nội dung | Chi tiết đã hoàn thiện (0 lỗi `dp_lint --target 26.3`) |
 |---|---|
-| **🌍 Thế giới & 380+ Công trình (26 Datapacks)** | `Terralith` (Overworld), `Incendium` (Nether), **`Stellarity 6.0.1 × Nullscape 2.0.1`** *(cầu nối gộp đủ **28 biome The End**)*, `Dungeons & Taverns` + 8 gói Overhaul, `Towns & Towers`, `Tidal Towns`, `Hopo` (3 gói), `Structory` + `Towers`, `Explorify`, `Katter's Structures`, `Timber`, cộng thêm **Đấu Trường Lò Phản Ứng Tremorzilla 29×29** (`trip_monogatari:tremorzilla_arena`)! |
-| **🐉 20 Boss 3D — 100% Gắn Công Trình (0 Lệnh!)** | **14 Thủ Hộ Công Trình** tự thức tỉnh đúng 1 Boss/công trình khi người chơi bước vào (không spawn bừa ngoài đồng). **6 World Boss** có **Bàn Tế Triệu Hồi cố định tại Đền / Đấu Trường riêng (không chế tạo được)** — chỉ cần ném (`Q`) Di Vật 3×3 lên bệ! Kèm **12 trang `Biên Niên Sử 20 Boss`** tự tặng lúc mới vào game (gợi ý hình dáng, màu sắc, âm thanh riêng từng Boss). |
+| **🌍 Thế giới & 380+ Công trình (26 Datapacks)** | `Terralith` (Overworld), `Incendium` (Nether), **`Stellarity 6.0.1 × Nullscape 2.0.1`** *(cầu nối gộp đủ **28 biome The End**)*, `Dungeons & Taverns` + 8 gói Overhaul, `Towns & Towers`, `Tidal Towns`, `Hopo` (3 gói), `Structory` + `Towers`, `Explorify`, `Katter's Structures`, `Timber`, cộng thêm **Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37** (`trip_monogatari:tremorzilla_arena`, ghép Jigsaw 2 mảnh West+East từ `arena.schem`)! |
+| **🐉 22 Model Boss 3D — 86 Kỹ Năng VFX Riêng (0 Lệnh!)** | **22 model 256×256 QA 93–98/100** (19 Boss + **3 Chị Em Phù Thủy riêng biệt** `Kaidaia`/`Malificaia`/`Sylvanaia`) cùng **86 kỹ năng VFX nhận diện hạt & Actionbar riêng** hợp từng model! **14 Thủ Hộ Công Trình** + **6 Bàn Tế Triệu Hồi Cố Định** + **12 trang `Biên Niên Sử 20 Boss`**. |
 | **⚒️ Bàn Tế Rèn 3D & Thần Binh Cổ Thư** | Chuẩn **Stellarity 6.0.1**: hạ bất kỳ Boss nào → **Bàn Tế Rèn 3D** phát sáng mọc ngay tại chỗ + rơi **Sách Ấn Ký Trống** (hoặc dựng cố định ở nhà bằng **Lõi Bàn Tế**). Ném Sách lên Bàn Tế → nhận **Thần Binh Cổ Thư** (đủ 24 công thức). Ném **Vũ Khí Nền + Chiến Lợi Phẩm Boss** lên bệ → rèn 3D & **giữ nguyên 100% Phù Phép (Enchantments)**! |
 | **⚔️ 24 Thần Binh 3D & 48 Vật Phẩm Hiệu Ứng** | **24 Thần Binh 3D** (`Blades of Majestica`) với **24 kỹ năng Zero-Tick không trùng lặp** (21 `_technical` enchantments + 3 Khiên phản đòn), **16 Cổ Vật** (6 Mũ 3D + 10 Curios `/trip curios`), cộng tổng hợp toàn server **53 Vũ Khí Tier List** & **48 Cổ Vật / Sách Phép / Di Vật** (Trip Monogatari + Stellarity + Incendium + Katter's Structures). |
 | **👁️ 16 Mắt Ender 3D × Cổng Stellarity** | Chuẩn 1:1 **End Remastered** (2D GUI, Khối Đá Mắt 3D lắp khung, Khối Cầu Mắt 3D bay xoay). Lắp bất kỳ **12/16 Mắt khác nhau** kích hoạt hoạt ảnh mở cổng 170-tick của `Stellarity` với đúng 12 Mắt 3D bạn lắp! |
-| **🎣 Ẩm Thực SOL (+10 Tim) & 28 Loài Cá 3 Chiều** | `Crop & Kettle v1.4` + **40 món `SOL: Carrot`** (+10 Tim vĩnh viễn) + **28 Loài Cá & 5 Cần Câu** tách biệt 3 chiều: Overworld (`Aquaculture 2`, 10 cá), Nether Lava (`Nether Depths`, 6 cá lửa), The End Void Fishing (`Stellarity 6.0.1`, 12 cá hư không + `Fisher of Voids`). |
+| **🎣 Ẩm Thực SOL (+10 Tim) & 28 Loài Cá 3 Chiều** | `Crop & Kettle v1.4` + **40 món `SOL: Carrot`** (+10 Tim vĩnh viễn) + **28 Loài Cá & 5 Cần Câu** tách biệt 3 chiều: Overworld (`Aquaculture 2`, 10 cá), Nether Lava (**vệt bọt lửa bơi vào phao + nổ sóng dung nham 360° chuẩn Stellarity**, 6 cá lửa), The End Void Fishing (`Stellarity 6.0.1`, 12 cá hư không + `Fisher of Voids`). |
 | **🏆 4 Tab Thành Tựu Chuẩn MC 26.3 (`Phím L`)** | **4 Tab riêng (91 mốc thuộc 10 Chương):** *Hành Trình & Phiêu Lưu*, *Săn 20 Boss 3D*, *Thần Binh & Cổ Vật*, *16 Mắt Ender 3D* — cùng hơn **158 thành tựu** từ `Stellarity`, `Incendium`, `Dungeons & Taverns` (tổng **246 thành tựu toàn server** trên Wiki!). |
 | **⚙️ Java Plugin `TripMonogatariCore`** | Dynamic Boss Scaling (`N = 1..10`) + BXH DPS Top 3 & Instanced Loot, GUI 6 Ô Phụ Kiện `/trip curios` (SQLite chống dupe), Waystones, Bia Mộ Giữ Đồ (`/trip grave`), Nhiệt Độ & Khát Nước, chặn lắp mắt Ender thường. |
 

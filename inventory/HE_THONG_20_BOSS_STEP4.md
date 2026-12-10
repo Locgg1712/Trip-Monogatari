@@ -1,6 +1,6 @@
 # 🐉 BÁCH KHOA 20 BOSS 3D — SỨC MẠNH, KỸ NĂNG, 3 PHASE & RƠI ĐỒ (`Paper 26.3`)
 
-> **Kiến trúc kỹ thuật:** 20 model `.bbmodel` chuẩn hóa trong `plugin-config/BetterModel/models/trip_*.bbmodel` + **22 cấu hình Mob** (20 Boss chính + 2 chị em Witch Coven `Malificaia` & `Sylvanaia`) + **84 Skills MythicMobs 5.14** có **vòng Telegraph cảnh báo & hệ thống 3 Phase** + **14 Thủ Hộ Công Trình (Zero-Tick)** + **6 Bàn Tế Triệu Hồi Cố Định (không chế tạo được · 0 dòng lệnh!)** + **Đấu Trường Tremorzilla 29×29 ngoài trời** (`trip_monogatari:tremorzilla_arena`) + **12 trang `Biên Niên Sử 20 Boss`**.  
+> **Kiến trúc kỹ thuật:** **22 model `.bbmodel` 256×256 chuẩn QA 93–98/100** trong `plugin-config/BetterModel/models/trip_*.bbmodel` (19 Boss + **3 chị em Phù Thủy riêng biệt** `Kaidaia`, `Malificaia`, `Sylvanaia`) + **22 cấu hình Mob** + **86 Skills MythicMobs 5.14** thiết kế nhận diện hạt Telegraph VFX riêng theo từng model mới & hệ thống 3 Phase + **14 Thủ Hộ Công Trình (Zero-Tick)** + **6 Bàn Tế Triệu Hồi Cố Định (không chế tạo được · 0 dòng lệnh!)** + **Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37** (`trip_monogatari:tremorzilla_arena`, Jigsaw 2 mảnh West+East) + **12 trang `Biên Niên Sử 20 Boss`**.  
 > Tài liệu liên quan: [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 24 Vũ Khí & 16 Cổ Vật](VU_KHI_VA_CO_VAT_STEP5.md)
 
 ---
@@ -236,7 +236,7 @@ Tất cả 20 Boss 3D đều có:
 
 #### 18. Tremorzilla — Quái Thú Hạt Nhân 🔥 (`TRIP_BOSS_TREMORZILLA` · World Tier 4)
 - **Chỉ số:** `2.500 HP` · `22 DMG` · **`16 Giáp`** · Tốc `0.28` · **Kháng đẩy lùi `100%`** · **Miễn nhiễm Lửa/Lava**
-- **Cách triệu hồi:** Chế **Lõi Hạt Nhân / Thanh Nhiên Liệu Uranium** (`4 Ngọc Lục Bảo + 4 Bụi Đá Sáng + 1 Khối Kim Cương`) → tìm **Đấu Trường Lò Phản Ứng Tremorzilla 29×29** *(4 tháp đồng xanh có cột thu lôi ngoài trời ở Badlands / Núi Đá)* rồi **ném (`Q`) lên bệ chính giữa sàn đấu** *(0 dòng lệnh!)*.
+- **Cách triệu hồi:** Chế **Lõi Hạt Nhân / Thanh Nhiên Liệu Uranium** (`4 Ngọc Lục Bảo + 4 Bụi Đá Sáng + 1 Khối Kim Cương`) → tìm **Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37** *(đấu trường đá nhiều tầng treo cờ đỏ ngoài trời ở Badlands / Núi Đá)* rồi **ném (`Q`) lên bệ đá tím chính giữa sàn cát** *(0 dòng lệnh!)*.
 - **Bộ 3 Kỹ năng:**
   - **Hơi Thở Nguyên Tử (`TremorAtomicBreath`)** *(Chu kỳ `9s`)*: Tầm siêu xa **`18 block`** *(xa nhất game!)*, **`28` sát thương**!
   - **Quất Đuôi Địa Chấn (`TremorTailQuake`)** *(Chu kỳ `12s`)*: AoE `10 block`, **`24` sát thương**.

@@ -748,6 +748,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "RedstoneSlam",
+          "viName": "Giáng Quyền Lõi Lò",
+          "vfx": "2 vòng tròn đỏ rực (#FF2222) + tia lửa thu hẹp → né khỏi vòng trước khi nổ & đốt cháy!",
           "damage": 16,
           "radius": 6,
           "cooldown": 8.0,
@@ -755,6 +757,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "RedstoneMineField",
+          "viName": "Bãi Mìn Đá Redstone",
+          "vfx": "Đá Redstone xoay quỹ đạo đỏ quanh thân → 2 đợt vòng mìn nổ lan từ 5b → 9.5b!",
           "damage": 18,
           "radius": 9,
           "cooldown": 13.0,
@@ -762,6 +766,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "RedstoneOverload",
+          "viName": "Quá Tải Lò Phản Ứng",
+          "vfx": "Cầu năng lượng đỏ-cam tụ ở ngực + vòng báo 12b → lùi xa >12 block để tránh sóng nhiệt!",
           "damage": 26,
           "radius": 12,
           "cooldown": 26.0,
@@ -809,6 +815,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "MegaLeapSlam",
+          "viName": "Nhảy Nghiền Song Chùy",
+          "vfx": "Vòng vàng cam (#F59E0B) khóa dưới chân mục tiêu → Boss bật nhảy giáng xuống làm chậm & hất tung!",
           "damage": 18,
           "radius": 6,
           "cooldown": 8.5,
@@ -816,6 +824,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "MegaIronCharge",
+          "viName": "Xung Phong Thiết Giáp",
+          "vfx": "Đường thẳng bụi vàng kẻ tới mục tiêu → né ngang trước khi Boss húc xuyên 2 nhịp!",
           "damage": 16,
           "radius": 5,
           "cooldown": 12.0,
@@ -823,6 +833,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "MegaQuakeCombo",
+          "viName": "Địa Chấn 3 Nhịp",
+          "vfx": "3 vòng sóng xung kích nối tiếp (5.5b → 8.5b → 11.5b) → chạy xa & nhảy tránh sóng cuối!",
           "damage": 24,
           "radius": 10,
           "cooldown": 24.0,
@@ -837,7 +849,7 @@ window.TM_WIKI_DATA = {
       "id": "master_samurai",
       "mmId": "TRIP_BOSS_SHOGUN",
       "modelId": "trip_master_samurai",
-      "title": "Shogun",
+      "title": "Shogun — Thánh Kiếm",
       "tier": "RAID_BOSS (Tier 3)",
       "tierKey": "RAID_BOSS",
       "hp": 1150,
@@ -870,6 +882,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "ShogunIaidoDash",
+          "viName": "Thánh Phán Đoạn Không",
+          "vfx": "Đường kiếm ánh kim vàng-trắng + hạt End Rod khóa mục tiêu → lướt siêu tốc kèm sét đánh!",
           "damage": 20,
           "radius": 6,
           "cooldown": 7.0,
@@ -877,6 +891,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "ShogunParryCounter",
+          "viName": "Thánh Thuẫn Phản Trảm",
+          "vfx": "Cầu ánh sáng vàng (Kháng thương 1.2s) → đừng spam đánh gần, lùi khỏi vòng chém 8.5b!",
           "damage": 18,
           "radius": 5,
           "cooldown": 11.0,
@@ -884,6 +900,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "ShogunCrimsonStorm",
+          "viName": "Vũ Bão Thánh Kiếm",
+          "vfx": "Lốc xoáy kiếm khí vàng-trắng + 2 đợt sóng quét & sét đánh (7.5b → 11b)!",
           "damage": 28,
           "radius": 11,
           "cooldown": 23.0,
@@ -931,6 +949,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "GuardSpearThrust",
+          "viName": "Đột Kích Trường Thương",
+          "vfx": "Tia vàng kẻ thẳng từ mũi thương → né ngang trước khi Cận Vệ lao đâm!",
           "damage": 13,
           "radius": 5,
           "cooldown": 6.5,
@@ -938,6 +958,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "GuardPhalanxWall",
+          "viName": "Đại Khiên Phản Chấn",
+          "vfx": "Dựng cầu khiên vàng + Resistance → lùi khỏi vòng 6.5b trước khi bị húc văng!",
           "damage": 10,
           "radius": 5,
           "cooldown": 11.0,
@@ -985,6 +1007,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "ImmortalBurrowAmbush",
+          "viName": "U Hồn Đột Kích",
+          "vfx": "Khói lửa linh hồn xanh ngọc + tia dẫn hướng → lao áp sát gây Wither!",
           "damage": 15,
           "radius": 6,
           "cooldown": 8.5,
@@ -992,6 +1016,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "ImmortalSoulBite",
+          "viName": "Tử Hồn Hấp Tinh",
+          "vfx": "Chùm tia xanh ngọc nối vào người chơi → rút sinh lực (tự hồi 28 HP) & gây Suy Yếu!",
           "damage": 17,
           "radius": 5,
           "cooldown": 11.5,
@@ -999,6 +1025,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "ImmortalUndyingSurge",
+          "viName": "Tử Linh Triệu Hồn",
+          "vfx": "Pháp trận lục bảo xoay quanh thân → nổ sóng linh hồn 10b & hồi 55 HP!",
           "damage": 22,
           "radius": 10,
           "cooldown": 24.0,
@@ -1126,6 +1154,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "VoidWormBeam",
+          "viName": "Chùm Tia Hư Vô Xuyên Không",
+          "vfx": "Tia tím neon (#C084FC) + hơi thở rồng tụ sáng → né ngang chùm laser 2 nhịp & tránh Bay Lơ Lửng!",
           "damage": 26,
           "radius": 16,
           "cooldown": 8.0,
@@ -1133,6 +1163,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "VoidWormCoilCrush",
+          "viName": "Xoáy Pha Lê Cuộn Siết",
+          "vfx": "Vòng pha lê tím xoay 9.5b hút người chơi vào tâm rồi cuộn siết nổ tung!",
           "damage": 24,
           "radius": 9,
           "cooldown": 11.5,
@@ -1140,6 +1172,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "VoidWormRiftCollapse",
+          "viName": "Sụp Đổ Khe Nứt Thực Tại",
+          "vfx": "Cầu cổng tím khổng lồ + sét hư vô → tránh tâm 14b kẻo bị nâng lên cao & Mù Bóng Tối!",
           "damage": 34,
           "radius": 15,
           "cooldown": 25.0,
@@ -1266,6 +1300,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "MoscoPounceSlam",
+          "viName": "Bổ Nhào Hút Huyết",
+          "vfx": "2 vòng đồng tâm Ngọc-Đỏ khóa dưới chân → bổ nhào gây Độc & tự hồi 35 HP!",
           "damage": 20,
           "radius": 7,
           "cooldown": 7.5,
@@ -1273,6 +1309,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "MoscoHemolymphSpray",
+          "viName": "Phun Huyết Tương Độc",
+          "vfx": "Đường tia máu đỏ thẫm (#DC2626) + bào tử Crimson → né ngang để tránh Wither & Đói!",
           "damage": 18,
           "radius": 12,
           "cooldown": 11.0,
@@ -1280,6 +1318,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "MoscoBloodFrenzy",
+          "viName": "Bạo Huyết Cuồng Phong",
+          "vfx": "Đập cánh tạo lốc huyết-ngọc 2 đợt (8b → 12.5b) + hồi 40 HP!",
           "damage": 28,
           "radius": 11,
           "cooldown": 23.0,
@@ -1326,6 +1366,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "ForsakenSonicScreech",
+          "viName": "Tiếng Gầm Sóng Âm Sculk",
+          "vfx": "Tia xanh lam (#06B6D4) + hạt Sculk tụ ngực → bắn chùm Sonic Boom xuyên tường + Darkness!",
           "damage": 24,
           "radius": 15,
           "cooldown": 8.0,
@@ -1333,6 +1375,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "ForsakenShadowPounce",
+          "viName": "Hư Ảnh Vồ Mồi",
+          "vfx": "Phủ Bóng Tối thoáng + giang cánh lao vồ → giơ khiên ngay khi màn hình tối lại!",
           "damage": 22,
           "radius": 8,
           "cooldown": 10.5,
@@ -1340,6 +1384,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "ForsakenAbyssalDarkness",
+          "viName": "Vực Thẳm Câm Lặng",
+          "vfx": "Cầu năng lượng Sculk tụ sáng → 14 tia Sonic Boom tỏa tròn 360° bán kính 13b!",
           "damage": 30,
           "radius": 14,
           "cooldown": 24.0,
@@ -1371,16 +1417,16 @@ window.TM_WIKI_DATA = {
       "signatureWeapon": "Đại Đao Phản Ứng Hạt Nhân",
       "signatureWeaponId": "tremor_creation_splitter",
       "signatureWeaponIcon": "assets/weapons/tremor_creation_splitter.png",
-      "spawnNote": "Bàn Tế Triệu Hồi Cố Định (không chế tạo được) tại: Đấu Trường Lò Phản Ứng Tremorzilla (29×29 Ngoài Trời) / Badlands Outpost. Ném (Q) [Lõi Hạt Nhân Sơ Khai] lên mặt bệ để khai chiến!",
+      "spawnNote": "Bàn Tế Triệu Hồi Cố Định (không chế tạo được) tại: Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37). Ném (Q) [Lõi Hạt Nhân Sơ Khai] lên mặt bệ để khai chiến!",
       "spawnMode": "SANCTUARY_ALTAR",
       "structures": [
         "trip_monogatari:tremorzilla_arena",
         "nova_structures:badlands_miner_outpost"
       ],
-      "sanctuaryName": "Đấu Trường Lò Phản Ứng Tremorzilla (29×29 Ngoài Trời) / Badlands Outpost",
+      "sanctuaryName": "Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37)",
       "habitatImg": "assets/media/tremorzilla_arena.png",
-      "habitatCaption": "Đấu Trường Lò Phản Ứng Tremorzilla 29×29 (4 Tháp Đồng Xanh & Cột Thu Lôi)",
-      "bookHint": "Giữa vùng đất sét đỏ hoặc núi cao có đấu trường tròn bằng đá đen với 4 tháp đồng xanh gắn thu lôi.",
+      "habitatCaption": "Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37 — Jigsaw 2 mảnh West+East)",
+      "bookHint": "Giữa vùng đất sét đỏ hoặc núi cao sừng sững đấu trường La Mã cổ bằng đá nhiều tầng treo cờ đỏ — chính giữa sân cát có bệ đá tím phát sáng xanh.",
       "summon": {
         "id": "nuclear_core_summon",
         "name": "Thanh Nhiên Liệu Uranium (Triệu Hồi Tremorzilla)",
@@ -1465,6 +1511,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "TremorAtomicBreath",
+          "viName": "Hơi Thở Nguyên Tử Godzilla",
+          "vfx": "Gai lưng tụ năng lượng xanh lục neon (#4ADE80) 1.1s → quét chùm tia hạt nhân + Sonic Boom + Đốt cháy!",
           "damage": 28,
           "radius": 18,
           "cooldown": 9.0,
@@ -1472,6 +1520,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "TremorTailQuake",
+          "viName": "Quét Đuôi Địa Chấn",
+          "vfx": "2 vòng báo xanh-vàng (6.5b & 11.5b) → quét đuôi nổ địa chấn hất văng cực mạnh!",
           "damage": 24,
           "radius": 10,
           "cooldown": 12.0,
@@ -1479,6 +1529,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "TremorNuclearMeltdown",
+          "viName": "Tan Chảy Lò Hạt Nhân",
+          "vfx": "Gầm tụ cầu phóng xạ xanh neon → 3 đợt sóng hạt nhân mở rộng (7.5b → 12b → 16b) + sét đánh!",
           "damage": 36,
           "radius": 15,
           "cooldown": 27.0,
@@ -1607,6 +1659,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "HullbreakerAbyssalLunge",
+          "viName": "Húc Hạm Vực Thẳm",
+          "vfx": "Vệt bọt biển xanh dương (#0EA5E9) khóa thẳng mục tiêu → húc văng + Mệt Mỏi Khai Thác!",
           "damage": 22,
           "radius": 12,
           "cooldown": 8.0,
@@ -1614,6 +1668,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "HullbreakerMaelstrom",
+          "viName": "Xoáy Nước Hấp Thôn",
+          "vfx": "Vòng xoáy nước xanh lam kéo hút mạnh (13b) vào hàm răng khổng lồ rồi ngoạm mạnh!",
           "damage": 20,
           "radius": 10,
           "cooldown": 11.0,
@@ -1621,6 +1677,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "HullbreakerDepthCrush",
+          "viName": "Áp Suất Đáy Biển",
+          "vfx": "Cầu áp suất xanh thẳm → gọi sét đại dương & 2 đợt sóng thủy triều (9b → 14.5b)!",
           "damage": 30,
           "radius": 14,
           "cooldown": 25.0,
@@ -1747,6 +1805,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "LuxVolcanicEruption",
+          "viName": "Hơi Thở Dung Nham",
+          "vfx": "Đường tia cam rực (#F97316) + phun nham thạch → né ngang cột lửa đốt cháy 5 giây!",
           "damage": 28,
           "radius": 12,
           "cooldown": 8.5,
@@ -1754,6 +1814,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "LuxMeteorStomp",
+          "viName": "Giậm Chân Thiên Thạch",
+          "vfx": "Nhảy cao + 2 vòng vàng-cam (8.5b & 13.5b) → giậm đất nổ 2 tầng dung nham hất tung!",
           "damage": 26,
           "radius": 10,
           "cooldown": 12.0,
@@ -1761,6 +1823,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "LuxExtinctionCataclysm",
+          "viName": "Đại Diệt Chủng Núi Lửa",
+          "vfx": "Gầm tụ cầu magma + sét lửa → 3 đợt sóng tuyệt chủng lan rộng tới 18 block!",
           "damage": 38,
           "radius": 16,
           "cooldown": 27.0,
@@ -1808,6 +1872,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "DevilHellfireTrident",
+          "viName": "Phóng Đinh Ba Hỏa Ngục",
+          "vfx": "Đường tia lửa cam-đỏ nối thẳng mục tiêu → nổ hỏa cầu & đốt cháy 4.5s!",
           "damage": 19,
           "radius": 12,
           "cooldown": 7.5,
@@ -1815,6 +1881,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "DevilInfernoDive",
+          "viName": "Hỏa Dục Bổ Nhào",
+          "vfx": "Vòng lửa khóa điểm rơi → vỗ cánh bổ nhào đập vòng lửa địa ngục 7.5b!",
           "damage": 20,
           "radius": 8,
           "cooldown": 11.0,
@@ -1822,6 +1890,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "DevilBrimstoneNova",
+          "viName": "Bão Lưu Huỳnh Hỏa Ngục",
+          "vfx": "Cầu lửa đỏ thẫm → 2 vòng sóng Flame & Soul Fire lan rộng 6.5b → 11.5b!",
           "damage": 27,
           "radius": 13,
           "cooldown": 23.0,
@@ -1869,6 +1939,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "GrimgarEarthquakeSmash",
+          "viName": "Búa Rìu Nứt Đất",
+          "vfx": "Vòng cam đất (#D97706) + khói bốc lên → giáng đại rìu nứt đất hất tung & làm chậm!",
           "damage": 18,
           "radius": 7,
           "cooldown": 7.5,
@@ -1876,6 +1948,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "GrimgarFrenzyCleave",
+          "viName": "Liên Trảm Cuồng Chiến",
+          "vfx": "Tia báo cam-đỏ → lao áp sát tung 2 nhát chém quét Sweep Attack liên hoàn!",
           "damage": 16,
           "radius": 6,
           "cooldown": 10.0,
@@ -1883,6 +1957,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "GrimgarWarlordRampage",
+          "viName": "Bạo Nộ Chiến Tướng",
+          "vfx": "Khí đỏ-vàng xoay quanh thân + tăng tốc → càn quét vòng rộng 9.5b!",
           "damage": 24,
           "radius": 10,
           "cooldown": 22.0,
@@ -1929,6 +2005,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "MarrowPlagueNova",
+          "viName": "Nổ Bào Tử Ôn Dịch",
+          "vfx": "Vòng khói xanh chanh (#84CC16) phình to → phát tán Poison II & Đói!",
           "damage": 17,
           "radius": 8,
           "cooldown": 8.0,
@@ -1936,6 +2014,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "MarrowBlightCleave",
+          "viName": "Lưỡi Hái Xương Độc",
+          "vfx": "Vệt chém xanh độc → lao tới chém gây Wither & Choáng Váng (Nausea)!",
           "damage": 18,
           "radius": 6,
           "cooldown": 10.5,
@@ -1943,6 +2023,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "MarrowPestilenceStorm",
+          "viName": "Bão Bệnh Dịch Cổ Đại",
+          "vfx": "Lốc xoáy bào tử xanh lục → 2 đợt sóng độc (7.5b → 11.5b) gây Poison II + Weakness II!",
           "damage": 25,
           "radius": 12,
           "cooldown": 23.0,
@@ -1991,6 +2073,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "MorbexDreadBarrage",
+          "viName": "Loạt Sóng Kinh Hoàng",
+          "vfx": "2 tia tím đen (#9333EA) + linh hồn bắn nối tiếp → gây Wither & Mù thoáng!",
           "damage": 18,
           "radius": 14,
           "cooldown": 7.5,
@@ -1998,6 +2082,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "MorbexVoidRitual",
+          "viName": "Nghi Thức Triệu Vực",
+          "vfx": "Pháp trận tím hút nhẹ vào tâm (10b) rồi kích nổ cầu linh hồn & Darkness!",
           "damage": 20,
           "radius": 9,
           "cooldown": 11.5,
@@ -2005,6 +2091,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "MorbexSoulHarvest",
+          "viName": "Gặt Hồn Đoạt Mệnh",
+          "vfx": "Vòng lưỡi hái tím rộng 10.5b → quét Sweep Attack gây Wither II & tự hồi 42 HP!",
           "damage": 26,
           "radius": 13,
           "cooldown": 23.0,
@@ -2052,6 +2140,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "ChallengerRoyalCleave",
+          "viName": "Vòng Bài & Hoàng Kiếm Trảm",
+          "vfx": "Lá bài xanh-vàng xoay quỹ đạo quanh thân → chém vòng rộng 7.5b!",
           "damage": 14,
           "radius": 5,
           "cooldown": 6.5,
@@ -2059,6 +2149,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "ChallengerJudgmentThrust",
+          "viName": "Kiếm Phán Xét Hoàng Gia",
+          "vfx": "Tia băng lam (#6AE4FF) kẻ thẳng mục tiêu → đâm lướt cực nhanh kèm hạt End Rod!",
           "damage": 16,
           "radius": 7,
           "cooldown": 10.0,
@@ -2106,6 +2198,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "MagnetronMagneticPull",
+          "viName": "Trường Lực Hút Từ Tính",
+          "vfx": "Vòng điện từ xanh dương (#3B82F6) + tia lửa điện → kéo mạnh vào tâm rồi giật sét!",
           "damage": 14,
           "radius": 10,
           "cooldown": 7.5,
@@ -2113,6 +2207,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "MagnetronPolarityBeam",
+          "viName": "Tia Đảo Cực Điện Từ",
+          "vfx": "Đường tia điện xanh-trắng → bắn xuyên & hất ngược cực mạnh!",
           "damage": 18,
           "radius": 12,
           "cooldown": 11.0,
@@ -2160,6 +2256,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "FarseerPsychicBeam",
+          "viName": "Nhãn Quang Thiên Hà",
+          "vfx": "Vòng thiên hà tím-trắng tích sáng trên đầu → bắn tia tâm linh 14b gây Bay Lơ Lửng!",
           "damage": 16,
           "radius": 14,
           "cooldown": 7.0,
@@ -2167,6 +2265,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "FarseerMindShatter",
+          "viName": "Vỡ Vụn Tâm Trí",
+          "vfx": "Vòng sao tím hồng xoay quanh mục tiêu → nổ hơi thở rồng gây Choáng & Phát Sáng!",
           "damage": 15,
           "radius": 9,
           "cooldown": 11.0,
@@ -2215,6 +2315,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "MimicTongueLash",
+          "viName": "Quất Lưỡi Bắt Mồi",
+          "vfx": "Tia hồng-đỏ (#F43F5E) vươn thẳng 9b → kéo giật người chơi lại sát hàm răng!",
           "damage": 12,
           "radius": 6,
           "cooldown": 5.5,
@@ -2222,6 +2324,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "MimicLeapingChomp",
+          "viName": "Bật Nhảy Ngoạm Vàng",
+          "vfx": "Vòng vàng kim khóa điểm rơi → bật nhảy cắn mạnh tung mưa hạt vàng!",
           "damage": 15,
           "radius": 5,
           "cooldown": 8.5,
@@ -2235,7 +2339,7 @@ window.TM_WIKI_DATA = {
       "index": 20,
       "id": "witch_sister",
       "mmId": "TRIP_BOSS_WITCH_KAIDAIA",
-      "modelId": "trip_witch_sister",
+      "modelId": "trip_witch_kaidaia + malificaia + sylvanaia",
       "title": "Witch Sisters (Kaidaia, Malificaia, Sylvanaia)",
       "tier": "MINI_BOSS (Tier 2)",
       "tierKey": "MINI_BOSS",
@@ -2264,7 +2368,7 @@ window.TM_WIKI_DATA = {
       ],
       "sanctuaryName": "Biệt Thự / Vòng Tròn Phù Thủy (DnT / Katter)",
       "habitatImg": "assets/media/dnt_taverns.jpg",
-      "habitatCaption": "Đầm Lầy Mù Sương — Vòng Tròn & Biệt Thự Phù Thủy",
+      "habitatCaption": "Đầm Lầy Mù Sương — Vòng Tròn & Biệt Thự Phù Thủy (3 Chị Em Xuất Hiện Cùng Lúc!)",
       "bookHint": "Giữa đầm lầy mù sương có vòng tròn cột đá cổ hay biệt thự mái nhọn nồng mùi độc.",
       "summon": {
         "id": "coven_chalice_summon",
@@ -2350,6 +2454,8 @@ window.TM_WIKI_DATA = {
       "skills": [
         {
           "name": "WitchHexPotion",
+          "viName": "Kaidaia • Bình Nguyền Hỗn Mang",
+          "vfx": "Tia thuốc tím (#C084FC) + vòng độc 6.5b tại mục tiêu → gây Độc & Làm Chậm!",
           "damage": 13,
           "radius": 12,
           "cooldown": 6.5,
@@ -2357,10 +2463,30 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "WitchCovenRitual",
+          "viName": "Kaidaia • Pháp Trận Tam Tỷ",
+          "vfx": "Vòng sao tím xoay quanh Trưởng Tỷ → nổ sóng rồng 10b & hồi 22 HP!",
           "damage": 15,
           "radius": 10,
           "cooldown": 11.0,
           "type": "Kỹ năng 2"
+        },
+        {
+          "name": "MalificaiaBloodHex",
+          "viName": "Malificaia • Huyết Hỏa Đốt Hồn",
+          "vfx": "Tia đỏ thẫm (#EF4444) từ Nhị Tỷ → bùng cột lửa máu gây Cháy + Wither & hút 16 HP!",
+          "damage": 14,
+          "radius": 10,
+          "cooldown": 7.0,
+          "type": "Nhị Tỷ (Model riêng)"
+        },
+        {
+          "name": "SylvanaiaDeathRitual",
+          "viName": "Sylvanaia • Khúc Cầu Hồn Băng Tử",
+          "vfx": "Vòng lửa linh hồn xanh ngọc (#22D3EE) + tuyết từ Tam Muội → gây Làm Chậm II + Suy Yếu + Darkness!",
+          "damage": 14,
+          "radius": 9.5,
+          "cooldown": 9.0,
+          "type": "Tam Muội (Model riêng)"
         }
       ],
       "icon": "assets/bosses/witch_sister.png",
@@ -2900,7 +3026,7 @@ window.TM_WIKI_DATA = {
       "id": "shogun_muramasa",
       "name": "Yêu Đao Muramasa Của Shogun",
       "bossId": "master_samurai",
-      "bossTitle": "Shogun",
+      "bossTitle": "Shogun — Thánh Kiếm",
       "bossIcon": "assets/bosses/master_samurai.png",
       "color": "#DC2626",
       "tier": 3,

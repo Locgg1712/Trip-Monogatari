@@ -378,7 +378,7 @@
             </div>
             <div class="faq-item">
               <div class="faq-q">3. Cách triệu hồi World Boss, rèn Vũ Khí Boss 3D và đeo 6 Ô Cổ Vật?</div>
-              <p class="faq-a"><strong>100% không cần lệnh!</strong> 14 Boss tự canh giữ công trình khổng lồ; 6 World Boss có <strong>Bàn Tế Triệu Hồi cố định tại Đền / Đấu Trường Tremorzilla 29×29</strong> (chỉ cần ném Vật Phẩm Triệu Hồi lên bệ). Hạ Boss xong ném <strong>Sách Ấn Ký Trống</strong> lên Bàn Tế Rèn để nhận <strong>Thần Binh Cổ Thư</strong>, rồi ném Vũ Khí Nền + Trophy để rèn 3D (<strong>giữ nguyên Phù Phép</strong>). Đeo Cổ Vật qua <code>/trip curios</code>.</p>
+              <p class="faq-a"><strong>100% không cần lệnh!</strong> 14 Boss tự canh giữ công trình khổng lồ; 6 World Boss có <strong>Bàn Tế Triệu Hồi cố định tại Đền / Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37</strong> (chỉ cần ném Vật Phẩm Triệu Hồi lên bệ). Hạ Boss xong ném <strong>Sách Ấn Ký Trống</strong> lên Bàn Tế Rèn để nhận <strong>Thần Binh Cổ Thư</strong>, rồi ném Vũ Khí Nền + Trophy để rèn 3D (<strong>giữ nguyên Phù Phép</strong>). Đeo Cổ Vật qua <code>/trip curios</code>.</p>
             </div>
             <div class="faq-item">
               <div class="faq-q">4. Chết có bị mất đồ không? Làm sao tăng lên 20+ Tim?</div>
@@ -466,7 +466,7 @@
         badge: "Chương V.2–V.4",
         points: [
           "Lập tổ đội 2–10 người: Boss tự scale công bằng (<strong>+60% HP/người</strong> cho World Boss, DMG trần <strong>+48%</strong>). Gây <code>>= 10%</code> sát thương để lên BXH DPS & nhận thưởng.",
-          "Thứ tự chinh phục Trùm Cuối (tìm Đền / Đấu Trường riêng, ném Vật Phẩm Triệu Hồi lên Bàn Tế — 0 dòng lệnh!): <strong>The Forsaken</strong> (Ancient City) → <strong>Hullbreaker</strong> (Đền Đinh Ba / Thành Phố Biển) → <strong>Tremorzilla</strong> (<strong>Đấu Trường 29×29</strong>) → <strong>Void Worm</strong> (Xương Rồng / Vết Nứt Nullscape) → <strong>Luxtructosaurus</strong> (Bàn Tế Địa Ngục / Thành Cấm Địa Incendium).",
+          "Thứ tự chinh phục Trùm Cuối (tìm Đền / Đấu Trường riêng, ném Vật Phẩm Triệu Hồi lên Bàn Tế — 0 dòng lệnh!): <strong>The Forsaken</strong> (Ancient City) → <strong>Hullbreaker</strong> (Đền Đinh Ba / Thành Phố Biển) → <strong>Tremorzilla</strong> (<strong>Đấu Trường La Mã Cổ Đại 51×23×37</strong>) → <strong>Void Worm</strong> (Xương Rồng / Vết Nứt Nullscape) → <strong>Luxtructosaurus</strong> (Bàn Tế Địa Ngục / Thành Cấm Địa Incendium).",
           "Rèn bộ Thần Binh Tier 4–5 tối thượng trên Bàn Tế Rèn 3D (giữ nguyên Phù Phép!) & hoàn thành trọn <strong>4 Tab Thành Tựu (Phím L)</strong>!",
         ],
       },
@@ -574,7 +574,7 @@
         <h4>🏛️ Hệ Thống 20 Boss Gắn Công Trình &amp; 6 Bàn Tế Triệu Hồi (100% Không Cần Dòng Lệnh!)</h4>
         <p style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.68">
           • <strong>14 Boss Tự Xuất Hiện:</strong> Gắn Zero-Tick vào đúng công trình khổng lồ của 24 Datapack (<code>Ancient City</code>, <code>Lone Citadel</code>, <code>Catacomb</code>, <code>Skyhold</code>, <code>Illager Manor</code>, <code>Nether Keep</code>, <code>Đền Thánh Tích</code>...) — mỗi công trình chỉ thức tỉnh <strong>1 Boss canh giữ</strong>, không spawn bừa ngoài đồng!<br/>
-          • <strong>6 World Boss Triệu Hồi:</strong> Mỗi con có <strong>Bàn Tế Triệu Hồi cố định (KHÔNG chế tạo được)</strong> gắn tại Đền / Đấu Trường riêng — bao gồm <strong>Đấu Trường Lò Phản Ứng Tremorzilla 29×29 ngoài trời</strong> (<code>trip_monogatari:tremorzilla_arena</code>)! Người chơi tự phiêu lưu tìm Đền (kết hợp rương Quán Rượu / Dân Làng Vẽ Bản Đồ của <em>Dungeons &amp; Taverns, Katter, Hopo, Vanilla</em>) rồi <strong>ném (<code>Q</code>) Vật Phẩm Triệu Hồi lên mặt Bàn Tế</strong>!<br/>
+          • <strong>6 World Boss Triệu Hồi:</strong> Mỗi con có <strong>Bàn Tế Triệu Hồi cố định (KHÔNG chế tạo được)</strong> gắn tại Đền / Đấu Trường riêng — bao gồm <strong>Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37 ngoài trời</strong> (<code>trip_monogatari:tremorzilla_arena</code>, ghép Jigsaw 2 mảnh West+East)! Người chơi tự phiêu lưu tìm Đền (kết hợp rương Quán Rượu / Dân Làng Vẽ Bản Đồ của <em>Dungeons &amp; Taverns, Katter, Hopo, Vanilla</em>) rồi <strong>ném (<code>Q</code>) Vật Phẩm Triệu Hồi lên mặt Bàn Tế</strong>!<br/>
           • <strong>📖 Biên Niên Sử 20 Boss (Sổ Tay Lữ Khách — 12 Trang):</strong> Tự tặng khi vào game lần đầu (chế lại bằng <code>1 Sách + 1 La Bàn</code>) — mỗi Boss có <strong>1 mô tả nhận diện bằng hình dáng, màu sắc &amp; âm thanh riêng biệt</strong> (không cần biết tên công trình hay tên mod vẫn nhận ra ngay khi đi ngang qua!).
         </p>
       </div>
@@ -1035,6 +1035,15 @@
           .join("")}
       </div>
 
+      <div class="callout" style="margin-bottom:14px">
+        <h4>🔥 Cơ Chế Câu Cá Dung Nham Nether (Hiệu Ứng Chuẩn Stellarity Void Fishing!)</h4>
+        <p style="margin:0;font-size:0.83rem;color:var(--text-muted);line-height:1.68">
+          • <strong>Thả phao nổi trên Dung Nham:</strong> Dùng <strong>Cần Câu Dung Nham</strong> thả thẳng xuống hồ Lava ở The Nether (hỗ trợ Phù Phép <code>Lure</code> rút ngắn thời gian chờ; không xung đột Câu Cá Hư Không Stellarity ở The End).<br/>
+          • <strong>Vệt bọt lửa bơi vào phao:</strong> Trước khi cá cắn 3 giây, một <strong>vệt hạt cam-lửa &amp; bọt dung nham</strong> sẽ ngoằn ngoèo bơi từ xa lao thẳng về phía phao kèm tiếng dung nham sôi dồn dập.<br/>
+          • <strong>Tín hiệu cắn câu &amp; Sóng xung kích 360°:</strong> Khi cá cắn, phao nổ tóe tia vàng-lửa + âm thanh đớp mồi + dòng <code>Actionbar</code> báo hiệu (<strong>cửa sổ 2.5 giây</strong> để Chuột Phải giật cần!) → tạo <strong>vòng sóng dung nham 360° 3 tầng</strong> và đưa Cá Địa Ngục + 6 XP thẳng vào túi đồ an toàn (không bị cháy)!
+        </p>
+      </div>
+
       <h2 class="wiki-h2">🐟 ${DATA.fish.length} Loài Cá Đặc Sản 3 Chiều Không Gian</h2>
       <div class="filter-bar">
         <div class="tab-pills">
@@ -1267,7 +1276,7 @@
             <tr><th>Client</th><td>100% Vanilla 26.3</td></tr>
             <tr><th>Unified RP</th><td><code>19.25 MB</code> (Full / NoShader)</td></tr>
             <tr><th>Datapacks</th><td>26 gói (0 lỗi 26.3)</td></tr>
-            <tr><th>Boss 3D</th><td>20 Boss • 84 Skills</td></tr>
+            <tr><th>Boss 3D</th><td>22 Model (20 Boss + 3 Tỷ Phù Thủy) • 86 Skills VFX</td></tr>
             <tr><th>Thần Binh 3D</th><td>24 món • 24 Kỹ năng riêng</td></tr>
           </table>
         </aside>
@@ -1325,20 +1334,19 @@
 
       ${b.summon ? `<h4 class="wiki-h2" style="margin-top:12px">🕯️ Công Thức Chế Tạo Vật Phẩm Triệu Hồi: ${esc(b.summon.name)}</h4>${renderCraftingGui(b.summon.grid, b.icon, b.summon.name, `Tìm <strong>Bàn Tế Triệu Hồi</strong> tại <strong>${esc(b.sanctuaryName || "Đền Triệu Hồi")}</strong> rồi <strong>ném (<code>Q</code>)</strong> vật phẩm này lên mặt bệ → Nghi thức 3 giây (KHÔNG cần dòng lệnh!).`)}` : ""}
 
-      <h4 class="wiki-h2" style="margin-top:14px">⚔️ Bộ Kỹ Năng Chiến Đấu (Có Vòng Cảnh Báo Telegraph)</h4>
+      <h4 class="wiki-h2" style="margin-top:14px">⚔️ Bộ Kỹ Năng Chiến Đấu &amp; Nhận Diện Hạt (Telegraph VFX)</h4>
       <div class="table-wrap" style="margin-bottom:14px">
         <table>
-          <thead><tr><th>Kỹ năng</th><th>Loại</th><th>Sát thương</th><th>Bán kính AoE</th><th>Chu kỳ</th></tr></thead>
+          <thead><tr><th>Kỹ năng</th><th>Loại</th><th>Sát thương / AoE</th><th>Nhận diện Hạt &amp; Cách Né</th></tr></thead>
           <tbody>
             ${b.skills
               .map(
                 (s) => `
               <tr>
-                <td><strong>${esc(s.name)}</strong></td>
-                <td><span class="badge ${s.type.includes("Tuyệt") ? "crimson" : "steel"}">${esc(s.type)}</span></td>
-                <td><strong style="color:var(--gold-bright)">${s.damage}</strong></td>
-                <td>${s.radius} block</td>
-                <td>${s.cooldown}s</td>
+                <td><strong>${esc(s.viName || s.name)}</strong><div class="sub-id"><code>${esc(s.name)}</code> · ${s.cooldown}s</div></td>
+                <td><span class="badge ${s.type.includes("Tuyệt") ? "crimson" : s.type.includes("Tỷ") || s.type.includes("Muội") ? "burgundy" : "steel"}">${esc(s.type)}</span></td>
+                <td><strong style="color:var(--gold-bright)">${s.damage} DMG</strong><div class="sub-id">${s.radius} block</div></td>
+                <td style="font-size:0.82rem;color:var(--text-muted)">${esc(s.vfx || "Vòng hạt cảnh báo trước khi ra đòn.")}</td>
               </tr>`
               )
               .join("")}

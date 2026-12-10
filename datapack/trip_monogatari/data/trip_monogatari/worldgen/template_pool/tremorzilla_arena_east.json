@@ -1,0 +1,15 @@
+{
+  "name": "trip_monogatari:tremorzilla_arena_east",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "location": "trip_monogatari:tremorzilla_arena_east",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

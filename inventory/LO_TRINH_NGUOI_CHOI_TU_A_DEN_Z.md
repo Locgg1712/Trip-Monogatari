@@ -32,7 +32,7 @@
   └─ Lắp đủ 12 Mắt 3D khác nhau vào khung → Kích hoạt Nghi thức 170-tick của Stellarity 6.0.1 → Vào The End đại tu
         │
 [Giai đoạn 5: End Game — Lập Party Săn 5 World Boss Tier 4–5]
-  ├─ The Forsaken (Thành cổ đáy thế giới) → Hullbreaker (Thành phố chìm) → Tremorzilla (Đấu Trường 29×29) → Void Worm (Đảo xa The End) → Luxtructosaurus (Thành Cấm Địa Nether)
+  ├─ The Forsaken (Thành cổ đáy thế giới) → Hullbreaker (Thành phố chìm) → Tremorzilla (Đấu Trường La Mã 51×23×37) → Void Worm (Đảo xa The End) → Luxtructosaurus (Thành Cấm Địa Nether)
   ├─ Rèn bộ Thần Binh Tier 4–5 trên Bàn Tế Rèn 3D (Sunbreak, Vết Nứt Hư Vô, Đại Đao Hạt Nhân, Lưỡi Hái Sóng Âm...)
   └─ Hoàn tất 4 Tab Thành Tựu (Phím L — 91 Mốc) → Danh hiệu "Huyền Thoại Trip Monogatari"
 ```
@@ -200,7 +200,7 @@ Khi bạn cùng bạn bè săn Boss trong bán kính **`48 block`**, hệ thốn
 |---|---|---|---|---|
 | **1** | **The Forsaken** *(Tier 4 — Dungeon)* | `1.350 HP` | Gặp tại **Ancient City Overhaul / Hang Bóng Tối** | **Lưỡi Hái Hắc Ám The Forsaken** (`11.2` DMG + `+3.0` Magic + Darkness) |
 | **2** | **Hullbreaker** *(Tier 4 — World)* | `2.200 HP` | Chế **Chuông Vực Thẳm** (`4 Mảnh Prismarine + 4 Vỏ Ốc + 1 Trái Tim Đại Dương`) → Triệu hồi ngoài **Đại Dương Sâu** | **Thánh Kiếm Vực Thẳm** (`11.0` DMG) + `20%` **Đinh Ba Hải Thần Aegir** (`10.5` DMG) |
-| **3** | **Tremorzilla** *(Tier 4 — World)* | `2.500 HP` | Chế **Lõi Hạt Nhân Sơ Khai** → ném (`Q`) lên bệ giữa **Đấu Trường 29×29 (4 Tháp Đồng Xanh)** | **Đại Đao Phản Ứng Hạt Nhân** (`12.2` DMG + `+2.0` Magic + Poison II `4s`) |
+| **3** | **Tremorzilla** *(Tier 4 — World)* | `2.500 HP` | Chế **Lõi Hạt Nhân Sơ Khai** → ném (`Q`) lên bệ giữa **Đấu Trường La Mã Cổ Đại 51×23×37** | **Đại Đao Phản Ứng Hạt Nhân** (`12.2` DMG + `+2.0` Magic + Poison II `4s`) |
 | **4** | **Void Worm** *(Tier 4 — World)* | `2.600 HP` | Chế **Ấu Trùng Hư Không** → ném (`Q`) lên Bàn Tế tại Xương Rồng / Vết Nứt / Lâu Đài **The End** | **Lưỡi Kiếm Vết Nứt Hư Vô** (`11.5` DMG + **`+2.5` Xuyên Giáp** + Levitation) |
 | **5** | **Luxtructosaurus** *(Tier 5 — Trùm Tối Thượng)* | **`3.200 HP`** | Chế **Hổ Phách Cổ Đại** → ném (`Q`) lên Bàn Tế tại Thành Cấm Địa / Lò Địa Ngục (**Nether**) | **Đại Kiếm Nhật Thực Sunbreak** (**`13.0` DMG** + `+2.5` Magic + Thiêu Cháy `5s`) |
 

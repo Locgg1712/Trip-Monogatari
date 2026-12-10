@@ -238,12 +238,12 @@ def main() -> int:
     eye_by_id = {e["id"]: e for e in eyes_data}
 
     BOSS_HABITAT = {
-        "tremorzilla": ("assets/media/tremorzilla_arena.png", "Đấu Trường Lò Phản Ứng Tremorzilla 29×29 (4 Tháp Đồng Xanh & Cột Thu Lôi)", "Giữa vùng đất sét đỏ hoặc núi cao có đấu trường tròn bằng đá đen với 4 tháp đồng xanh gắn thu lôi."),
+        "tremorzilla": ("assets/media/tremorzilla_arena.png", "Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37 — Jigsaw 2 mảnh West+East)", "Giữa vùng đất sét đỏ hoặc núi cao sừng sững đấu trường La Mã cổ bằng đá nhiều tầng treo cờ đỏ — chính giữa sân cát có bệ đá tím phát sáng xanh."),
         "luxtructosaurus": ("assets/media/incendium_2.jpg", "Thành Cấm Địa & Bàn Tế Địa Ngục (Incendium Nether)", "Nơi nóng nhất Địa Ngục: tòa thành đá đen viền vàng đồ sộ, hay lò nham thạch có bệ tế cổ."),
         "void_worm": ("assets/media/stellarity_dragon.jpg", "Đảo Xa The End — Xương Rồng Hư Vô, Vết Nứt & Lâu Đài End", "Ngoài các hòn đảo xa The End: bộ xương rồng khổng lồ, vết nứt tím xé mặt đất, hay lâu đài đá tím."),
         "warped_mosco": ("assets/media/structory_warped.jpg", "Tiền Đồn & Tháp Rừng Nấm Xanh Warped (The Nether)", "Giữa rừng nấm xanh phát sáng ở Địa Ngục có ngọn tháp gỗ xanh treo đèn nấm vàng."),
         "hullbreaker": ("assets/media/structory_lighthouse.jpg", "Đại Dương Sâu — Đền Đinh Ba & Thành Phố Chìm", "Lặn xuống vùng biển thẫm tối không ánh nắng — nơi có thành phố chìm và đền đá xanh phát sáng."),
-        "witch_sister": ("assets/media/dnt_taverns.jpg", "Đầm Lầy Mù Sương — Vòng Tròn & Biệt Thự Phù Thủy", "Giữa đầm lầy mù sương có vòng tròn cột đá cổ hay biệt thự mái nhọn nồng mùi độc."),
+        "witch_sister": ("assets/media/dnt_taverns.jpg", "Đầm Lầy Mù Sương — Vòng Tròn & Biệt Thự Phù Thủy (3 Chị Em Xuất Hiện Cùng Lúc!)", "Giữa đầm lầy mù sương có vòng tròn cột đá cổ hay biệt thự mái nhọn nồng mùi độc."),
         "forsaken": ("assets/media/dnt_crypts.jpg", "Thành Cổ Deep Dark & Đại Điện Phong Ấn (Gần Đáy Thế Giới)", "Thành cổ gần đáy thế giới chìm trong im lặng — sàn đá xanh thẫm mọc gân phát sáng đầy ám ảnh."),
         "blazing_devil": ("assets/media/incendium_1.jpg", "Pháo Đài Địa Ngục, Nether Keep & Thánh Điện Rực Lửa", "Những cây cầu gạch đỏ thẫm vắt ngang biển dung nham và các điện thờ rực lửa giữa Địa Ngục."),
         "master_samurai": ("assets/media/structory_temple.jpg", "Đền Thánh Tích Cổ & Kiến Trúc Phương Đông", "Ngôi đền mái cong kiểu phương Đông treo đèn lồng đỏ, hay đỉnh điện thờ cổ của bậc kiếm khách."),
@@ -260,6 +260,65 @@ def main() -> int:
         "mimic": ("assets/media/terralith_oasis.jpg", "Đền Đá Rừng Rậm & Phế Tích Sa Mạc", "Đền đá phủ dây leo trong rừng rậm và phế tích cát vàng — coi chừng chiếc rương đặt quá ngay ngắn giữa phòng bẫy."),
     }
 
+    SKILL_VFX_GUIDE = {
+        "RedstoneSlam": ("Giáng Quyền Lõi Lò", "2 vòng tròn đỏ rực (#FF2222) + tia lửa thu hẹp → né khỏi vòng trước khi nổ & đốt cháy!"),
+        "RedstoneMineField": ("Bãi Mìn Đá Redstone", "Đá Redstone xoay quỹ đạo đỏ quanh thân → 2 đợt vòng mìn nổ lan từ 5b → 9.5b!"),
+        "RedstoneOverload": ("Quá Tải Lò Phản Ứng", "Cầu năng lượng đỏ-cam tụ ở ngực + vòng báo 12b → lùi xa >12 block để tránh sóng nhiệt!"),
+        "MegaLeapSlam": ("Nhảy Nghiền Song Chùy", "Vòng vàng cam (#F59E0B) khóa dưới chân mục tiêu → Boss bật nhảy giáng xuống làm chậm & hất tung!"),
+        "MegaIronCharge": ("Xung Phong Thiết Giáp", "Đường thẳng bụi vàng kẻ tới mục tiêu → né ngang trước khi Boss húc xuyên 2 nhịp!"),
+        "MegaQuakeCombo": ("Địa Chấn 3 Nhịp", "3 vòng sóng xung kích nối tiếp (5.5b → 8.5b → 11.5b) → chạy xa & nhảy tránh sóng cuối!"),
+        "ShogunIaidoDash": ("Thánh Phán Đoạn Không", "Đường kiếm ánh kim vàng-trắng + hạt End Rod khóa mục tiêu → lướt siêu tốc kèm sét đánh!"),
+        "ShogunParryCounter": ("Thánh Thuẫn Phản Trảm", "Cầu ánh sáng vàng (Kháng thương 1.2s) → đừng spam đánh gần, lùi khỏi vòng chém 8.5b!"),
+        "ShogunCrimsonStorm": ("Vũ Bão Thánh Kiếm", "Lốc xoáy kiếm khí vàng-trắng + 2 đợt sóng quét & sét đánh (7.5b → 11b)!"),
+        "GuardSpearThrust": ("Đột Kích Trường Thương", "Tia vàng kẻ thẳng từ mũi thương → né ngang trước khi Cận Vệ lao đâm!"),
+        "GuardPhalanxWall": ("Đại Khiên Phản Chấn", "Dựng cầu khiên vàng + Resistance → lùi khỏi vòng 6.5b trước khi bị húc văng!"),
+        "ImmortalBurrowAmbush": ("U Hồn Đột Kích", "Khói lửa linh hồn xanh ngọc + tia dẫn hướng → lao áp sát gây Wither!"),
+        "ImmortalSoulBite": ("Tử Hồn Hấp Tinh", "Chùm tia xanh ngọc nối vào người chơi → rút sinh lực (tự hồi 28 HP) & gây Suy Yếu!"),
+        "ImmortalUndyingSurge": ("Tử Linh Triệu Hồn", "Pháp trận lục bảo xoay quanh thân → nổ sóng linh hồn 10b & hồi 55 HP!"),
+        "VoidWormBeam": ("Chùm Tia Hư Vô Xuyên Không", "Tia tím neon (#C084FC) + hơi thở rồng tụ sáng → né ngang chùm laser 2 nhịp & tránh Bay Lơ Lửng!"),
+        "VoidWormCoilCrush": ("Xoáy Pha Lê Cuộn Siết", "Vòng pha lê tím xoay 9.5b hút người chơi vào tâm rồi cuộn siết nổ tung!"),
+        "VoidWormRiftCollapse": ("Sụp Đổ Khe Nứt Thực Tại", "Cầu cổng tím khổng lồ + sét hư vô → tránh tâm 14b kẻo bị nâng lên cao & Mù Bóng Tối!"),
+        "MoscoPounceSlam": ("Bổ Nhào Hút Huyết", "2 vòng đồng tâm Ngọc-Đỏ khóa dưới chân → bổ nhào gây Độc & tự hồi 35 HP!"),
+        "MoscoHemolymphSpray": ("Phun Huyết Tương Độc", "Đường tia máu đỏ thẫm (#DC2626) + bào tử Crimson → né ngang để tránh Wither & Đói!"),
+        "MoscoBloodFrenzy": ("Bạo Huyết Cuồng Phong", "Đập cánh tạo lốc huyết-ngọc 2 đợt (8b → 12.5b) + hồi 40 HP!"),
+        "ForsakenSonicScreech": ("Tiếng Gầm Sóng Âm Sculk", "Tia xanh lam (#06B6D4) + hạt Sculk tụ ngực → bắn chùm Sonic Boom xuyên tường + Darkness!"),
+        "ForsakenShadowPounce": ("Hư Ảnh Vồ Mồi", "Phủ Bóng Tối thoáng + giang cánh lao vồ → giơ khiên ngay khi màn hình tối lại!"),
+        "ForsakenAbyssalDarkness": ("Vực Thẳm Câm Lặng", "Cầu năng lượng Sculk tụ sáng → 14 tia Sonic Boom tỏa tròn 360° bán kính 13b!"),
+        "TremorAtomicBreath": ("Hơi Thở Nguyên Tử Godzilla", "Gai lưng tụ năng lượng xanh lục neon (#4ADE80) 1.1s → quét chùm tia hạt nhân + Sonic Boom + Đốt cháy!"),
+        "TremorTailQuake": ("Quét Đuôi Địa Chấn", "2 vòng báo xanh-vàng (6.5b & 11.5b) → quét đuôi nổ địa chấn hất văng cực mạnh!"),
+        "TremorNuclearMeltdown": ("Tan Chảy Lò Hạt Nhân", "Gầm tụ cầu phóng xạ xanh neon → 3 đợt sóng hạt nhân mở rộng (7.5b → 12b → 16b) + sét đánh!"),
+        "HullbreakerAbyssalLunge": ("Húc Hạm Vực Thẳm", "Vệt bọt biển xanh dương (#0EA5E9) khóa thẳng mục tiêu → húc văng + Mệt Mỏi Khai Thác!"),
+        "HullbreakerMaelstrom": ("Xoáy Nước Hấp Thôn", "Vòng xoáy nước xanh lam kéo hút mạnh (13b) vào hàm răng khổng lồ rồi ngoạm mạnh!"),
+        "HullbreakerDepthCrush": ("Áp Suất Đáy Biển", "Cầu áp suất xanh thẳm → gọi sét đại dương & 2 đợt sóng thủy triều (9b → 14.5b)!"),
+        "LuxVolcanicEruption": ("Hơi Thở Dung Nham", "Đường tia cam rực (#F97316) + phun nham thạch → né ngang cột lửa đốt cháy 5 giây!"),
+        "LuxMeteorStomp": ("Giậm Chân Thiên Thạch", "Nhảy cao + 2 vòng vàng-cam (8.5b & 13.5b) → giậm đất nổ 2 tầng dung nham hất tung!"),
+        "LuxExtinctionCataclysm": ("Đại Diệt Chủng Núi Lửa", "Gầm tụ cầu magma + sét lửa → 3 đợt sóng tuyệt chủng lan rộng tới 18 block!"),
+        "DevilHellfireTrident": ("Phóng Đinh Ba Hỏa Ngục", "Đường tia lửa cam-đỏ nối thẳng mục tiêu → nổ hỏa cầu & đốt cháy 4.5s!"),
+        "DevilInfernoDive": ("Hỏa Dục Bổ Nhào", "Vòng lửa khóa điểm rơi → vỗ cánh bổ nhào đập vòng lửa địa ngục 7.5b!"),
+        "DevilBrimstoneNova": ("Bão Lưu Huỳnh Hỏa Ngục", "Cầu lửa đỏ thẫm → 2 vòng sóng Flame & Soul Fire lan rộng 6.5b → 11.5b!"),
+        "GrimgarEarthquakeSmash": ("Búa Rìu Nứt Đất", "Vòng cam đất (#D97706) + khói bốc lên → giáng đại rìu nứt đất hất tung & làm chậm!"),
+        "GrimgarFrenzyCleave": ("Liên Trảm Cuồng Chiến", "Tia báo cam-đỏ → lao áp sát tung 2 nhát chém quét Sweep Attack liên hoàn!"),
+        "GrimgarWarlordRampage": ("Bạo Nộ Chiến Tướng", "Khí đỏ-vàng xoay quanh thân + tăng tốc → càn quét vòng rộng 9.5b!"),
+        "MarrowPlagueNova": ("Nổ Bào Tử Ôn Dịch", "Vòng khói xanh chanh (#84CC16) phình to → phát tán Poison II & Đói!"),
+        "MarrowBlightCleave": ("Lưỡi Hái Xương Độc", "Vệt chém xanh độc → lao tới chém gây Wither & Choáng Váng (Nausea)!"),
+        "MarrowPestilenceStorm": ("Bão Bệnh Dịch Cổ Đại", "Lốc xoáy bào tử xanh lục → 2 đợt sóng độc (7.5b → 11.5b) gây Poison II + Weakness II!"),
+        "MorbexDreadBarrage": ("Loạt Sóng Kinh Hoàng", "2 tia tím đen (#9333EA) + linh hồn bắn nối tiếp → gây Wither & Mù thoáng!"),
+        "MorbexVoidRitual": ("Nghi Thức Triệu Vực", "Pháp trận tím hút nhẹ vào tâm (10b) rồi kích nổ cầu linh hồn & Darkness!"),
+        "MorbexSoulHarvest": ("Gặt Hồn Đoạt Mệnh", "Vòng lưỡi hái tím rộng 10.5b → quét Sweep Attack gây Wither II & tự hồi 42 HP!"),
+        "ChallengerRoyalCleave": ("Vòng Bài & Hoàng Kiếm Trảm", "Lá bài xanh-vàng xoay quỹ đạo quanh thân → chém vòng rộng 7.5b!"),
+        "ChallengerJudgmentThrust": ("Kiếm Phán Xét Hoàng Gia", "Tia băng lam (#6AE4FF) kẻ thẳng mục tiêu → đâm lướt cực nhanh kèm hạt End Rod!"),
+        "MagnetronMagneticPull": ("Trường Lực Hút Từ Tính", "Vòng điện từ xanh dương (#3B82F6) + tia lửa điện → kéo mạnh vào tâm rồi giật sét!"),
+        "MagnetronPolarityBeam": ("Tia Đảo Cực Điện Từ", "Đường tia điện xanh-trắng → bắn xuyên & hất ngược cực mạnh!"),
+        "FarseerPsychicBeam": ("Nhãn Quang Thiên Hà", "Vòng thiên hà tím-trắng tích sáng trên đầu → bắn tia tâm linh 14b gây Bay Lơ Lửng!"),
+        "FarseerMindShatter": ("Vỡ Vụn Tâm Trí", "Vòng sao tím hồng xoay quanh mục tiêu → nổ hơi thở rồng gây Choáng & Phát Sáng!"),
+        "MimicTongueLash": ("Quất Lưỡi Bắt Mồi", "Tia hồng-đỏ (#F43F5E) vươn thẳng 9b → kéo giật người chơi lại sát hàm răng!"),
+        "MimicLeapingChomp": ("Bật Nhảy Ngoạm Vàng", "Vòng vàng kim khóa điểm rơi → bật nhảy cắn mạnh tung mưa hạt vàng!"),
+        "WitchHexPotion": ("Kaidaia • Bình Nguyền Hỗn Mang", "Tia thuốc tím (#C084FC) + vòng độc 6.5b tại mục tiêu → gây Độc & Làm Chậm!"),
+        "WitchCovenRitual": ("Kaidaia • Pháp Trận Tam Tỷ", "Vòng sao tím xoay quanh Trưởng Tỷ → nổ sóng rồng 10b & hồi 22 HP!"),
+        "MalificaiaBloodHex": ("Malificaia • Huyết Hỏa Đốt Hồn", "Tia đỏ thẫm (#EF4444) từ Nhị Tỷ → bùng cột lửa máu gây Cháy + Wither & hút 16 HP!"),
+        "SylvanaiaDeathRitual": ("Sylvanaia • Khúc Cầu Hồn Băng Tử", "Vòng lửa linh hồn xanh ngọc (#22D3EE) + tuyết từ Tam Muội → gây Làm Chậm II + Suy Yếu + Darkness!"),
+    }
+
     bosses_data = []
     for idx, b in enumerate(BOSSES, 1):
         tier_key = (
@@ -269,13 +328,20 @@ def main() -> int:
         )
         sig_w = weapon_by_boss.get(b["id"])
         eye_obj = eye_by_id.get(b["eye_drop"]) if b["eye_drop"] else None
+        def make_skill_entry(sk_id: str, dmg: int, rad: int, cd_sec: float, sk_type: str) -> dict:
+            vi_name, vfx = SKILL_VFX_GUIDE.get(sk_id, (sk_id, "Cảnh báo vòng hạt đặc trưng trước khi ra đòn."))
+            return {"name": sk_id, "viName": vi_name, "vfx": vfx, "damage": dmg, "radius": rad, "cooldown": cd_sec, "type": sk_type}
+
         skills_list = [
-            {"name": b["skill1"][0], "damage": b["skill1"][4], "radius": b["skill1"][5], "cooldown": round(b["skill1"][6] / 20, 1), "type": "Kỹ năng 1"},
-            {"name": b["skill2"][0], "damage": b["skill2"][4], "radius": b["skill2"][5], "cooldown": round(b["skill2"][6] / 20, 1), "type": "Kỹ năng 2"},
+            make_skill_entry(b["skill1"][0], b["skill1"][4], b["skill1"][5], round(b["skill1"][6] / 20, 1), "Kỹ năng 1"),
+            make_skill_entry(b["skill2"][0], b["skill2"][4], b["skill2"][5], round(b["skill2"][6] / 20, 1), "Kỹ năng 2"),
         ]
+        if b["id"] == "witch_sister":
+            skills_list.append(make_skill_entry("MalificaiaBloodHex", 14, 10, 7.0, "Nhị Tỷ (Model riêng)"))
+            skills_list.append(make_skill_entry("SylvanaiaDeathRitual", 14, 9.5, 9.0, "Tam Muội (Model riêng)"))
         if b["ultimate"]:
             skills_list.append(
-                {"name": b["ultimate"][0], "damage": b["ultimate"][4], "radius": b["ultimate"][5], "cooldown": round(b["ultimate"][6] / 20, 1), "type": "Tuyệt Kỹ (<45% HP)"}
+                make_skill_entry(b["ultimate"][0], b["ultimate"][4], b["ultimate"][5], round(b["ultimate"][6] / 20, 1), "Tuyệt Kỹ (<45% HP)")
             )
         summon_obj = None
         if b["summon"]:
@@ -293,7 +359,8 @@ def main() -> int:
         sa_info = sa_by_boss.get(b["id"])
         sg_info = sg_by_boss.get(b["id"])
         if sa_info:
-            spawn_note = f"Bàn Tế Triệu Hồi Cố Định (không chế tạo được) tại: {sa_info['sanctuary_name']}. Ném (Q) [{sa_info['relic_name']}] lên mặt bệ để khai chiến!"
+            sanctuary_txt = "Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37)" if b["id"] == "tremorzilla" else sa_info["sanctuary_name"]
+            spawn_note = f"Bàn Tế Triệu Hồi Cố Định (không chế tạo được) tại: {sanctuary_txt}. Ném (Q) [{sa_info['relic_name']}] lên mặt bệ để khai chiến!"
             struct_ids = sa_info["structures"]
             spawn_mode = "SANCTUARY_ALTAR"
         elif sg_info:
@@ -305,13 +372,16 @@ def main() -> int:
             struct_ids = []
             spawn_mode = "NATURAL"
 
+        boss_title = "Shogun — Thánh Kiếm" if b["id"] == "master_samurai" else b["title"]
+        model_id = "trip_witch_kaidaia + malificaia + sylvanaia" if b["id"] == "witch_sister" else f"trip_{b['id']}"
+
         bosses_data.append(
             {
                 "index": idx,
                 "id": b["id"],
                 "mmId": b["mm_id"],
-                "modelId": f"trip_{b['id']}",
-                "title": b["title"],
+                "modelId": model_id,
+                "title": boss_title,
                 "tier": b["tier"],
                 "tierKey": tier_key,
                 "hp": b["hp"],
@@ -331,7 +401,7 @@ def main() -> int:
                 "spawnNote": spawn_note,
                 "spawnMode": spawn_mode,
                 "structures": struct_ids,
-                "sanctuaryName": sa_info["sanctuary_name"] if sa_info else None,
+                "sanctuaryName": ("Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37)" if b["id"] == "tremorzilla" else (sa_info["sanctuary_name"] if sa_info else None)),
                 "habitatImg": BOSS_HABITAT.get(b["id"], ("assets/media/dnt_crypts.jpg", b["spawn_note"], ""))[0],
                 "habitatCaption": BOSS_HABITAT.get(b["id"], ("assets/media/dnt_crypts.jpg", b["spawn_note"], ""))[1],
                 "bookHint": BOSS_HABITAT.get(b["id"], ("", "", b["spawn_note"]))[2],

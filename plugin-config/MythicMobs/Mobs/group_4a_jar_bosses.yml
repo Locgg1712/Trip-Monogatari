@@ -101,9 +101,9 @@ TRIP_BOSS_SHOGUN:
     Silent: true
   BossBar:
     Enabled: true
-    Title: '&4&lShogun — Kiếm Thánh &8[Raid Boss]'
+    Title: '&e&lShogun — Thánh Kiếm &8[Raid Boss]'
     Range: 64
-    Color: RED
+    Color: YELLOW
     Style: SEGMENTED_10
   DamageModifiers:
     - FALL 0
@@ -116,12 +116,14 @@ TRIP_BOSS_SHOGUN:
     - TRIP_DROP_MASTER_SAMURAI
   Skills:
     - model{mid=trip_master_samurai;damagetint=true} @Self ~onSpawn
+    - state{mid=trip_master_samurai;s=awaken;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_master_samurai;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=ShogunIaidoDash} @Target ~onTimer:140
     - skill{s=ShogunParryCounter} @Target ~onTimer:220
     - skill{s=TripPhase2Shift_master_samurai} @Self ~onDamaged <65% 1
     - skill{s=TripPhase3Enrage_master_samurai} @Self ~onDamaged <35% 1
     - skill{s=ShogunCrimsonStorm} @Target ~onTimer:460 <45%
+    - state{mid=trip_master_samurai;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
 TRIP_BOSS_ROYAL_GUARD:
