@@ -71,7 +71,7 @@ Trip Monogatari/
 ├── models/bosses/                     # 20 file .bbmodel gốc & tài nguyên kiểm định
 ├── plugin-config/
 │   ├── BetterModel/models/            # 20 file trip_*.bbmodel đã chuẩn hóa animation cho BetterModel 3.8
-│   └── MythicMobs/                    # 22 Mob, 84 Skills, 20 DropTables (MythicMobs 5.14 Free)
+│   └── MythicMobs/                    # 22 Mob, 86 Skills, 20 DropTables (MythicMobs 5.14 Free)
 ├── plugin-source/TripMonogatariCore/  # Mã nguồn Java Plugin Paper 26.3 (JDK 25 / Gradle / SQLite)
 ├── wiki/                              # Trang Bách Khoa Toàn Thư tương tác (11 trang — GitHub Pages)
 ├── tools/                             # Bộ script dựng dự án, kiểm định & đóng gói dist/
@@ -97,7 +97,7 @@ python tools/build_step4b_structures_and_altars.py
 python tools/build_step5_weapons_artifacts.py
 python tools/build_step8_quests_and_release.py
 
-# 3. Kiểm định toàn dự án (380 JSON + 334 mcfunction + 477 RP JSON + 20 Boss + 84 Skills)
+# 3. Kiểm định toàn dự án (380 JSON + 334 mcfunction + 477 RP JSON + 22 Models + 86 Skills)
 python tests/validate.py
 ```
 

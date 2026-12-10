@@ -25,13 +25,13 @@
 
 | Phiên bản | File | Số file / Dung lượng | SHA-1 (dán vào `server.properties`) |
 |---|---|---|---|
-| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4315` files · `19.25 MB` | `e5bd3117b725fa53b6fd72d35a99f87eeab2059f` |
-| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4311` files · `19.25 MB` | `c973f4c00c0f03cc21d2b793dbdd34ccf528c814` |
+| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4315` files · `19.25 MB` | `41a94e54088c0a83aa64eceb6d45db8af3b689fe` |
+| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4311` files · `19.25 MB` | `a5c31a45326977c4b30e1a67386c5e6d7281f3be` |
 
 > **Gợi ý:** Nếu gộp qua Oraxen (`pack.import.exclude: ['**/shaders/**']`) hoặc gặp cảnh báo shader trên client, dùng ngay bản **`_noshaders.zip`** để đảm bảo client 26.3 tải pack sạch 100%!
 
 ### Bước D — Khởi Động & Nạp Model
-1. Khởi động Paper 26.3 → chạy `/bm reload` (nạp 20 model `.bbmodel` của BetterModel) → `/mm reload` (nạp 22 Boss & 84 Skills).
+1. Khởi động Paper 26.3 → chạy `/bm reload` (nạp 22 model `.bbmodel` của BetterModel: 19 Boss + 3 Chị Em Phù Thủy riêng biệt) → `/mm reload` (nạp 22 Boss & 86 Skills).
 2. Dùng `Chunky` pre-gen bán kính `2000–3000` block Overworld để chạy mượt 20 TPS cho tổ đội.
 
 ---

@@ -725,7 +725,7 @@ def write_install_guide(rel: dict) -> None:
         "> **Gợi ý:** Nếu gộp qua Oraxen (`pack.import.exclude: ['**/shaders/**']`) hoặc gặp cảnh báo shader trên client, dùng ngay bản **`_noshaders.zip`** để đảm bảo client 26.3 tải pack sạch 100%!",
         "",
         "### Bước D — Khởi Động & Nạp Model",
-        "1. Khởi động Paper 26.3 → chạy `/bm reload` (nạp 20 model `.bbmodel` của BetterModel) → `/mm reload` (nạp 22 Boss & 84 Skills).",
+        "1. Khởi động Paper 26.3 → chạy `/bm reload` (nạp 22 model `.bbmodel` của BetterModel: 19 Boss + 3 Chị Em Phù Thủy riêng biệt) → `/mm reload` (nạp 22 Boss & 86 Skills).",
         "2. Dùng `Chunky` pre-gen bán kính `2000–3000` block Overworld để chạy mượt 20 TPS cho tổ đội.",
         "",
         "---",
