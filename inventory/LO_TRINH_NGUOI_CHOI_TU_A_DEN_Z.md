@@ -9,22 +9,22 @@
 
 ```text
 [Giai đoạn 0: Mới vào Server]
-  └─ Nhận Resource Pack + sách "Biên Niên Sử 20 Boss" → Nhấn phím L mở 4 Tab Thành Tựu (91 mốc)
+  └─ Nhận Resource Pack + sách "Biên Niên Sử 20 Boss" → Nhấn phím L mở 4 Tab Thành Tựu (92 mốc / 10 Chương)
         │
 [Giai đoạn 1: Early Game — Sinh tồn & Tích máu]
-  ├─ Chặt nguyên cây (Timber), chống Khát/Nhiệt độ, lưu Waystone (Lodestone), giữ đồ bằng Mộ (/trip grave)
+  ├─ Chặt nguyên cây (Timber), chống Khát/Nhiệt độ, lưu Waystone (Lodestone), giữ đồ bằng Bia Mộ 3D GravesX (/graves)
   ├─ Ăn đa dạng 40 món (SOL: Carrot) → Tăng vĩnh viễn +10 Tim tối đa (tổng 20 Tim = 40 HP)
   └─ Nấu ăn (Crop & Kettle) & Câu cá Overworld (Cần Sắt → Kim Cương → Neptunium)
         │
 [Giai đoạn 2: Early-Mid — Săn Mini-Boss & Mặc 6 Ô Curios]
   ├─ Khám phá Dungeon/Mỏ cổ/Đền rừng → Hạ Mimic (100% rơi Cổ Vật!), Fair Challenger, Royal Guard, Tam Tỷ Phù Thủy
-  ├─ Mở /trip curios đeo 6 phụ kiện (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày)
-  └─ Hạ Boss → Bàn Tế Rèn 3D tự mọc tại chỗ + rơi Sách Trống (ném lên bệ lấy Thần Binh Cổ Thư, ném Vũ Khí + Trophy để rèn giữ 100% Phù Phép!)
+  ├─ Mở /trip curios đeo 6 phụ kiện (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày — trần V2 +4 Tim → tối đa 24 Tim)
+  └─ Hạ Boss → Bàn Tế Rèn 3D tự mọc tại chỗ + rơi Sách Trống (ném lên bệ lấy Thần Binh Cổ Thư, ném Vật phẩm nền + Trophy để rèn giữ 100% Phù Phép!)
         │
 [Giai đoạn 3: Mid Game — Nether Incendium & Raid/Dungeon Boss]
-  ├─ Chế Cần Câu Dung Nham → Câu 6 loài Cá Lửa lấy buff chiến đấu & cộng Tim SOL
+  ├─ Chế Cần Câu Dung Nham → Câu 6 loài Cá Lửa (VFX bọt lửa & sóng nổ 360°) lấy buff chiến đấu & cộng Tim SOL
   ├─ Đánh Raid Làng, Pháo đài Illager, Hầm mộ, Pháo đài Nether → Hạ các Boss Tier 2–3 (Shogun, Blazing Devil, Warped Mosco...)
-  └─ Rèn Vũ Khí Boss Tier 3 (nền Netherite) mở khóa Nội tại Xuyên Giáp / Hấp Huyết / Giáng Sét
+  └─ Rèn Phần Thưởng Boss Tier 3 (Vũ khí sidegrade, Pháp khí Chuột Phải use_cooldown & Di vật Curios)
         │
 [Giai đoạn 4: Late Game — Săn 12/16 Mắt Ender 3D & Mở Cổng The End]
   ├─ Sưu tầm BẤT KỲ 12/16 Mắt Ender 3D khác nhau (Mắt Ender thường đã bị khóa!)
@@ -33,8 +33,8 @@
         │
 [Giai đoạn 5: End Game — Lập Party Săn 5 World Boss Tier 4–5]
   ├─ The Forsaken (Thành cổ đáy thế giới) → Hullbreaker (Thành phố chìm) → Tremorzilla (Đấu Trường La Mã 51×23×37) → Void Worm (Đảo xa The End) → Luxtructosaurus (Thành Cấm Địa Nether)
-  ├─ Rèn bộ Thần Binh Tier 4–5 trên Bàn Tế Rèn 3D (Sunbreak, Vết Nứt Hư Vô, Đại Đao Hạt Nhân, Lưỡi Hái Sóng Âm...)
-  └─ Hoàn tất 4 Tab Thành Tựu (Phím L — 91 Mốc) → Danh hiệu "Huyền Thoại Trip Monogatari"
+  ├─ Rèn bộ Phần Thưởng Boss V2 Tier 4–5 trên Bàn Tế Rèn 3D (Sunbreak, Cầu Dẫn Khe Nứt Void, Lõi Phản Ứng Tremor, Lưỡi Hái Hắc Ám...) & song hành đồ Stellarity 6.0.1
+  └─ Hoàn tất 4 Tab Thành Tựu (Phím L — 92 Mốc / 10 Chương) → Danh hiệu "Huyền Thoại Trip Monogatari"
 ```
 
 ---
@@ -46,11 +46,11 @@ Ngay khi đặt chân vào thế giới **Trip Monogatari**, bạn có sẵn **4
 | Lệnh / Phím tắt | Tác dụng cho người chơi |
 |---|---|
 | **📖 `Biên Niên Sử 20 Boss`** | Tự tặng khi vào server lần đầu *(chế lại: `1 Sách + 1 La Bàn`)* — 12 trang gợi ý nhận diện địa hình & công trình của cả 20 Boss (0 dòng lệnh!) |
-| **Phím `L` (Advancements)** | Mở **4 Tab Thành Tựu Trip Monogatari (91 Mốc / 10 Chương)** cùng thành tựu của Stellarity, Incendium & Dungeons & Taverns |
+| **Phím `L` (Advancements)** | Mở **4 Tab Thành Tựu Trip Monogatari (92 Mốc / 10 Chương)** cùng thành tựu của Stellarity, Incendium & Dungeons & Taverns |
 | **`/trigger tm_dialog`** | Sổ tay tra cứu nhanh 26.3 *(tùy chọn — không bắt buộc dùng khi rèn đồ hay triệu hồi Boss)* |
-| **`/trip curios`** *(hoặc `/curios`)* | Mở túi **6 Ô Phụ Kiện Cổ Vật** (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày) lưu riêng trong cơ sở dữ liệu |
+| **`/trip curios`** *(hoặc `/curios`)* | Mở túi **6 Ô Phụ Kiện Cổ Vật** (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày) lưu riêng trong SQLite |
 | **`/trip waystone [tên]`** | Dịch chuyển nhanh giữa các điểm **Waystone** bạn đã đánh dấu (`Shift + Chuột phải` vào khối `Lodestone`) |
-| **`/trip grave`** | Nhận lại **100% vật phẩm + 75% EXP** khi đứng gần Bia Mộ giữ đồ (trong bán kính `6 block`) |
+| **`/graves`** *(hoặc `/trip grave`)* | Mở GUI **Bia Mộ 3D `GravesX`** *(kèm Hologram, bảo vệ chủ mộ & La bàn chỉ đường; chuột phải trực tiếp vào mộ lấy 100% đồ & 75% EXP)* |
 
 > **Mẹo tân thủ:** Đừng vội chế tạo **Mắt Ender (`Eye of Ender`) thường** — trên server này công thức đó bị khóa để bạn đi phiêu lưu sưu tầm **16 Mắt Ender 3D** thật sự!
 
@@ -77,8 +77,8 @@ Trên thanh ActionBar phía trên thanh máu luôn hiện **Nhiệt độ môi t
   - **Lạnh cực độ (`<= -8°C` ở đỉnh núi băng tuyết):** Tăng điểm đóng băng dần giống đứng trong tuyết bột.
   - Ngâm nước giảm `-8°C`, trời mưa bão giảm `-4°C`.
 
-### 3. Bia Mộ Giữ Đồ & Hệ Thống Waystone
-- **Khi tử nạn (`Corpse Grave`):** Toàn bộ đồ đạc không rơi vãi cháy mất mà được gói an toàn vào **Bia Mộ** tồn tại suốt **`120 phút`** (2 tiếng). Chạy lại trong phạm vi `6 block` gõ `/trip grave` để lấy lại **toàn bộ đồ + 75% EXP**.
+### 3. Bia Mộ Giữ Đồ 3D (`GravesX`) & Hệ Thống Waystone
+- **Khi tử nạn (`GravesX`):** Toàn bộ đồ đạc & giáp không rơi vãi cháy mất mà được gói an toàn vào **Bia Mộ 3D** tồn tại suốt **`120 phút`** (2 tiếng), có **Hologram hiển thị thời gian/người sở hữu**, **bảo vệ chủ mộ** và **La bàn chỉ đường** khi hồi sinh! Quay lại **chuột phải trực tiếp vào Bia Mộ** (hoặc gõ `/graves` / `/trip grave`) để lấy lại **100% đồ + 75% EXP** *(6 ô Curios nằm trong SQLite nên vẫn nguyên vẹn trên người, không rơi vào mộ)*.
 - **Lưu điểm Waystone:** Tìm hoặc chế tạo `Lodestone` đặt tại nhà/cổng hầm ngục/làng → **`Shift + Chuột phải`** để đặt tên. Lưu được tối đa **`16 Waystone`**, thời gian hồi chiêu dịch chuyển **`45 giây`**.
 
 ### 4. Việc ưu tiên số 1: Tích Máu tối đa bằng Ăn Đa Dạng (`SOL: Carrot`)
@@ -107,21 +107,21 @@ Khi đã có giáp Kim Cương và tầm `14–16 Tim`, bạn bắt đầu càn 
 
 ### 1. Những Boss đầu tiên nên săn
 1. **Mimic (`220 HP` — Tier 1):** Ẩn trong Hầm ngục, Đền rừng & Hầm mỏ.
-   - **Cực kỳ đáng săn sớm** vì mỗi lần hạ Mimic rơi **100% 1 Cổ Vật ngẫu nhiên** + `100%` **Mắt Rừng Rậm (`Rogue Eye`)** + `25%` **Đoản Kiếm Răng Vàng Mimic** *(đánh siêu nhanh & tự hồi máu Regeneration II!)*.
-2. **Royal Guard (`320 HP` — Tier 2):** Gặp trong Pháo đài/Dinh thự Illager → lấy Chiến lợi phẩm rèn **Đại Khiên Hoàng Gia Tyr** (`+3 Giáp`, `+25% Kháng đẩy lùi`).
-3. **Fair Challenger (`360 HP` — Tier 2):** Gặp ở Tàn tích Hoàng gia / Tháp tuyết → rơi `100%` **Mắt Băng Giá (`Cold Eye`)** + rèn **Đại Kiếm Vương Quyền Sa Ngã** *(làm chậm kẻ địch)*.
-4. **Tam Tỷ Phù Thủy (`Kaidaia 320 HP` + gọi 2 chị em `260 HP` — Tier 2):** Gặp tại Túp Lều Đầm Lầy hoặc tự chế **Chén Độc Tam Tỷ** (`4 Mảnh Thạch Anh Tím + 4 Bụi Đá Sáng + 1 Mắt Nhện Lên Men`) để triệu hồi → rơi `100%` **Mắt Phù Thủy (`Witch Eye`)** + rèn **Quyền Trượng Tam Tỷ** *(gây Wither + Poison kép)*.
+   - **Cực kỳ đáng săn sớm** vì mỗi lần hạ Mimic rơi **100% 1 Cổ Vật ngẫu nhiên** + `100%` **Mắt Rừng Rậm (`Rogue Eye`)** + `25%` **Đoản Kiếm Răng Vàng Mimic** *(đánh siêu nhanh `2.0/s`, đòn 4 `4s CD` ban Luck II `8s` & `20%` rơi Hạt Vàng!)*.
+2. **Royal Guard (`320 HP` — Tier 2):** Gặp trong Pháo đài/Dinh thự Illager → lấy Chiến lợi phẩm rèn **Đại Khiên Hoàng Gia Tyr** (`+2.5 Giáp`, `+20% Kháng đẩy lùi`, đỡ đòn `3s CD` phản xung + Resistance I).
+3. **Fair Challenger (`360 HP` — Tier 2):** Gặp ở Tàn tích Hoàng gia / Tháp tuyết → rơi `100%` **Mắt Băng Giá (`Cold Eye`)** + rèn **Ấn Tín Đấu Trường Sa Ngã** *(Di vật Curios `RING`/Tay Phụ: `+1.0 DMG`, `+1.0 Giáp`, solo không đồng đội tự nhận Resistance I)*.
+4. **Tam Tỷ Phù Thủy (`Kaidaia 320 HP` + gọi 2 chị em `260 HP` — Tier 2):** Gặp tại Bàn Tế Đầm Lầy Mù Sương hoặc tự chế **Chén Độc Tam Tỷ** (`4 Mảnh Thạch Anh Tím + 4 Bụi Đá Sáng + 1 Mắt Nhện Lên Men`) để triệu hồi → rơi `100%` **Mắt Phù Thủy (`Witch Eye`)** + rèn **Quyền Trượng Tam Tỷ** *(xoay vòng 3 nhịp: Wither → Độc → Slow II + 2.5 Phép)*.
 
 ### 2. Mở khóa sức mạnh 6 Ô Cổ Vật (`/trip curios`)
 - Gõ **`/trip curios`** để gắn phụ kiện vào **6 ô riêng biệt**: `Head (Mũ)`, `Necklace (Dây chuyền)`, `Ring (Nhẫn)`, `Belt (Thắt lưng)`, `Hands (Găng tay)`, `Boots (Giày)`.
-- **6 Mũ 3D** có thể đội thẳng lên đầu hoặc nhét ô `Head` trong `/trip curios` (ví dụ: *Chiến Khôi Đại Đế* `+4 Giáp +2 Tim`, *Vương Miện Sừng Ác Quỷ* `+1.5 Sát thương`, *Mũ Thợ Mỏ Dạ Quang* `+30% Tốc đào +1 Tầm với`).
+- **6 Mũ 3D** có thể đội thẳng lên đầu hoặc nhét ô `Head` trong `/trip curios` (ví dụ: *Chiến Khôi Đại Đế* `+3.0 Giáp +2 Tim`, *Vương Miện Sừng Ác Quỷ* `+1.0 Sát thương`, *Mũ Thợ Mỏ Dạ Quang* `+25% Tốc đào +1.0b Tầm đào`).
 - **10 Phụ kiện** còn lại đeo trong `/trip curios` (hoặc cầm tay phụ) giúp tăng máu, sát thương, tốc độ chạy, nhảy cao, giảm cháy, kháng đẩy lùi...
-- *Lưu ý cân bằng (Stat Caps):* Tổng cộng dồn từ 6 ô Curios bị giới hạn trần ở **`+12 HP (+6 Tim)`**, **`+5.0 Sát thương`**, **`+8.0 Giáp`**, **`+30% Tốc chạy`** và **`+6.0 May Mắn`**.
+- *Lưu ý cân bằng V2 (Stat Caps & Chống cộng dồn Stellarity):* Hệ thống tự từ chối đưa trinket của `Stellarity` vào `/trip curios`, và siết trần 6 ô ở **`+8.0 HP (+4 Tim)`** *(tổng tối đa 10 gốc + 10 SOL + 4 Curios = **24 Tim / 48 HP**)*, **`+2.5 Sát thương`**, **`+6.0 Giáp`**, **`+20% Tốc chạy`**, **`+4.0 May Mắn`** và **`+0.5 Tầm đánh`**.
 
 ### 3. Cách rèn Vũ Khí Boss 3D tại Bàn Tế Rèn Thế Giới *(Chuẩn Stellarity — 0 Lệnh!)*
 Nếu hạ Boss mà chưa may mắn rơi thẳng vũ khí (`25%`), bạn luôn nhận **100% Chiến Lợi Phẩm Boss**, **Sách Ấn Ký Trống**, và một **Bàn Tế Rèn 3D** phát sáng mọc ngay tại chỗ Boss ngã *(hoặc chế **Lõi Bàn Tế** 3×3 ném lên `Smithing Table`/`Lodestone` để dựng cố định ở nhà)*:
-- **Bước 1:** Ném (`Q`) **Sách Ấn Ký Trống** lên Bàn Tế → nhận **Thần Binh Cổ Thư** ghi đủ 24 công thức rèn!
-- **Bước 2:** Ném (`Q`) **Vũ khí/Khiên nền** (`Kim Cương` cho Tier 1–2, `Netherite` cho Tier 3–5, `Khiên` cho Khiên Boss) + **Chiến Lợi Phẩm Boss** lên mặt Bàn Tế → rèn Thần Binh 3D **Bất Hoại** & **giữ nguyên 100% Phù Phép (Sharpness V, Mending...)**!
+- **Bước 1:** Ném (`Q`) **Sách Ấn Ký Trống** lên Bàn Tế → nhận **Thần Binh Cổ Thư V2** ghi đủ 24 công thức rèn!
+- **Bước 2:** Ném (`Q`) **Vật phẩm nền** đúng công thức trong Cổ Thư (`Kiếm/Rìu/Giáp Ngực Kim Cương hoặc Netherite`, `Khiên`, `Cung`, `Đinh Ba`, `Warped Fungus on a Stick` cho Pháp Khí, hoặc `Heart of the Sea` / `Ender Eye` / `Echo Shard` / `Amethyst Shard` cho Di vật Curios) + **Chiến Lợi Phẩm Boss** lên mặt Bàn Tế → rèn tức thì & **giữ nguyên 100% Phù Phép (Sharpness V, Mending, Protection IV...)**!
 
 ---
 
@@ -129,7 +129,7 @@ Nếu hạ Boss mà chưa may mắn rơi thẳng vũ khí (`25%`), bạn luôn n
 
 ### 1. Sống sót trong Nether đại tu (`Incendium` + `DnT Nether Fortress`)
 - Nhiệt độ mặc định tại Nether là **`48°C`** (trên ngưỡng `46°C` nên sẽ bị Yếu nếu không có Kháng Lửa).
-- **Giải pháp rẻ & hiệu quả nhất:** Chế **Cần Câu Dung Nham (`Lava Fishing Rod`)** từ `2 Que Quỷ Lửa + 1 Kem Dung Nham + 2 Chỉ`, sau đó thả phao trực tiếp xuống hồ Lava!
+- **Giải pháp rẻ & hiệu quả nhất:** Chế **Cần Câu Dung Nham (`Lava Fishing Rod`)** từ `2 Que Quỷ Lửa + 1 Kem Dung Nham + 2 Chỉ`, sau đó thả phao trực tiếp xuống hồ Lava! *(Trước khi cá cắn 3 giây có **VFX vệt bọt lửa lao vào phao**, kéo cá kích **sóng nổ dung nham 360°** chuẩn Stellarity!)*
 - Câu **6 loài Cá Dung Nham (`Nether Depths Upgrade`)** — vừa cộng thêm Tim SOL vừa là thuốc buff di động:
   - **Blazefish:** Ăn vào nhận **Kháng Lửa 45 giây** *(chống nóng 48°C miễn phí!)*.
   - **Glowdine:** **Nhìn Đêm 45 giây**.
@@ -141,14 +141,14 @@ Nếu hạ Boss mà chưa may mắn rơi thẳng vũ khí (`25%`), bạn luôn n
 ### 2. Săn dàn Boss Trung Cấp (Raid Boss & Dungeon Boss Tier 2–3)
 Chuẩn bị giáp Kim Cương/Netherite phù phép Bảo Vệ IV + 1 Vũ Khí Tier 2 + Curios để chinh phục:
 - **Nhóm Raid & Hầm Ngục Overworld (Tier 2–3):**
-  - **Mega Knight (`680 HP`)** & **Redstone Golem (`900 HP`)** (Raid / Pillager Outpost) → `100%` **Mắt Tha Hóa** + vũ khí Chấn Động / Búa Sét Redstone.
-  - **Grimgar (`680 HP`)** & **The Immortal (`620 HP`)** (Hầm ngục Rừng / Hầm mộ Undead) → **Mắt Tham Lam** / **Mắt Bất Tử**.
-  - **Magnetron (`460 HP`)** (Hầm mỏ sâu) & **Farseer (`420 HP`)** (Tháp cổ / Biên giới) → **Mắt Mỏ Cổ** / **Mắt Cổ Ngữ** + **Lôi Búa Mjolnir** (25% giáng sét!).
-  - **Blighted Marrow (`860 HP`)** & **Morbex (`820 HP`)** (Hầm mộ Cổ / Tháp Phù Thủy) → **Mắt Bất Tử** + vũ khí Tier 3.
-  - **Shogun — Kiếm Thánh (`1.150 HP` — Tier 3):** Boss Raid/Dinh Thự khó nhất Overworld tầm trung → rơi `100%` **Mắt Huyền Thuật** + **Yêu Đao Muramasa** *(đánh nhanh nhất Tier 3 + sát thương xuyên giáp!)*.
+  - **Mega Knight (`680 HP`)** & **Redstone Golem (`900 HP`)** (Raid / Pillager Outpost) → `100%` **Mắt Tha Hóa** + **Giáp Vai Hắc Kỵ Sĩ** (`+8 Giáp, +2 Độ cứng`) / **Chiến Búa Lõi Redstone** (`1.0s` Mìn nổ).
+  - **Grimgar (`680 HP`)** & **The Immortal (`620 HP`)** (Hầm ngục Rừng / Hầm mộ Undead) → **Mắt Tham Lam** (`Chiến Phủ Grimgar`) / **Mắt Bất Tử** (`Lõi Linh Hồn Bất Tử` cứu nguy `45s CD`).
+  - **Magnetron (`460 HP`)** & **Farseer (`420 HP`)** (Hầm mỏ sâu / Tháp cổ) → **Lôi Búa Mjolnir** (`5s CD` hút từ & giáng sét) / **Nhãn Cầu Tiên Tri Farseer** (`Curio Necklace`: `+0.4` tầm đánh, Glowing `14b`).
+  - **Blighted Marrow (`860 HP`)** & **Morbex (`820 HP`)** (Hầm mộ Cổ / Tháp Phù Thủy) → **Chuông Ôn Dịch Blighted** (`Pháp khí 12s CD`) / **Ấn Ký Gặt Hồn Morbex** (`Curio Ring`: `+1.0 DMG`, hạ quái `10s CD`).
+  - **Shogun — Kiếm Thánh (`1.150 HP` — Tier 3):** Boss Raid/Dinh Thự khó nhất Overworld tầm trung → rơi `100%` **Mắt Huyền Thuật** + **Yêu Đao Muramasa** *(`7.2 DMG`, `1.85/s`, đòn 4 `4s CD` Nhất Kích Cư Hợp `+4.5` Xuyên Giáp!)*.
 - **Nhóm Nether (Tier 3):**
-  - **Blazing Devil (`920 HP`):** Pháo đài Nether → rơi `100%` **Mắt Địa Ngục** + **Đại Rìu Ác Quỷ Địa Ngục**.
-  - **Warped Mosco (`1.450 HP` — World Boss đầu tiên!):** Chế **Túi Máu Warped** (`4 Nấm Warped + 4 Nấm Crimson + 1 Que Quỷ Lửa`) → tìm Bàn Tế tại Tháp Rừng Nấm Xanh ở Nether rồi **ném (`Q`) lên bệ** → rơi `100%` **Mắt Nguyền Rủa** + **Huyết Kiếm Warped Mosco** *(hồi máu Regeneration II mỗi đòn đánh!)*.
+  - **Blazing Devil (`920 HP`):** Pháo đài Nether → rơi `100%` **Mắt Địa Ngục** + **Đại Rìu Ác Quỷ Địa Ngục** (`10.0 DMG`, thiêu `4s`).
+  - **Warped Mosco (`1.450 HP` — World Boss đầu tiên!):** Chế **Túi Máu Warped** (`4 Nấm Warped + 4 Nấm Crimson + 1 Que Quỷ Lửa`) → tìm Bàn Tế tại Tháp Rừng Nấm Xanh ở Nether rồi **ném (`Q`) lên bệ** → rơi `100%` **Mắt Nguyền Rủa** + **Găng Tay Huyết Tương Mosco** *(đánh sát thân `6.8 DMG @ 1.8/s`, đòn 3 `6s CD` hồi đúng `4 HP`!)*.
 
 > **Quy tắc vàng đánh Boss từ Tier 2 trở lên:** Mọi Boss lớn đều có **3 Giai đoạn (`100%` → `<65%` Phase 2 → `<35%` Cuồng Nộ Phase 3)** và luôn vẽ **vòng sáng Telegraph trên mặt đất** (`0.8 giây` cho chiêu thường, `1.4 giây` cho Tuyệt kỹ Phase 3) trước khi nổ sát thương. Thấy vòng hạt dưới chân Boss → **lùi ngay ra ngoài bán kính vòng!**
 
@@ -196,26 +196,26 @@ Khi bạn cùng bạn bè săn Boss trong bán kính **`48 block`**, hệ thốn
 
 ### 2. Thứ tự chinh phục 5 Trùm Cuối Tier 4–5
 
-| Thứ tự | Trùm Cuối | HP gốc (1 người) | Cách gặp / Công thức Vật phẩm Triệu hồi | Thần Binh 3D Phần Thưởng |
+| Thứ tự | Trùm Cuối | HP gốc (1 người) | Cách gặp / Công thức Vật phẩm Triệu hồi | Phần Thưởng Boss V2 Độc Bản |
 |---|---|---|---|---|
-| **1** | **The Forsaken** *(Tier 4 — Dungeon)* | `1.350 HP` | Gặp tại **Ancient City Overhaul / Hang Bóng Tối** | **Lưỡi Hái Hắc Ám The Forsaken** (`11.2` DMG + `+3.0` Magic + Darkness) |
-| **2** | **Hullbreaker** *(Tier 4 — World)* | `2.200 HP` | Chế **Chuông Vực Thẳm** (`4 Mảnh Prismarine + 4 Vỏ Ốc + 1 Trái Tim Đại Dương`) → Triệu hồi ngoài **Đại Dương Sâu** | **Thánh Kiếm Vực Thẳm** (`11.0` DMG) + `20%` **Đinh Ba Hải Thần Aegir** (`10.5` DMG) |
-| **3** | **Tremorzilla** *(Tier 4 — World)* | `2.500 HP` | Chế **Lõi Hạt Nhân Sơ Khai** → ném (`Q`) lên bệ giữa **Đấu Trường La Mã Cổ Đại 51×23×37** | **Đại Đao Phản Ứng Hạt Nhân** (`12.2` DMG + `+2.0` Magic + Poison II `4s`) |
-| **4** | **Void Worm** *(Tier 4 — World)* | `2.600 HP` | Chế **Ấu Trùng Hư Không** → ném (`Q`) lên Bàn Tế tại Xương Rồng / Vết Nứt / Lâu Đài **The End** | **Lưỡi Kiếm Vết Nứt Hư Vô** (`11.5` DMG + **`+2.5` Xuyên Giáp** + Levitation) |
-| **5** | **Luxtructosaurus** *(Tier 5 — Trùm Tối Thượng)* | **`3.200 HP`** | Chế **Hổ Phách Cổ Đại** → ném (`Q`) lên Bàn Tế tại Thành Cấm Địa / Lò Địa Ngục (**Nether**) | **Đại Kiếm Nhật Thực Sunbreak** (**`13.0` DMG** + `+2.5` Magic + Thiêu Cháy `5s`) |
+| **1** | **The Forsaken** *(Tier 4 — Dungeon)* | `1.350 HP` | Gặp tại **Ancient City Overhaul / Hang Bóng Tối** | **Lưỡi Hái Hắc Ám The Forsaken** (`9.0 DMG` · `1.1/s` · `+0.3` tầm; `5s CD`: Hành Quyết quái thường `<=60 MaxHP / <=14 HP`, Stagger Boss `+3.0` Phép) |
+| **2** | **Hullbreaker** *(Tier 4 — World)* | `2.200 HP` | Chế **Chuông Vực Thẳm** (`4 Mảnh Prismarine + 4 Vỏ Ốc + 1 Trái Tim Đại Dương`) → Triệu hồi ngoài **Đại Dương Sâu** | **Lõi Thủy Triều Vực Thẳm** (`Curio Necklace`: `+4.0 Oxy`, `+35% Bơi nhanh`, `+2.0 Độ cứng`) + `20%` **Đinh Ba Hải Thần Aegir** (`8.5 DMG` · `4s CD` thủy áp) |
+| **3** | **Tremorzilla** *(Tier 4 — World)* | `2.500 HP` | Chế **Lõi Hạt Nhân Sơ Khai** → ném (`Q`) lên bệ giữa **Đấu Trường La Mã Cổ Đại 51×23×37** *(nguồn: PlanetMinecraft)* | **Lõi Phản Ứng Sơ Khai Tremor** *(Pháp Khí Chuột Phải `14s CD`: tụ `1.0s` nổ `5.0b` `+8.0` Phép + Quá Nhiệt)* |
+| **4** | **Void Worm** *(Tier 4 — World)* | `2.600 HP` | Chế **Ấu Trùng Hư Không** → ném (`Q`) lên Bàn Tế tại Xương Rồng / Vết Nứt / Lâu Đài **The End** | **Cầu Dẫn Khe Nứt Void** *(Pháp Khí Chuột Phải `10s CD`: hút quái thường & lướt `4.5b`)* + **Thần Cung Hỗ Trợ Freya** |
+| **5** | **Luxtructosaurus** *(Tier 5 — Trùm Tối Thượng)* | **`3.200 HP`** | Chế **Hổ Phách Cổ Đại** → ném (`Q`) lên Bàn Tế tại Thành Cấm Địa / Lò Địa Ngục (**Nether**) | **Đại Kiếm Nhật Thực Sunbreak** (`10.5 DMG` · `1.05/s` · đòn 3 `6s CD` Hố Nắng `+5.5` Phép) + `20%` **Thánh Ấn Hộ Mệnh (3D)** *(Pháp Khí `12s CD`)* |
 
 ### 3. Mốc Đích Cuối Cùng (4 Tab Thành Tựu — Phím `L`)
-Khi bạn đã chinh phục đồng thời **20 Boss 3D**, sưu tầm **Thần Binh Tier 5** và hoàn tất **4 Tab Thành Tựu (91 Mốc)**, bạn chính thức trở thành **Huyền Thoại Trip Monogatari**!
+Khi bạn đã chinh phục đồng thời **20 Boss 3D**, sưu tầm đủ bộ Phần Thưởng Boss V2 + trang bị **Stellarity 6.0.1** và hoàn tất **4 Tab Thành Tựu (92 Mốc / 10 Chương)**, bạn chính thức trở thành **Huyền Thoại Trip Monogatari**!
 
 ---
 
 ## 💡 8 Mẹo Sinh Tồn & Chiến Đấu Quan Trọng Nhất Cho Người Mới
 
-1. **Ăn 40 món SOL càng sớm càng tốt:** Có thêm `+10 Tim` (tổng 20 Tim) cộng với Curios (tối đa thêm `+6 Tim`) giúp bạn đạt tới **`26 Tim (52 HP)`** — sống khỏe trước cả Tuyệt Kỹ Phase 3 của Luxtructosaurus!
+1. **Ăn 40 món SOL càng sớm càng tốt:** Có thêm `+10 Tim` (tổng 20 Tim) cộng với trần Curios V2 (`+4 Tim`) giúp bạn đạt tới **`24 Tim (48 HP)`** — đủ sức trụ vững trước Tuyệt Kỹ Phase 3 của Luxtructosaurus!
 2. **Săn Mimic đầu tiên:** Mimic chỉ có `220 HP` nhưng rơi `100%` Cổ Vật, giúp bạn lấp đầy 6 ô `/trip curios` cực nhanh.
 3. **Luôn mang Cá Lửa khi đi Boss:** Ăn **Obsidianfish** (`Kháng Sát Thương 30s`) + **Magmacubefish** (`Sức Mạnh 30s`) + **Soulsucker** (`Tốc Độ II 30s`) mạnh ngang thuốc cao cấp mà rất dễ câu ở Nether.
 4. **Đừng cố tank chay Tuyệt Kỹ Phase 3:** Khi Boss dưới `45%` HP và vẽ vòng lửa/hạt sáng kéo dài `1.4 giây` (`28 tick`), hãy chạy ngay ra khỏi vòng (`10–16 block`) vì đòn đó gây `22–38` sát thương kèm đẩy văng mạnh.
-5. **Tận dụng Sát Thương Xuyên Giáp (`rpg_pierce`) vs Boss Giáp Dày:** Với các Boss có giáp từ `14–18` (Tremorzilla, Magnetron, Luxtructosaurus, Void Worm), dùng **Yêu Đao Muramasa** hoặc **Lưỡi Kiếm Vết Nứt Hư Vô** để xuyên qua toàn bộ giáp!
-6. **Chuyển Khiên 3D sang Tay Phụ:** Các khiên boss (**Đại Khiên Tyr**, **Khiên Medusa**, **Thánh Khiên Ánh Sáng**) cộng thẳng Giáp (`+3` đến `+5`), Kháng đẩy lùi hoặc **`+2 Tim`** ngay khi cầm ở Tay Phụ.
+5. **Tận dụng Sát Thương Xuyên Giáp Có Nhịp & Pháp Khí V2 vs Boss Giáp Dày:** Với các Boss có giáp `14–18` (Tremorzilla, Magnetron, Luxtructosaurus, Void Worm), dùng đòn 4 **Yêu Đao Muramasa** (`+4.5` Xuyên Giáp, `4s CD`), sát thương Phép của **Lõi Phản Ứng Tremor**, hoặc vũ khí Endgame của `Stellarity` (`Kaleidoscope`, `Prismember`).
+6. **Phân bổ Tay Phụ & Pháp Khí hợp lý:** Cầm **Khiên (`Tyr` `3s CD` / `Medusa` `6s CD`)** hoặc **Di Vật (`Lõi Thủy Triều`, `Nhãn Cầu Farseer`)** ở Tay Phụ (hoặc lắp vào `/trip curios`), và mang **Pháp Khí Chuột Phải** (`Cầu Dẫn Void` lướt né đòn, `Thánh Ấn Hộ Mệnh` hồi máu đội)!
 7. **Không dùng vũ khí/cổ vật custom làm nguyên liệu chế tạo Vanilla:** Plugin đã tự chặn để bảo vệ bạn khỏi lỡ tay craft mất đồ quý.
-8. **Chết đừng hoảng:** Đồ được cất an toàn trong **Bia Mộ suốt 2 tiếng** — nhớ tọa độ quay lại gõ `/trip grave` là lấy đủ 100% đồ và 75% EXP.
+8. **Chết đừng hoảng:** Đồ được cất an toàn trong **Bia Mộ 3D `GravesX` suốt 2 tiếng** (kèm La bàn chỉ đường khi hồi sinh) — quay lại **chuột phải vào Bia Mộ** hoặc gõ `/graves` (`/trip grave`) để lấy đủ 100% đồ và 75% EXP!

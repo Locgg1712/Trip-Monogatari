@@ -1,7 +1,7 @@
 # 🐉 BÁCH KHOA 20 BOSS 3D — SỨC MẠNH, KỸ NĂNG, 3 PHASE & RƠI ĐỒ (`Paper 26.3`)
 
-> **Kiến trúc kỹ thuật:** **22 model `.bbmodel` 256×256 chuẩn QA 93–98/100** trong `plugin-config/BetterModel/models/trip_*.bbmodel` (19 Boss + **3 chị em Phù Thủy riêng biệt** `Kaidaia`, `Malificaia`, `Sylvanaia`) + **22 cấu hình Mob** + **86 Skills MythicMobs 5.14** thiết kế nhận diện hạt Telegraph VFX riêng theo từng model mới & hệ thống 3 Phase + **14 Thủ Hộ Công Trình (Zero-Tick)** + **6 Bàn Tế Triệu Hồi Cố Định (không chế tạo được · 0 dòng lệnh!)** + **Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37** (`trip_monogatari:tremorzilla_arena`, Jigsaw 2 mảnh West+East) + **12 trang `Biên Niên Sử 20 Boss`**.  
-> Tài liệu liên quan: [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 24 Vũ Khí & 16 Cổ Vật](VU_KHI_VA_CO_VAT_STEP5.md)
+> **Kiến trúc kỹ thuật:** **22 model `.bbmodel` 256×256 chuẩn QA 93–98/100** trong `plugin-config/BetterModel/models/trip_*.bbmodel` (19 Boss + **3 chị em Phù Thủy riêng biệt** `Kaidaia`, `Malificaia`, `Sylvanaia`) + **22 cấu hình Mob** + **129 Skills MythicMobs 5.14** thiết kế nhận diện hạt Telegraph VFX riêng theo từng model mới & hệ thống 3 Phase + **14 Thủ Hộ Công Trình (Zero-Tick)** + **6 Bàn Tế Triệu Hồi Cố Định (không chế tạo được · 0 dòng lệnh!)** + **Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37** (`trip_monogatari:tremorzilla_arena`, Jigsaw 2 mảnh West+East; nguồn schematic: [Arena - Roman style](https://www.planetminecraft.com/project/arena-roman-style-survival-friendly/)) + **12 trang `Biên Niên Sử 20 Boss`**.  
+> Tài liệu liên quan: [Chi tiết 129 Skills & Telegraph VFX](../TRIP_MONOGATARI_CHI_TIET_CHIEU_THUC_BOSS.md) · [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 24 Phần Thưởng Boss V2 & 16 Cổ Vật](VU_KHI_VA_CO_VAT_STEP5.md)
 
 ---
 
@@ -44,23 +44,23 @@ Tất cả 20 Boss 3D đều có:
 | 1 | **Mimic** | Mini (T1) | `220` | `10` | `8` | `0.33 / 60%` | `rogue_eye` | Đoản Kiếm Răng Vàng Mimic **+ 100% Cổ Vật!** |
 | 2 | **Royal Guard** | Mini (T2) | `320` | `10` | `10` | `0.28 / 80%` | — | Đại Khiên Hoàng Gia Tyr |
 | 3 | **Tam Tỷ Phù Thủy (Kaidaia)** | Mini (T2) | `320` *(+2×260)* | `10` | `6` | `0.30 / 65%` | `witch_eye` | Quyền Trượng Tam Tỷ Phù Thủy |
-| 4 | **Fair Challenger** | Mini (T2) | `360` | `11` | `10` | `0.32 / 70%` | `cold_eye` | Đại Kiếm Vương Quyền Sa Ngã |
-| 5 | **Farseer** | Mini (T3) | `420` | `12` | `8` | `0.34 / 70%` | `cryptic_eye` | Trọng Kiếm Tiên Tri Farseer |
+| 4 | **Fair Challenger** | Mini (T2) | `360` | `11` | `10` | `0.32 / 70%` | `cold_eye` | Ấn Tín Đấu Trường Sa Ngã *(Curio Ring)* |
+| 5 | **Farseer** | Mini (T3) | `420` | `12` | `8` | `0.34 / 70%` | `cryptic_eye` | Nhãn Cầu Tiên Tri Farseer *(Curio Necklace)* |
 | 6 | **Magnetron** | Mini (T3) | `460` | `13` | `14` | `0.26 / 90%` | `lost_eye` | Lôi Búa Từ Trường Mjolnir |
-| 7 | **The Immortal** | Dungeon (T2) | `620` | `12` | `8` | `0.30 / 75%` | `undead_eye` | Lichblade Bất Tử Thức Tỉnh |
-| 8 | **Mega Knight** | Raid (T2) | `680` | `13` | `12` | `0.28 / 85%` | `corrupted_eye` | Trọng Kiếm Hắc Kỵ Sĩ |
+| 7 | **The Immortal** | Dungeon (T2) | `620` | `12` | `8` | `0.30 / 75%` | `undead_eye` | Lõi Linh Hồn Bất Tử *(Curio Belt)* |
+| 8 | **Mega Knight** | Raid (T2) | `680` | `13` | `12` | `0.28 / 85%` | `corrupted_eye` | Giáp Vai Hắc Kỵ Sĩ *(Giáp Ngực Nặng)* |
 | 9 | **Grimgar** | Dungeon (T2) | `680` | `14` | `10` | `0.30 / 85%` | `evil_eye` | Chiến Phủ Cuồng Nộ Grimgar |
-| 10 | **Morbex** | Dungeon (T3) | `820` | `15` | `10` | `0.32 / 80%` | `undead_eye` | Lưỡi Hái Tử Linh Morbex |
-| 11 | **Blighted Marrow** | Dungeon (T3) | `860` | `14` | `12` | `0.31 / 85%` | `undead_eye` | Trường Kiếm Dịch Bệnh Blighted |
+| 10 | **Morbex** | Dungeon (T3) | `820` | `15` | `10` | `0.32 / 80%` | `undead_eye` | Ấn Ký Gặt Hồn Morbex *(Curio Ring)* |
+| 11 | **Blighted Marrow** | Dungeon (T3) | `860` | `14` | `12` | `0.31 / 85%` | `undead_eye` | Chuông Ôn Dịch Blighted *(Pháp Khí 12s CD)* |
 | 12 | **Redstone Golem** 🔥 | Raid (T2) | `900` | `14` | `10` | `0.25 / 90%` | `corrupted_eye` | Chiến Búa Lõi Redstone |
 | 13 | **Blazing Devil** 🔥 | Dungeon (T3) | `920` | `15` | `12` | `0.33 / 85%` | `nether_eye` | Đại Rìu Ác Quỷ Địa Ngục |
 | 14 | **Shogun — Kiếm Thánh** | Raid (T3) | `1.150` | `16` | `12` | `0.35 / 80%` | `magical_eye` | Yêu Đao Muramasa Của Shogun |
 | 15 | **The Forsaken** | Dungeon (T4) | `1.350` | `19` | `14` | `0.36 / 95%` | `wither_eye` | Lưỡi Hái Hắc Ám The Forsaken |
-| 16 | **Warped Mosco** 🔥 | World (T3) | `1.450` | `16` | `11` | `0.34 / 90%` | `cursed_eye` | Huyết Kiếm Warped Mosco |
-| 17 | **Hullbreaker** | World (T4) | `2.200` | `18` | `14` | `0.34 / 95%` | `guardian_eye` | Thánh Kiếm Vực Thẳm (`25%`) + Đinh Ba Aegir (`20%`) |
-| 18 | **Tremorzilla** 🔥 | World (T4) | `2.500` | `22` | `16` | `0.28 / 100%` | `exotic_eye` | Đại Đao Phản Ứng Hạt Nhân |
-| 19 | **Void Worm** 🔥 | World (T4) | `2.600` | `20` | `14` | `0.36 / 100%` | — | Lưỡi Kiếm Vết Nứt Hư Vô |
-| 20 | **Luxtructosaurus** 🔥 | World (T5) | **`3.200`** | **`24`** | **`18`** | `0.30 / 100%` | `nether_eye` | **Đại Kiếm Nhật Thực Sunbreak (Tier 5)** |
+| 16 | **Warped Mosco** 🔥 | World (T3) | `1.450` | `16` | `11` | `0.34 / 90%` | `cursed_eye` | Găng Tay Huyết Tương Mosco |
+| 17 | **Hullbreaker** | World (T4) | `2.200` | `18` | `14` | `0.34 / 95%` | `guardian_eye` | Lõi Thủy Triều Vực Thẳm (`25%`) + Đinh Ba Aegir (`20%`) |
+| 18 | **Tremorzilla** 🔥 | World (T4) | `2.500` | `22` | `16` | `0.28 / 100%` | `exotic_eye` | Lõi Phản Ứng Sơ Khai Tremor *(Pháp Khí 14s CD)* |
+| 19 | **Void Worm** 🔥 | World (T4) | `2.600` | `20` | `14` | `0.36 / 100%` | — | Cầu Dẫn Khe Nứt Void *(Pháp Khí 10s CD)* |
+| 20 | **Luxtructosaurus** 🔥 | World (T5) | **`3.200`** | **`24`** | **`18`** | `0.30 / 100%` | `nether_eye` | **Đại Kiếm Nhật Thực Sunbreak (`25%`) + Thánh Ấn Hộ Mệnh (`20%`)** |
 
 *(🔥 = Miễn nhiễm hoàn toàn Lửa & Dung Nham. Tất cả 20 Boss đều rơi `450 EXP` + `100%` Chiến Lợi Phẩm Boss để rèn chắc chắn Vũ Khí tại Bàn Tế Rèn!)*
 
@@ -105,7 +105,7 @@ Tất cả 20 Boss 3D đều có:
 - **Kỹ năng:**
   - **Trảm Vương Quyền (`ChallengerRoyalCleave`)** *(Chu kỳ `6.5s`)*: AoE `5 block`, **`14` sát thương** + Slowness II `2s`.
   - **Đâm Phán Quyết (`ChallengerJudgmentThrust`)** *(Chu kỳ `10s`)*: AoE `6 block`, **`17` sát thương** + hất văng & Slowness II `2s`.
-- **Phần thưởng:** `100%` **Mắt Băng Giá (`cold_eye`)**, `100%` Trophy, `25%` **Đại Kiếm Vương Quyền Sa Ngã**.
+- **Phần thưởng:** `100%` **Mắt Băng Giá (`cold_eye`)**, `100%` Trophy, `25%` **Ấn Tín Đấu Trường Sa Ngã** *(Di vật Curios `RING`/Tay Phụ)*.
 
 #### 5. Farseer — Nhà Tiên Tri Hư Không (`TRIP_BOSS_FARSEER` · Tier 3)
 - **Chỉ số:** `420 HP` · `12 DMG` · `8 Giáp` · Tốc `0.34` *(rất nhanh)* · Kháng đẩy lùi `70%`
@@ -113,7 +113,7 @@ Tất cả 20 Boss 3D đều có:
 - **Kỹ năng:**
   - **Tia Tâm Linh (`FarseerPsychicBeam`)** *(Chu kỳ `7s`)*: Tầm cực xa **`14 block`**, gây **`16` sát thương** + Slowness II `2s`.
   - **Nghiền Nát Tâm Trí (`FarseerMindShatter`)** *(Chu kỳ `11s`)*: AoE **`9 block`**, gây **`15` sát thương** + Slowness II `2s`.
-- **Phần thưởng:** `100%` **Mắt Cổ Ngữ (`cryptic_eye`)**, `100%` Trophy, `25%` **Trọng Kiếm Tiên Tri Farseer**.
+- **Phần thưởng:** `100%` **Mắt Cổ Ngữ (`cryptic_eye`)**, `100%` Trophy, `25%` **Nhãn Cầu Tiên Tri Farseer** *(Di vật Curios `NECKLACE`/Tay Phụ)*.
 
 #### 6. Magnetron — Khổng Lồ Từ Trường (`TRIP_BOSS_MAGNETRON` · Tier 3)
 - **Chỉ số:** `460 HP` · `13 DMG` · **`14 Giáp`** *(rất trâu)* · Tốc `0.26` · Kháng đẩy lùi `90%`
@@ -134,7 +134,7 @@ Tất cả 20 Boss 3D đều có:
   - **Nhảy Đập Chùy (`MegaLeapSlam`)** *(Chu kỳ `8.5s`)*: AoE `6 block`, **`18` sát thương** + Slowness II `2s`.
   - **Xung Phong Thiết Giáp (`MegaIronCharge`)** *(Chu kỳ `12s`)*: AoE `5 block`, **`16` sát thương** + hất văng.
   - **💥 Tuyệt Kỹ `<45% HP` — Liên Hoàn Địa Chấn (`MegaQuakeCombo`)** *(Chu kỳ `24s`, Telegraph `1.4s`)*: AoE **`10 block`**, **`24` sát thương** + Slowness II `4s` + hất văng mạnh.
-- **Phần thưởng:** `100%` **Mắt Tha Hóa (`corrupted_eye`)**, `100%` Trophy, `25%` **Trọng Kiếm Hắc Kỵ Sĩ**.
+- **Phần thưởng:** `100%` **Mắt Tha Hóa (`corrupted_eye`)**, `100%` Trophy, `25%` **Giáp Vai Hắc Kỵ Sĩ** *(Giáp Ngực Nặng)*.
 
 #### 8. Redstone Golem 🔥 (`TRIP_BOSS_REDSTONE_GOLEM` · Raid Tier 2)
 - **Chỉ số:** `900 HP` · `14 DMG` · `10 Giáp` · Tốc `0.25` · Kháng đẩy lùi `90%` · **Miễn nhiễm Lửa/Lava**
@@ -165,7 +165,7 @@ Tất cả 20 Boss 3D đều có:
   - **Độn Thổ Tập Kích (`ImmortalBurrowAmbush`)** *(Chu kỳ `8.5s`)*: AoE `6 block`, **`15` sát thương**.
   - **Cắn Xé Linh Hồn (`ImmortalSoulBite`)** *(Chu kỳ `11.5s`)*: AoE `5 block`, **`17` sát thương**.
   - **💥 Tuyệt Kỹ `<45% HP` — Sóng Bất Tử (`ImmortalUndyingSurge`)** *(Chu kỳ `23s`, Telegraph `1.4s`)*: AoE **`10 block`**, **`22` sát thương**.
-- **Phần thưởng:** `100%` **Mắt Bất Tử (`undead_eye`)**, `100%` Trophy, `25%` **Lichblade Bất Tử Thức Tỉnh**.
+- **Phần thưởng:** `100%` **Mắt Bất Tử (`undead_eye`)**, `100%` Trophy, `25%` **Lõi Linh Hồn Bất Tử** *(Di vật Curios `BELT`/Tay Phụ)*.
 
 #### 11. Grimgar — Chiến Tướng Bugbear (`TRIP_BOSS_GRIMGAR` · Dungeon Tier 2)
 - **Chỉ số:** `680 HP` · `14 DMG` · `10 Giáp` · Tốc `0.30` · Kháng đẩy lùi `85%`
@@ -183,7 +183,7 @@ Tất cả 20 Boss 3D đều có:
   - **Loạt Đạn Kinh Hoàng (`MorbexDreadBarrage`)** *(Chu kỳ `7.5s`)*: Tầm xa **`14 block`**, **`18` sát thương**.
   - **Nghi Lễ Hư Không (`MorbexVoidRitual`)** *(Chu kỳ `11.5s`)*: AoE **`9 block`**, **`20` sát thương**.
   - **💥 Tuyệt Kỹ `<45% HP` — Gặt Hái Linh Hồn (`MorbexSoulHarvest`)** *(Chu kỳ `23s`, Telegraph `1.4s`)*: AoE **`13 block`**, **`26` sát thương**.
-- **Phần thưởng:** `100%` **Mắt Bất Tử (`undead_eye`)**, `100%` Trophy, `25%` **Lưỡi Hái Tử Linh Morbex**.
+- **Phần thưởng:** `100%` **Mắt Bất Tử (`undead_eye`)**, `100%` Trophy, `25%` **Ấn Ký Gặt Hồn Morbex** *(Di vật Curios `RING`/Tay Phụ)*.
 
 #### 13. Blighted Marrow — Xương Cốt Dịch Bệnh (`TRIP_BOSS_BLIGHTED_MARROW` · Dungeon Tier 3)
 - **Chỉ số:** `860 HP` · `14 DMG` · `12 Giáp` · Tốc `0.31` · Kháng đẩy lùi `85%`
@@ -192,7 +192,7 @@ Tất cả 20 Boss 3D đều có:
   - **Bùng Nổ Dịch Bệnh (`MarrowPlagueNova`)** *(Chu kỳ `8s`)*: AoE `8 block`, **`17` sát thương**.
   - **Chém Mục Rữa (`MarrowBlightCleave`)** *(Chu kỳ `10.5s`)*: AoE `6 block`, **`18` sát thương**.
   - **💥 Tuyệt Kỹ `<45% HP` — Bão Ôn Dịch (`MarrowPestilenceStorm`)** *(Chu kỳ `23s`, Telegraph `1.4s`)*: AoE **`12 block`**, **`25` sát thương**.
-- **Phần thưởng:** `100%` **Mắt Bất Tử (`undead_eye`)**, `100%` Trophy, `25%` **Trường Kiếm Dịch Bệnh Blighted**.
+- **Phần thưởng:** `100%` **Mắt Bất Tử (`undead_eye`)**, `100%` Trophy, `25%` **Chuông Ôn Dịch Blighted** *(Pháp Khí Chuột Phải `12s CD`)*.
 
 #### 14. Blazing Devil — Ác Quỷ Địa Ngục 🔥 (`TRIP_BOSS_BLAZING_DEVIL` · Dungeon Tier 3)
 - **Chỉ số:** `920 HP` · `15 DMG` · `12 Giáp` · Tốc `0.33` · Kháng đẩy lùi `85%` · **Miễn nhiễm Lửa/Lava**
@@ -223,7 +223,7 @@ Tất cả 20 Boss 3D đều có:
   - **Vồ Đập Trọng Lực (`MoscoPounceSlam`)** *(Chu kỳ `7.5s`)*: AoE `7 block`, **`20` sát thương**.
   - **Phun Tia Huyết Tương (`MoscoHemolymphSpray`)** *(Chu kỳ `11s`)*: Tầm **`12 block`**, **`18` sát thương**.
   - **💥 Tuyệt Kỹ `<45% HP` — Cuồng Huyết (`MoscoBloodFrenzy`)** *(Chu kỳ `23s`, Telegraph `1.4s`)*: AoE **`11 block`**, **`28` sát thương**.
-- **Phần thưởng:** `100%` **Mắt Nguyền Rủa (`cursed_eye`)**, `100%` Trophy, `25%` **Huyết Kiếm Warped Mosco**.
+- **Phần thưởng:** `100%` **Mắt Nguyền Rủa (`cursed_eye`)**, `100%` Trophy, `25%` **Găng Tay Huyết Tương Mosco** *(đòn 3 `6s CD` hồi `4 HP`)*.
 
 #### 17. Hullbreaker — Cự Thú Vực Thẳm (`TRIP_BOSS_HULLBREAKER` · World Tier 4)
 - **Chỉ số:** `2.200 HP` · `18 DMG` · `14 Giáp` · Tốc `0.34` · Kháng đẩy lùi `95%`
@@ -232,7 +232,7 @@ Tất cả 20 Boss 3D đều có:
   - **Lao Vực Sâu (`HullbreakerAbyssalLunge`)** *(Chu kỳ `8s`)*: AoE **`12 block`**, **`22` sát thương**.
   - **Xoáy Nước Khổng Lồ (`HullbreakerMaelstrom`)** *(Chu kỳ `11s`)*: AoE `10 block`, **`20` sát thương**.
   - **💥 Tuyệt Kỹ `<45% HP` — Áp Suất Hủy Diệt (`HullbreakerDepthCrush`)** *(Chu kỳ `25s`, Telegraph `1.4s`)*: AoE **`14 block`**, **`30` sát thương**.
-- **Phần thưởng:** `100%` **Mắt Biển Sâu (`guardian_eye`)**, `100%` Trophy, `25%` **Thánh Kiếm Vực Thẳm Hullbreaker** + **`20%` Đinh Ba Hải Thần Aegir (3D)**!
+- **Phần thưởng:** `100%` **Mắt Biển Sâu (`guardian_eye`)**, `100%` Trophy, `25%` **Lõi Thủy Triều Vực Thẳm** *(Di vật Curios `NECKLACE`/Tay Phụ)* + **`20%` Đinh Ba Hải Thần Aegir (3D)**!
 
 #### 18. Tremorzilla — Quái Thú Hạt Nhân 🔥 (`TRIP_BOSS_TREMORZILLA` · World Tier 4)
 - **Chỉ số:** `2.500 HP` · `22 DMG` · **`16 Giáp`** · Tốc `0.28` · **Kháng đẩy lùi `100%`** · **Miễn nhiễm Lửa/Lava**
@@ -241,7 +241,7 @@ Tất cả 20 Boss 3D đều có:
   - **Hơi Thở Nguyên Tử (`TremorAtomicBreath`)** *(Chu kỳ `9s`)*: Tầm siêu xa **`18 block`** *(xa nhất game!)*, **`28` sát thương**!
   - **Quất Đuôi Địa Chấn (`TremorTailQuake`)** *(Chu kỳ `12s`)*: AoE `10 block`, **`24` sát thương**.
   - **💥 Tuyệt Kỹ `<45% HP` — Tan Chảy Lò Phản Ứng (`TremorNuclearMeltdown`)** *(Chu kỳ `27s`, Telegraph `1.4s`)*: AoE **`15 block`**, **`36` sát thương**!
-- **Phần thưởng:** `100%` **Mắt Kỳ Dị (`exotic_eye`)**, `100%` Trophy, `25%` **Đại Đao Phản Ứng Hạt Nhân**.
+- **Phần thưởng:** `100%` **Mắt Kỳ Dị (`exotic_eye`)**, `100%` Trophy, `25%` **Lõi Phản Ứng Sơ Khai Tremor** *(Pháp Khí Chuột Phải `14s CD`)*.
 
 #### 19. Void Worm — Cự Xà Hư Vô 🔥 (`TRIP_BOSS_VOID_WORM` · World Tier 4)
 - **Chỉ số:** `2.600 HP` · `20 DMG` · `14 Giáp` · **Tốc `0.36`** · **Kháng đẩy lùi `100%`** · **Miễn nhiễm Lửa/Lava** · BossBar `96 block`
@@ -250,7 +250,7 @@ Tất cả 20 Boss 3D đều có:
   - **Chùm Tia Hư Vô (`VoidWormBeam`)** *(Chu kỳ `8.5s`)*: Tầm **`16 block`**, **`26` sát thương**.
   - **Siết Chặt Vòng Xà (`VoidWormCoilCrush`)** *(Chu kỳ `11.5s`)*: AoE `9 block`, **`24` sát thương**.
   - **💥 Tuyệt Kỹ `<45% HP` — Sụp Đổ Không Gian (`VoidWormRiftCollapse`)** *(Chu kỳ `25s`, Telegraph `1.4s`)*: AoE **`15 block`**, **`34` sát thương**!
-- **Phần thưởng:** `100%` Trophy *(Hàm Răng Cự Xà Hư Vô — mốc Chương V.2)*, `25%` **Lưỡi Kiếm Vết Nứt Hư Vô**.
+- **Phần thưởng:** `100%` Trophy *(Hàm Răng Cự Xà Hư Vô — mốc Chương V.2)*, `25%` **Cầu Dẫn Khe Nứt Void** *(Pháp Khí Chuột Phải `10s CD`)* *(cùng cơ hội rơi/rèn **Thần Cung Hỗ Trợ Freya**)*.
 
 #### 20. Luxtructosaurus — Bạo Chúa Dung Nham 🔥 (`TRIP_BOSS_LUXTRUCTOSAURUS` · Apex World Tier 5)
 - **Chỉ số:** **`3.200 HP`** · **`24 DMG`** · **`18 Giáp`** *(trâu & mạnh nhất toàn server!)* · Tốc `0.30` · **Kháng đẩy lùi `100%`** · **Miễn nhiễm Lửa/Lava**
@@ -259,8 +259,8 @@ Tất cả 20 Boss 3D đều có:
   - **Núi Lửa Phun Trào (`LuxVolcanicEruption`)** *(Chu kỳ `8.5s`)*: AoE **`12 block`**, **`28` sát thương**.
   - **Giẫm Thiên Thạch (`LuxMeteorStomp`)** *(Chu kỳ `12s`)*: AoE `10 block`, **`26` sát thương**.
   - **💥 Tuyệt Kỹ `<45% HP` — Đại Họa Diệt Chủng (`LuxExtinctionCataclysm`)** *(Chu kỳ `27s`, Telegraph `1.4s`)*: AoE cực đại **`16 block`**, **`38` sát thương** *(đòn đau nhất game!)* + Slowness II `4s` + hất văng dữ dội!
-- **Mẹo khắc chế:** Giáp `18` giảm phần lớn sát thương thường → **Cực kỳ nên dùng Lưỡi Kiếm Vết Nứt Hư Vô hoặc Yêu Đao Muramasa** có sát thương **Xuyên Giáp (`rpg_pierce`)**, kết hợp ăn **Obsidianfish** (`Kháng Sát Thương`) và **Blazefish** (`Kháng Lửa`)!
-- **Phần thưởng:** `100%` **Mắt Địa Ngục (`nether_eye`)**, `100%` Trophy *(Mảnh Kiến Tạo Địa Chấn — mốc Chương V.3)*, `25%` **Đại Kiếm Nhật Thực Sunbreak (Tier 5)**.
+- **Mẹo khắc chế:** Giáp `18` giảm phần lớn sát thương thường → Hãy tận dụng đòn 4 Nhất Kích Cư Hợp (`+4.5` Xuyên Giáp, `4s CD`) của **Yêu Đao Muramasa**, sát thương Phép burst từ **Lõi Phản Ứng Tremor** hoặc vũ khí Endgame của `Stellarity` / `Incendium`, kết hợp ăn **Obsidianfish** (`Kháng Sát Thương`) và **Blazefish** (`Kháng Lửa`)!
+- **Phần thưởng:** `100%` **Mắt Địa Ngục (`nether_eye`)**, `100%` Trophy *(Mảnh Kiến Tạo Địa Chấn — mốc Chương V.3)*, `25%` **Đại Kiếm Nhật Thực Sunbreak (Tier 5)** + **`20%` Thánh Ấn Hộ Mệnh (3D)** *(Pháp Khí Chuột Phải `12s CD`)*.
 
 ---
 

@@ -9,7 +9,7 @@
 3. **Khi Lắp Vào Khung `end_portal_frame`:** **Khối Đá Mắt 3D vuông (`10×3.5×10`)** (`models/item/eye_block/<id>.json`).
 
 ## 2. Quy Trình Mở Cổng Kết Hợp `Stellarity 6.0.1`
-1. Chuột phải lắp từng Mắt 3D vào 12 khung trống *(tự xóa mắt vanilla sinh sẵn, chống lắp trùng, khóa công thức `minecraft:ender_eye`)*.
+1. Chuột phải lắp từng Mắt 3D vào 12 khung trống *(tự xóa mắt vanilla sinh sẵn, chống lắp trùng, khóa công thức `minecraft:ender_eye`; plugin `TripMonogatariCore` / `EndPortalGuardListener` cũng chặn gắn mắt vanilla thường trực tiếp lên khung cổng)*.
 2. Ngay khi lắp đủ **12 Mắt khác nhau** (bất kỳ 12 trong 16 Mắt), hệ thống tự động gọi hoạt ảnh mở cổng 170 tick của `Stellarity 6.0.1` (`stellarity.end_portal_animation`) và **đổi đúng 12 Mắt 3D bạn vừa chọn lắp** thành 12 Khối Cầu Mắt 3D bay xoay quanh cổng vĩnh viễn!
 3. Đủ **6/16 Mắt** tự tặng **Bản Đồ Dẫn Đường Stronghold**.
 4. Lệnh Test nhanh cho Admin: `/loot give @s loot trip_monogatari:item/eye/all_16_bundle`

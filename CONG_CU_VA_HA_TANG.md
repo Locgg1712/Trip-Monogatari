@@ -48,6 +48,8 @@
 | [`server-plugins/PlaceholderAPI-2.12.3.jar`](server-plugins/PlaceholderAPI-2.12.3.jar) | `2.12.3` | Cung cấp placeholder cho HUD, scoreboard, tab, chat | |
 | [`server-plugins/multiverse-core-5.8.2.jar`](server-plugins/multiverse-core-5.8.2.jar) | `5.8.2` | Quản lý nhiều world (nếu cần tách thế giới / thay thế dimension mod) | |
 | [`server-plugins/Chunky-Paper-1.5.66.jar`](server-plugins/Chunky-Paper-1.5.66.jar) | `1.5.66` | Tạo trước chunk (pre-generate) để tránh lag khi khám phá worldgen mới | |
+| [`server-plugins/bettermodel-3.8.0-paper.jar`](server-plugins/bettermodel-3.8.0-paper.jar) | `3.8.0` (MIT) | Engine render trực tiếp 22 file `.bbmodel` thành model 3D không cần OptiFine cho `MythicMobs` | |
+| [`server-plugins/GravesX-2026.4.9.3.jar`](server-plugins/GravesX-2026.4.9.3.jar) | `2026.4.9.3` | Bia Mộ 3D giữ 100% đồ & 75% EXP trong 120 phút kèm Hologram, bảo vệ chủ mộ & La bàn chỉ đường (`/graves`) | |
 | [`server-plugins/SkinsRestorer.jar`](server-plugins/SkinsRestorer.jar) | Sẵn có | Hiển thị skin đầy đủ cho người chơi trên server `online-mode=false` | |
 
 > **Lưu ý tương thích phiên bản:** Các `.jar` plugin trên được kiểm chứng trên **Paper 26.3**. Khi bạn chốt phiên bản Minecraft/Paper mục tiêu cho **Trip Monogatari**, cần kiểm tra lại xem giữ nguyên bản này hay tải bản khớp đúng phiên bản Paper đó.
@@ -89,9 +91,7 @@
 
 - [ ] **Server core Paper** đúng phiên bản Minecraft mục tiêu của dự án.
 - [ ] **Plugin `Animated Java` trong Blockbench** *(cài trong app Blockbench → File → Plugins)* — dùng cho bước **Cổng duyệt Model Boss** trên Datapack.
-- [ ] **Engine Model 3D Boss nhánh Plugin** *(chỉ cài nếu model boss Datapack không đạt chuẩn ở Cổng duyệt)*:
-  - **BetterModel** *(miễn phí, mã nguồn mở MIT — packet `item_display`, đọc `.bbmodel`, đồng bộ hitbox, tương thích MythicMobs)*, hoặc
-  - **ModelEngine** *(trả phí)*.
+- [x] **Engine Model 3D Boss nhánh Plugin (`BetterModel 3.8.0` MIT):** Đã tải về `server-plugins/bettermodel-3.8.0-paper.jar` và chuẩn hóa 22 `.bbmodel` vào `plugin-config/BetterModel/models/`.
 - [ ] **Vận hành & bảo mật server:** `spark` (đo TPS/CPU), `LuckPerms` (phân quyền), và plugin đăng nhập (`AuthMe` hoặc tương đương) nếu bật `online-mode=false`.
 
 ---

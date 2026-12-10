@@ -88,7 +88,8 @@ Kiểm tra trực tiếp file `.zip` thực tế trong `dist/datapacks/` để �
 
 ## 💍 5. 16 Cổ Vật `/trip curios` & Trần Chống Cộng Dồn V2 (`TripMonogatariCore`)
 
-- **Chống cộng dồn giữa Stellarity & Trip:** GUI `/trip curios` từ chối mọi trinket của Stellarity (giữ đúng hệ slot riêng) và siết trần cộng dồn 6 ô toàn diện cùng SOL (`+10 Tim`):
+- **Chống cộng dồn giữa Stellarity & Trip:** GUI `/trip curios` từ chối mọi trinket của Stellarity (giữ đúng hệ slot riêng) và siết trần cộng dồn 6 ô toàn diện cùng SOL (`+10 Tim`).
+- **Tương thích Bia Mộ 3D `GravesX`:** 6 ô Curios được lưu riêng trong SQLite của `TripMonogatariCore` nên không bị rơi vào mộ khi chết; đồ trên người + 75% EXP được **GravesX** bảo quản an toàn 120 phút (`/graves`).
   - **Max Health:** trần **`+8.0 HP (+4 Tim)`** *(tổng tối đa 10 gốc + 10 SOL + 4 Curios = 24 Tim)*
   - **Attack Damage:** trần **`+2.5`**
   - **Armor:** trần **`+6.0`**

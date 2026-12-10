@@ -10,9 +10,9 @@
 | Nhóm Gốc | Số Chương | Tổng Nhiệm Vụ | Tỉ Trọng | Trạng Thái Trên Paper 26.3 Hiện Tại |
 |---|---:|---:|---:|---|
 | **1. Khởi Đầu & Tổng Hợp (`初始综合`)** | `7` | `253` | `13.2%` | Đã tái hiện cốt lõi (Sinh tồn, Khát/Nhiệt độ, Waystone, SOL, **16 Mắt Ender 3D**); có thể mở rộng thêm **Đĩa Nhạc & Khảo Cổ**! |
-| **2. Trang Bị & Chiến Đấu (`装备`)** | `3` | `176` | `9.2%` | Đã tái hiện **24 Thần Binh 3D + 16 Cổ Vật Curios** + **50 vũ khí Tier List (gộp Stellarity & Incendium)** — có thể tách mốc chi tiết từng nhóm! |
+| **2. Trang Bị & Chiến Đấu (`装备`)** | `3` | `176` | `9.2%` | Đã tái hiện **24 Phần Thưởng Boss V2 + 16 Cổ Vật Curios** + **53 món Tier List (gộp Stellarity & Incendium)** trong Tab `arsenal` (`23` mốc)! |
 | **3. Trang Trí & Nội Thất (`装饰`)** | `1` | `139` | `7.2%` | Đa số là khối nội thất mod Forge (`chimes`, `astikorcarts`, `balanced_crates`...) |
-| **4. Nông Nghiệp, Ẩm Thực & Câu Cá (`农业`)** | `20` | **`1.348`** | **`70.1%`** | Gộp gọn bằng **`Crop & Kettle v1.4` (200+ món)** + **`SOL: Carrot` 40 món** + **16 Cá 2 Chiều (`Aquaculture` + `Nether Depths`)** |
+| **4. Nông Nghiệp, Ẩm Thực & Câu Cá (`农业`)** | `20` | **`1.348`** | **`70.1%`** | Gộp gọn bằng **`Crop & Kettle v1.4` (200+ món)** + **`SOL: Carrot` 40 món** + **28 Loài Cá 3 Chiều (`Aquaculture` + `Nether Depths` + `Stellarity`)** |
 | **5. Chiều Không Gian & Trùm Cuối (`维度`)** | `1` | `6` | `0.3%` | Bản Paper 26.3 **ĐÃ MỞ RỘNG MẠNH HƠN GỐC** với 20 Boss 3D, 28 Biome Stellarity × Nullscape, Terralith & Incendium! |
 
 ---
@@ -27,8 +27,8 @@
 | **2** | `遗物飞镖` (`5DD07B08`) | **Đồ Chơi, Công Cụ & Thú Cưỡi Kỳ Lạ** | `88` | `alexsmobs`, `archeological`, `exposure`, `genshinstrument`, `blahaj` | Dụng cụ Alex's Mobs (Phi tiêu cổ, Máy định vị sóng âm, Cuốc ma, Móc mực...), máy ảnh `exposure`, đàn nhạc cụ `genshinstrument`, gấu bông `blahaj` | Một phần cơ chế Boss Alex's Mobs đã có (Void Worm, Warped Mosco, Farseer...) |
 | **3** | `飞机~` (`28316CF2`) | **Máy Bay & Không Vực** | `20` | `immersive_aircraft` | Chế tạo 20 linh kiện & máy bay (Biplane, Airship, Gyrodyne...) | *Mod phương tiện Forge (không dùng được trên Vanilla Client)* |
 | **4** | `交通工具...` (`4E72C0B3`) | **Đóng Tàu Buồm** | `9` | `alekiships` | Đóng thuyền buồm, tàu chiến & cài phím lái | *Mod phương tiện Forge* |
-| **5** | `唱片收藏` (`10E8F070`) | **Bộ Sưu Tập Đĩa Nhạc** | `53` | Vanilla + `alexsmobs`, `betterend`, `biomesoplenty`, `idas`, `beachparty` | Sưu tầm 53 đĩa nhạc (gồm toàn bộ **19 đĩa nhạc Vanilla 1.21–26.3** + đĩa mod) | **Chưa tách thành chương** *(hoàn toàn có thể làm Chương Sưu Tầm 19 Đĩa Nhạc Vanilla!)* |
-| **6** | `考古学家` (`227EB0DC`) | **Nhà Khảo Cổ Học** | `44` | `archeological` + Vanilla Archaeology | Quét cát/sỏi nghi vấn, tìm mảnh gốm cổ (Pottery Sherds), mảnh tượng cổ & mẫu rèn giáp (`Armor Trims`) | **Chưa tách thành chương** *(hoàn toàn có thể làm Chương Khảo Cổ & Armor Trims Vanilla!)* |
+| **5** | `唱片收藏` (`10E8F070`) | **Bộ Sưu Tập Đĩa Nhạc** | `53` | Vanilla + `alexsmobs`, `betterend`, `biomesoplenty`, `idas`, `beachparty` | Sưu tầm 53 đĩa nhạc (gồm toàn bộ **19 đĩa nhạc Vanilla 1.21–26.3** + đĩa mod) | **Đã triển khai ở Chương X** *(mốc Sưu tầm 1 / 5 Đĩa Nhạc & Phòng Thử Thách)* |
+| **6** | `考古学家` (`227EB0DC`) | **Nhà Khảo Cổ Học** | `44` | `archeological` + Vanilla Archaeology | Quét cát/sỏi nghi vấn, tìm mảnh gốm cổ (Pottery Sherds), mảnh tượng cổ & mẫu rèn giáp (`Armor Trims`) | **Đã triển khai ở Chương X** *(mốc Chổi Khảo Cổ, Pottery Sherd & Armor Trim)* |
 | **7** | `收集十二种不同的末影之眼...` (`5707EAF6`) | **16 Mắt Ender (End Remastered)** | `16` | `endrem` | Sưu tầm từng viên trong 16 Mắt Ender (12/16 viên bất kỳ để mở Cổng The End!) | **Đã có đủ 16 Advancement riêng** trong tab `end_remastered` + 4 mốc ở Chương IV! |
 
 ---
@@ -88,26 +88,15 @@
 
 ---
 
-## 🔍 Đánh Giá Thẳng Thắn: Tại Sao Bản Paper 26.3 Hiện Mới Có 5 Chương (20 Mốc) — Và Nên Mở Rộng Thế Nào?
+## ✅ Đã Triển Khai Hoàn Tất: Cây Thành Tựu **4 Tab Native MC 26.3 (`92 Mốc` thuộc 10 Chương)**
 
-Nhìn vào bảng đối chiếu 32 chương ở trên, ta thấy **2 sự thật rất rõ**:
-1. **70% số nhiệm vụ gốc (`20/32` chương)** thực ra là checklist từng món ăn của 20 mod `*Delight` & `Let's Do` (và `3` chương là máy bay/tàu thuyền/nội thất Forge-only).
-2. **NHƯNG đúng như bạn nhận xét:** Hiện tại **5 Chương (20 Mốc)** trên Paper 26.3 vẫn đang **hơi ít và khái quát** so với khối lượng nội dung khổng lồ mà server Paper 26.3 của chúng ta ĐÃ CÓ SẴN (`20 Boss 3D`, `24 Thần Binh 3D`, `16 Cổ Vật`, `16 Mắt Ender 3D`, `16 Cá + 4 Cần Câu`, `40 Món SOL`, `3 Chiều Không Gian Terralith / Incendium / Stellarity`, `Khảo cổ & Đĩa nhạc Vanilla`)!
+Nhìn vào bảng đối chiếu 32 chương ở trên, **70% số nhiệm vụ gốc (`20/32` chương)** là checklist món ăn của 20 mod `*Delight` & `Let's Do` (và `3` chương là máy bay/tàu thuyền/nội thất Forge-only). Thay vì gom sơ sài 5 chương (20 mốc), server **Paper 26.3** hiện đã **triển khai hoàn chỉnh 4 Tab Thành Tựu Native MC (`Phím L`) gồm `92` mốc trải đều 10 Chương** (0 lag TPS, kèm thưởng EXP + đồng bộ 100% lên Wiki & Sổ Tay `/trigger tm_dialog`):
 
-### 💡 Đề Xuất Nâng Cấp Cây Nhiệm Vụ Paper 26.3: Từ **5 Chương (20 Mốc)** → **10 Chương Chi Tiết (~75–85 Mốc)**!
-Hoàn toàn làm bằng **Native MC 26.3 Advancements (`Phím L`) + Sổ Tay `/trigger tm_dialog`** (0 lag TPS, có thưởng EXP & vật phẩm từng mốc):
-
-| Chương Mới | Tên Chương Đề Xuất | Số Mốc Dự Kiến | Nội Dung Chi Tiết Cụ Thể |
+| Tab Advancement (`Phím L`) | Bao Phủ Các Chương | Số Mốc | Nội Dung Đã Triển Khai Thực Tế |
 |---|---|---:|---|
-| **Chương I** | **Sinh Tồn & Tiện Ích Lữ Khách** | `7 mốc` | Chế tạo giáp sắt/kim cương, lưu Waystone đầu tiên, mở `/trip grave`, nâng cấp 4 mốc SOL (`8 / 20 / 32 / 40 món = +10 Tim`) |
-| **Chương II** | **Hội Cần Thủ 3 Chiều Không Gian** | `10 mốc` | Chế đủ 4 Cần Câu (Sắt/Kim Cương/Neptunium/Dung Nham), câu đủ 3 vùng cá Overworld, câu đủ 6 loài Cá Dung Nham Nether, thử Câu Cá Hư Không Stellarity |
-| **Chương III** | **Săn Mini-Boss & Kho Báu Cổ Vật** | `9 mốc` | Hạ từng Mini-Boss (Mimic, Royal Guard, Fair Challenger, Tam Tỷ Phù Thủy, Magnetron, Farseer) + mốc sưu tầm Cổ Vật (`1 / 6 / đủ 16 Cổ Vật`) |
-| **Chương IV** | **Đột Kích Raid & Hầm Ngục Overworld** | `8 mốc` | Hạ Mega Knight, Redstone Golem, Shogun (Kiếm Thánh), The Immortal, Grimgar, Blighted Marrow, Morbex + rèn Thần Binh Tier 2–3 |
-| **Chương V** | **Hỏa Ngục Incendium (The Nether)** | `7 mốc` | Tiến vào Nether Incendium, khám phá Pháo Đài & Forbidden Castle, hạ Blazing Devil, chế Bọc Huyết Tương & hạ World Boss **Warped Mosco**, hạ Wither |
-| **Chương VI** | **Bí Ẩn 16 Mắt Ender 3D** | `8 mốc` | Nhặt Mắt đầu tiên, mốc 3 Mắt, mốc 6 Mắt (nhận Bản Đồ Stronghold), chế Mắt Kỳ Dị, săn Mắt Cổ Ngữ/Tham Lam, mốc 12/16 Mắt, mốc **Sưu Tầm Trọn Bộ 16/16 Mắt** |
-| **Chương VII** | **Thánh Đường Hư Không (Stellarity × Nullscape)** | `7 mốc` | Kích hoạt Cổng 170-tick Stellarity, hạ Rồng Ender Rework, khám phá Bàn Tế Altar of the Accursed, sở hữu vũ khí Stellarity, hạ World Boss **Void Worm** |
-| **Chương VIII** | **Chinh Phục Tứ Đại World Boss & Trùm Tối Thượng** | `7 mốc` | Hạ **The Forsaken** (Ancient City), triệu hồi & hạ **Hullbreaker**, **Tremorzilla**, **Void Worm**, **Luxtructosaurus (Tier 5)**, rèn **Đại Kiếm Nhật Thực Sunbreak**, danh hiệu **Huyền Thoại Trip Monogatari** |
-| **Chương IX** | **Thợ Rèn Huyền Thoại (24 Thần Binh 3D)** | `6 mốc` | Rèn Thần Binh đầu tiên, chế tạo 4 món Huyền Thoại (Cung Freya / Đinh Ba Aegir / Khiên Medusa / Thánh Khiên), sưu tầm 5 / 12 / 24 Thần Binh 3D |
-| **Chương X** | **Sưu Tầm Đĩa Nhạc & Nhà Khảo Cổ** *(giữ chất gốc Chương 5 & 6!)* | `8 mốc` | Tìm Chổi Khảo Cổ (`Brush`), quét Mảnh Gốm Cổ (`Pottery Sherd`), tìm Mẫu Rèn Giáp (`Armor Trim`), sưu tầm Đĩa Nhạc Vanilla (`1 / 5 / 12 đĩa`) & Thử thách Phòng Thử Thách (`Trial Chamber`) |
+| **`quests`** (*Hành Trình & Phiêu Lưu*) | Chương I, II, VI, X | `26 mốc` | Sinh tồn (Giáp, Waystone, `/graves` / SOL 8–40 món = +10 Tim), Hội Cần Thủ 3 Chiều (4 Cần câu + Cá Overworld + 6 Cá Lửa + Void Stellarity), Cổng The End & Rồng Ender, **Khảo Cổ & Đĩa Nhạc Vanilla** (`Brush`, `Pottery Sherd`, `Armor Trim`, `Trial Chamber`, Đĩa nhạc) |
+| **`boss_hunter`** (*Săn 20 Boss 3D*) | Chương III, IV, V, VIII | `25 mốc` | Theo dõi hạ đủ từng con trong **20 Boss 3D** (6 Mini-Boss, 3 Raid Boss, 6 Dungeon Boss, 5 World Boss Tier 3–5 + Bàn Tế Triệu Hồi & Đấu Trường La Mã Tremorzilla `51×23×37`) |
+| **`arsenal`** (*Thần Binh & Cổ Vật*) | Chương III, IX | `23 mốc` | Mốc rèn/sở hữu **24 Phần Thưởng Boss V2** (Tier 1→5, Pháp Khí Chuột Phải, Di Vật Curios) & **16 Cổ Vật `/trip curios`** (mốc `1 / 6 / đủ 16`) |
+| **`end_remastered`** (*16 Mắt Ender 3D*) | Chương VII | `18 mốc` | Root + **16 Mắt Ender 3D** độc bản + mốc **12/16 Mắt** khai mở Cổng **Stellarity × Nullscape** (`Bản đồ Stronghold` tự tặng ở mốc 6/16) |
 
-> **Tổng cộng: 10 Chương · ~77 Mốc Nhiệm Vụ chi tiết**, phủ kín 100% nội dung thật đang chơi được trên Paper 26.3 và giữ trọn cảm giác cày cuốc sưu tầm của 32 chương gốc (mà không bị loãng bởi 1.300 món nấu ăn Forge)!
+> **Tổng cộng thực tế trong `datapack/trip_monogatari/data/trip_monogatari/advancement/`:** **`92` mốc hiển thị (`4` Tab · `10` Chương)** — cộng thêm `40` advancement ẩn theo dõi món ăn `SOL: Carrot` và `43` advancement sự kiện chiến đấu/rèn/câu cá (tổng **`175` file advancement JSON**), đi cùng hơn **158 thành tựu** của `Stellarity`, `Incendium` & `Dungeons & Taverns`!

@@ -16,32 +16,32 @@
 ### Bước B — Cài Bộ Datapack 26.3 (`world/datapacks/`)
 - Chép toàn bộ **27 file `.zip`** trong `dist/datapacks/` vào `<world>/datapacks/` **(tạo world MỚI để Terralith + Incendium + Stellarity × Nullscape + Dungeons & Taverns sinh địa hình sạch 100%!)**.
 - Thứ tự ưu tiên đã được đảm bảo tự động nhờ tiền tố tên file:
-  1. 24 Datapack Modrinth 26.3 (`Terralith`, `Incendium`, `Nullscape`, `Stellarity`, `Dungeons & Taverns` + 8 Overhauls, `Towns & Towers`, `Tidal Towns`, `Hopo` x3, `Structory` + `Towers`, `Explorify`, `Katters Structures`, `Crop & Kettle`, `Timber`)
+  1. 25 Datapack Modrinth 26.3 (`Terralith`, `Incendium`, `Nullscape`, `Stellarity`, `Dungeons & Taverns` + 9 Overhauls gồm cả `Stronghold`, `Towns & Towers`, `Tidal Towns`, `Hopo` x3, `Structory` + `Towers`, `Explorify`, `Katters Structures`, `Crop & Kettle`, `Timber`)
   2. `zzz_trip_stellarity_nullscape_compat_26_3.zip` *(cầu nối gộp 28 biome The End + material rules + recipes)*
-  3. `zzzz_trip_monogatari_26_3.zip` *(lõi Trip Monogatari: 16 Mắt Ender 3D × Stellarity, 24 Vũ khí Boss 3D, 16 Cổ Vật, 40 món SOL: Carrot, 16 loài Cá & Câu Dung Nham, 5 Chương Nhiệm Vụ)*
+  3. `zzzz_trip_monogatari_26_3.zip` *(lõi Trip Monogatari: 16 Mắt Ender 3D × Stellarity, 24 Phần Thưởng Boss V2, 16 Cổ Vật, 40 món SOL: Carrot, 28 Loài Cá 3 Chiều & VFX Câu Dung Nham, 4 Tab Thành Tựu 92 mốc / 10 Chương)*
 
 ### Bước C — Cài Unified Resource Pack 26.3 (`server.properties` hoặc Oraxen)
 Đã đóng gói sẵn **2 phiên bản RP thống nhất** (gộp `Crop & Kettle RP` + `Stellarity RP` + `Trip Monogatari RP`, không xung đột `font/default.json`):
 
 | Phiên bản | File | Số file / Dung lượng | SHA-1 (dán vào `server.properties`) |
 |---|---|---|---|
-| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4315` files · `19.25 MB` | `e5094d5e4d77ddd5fbcd35f342c0ddebed9fbc90` |
-| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4311` files · `19.25 MB` | `0bde00764ae69b6eb1f670071b8661f1d58081b8` |
+| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4315` files · `19.25 MB` | `c27c6b20d6bf86c0e3b85577ffeaff5f5f55b94a` |
+| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4311` files · `19.25 MB` | `53e22af8750f531a31ab38ea45eea28f4a4d2d8b` |
 
 > **Gợi ý:** Nếu gộp qua Oraxen (`pack.import.exclude: ['**/shaders/**']`) hoặc gặp cảnh báo shader trên client, dùng ngay bản **`_noshaders.zip`** để đảm bảo client 26.3 tải pack sạch 100%!
 
 ### Bước D — Khởi Động & Nạp Model
-1. Khởi động Paper 26.3 → chạy `/bm reload` (nạp 22 model `.bbmodel` của BetterModel: 19 Boss + 3 Chị Em Phù Thủy riêng biệt) → `/mm reload` (nạp 22 Boss & 86 Skills).
+1. Khởi động Paper 26.3 → chạy `/bm reload` (nạp 22 model `.bbmodel` của BetterModel: 19 Boss + 3 Chị Em Phù Thủy riêng biệt) → `/mm reload` (nạp 22 Boss & 129 Skills).
 2. Dùng `Chunky` pre-gen bán kính `2000–3000` block Overworld để chạy mượt 20 TPS cho tổ đội.
 
 ---
 
 ## 2. Lệnh Kiểm Thử Nhanh Trong Game (Admin QA Checklist)
 - **Mở Sổ Tay & Cấu hình (Native 26.3 Dialog):** `/trigger tm_dialog`
-- **Xem Cây 5 Chương Nhiệm Vụ:** Nhấn phím **`L`** → tab **`Trip Monogatari`**
-- **Mở Khoang 6 Ô Phụ Kiện & Cổ Vật:** `/trip` hoặc `/curios`
+- **Xem Cây 4 Tab Thành Tựu (92 mốc / 10 Chương):** Nhấn phím **`L`** → tab **`Trip Monogatari`**
+- **Mở Khoang 6 Ô Phụ Kiện & Cổ Vật / Kiểm tra Bia Mộ GravesX:** `/trip` (`/curios`) · `/graves` (`/trip grave`)
 - **Test 16 Mắt Ender 3D × Cổng Stellarity:** `/loot give @s loot trip_monogatari:item/eye/all_16_bundle` → chuột phải 12 viên khác nhau vào 12 khung Stronghold!
 - **Test 20 Boss 3D:** `/mm mobs spawn TRIP_BOSS_VOID_WORM` · `/mm mobs spawn TRIP_BOSS_WITCH_KAIDAIA` · `/mm mobs spawn TRIP_BOSS_TREMORZILLA`
-- **Test Vũ khí 3D & Cổ Vật:** `/loot give @s loot trip_monogatari:item/weapon/astral_void_blade` · `/loot give @s loot trip_monogatari:item/artifact/random_artifact`
+- **Test Phần Thưởng Boss V2 & Cổ Vật:** `/loot give @s loot trip_monogatari:item/weapon/lux_sunbreak_greatsword` · `/loot give @s loot trip_monogatari:item/weapon/astral_void_blade` · `/loot give @s loot trip_monogatari:item/artifact/random_artifact`
 - **Test Câu Dung Nham & SOL:** `/loot give @s loot trip_monogatari:item/rods/lava_fishing_rod` · `/loot give @s loot trip_monogatari:fishing/nether_lava`
 - **Kiểm tra tĩnh lại sau mỗi lần chỉnh sửa:** `python tests/validate.py`
