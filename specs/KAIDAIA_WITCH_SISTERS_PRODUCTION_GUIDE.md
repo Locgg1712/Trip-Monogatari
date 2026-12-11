@@ -1,12 +1,13 @@
 # KAIDAIA — THE THREE WITCH SISTERS
 ## Complete 3D Asset & Engine Integration Production Guide
 
-> **Project:** *Trip Monogatari* — PaperMC **26.3** (100% Vanilla Client, `pack_format: 97`)  
-> **Primary Runtime Stack:** `BetterModel 3.8` + `MythicMobs 5.14` + `Oraxen 1.221` + `TripMonogatariCore`  
-> **Secondary Export Targets:** Vanilla Datapack (`Animated Java` / `item_display`), Modded (`GeckoLib 4/5` `.geo.json`), Shaderpacks (`Iris` / `LabPBR 1.3`)  
-> **Encounter Tier:** `MINI_BOSS` / `DUNGEON_BOSS` Trio Encounter (`plugin-config/MythicMobs/Mobs/group_4d_mini_bosses.yml` remaster)  
+> **Project:** *Trip Monogatari* — PaperMC **26.3** (100% Vanilla Client, `pack_format: 97`, **Zero-Shader**)  
+> **Primary Runtime Stack:** `BetterModel 3.8` + `MythicMobs 5.14` + `TripMonogatariCore` *(Oraxen không dùng; đã loại bỏ shader, GeckoLib, Iris)*  
+> **Approved Scope:** **Workflow A (`BetterModel 3.8` 1:1 world voxels, per-sister `256×256` atlas)** — các mục Shader / Iris / LabPBR / GeckoLib / Bedrock `_mer.png` bên dưới đánh dấu **`REJECTED`** theo quyết định Zero-Shader tại [`../STATUS.md`](../STATUS.md).  
+> **Encounter Tier:** `MINI_BOSS` Trio Encounter (`plugin-config/MythicMobs/Mobs/group_4d_mini_bosses.yml`)  
 > **Authoring Standard:** Blockbench **5.0** (`model_format: "free"`, `box_uv: false`, 6-face completeness, `16 px/block`)  
-> **Concept Reference Kit:** `out/kaidaia_witch_sisters/concept/sheet1_model_sheet.jpg` · `out/kaidaia_witch_sisters/concept/sheet2_uv_atlas_emissive.jpg`
+> **QA Mapping:** Production assets đạt `93–98/100` (100-pt 3D QA Gate) và `≥ 12/16` (16-pt MC-ness Gate).  
+> **MythicMobs Skill Mapping:** Tên concept trong tài liệu (`Soul Harvest Beam`, `Volatile Flask Barrage`, `Crimson Lance`) được triển khai thành bộ skill sản xuất trong `trip_boss_skills_4d.yml`: `WitchSummonSisters`, `WitchHexPotion` (`WitchHexPotion_Locked`), và `WitchCovenRitual`.
 
 ---
 
@@ -206,42 +207,23 @@ Never paste raw Sheet 2 pixels directly into Blockbench. Generate exact `1:1` in
 
 ---
 
-## 5. Shader Configurations & Rendering Pipeline
+## 5. Rendering Pipeline (Zero-Shader Lock — `APPROVED`)
 
-### 5.1. Tier 1 — Pure Vanilla 26.3 Client (`pack_format: 97`, Zero Mods / Zero OptiFine)
+### 5.1. Tier 1 — Pure Vanilla 26.3 Client (`pack_format: 97`, Zero Mods / Zero OptiFine / Zero Shaders)
 
-- **Option 1A — Split `glow_` Sub-Elements (Recommended Default for BetterModel 3.8):** Place emissive cubes/planes (eyes, runes, staff skull flame, chaos orb, blood heart, hip potions) on `glow_` child bones rendered with `brightness: {sky: 15, block: 15}`. Zero shader conflicts with Sodium/Iris.
-- **Option 1B — Alpha-Encoded Vanilla Core Entity Shader (Single-Mesh Emissive):** Encode emissive pixels in the albedo alpha channel as **`alpha = 254` (`0.996`)** and override `assets/minecraft/shaders/core/entity.fsh` *(26.2/26.3 core shader)* to bypass lightmap and directional shading:
+- **Option 1A — Split `glow_` Sub-Elements (`APPROVED & IMPLEMENTED` Default for BetterModel 3.8):** Place emissive cubes/planes (eyes, runes, staff skull flame, chaos orb, blood heart, hip potions) on `glow_` child bones rendered with `brightness: {sky: 15, block: 15}` + particle/`item_display` sáng. Zero shaders required.
+- **BossBar Đổi Màu Theo Phase (`APPROVED`):** Dùng BossBar `color` & `style` nguyên bản Vanilla/Paper (không dùng shader text).
+- **`REJECTED` — Option 1B (`alpha = 254` + `assets/minecraft/shaders/core/entity.fsh`):** Đã loại bỏ khỏi phạm vi phát hành vì dự án khóa **Zero-Shader**.
+- **`REJECTED` — Animated Coven Bossbar & Relic Text Shader (`text.vsh` + `animated_text.glsl`):** Đã loại bỏ khỏi phạm vi phát hành vì dự án khóa **Zero-Shader**.
+- **3D `item_display` VFX Particles:** Author without shaders using `glow` layers (`brightness: {sky: 15, block: 15}`) or vanilla particle bursts.
 
-```glsl
-// assets/minecraft/shaders/core/entity.fsh (MC 26.2/26.3)
-int alphaInt = int(round(color.a * 255.0));
-if (alphaInt == 254) {
-    color.a = 1.0;
-    float pulse = 0.90 + 0.10 * sin(GameTime * 1800.0);
-    fragColor = linear_fog(vec4(color.rgb * pulse, 1.0) * ColorModulator, vertexDistance, FogStart, FogEnd, FogColor);
-    return;
-}
-```
+### 5.2. `REJECTED` — Iris / Complementary / BSL Shaderpacks (`LabPBR 1.3`, `*_s.png`)
 
-- **Animated Coven Bossbar & Relic Text Shader (`assets/minecraft/shaders/core/text.vsh` + `assets/trip_monogatari/shaders/include/animated_text.glsl`):**
-  - **Death Violet:** `#A854F6` `(168, 84, 246)` / Shadow `(42, 21, 61)` — necrotic violet-lavender wave.
-  - **Chaos Orange:** `#F87216` `(248, 114, 22)` / Shadow `(62, 28, 5)` — alchemical amber-violet flicker.
-  - **Blood Crimson:** `#EE4244` `(238, 66, 68)` / Shadow `(59, 16, 17)` — rhythmic vampiric crimson pulse.
-- **3D `item_display` VFX Particles:** Author under `assets/trip_monogatari/items/_particle/coven_*.json` using `minecraft:range_dispatch` + `minecraft:composite` (`normal` + `glow` tinted layers, `brightness: {sky: 15, block: 15}`) and register textures in `assets/minecraft/atlases/items.json`.
+> **Trạng thái:** **`REJECTED`** (dự án không phát hành bản shaderpack hay texture `_s.png`).
 
-### 5.2. Tier 2 — Iris / Complementary / BSL Shaderpacks (`LabPBR 1.3`)
+### 5.3. `REJECTED` — Modded (`GeckoLib 4/5`) & Bedrock (`_mer.png`)
 
-Ship paired `*_s.png` specular maps alongside albedo textures:
-- **Red (`Smoothness`):** Bone Cloth/Velvet `20–35`, Witchwood `40`, Metal Buckles/Crossguard `185–210`, Potion Glass/Heart Crystal `230–245`.
-- **Green (`F0`):** Cloth/Bark `12`, Glass `16`, Iron Buckle `230`, Gold Buckle `231`.
-- **Blue (`Porosity / SSS`):** Cloth `32`, Bone/Heart Crystal `140`.
-- **Alpha (`Emissive`):** **`255` = non-emissive**, **`0–254` = linear glow** (Eyes/Staff Cores `240–254`, Robe Runes/Flasks `140–190`).
-
-### 5.3. Tier 3 — Modded (`GeckoLib 4/5`) & Bedrock (`_mer.png`)
-
-- **GeckoLib:** Export `.geo.json` + `.animation.json` + `_glowmask.png` and register `AutoGlowingGeoLayer` on the entity renderer.
-- **Bedrock Deferred / RTX:** Pack `*_mer.png` (`R` = Metallic, `G` = Emissive, `B` = Roughness = `255 - Smoothness`).
+> **Trạng thái:** **`REJECTED`** (dự án chỉ chạy Vanilla Client 26.3 + BetterModel 3.8; không xuất `.geo.json` GeckoLib hay `_mer.png`).
 
 ---
 

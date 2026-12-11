@@ -1,8 +1,14 @@
 # BOSS SYSTEM SPECIFICATION — TRIP MONOGATARI (PAPER 26.3)
 
-> **Phiên bản tài liệu:** `v1.0-draft`  
-> **Nền tảng mục tiêu:** Paper **26.3** (Java 25 LTS) · **100% Vanilla Client 26.3** · Server RPG Sinh tồn riêng (phi thương mại)  
-> **Tài liệu liên quan:** [HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md](HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md) · [DANH_SACH_BOSS_VA_TIM_MODEL.md](../inventory/DANH_SACH_BOSS_VA_TIM_MODEL.md) · [minecraft-rpg-3d-modeling SKILL](../.agents/skills/minecraft-rpg-3d-modeling/SKILL.md)
+> **Phiên bản tài liệu:** `v1.0-draft` (`SUPERSEDED` ở một số mục — xem [`../STATUS.md`](../STATUS.md))  
+> **Nền tảng mục tiêu:** Paper **26.3** (Java 25 LTS) · **100% Vanilla Client 26.3 · Zero-Shader**  
+> **Tài liệu liên quan:** [STATUS.md](../STATUS.md) · [HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md](HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md) · [DANH_SACH_BOSS_VA_TIM_MODEL.md](../inventory/DANH_SACH_BOSS_VA_TIM_MODEL.md)
+>
+> > [!WARNING]
+> > **Đối chiếu nhanh với bản hiện tại (`STATUS.md`):**
+> > - **Plugin duy nhất:** Đã hợp nhất thành **`TripMonogatariCore`** *(tên nháp `TripBossCore` không dùng; **Oraxen không bắt buộc**; bảng `boss_arenas`, `/bossmail`, `Boss Token (pity)` hiện ở trạng thái **`PROPOSED`**)*.
+> > - **Scaling & Phase đã `SUPERSEDED` bởi Rework V1:** Thay scale tuyến tính & Phase 3 `30%` bằng đường cong giảm dần $HP = Base \times (1 + a \times (N - 1)^b)$ và mốc **`<65%` Phase 2 / `<45%` Ultimate / `<35%` Phase 3 Enrage**.
+> > - **`Tru.e Ending` & 7 boss ngoài danh sách 20** (`Void Conjurer`, `The Royal`, `Deep One`, `Umbraeus`, `Kharzûl`, `Storm Titan`, `Event Boss`): **`REJECTED / FUTURE BACKLOG`** *(Rồng Ender dùng bản đại tu `Stellarity 6.0.1`, không nằm trong 20 Boss Trip; `Royal Guard` = Mini-Boss Tier 2; `Master Samurai / Shogun` = 1 mob `TRIP_BOSS_MASTER_SAMURAI`)*.
 
 ---
 

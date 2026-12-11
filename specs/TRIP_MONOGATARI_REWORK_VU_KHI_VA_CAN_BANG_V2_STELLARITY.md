@@ -3,6 +3,11 @@
 **Mục tiêu:** không tạo vũ khí trùng vai trò với đồ đã có trong Stellarity, Incendium và các datapack công trình; giữ bản sắc Boss; cân bằng tiến trình từ Overworld đến Endgame.
 
 > **V2 thay thế đề xuất V1.** Bản V1 đã đánh giá danh sách 24 món Boss như thể chúng đứng riêng. Cách đó chưa đúng với Trip Monogatari vì người chơi còn nhận vũ khí, giáp, spellbook và trinket từ Stellarity 6.0.1 cùng các datapack nền.
+>
+> **Trạng thái đối chiếu ([`../STATUS.md`](../STATUS.md) — `IMPLEMENTED`):**
+> - **Bảng cuối 24 món (`A5`):** `12` Vũ khí (`10` cận chiến + `Cung Freya` + `Đinh Ba Aegir` T4 giữ nguyên vai trò) + `2` Khiên + `4` Pháp Khí + `6` Di Vật Curios (gồm `Lõi Thủy Triều` của Hullbreaker & `Bao Tay Thiết Kỵ` của Mega Knight).
+> - **Cập nhật sau bỏ cộng máu SOL (`B2`):** Trần Curios `max-health` và `attack-damage` trong `config.yml` đã mở về `0.0` (không giới hạn), vẫn giữ trần `Armor/Speed/Luck/Reach` và chặn đưa trinket Stellarity vào `/trip curios`.
+> - Tham chiếu `ServerPack.zip` bên dưới là bối cảnh lịch sử lúc kiểm kê; bản phát hành đã chuyển sang tài nguyên `Blades of Majestica` & trích xuất chuẩn hóa không chứa `ServerPack.zip`.
 
 ---
 

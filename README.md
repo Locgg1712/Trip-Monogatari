@@ -2,14 +2,14 @@
 
 # 🌿 Trip Monogatari — Paper 26.3 Vanilla-Client RPG
 
-**Tái hiện trọn vẹn modpack sinh tồn – phiêu lưu *Trip Monogatari* trên PaperMC 26.3 cho người chơi vào bằng 100% Minecraft Vanilla Client — không cần cài Mod, không cần OptiFine, 0 dòng lệnh bắt buộc!**
+**Tái hiện trọn vẹn modpack sinh tồn – phiêu lưu *Trip Monogatari* trên PaperMC 26.3 cho người chơi vào bằng 100% Minecraft Vanilla Client — không cần cài Mod, không cần OptiFine, Zero-Shader, 0 dòng lệnh bắt buộc!**
 
 [![PaperMC](https://img.shields.io/badge/PaperMC-26.3%20(Java%2025)-1e88e5?style=for-the-badge)](https://papermc.io/)
-[![Vanilla Client](https://img.shields.io/badge/Client-100%25%20Vanilla%2026.3-22c55e?style=for-the-badge)](#)
-[![Bosses](https://img.shields.io/badge/3D%20Bosses-22%20Models%20%E2%80%A2%20129%20Skills-a855f7?style=for-the-badge)](inventory/HE_THONG_20_BOSS_STEP4.md)
+[![Vanilla Client](https://img.shields.io/badge/Client-100%25%20Vanilla%20Zero--Shader-22c55e?style=for-the-badge)](#)
+[![Bosses](https://img.shields.io/badge/Boss%20Encounters-20%20Boss%20%E2%80%A2%2022%20Models-a855f7?style=for-the-badge)](inventory/HE_THONG_20_BOSS_STEP4.md)
 [![Wiki](https://img.shields.io/badge/B%C3%A1ch%20Khoa%20Wiki-GitHub%20Pages-f59e0b?style=for-the-badge)](https://locgg1712.github.io/Trip-Monogatari/)
 
-**[📖 Mở Trang Wiki Bách Khoa Toàn Thư](https://locgg1712.github.io/Trip-Monogatari/)** · **[🧭 Lộ Trình Người Chơi A–Z](inventory/LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md)** · **[📐 Đặc Tả Thiết Kế (`specs/`)](specs/README.md)** · **[🐉 20 Boss 3D](inventory/HE_THONG_20_BOSS_STEP4.md)** · **[⚔️ 24 Thần Binh 3D](inventory/VU_KHI_VA_CO_VAT_STEP5.md)** · **[🚀 Cài Server 4 Bước](INSTALL_PAPER_26_3.md)**
+**[📊 STATUS & Số Liệu Chuẩn](STATUS.md)** · **[📖 Mở Trang Wiki](https://locgg1712.github.io/Trip-Monogatari/)** · **[🧭 Lộ Trình Người Chơi A–Z](inventory/LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md)** · **[📐 Đặc Tả (`specs/`)](specs/README.md)** · **[🐉 20 Boss 3D](inventory/HE_THONG_20_BOSS_STEP4.md)** · **[⚔️ 24 Thần Binh 3D](inventory/VU_KHI_VA_CO_VAT_STEP5.md)** · **[🚀 Cài Server 4 Bước](INSTALL_PAPER_26_3.md)**
 
 </div>
 
@@ -51,10 +51,10 @@
 
 | Trụ cột nội dung | Chi tiết đã hoàn thiện (0 lỗi `dp_lint --target 26.3`) |
 |---|---|
-| **🌍 Thế giới & 380+ Công trình (27 Datapacks)** | `Terralith` (Overworld), `Incendium` (Nether), **`Stellarity 6.0.1 × Nullscape 2.0.1`** *(cầu nối gộp đủ **28 biome The End**)*, `Dungeons & Taverns` + 9 gói Overhaul (`Stronghold`, `Ancient City`, `Fortress`...), `Towns & Towers`, `Tidal Towns`, `Hopo` (3 gói), `Structory` + `Towers`, `Explorify`, `Katter's Structures`, `Timber`, cộng thêm **Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37** (`trip_monogatari:tremorzilla_arena`, ghép Jigsaw 2 mảnh West+East từ `arena.schem`)! |
-| **🐉 22 Model Boss 3D — 129 Kỹ Năng VFX Riêng (0 Lệnh!)** | **22 model 256×256 QA 93–98/100** (19 Boss + **3 Chị Em Phù Thủy riêng biệt** `Kaidaia`/`Malificaia`/`Sylvanaia`) cùng **129 kỹ năng VFX nhận diện hạt & Actionbar riêng** hợp từng model! **14 Thủ Hộ Công Trình** + **6 Bàn Tế Triệu Hồi Cố Định** + **12 trang `Biên Niên Sử 20 Boss`**. |
+| **🌍 Thế giới & Công trình (`27` Datapacks)** | **`25` Datapack Modrinth 26.3** (`Terralith`, `Incendium`, `Stellarity 6.0.1 × Nullscape 2.0.1` gộp **28 biome The End**, `Dungeons & Taverns` + **`9` gói Overhaul**, `Towns & Towers`, `Tidal Towns`, `Hopo` ×3, `Structory` + `Towers`, `Explorify`, `Katter's Structures`, `Crop & Kettle v1.4`, `Timber`) + **`1` cầu nối Stellarity × Nullscape** + **`1` lõi `trip_monogatari`** *(tích hợp sẵn `Fast Leaf Decay` & **Đấu Trường La Mã Cổ Đại Tremorzilla `51×23×37`** Jigsaw 2 mảnh từ `arena.schem`)*! |
+| **🐉 20 Boss (22 Mob & Model 3D — 129 YAML Skills / 55 Chiêu)** | **20 Boss Encounter** (`19` Boss đơn thể + `1` nhóm Tam Tỷ Phù Thủy) tương ứng **22 Mob & 22 Model `256×256`** *(tách riêng `Kaidaia`, `Malificaia`, `Sylvanaia`)*, dùng nhánh Plugin **`MythicMobs 5.14` + `BetterModel 3.8`** với **`129` MythicMobs Skill entries** (**`55` chiêu hiển thị** + VFX Telegraph), **14 Thủ Hộ Công Trình** + **6 Bàn Tế Triệu Hồi Cố Định** + **12 trang `Biên Niên Sử 20 Boss`**. |
 | **⚒️ Bàn Tế Rèn 3D & Thần Binh Cổ Thư** | Chuẩn **Stellarity 6.0.1**: hạ bất kỳ Boss nào → **Bàn Tế Rèn 3D** phát sáng mọc ngay tại chỗ + rơi **Sách Ấn Ký Trống** (hoặc dựng cố định ở nhà bằng **Lõi Bàn Tế**). Ném Sách lên Bàn Tế → nhận **Thần Binh Cổ Thư** (đủ 24 công thức). Ném **Vũ Khí Nền + Chiến Lợi Phẩm Boss** lên bệ → rèn 3D & **giữ nguyên 100% Phù Phép (Enchantments)**! |
-| **⚔️ 24 Phần Thưởng Boss V2 & Hệ Sinh Thái Stellarity** | **24 Phần Thưởng Boss V2** tái cân bằng trực tiếp theo **Stellarity 6.0.1 & Incendium 5.5.4** (12 Vũ Khí & Khiên Sidegrade · 4 Pháp Khí Chuột Phải `use_cooldown` · 6 Di Vật `/trip curios` gồm **Bao Tay Thiết Kỵ** · 1 Găng Hấp Huyết · 1 Cung Hỗ Trợ — không còn xuyên giáp thường trực hay hồi máu vô hạn), cùng **16 Cổ Vật** (trần V2 chống cộng dồn) & **53 món Xếp Hạng Tier List** toàn server! |
+| **⚔️ 24 Phần Thưởng Boss V2 & Hệ Sinh Thái Stellarity** | **24 Phần Thưởng Boss V2** tái cân bằng cùng **Stellarity 6.0.1 & Incendium 5.5.4** (**12 Vũ khí** [10 cận chiến + `Cung Freya` + `Đinh Ba Aegir`] · **2 Khiên** · **4 Pháp Khí** `use_cooldown` · **6 Di Vật Curios** gồm `Bao Tay Thiết Kỵ` & `Lõi Thủy Triều`), cùng **16 Cổ Vật** (mở trần HP/DMG) & **53 món Xếp Hạng Tier List** toàn server! |
 | **👁️ 16 Mắt Ender 3D × Cổng Stellarity** | Chuẩn 1:1 **End Remastered** (2D GUI, Khối Đá Mắt 3D lắp khung, Khối Cầu Mắt 3D bay xoay). Lắp bất kỳ **12/16 Mắt khác nhau** kích hoạt hoạt ảnh mở cổng 170-tick của `Stellarity` với đúng 12 Mắt 3D bạn lắp! |
 | **🎣 Sưu Tầm Ẩm Thực (40 Món SOL) & 28 Loài Cá 3 Chiều** | `Crop & Kettle v1.4` + **40 món `SOL: Carrot`** *(sưu tầm tùy chọn thưởng EXP, đã bỏ cộng máu tối đa)* + **28 Loài Cá & 5 Cần Câu** tách biệt 3 chiều: Overworld (`Aquaculture 2`, 10 cá), Nether Lava (**vệt bọt lửa bơi vào phao + nổ sóng dung nham 360° chuẩn Stellarity**, 6 cá lửa), The End Void Fishing (`Stellarity 6.0.1`, 12 cá hư không + `Fisher of Voids`). |
 | **🏆 4 Tab Thành Tựu Chuẩn MC 26.3 (`Phím L`)** | **4 Tab riêng (92 mốc thuộc 10 Chương):** *Hành Trình & Phiêu Lưu*, *Săn 20 Boss 3D*, *Thần Binh & Cổ Vật*, *16 Mắt Ender 3D* — cùng hơn **158 thành tựu** từ `Stellarity`, `Incendium`, `Dungeons & Taverns`! |
@@ -76,6 +76,7 @@ Trip Monogatari/
 │   └── MythicMobs/                    # 22 Mob, 129 Skills, 20 DropTables (MythicMobs 5.14 Free)
 ├── plugin-source/TripMonogatariCore/  # Mã nguồn Java Plugin Paper 26.3 (JDK 25 / Gradle / SQLite v2 WAL)
 ├── specs/                             # 10 tài liệu đặc tả & kiểm toán (V2.1, Rework V1, Tộc Hệ V0.2, Boss, Vũ khí V2)
+├── STATUS.md                          # Nguồn sự thật duy nhất (số liệu, quy tắc cân bằng, quyết định & trạng thái)
 ├── wiki/                              # Trang Bách Khoa Toàn Thư tương tác (12 trang — GitHub Pages)
 ├── tools/                             # Bộ script dựng dự án, kiểm định & đóng gói dist/
 ├── tests/validate.py                  # Kiểm thử tự động 3 lớp (dp_lint 26.3 + RP + BetterModel + MythicMobs)
@@ -126,7 +127,7 @@ Xem chi tiết cài đặt máy chủ tại **[INSTALL_PAPER_26_3.md](INSTALL_PA
 
 ## 🙏 Nguồn Cộng Đồng & Credits
 
-- **Thế giới, Công trình & Vật phẩm (Modrinth 26.3):** Stardust Labs (`Terralith`, `Incendium`, `Nullscape`), Kohara (`Stellarity 6.0.1`), NovaWostra (`Dungeons & Taverns` + 8 Overhauls), Biban_Auriu (`Towns & Towers`), Hoponopono (`Hopo` Mineshaft / Portals / Underwater Ruins), `Structory` & `Structory: Towers`, `Explorify`, Katter (`Katter's Structures v2.9`), `Tidal Towns`, Creature Comforts (`Crop & Kettle v1.4`), `Timber`.
-- **Model 3D & Plugins Nền:** Eftann (`Blades of Majestica`), toxicity188 (`BetterModel 3.8` MIT), Lumine (`MythicMobs 5.14`), Ranull / Legoman99573 (`GravesX` Modrinth).
+- **Thế giới, Công trình & Vật phẩm (Modrinth 26.3):** Stardust Labs (`Terralith`, `Incendium`, `Nullscape`), Kohara (`Stellarity 6.0.1`), NovaWostra (`Dungeons & Taverns` + 9 Overhauls), Biban_Auriu (`Towns & Towers`), Hoponopono (`Hopo` Mineshaft / Portals / Underwater Ruins), `Structory` & `Structory: Towers`, `Explorify`, Katter (`Katter's Structures v2.9`), `Tidal Towns`, Creature Comforts (`Crop & Kettle v1.4`), `Timber`.
+- **Model 3D & Plugins Nền:** Eftann (`Blades of Majestica`), toxicity188 (`BetterModel 3.8` MIT), Lumine (`MythicMobs 5.14`), Ranull / Legoman99573 (`GravesX` Modrinth). *(Zero-Shader RP — không dùng Oraxen hay OptiFine).*
 - **Schematic Đấu Trường La Mã Tremorzilla:** [Arena - Roman style (Survival Friendly)](https://www.planetminecraft.com/project/arena-roman-style-survival-friendly/) (PlanetMinecraft).
 - **Trang Wiki Live (Auto-deploy GitHub Pages):** https://locgg1712.github.io/Trip-Monogatari/

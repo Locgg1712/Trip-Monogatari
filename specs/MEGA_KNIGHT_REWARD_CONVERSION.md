@@ -6,8 +6,7 @@
 **Minecraft:** Paper 26.3\
 **Module liên quan:** TripMonogatariCore · Trip Curios · Boss Loot · Bàn
 Tế Rèn\
-**Trạng thái:** Đề xuất chuyển đổi thiết kế, cần đồng bộ vào dữ liệu
-triển khai.
+**Trạng thái:** **`IMPLEMENTED`** *(đã triển khai đầy đủ trong `TripMonogatariCore`, RP, DropTable, Wiki & docs; chờ compile JDK 25 & `TESTING` trên Paper 26.3 — xem [`../STATUS.md`](../STATUS.md))*.
 
 ------------------------------------------------------------------------
 

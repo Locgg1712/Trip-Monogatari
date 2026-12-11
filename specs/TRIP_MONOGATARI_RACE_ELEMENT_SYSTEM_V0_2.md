@@ -1,11 +1,14 @@
 # TRIP MONOGATARI --- RACE & ELEMENT SYSTEM
 
 **Version:** 0.2\
-**Status:** Design proposal; several balance and progression details
-remain open\
+**Status:** **`IMPLEMENTED`** *(đã hoàn thiện mã nguồn Java/SQLite/GUI trong `TripMonogatariCore` — chưa `TESTED`, chờ compile JDK 25 & playtest cân bằng số liệu trên Paper 26.3; xem [`../STATUS.md`](../STATUS.md))*\
+**Quyết định đã chốt cho các mục mở (C2 trong `STATUS.md`):**
+- Trùng lặp Tộc đã tách hoàn toàn: **Tiên Tộc** giữ `-20%` fall damage + `+0.5` `STEP_HEIGHT`; **Thiên Tộc** giữ `-15%` Wither + `-20%` Curse; **Hải Tộc** độc quyền bơi/oxy.
+- Chọn Tộc ngay qua `/trip character`; Nguyên Tố thức tỉnh ngẫu nhiên 1/9; không cho người chơi tự reroll/đổi (chỉ `/trip admin` ghi audit log); PvP tuân theo `world.getPVP()` hệ số `0.50×`.
+- Giữ trần Curios `Armor/Speed/Luck/Reach` như cũ (`max-health` & `attack-damage` mở trần sau khi bỏ cộng máu SOL).\
 **Scope:** 8 Races, 9 Elements, character identity, one active Element
 skill, balance and implementation\
-**Platform target:** Paper 26.3 · Vanilla client · TripMonogatariCore +
+**Platform target:** Paper 26.3 · Vanilla client (Zero-Shader) · `TripMonogatariCore` +
 Datapack + Resource Pack
 
 ------------------------------------------------------------------------

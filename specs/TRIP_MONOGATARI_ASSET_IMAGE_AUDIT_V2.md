@@ -11,6 +11,8 @@ không đúng bản chất. 3. Ghi riêng những vật phẩm khác có tên g�
 khớp model đang hiển thị. 4. Không thay đổi gameplay, tier, chỉ số,
 slot, kỹ năng hoặc nguồn rơi.
 
+> **Trạng thái thực tế (`IMPLEMENTED` — xem [`../STATUS.md`](../STATUS.md) mục `C3`):** Toàn bộ `9` Pháp Khí/Di Vật nhóm P0 đã được thay model/icon khớp thực tế; mục D1 (`Giáp Vai Hắc Kỵ Sĩ` của Mega Knight) đã chuyển sang **Bao Tay Thiết Kỵ** (`ironclad_counter_gauntlets`, Curios `HANDS`); `Đinh Ba Hải Thần Aegir` chốt giữ nguyên vai trò Vũ khí T4; ảnh showcase trên `README.md` đã hiển thị đúng `Cầu Dẫn Khe Nứt Void`.
+>
 > **Cách đọc kết quả:** Đánh giá dưới đây dựa trên hình ảnh trong hai
 > gallery và tên/file được cung cấp. Đây là kiểm tra độ khớp giữa tên
 > vật phẩm và silhouette nhìn thấy, không phải xác nhận model 3D gốc hay

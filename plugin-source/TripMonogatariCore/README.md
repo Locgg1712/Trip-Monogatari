@@ -8,7 +8,7 @@ cd plugin-source\TripMonogatariCore
 gradle test build
 # Xuất file tại: build\libs\TripMonogatariCore-1.0.0.jar
 ```
-Sau khi build, chép `TripMonogatariCore-1.0.0.jar` vào thư mục `plugins/` của server Paper 26.3 (cùng với `MythicMobs-5.14.0.jar`, `bettermodel-3.8.0-paper.jar`, `GravesX-2026.4.9.3.jar`, `oraxen-1.221.0.jar`, `PlaceholderAPI`, `VaultUnlocked`, `EssentialsX`, `Multiverse-Core`, `Chunky`, `SkinsRestorer`).
+Sau khi build, chép `TripMonogatariCore-1.0.0.jar` vào thư mục `plugins/` của server Paper 26.3 cùng **9 plugin nền** (`MythicMobs-5.14.0.jar`, `bettermodel-3.8.0-paper.jar`, `GravesX-2026.4.9.3.jar`, `PlaceholderAPI`, `VaultUnlocked`, `EssentialsX`, `Multiverse-Core`, `Chunky`, `SkinsRestorer`; khuyến nghị cài thêm `LuckPerms`, `spark`, và `AuthMeReloaded` nếu `online-mode=false` — **không cần Oraxen**).
 
 ## Tính Năng Chính
 - **Boss Companion V1:** Scaling đường cong giảm dần $HP_{\text{final}} = HP_{\text{base}} \times (1 + a \times (\min(N, 10) - 1)^b)$ (`high-water mark`), đo **đóng góp đa vai trò chống abuse** (Sát thương thực + Hồi máu thực chống overheal/tự gây damage + Chống chịu/Khiên).

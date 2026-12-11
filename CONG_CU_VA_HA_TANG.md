@@ -41,7 +41,7 @@
 ### 3.2. Bộ Plugin Server Paper (`server-plugins/`)
 | File | Phiên bản | Công dụng trong dự án mới | Lưu ý |
 |---|---|---|---|
-| [`server-plugins/oraxen-1.221.0.jar`](server-plugins/oraxen-1.221.0.jar) | `1.221.0` | Tạo item/block/furniture/recipe custom, tự dựng & gửi Resource Pack cho client vanilla | Plugin bản quyền — **không** đẩy `.jar` này lên repo công khai |
+| `server-plugins/oraxen-1.221.0.jar` | `1.221.0` *(Không dùng)* | Kho công cụ nền tham khảo; **dự án chốt KHÔNG dùng Oraxen** (toàn bộ item & RP chạy trực tiếp bằng Datapack + Unified RP) | — |
 | [`server-plugins/MythicMobs-5.14.0.jar`](server-plugins/MythicMobs-5.14.0.jar) | `5.14.0` (Free) | Tạo mob, boss, skill, bảng drop (dùng cho nhánh Boss Plugin nếu model datapack không đạt chuẩn) | Chỉ dùng mechanic của bản Free; tránh `Type: PLAYER` trên offline-mode |
 | [`server-plugins/VaultUnlocked-2.20.3.jar`](server-plugins/VaultUnlocked-2.20.3.jar) | `2.20.3` | API tiền tệ / kinh tế / quyền dùng chung giữa các plugin | |
 | [`server-plugins/EssentialsX-2.22.0.jar`](server-plugins/EssentialsX-2.22.0.jar) | `2.22.0` | Hệ thống lệnh sinh tồn, home/warp, kinh tế nền cho server | |
@@ -90,9 +90,9 @@
 ## 6. Những thứ nên bổ sung khi bắt đầu dựng server & test Boss
 
 - [x] **Server core đích:** Đã chốt **Paper 26.3 (Java 25 LTS)** (`100% Vanilla Client 26.3`).
-- [ ] **Plugin `Animated Java` trong Blockbench** *(cài trong app Blockbench → File → Plugins)* — dùng cho bước **Cổng duyệt Model Boss** trên Datapack.
+- [x] **Nhánh Model 3D Boss:** Đã **chốt nhánh Plugin (`BetterModel 3.8` + `MythicMobs 5.14`)** cho 22 `.bbmodel` và **`REJECTED` nhánh Datapack `Animated Java`** (không cần cài Animated Java).
 - [x] **Engine Model 3D Boss nhánh Plugin (`BetterModel 3.8.0` MIT):** Đã tải về `server-plugins/bettermodel-3.8.0-paper.jar` và chuẩn hóa 22 `.bbmodel` vào `plugin-config/BetterModel/models/`.
-- [ ] **Vận hành & bảo mật server:** `spark` (đo TPS/CPU), `LuckPerms` (phân quyền), và plugin đăng nhập (`AuthMe` hoặc tương đương) nếu bật `online-mode=false`.
+- [ ] **Vận hành & bảo mật server (khi deploy thật):** Bổ sung `spark` (đo TPS/CPU), `LuckPerms` (phân quyền lệnh/admin), và **bắt buộc** cài `AuthMeReloaded` / `nLogin` nếu server chạy `online-mode=false`.
 
 ---
 

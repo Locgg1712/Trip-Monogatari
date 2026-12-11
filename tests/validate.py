@@ -18,6 +18,7 @@ import json
 import re
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -221,10 +222,30 @@ def check_plugin_configs() -> None:
     )
 
 
+def check_dist_rp_zero_shaders() -> None:
+    dist_rp = ROOT / "dist" / "resourcepacks"
+    if not dist_rp.exists():
+        return
+    legacy = list(dist_rp.glob("*_noshaders.zip"))
+    if legacy:
+        errors.append(f"[DIST-RP] Duplicate *_noshaders.zip found (scope locked to single Zero-Shader RP): {[p.name for p in legacy]}")
+    rp_zip = dist_rp / "trip_monogatari_unified_rp_26_3.zip"
+    if not rp_zip.exists():
+        errors.append(f"[DIST-RP] Missing unified RP zip: {rp_zip.relative_to(ROOT)}")
+        return
+    with zipfile.ZipFile(rp_zip) as z:
+        shader_entries = [n for n in z.namelist() if "/shaders/" in n or n.startswith("shaders/") or n.endswith((".fsh", ".vsh", ".glsl"))]
+        if shader_entries:
+            errors.append(f"[DIST-RP-SHADER] Dist RP contains {len(shader_entries)} shader file(s) (sample: {shader_entries[:3]})")
+        else:
+            print(f"[DIST-RP-CHECK] {rp_zip.name}: {len(z.namelist())} files verified ZERO shaders.")
+
+
 def main() -> int:
     check_dp_lint()
     check_resourcepack()
     check_plugin_configs()
+    check_dist_rp_zero_shaders()
 
     if warnings:
         print("\nWARNINGS:")

@@ -3,10 +3,11 @@
 ## Định hướng Gameplay đa nhánh: Combat, Lifestyle, Exploration & Collection
 
 **Phiên bản:** 2.1\
-**Trạng thái:** Đề xuất định hướng thiết kế\
+**Trạng thái:** **`IMPLEMENTED`** *(chờ `TESTING` trên Paper 26.3 — xem [`../STATUS.md`](../STATUS.md))*\
+**Lưu ý đồng bộ (`STATUS.md`):** Hệ thống 4 nhánh (Combat · Lifestyle · Exploration · Collection) và giữ nguyên `Crop & Kettle v1.4` + `28` loài cá đã `IMPLEMENTED`. Riêng phần **`SOL: Carrot` `+2 HP / +20 HP` bên dưới đã `SUPERSEDED`** — server đã bỏ cộng máu SOL, giữ phạm vi `40` món làm mốc sưu tầm Lifestyle thuần túy thưởng EXP.\
 **Phạm vi:** Điều chỉnh triết lý gameplay và cách đánh giá các hệ thống
 hiện có trên Paper 26.3\
-**Tài liệu liên quan:** `TRIP_MONOGATARI_GAMEPLAY_UPDATE_V2.md`,
+**Tài liệu liên quan:** [`../STATUS.md`](../STATUS.md),
 `AM_THUC_VA_CAU_CA_STEP6.md`, `DOI_CHIEU_32_CHUONG_QUEST_GOC.md`
 
 ------------------------------------------------------------------------

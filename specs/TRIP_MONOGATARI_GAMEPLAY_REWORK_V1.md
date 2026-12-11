@@ -1,11 +1,12 @@
 # TRIP MONOGATARI --- GAMEPLAY UPDATE: CURRENT ISSUES & REWORK
 
 **Version:** 1.0\
-**Status:** Design proposal, not yet implemented\
+**Status:** **`IMPLEMENTED`** *(chờ `TESTING` thực nghiệm & cân chỉnh số liệu trên Paper 26.3 — xem [`../STATUS.md`](../STATUS.md))*\
+**Lưu ý đồng bộ (`STATUS.md`):** Công thức scale giảm dần (`MINI/DUNGEON/RAID/WORLD`), `BossContributionTracker` đa vai trò chống overheal/self-damage và kiểm toán phụ thuộc chéo 32 chương đã `IMPLEMENTED`. Riêng mục **`SOL +20 HP` và `không mở trần Curios` đã `SUPERSEDED`** theo quyết định mới (bỏ cộng máu SOL → mở trần `max-health: 0.0` & `attack-damage: 0.0` cho Curios). Hệ số scaling/contribution trong bản này chờ playtest thực tế.\
 **Scope:** Review and correction of existing gameplay systems\
-**Foundation:** `TRIP_MONOGATARI_GAMEPLAY_UPDATE_V2.md` and
+**Foundation:** [`../STATUS.md`](../STATUS.md) and
 `TRIP_MONOGATARI_GAMEPLAY_UPDATE_V2_1.md`\
-**Platform target:** Paper 26.3 · Vanilla client · Datapack + Plugin
+**Platform target:** Paper 26.3 · Vanilla client (Zero-Shader) · Datapack + `TripMonogatariCore`
 
 ------------------------------------------------------------------------
 
