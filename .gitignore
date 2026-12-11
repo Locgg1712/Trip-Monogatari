@@ -25,6 +25,7 @@ backup/
 # Gradle / Java / Python caches
 plugin-source/**/.gradle/
 plugin-source/**/build/
+plugin-source/**/bin/
 __pycache__/
 *.pyc
 .DS_Store

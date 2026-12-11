@@ -9,7 +9,7 @@
 [![Bosses](https://img.shields.io/badge/3D%20Bosses-22%20Models%20%E2%80%A2%20129%20Skills-a855f7?style=for-the-badge)](inventory/HE_THONG_20_BOSS_STEP4.md)
 [![Wiki](https://img.shields.io/badge/B%C3%A1ch%20Khoa%20Wiki-GitHub%20Pages-f59e0b?style=for-the-badge)](https://locgg1712.github.io/Trip-Monogatari/)
 
-**[📖 Mở Trang Wiki Bách Khoa Toàn Thư](https://locgg1712.github.io/Trip-Monogatari/)** · **[🧭 Lộ Trình Người Chơi A–Z](inventory/LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md)** · **[🐉 20 Boss 3D](inventory/HE_THONG_20_BOSS_STEP4.md)** · **[⚔️ 24 Thần Binh 3D](inventory/VU_KHI_VA_CO_VAT_STEP5.md)** · **[🚀 Cài Server 4 Bước](INSTALL_PAPER_26_3.md)**
+**[📖 Mở Trang Wiki Bách Khoa Toàn Thư](https://locgg1712.github.io/Trip-Monogatari/)** · **[🧭 Lộ Trình Người Chơi A–Z](inventory/LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md)** · **[📐 Đặc Tả Thiết Kế (`specs/`)](specs/README.md)** · **[🐉 20 Boss 3D](inventory/HE_THONG_20_BOSS_STEP4.md)** · **[⚔️ 24 Thần Binh 3D](inventory/VU_KHI_VA_CO_VAT_STEP5.md)** · **[🚀 Cài Server 4 Bước](INSTALL_PAPER_26_3.md)**
 
 </div>
 
@@ -68,14 +68,15 @@
 ```text
 Trip Monogatari/
 ├── datapack/trip_monogatari/          # Datapack lõi chuẩn MC 26.3 (371 JSON, 366 .mcfunction, tremorzilla_arena.nbt)
-├── resourcepack/trip_monogatari/      # Resource Pack lõi 26.3 (210 item defs, 265 models, 393 PNGs)
+├── resourcepack/trip_monogatari/      # Resource Pack lõi 26.3 (503 JSON: 223 item defs, 278 models, 406 PNGs, 0 shader cũ)
 ├── models/bosses/                     # 22 file .bbmodel gốc & tài nguyên kiểm định
 ├── plugin-config/
 │   ├── BetterModel/models/            # 22 file trip_*.bbmodel đã chuẩn hóa animation cho BetterModel 3.8
 │   ├── GravesX/config/                # Cấu hình Bia Mộ 3D GravesX (120 phút, bảo vệ chủ, 75% EXP)
 │   └── MythicMobs/                    # 22 Mob, 129 Skills, 20 DropTables (MythicMobs 5.14 Free)
-├── plugin-source/TripMonogatariCore/  # Mã nguồn Java Plugin Paper 26.3 (JDK 25 / Gradle / SQLite)
-├── wiki/                              # Trang Bách Khoa Toàn Thư tương tác (11 trang — GitHub Pages)
+├── plugin-source/TripMonogatariCore/  # Mã nguồn Java Plugin Paper 26.3 (JDK 25 / Gradle / SQLite v2 WAL)
+├── specs/                             # 10 tài liệu đặc tả & kiểm toán (V2.1, Rework V1, Tộc Hệ V0.2, Boss, Vũ khí V2)
+├── wiki/                              # Trang Bách Khoa Toàn Thư tương tác (12 trang — GitHub Pages)
 ├── tools/                             # Bộ script dựng dự án, kiểm định & đóng gói dist/
 ├── tests/validate.py                  # Kiểm thử tự động 3 lớp (dp_lint 26.3 + RP + BetterModel + MythicMobs)
 ├── inventory/                         # Bách khoa tài liệu người chơi & kiểm kê từng bước
@@ -99,7 +100,7 @@ python tools/build_step4b_structures_and_altars.py
 python tools/build_step5_weapons_artifacts.py
 python tools/build_step8_quests_and_release.py
 
-# 3. Kiểm định toàn dự án (371 JSON + 366 mcfunction + 477 RP JSON + 22 Models + 129 Skills)
+# 3. Kiểm định toàn dự án (371 JSON + 366 mcfunction + 503 RP JSON + 22 Models + 129 Skills)
 python tests/validate.py
 ```
 

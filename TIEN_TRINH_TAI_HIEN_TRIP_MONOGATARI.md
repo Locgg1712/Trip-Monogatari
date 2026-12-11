@@ -17,13 +17,13 @@
 | Bước | Tên giai đoạn | Nguồn / Công cụ | Đầu ra chính | Trạng thái |
 |---|---|---|---|---|
 | **Bước 1** | Bộ Datapack & Plugin Nền Có Sẵn 26.3 | `[TẢI SẴN MODRINTH]` + Vá tương thích | Thư mục `external-packs/datapacks-26.3/` (25 DP gồm `DnT Stronghold Overhaul`), `resourcepacks-26.3/` (2 RP), `bettermodel-3.8.0-paper.jar`, `GravesX-2026.4.9.3.jar`, `zzz_trip_stellarity_nullscape_compat_26_3.zip`, `LOAD_ORDER_AND_AUDIT_26_3.md` | ✅ Hoàn tất |
-| **Bước 2** | Khung Dự Án & Datapack/RP Lõi `trip_monogatari` | `[TỰ DỰNG]` (`Blades of Majestica`) | `datapack/trip_monogatari/` (371 JSON, 366 `.mcfunction`), `resourcepack/trip_monogatari/` (477 JSON: 210 item defs, 265 models, 393 PNGs, 0 shader cũ), `plugin-config/`, `tests/validate.py` **0 errors**, đã dọn `ServerPack.zip` | ✅ Hoàn tất |
+| **Bước 2** | Khung Dự Án & Datapack/RP Lõi `trip_monogatari` | `[TỰ DỰNG]` (`Blades of Majestica`) | `datapack/trip_monogatari/` (371 JSON, 366 `.mcfunction`), `resourcepack/trip_monogatari/` (503 JSON: 223 item defs, 278 models, 406 PNGs, 0 shader cũ), `plugin-config/`, `tests/validate.py` **0 errors**, đã dọn `ServerPack.zip` | ✅ Hoàn tất |
 | **Bước 3** | Hệ thống **16 Mắt Ender 3D** (`End Remastered`) | `[TỰ DỰNG]` (Datapack 26.3 + RP 3D) | **16 Mắt Ender 3D** (2D GUI + Khối Đá lắp khung + Khối Cầu bay xoay), khóa chế tạo mắt vanilla, zero-conflict chest/mob discovery, tự cấp Bản Đồ Stronghold ở mốc 6/16, Nghi thức Mở Cổng Stellarity 170-tick (`12/16` mắt bất kỳ) — **0 errors** | ✅ Hoàn tất |
 | **Bước 4** | Hệ thống **20 Boss 3D** (`MythicMobs` + `BetterModel`) | `[TỰ DỰNG]` (**22 `.bbmodel` QA 93–98/100**) | **22 `.bbmodel`** (19 Boss + 3 Chị Em Phù Thủy riêng `Kaidaia`/`Malificaia`/`Sylvanaia`), **22 Mob** + **129 Skills VFX** + **20 DropTables**, Đấu Trường La Mã `51×23×37`, **14 Thủ Hộ Công Trình + 6 Bàn Tế Triệu Hồi Cố Định** — **0 errors** | ✅ Hoàn tất |
 | **Bước 5** | **24 Phần Thưởng Boss V2 & 16 Cổ Vật** (`Blades of Majestica`) | `[REWORK V2]` (Cân bằng cùng `Stellarity 6.0.1`) | **24 Phần Thưởng Boss V2** (12 Vũ khí/Khiên sidegrade + 4 Pháp Khí Chuột Phải `use_cooldown` + 6 Di Vật Curios gồm **Bao Tay Thiết Kỵ** + 1 Găng Hấp Huyết + 1 Cung Hỗ Trợ), Bàn Tế Rèn 3D (giữ 100% Phù Phép) + Thần Binh Cổ Thư + 16 Cổ Vật V2 — **0 errors** | ✅ Hoàn tất |
 | **Bước 6** | **Sưu Tầm Ẩm Thực (`SOL: Carrot`) & 28 Loài Cá 3 Chiều** | `[BỔ SUNG TRÊN Crop & Kettle + Stellarity]` | **40 món `SOL: Carrot`** zero-tick *(đã bỏ cộng máu, giữ làm bộ sưu tập thưởng EXP kỷ niệm)* + **28 Loài Cá 3 Chiều** (10 Overworld + 6 Nether Lava có **VFX bọt lửa & sóng nổ 360°** + 12 The End Void Stellarity) + **5 Cần Câu** — **0 errors** | ✅ Hoàn tất |
 | **Bước 7** | **Java Plugin `TripMonogatariCore` & `GravesX`** (Paper 26.3) | `[JAVA JDK 25 + GravesX Modrinth]` | `plugin-source/TripMonogatariCore/` (SQLite v2 WAL, **Diminishing-Return Boss Scaling V1 + Multi-Role Anti-Abuse Contribution**, **8 Tộc × 9 Nguyên Tố V0.2** `/trip character` + `/trip skill`, 6-ô Curios **mở trần không giới hạn Max-HP & Attack-Damage**, giữ trần Armor/Speed/Luck/Reach, Guards, Waystones, Thirst/Temp HUD) + **`GravesX 2026.4.9.3`** (`IMPLEMENTED`, chờ compile/playtest JDK 25) | ✅ Đã triển khai |
-| **Bước 8** | **4 Tab Thành Tựu (92 mốc / 10 Chương), Wiki & Phát hành** | `[TỰ DỰNG + QA + GITHUB PAGES]` | **4 Tab Thành Tựu (92 mốc / 10 Chương)** + Dialog `tm_dialog` (4 nhánh V2.1) + **Wiki GitHub Pages 12 trang** (thêm trang **8 Tộc & 9 Nguyên Tố** + Scaling V1) + đóng gói **`dist/`** + `INSTALL_PAPER_26_3.md` — `validate.py` **0 errors** | ✅ Hoàn tất |
+| **Bước 8** | **4 Tab Thành Tựu (92 mốc / 10 Chương), Wiki & Phát hành** | `[TỰ DỰNG + QA + GITHUB PAGES]` | **4 Tab Thành Tựu (92 mốc / 10 Chương)** + Dialog `tm_dialog` (4 nhánh V2.1) + **Wiki GitHub Pages 12 trang** (thêm trang **8 Tộc & 9 Nguyên Tố** + Scaling V1) + đóng gói **`dist/`** (27 Datapack `.zip`, 2 bản Unified RP `19.29 MB` kèm SHA-1) + `INSTALL_PAPER_26_3.md` — `validate.py` **0 errors** | ✅ Hoàn tất |
 
 ---
 
@@ -51,7 +51,7 @@
 ### Bước 2 — Khung Dự Án & Datapack/RP Lõi `trip_monogatari` (26.3)
 - Tạo cấu trúc sạch: `datapack/trip_monogatari/`, `resourcepack/trip_monogatari/`, `plugin-config/MythicMobs/`, `plugin-config/Oraxen/`, `plugin-source/`, `tests/validate.py`.
 - Sinh khung `trip_monogatari` bằng `dp_scaffold.py` chuẩn **MC 26.3** (`min_format`/`max_format`, 3 lớp `init` / `main` / staggered clocks `2t/5t/1s`, combat/VFX engine, chuẩn Smithed).
-- Kiểm kê & lập bảng ánh xạ toàn bộ asset tái sử dụng được từ [`ServerPack.zip`](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/ServerPack.zip) (**164 kiếm, 141 giáo, 73 giáp, 68 rìu, 66 cung, 49 đồ custom, 16 cần câu, 44 font**), loại bỏ toàn bộ shader OpenGL cũ không hợp lệ trên 26.3.
+- Kiểm kê, trích xuất tài nguyên chuẩn hóa từ `Blades of Majestica` & `mod-source/`, loại bỏ toàn bộ gói `ServerPack.zip` dư thừa và toàn bộ core shader OpenGL cũ không hợp lệ trên Paper 26.3 (`503` JSON: `223` item defs, `278` models, `406` PNGs).
 - **Nghiệm thu Bước 2:** `dp_lint.py` & `validate.py` chạy **0 ERROR / 0 WARN**.
 
 ---
@@ -76,7 +76,7 @@ Triển khai tuần tự 4 nhóm để kiểm soát chất lượng kỹ từng 
 ---
 
 ### Bước 5 — Vũ khí 3D, Trang bị Boss & Cổ vật (`Oraxen` + Zero-Tick Datapack)
-- Gắn 20 Boss với vũ khí/giáp/vật phẩm rơi 3D độc quyền (tận dụng kho 325 model 3D sẵn trong `ServerPack.zip` + 6 vũ khí `models/weapons/imported3d/`).
+- Gắn 20 Boss với 24 Phần Thưởng Boss V2 độc quyền (tận dụng model từ `Blades of Majestica` + asset trích xuất chuẩn hóa trong `resourcepack/trip_monogatari/`).
 - Dựng bộ kỹ năng vũ khí bằng **Zero-Tick `_technical` Enchantments & Event Advancements** (đòn đánh chí mạng, bắn tia, hút máu, hiệu ứng nguyên tố, hồi chiêu bằng `use_cooldown`).
 - Dựng **Bàn Rèn / Bàn Tế Nâng Cấp (World-Space Altar Crafting)** để ghép nguyên liệu Boss thành Vũ khí Huyền thoại mà giữ nguyên Enchantment.
 - Dựng bộ **15–20 Cổ vật (`Artifacts` / `Relics`)** rải vào Mimic & hầm ngục.
@@ -95,14 +95,15 @@ Triển khai tuần tự 4 nhóm để kiểm soát chất lượng kỹ từng 
 
 ### Bước 7 — Java Plugin `TripMonogatariCore` (Paper 26.3 / Java 25)
 Chỉ viết những tính năng cần API Paper để mượt, chống dupe và dễ bảo trì:
-1. **Boss Companion Engine:** Dynamic Scaling HP/DMG theo số người (`N = 1..10`), khóa đấu trường chống cheese (chặn phá/đặt block, chặn Ender Pearl xuyên tường), **Instanced Loot** (túi thưởng cá nhân theo % sát thương đóng góp), bảng xếp hạng sát thương & lưu Cooldown hồi sinh bằng SQLite bất đồng bộ.
-2. **Item Guard:** Chặn dùng item custom (Oraxen / Datapack) làm nguyên liệu craft đồ vanilla.
-3. **GUI Khoang Phụ kiện (`Curios`):** 6 ô phụ kiện (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày) lưu SQLite chống dupe — **đã mở trần không giới hạn Max Health & Attack Damage**, chỉ giữ trần `+6.0 Giáp`, `+20% Tốc chạy`, `+4.0 May Mắn`, `+0.5 Tầm đánh` và chặn đưa trinket Stellarity vào Curios.
-4. **Module Sinh tồn mở rộng (bật/tắt trong `config.yml`):** Waystones dịch chuyển, ủy quyền Bia Mộ 3D cho **GravesX** *(giữ `CorpseGraveManager` làm fallback nếu tắt GravesX)*, và Nhiệt độ / Khát nước / 4 Mùa (HUD ActionBar gọn, không spam packet).
-- **Nghiệm thu Bước 7:** Gradle build sạch + Unit Test logic scaling/loot/chống dupe pass 100%.
+1. **Boss Companion Engine:** Diminishing-Return Scaling (`HP = Base × (1 + a×(N-1)^b)`, high-water mark), Đóng góp đa vai trò chống abuse (DMG + Hồi máu thực anti-overheal + Chống chịu Tank), BXH tổ đội & Instanced Loot.
+2. **Item & End Portal Guard:** Chặn dùng item custom làm nguyên liệu craft vanilla và chặn lắp mắt Ender thường vào khung cổng End.
+3. **GUI Khoang Phụ kiện (`Curios`):** 6 ô phụ kiện (Mũ, Dây chuyền, Nhẫn, Thắt lưng, Găng tay, Giày) lưu SQLite chống dupe — **đã mở trần không giới hạn Max Health & Attack Damage**, chỉ giữ trần `+6.0 Giáp`, `+20% Tốc chạy`, `+4.0 May Mắn`, `+0.5 Tầm đánh` và chặn đưa trinket Stellarity vào Curios (kèm kỹ năng **Bao Tay Thiết Kỵ**).
+4. **Hệ thống 8 Tộc × 9 Nguyên Tố (V0.2):** Lưu SQLite theo UUID (`schema_version = 2`, `/trip character`, `/trip skill` hoặc `Shift + F`), 1 kỹ năng chủ động/Nguyên Tố, giới hạn Boss/PvP & rule không cộng dồn mù.
+5. **Module Sinh tồn mở rộng (bật/tắt trong `config.yml`):** Waystones dịch chuyển, ủy quyền Bia Mộ 3D cho **GravesX** *(giữ `CorpseGraveManager` làm fallback nếu tắt GravesX)*, và Nhiệt độ / Khát nước (HUD ActionBar gọn, tích hợp kháng nhiệt Ác Quỷ & cooldown Nguyên Tố).
+- **Nghiệm thu Bước 7:** Đủ unit test JUnit 5 (`BossScalingCalculatorTest`, `BossContributionTrackerTest`, `RaceBalanceRulesTest`, `IroncladCounterStateTest`) — cần chạy `gradle test build` trên môi trường **JDK 25** khi đóng gói `.jar` & playtest trực tiếp trên server Paper 26.3.
 
 ---
 
 ### Bước 8 — Hệ thống Nhiệm vụ (4 Tab Thành Tựu 92 Mốc + `dialog` 26.3) & Nghiệm thu Toàn diện
-- Tổ chức cây tiến trình **Native MC 26.3 (`Phím L`)** gồm **4 Tab Thành Tựu (92 mốc / 10 Chương)** + **Menu Sổ Tay & Cấu hình `data/trip_monogatari/dialog/*.json`** native 26.3, kèm trang **Wiki GitHub Pages 11 trang**.
-- Chạy kiểm thử tổng lực: `dp_lint.py`, `validate.py`, đóng gói `dist/` (`27` Datapack `.zip`, `2` bản Unified RP `19.25 MB` Full & NoShader, `plugin-config/` cho `BetterModel` + `MythicMobs` + `GravesX`) và lập **Hướng dẫn cài đặt Server Paper 26.3 hoàn chỉnh (`INSTALL_PAPER_26_3.md`)**.
+- Tổ chức cây tiến trình **Native MC 26.3 (`Phím L`)** gồm **4 Tab Thành Tựu (92 mốc / 10 Chương)** + **Menu Sổ Tay & Cấu hình `data/trip_monogatari/dialog/*.json`** native 26.3 (4 nhánh V2.1), kèm trang **Wiki GitHub Pages 12 trang**.
+- Chạy kiểm thử tổng lực: `dp_lint.py`, `validate.py`, đóng gói `dist/` (`27` Datapack `.zip`, `2` bản Unified RP `19.29 MB` Full & NoShader, `plugin-config/` cho `BetterModel` + `MythicMobs` + `GravesX`) và lập **Hướng dẫn cài đặt Server Paper 26.3 hoàn chỉnh (`INSTALL_PAPER_26_3.md`)**.

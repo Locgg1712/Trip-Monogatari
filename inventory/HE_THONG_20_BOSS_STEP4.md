@@ -1,7 +1,7 @@
 # 🐉 BÁCH KHOA 20 BOSS 3D — SỨC MẠNH, KỸ NĂNG, 3 PHASE & RƠI ĐỒ (`Paper 26.3`)
 
 > **Kiến trúc kỹ thuật:** **22 model `.bbmodel` 256×256 chuẩn QA 93–98/100** trong `plugin-config/BetterModel/models/trip_*.bbmodel` (19 Boss + **3 chị em Phù Thủy riêng biệt** `Kaidaia`, `Malificaia`, `Sylvanaia`) + **22 cấu hình Mob** + **129 Skills MythicMobs 5.14** thiết kế nhận diện hạt Telegraph VFX riêng theo từng model mới & hệ thống 3 Phase + **14 Thủ Hộ Công Trình (Zero-Tick)** + **6 Bàn Tế Triệu Hồi Cố Định (không chế tạo được · 0 dòng lệnh!)** + **Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37** (`trip_monogatari:tremorzilla_arena`, Jigsaw 2 mảnh West+East; nguồn schematic: [Arena - Roman style](https://www.planetminecraft.com/project/arena-roman-style-survival-friendly/)) + **12 trang `Biên Niên Sử 20 Boss`**.  
-> Tài liệu liên quan: [Chi tiết 129 Skills & Telegraph VFX](../TRIP_MONOGATARI_CHI_TIET_CHIEU_THUC_BOSS.md) · [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 24 Phần Thưởng Boss V2 & 16 Cổ Vật](VU_KHI_VA_CO_VAT_STEP5.md)
+> Tài liệu liên quan: [Chi tiết 129 Skills & Telegraph VFX](../specs/TRIP_MONOGATARI_CHI_TIET_CHIEU_THUC_BOSS.md) · [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 24 Phần Thưởng Boss V2 & 16 Cổ Vật](VU_KHI_VA_CO_VAT_STEP5.md)
 
 ---
 
@@ -19,21 +19,22 @@ Tất cả 20 Boss 3D đều có:
 - **Giai đoạn 3 — CUỒNG NỘ (`< 35% HP` — Kích hoạt 1 lần):** Boss gầm tiếng Wither, vẽ vòng `soul_fire_flame` bán kính `8 block`, **hất văng cực mạnh trong `8 block`** (`v=1.6, vy=0.65`), tự buff **Tốc Độ II (`Speed II`) + Sức Mạnh I (`Strength I`) suốt `30 giây`**!
 - **Tuyệt Kỹ Cuối (Mở khóa từ `< 45% HP`):** Boss kích hoạt **Kỹ năng Thứ 3 (Ultimate)** cực mạnh với vòng lửa cảnh báo kéo dài **`1.4 giây` (`28 tick`)**, sát thương `22 → 38`, **Làm chậm `Slowness II` 4 giây** và hất văng dữ dội (`v=1.4, vy=0.65`).
 
-### C. Cơ Chế Party Scaling Theo Số Người (1 → 10 Người Trong Bán Kính `48 block`)
-Được tính tự động bởi plugin Java `TripMonogatariCore` (`BossScalingCalculator`):
-- **Máu Boss:** `HP_final = HP_base × (1 + k_hp × (min(N, 10) - 1))` *(giữ nguyên % máu hiện tại khi có thêm người vào đánh giữa trận, Boss không bao giờ tự hồi máu bất công)*.
-  - `MINI_BOSS`: `k_hp = +30%` / người · `k_dmg = +6%` / người
-  - `RAID_BOSS` & `DUNGEON_BOSS`: `k_hp = +45%` / người · `k_dmg = +8%` / người
-  - `WORLD_BOSS`: `k_hp = +60%` / người · `k_dmg = +8%` / người
+### C. Cơ Chế Party Scaling V1 Theo Số Người (1 → 10 Người Trong Bán Kính `48 block`)
+Được tính tự động bởi plugin Java `TripMonogatariCore` (`BossScalingCalculator` & `BossContributionTracker`):
+- **Máu Boss đường cong giảm dần (Rework V1):** `HP_final = HP_base × (1 + a × (min(N, 10) - 1)^b)` *(dùng high-water mark số người và giữ nguyên % máu hiện tại để Boss không tự hồi hay tụt HP bất công giữa trận)*.
+  - `MINI_BOSS`: `a = 0.35`, `b = 0.70` · `k_dmg = +6%` / người
+  - `DUNGEON_BOSS`: `a = 0.50`, `b = 0.72` · `k_dmg = +8%` / người
+  - `RAID_BOSS`: `a = 0.55`, `b = 0.72` · `k_dmg = +8%` / người
+  - `WORLD_BOSS`: `a = 0.65`, `b = 0.75` · `k_dmg = +8%` / người
 - **Trần Sát Thương:** Chỉ cộng tối đa `6` người thêm (**tối đa `+48%` DMG** cho Boss lớn, `+36%` cho Mini-Boss) để tránh tình trạng 1-shot.
-- **Chia Thưởng & BXH DPS:** Người chơi gây từ **`>= 10%` tổng sát thương** được ghi danh lên bảng xếp hạng công bố toàn khu vực và đủ điều kiện nhận thưởng.
+- **Đóng Góp Đa Vai Trò & BXH Tổ Đội:** Tính tổng điểm từ **Sát thương thực + Hồi máu thực (`0.65×`, chống overheal & tự gây sát thương trong `4s`) + Chống chịu/Đỡ đòn (`0.55×`, có trần)** — người chơi đạt `>= 10%` tổng điểm (và `>= 25đ`) được vinh danh & nhận thưởng tổ đội.
 
 | Hạng Boss (Ví dụ HP gốc) | 1 Người | 2 Người | 4 Người | 6 Người | 10 Người (Tối đa) |
 |---|---|---|---|---|---|
-| **Mini-Boss** *(VD: Magnetron `460 HP`)* | `460 HP` (`1.00×` DMG) | `598 HP` (`1.06×`) | `874 HP` (`1.18×`) | `1.150 HP` (`1.30×`) | `1.702 HP` (`1.36×` Trần) |
-| **Raid / Dungeon** *(VD: Shogun `1.150 HP`)* | `1.150 HP` (`1.00×` DMG) | `1.668 HP` (`1.08×`) | `2.703 HP` (`1.24×`) | `3.738 HP` (`1.40×`) | `5.808 HP` (`1.48×` Trần) |
-| **World Boss** *(VD: Void Worm `2.600 HP`)* | `2.600 HP` (`1.00×` DMG) | `4.160 HP` (`1.08×`) | `7.280 HP` (`1.24×`) | `10.400 HP` (`1.40×`) | `16.640 HP` (`1.48×` Trần) |
-| **Apex World Boss** *(Luxtructosaurus `3.200 HP`)* | `3.200 HP` (`1.00×` DMG) | `5.120 HP` (`1.08×`) | `8.960 HP` (`1.24×`) | `12.800 HP` (`1.40×`) | `20.480 HP` (`1.48×` Trần) |
+| **Mini-Boss** *(VD: Magnetron `460 HP`)* | `460 HP` (`1.00×` DMG) | `621 HP` (`1.06×`) | `807 HP` (`1.18×`) | `957 HP` (`1.30×`) | `1.209 HP` (`1.36×` Trần) |
+| **Raid Boss** *(VD: Shogun `1.150 HP`)* | `1.150 HP` (`1.00×` DMG) | `1.783 HP` (`1.08×`) | `2.545 HP` (`1.24×`) | `3.166 HP` (`1.40×`) | `4.228 HP` (`1.48×` Trần) |
+| **World Boss** *(VD: Void Worm `2.600 HP`)* | `2.600 HP` (`1.00×` DMG) | `4.290 HP` (`1.08×`) | `6.453 HP` (`1.24×`) | `8.248 HP` (`1.40×`) | `11.381 HP` (`1.48×` Trần) |
+| **Apex World Boss** *(Luxtructosaurus `3.200 HP`)* | `3.200 HP` (`1.00×` DMG) | `5.280 HP` (`1.08×`) | `7.942 HP` (`1.24×`) | `10.151 HP` (`1.40×`) | `14.007 HP` (`1.48×` Trần) |
 
 ---
 

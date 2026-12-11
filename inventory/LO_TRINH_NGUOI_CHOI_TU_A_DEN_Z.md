@@ -197,12 +197,10 @@ Dưới đây là **lộ trình 12 Mắt tối ưu nhất cho người chơi bì
 
 ### 1. Cơ chế Tổ Đội (Party Scaling) & Chia Thưởng Công Bằng
 Khi bạn cùng bạn bè săn Boss trong bán kính **`48 block`**, hệ thống Java plugin `TripMonogatariCore` tự động cân bằng theo số người (`1 → 10 người`):
-- **Máu Boss tăng theo số người:**
-  - Mini-Boss: `+30%` HP mỗi người thêm.
-  - Raid / Dungeon Boss: `+45%` HP mỗi người thêm.
-  - World Boss: **`+60%` HP mỗi người thêm**.
-- **Sát thương Boss tăng nhẹ có trần:** `+8%` mỗi người thêm (tối đa `+48%` từ người thứ 7 trở đi — không bao giờ 1-shot bất công).
-- **Chia thưởng công bằng:** Bất kỳ ai gây từ **`>= 10%` tổng sát thương** đều được vinh danh trên **Bảng Xếp Hạng DPS** toàn khu vực và nhận quyền nhận phần thưởng!
+- **Máu Boss scale theo đường cong giảm dần V1 (`HP = Base × (1 + a×(N-1)^b)`):**
+  - Mini-Boss: `a=0.35, b=0.70` · Dungeon Boss: `a=0.50, b=0.72` · Raid Boss: `a=0.55, b=0.72` · World Boss: **`a=0.65, b=0.75`** *(giữ nguyên đỉnh tham chiến & % máu hiện tại)*.
+- **Sát thương Boss tăng nhẹ có trần:** `+8%` mỗi người thêm (`+6%` với Mini-Boss, tối đa `+48%` từ người thứ 7 trở đi — không bao giờ 1-shot bất công).
+- **Chia thưởng đa vai trò công bằng:** Tính tổng điểm từ **Sát thương + Hồi máu thực (chống overheal) + Chống chịu/Đỡ đòn** — bất kỳ ai đạt từ **`>= 10%` tổng điểm** đều được vinh danh trên **Bảng Đóng Góp Tổ Đội** và nhận thưởng cá nhân!
 
 ### 2. Thứ tự chinh phục 5 Trùm Cuối Tier 4–5
 

@@ -2,7 +2,7 @@
 
 > **Phiên bản tài liệu:** `v1.0-draft`  
 > **Nền tảng mục tiêu:** Paper **26.3** (Java 25 LTS) · **100% Vanilla Client 26.3** · Server RPG Sinh tồn riêng (phi thương mại)  
-> **Tài liệu liên quan:** [HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md) · [DANH_SACH_BOSS_VA_TIM_MODEL.md](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/inventory/DANH_SACH_BOSS_VA_TIM_MODEL.md) · [minecraft-rpg-3d-modeling SKILL](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/.agents/skills/minecraft-rpg-3d-modeling/SKILL.md)
+> **Tài liệu liên quan:** [HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md](HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md) · [DANH_SACH_BOSS_VA_TIM_MODEL.md](../inventory/DANH_SACH_BOSS_VA_TIM_MODEL.md) · [minecraft-rpg-3d-modeling SKILL](../.agents/skills/minecraft-rpg-3d-modeling/SKILL.md)
 
 ---
 

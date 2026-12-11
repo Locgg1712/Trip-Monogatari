@@ -1,7 +1,7 @@
 # DANH MỤC CÔNG CỤ & HẠ TẦNG — TRIP MONOGATARI
 
 > Tài liệu tổng kê toàn bộ **công cụ phát triển, thư viện, MCP AI và plugin server dùng chung** đang sẵn có cho dự án mới **Trip Monogatari** (không kế thừa nội dung/cốt truyện của dự án cũ).
-> Xem quy trình chuyển mod & quy tắc **Cổng duyệt Model Boss** tại [`HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md`](HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md).
+> Xem quy trình chuyển mod & quy tắc **Cổng duyệt Model Boss** tại [`specs/HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md`](specs/HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md).
 
 ---
 
@@ -36,7 +36,7 @@
 ### 3.1. Công cụ phân tích Mod (`tools/`)
 | File | Dung lượng | Công dụng |
 |---|---|---|
-| [`tools/vineflower-1.12.0.jar`](tools/vineflower-1.12.0.jar) | ~1.6 MB | Trình dịch ngược Java (decompiler) để đọc file `.class` trong `.jar` mod gốc khi kiểm kê chỉ số, công thức, AI boss và cơ chế Java |
+| `tools/vineflower-1.12.0.jar` *(gitignored `tools/*.jar`)* | ~1.6 MB | Trình dịch ngược Java (decompiler) dùng cục bộ để đọc file `.class` trong `.jar` mod gốc khi kiểm kê chỉ số, công thức, AI boss và cơ chế Java |
 
 ### 3.2. Bộ Plugin Server Paper (`server-plugins/`)
 | File | Phiên bản | Công dụng trong dự án mới | Lưu ý |
@@ -52,7 +52,7 @@
 | [`server-plugins/GravesX-2026.4.9.3.jar`](server-plugins/GravesX-2026.4.9.3.jar) | `2026.4.9.3` | Bia Mộ 3D giữ 100% đồ & 75% EXP trong 120 phút kèm Hologram, bảo vệ chủ mộ & La bàn chỉ đường (`/graves`) | |
 | [`server-plugins/SkinsRestorer.jar`](server-plugins/SkinsRestorer.jar) | Sẵn có | Hiển thị skin đầy đủ cho người chơi trên server `online-mode=false` | |
 
-> **Lưu ý tương thích phiên bản:** Các `.jar` plugin trên được kiểm chứng trên **Paper 26.3**. Khi bạn chốt phiên bản Minecraft/Paper mục tiêu cho **Trip Monogatari**, cần kiểm tra lại xem giữ nguyên bản này hay tải bản khớp đúng phiên bản Paper đó.
+> **Lưu ý tương thích phiên bản:** Nền tảng đích đã chốt là **Paper 26.3 (Java 25 LTS)**. Bộ `.jar` plugin trong `server-plugins/` đã được chọn lọc đồng bộ cho Paper 26.3.
 
 ---
 
@@ -89,7 +89,7 @@
 
 ## 6. Những thứ nên bổ sung khi bắt đầu dựng server & test Boss
 
-- [ ] **Server core Paper** đúng phiên bản Minecraft mục tiêu của dự án.
+- [x] **Server core đích:** Đã chốt **Paper 26.3 (Java 25 LTS)** (`100% Vanilla Client 26.3`).
 - [ ] **Plugin `Animated Java` trong Blockbench** *(cài trong app Blockbench → File → Plugins)* — dùng cho bước **Cổng duyệt Model Boss** trên Datapack.
 - [x] **Engine Model 3D Boss nhánh Plugin (`BetterModel 3.8.0` MIT):** Đã tải về `server-plugins/bettermodel-3.8.0-paper.jar` và chuẩn hóa 22 `.bbmodel` vào `plugin-config/BetterModel/models/`.
 - [ ] **Vận hành & bảo mật server:** `spark` (đo TPS/CPU), `LuckPerms` (phân quyền), và plugin đăng nhập (`AuthMe` hoặc tương đương) nếu bật `online-mode=false`.

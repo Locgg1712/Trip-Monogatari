@@ -18,15 +18,15 @@
 - Thứ tự ưu tiên đã được đảm bảo tự động nhờ tiền tố tên file:
   1. 25 Datapack Modrinth 26.3 (`Terralith`, `Incendium`, `Nullscape`, `Stellarity`, `Dungeons & Taverns` + 9 Overhauls gồm cả `Stronghold`, `Towns & Towers`, `Tidal Towns`, `Hopo` x3, `Structory` + `Towers`, `Explorify`, `Katters Structures`, `Crop & Kettle`, `Timber`)
   2. `zzz_trip_stellarity_nullscape_compat_26_3.zip` *(cầu nối gộp 28 biome The End + material rules + recipes)*
-  3. `zzzz_trip_monogatari_26_3.zip` *(lõi Trip Monogatari: 16 Mắt Ender 3D × Stellarity, 24 Phần Thưởng Boss V2, 16 Cổ Vật, 40 món SOL: Carrot, 28 Loài Cá 3 Chiều & VFX Câu Dung Nham, 4 Tab Thành Tựu 92 mốc / 10 Chương)*
+  3. `zzzz_trip_monogatari_26_3.zip` *(lõi Trip Monogatari: 16 Mắt Ender 3D × Stellarity, 24 Phần Thưởng Boss V2, 16 Cổ Vật, 40 món SOL sưu tầm EXP, 28 Loài Cá 3 Chiều & VFX Câu Dung Nham, 4 Tab Thành Tựu 92 mốc / 10 Chương — kết hợp TripMonogatariCore cho 8 Tộc × 9 Nguyên Tố V0.2 & 6 Ô Curios mở trần HP/DMG)*
 
 ### Bước C — Cài Unified Resource Pack 26.3 (`server.properties` hoặc Oraxen)
 Đã đóng gói sẵn **2 phiên bản RP thống nhất** (gộp `Crop & Kettle RP` + `Stellarity RP` + `Trip Monogatari RP`, không xung đột `font/default.json`):
 
 | Phiên bản | File | Số file / Dung lượng | SHA-1 (dán vào `server.properties`) |
 |---|---|---|---|
-| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4354` files · `19.29 MB` | `44be9e21d76de64316cc311639a9546fb8a4f883` |
-| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4350` files · `19.28 MB` | `7a77073cbea140f5797cfa2f1b7a961551a677d7` |
+| **Bản Đầy Đủ (Native 26.3)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4354` files · `19.29 MB` | `e38545bd7620b681692497024835d3331ab7bb83` |
+| **Bản 0-Shader (Vulkan / Oraxen Safe)** | `dist/resourcepacks/trip_monogatari_unified_rp_26_3_noshaders.zip` | `4350` files · `19.28 MB` | `b90c5f6307e0fff2e27a8a8b31dab0f8c57115cf` |
 
 > **Gợi ý:** Nếu gộp qua Oraxen (`pack.import.exclude: ['**/shaders/**']`) hoặc gặp cảnh báo shader trên client, dùng ngay bản **`_noshaders.zip`** để đảm bảo client 26.3 tải pack sạch 100%!
 

@@ -14,7 +14,7 @@ Tất cả 20 Boss đều dùng texture **256×256**, animation mượt (`idle /
 - **6 Bàn Tế Triệu Hồi Cố Định & Bàn Tế Rèn Thần Binh 3D:** xem mô tả & render trong [wiki/assets/media/](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/wiki/assets/media/) và phần Bàn Tế trên Wiki.
 
 ## 3. Resource Pack Lõi (`resourcepack/trip_monogatari/`) & Render Riêng Từng Món
-- **Tổng kiểm kê hiện tại:** `477` file JSON (**`210` item definitions**, **`265` models**), **`393` file PNG**, `0` legacy OpenGL shader.
+- **Tổng kiểm kê hiện tại:** `503` file JSON (**`223` item definitions**, **`278` models**), **`406` file PNG**, `0` legacy OpenGL shader.
 - **24 Phần Thưởng Boss V2 + 16 Cổ Vật (6 Mũ 3D + 10 Phụ Kiện Curios):** Mỗi món có ảnh render/icon riêng trên Wiki (`wiki/assets/weapons/`, `wiki/assets/artifacts/`), dựa trên nền vũ khí 3D của **Blades of Majestica** (*Eftann*, Modrinth) + trích xuất chuẩn hóa.
 - **16 Mắt Ender 3D (48 Model: 2D GUI + Khối Cầu Bay + Khối Đá Lắp Khung):** icon riêng tại `wiki/assets/icons/eyes/` & bảng gộp [preview_12_ender_eyes.png](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/models/previews/preview_12_ender_eyes.png).
 - **16 Loài Cá Đặc Sản + 4 Cần Câu Nâng Cấp:** icon riêng tại `wiki/assets/icons/fish/`, `wiki/assets/icons/rods/` & [preview_step6_fishing.png](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/models/previews/preview_step6_fishing.png).

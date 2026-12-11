@@ -1,8 +1,8 @@
 # ⚔️ BÁCH KHOA 24 PHẦN THƯỞNG BOSS V2 (CÂN BẰNG CÙNG STELLARITY 6.0.1) & 16 CỔ VẬT (`Paper 26.3`)
 
-> **Bản V2 — Rework theo hệ sinh thái toàn Server (`TRIP_MONOGATARI_REWORK_VU_KHI_VA_CAN_BANG_V2_STELLARITY.md`):**  
+> **Bản V2 — Rework theo hệ sinh thái toàn Server (`specs/TRIP_MONOGATARI_REWORK_VU_KHI_VA_CAN_BANG_V2_STELLARITY.md`):**  
 > 24 phần thưởng Boss không còn là 24 cây kiếm/búa trùng vai trò hay làm lỗi thời trang bị **Stellarity 6.0.1** & **Incendium 5.5.4**. Chúng được chia thành **4 vai trò sidegrade chuyên biệt** (**12 Vũ Khí & Khiên · 4 Pháp Khí Chuột Phải · 6 Di Vật Curios · 1 Găng Hấp Huyết · 1 Cung Hỗ Trợ**), vận hành 100% Zero-Tick trên Vanilla Client 26.3.  
-> Tài liệu liên quan: [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 20 Boss 3D & Kỹ năng](HE_THONG_20_BOSS_STEP4.md) · [Báo cáo thiết kế V2](../TRIP_MONOGATARI_REWORK_VU_KHI_VA_CAN_BANG_V2_STELLARITY.md)
+> Tài liệu liên quan: [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 20 Boss 3D & Kỹ năng](HE_THONG_20_BOSS_STEP4.md) · [Báo cáo thiết kế V2](../specs/TRIP_MONOGATARI_REWORK_VU_KHI_VA_CAN_BANG_V2_STELLARITY.md)
 
 ---
 

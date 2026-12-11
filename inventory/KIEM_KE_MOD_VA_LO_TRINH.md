@@ -2,7 +2,7 @@
 
 > **Nguồn kiểm kê:** `mod-source/` (`Trip Monogatari - Primeval` gốc 1.20.1 Forge: **166 mod nội dung chính** + **41 mod tùy chọn** + **98 mod client/thư viện** + **32 chương FTB Quests** + **12 datapack & 12 resourcepack tích hợp**).
 > **Đích triển khai:** **Paper 26.3 (Java 25 LTS)** cho người chơi vào bằng **client vanilla sạch (không cần cài mod)**.
-> **Tài liệu liên quan:** [`HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md`](../HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md) · [`CONG_CU_VA_HA_TANG.md`](../CONG_CU_VA_HA_TANG.md)
+> **Tài liệu liên quan:** [`HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md`](../specs/HUONG_DAN_CHUYEN_MOD_TONG_QUAT.md) · [`CONG_CU_VA_HA_TANG.md`](../CONG_CU_VA_HA_TANG.md)
 
 ---
 
