@@ -7,6 +7,7 @@ TRIP_BOSS_REDSTONE_GOLEM:
   Damage: 14
   Armor: 10
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.25
     KnockbackResistance: 0.9
     FollowRange: 48
@@ -15,6 +16,9 @@ TRIP_BOSS_REDSTONE_GOLEM:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&c&lRedstone Golem &8[Raid Boss]'
@@ -41,7 +45,9 @@ TRIP_BOSS_REDSTONE_GOLEM:
     - skill{s=RedstoneMineField} @Target ~onTimer:260
     - skill{s=TripPhase2Shift_redstone_golem} @Self ~onDamaged <65% 1
     - skill{s=TripPhase3Enrage_redstone_golem} @Self ~onDamaged <35% 1
+    - skill{s=RedstoneSpawnPylons} @Self ~onDamaged <50% 1
     - skill{s=RedstoneOverload} @Target ~onTimer:520 <45%
+    - remove @MIR{r=40;t=TRIP_ADD_REDSTONE_PYLON} ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
 TRIP_BOSS_MEGA_KNIGHT:
@@ -51,6 +57,7 @@ TRIP_BOSS_MEGA_KNIGHT:
   Damage: 13
   Armor: 12
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.28
     KnockbackResistance: 0.85
     FollowRange: 48
@@ -59,6 +66,9 @@ TRIP_BOSS_MEGA_KNIGHT:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&6&lMega Knight &8[Raid Boss]'
@@ -91,6 +101,7 @@ TRIP_BOSS_SHOGUN:
   Damage: 16
   Armor: 12
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.35
     KnockbackResistance: 0.8
     FollowRange: 48
@@ -99,6 +110,9 @@ TRIP_BOSS_SHOGUN:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&e&lShogun — Thánh Kiếm &8[Raid Boss]'
@@ -141,6 +155,9 @@ TRIP_BOSS_ROYAL_GUARD:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&e&lRoyal Guard &8[Elite Mini-Boss]'
@@ -161,6 +178,7 @@ TRIP_BOSS_ROYAL_GUARD:
     - state{mid=trip_royal_guard;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=GuardSpearThrust} @Target ~onTimer:130
     - skill{s=GuardPhalanxWall} @Target ~onTimer:220
+    - skill{s=GuardShieldSpin360} @Self ~onTimer:240
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
 TRIP_BOSS_THE_IMMORTAL:
@@ -170,6 +188,7 @@ TRIP_BOSS_THE_IMMORTAL:
   Damage: 12
   Armor: 8
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.3
     KnockbackResistance: 0.75
     FollowRange: 48
@@ -178,6 +197,9 @@ TRIP_BOSS_THE_IMMORTAL:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&2&lThe Immortal &8[Dungeon Boss]'
@@ -199,7 +221,57 @@ TRIP_BOSS_THE_IMMORTAL:
     - skill{s=ImmortalBurrowAmbush} @Target ~onTimer:170
     - skill{s=ImmortalSoulBite} @Target ~onTimer:230
     - skill{s=TripPhase2Shift_the_immortal} @Self ~onDamaged <65% 1
+    - skill{s=ImmortalSummonLanterns} @Self ~onDamaged <65% 1
     - skill{s=TripPhase3Enrage_the_immortal} @Self ~onDamaged <35% 1
     - skill{s=ImmortalUndyingSurge} @Target ~onTimer:460 <45%
+    - remove @MIR{r=48;t=TRIP_ADD_SOUL_LANTERN} ~onDeath
     - state{mid=trip_the_immortal;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_ADD_REDSTONE_PYLON:
+  Type: SHULKER
+  Display: '&c&lLõi Pylon Redstone &8[Trụ Năng Lượng]'
+  Health: 45
+  Damage: 4
+  Armor: 4
+  Faction: BossMinion
+  Options:
+    MovementSpeed: 0.0
+    KnockbackResistance: 1.0
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Despawn: false
+    Silent: true
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - FIRE 0
+    - LAVA 0
+  Skills:
+    - command{c="tag <caster.uuid> add trip_redstone_pylon"} @Self ~onSpawn
+    - effect:particlesphere{p=dust;color=#FF2222;size=1.4;r=1.3;a=14;y=0.7} @Self ~onTimer:10
+    - remove @Self ~onTimer:900
+
+TRIP_ADD_SOUL_LANTERN:
+  Type: SHULKER
+  Display: '&2&lĐèn Linh Hồn &8[Phylactery]'
+  Health: 80
+  Damage: 2
+  Armor: 2
+  Faction: BossMinion
+  Options:
+    MovementSpeed: 0.0
+    KnockbackResistance: 1.0
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Despawn: false
+    Silent: true
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - FIRE 0
+    - LAVA 0
+  Skills:
+    - command{c="tag <caster.uuid> add trip_soul_lantern"} @Self ~onSpawn
+    - effect:particlesphere{p=soul_fire_flame;r=1.2;a=14;y=0.8} @Self ~onTimer:15
+    - remove @Self ~onTimer:1200

@@ -1,5 +1,6 @@
 package com.tripmonogatari.core.character;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -10,13 +11,14 @@ public final class PlayerProfile {
     private final UUID uuid;
     private volatile RaceType race;
     private volatile ElementType element;
+    private volatile List<ElementType> elementCandidates;
     private volatile long raceSelectedAt;
     private volatile long elementAwakenedAt;
     private volatile long elementCooldownUntil;
     private volatile int profileVersion;
 
     public PlayerProfile(UUID uuid) {
-        this(uuid, null, null, 0L, 0L, 0L, 1);
+        this(uuid, null, null, List.of(), 0L, 0L, 0L, 1);
     }
 
     public PlayerProfile(
@@ -28,9 +30,23 @@ public final class PlayerProfile {
         long elementCooldownUntil,
         int profileVersion
     ) {
+        this(uuid, race, element, List.of(), raceSelectedAt, elementAwakenedAt, elementCooldownUntil, profileVersion);
+    }
+
+    public PlayerProfile(
+        UUID uuid,
+        RaceType race,
+        ElementType element,
+        List<ElementType> elementCandidates,
+        long raceSelectedAt,
+        long elementAwakenedAt,
+        long elementCooldownUntil,
+        int profileVersion
+    ) {
         this.uuid = uuid;
         this.race = race;
         this.element = element;
+        this.elementCandidates = elementCandidates != null ? List.copyOf(elementCandidates) : List.of();
         this.raceSelectedAt = raceSelectedAt;
         this.elementAwakenedAt = elementAwakenedAt;
         this.elementCooldownUntil = elementCooldownUntil;
@@ -57,6 +73,17 @@ public final class PlayerProfile {
     public void setElement(ElementType element, long awakenedAtMs) {
         this.element = element;
         this.elementAwakenedAt = awakenedAtMs;
+        if (element != null) {
+            this.elementCandidates = List.of();
+        }
+    }
+
+    public List<ElementType> getElementCandidates() {
+        return elementCandidates;
+    }
+
+    public void setElementCandidates(List<ElementType> candidates) {
+        this.elementCandidates = candidates != null ? List.copyOf(candidates) : List.of();
     }
 
     public long getRaceSelectedAt() {

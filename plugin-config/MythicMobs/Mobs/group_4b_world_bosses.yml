@@ -7,6 +7,7 @@ TRIP_BOSS_VOID_WORM:
   Damage: 20
   Armor: 14
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.36
     KnockbackResistance: 1.0
     FollowRange: 48
@@ -15,6 +16,9 @@ TRIP_BOSS_VOID_WORM:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&5&lVoid Worm — Cự Xà Hư Vô &8[World Boss]'
@@ -53,6 +57,7 @@ TRIP_BOSS_WARPED_MOSCO:
   Damage: 16
   Armor: 11
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.34
     KnockbackResistance: 0.9
     FollowRange: 48
@@ -61,6 +66,9 @@ TRIP_BOSS_WARPED_MOSCO:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&3&lWarped Mosco — Quái Muỗi Hư Biến &8[World Boss]'
@@ -87,8 +95,10 @@ TRIP_BOSS_WARPED_MOSCO:
     - skill{s=MoscoPounceSlam} @Target ~onTimer:150
     - skill{s=MoscoHemolymphSpray} @Target ~onTimer:220
     - skill{s=TripPhase2Shift_warped_mosco} @Self ~onDamaged <65% 1
+    - skill{s=MoscoSummonBloodSacs} @Self ~onDamaged <50% 1
     - skill{s=TripPhase3Enrage_warped_mosco} @Self ~onDamaged <35% 1
     - skill{s=MoscoBloodFrenzy} @Target ~onTimer:460 <45%
+    - remove @MIR{r=48;t=TRIP_ADD_BLOOD_SAC} ~onDeath
     - state{mid=trip_warped_mosco;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
@@ -99,6 +109,7 @@ TRIP_BOSS_THE_FORSAKEN:
   Damage: 19
   Armor: 14
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.36
     KnockbackResistance: 0.95
     FollowRange: 48
@@ -107,6 +118,9 @@ TRIP_BOSS_THE_FORSAKEN:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&8&lThe Forsaken — Quỷ Mù Bóng Tối &8[Dungeon Boss]'
@@ -145,6 +159,7 @@ TRIP_BOSS_TREMORZILLA:
   Damage: 22
   Armor: 16
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.28
     KnockbackResistance: 1.0
     FollowRange: 48
@@ -153,6 +168,9 @@ TRIP_BOSS_TREMORZILLA:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&a&lTremorzilla — Kaiju Hạt Nhân &8[World Boss]'
@@ -191,6 +209,7 @@ TRIP_BOSS_HULLBREAKER:
   Damage: 18
   Armor: 14
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.34
     KnockbackResistance: 0.95
     FollowRange: 48
@@ -199,6 +218,9 @@ TRIP_BOSS_HULLBREAKER:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&b&lHullbreaker — Thủy Quái Vực Sâu &8[World Boss]'
@@ -233,6 +255,7 @@ TRIP_BOSS_LUXTRUCTOSAURUS:
   Damage: 24
   Armor: 18
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.3
     KnockbackResistance: 1.0
     FollowRange: 48
@@ -241,6 +264,9 @@ TRIP_BOSS_LUXTRUCTOSAURUS:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&6&lLuxtructosaurus — Bạo Chúa Dung Nham &8[World Boss]'
@@ -269,5 +295,55 @@ TRIP_BOSS_LUXTRUCTOSAURUS:
     - skill{s=TripPhase2Shift_luxtructosaurus} @Self ~onDamaged <65% 1
     - skill{s=TripPhase3Enrage_luxtructosaurus} @Self ~onDamaged <35% 1
     - skill{s=LuxExtinctionCataclysm} @Target ~onTimer:540 <45%
+    - remove @MIR{r=48;t=TRIP_ADD_LUX_METEOR} ~onDeath
     - state{mid=trip_luxtructosaurus;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_ADD_BLOOD_SAC:
+  Type: SLIME
+  Display: '&c&lTúi Huyết Tương &8[Hấp Huyết]'
+  Health: 35
+  Damage: 2
+  Armor: 2
+  Faction: BossMinion
+  Options:
+    Size: 2
+    MovementSpeed: 0.0
+    KnockbackResistance: 1.0
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Despawn: false
+    Silent: true
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+  Skills:
+    - command{c="tag <caster.uuid> add trip_blood_sac"} @Self ~onSpawn
+    - effect:particlesphere{p=crimson_spore;r=1.1;a=12;y=0.7} @Self ~onTimer:15
+    - remove @Self ~onTimer:500
+
+TRIP_ADD_LUX_METEOR:
+  Type: MAGMA_CUBE
+  Display: '&6&lThiên Thạch Dung Nham &8[Phá trong 6s!]'
+  Health: 60
+  Damage: 2
+  Armor: 4
+  Faction: BossMinion
+  Options:
+    Size: 2
+    MovementSpeed: 0.0
+    KnockbackResistance: 1.0
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Despawn: false
+    Silent: true
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - FIRE 0
+    - LAVA 0
+  Skills:
+    - command{c="tag <caster.uuid> add trip_lux_meteor"} @Self ~onSpawn
+    - effect:particlesphere{p=flame;r=1.3;a=16;y=0.8} @Self ~onTimer:10
+    - skill{s=LuxMeteorExplode} @Self ~onTimer:115
+    - remove @Self ~onTimer:125

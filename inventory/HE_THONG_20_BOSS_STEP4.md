@@ -1,7 +1,7 @@
 # 🐉 BÁCH KHOA 20 BOSS 3D — SỨC MẠNH, KỸ NĂNG, 3 PHASE & RƠI ĐỒ (`Paper 26.3`)
 
-> **Kiến trúc kỹ thuật:** **22 model `.bbmodel` 256×256 chuẩn QA 93–98/100** trong `plugin-config/BetterModel/models/trip_*.bbmodel` (19 Boss + **3 chị em Phù Thủy riêng biệt** `Kaidaia`, `Malificaia`, `Sylvanaia`) + **22 cấu hình Mob** + **129 Skills MythicMobs 5.14** thiết kế nhận diện hạt Telegraph VFX riêng theo từng model mới & hệ thống 3 Phase + **14 Thủ Hộ Công Trình (Zero-Tick)** + **6 Bàn Tế Triệu Hồi Cố Định (không chế tạo được · 0 dòng lệnh!)** + **Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37** (`trip_monogatari:tremorzilla_arena`, Jigsaw 2 mảnh West+East; nguồn schematic: [Arena - Roman style](https://www.planetminecraft.com/project/arena-roman-style-survival-friendly/)) + **12 trang `Biên Niên Sử 20 Boss`**.  
-> Tài liệu liên quan: [Chi tiết 129 Skills & Telegraph VFX](../specs/TRIP_MONOGATARI_CHI_TIET_CHIEU_THUC_BOSS.md) · [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 24 Phần Thưởng Boss V2 & 16 Cổ Vật](VU_KHI_VA_CO_VAT_STEP5.md)
+> **Kiến trúc kỹ thuật:** **22 model `.bbmodel` 256×256 chuẩn QA 93–98/100** trong `plugin-config/BetterModel/models/trip_*.bbmodel` (19 Boss + **3 chị em Phù Thủy riêng biệt** `Kaidaia`, `Malificaia`, `Sylvanaia`) + **32 cấu hình Mob MythicMobs** (`22` Boss + `9` Add `TRIP_ADD_*` + `1` Dummy `TRIP_DUMMY`) + **147 Skills MythicMobs 5.14** trọn bộ **Combat Redesign V3 (20/20 Boss)** + **14 Thủ Hộ Công Trình (Zero-Tick)** + **6 Bàn Tế Triệu Hồi Cố Định (không chế tạo được · 0 dòng lệnh!)** + **Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37** (`trip_monogatari:tremorzilla_arena`, Jigsaw 2 mảnh West+East; nguồn schematic: [Arena - Roman style](https://www.planetminecraft.com/project/arena-roman-style-survival-friendly/)) + **12 trang `Biên Niên Sử 20 Boss`**.  
+> Tài liệu liên quan: [Combat Redesign V3 (20/20 Boss)](../specs/TRIP_MONOGATARI_BOSS_COMBAT_REDESIGN_V3.md) · [Chi tiết 129 Skills & Telegraph VFX](../specs/TRIP_MONOGATARI_CHI_TIET_CHIEU_THUC_BOSS.md) · [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 24 Phần Thưởng Boss V2 & 16 Cổ Vật](VU_KHI_VA_CO_VAT_STEP5.md)
 
 ---
 
@@ -35,6 +35,14 @@ Tất cả 20 Boss 3D đều có:
 | **Raid Boss** *(VD: Shogun `1.150 HP`)* | `1.150 HP` (`1.00×` DMG) | `1.783 HP` (`1.08×`) | `2.545 HP` (`1.24×`) | `3.166 HP` (`1.40×`) | `4.228 HP` (`1.48×` Trần) |
 | **World Boss** *(VD: Void Worm `2.600 HP`)* | `2.600 HP` (`1.00×` DMG) | `4.290 HP` (`1.08×`) | `6.453 HP` (`1.24×`) | `8.248 HP` (`1.40×`) | `11.381 HP` (`1.48×` Trần) |
 | **Apex World Boss** *(Luxtructosaurus `3.200 HP`)* | `3.200 HP` (`1.00×` DMG) | `5.280 HP` (`1.08×`) | `7.942 HP` (`1.24×`) | `10.151 HP` (`1.40×`) | `14.007 HP` (`1.48×` Trần) |
+
+### D. Cơ Chế Combat Redesign V3 (Trọn Bộ `20/20` Boss — `IMPLEMENTED`)
+Tích hợp đồng bộ giữa `MythicMobs 5.14`, `BossMechanicsEngine` / `BossMechanicsListener` và `boss-mechanics.yml`:
+- **Phase Gate & Chuyển Pha (`65% / 45% / 35%`, Mini-Boss `50%`):** Chặn sát thương vượt ngưỡng tức thì, khóa miễn thương chuyển pha `2.5s` để cơ chế chữ ký kịp xuất hiện.
+- **Recovery / Parry / Interrupt Window (`/trip admin <recover|parry|interrupt>`):** Sau chiêu lớn/Ultimate hoặc phá thế đỡ (`Fair Challenger`, `Shogun`), phá Đèn Dụ (`Hullbreaker`), dụ nhảy hụt (`Mimic`) hay phá trụ/túi huyết (`Redstone Golem`, `Warped Mosco`, `Luxtructosaurus`), Boss mở cửa sổ nhận thêm `+15% → +50%` sát thương trong `1.2s–8.0s`.
+- **Donut Vùng An Toàn & Kéo Bounded:** Các Ultimate diện rộng (`Tremorzilla`, Tam Tỷ Phù Thủy, `Redstone Golem`, `The Immortal`, `Blazing Devil`, `Blighted Marrow`, `The Forsaken`, `Hullbreaker`, `Void Worm`, `Luxtructosaurus`) đều có vòng/khe an toàn rõ ràng và giới hạn lực hút `v <= 3.5`.
+- **World Boss Solo Factor (`N = 1`):** Giảm còn **`×0.75 HP` & `×0.85 DMG`** cho người chơi solo World Boss T3–T5, giữ nguyên 100% phần thưởng.
+- **Boss Fatigue 24h & Rank Bàn Tế I–III:** Đánh lặp quá 2 lần/24h giảm EXP (`50%`) và quá 4 lần giảm Trophy (`50%`); dùng Trophy dư tại `/trip rank` nâng vũ khí/pháp khí/di vật Boss tối đa Rank III (`+4% DMG`/cấp).
 
 ---
 

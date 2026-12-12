@@ -33,3 +33,9 @@ Thumbs.db
 
 # Raw Blockbench working folder (production rigs live in models/bosses/ & plugin-config/BetterModel/models/)
 out/
+
+# Local reference server resourcepack (~25k third-party/ItemsAdder files — NEVER push!)
+server-resourcepack tham khao/
+
+# Raw Chinese MythicMobs wiki clone (translated into docs/mythic-vi/ — NEVER push!)
+mythic-chinese/

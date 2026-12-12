@@ -22,22 +22,31 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Character Profile & 8-Race Selection GUI (/trip character | /trip race | /trip element).
- * Displays Race identity/restrictions, awakened Element skill, cooldown and activation guide.
- * Strictly obeys V0.2 rules: NO self-reroll / rebirth items or 72h reset buttons.
+ * Character Profile, 8-Race Selection & V3 3-Candidate Element Awakening GUI.
+ * Strictly obeys V0.2 + V3 rules: 3 persisted random candidates -> pick 1 -> locked permanently
+ * (NO self-reroll / rebirth items).
  */
 public final class CharacterGui implements Listener {
 
     private static final int[] RACE_SLOTS = {10, 11, 12, 13, 19, 20, 21, 22};
+    private static final int[] CHOICE_SLOTS = {11, 13, 15};
+
+    private enum GuiMode {
+        RACE_SELECT,
+        PROFILE,
+        ELEMENT_PICK
+    }
 
     private static final class CharHolder implements InventoryHolder {
         private final UUID owner;
-        private final boolean raceSelectMode;
+        private final GuiMode mode;
+        private final List<ElementType> candidates;
         private Inventory inventory;
 
-        private CharHolder(UUID owner, boolean raceSelectMode) {
+        private CharHolder(UUID owner, GuiMode mode, List<ElementType> candidates) {
             this.owner = owner;
-            this.raceSelectMode = raceSelectMode;
+            this.mode = mode;
+            this.candidates = candidates != null ? candidates : List.of();
         }
 
         @Override
@@ -76,7 +85,7 @@ public final class CharacterGui implements Listener {
     }
 
     public void openRaceSelect(Player player) {
-        CharHolder holder = new CharHolder(player.getUniqueId(), true);
+        CharHolder holder = new CharHolder(player.getUniqueId(), GuiMode.RACE_SELECT, List.of());
         Inventory inv = Bukkit.createInventory(
             holder,
             27,
@@ -94,7 +103,7 @@ public final class CharacterGui implements Listener {
             List.of(
                 Component.text("Chọn 1 trong 8 Chủng Tộc để định hình phong cách.", NamedTextColor.GRAY),
                 Component.text("Không có Tộc nào bắt buộc để đánh Boss hoặc cày Lifestyle.", NamedTextColor.GREEN),
-                Component.text("Sau khi chọn Tộc, bạn có thể Thức Tỉnh 1 Nguyên Tố ngẫu nhiên!", NamedTextColor.AQUA)
+                Component.text("Sau khi chọn Tộc, bạn sẽ rút 3 Nguyên Tố để chọn 1!", NamedTextColor.AQUA)
             )
         ));
 
@@ -106,8 +115,50 @@ public final class CharacterGui implements Listener {
         player.openInventory(inv);
     }
 
+    public void openElementChoice(Player player) {
+        PlayerProfile profile = storage.getOrCreateCached(player.getUniqueId());
+        if (!profile.hasRace()) {
+            openRaceSelect(player);
+            return;
+        }
+        if (profile.hasElement()) {
+            openProfile(player, profile);
+            return;
+        }
+
+        List<ElementType> candidates = awakening.rollOrGetCandidates(player);
+        CharHolder holder = new CharHolder(player.getUniqueId(), GuiMode.ELEMENT_PICK, candidates);
+        Inventory inv = Bukkit.createInventory(
+            holder,
+            27,
+            Component.text("✦ Thức Tỉnh Nguyên Tố — Chọn 1 / 3", NamedTextColor.LIGHT_PURPLE, TextDecoration.BOLD)
+        );
+        holder.inventory = inv;
+
+        ItemStack filler = filler(Material.PURPLE_STAINED_GLASS_PANE, " ");
+        for (int i = 0; i < 27; i++) {
+            inv.setItem(i, filler);
+        }
+
+        inv.setItem(4, infoBook(
+            "3 Ứng Viên Thức Tỉnh (V3)",
+            List.of(
+                Component.text("3 Nguyên Tố dưới đây đã được lưu cố định theo UUID của bạn.", NamedTextColor.GRAY),
+                Component.text("Thoát game hay mở lại vẫn giữ nguyên 3 lựa chọn này.", NamedTextColor.GRAY),
+                Component.text("Sau khi chọn 1 Nguyên Tố, kết quả sẽ khóa vĩnh viễn!", NamedTextColor.RED)
+            )
+        ));
+
+        for (int i = 0; i < candidates.size() && i < CHOICE_SLOTS.length; i++) {
+            inv.setItem(CHOICE_SLOTS[i], elementCandidateCard(candidates.get(i)));
+        }
+
+        player.playSound(player.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.9f, 1.15f);
+        player.openInventory(inv);
+    }
+
     private void openProfile(Player player, PlayerProfile profile) {
-        CharHolder holder = new CharHolder(player.getUniqueId(), false);
+        CharHolder holder = new CharHolder(player.getUniqueId(), GuiMode.PROFILE, List.of());
         Inventory inv = Bukkit.createInventory(
             holder,
             27,
@@ -122,11 +173,11 @@ public final class CharacterGui implements Listener {
 
         inv.setItem(11, raceCard(profile.getRace(), false));
         inv.setItem(13, infoBook(
-            "4 Nhánh Tự Do (Gameplay V2.1)",
+            "4 Nhánh Tự Do (Gameplay V2.1 + V3)",
             List.of(
                 Component.text("• Combat · Lifestyle · Exploration · Collection", NamedTextColor.GOLD),
                 Component.text("• Sức mạnh chính đến từ Vũ Khí, Giáp, Curios & kỹ năng.", NamedTextColor.GRAY),
-                Component.text("• 1 Nguyên Tố chỉ có duy nhất 1 Kỹ Năng (0 Ultimate / 0 Cấp).", NamedTextColor.GRAY),
+                Component.text("• Hệ số Nguyên Tố đánh Boss: ×0.50 DMG & ×0.50 CC.", NamedTextColor.GRAY),
                 Component.text("• Kích hoạt nhanh: Shift + F hoặc /trip skill", NamedTextColor.AQUA)
             )
         ));
@@ -149,7 +200,7 @@ public final class CharacterGui implements Listener {
             return;
         }
 
-        if (holder.raceSelectMode) {
+        if (holder.mode == GuiMode.RACE_SELECT) {
             RaceType chosen = null;
             RaceType[] all = RaceType.values();
             for (int i = 0; i < RACE_SLOTS.length && i < all.length; i++) {
@@ -172,21 +223,35 @@ public final class CharacterGui implements Listener {
                 Component.text("✦ [CHỌN TỘC THÀNH CÔNG] ", NamedTextColor.GOLD, TextDecoration.BOLD)
                     .append(Component.text("Bạn gia nhập ", NamedTextColor.GRAY))
                     .append(Component.text(chosen.displayName, chosen.color, TextDecoration.BOLD))
-                    .append(Component.text(" — mở lại ", NamedTextColor.GRAY))
-                    .append(Component.text("/trip character", NamedTextColor.AQUA))
-                    .append(Component.text(" để Thức Tỉnh Nguyên Tố!", NamedTextColor.GRAY))
+                    .append(Component.text(" — bấm ô Thức Tỉnh Nguyên Tố để rút 3 ứng viên!", NamedTextColor.GRAY))
             );
             openProfile(player, profile);
             return;
         }
 
-        // Profile mode: slot 15 triggers Awakening if unset, or casts Skill if ready
+        if (holder.mode == GuiMode.ELEMENT_PICK) {
+            ElementType chosen = null;
+            for (int i = 0; i < CHOICE_SLOTS.length && i < holder.candidates.size(); i++) {
+                if (CHOICE_SLOTS[i] == raw) {
+                    chosen = holder.candidates.get(i);
+                    break;
+                }
+            }
+            if (chosen == null) {
+                return;
+            }
+            player.closeInventory();
+            awakening.confirmElementChoice(player, chosen);
+            return;
+        }
+
+        // PROFILE mode: slot 15 opens 3-candidate Awakening if unset, or casts Skill if already awakened
         if (raw == 15) {
             PlayerProfile profile = storage.getOrCreateCached(player.getUniqueId());
-            player.closeInventory();
             if (!profile.hasElement()) {
-                awakening.triggerAwakening(player);
+                openElementChoice(player);
             } else {
+                player.closeInventory();
                 skills.activateSkill(player);
             }
         }
@@ -216,17 +281,32 @@ public final class CharacterGui implements Listener {
         return stack;
     }
 
+    private ItemStack elementCandidateCard(ElementType el) {
+        ItemStack stack = new ItemStack(el.icon);
+        ItemMeta meta = stack.getItemMeta();
+        meta.displayName(Component.text("Ứng Viên: " + el.displayName + " (" + el.skillName + ")", el.color, TextDecoration.BOLD));
+        meta.lore(List.of(
+            Component.text("Kỹ năng chủ động: ", NamedTextColor.GOLD).append(Component.text(el.skillName, el.color)),
+            Component.text(el.skillDescription, NamedTextColor.GRAY),
+            Component.text("Hồi chiêu gốc: ", NamedTextColor.AQUA).append(Component.text(String.format("%.0fs", el.baseCooldownMs / 1000.0), NamedTextColor.WHITE)),
+            Component.empty(),
+            Component.text("▶ Bấm để chọn vĩnh viễn (không thể reroll)", NamedTextColor.GREEN, TextDecoration.BOLD)
+        ));
+        stack.setItemMeta(meta);
+        return stack;
+    }
+
     private ItemStack elementCard(PlayerProfile profile) {
         if (!profile.hasElement()) {
             ItemStack stack = new ItemStack(Material.AMETHYST_CLUSTER);
             ItemMeta meta = stack.getItemMeta();
-            meta.displayName(Component.text("✦ Thức Tỉnh Nguyên Tố (Ngẫu Nhiên 1/9)", NamedTextColor.LIGHT_PURPLE, TextDecoration.BOLD));
+            meta.displayName(Component.text("✦ Thức Tỉnh Nguyên Tố (Chọn 1 / 3)", NamedTextColor.LIGHT_PURPLE, TextDecoration.BOLD));
             meta.lore(List.of(
-                Component.text("Đánh thức ngẫu nhiên 1 trong 9 Nguyên Tố:", NamedTextColor.GRAY),
+                Component.text("Hệ thống rút ngẫu nhiên 3 trong 9 Nguyên Tố:", NamedTextColor.GRAY),
                 Component.text("Hỏa · Thủy · Phong · Thổ · Lôi · Băng · Quang · Ảnh · Hư Không", NamedTextColor.WHITE),
-                Component.text("Mỗi Nguyên Tố sở hữu 1 Kỹ Năng chủ động riêng biệt.", NamedTextColor.GRAY),
+                Component.text("Bạn được chọn 1 Nguyên Tố hợp lối chơi nhất!", NamedTextColor.GRAY),
                 Component.empty(),
-                Component.text("▶ Bấm để Thức Tỉnh ngay!", NamedTextColor.GOLD, TextDecoration.BOLD)
+                Component.text("▶ Bấm để xem 3 ứng viên Thức Tỉnh!", NamedTextColor.GOLD, TextDecoration.BOLD)
             ));
             stack.setItemMeta(meta);
             return stack;

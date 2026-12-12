@@ -131,12 +131,26 @@ public final class RaceBalanceRules {
         double pvpCcMultiplier,
         boolean bossImmune
     ) {
+        return scaleControlDurationTicks(baseTicks, isBoss, isPvp, 0.50, pvpCcMultiplier, bossImmune);
+    }
+
+    /**
+     * Element crowd-control duration scaling with configurable Boss CC multiplier (V3 Sec 6.1: 0.50x).
+     */
+    public static int scaleControlDurationTicks(
+        int baseTicks,
+        boolean isBoss,
+        boolean isPvp,
+        double bossCcMultiplier,
+        double pvpCcMultiplier,
+        boolean bossImmune
+    ) {
         if (baseTicks <= 0 || (isBoss && bossImmune)) {
             return 0;
         }
         double mult = 1.0;
         if (isBoss) {
-            mult *= 0.25;
+            mult *= Math.max(0.0, Math.min(1.0, bossCcMultiplier));
         }
         if (isPvp) {
             mult *= Math.max(0.0, Math.min(1.0, pvpCcMultiplier));

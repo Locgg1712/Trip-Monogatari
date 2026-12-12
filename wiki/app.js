@@ -1460,9 +1460,9 @@
             <tr><th>Nền tảng</th><td>PaperMC 26.3</td></tr>
             <tr><th>Java</th><td>JDK 25 LTS</td></tr>
             <tr><th>Client</th><td>100% Vanilla 26.3</td></tr>
-            <tr><th>Unified RP</th><td><code>19.25 MB</code> (Full / NoShader)</td></tr>
-            <tr><th>Datapacks</th><td>26 gói (0 lỗi 26.3)</td></tr>
-            <tr><th>Boss 3D</th><td>22 Model (20 Boss + 3 Tỷ Phù Thủy) • 86 Skills VFX</td></tr>
+            <tr><th>Unified RP</th><td><code>19.53 MB</code> (Zero-Shader duy nhất)</td></tr>
+            <tr><th>Datapacks</th><td>27 gói (0 lỗi 26.3)</td></tr>
+            <tr><th>Boss 3D</th><td>22 Model • 32 Mobs • 147 Skills V3</td></tr>
             <tr><th>Thần Binh 3D</th><td>24 món • 24 Kỹ năng riêng</td></tr>
           </table>
         </aside>
@@ -1497,7 +1497,7 @@
             <tr><th>Đánh thường</th><td><strong>${b.dmg} DMG</strong></td></tr>
             <tr><th>Giáp / Tốc</th><td>${b.armor} Giáp · Tốc ${b.speed}</td></tr>
             <tr><th>Kháng đẩy lùi</th><td>${Math.round(b.kbRes * 100)}% ${b.fireImmune ? "· 🔥 Miễn Lửa" : ""}</td></tr>
-            <tr><th>3 Phase</th><td>${b.hasPhases ? "Có (&lt;65% Phase 2 · &lt;35% Cuồng Nộ)" : "Mini-Boss (2 kỹ năng)"}</td></tr>
+            <tr><th>3 Phase</th><td>${b.hasPhases ? "Phase Gate 65%/45%/35% (2.5s miễn thương)" : "Phase Gate 50% · Mini-Boss"}</td></tr>
             <tr><th>ID Triệu Hồi</th><td><code>${esc(b.mmId)}</code></td></tr>
           </table>
         </div>
@@ -1519,6 +1519,11 @@
       </div>
 
       ${b.summon ? `<h4 class="wiki-h2" style="margin-top:12px">🕯️ Công Thức Chế Tạo Vật Phẩm Triệu Hồi: ${esc(b.summon.name)}</h4>${renderCraftingGui(b.summon.grid, b.icon, b.summon.name, `Tìm <strong>Bàn Tế Triệu Hồi</strong> tại <strong>${esc(b.sanctuaryName || "Đền Triệu Hồi")}</strong> rồi <strong>ném (<code>Q</code>)</strong> vật phẩm này lên mặt bệ → Nghi thức 3 giây (KHÔNG cần dòng lệnh!).`)}` : ""}
+
+      ${b.v3Signature ? `<div class="callout" style="margin-bottom:14px;border-left:3px solid var(--gold-bright)">
+        <h4>🎯 Cơ Chế Chữ Ký V3 &amp; Cửa Sổ Phản Công</h4>
+        <p style="margin:6px 0 0;font-size:0.84rem;color:var(--text-main)">${esc(b.v3Signature)}</p>
+      </div>` : ""}
 
       <h4 class="wiki-h2" style="margin-top:14px">⚔️ Bộ Kỹ Năng Chiến Đấu &amp; Nhận Diện Hạt (Telegraph VFX)</h4>
       <div class="table-wrap" style="margin-bottom:14px">

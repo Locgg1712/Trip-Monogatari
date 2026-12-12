@@ -1,0 +1,3 @@
+summon minecraft:marker ~ ~0.4 ~ {Tags:["tm.marker","tm.vfx_ctrl","tm.vfx_discharge","smithed.entity"]}
+scoreboard players set @n[type=minecraft:marker,tag=tm.vfx_discharge,distance=..1] tm.vfx_ttl 28
+summon minecraft:item_display ~ ~0.35 ~ {Tags:["tm.vfx_discharge_part","smithed.entity"],item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"trip_monogatari:vfx/discharge_ring"}},item_display:"fixed",Glowing:1b,brightness:{block:15,sky:15},teleport_duration:2,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[3.8f,1.2f,3.8f]}}

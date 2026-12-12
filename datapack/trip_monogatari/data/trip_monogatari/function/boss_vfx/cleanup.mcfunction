@@ -6,4 +6,7 @@ execute if entity @s[tag=tm.vfx_meteor] run kill @e[type=minecraft:block_display
 execute if entity @s[tag=tm.vfx_mines] run kill @e[type=minecraft:block_display,tag=tm.vfx_mine_part,distance=..18]
 execute if entity @s[tag=tm.vfx_pull] run kill @e[type=minecraft:block_display,tag=tm.vfx_pull_part,distance=..22]
 execute if entity @s[tag=tm.vfx_tongue] run kill @e[type=minecraft:block_display,tag=tm.vfx_tongue_part,distance=..14]
+execute if entity @s[tag=tm.vfx_telegraph] run kill @e[type=minecraft:item_display,tag=tm.vfx_telegraph_part,distance=..32]
+execute if entity @s[tag=tm.vfx_beam] run kill @e[type=minecraft:item_display,tag=tm.vfx_beam_part,distance=..32]
+execute if entity @s[tag=tm.vfx_discharge] run kill @e[type=minecraft:item_display,tag=tm.vfx_discharge_part,distance=..32]
 kill @s

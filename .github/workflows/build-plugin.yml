@@ -1,0 +1,48 @@
+name: Build TripMonogatariCore Plugin (JDK 25)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "plugin-source/TripMonogatariCore/**"
+      - ".github/workflows/build-plugin.yml"
+  pull_request:
+    paths:
+      - "plugin-source/TripMonogatariCore/**"
+      - ".github/workflows/build-plugin.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.1.0"
+
+      - name: Run unit tests & build JAR
+        working-directory: plugin-source/TripMonogatariCore
+        run: gradle test build --no-daemon
+
+      - name: Upload JUnit test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TripMonogatariCore-test-report
+          path: plugin-source/TripMonogatariCore/build/reports/tests/test
+
+      - name: Upload TripMonogatariCore JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: TripMonogatariCore-jar
+          path: plugin-source/TripMonogatariCore/build/libs/TripMonogatariCore-*.jar

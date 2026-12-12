@@ -15,6 +15,9 @@ TRIP_BOSS_FAIR_CHALLENGER:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&e&lFair Challenger — Vị Vua Sa Ngã &8[Mini-Boss]'
@@ -36,6 +39,7 @@ TRIP_BOSS_FAIR_CHALLENGER:
     - state{mid=trip_fair_challenger;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=ChallengerRoyalCleave} @Target ~onTimer:130
     - skill{s=ChallengerJudgmentThrust} @Target ~onTimer:200
+    - skill{s=FairChallengerShieldParry} @Self ~onTimer:260
     - state{mid=trip_fair_challenger;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
@@ -54,6 +58,9 @@ TRIP_BOSS_MAGNETRON:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&9&lMagnetron — Người Máy Từ Trường &8[Mini-Boss]'
@@ -79,6 +86,8 @@ TRIP_BOSS_MAGNETRON:
     - state{mid=trip_magnetron;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=MagnetronMagneticPull} @Target ~onTimer:150
     - skill{s=MagnetronPolarityBeam} @Target ~onTimer:220
+    - skill{s=MagnetronSpawnPylons} @Self ~onDamaged <50% 1
+    - remove @MIR{r=40;t=TRIP_ADD_MAGNETRON_PYLON} ~onDeath
     - state{mid=trip_magnetron;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
@@ -97,6 +106,9 @@ TRIP_BOSS_FARSEER:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&d&lFarseer — Kẻ Thấy Tương Lai &8[Mini-Boss]'
@@ -122,6 +134,8 @@ TRIP_BOSS_FARSEER:
     - state{mid=trip_farseer;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=FarseerPsychicBeam} @Target ~onTimer:140
     - skill{s=FarseerMindShatter} @Target ~onTimer:220
+    - skill{s=FarseerSummonIllusions} @Self ~onDamaged <60% 1
+    - remove @MIR{r=40;t=TRIP_ADD_FARSEER_ILLUSION} ~onDeath
     - state{mid=trip_farseer;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
@@ -140,6 +154,9 @@ TRIP_BOSS_MIMIC:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&6&lMimic — Rương Ăn Thịt &8[Mini-Boss]'
@@ -161,10 +178,13 @@ TRIP_BOSS_MIMIC:
     - state{mid=trip_mimic;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=MimicTongueLash} @Target ~onTimer:110
     - skill{s=MimicLeapingChomp} @Target ~onTimer:170
+    - skill{s=MimicSummonDecoys} @Self ~onDamaged <50% 1
+    - remove @MIR{r=40;t=TRIP_ADD_MIMIC_DECOY} ~onDeath
     - state{mid=trip_mimic;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
 TRIP_BOSS_WITCH_KAIDAIA:
+  Faction: WitchCoven
   Type: WITCH
   Display: '&5&lKaidaia — Trưởng Tỷ Phù Thủy &8[Coven Mini-Boss]'
   Health: 320
@@ -179,6 +199,9 @@ TRIP_BOSS_WITCH_KAIDAIA:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&5&lKaidaia — Trưởng Tỷ Phù Thủy &8[Coven Mini-Boss]'
@@ -201,10 +224,12 @@ TRIP_BOSS_WITCH_KAIDAIA:
     - state{mid=trip_witch_kaidaia;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=WitchHexPotion} @Target ~onTimer:130
     - skill{s=WitchCovenRitual} @Target ~onTimer:220
+    - skill{s=WitchSisterVengeance} @Self ~onDeath
     - state{mid=trip_witch_kaidaia;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
 TRIP_BOSS_WITCH_MALIFICAIA:
+  Faction: WitchCoven
   Type: WITCH
   Display: '&c&lMalificaia — Nhị Tỷ Hỏa Nguyền &8[Coven]'
   Health: 260
@@ -218,6 +243,9 @@ TRIP_BOSS_WITCH_MALIFICAIA:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   DamageModifiers:
     - FALL 0
     - FIRE 0
@@ -227,9 +255,11 @@ TRIP_BOSS_WITCH_MALIFICAIA:
     - state{mid=trip_witch_malificaia;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_witch_malificaia;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=MalificaiaBloodHex} @Target ~onTimer:130
+    - skill{s=WitchSisterVengeance} @Self ~onDeath
     - state{mid=trip_witch_malificaia;s=death;li=1;lo=0} @Self ~onDeath
 
 TRIP_BOSS_WITCH_SYLVANAIA:
+  Faction: WitchCoven
   Type: WITCH
   Display: '&b&lSylvanaia — Tam Muội Băng Thuật &8[Coven]'
   Health: 260
@@ -243,6 +273,9 @@ TRIP_BOSS_WITCH_SYLVANAIA:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   DamageModifiers:
     - FALL 0
     - FREEZE 0
@@ -251,4 +284,81 @@ TRIP_BOSS_WITCH_SYLVANAIA:
     - state{mid=trip_witch_sylvanaia;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_witch_sylvanaia;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=SylvanaiaDeathRitual} @Target ~onTimer:220
+    - skill{s=WitchSisterVengeance} @Self ~onDeath
     - state{mid=trip_witch_sylvanaia;s=death;li=1;lo=0} @Self ~onDeath
+
+TRIP_ADD_MIMIC_DECOY:
+  Type: SHULKER
+  Display: '&6&lRương Mồi Nhử &8[Ảo Ảnh]'
+  Health: 24
+  Damage: 4
+  Armor: 2
+  Faction: BossMinion
+  Options:
+    MovementSpeed: 0.0
+    KnockbackResistance: 1.0
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Despawn: false
+    Silent: true
+  Skills:
+    - model{mid=trip_mimic;damagetint=true} @Self ~onSpawn
+    - effect:particles{p=campfire_cosy_smoke;a=14;hs=0.6;vs=0.5;s=0.04;y=0.6} @Self ~onSpawn
+    - skill{s=MimicDecoyExplode} @Self ~onDeath
+    - remove @Self ~onTimer:300
+
+TRIP_ADD_MAGNETRON_PYLON:
+  Type: BLAZE
+  Display: '&9&lTrụ Từ Trường &8[Pylon]'
+  Health: 36
+  Damage: 5
+  Armor: 4
+  Faction: BossMinion
+  Options:
+    MovementSpeed: 0.0
+    KnockbackResistance: 1.0
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Despawn: false
+    Silent: true
+  DamageModifiers:
+    - FALL 0
+  Skills:
+    - effect:particlering{p=electric_spark;r=2.2;points=16;y=0.4} @Self ~onTimer:20
+    - pull{v=2.2;toOrigin=true} @PlayersInRadius{r=7} ~onTimer:60
+    - damage{a=5} @PlayersInRadius{r=3} ~onTimer:60
+    - remove @Self ~onTimer:400
+
+TRIP_ADD_FARSEER_ILLUSION:
+  Type: VEX
+  Display: '&d&lẢo Ảnh Tiên Tri &8[Farseer]'
+  Health: 18
+  Damage: 6
+  Armor: 0
+  Faction: BossMinion
+  Options:
+    MovementSpeed: 0.34
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Despawn: false
+    Silent: true
+  Skills:
+    - model{mid=trip_farseer;damagetint=true} @Self ~onSpawn
+    - effect:particles{p=witch;a=10;hs=0.5;vs=0.7;s=0.03;y=1.0} @Self ~onTimer:20
+    - remove @Self ~onTimer:360
+
+# Training Dummy V3 (DPS & TTK Calibration — Sec 2.6)
+TRIP_DUMMY:
+  Type: IRON_GOLEM
+  Display: '&b&l[TRIP_DUMMY] &fHình Nhân Đo DPS'
+  Health: 100000
+  Damage: 0
+  Armor: 0
+  Options:
+    NoAI: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    Despawn: false
+    Silent: true
+    KnockbackResistance: 1.0

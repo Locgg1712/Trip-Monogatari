@@ -1,0 +1,229 @@
+# ==============================================================================
+# TripMonogatariCore — Boss Combat Redesign V3 Mechanics Configuration
+# Paper 26.3 | Zero-Shader | Wave 1 (Mimic, Magnetron, Tremorzilla)
+# ==============================================================================
+defaults:
+  recovery_window:
+    large_skill:
+      duration_ticks: 24
+      damage_mult: 1.15
+    ultimate:
+      duration_ticks: 60
+      damage_mult: 1.25
+  phase_gate:
+    enabled: true
+    thresholds: [0.65, 0.45, 0.35]
+    mini_boss_thresholds: [0.50]
+    min_transition_ticks: 50
+
+bosses:
+  TRIP_BOSS_MIMIC:
+    archetype: BEAST
+    display_keyword: "Mimic"
+    mechanics:
+      - type: STAGGER_WINDOW
+        trigger: "skill:MimicLeapingChomp"
+        duration_ticks: 50
+        damage_mult: 1.50
+  TRIP_BOSS_MAGNETRON:
+    archetype: CASTER
+    display_keyword: "Magnetron"
+    mechanics:
+      - type: RECOVERY_WINDOW
+        trigger: "skill:MagnetronMagneticPull"
+        duration_ticks: 24
+        damage_mult: 1.15
+  TRIP_BOSS_TREMORZILLA:
+    archetype: KAIJU
+    display_keyword: "Tremorzilla"
+    mechanics:
+      - type: RECOVERY_WINDOW
+        trigger: "skill:TremorNuclearMeltdown"
+        duration_ticks: 60
+        damage_mult: 1.25
+  TRIP_BOSS_ROYAL_GUARD:
+    archetype: KNIGHT
+    display_keyword: "Royal Guard"
+    mechanics:
+      - type: FRONTAL_SHIELD
+        half_angle_deg: 60.0
+        damage_mult: 0.20
+      - type: RECOVERY_WINDOW
+        trigger: "skill:GuardShieldSpin360"
+        duration_ticks: 30
+        damage_mult: 1.30
+  TRIP_BOSS_WITCH_COVEN:
+    archetype: WITCH_PACK
+    display_keyword: "Kaidaia|Malificaia|Sylvanaia"
+    mechanics:
+      - type: COVEN_LINK
+        radius_blocks: 8.0
+        min_living: 2
+        damage_mult: 0.65
+      - type: RECOVERY_WINDOW
+        trigger: "skill:WitchCovenRitual"
+        duration_ticks: 24
+        damage_mult: 1.20
+  TRIP_BOSS_FAIR_CHALLENGER:
+    archetype: DUELIST
+    display_keyword: "Fair Challenger"
+    mechanics:
+      - type: DUELIST_MARK
+        rotation_seconds: 20
+        unmarked_damage_mult: 0.40
+      - type: PARRY_STAGGER
+        trigger: "skill:FairChallengerShieldParry"
+        duration_ticks: 30
+        damage_mult: 1.35
+  TRIP_BOSS_FARSEER:
+    archetype: CASTER
+    display_keyword: "Farseer"
+    mechanics:
+      - type: CLONE_MIRAGE
+        hp_threshold: 0.60
+        illusion_count: 2
+      - type: RECOVERY_WINDOW
+        trigger: "skill:FarseerMindShatter"
+        duration_ticks: 24
+        damage_mult: 1.20
+  TRIP_BOSS_MEGA_KNIGHT:
+    archetype: JUGGERNAUT
+    display_keyword: "Mega Knight"
+    mechanics:
+      - type: RECOVERY_WINDOW
+        trigger: "skill:MegaIronCharge"
+        duration_ticks: 40
+        damage_mult: 1.30
+  TRIP_BOSS_REDSTONE_GOLEM:
+    archetype: JUGGERNAUT
+    display_keyword: "Redstone Golem"
+    mechanics:
+      - type: PYLON_SHIELD
+        max_pylons: 4
+        dr_per_pylon: 0.12
+        break_all_stagger_ticks: 80
+        break_all_mult: 1.35
+  TRIP_BOSS_SHOGUN:
+    archetype: DUELIST
+    display_keyword: "Shogun"
+    mechanics:
+      - type: PARRY_STAGGER
+        trigger: "skill:ShogunParryCounter"
+        duration_ticks: 40
+        damage_mult: 1.40
+      - type: RECOVERY_WINDOW
+        trigger: "skill:ShogunCrimsonStorm"
+        duration_ticks: 60
+        damage_mult: 1.25
+  TRIP_BOSS_THE_IMMORTAL:
+    archetype: BEAST
+    display_keyword: "The Immortal"
+    mechanics:
+      - type: PHYLACTERY_REVIVE
+        hp_threshold: 0.20
+        revive_heal_ratio: 0.35
+      - type: RECOVERY_WINDOW
+        trigger: "skill:ImmortalUndyingSurge"
+        duration_ticks: 60
+        damage_mult: 1.25
+  TRIP_BOSS_GRIMGAR:
+    archetype: BRUISER
+    display_keyword: "Grimgar"
+    mechanics:
+      - type: RAGE_BAR
+        max_rage: 100
+        enrage_ticks: 120
+        exhaust_ticks: 50
+        exhaust_mult: 1.30
+  TRIP_BOSS_MORBEX:
+    archetype: CASTER
+    display_keyword: "Morbex"
+    mechanics:
+      - type: ORB_SHIELD
+        max_orbs: 3
+        dr_per_orb: 0.18
+      - type: RECOVERY_WINDOW
+        trigger: "skill:MorbexSoulHarvest"
+        duration_ticks: 60
+        damage_mult: 1.25
+  TRIP_BOSS_BLIGHTED_MARROW:
+    archetype: BEAST
+    display_keyword: "Blighted Marrow"
+    mechanics:
+      - type: PLAGUE_STACKS
+        max_stacks: 5
+        duration_seconds: 12
+      - type: RECOVERY_WINDOW
+        trigger: "skill:MarrowPestilenceStorm"
+        duration_ticks: 60
+        damage_mult: 1.25
+  TRIP_BOSS_BLAZING_DEVIL:
+    archetype: KAIJU
+    display_keyword: "Blazing Devil"
+    mechanics:
+      - type: INFERNO_QUADRANT
+        period_ticks: 240
+      - type: RECOVERY_WINDOW
+        trigger: "skill:DevilBrimstoneNova"
+        duration_ticks: 60
+        damage_mult: 1.25
+  TRIP_BOSS_THE_FORSAKEN:
+    archetype: DUELIST
+    display_keyword: "The Forsaken"
+    mechanics:
+      - type: ACOUSTIC_STEALTH
+        decay_per_second: 8.0
+        alert_threshold: 20.0
+      - type: RECOVERY_WINDOW
+        trigger: "skill:ForsakenAbyssalDarkness"
+        duration_ticks: 60
+        damage_mult: 1.25
+  TRIP_BOSS_WARPED_MOSCO:
+    archetype: BEAST
+    display_keyword: "Warped Mosco"
+    mechanics:
+      - type: BLOOD_SAC_SHIELD
+        max_sacs: 4
+        dr_per_sac: 0.10
+      - type: WEAKPOINT_PROBOSCIS
+        trigger: "skill:MoscoHemolymphSpray"
+        duration_ticks: 60
+        damage_mult: 1.50
+  TRIP_BOSS_HULLBREAKER:
+    archetype: KAIJU
+    display_keyword: "Hullbreaker"
+    mechanics:
+      - type: LURE_INTERRUPT
+        trigger: "skill:HullbreakerAbyssalLunge"
+        window_ticks: 20
+        stagger_ticks: 50
+        damage_mult: 1.35
+      - type: RECOVERY_WINDOW
+        trigger: "skill:HullbreakerDepthCrush"
+        duration_ticks: 60
+        damage_mult: 1.25
+  TRIP_BOSS_VOID_WORM:
+    archetype: KAIJU
+    display_keyword: "Void Worm"
+    mechanics:
+      - type: HEADSHOT_HITBOX
+        frontal_half_angle_deg: 55.0
+        head_mult: 1.25
+        body_mult: 0.75
+      - type: RECOVERY_WINDOW
+        trigger: "skill:VoidWormRiftCollapse"
+        duration_ticks: 60
+        damage_mult: 1.25
+  TRIP_BOSS_LUXTRUCTOSAURUS:
+    archetype: KAIJU
+    display_keyword: "Luxtructosaurus"
+    mechanics:
+      - type: METEOR_ARMOR_SHATTER
+        required_breaks: 2
+        window_ms: 8000
+        shatter_ticks: 160
+        damage_mult: 1.20
+      - type: RECOVERY_WINDOW
+        trigger: "skill:LuxExtinctionCataclysm"
+        duration_ticks: 60
+        damage_mult: 1.25

@@ -7,10 +7,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 
 /**
  * SQLite-backed persistence & in-memory cache for player Race/Element profiles.
@@ -90,7 +93,7 @@ public final class ProfileStorage {
 
     private PlayerProfile loadFromConn(Connection conn, UUID uuid) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement("""
-            SELECT race, element, race_selected_at, element_awakened_at, element_cooldown_until, profile_version
+            SELECT race, element, element_candidates, race_selected_at, element_awakened_at, element_cooldown_until, profile_version
             FROM player_profiles WHERE player_uuid = ?
             """)) {
             ps.setString(1, uuid.toString());
@@ -100,10 +103,12 @@ public final class ProfileStorage {
                 }
                 RaceType race = RaceType.fromId(rs.getString("race"));
                 ElementType element = ElementType.fromId(rs.getString("element"));
+                List<ElementType> candidates = parseCandidates(rs.getString("element_candidates"));
                 return new PlayerProfile(
                     uuid,
                     race,
                     element,
+                    candidates,
                     rs.getLong("race_selected_at"),
                     rs.getLong("element_awakened_at"),
                     rs.getLong("element_cooldown_until"),
@@ -116,11 +121,12 @@ public final class ProfileStorage {
     private static void upsertProfile(Connection conn, PlayerProfile p) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement("""
             INSERT INTO player_profiles(
-                player_uuid, race, element, race_selected_at, element_awakened_at, element_cooldown_until, profile_version
-            ) VALUES(?, ?, ?, ?, ?, ?, ?)
+                player_uuid, race, element, element_candidates, race_selected_at, element_awakened_at, element_cooldown_until, profile_version
+            ) VALUES(?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(player_uuid) DO UPDATE SET
                 race = excluded.race,
                 element = excluded.element,
+                element_candidates = excluded.element_candidates,
                 race_selected_at = excluded.race_selected_at,
                 element_awakened_at = excluded.element_awakened_at,
                 element_cooldown_until = excluded.element_cooldown_until,
@@ -129,11 +135,33 @@ public final class ProfileStorage {
             ps.setString(1, p.getUuid().toString());
             ps.setString(2, p.getRace() != null ? p.getRace().id : null);
             ps.setString(3, p.getElement() != null ? p.getElement().id : null);
-            ps.setLong(4, p.getRaceSelectedAt());
-            ps.setLong(5, p.getElementAwakenedAt());
-            ps.setLong(6, p.getElementCooldownUntil());
-            ps.setInt(7, p.getProfileVersion());
+            ps.setString(4, encodeCandidates(p.getElementCandidates()));
+            ps.setLong(5, p.getRaceSelectedAt());
+            ps.setLong(6, p.getElementAwakenedAt());
+            ps.setLong(7, p.getElementCooldownUntil());
+            ps.setInt(8, p.getProfileVersion());
             ps.executeUpdate();
         }
+    }
+
+    private static List<ElementType> parseCandidates(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return List.of();
+        }
+        List<ElementType> out = new ArrayList<>();
+        for (String part : raw.split(",")) {
+            ElementType el = ElementType.fromId(part.trim());
+            if (el != null && !out.contains(el)) {
+                out.add(el);
+            }
+        }
+        return out;
+    }
+
+    private static String encodeCandidates(List<ElementType> candidates) {
+        if (candidates == null || candidates.isEmpty()) {
+            return null;
+        }
+        return candidates.stream().map(e -> e.id).collect(Collectors.joining(","));
     }
 }

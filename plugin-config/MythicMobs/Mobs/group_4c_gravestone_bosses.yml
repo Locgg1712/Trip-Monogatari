@@ -7,6 +7,7 @@ TRIP_BOSS_BLAZING_DEVIL:
   Damage: 15
   Armor: 12
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.33
     KnockbackResistance: 0.85
     FollowRange: 48
@@ -15,6 +16,9 @@ TRIP_BOSS_BLAZING_DEVIL:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&c&lBlazing Devil — Ác Quỷ Địa Ngục &8[Dungeon Boss]'
@@ -40,6 +44,7 @@ TRIP_BOSS_BLAZING_DEVIL:
     - state{mid=trip_blazing_devil;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=DevilHellfireTrident} @Target ~onTimer:150
     - skill{s=DevilInfernoDive} @Target ~onTimer:220
+    - skill{s=DevilInfernoQuadrant} @Self ~onTimer:240
     - skill{s=TripPhase2Shift_blazing_devil} @Self ~onDamaged <65% 1
     - skill{s=TripPhase3Enrage_blazing_devil} @Self ~onDamaged <35% 1
     - skill{s=DevilBrimstoneNova} @Target ~onTimer:460 <45%
@@ -53,6 +58,7 @@ TRIP_BOSS_GRIMGAR:
   Damage: 14
   Armor: 10
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.3
     KnockbackResistance: 0.85
     FollowRange: 48
@@ -61,6 +67,9 @@ TRIP_BOSS_GRIMGAR:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&6&lGrimgar — Chiến Tướng Hung Tàn &8[Dungeon Boss]'
@@ -95,6 +104,7 @@ TRIP_BOSS_BLIGHTED_MARROW:
   Damage: 14
   Armor: 12
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.31
     KnockbackResistance: 0.85
     FollowRange: 48
@@ -103,6 +113,9 @@ TRIP_BOSS_BLIGHTED_MARROW:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&2&lThe Blighted Marrow — Tướng Xương Dịch Bệnh &8[Dungeon Boss]'
@@ -125,8 +138,10 @@ TRIP_BOSS_BLIGHTED_MARROW:
     - skill{s=MarrowPlagueNova} @Target ~onTimer:160
     - skill{s=MarrowBlightCleave} @Target ~onTimer:210
     - skill{s=TripPhase2Shift_blighted_marrow} @Self ~onDamaged <65% 1
+    - skill{s=MarrowSpawnPurifyZones} @Self ~onDamaged <65% 1
     - skill{s=TripPhase3Enrage_blighted_marrow} @Self ~onDamaged <35% 1
     - skill{s=MarrowPestilenceStorm} @Target ~onTimer:460 <45%
+    - remove @MIR{r=48;t=TRIP_ADD_PURIFY_BEACON} ~onDeath
     - state{mid=trip_blighted_marrow;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
 
@@ -137,6 +152,7 @@ TRIP_BOSS_MORBEX:
   Damage: 15
   Armor: 10
   Options:
+    MaxCombatDistance: 48
     MovementSpeed: 0.32
     KnockbackResistance: 0.8
     FollowRange: 48
@@ -145,6 +161,9 @@ TRIP_BOSS_MORBEX:
     PreventSunburn: true
     Despawn: false
     Silent: true
+  Modules:
+    ThreatTable: true
+    ImmunityTable: true
   BossBar:
     Enabled: true
     Title: '&5&lMorbex — Tử Linh Pháp Sư &8[Dungeon Boss]'
@@ -167,11 +186,62 @@ TRIP_BOSS_MORBEX:
   Skills:
     - model{mid=trip_morbex_feared;damagetint=true} @Self ~onSpawn
     - state{mid=trip_morbex_feared;s=spawn;li=2;lo=4} @Self ~onSpawn
+    - skill{s=MorbexSummonOrbs} @Self ~onSpawn
     - state{mid=trip_morbex_feared;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=MorbexDreadBarrage} @Target ~onTimer:150
     - skill{s=MorbexVoidRitual} @Target ~onTimer:230
     - skill{s=TripPhase2Shift_morbex_feared} @Self ~onDamaged <65% 1
+    - skill{s=MorbexSummonOrbs} @Self ~onDamaged <50% 1
     - skill{s=TripPhase3Enrage_morbex_feared} @Self ~onDamaged <35% 1
     - skill{s=MorbexSoulHarvest} @Target ~onTimer:460 <45%
+    - remove @MIR{r=48;t=TRIP_ADD_MORBEX_ORB} ~onDeath
     - state{mid=trip_morbex_feared;s=death;li=1;lo=0} @Self ~onDeath
     - skill{s=TripBossDeathAnnounce} @Self ~onDeath
+
+TRIP_ADD_MORBEX_ORB:
+  Type: VEX
+  Display: '&5&lQuả Cầu Linh Hồn &8[Orb]'
+  Health: 16
+  Damage: 3
+  Armor: 0
+  Faction: BossMinion
+  Options:
+    MovementSpeed: 0.25
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Despawn: false
+    Silent: true
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+  Skills:
+    - command{c="tag <caster.uuid> add trip_morbex_orb"} @Self ~onSpawn
+    - effect:particlesphere{p=witch;r=0.9;a=12;y=0.9} @Self ~onTimer:12
+    - remove @Self ~onTimer:600
+
+TRIP_ADD_PURIFY_BEACON:
+  Type: SHULKER
+  Display: '&f&lVùng Thanh Tẩy &8[Giải Độc]'
+  Health: 999
+  Damage: 0
+  Armor: 20
+  Faction: BossMinion
+  Options:
+    MovementSpeed: 0.0
+    KnockbackResistance: 1.0
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    Despawn: false
+    Silent: true
+  DamageModifiers:
+    - FALL 0
+    - SUFFOCATION 0
+    - FIRE 0
+    - LAVA 0
+    - ENTITY_ATTACK 0
+    - PROJECTILE 0
+    - MAGIC 0
+  Skills:
+    - command{c="tag <caster.uuid> add trip_purify_beacon"} @Self ~onSpawn
+    - effect:particlering{p=end_rod;r=3.2;points=28;y=0.3} @Self ~onTimer:15
+    - remove @Self ~onTimer:300

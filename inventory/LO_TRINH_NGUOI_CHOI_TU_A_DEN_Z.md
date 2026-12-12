@@ -32,7 +32,7 @@ Trip Monogatari hỗ trợ **4 phong cách chơi song song** trong cùng một t
   └─ Hạ Boss → Bàn Tế Rèn 3D tự mọc tại chỗ + rơi Sách Trống (ném lên bệ lấy Thần Binh Cổ Thư, ném Vật phẩm nền + Trophy để rèn giữ 100% Phù Phép!)
         │
 [Giai đoạn 3: Mid Game — Nether Incendium & Raid/Dungeon Boss]
-  ├─ Chế Cần Câu Dung Nham → Câu 6 loài Cá Lửa (VFX bọt lửa & sóng nổ 360°) lấy buff chiến đấu & cộng Tim SOL
+  ├─ Chế Cần Câu Dung Nham → Câu 6 loài Cá Lửa (VFX bọt lửa & sóng nổ 360°) lấy buff chiến đấu & thưởng EXP sưu tầm SOL
   ├─ Đánh Raid Làng, Pháo đài Illager, Hầm mộ, Pháo đài Nether → Hạ các Boss Tier 2–3 (Shogun, Blazing Devil, Warped Mosco...)
   └─ Rèn Phần Thưởng Boss Tier 3 (Vũ khí sidegrade, Pháp khí Chuột Phải use_cooldown & Di vật Curios)
         │
@@ -98,7 +98,7 @@ Trên thanh ActionBar phía trên thanh máu luôn hiện **Nhiệt độ môi t
 - Kết hợp trồng trọt & nấu món từ **`Crop & Kettle v1.4`** để nguồn thực phẩm hồi no/buff luôn dồi dào.
 
 ### 5. Lộ trình Câu Cá Overworld (`Aquaculture 2`)
-Nâng cấp cần câu tại Bàn Chế Tạo để câu đủ **10 loài Cá Overworld** (vừa để ăn tăng Tim SOL vừa dễ kiếm kho báu):
+Nâng cấp cần câu tại Bàn Chế Tạo để câu đủ **10 loài Cá Overworld** (vừa để ăn thưởng EXP sưu tầm SOL vừa dễ kiếm kho báu):
 1. **Cần Câu Sắt** (`3 Thỏi Sắt + 2 Chỉ`) → `+1 Luck`, tăng tỉ lệ cá đặc sản.
 2. **Cần Câu Kim Cương** (`3 Kim Cương + 2 Chỉ`) → `+2 Luck`, câu nhanh hơn.
 3. **Cần Câu Hải Thần Neptunium** (`2 Tinh Thể Prismarine + 1 Trái Tim Đại Dương + 2 Chỉ`) → **`+4 Luck`, `65%` tỉ lệ dính cá đặc sản**!
@@ -140,7 +140,7 @@ Nếu hạ Boss mà chưa may mắn rơi thẳng vũ khí (`25%`), bạn luôn n
 ### 1. Sống sót trong Nether đại tu (`Incendium` + `DnT Nether Fortress`)
 - Nhiệt độ mặc định tại Nether là **`48°C`** (trên ngưỡng `46°C` nên sẽ bị Yếu nếu không có Kháng Lửa).
 - **Giải pháp rẻ & hiệu quả nhất:** Chế **Cần Câu Dung Nham (`Lava Fishing Rod`)** từ `2 Que Quỷ Lửa + 1 Kem Dung Nham + 2 Chỉ`, sau đó thả phao trực tiếp xuống hồ Lava! *(Trước khi cá cắn 3 giây có **VFX vệt bọt lửa lao vào phao**, kéo cá kích **sóng nổ dung nham 360°** chuẩn Stellarity!)*
-- Câu **6 loài Cá Dung Nham (`Nether Depths Upgrade`)** — vừa cộng thêm Tim SOL vừa là thuốc buff di động:
+- Câu **6 loài Cá Dung Nham (`Nether Depths Upgrade`)** — vừa tính mốc EXP sưu tầm SOL vừa là thuốc buff di động:
   - **Blazefish:** Ăn vào nhận **Kháng Lửa 45 giây** *(chống nóng 48°C miễn phí!)*.
   - **Glowdine:** **Nhìn Đêm 45 giây**.
   - **Magmacubefish:** **Sức Mạnh (`Strength`) 30 giây** — mang theo đánh Boss cực mạnh!

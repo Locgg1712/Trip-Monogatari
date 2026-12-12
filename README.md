@@ -52,13 +52,13 @@
 | Trụ cột nội dung | Chi tiết đã hoàn thiện (0 lỗi `dp_lint --target 26.3`) |
 |---|---|
 | **🌍 Thế giới & Công trình (`27` Datapacks)** | **`25` Datapack Modrinth 26.3** (`Terralith`, `Incendium`, `Stellarity 6.0.1 × Nullscape 2.0.1` gộp **28 biome The End**, `Dungeons & Taverns` + **`9` gói Overhaul**, `Towns & Towers`, `Tidal Towns`, `Hopo` ×3, `Structory` + `Towers`, `Explorify`, `Katter's Structures`, `Crop & Kettle v1.4`, `Timber`) + **`1` cầu nối Stellarity × Nullscape** + **`1` lõi `trip_monogatari`** *(tích hợp sẵn `Fast Leaf Decay` & **Đấu Trường La Mã Cổ Đại Tremorzilla `51×23×37`** Jigsaw 2 mảnh từ `arena.schem`)*! |
-| **🐉 20 Boss (22 Mob & Model 3D — 129 YAML Skills / 55 Chiêu)** | **20 Boss Encounter** (`19` Boss đơn thể + `1` nhóm Tam Tỷ Phù Thủy) tương ứng **22 Mob & 22 Model `256×256`** *(tách riêng `Kaidaia`, `Malificaia`, `Sylvanaia`)*, dùng nhánh Plugin **`MythicMobs 5.14` + `BetterModel 3.8`** với **`129` MythicMobs Skill entries** (**`55` chiêu hiển thị** + VFX Telegraph), **14 Thủ Hộ Công Trình** + **6 Bàn Tế Triệu Hồi Cố Định** + **12 trang `Biên Niên Sử 20 Boss`**. |
+| **🐉 20 Boss (22 Model 3D — 32 Mob · 147 Skills V3)** | **20 Boss Encounter** (`19` Boss đơn thể + `1` nhóm Tam Tỷ Phù Thủy) tương ứng **22 Model `256×256`**, **32 Mob MythicMobs** (`22` Boss + `9` Add `TRIP_ADD_*` + `1` Dummy) và **147 Skills** chuẩn **Boss Combat Redesign V3 (20/20 Boss `IMPLEMENTED`)**, dùng nhánh Plugin **`MythicMobs 5.14` + `BetterModel 3.8`**, **14 Thủ Hộ Công Trình** + **6 Bàn Tế Triệu Hồi Cố Định** + **12 trang `Biên Niên Sử 20 Boss`**. |
 | **⚒️ Bàn Tế Rèn 3D & Thần Binh Cổ Thư** | Chuẩn **Stellarity 6.0.1**: hạ bất kỳ Boss nào → **Bàn Tế Rèn 3D** phát sáng mọc ngay tại chỗ + rơi **Sách Ấn Ký Trống** (hoặc dựng cố định ở nhà bằng **Lõi Bàn Tế**). Ném Sách lên Bàn Tế → nhận **Thần Binh Cổ Thư** (đủ 24 công thức). Ném **Vũ Khí Nền + Chiến Lợi Phẩm Boss** lên bệ → rèn 3D & **giữ nguyên 100% Phù Phép (Enchantments)**! |
 | **⚔️ 24 Phần Thưởng Boss V2 & Hệ Sinh Thái Stellarity** | **24 Phần Thưởng Boss V2** tái cân bằng cùng **Stellarity 6.0.1 & Incendium 5.5.4** (**12 Vũ khí** [10 cận chiến + `Cung Freya` + `Đinh Ba Aegir`] · **2 Khiên** · **4 Pháp Khí** `use_cooldown` · **6 Di Vật Curios** gồm `Bao Tay Thiết Kỵ` & `Lõi Thủy Triều`), cùng **16 Cổ Vật** (mở trần HP/DMG) & **53 món Xếp Hạng Tier List** toàn server! |
 | **👁️ 16 Mắt Ender 3D × Cổng Stellarity** | Chuẩn 1:1 **End Remastered** (2D GUI, Khối Đá Mắt 3D lắp khung, Khối Cầu Mắt 3D bay xoay). Lắp bất kỳ **12/16 Mắt khác nhau** kích hoạt hoạt ảnh mở cổng 170-tick của `Stellarity` với đúng 12 Mắt 3D bạn lắp! |
 | **🎣 Sưu Tầm Ẩm Thực (40 Món SOL) & 28 Loài Cá 3 Chiều** | `Crop & Kettle v1.4` + **40 món `SOL: Carrot`** *(sưu tầm tùy chọn thưởng EXP, đã bỏ cộng máu tối đa)* + **28 Loài Cá & 5 Cần Câu** tách biệt 3 chiều: Overworld (`Aquaculture 2`, 10 cá), Nether Lava (**vệt bọt lửa bơi vào phao + nổ sóng dung nham 360° chuẩn Stellarity**, 6 cá lửa), The End Void Fishing (`Stellarity 6.0.1`, 12 cá hư không + `Fisher of Voids`). |
 | **🏆 4 Tab Thành Tựu Chuẩn MC 26.3 (`Phím L`)** | **4 Tab riêng (92 mốc thuộc 10 Chương):** *Hành Trình & Phiêu Lưu*, *Săn 20 Boss 3D*, *Thần Binh & Cổ Vật*, *16 Mắt Ender 3D* — cùng hơn **158 thành tựu** từ `Stellarity`, `Incendium`, `Dungeons & Taverns`! |
-| **⚙️ Java Plugin `TripMonogatariCore` & `GravesX`** | **Diminishing-Return Boss Scaling V1** (`HP = Base × (1 + a×(N-1)^b)`, high-water mark) + **Đóng góp đa vai trò chống abuse** (DMG + Hồi máu thực + Chống chịu Tank, anti-overheal), **8 Tộc × 9 Nguyên Tố (72 kết hợp — V0.2)** lưu SQLite (`/trip character`, `/trip skill`), GUI 6 Ô Phụ Kiện `/trip curios` (**mở trần không giới hạn Máu & Sát thương**), Waystones, ủy quyền **Bia Mộ 3D `GravesX`**, Nhiệt Độ & Khát Nước, chặn lắp mắt Ender thường. |
+| **⚙️ Java Plugin `TripMonogatariCore` & `GravesX`** | **Diminishing-Return Boss Scaling V1 + Solo Factor World Boss (`×0.75 HP / ×0.85 DMG`)**, **Phase Gate, Recovery/Parry/Interrupt & Cơ chế chữ ký V3 trọn bộ `20/20` Boss** (`Mimic`, `Royal Guard`, `Witch Coven`, `Fair Challenger`, `Farseer`, `Magnetron`, `Mega Knight`, `Redstone Golem`, `Shogun`, `The Immortal`, `Grimgar`, `Morbex`, `Blighted Marrow`, `Blazing Devil`, `The Forsaken`, `Warped Mosco`, `Hullbreaker`, `Tremorzilla` donut `r=5–7b`, `Void Worm`, `Luxtructosaurus`), **Boss Fatigue 24h & Rank Bàn Tế I–III** (`/trip rank`), **Hình Nhân Đo DPS `/trip dummy`**, **8 Tộc × 9 Nguyên Tố V0.2–V3** (rút **3 ứng viên → chọn 1**, `×0.50` DMG/CC Boss), GUI 6 Ô `/trip curios` (**mở trần không giới hạn Máu & Sát thương** để giữ trọn `+10 HP` Stellarity), Waystones, **Bia Mộ 3D `GravesX`**, Nhiệt Độ & Khát Nước. *(Build tự động bằng JDK 25 qua GitHub Actions `build-plugin.yml`.)* |
 | **🧭 4 Nhánh Gameplay V2.1** | `Combat · Lifestyle · Exploration · Collection` hoạt động song song, **KHÔNG khóa chéo lẫn nhau** — giữ nguyên `Crop & Kettle v1.4`, `SOL 40 món` & `28 Loài Cá` tùy chọn (`IMPLEMENTED`, chờ playtest cân bằng số liệu trên Paper 26.3). |
 
 ---
@@ -67,15 +67,15 @@
 
 ```text
 Trip Monogatari/
-├── datapack/trip_monogatari/          # Datapack lõi chuẩn MC 26.3 (371 JSON, 366 .mcfunction, tremorzilla_arena.nbt)
-├── resourcepack/trip_monogatari/      # Resource Pack lõi 26.3 (503 JSON: 223 item defs, 278 models, 406 PNGs, 0 shader cũ)
+├── datapack/trip_monogatari/          # Datapack lõi chuẩn MC 26.3 (371 JSON, 369 .mcfunction, tremorzilla_arena.nbt)
+├── resourcepack/trip_monogatari/      # Resource Pack lõi 26.3 Zero-Shader (516 JSON: 229 item defs, 284 models, 433 PNGs, 8 SFX .ogg)
 ├── models/bosses/                     # 22 file .bbmodel gốc & tài nguyên kiểm định
 ├── plugin-config/
 │   ├── BetterModel/models/            # 22 file trip_*.bbmodel đã chuẩn hóa animation cho BetterModel 3.8
 │   ├── GravesX/config/                # Cấu hình Bia Mộ 3D GravesX (120 phút, bảo vệ chủ, 75% EXP)
-│   └── MythicMobs/                    # 22 Mob, 129 Skills, 20 DropTables (MythicMobs 5.14 Free)
-├── plugin-source/TripMonogatariCore/  # Mã nguồn Java Plugin Paper 26.3 (JDK 25 / Gradle / SQLite v2 WAL)
-├── specs/                             # 10 tài liệu đặc tả & kiểm toán (V2.1, Rework V1, Tộc Hệ V0.2, Boss, Vũ khí V2)
+│   └── MythicMobs/                    # 32 Mob (22 Boss + 9 Add + TRIP_DUMMY), 147 Skills V3, 20 DropTables (MythicMobs 5.14 Free)
+├── plugin-source/TripMonogatariCore/  # Mã nguồn Java Plugin Paper 26.3 (JDK 25 / Gradle / SQLite v3 WAL · CI build-plugin.yml)
+├── specs/                             # 11 tài liệu đặc tả & kiểm toán (V2.1, Rework V1, Combat V3, Tộc Hệ V0.2, Boss, Vũ khí V2)
 ├── STATUS.md                          # Nguồn sự thật duy nhất (số liệu, quy tắc cân bằng, quyết định & trạng thái)
 ├── wiki/                              # Trang Bách Khoa Toàn Thư tương tác (12 trang — GitHub Pages)
 ├── tools/                             # Bộ script dựng dự án, kiểm định & đóng gói dist/
@@ -101,7 +101,7 @@ python tools/build_step4b_structures_and_altars.py
 python tools/build_step5_weapons_artifacts.py
 python tools/build_step8_quests_and_release.py
 
-# 3. Kiểm định toàn dự án (371 JSON + 366 mcfunction + 503 RP JSON + 22 Models + 129 Skills)
+# 3. Kiểm định toàn dự án (371 JSON + 369 mcfunction + 516 RP JSON + 22 Models + 32 Mobs + 147 Skills)
 python tests/validate.py
 ```
 
@@ -117,8 +117,10 @@ Xem chi tiết cài đặt máy chủ tại **[INSTALL_PAPER_26_3.md](INSTALL_PA
 | **📖 `Biên Niên Sử 20 Boss`** | Tự tặng khi vào server lần đầu *(chế lại: `1 Sách + 1 La Bàn`)* — gợi ý nhận diện 20 Boss & 6 Đền Triệu Hồi |
 | **Ném (`Q`) lên Bàn Tế** | Ném Di Vật lên **Bàn Tế Triệu Hồi tại Đền** để gọi Boss · Ném Sách / Vũ Khí + Trophy lên **Bàn Tế Rèn 3D** để lấy Cổ Thư & rèn (giữ 100% Phù Phép!) |
 | `/trip curios` *(hoặc `/trip`)* | Mở **GUI 6 Ô Phụ Kiện & Cổ Vật** (Head, Necklace, Ring, Belt, Hands, Boots — lưu SQLite chống dupe) |
-| `/trip character` *(hoặc `/trip race`)* | Mở **Hồ Sơ Nhân Vật** — chọn **1/8 Chủng Tộc** & **Thức Tỉnh ngẫu nhiên 1/9 Nguyên Tố** *(lưu SQLite bền vững)* |
-| `/trip skill` *(hoặc `Shift + F`)* | Thi triển **1 Kỹ Năng Nguyên Tố duy nhất** *(hồi chiêu lưu qua relog, tuân thủ giới hạn Boss & PvP)* |
+| `/trip character` *(hoặc `/trip race`)* | Mở **Hồ Sơ Nhân Vật** — chọn **1/8 Chủng Tộc** & **Thức Tỉnh 3 ứng viên Nguyên Tố → chọn 1** *(lưu SQLite bền vững)* |
+| `/trip skill` *(hoặc `Shift + F`)* | Thi triển **1 Kỹ Năng Nguyên Tố duy nhất** *(hồi chiêu lưu qua relog, hệ số Boss `×0.50` DMG/CC)* |
+| `/trip rank` · `/trip dummy [clear]` | Nâng **Rank Bàn Tế I–III** bằng Trophy Boss tay phụ · Triệu hồi/dọn **Hình Nhân Đo DPS `TRIP_DUMMY`** |
+| `/trip admin <recover\|parry\|interrupt>` | Hook nội bộ kích hoạt cửa sổ phản công / đỡ đòn / ngắt chiêu V3 cho `20/20` Boss *(MythicMobs tự gọi)* |
 | `/trip waystone [tên]` | Dịch chuyển nhanh giữa tối đa 16 **Waystone** *(Shift + Chuột phải Lodestone để lưu, hồi chiêu 45s)* |
 | `/graves` *(hoặc `/trip grave`)* | Mở GUI **Bia Mộ 3D `GravesX`** *(hỗ trợ Hologram, bảo vệ chủ mộ & La bàn chỉ đường; chuột phải vào mộ lấy 100% đồ & 75% EXP trong 120 phút)* |
 | `/trigger tm_dialog` | Sổ tay tra cứu nhanh 26.3 *(không bắt buộc dùng khi đánh Boss hay rèn đồ)* |

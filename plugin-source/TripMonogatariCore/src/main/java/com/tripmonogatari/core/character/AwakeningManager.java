@@ -12,14 +12,15 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Handles the Element Awakening presentation sequence.
- * Saves the rolled Element immediately BEFORE animation starts so disconnecting mid-sequence
- * still preserves the saved Element intact.
+ * Handles the Element Awakening presentation sequence (V3 3-Candidate Awakening).
+ * Persists candidates & final chosen Element in SQLite BEFORE animation starts so
+ * disconnecting mid-sequence never rerolls or loses the saved Element.
  */
 public final class AwakeningManager {
 
@@ -32,6 +33,41 @@ public final class AwakeningManager {
         this.plugin = plugin;
         this.storage = storage;
         this.elements = elements;
+    }
+
+    public List<ElementType> rollOrGetCandidates(Player player) {
+        if (player == null) {
+            return List.of();
+        }
+        PlayerProfile profile = storage.getOrCreateCached(player.getUniqueId());
+        return elements.rollOrGetThreeCandidates(profile);
+    }
+
+    public boolean confirmElementChoice(Player player, ElementType chosen) {
+        if (player == null || !player.isOnline() || chosen == null) {
+            return false;
+        }
+        UUID uuid = player.getUniqueId();
+        PlayerProfile profile = storage.getOrCreateCached(uuid);
+        if (profile.hasElement()) {
+            ElementType existing = profile.getElement();
+            player.sendMessage(
+                Component.text("✦ Bạn đã thức tỉnh Nguyên Tố ", NamedTextColor.GRAY)
+                    .append(Component.text(existing.displayName, existing.color, TextDecoration.BOLD))
+                    .append(Component.text(" (" + existing.skillName + ").", NamedTextColor.GRAY))
+            );
+            return false;
+        }
+        if (!awakeningInProgress.add(uuid)) {
+            return false;
+        }
+        if (!elements.confirmCandidate(profile, chosen)) {
+            awakeningInProgress.remove(uuid);
+            return false;
+        }
+
+        playRevealCeremony(player, uuid, chosen);
+        return true;
     }
 
     public boolean triggerAwakening(Player player) {
@@ -53,10 +89,13 @@ public final class AwakeningManager {
             return false;
         }
 
-        // Persist immediately before visual animation so disconnecting keeps the exact result
         ElementType awakened = elements.awakenIfUnset(profile);
         storage.saveSync(profile);
+        playRevealCeremony(player, uuid, awakened);
+        return true;
+    }
 
+    private void playRevealCeremony(Player player, UUID uuid, ElementType awakened) {
         Location startLoc = player.getLocation().add(0, 1.0, 0);
         player.getWorld().playSound(startLoc, Sound.BLOCK_BEACON_ACTIVATE, 0.9f, 1.25f);
         player.getWorld().spawnParticle(Particle.END_ROD, startLoc, 30, 0.8, 1.0, 0.8, 0.06);
@@ -100,6 +139,5 @@ public final class AwakeningManager {
                 awakeningInProgress.remove(uuid);
             }
         }, 40L);
-        return true;
     }
 }

@@ -282,13 +282,23 @@ public final class BossCombatListener implements Listener {
         double b = plugin.getConfig().getDouble("boss-system.scaling." + tierKey + ".b", tier.hpExponentB);
 
         double oldMax = maxHpAttr.getBaseValue();
-        double newMax = BossScalingCalculator.scaledMaxHealth(baseHp, effectiveCount, a, b, maxPlayers);
+        double soloHpFactor = 1.0;
+        if (effectiveCount <= 1
+            && tier == BossTier.WORLD_BOSS
+            && plugin.getConfig().getBoolean("boss-system.solo-factor.enabled", true)) {
+            soloHpFactor = plugin.getConfig().getDouble("boss-system.solo-factor.world-boss-hp-mult", 0.75);
+        }
+        double newMax = BossScalingCalculator.scaledMaxHealth(baseHp, effectiveCount, a, b, maxPlayers, soloHpFactor);
         if (Math.abs(newMax - oldMax) < 1.0) {
             return;
         }
         double newCurrent = BossScalingCalculator.preservedCurrentHealth(boss.getHealth(), oldMax, newMax);
         maxHpAttr.setBaseValue(newMax);
         boss.setHealth(Math.min(newMax, newCurrent));
+    }
+
+    public int getPeakParticipants(UUID bossId) {
+        return bossId == null ? 1 : peakParticipants.getOrDefault(bossId, 1);
     }
 
     public int getActiveTrackedBossCount() {

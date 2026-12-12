@@ -1,6 +1,7 @@
 package com.tripmonogatari.core;
 
 import com.tripmonogatari.core.boss.BossCombatListener;
+import com.tripmonogatari.core.boss.BossMechanicsListener;
 import com.tripmonogatari.core.character.AwakeningManager;
 import com.tripmonogatari.core.character.CharacterGui;
 import com.tripmonogatari.core.character.CooldownManager;
@@ -20,6 +21,8 @@ import com.tripmonogatari.core.survival.WaystoneManager;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
+
 /**
  * Main entrypoint for TripMonogatariCore (Paper 26.3).
  * Handles systems beyond Vanilla Datapack / MythicMobs Free:
@@ -34,6 +37,7 @@ public final class TripMonogatariPlugin extends JavaPlugin {
 
     private DatabaseManager database;
     private BossCombatListener bossCombat;
+    private BossMechanicsListener bossMechanics;
     private CuriosGuiManager curiosGui;
     private IroncladCounterListener ironcladCounter;
     private ProfileStorage profileStorage;
@@ -50,6 +54,9 @@ public final class TripMonogatariPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        if (!new File(getDataFolder(), "boss-mechanics.yml").exists()) {
+            saveResource("boss-mechanics.yml", false);
+        }
 
         this.database = new DatabaseManager(this);
         this.database.initialize();
@@ -60,10 +67,12 @@ public final class TripMonogatariPlugin extends JavaPlugin {
         pm.registerEvents(new EndPortalGuardListener(this), this);
         pm.registerEvents(new CustomItemCraftGuard(this), this);
 
-        // 2. Boss Companion (Diminishing-Return Scaling + Multi-Role Contribution Leaderboard)
+        // 2. Boss Companion (Diminishing-Return Scaling + Solo Factor + Phase Gate + Recovery + Fatigue + Altar Rank)
         this.bossCombat = new BossCombatListener(this);
+        this.bossMechanics = new BossMechanicsListener(this, database, bossCombat);
         if (getConfig().getBoolean("boss-system.enabled", true)) {
             pm.registerEvents(bossCombat, this);
+            pm.registerEvents(bossMechanics, this);
         }
 
         // 3. Curios 6-Slot Accessory GUI + Bao Tay Thiết Kỵ counter-shockwave mechanics
@@ -115,7 +124,7 @@ public final class TripMonogatariPlugin extends JavaPlugin {
 
         // 6. Register unified /trip command via Paper Lifecycle / Brigadier
         TripCommand.register(
-            this, curiosGui, waystones, graves, bossCombat,
+            this, curiosGui, waystones, graves, bossCombat, bossMechanics,
             characterGui, raceManager, elementManager, awakeningManager, elementSkillManager, profileStorage
         );
 

@@ -21,7 +21,7 @@ import java.util.function.Function;
  */
 public final class DatabaseManager {
 
-    private static final int SCHEMA_VERSION = 2;
+    private static final int SCHEMA_VERSION = 3;
 
     private final TripMonogatariPlugin plugin;
     private final ExecutorService dbExecutor;
@@ -81,16 +81,27 @@ public final class DatabaseManager {
                         claimed INTEGER NOT NULL DEFAULT 0
                     );
                 """);
-                // Schema v2: Race & Element player profiles + audit trail
+                // Schema v2/v3: Race & Element player profiles (3 candidates) + audit trail + boss fatigue
                 st.execute("""
                     CREATE TABLE IF NOT EXISTS player_profiles (
                         player_uuid TEXT PRIMARY KEY,
                         race TEXT,
                         element TEXT,
+                        element_candidates TEXT,
                         race_selected_at BIGINT NOT NULL DEFAULT 0,
                         element_awakened_at BIGINT NOT NULL DEFAULT 0,
                         element_cooldown_until BIGINT NOT NULL DEFAULT 0,
                         profile_version INTEGER NOT NULL DEFAULT 1
+                    );
+                """);
+                ensureColumnExists(st, "player_profiles", "element_candidates", "TEXT");
+                st.execute("""
+                    CREATE TABLE IF NOT EXISTS boss_fatigue (
+                        player_uuid TEXT NOT NULL,
+                        boss_id TEXT NOT NULL,
+                        kills INTEGER NOT NULL DEFAULT 0,
+                        window_start BIGINT NOT NULL,
+                        PRIMARY KEY (player_uuid, boss_id)
                     );
                 """);
                 st.execute("""
@@ -167,6 +178,21 @@ public final class DatabaseManager {
     @FunctionalInterface
     public interface SQLConsumer {
         void accept(Connection conn) throws SQLException;
+    }
+
+    private static void ensureColumnExists(Statement st, String table, String colName, String colDef) throws SQLException {
+        boolean exists = false;
+        try (ResultSet rs = st.executeQuery("PRAGMA table_info(" + table + ");")) {
+            while (rs.next()) {
+                if (colName.equalsIgnoreCase(rs.getString("name"))) {
+                    exists = true;
+                    break;
+                }
+            }
+        }
+        if (!exists) {
+            st.execute("ALTER TABLE " + table + " ADD COLUMN " + colName + " " + colDef + ";");
+        }
     }
 
     public static String readMeta(Connection conn, String key) throws SQLException {

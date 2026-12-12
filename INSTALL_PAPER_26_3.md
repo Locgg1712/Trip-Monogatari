@@ -33,7 +33,7 @@ Chỉ phát hành **1 bản RP thống nhất duy nhất** (gộp `Crop & Kettle
 
 | File phát hành duy nhất | Số file / Dung lượng | SHA-1 (dán vào `server.properties`) |
 |---|---|---|
-| `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4350` files · `19.28 MB` | `a504e086ef5937d7c68f1a46440cde4580de1ee7` |
+| `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `4410` files · `19.53 MB` | `06ad53c1b73821e452cfa09a51f29d58c60596ab` |
 
 ### Bước D — Khởi Động & Nạp Model
 1. Khởi động Paper 26.3 → chạy `/bm reload` (nạp 22 model `.bbmodel` của BetterModel: 19 Boss + 3 Chị Em Phù Thủy riêng biệt) → `/mm reload` (nạp 22 Mob, 129 MythicMobs Skill entries / 55 chiêu Boss hiển thị & 20 DropTables).

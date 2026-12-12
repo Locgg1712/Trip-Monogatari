@@ -48,9 +48,10 @@ class RaceBalanceRulesTest {
 
     @Test
     void bossAndPvpSkillSafeguardsReduceCoefficientsAndCc() {
-        assertEquals(6.0, RaceBalanceRules.scaleSkillDamage(8.0, true, false, 0.75, 0.50), 0.001);
-        assertEquals(4.0, RaceBalanceRules.scaleSkillDamage(8.0, false, true, 0.75, 0.50), 0.001);
-        assertEquals(0, RaceBalanceRules.scaleControlDurationTicks(60, true, false, 0.50, true));
-        assertEquals(30, RaceBalanceRules.scaleControlDurationTicks(60, false, true, 0.50, true));
+        assertEquals(4.0, RaceBalanceRules.scaleSkillDamage(8.0, true, false, 0.50, 0.50), 0.001);
+        assertEquals(4.0, RaceBalanceRules.scaleSkillDamage(8.0, false, true, 0.50, 0.50), 0.001);
+        assertEquals(0, RaceBalanceRules.scaleControlDurationTicks(60, true, false, 0.50, 0.50, true));
+        assertEquals(30, RaceBalanceRules.scaleControlDurationTicks(60, true, false, 0.50, 0.50, false));
+        assertEquals(30, RaceBalanceRules.scaleControlDurationTicks(60, false, true, 0.50, 0.50, true));
     }
 }

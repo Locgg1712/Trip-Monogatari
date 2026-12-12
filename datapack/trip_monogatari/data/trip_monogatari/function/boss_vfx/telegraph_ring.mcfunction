@@ -1,0 +1,3 @@
+summon minecraft:marker ~ ~0.2 ~ {Tags:["tm.marker","tm.vfx_ctrl","tm.vfx_telegraph","smithed.entity"]}
+scoreboard players set @n[type=minecraft:marker,tag=tm.vfx_telegraph,distance=..1] tm.vfx_ttl 28
+summon minecraft:item_display ~ ~0.18 ~ {Tags:["tm.vfx_telegraph_part","smithed.entity"],item:{id:"minecraft:paper",count:1,components:{"minecraft:item_model":"trip_monogatari:vfx/telegraph_ring"}},item_display:"fixed",Glowing:1b,brightness:{block:15,sky:15},teleport_duration:2,transformation:{left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,0.0f,0.0f],scale:[3.2f,1.0f,3.2f]}}

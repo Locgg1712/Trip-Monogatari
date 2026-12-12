@@ -991,13 +991,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "RedstoneOverload",
           "viName": "Quá Tải Lõi Lò",
-          "vfx": "[Ultimate · AoE 12b · 1.4s] Lõi ngực đỏ chuyển trắng-cam + vòng cảnh báo 12b → thoát khỏi vòng (1 hit 26 DMG)!",
+          "vfx": "[Ultimate V3 · Donut r<=3.5b An Toàn · 12b · 1.4s] Sát chân Boss (<=3.5b) hoặc thoát >12b để né nổ (26 DMG) → mở 1.5s ×1.25 Recovery!",
           "damage": 26,
           "radius": 12,
           "cooldown": 26.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "4 Lõi Pylon (<50% HP): Mỗi trụ giảm 12% DMG nhận (tối đa -48%); phá sạch cả 4 trụ gây quá tải choáng 4.0s ×1.35! RedstoneOverload an toàn ở r<=3.5b.",
       "icon": "assets/bosses/redstone_golem.png",
       "hasPhases": true
     },
@@ -1049,7 +1050,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "MegaIronCharge",
           "viName": "Xung Phong Thiết Giáp",
-          "vfx": "[Hành Lang Thẳng 5b · 0.8s] Kẻ đường thẳng bụi vàng chốt hướng trước khi lao → né ngang khỏi trục!",
+          "vfx": "[Hành Lang Thẳng 5b · 0.8s → Hở Giáp 2.0s ×1.30] Kẻ đường thẳng bụi vàng chốt hướng trước khi lao → né ngang rồi dồn sát thương trong 2.0s!",
           "damage": 16,
           "radius": 5,
           "cooldown": 12.0,
@@ -1058,13 +1059,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "MegaQuakeCombo",
           "viName": "Liên Hoàn Địa Chấn",
-          "vfx": "[Ultimate · 3 Nhịp 10b · 1.4s] 3 vòng sóng nối tiếp 5b→8b→10b (6+6+12 = 24 DMG tối đa) → đọc nhịp & di chuyển!",
+          "vfx": "[Ultimate V3 · 3 Nhịp 10b · 1.4s] 3 vòng sóng 5b→8b→10b (6+6+12 = 24 DMG tối đa) → sau nhịp 3 Boss hụt hơi 2.0s ×1.25!",
           "damage": 24,
           "radius": 10,
           "cooldown": 24.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "Hở Giáp Sau Chiêu: MegaIronCharge (2.0s ×1.30) & MegaQuakeCombo (2.0s ×1.25) tạo cửa sổ phản công rõ sau khi húc hoặc dậm xong 3 nhịp.",
       "icon": "assets/bosses/mega_knight.png",
       "hasPhases": true
     },
@@ -1116,7 +1118,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "ShogunParryCounter",
           "viName": "Phản Đòn Kiếm Thánh",
-          "vfx": "[Thế Thủ + Cung 5b · 0.8s] Dựng thế thủ Resistance II & vòng End Rod → lùi >5b hoặc vòng sau lưng tránh cung phản kích!",
+          "vfx": "[Parry 1.2s · Đánh Sau Phá Thế 2.0s ×1.40] Đánh chính diện bị phản 6 DMG — vòng ra sau lưng đánh lén để phá thế choáng 2.0s!",
           "damage": 18,
           "radius": 5,
           "cooldown": 11.0,
@@ -1125,13 +1127,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "ShogunCrimsonStorm",
           "viName": "Huyết Phong Bão Kiếm",
-          "vfx": "[Ultimate · 6 Kiếm 3D Bay 11b · 1.4s] 6 thanh Muramasa 3D xoay quanh thân rồi phóng theo 6 làn rõ ràng + nhát chém cuối → đứng vào khe an toàn!",
+          "vfx": "[Ultimate V3 · 40s CD · 6 Kiếm 3D (`ho=0..300`) · 1.4s] 6 làn kiếm đỏ tỏa đều 6 hướng chừa khe an toàn + chém cuối → mở 3.0s ×1.25 Recovery (`take_damage`)!",
           "damage": 28,
           "radius": 11,
           "cooldown": 23.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "Thế Thủ Shogun: Đánh chính diện trong ShogunParryCounter (1.2s) bị phản 6 DMG — đánh lén sau lưng phá thế 2.0s ×1.40! Crimson Storm (40s CD) mở 3.0s ×1.25 Recovery.",
       "icon": "assets/bosses/master_samurai.png",
       "hasPhases": true
     },
@@ -1188,8 +1191,18 @@ window.TM_WIKI_DATA = {
           "radius": 5,
           "cooldown": 11.0,
           "type": "Kỹ năng 2"
+        },
+        {
+          "name": "GuardShieldSpin360",
+          "viName": "Xoay Khiên 360°",
+          "vfx": "[AoE V3 · 5b · 0.8s → Hở Khiên 1.5s ×1.30] Xoay khiên 360° đẩy lùi rồi hạ khiên 1.5s — lúc này đánh chính diện không bị chặn 80%!",
+          "damage": 14,
+          "radius": 5,
+          "cooldown": 12.0,
+          "type": "Kỹ năng V3"
         }
       ],
+      "v3Signature": "Khiên Chính Diện: Đánh từ trước mặt (±60°) bị chặn 80% sát thương — vòng ra sau lưng hoặc dụ GuardShieldSpin360 để đánh xuyên trong 1.5s (×1.30 DMG).",
       "icon": "assets/bosses/royal_guard.png",
       "hasPhases": false
     },
@@ -1232,7 +1245,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "ImmortalBurrowAmbush",
           "viName": "Độn Thổ Tập Kích",
-          "vfx": "[Khóa Điểm Trồi 6b · 0.8s] Vệt linh hồn xanh chạy ngầm & vòng cảnh báo tại điểm trồi lên → rời khỏi vòng!",
+          "vfx": "[Khóa Điểm Trồi 6b · 1.0s] Vệt linh hồn xanh chạy ngầm & vòng cảnh báo 1.0s tại điểm trồi lên → rời khỏi vòng!",
           "damage": 15,
           "radius": 6,
           "cooldown": 8.5,
@@ -1250,13 +1263,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "ImmortalUndyingSurge",
           "viName": "Sóng Bất Tử",
-          "vfx": "[Ultimate · AoE 10b · 1.4s] Vòng Soul Fire xanh lục 10b bùng nổ 1 đợt duy nhất (22 DMG) → thoát khỏi bán kính!",
+          "vfx": "[Ultimate V3 · 36s CD · Donut r<=2.4b An Toàn · 10b · 1.6s] Đứng sát tâm <=2.4b hoặc thoát >10b → mở 3.0s ×1.25 Recovery!",
           "damage": 22,
           "radius": 10,
           "cooldown": 24.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "Phylactery (<65% HP): Gọi 3 Đèn Linh Hồn (80 HP); nếu vẫn còn đèn khi HP <=20%, Immortal tự hồi +35% HP 1 lần duy nhất! Undying Surge có tâm an toàn r<=2.4b.",
       "icon": "assets/bosses/the_immortal.png",
       "hasPhases": true
     },
@@ -1388,7 +1402,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "VoidWormCoilCrush",
           "viName": "Siết Chặt Vòng Xà",
-          "vfx": "[Vòng Co Dần 9b · 0.8s] Vòng tím 9b co về 6b trước khi siết mạnh → thoát ra ngoài trước khi khép!",
+          "vfx": "[V3 · Nón 290° Chừa Khe Sau 70° · 9b · 1.0s] Chạy ra khe hở 70° phía sau lưng Boss để né siết + mở 1.2s ×1.15 Recovery!",
           "damage": 24,
           "radius": 9,
           "cooldown": 11.5,
@@ -1397,13 +1411,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "VoidWormRiftCollapse",
           "viName": "Sụp Đổ Không Gian",
-          "vfx": "[Ultimate · 6 Mảnh Rift 3D · 15b · 1.4s] 6 mảnh Crying Obsidian 3D tụ vào khe nứt + kéo nhẹ rồi nổ 1 đợt (34 DMG)!",
+          "vfx": "[Ultimate V3 · 40s CD · Donut r<=3.0b · Pull v=3.0 · 15b · 1.8s] Vào tâm <=3.0b hoặc thoát >15b → mở 3.0s ×1.25 Recovery!",
           "damage": 34,
           "radius": 15,
           "cooldown": 25.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "Hitbox Đầu (×1.25 đầu / ×0.75 thân): Vòng Siết Coil Crush chừa khe thoát 70° phía sau; Rift Collapse giới hạn kéo v=3.0, an toàn tâm r<=3.0b & 3.0s ×1.25 Recovery.",
       "icon": "assets/bosses/void_worm.png",
       "hasPhases": true
     },
@@ -1534,7 +1549,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "MoscoHemolymphSpray",
           "viName": "Phun Tia Huyết Tương",
-          "vfx": "[Hình Nón 65° · 12b · 0.8s] Tia đỏ-tím cảnh báo trước khi phun hình quạt → né sang hai bên ngoài nón!",
+          "vfx": "[V3 · Nón 65° · 12b → Lộ Vòi 3.0s ×1.50!] Né ngang hình quạt rồi phản công dồn vào vòi hút đang lộ 3.0s!",
           "damage": 18,
           "radius": 12,
           "cooldown": 11.0,
@@ -1543,13 +1558,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "MoscoBloodFrenzy",
           "viName": "Cuồng Huyết",
-          "vfx": "[Ultimate · AoE 11b · 1.4s] Hạt máu xoay vào lõi rồi bung cánh nổ 1 đợt (28 DMG) + tăng tốc ngắn!",
+          "vfx": "[Ultimate V3 · 38s CD · 11b · 1.6s] Phá 4 Túi Huyết (choáng 2.5s ×1.35) & thoát vòng 11b → mở 3.0s ×1.25 Recovery!",
           "damage": 28,
           "radius": 11,
           "cooldown": 23.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "Lộ Vòi Hút 3.0s (×1.50 DMG) ngay sau khi phun Huyết Tương; <50% HP mọc 4 Túi Huyết (-10%/túi, phá hết choáng 2.5s ×1.35).",
       "icon": "assets/bosses/warped_mosco.png",
       "hasPhases": true
     },
@@ -1591,7 +1607,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "ForsakenSonicScreech",
           "viName": "Tiếng Thét Sóng Âm",
-          "vfx": "[Hình Nón 55° · 15b · 0.8s] Đường xanh lam + hạt Sculk tụ ngực rồi bắn sóng âm Sonic Boom hình nón → né ngang!",
+          "vfx": "[V3 · Hình Nón 90° · 15b · 0.8s] Đường xanh lam + Sonic Boom hình nón 90° → né ngang sang hai bên + 1.2s ×1.15 Recovery!",
           "damage": 24,
           "radius": 15,
           "cooldown": 8.0,
@@ -1609,13 +1625,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "ForsakenAbyssalDarkness",
           "viName": "Bóng Tối Vực Thẳm",
-          "vfx": "[Ultimate · AoE 14b · 1.4s] Đường biên xanh sáng rực 14b nổi bật trên nền tối → thoát vòng trước khi sóng quét (30 DMG)!",
+          "vfx": "[Ultimate V3 · 38s CD · Donut r<=3.0b (Bỏ Mù Darkness) · 14b · 1.6s] Vào tâm xanh <=3.0b hoặc thoát >14b → mở 3.0s ×1.25 Recovery!",
           "damage": 30,
           "radius": 14,
           "cooldown": 24.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "Thính Giác Săn Mồi: Chạy nhanh (sprint), nhảy hoặc đập block sinh tiếng ồn thu hút Forsaken; đi lẻn (Shift) giảm ồn! Bỏ mù Darkness, đổi thành vòng an toàn tâm r<=3.0b.",
       "icon": "assets/bosses/forsaken.png",
       "hasPhases": true
     },
@@ -1736,7 +1753,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "TremorAtomicBreath",
           "viName": "Hơi Thở Nguyên Tử",
-          "vfx": "[Beam Thẳng 18b · 0.8s] Gai lưng & miệng tụ sáng xanh neon + khóa trục 18b (không bẻ góc khi bắn) → né ngang!",
+          "vfx": "[V3 · Beam Thẳng 18b · 1.4s] Sạc HeavenBeam 3D khóa trục 18b → né ngang rồi dồn sát thương 1.2s ×1.15 Recovery!",
           "damage": 28,
           "radius": 18,
           "cooldown": 9.0,
@@ -1745,7 +1762,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "TremorTailQuake",
           "viName": "Quất Đuôi Địa Chấn",
-          "vfx": "[Cung Đuôi 135° · 10b · 0.8s] Quét đuôi hình quạt rộng phía trước kèm bụi địa chấn → né ra ngoài cung quét!",
+          "vfx": "[V3 · Cung Đuôi 135° · 10b · 1.4s] Quét đuôi địa chấn rộng → thoát cung quét rồi tận dụng 1.2s ×1.15 Recovery!",
           "damage": 24,
           "radius": 10,
           "cooldown": 12.0,
@@ -1754,13 +1771,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "TremorNuclearMeltdown",
           "viName": "Tan Chảy Lò Phản Ứng",
-          "vfx": "[Ultimate · AoE 15b · 1.4s] Lõi chuyển đỏ→trắng + vòng cảnh báo 15b → thoát khỏi bán kính (1 hit 36 DMG)!",
+          "vfx": "[Ultimate V3 · 40s CD · Donut Vòng Xanh An Toàn r=5..7b · 15b · 2.0s] Chạy vào VÒNG XANH (5–7b) để sống sót → lộ lưng 3.0s ×1.25!",
           "damage": 36,
           "radius": 15,
           "cooldown": 27.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "Pilot Kaiju V3: Meltdown 40s CD với 2-stage telegraph 2.0s & VÒNG XANH AN TOÀN DONUT (r=5..7b); Atomic Breath, Tail Quake & Meltdown đều có Recovery Window.",
       "icon": "assets/bosses/tremorzilla.png",
       "hasPhases": true
     },
@@ -1884,7 +1902,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "HullbreakerAbyssalLunge",
           "viName": "Lao Vực Sâu",
-          "vfx": "[Hành Lang Nước 12b · 0.8s] Vệt bọt biển xanh dương chốt hướng trước khi lao húc → né ngang hành lang!",
+          "vfx": "[V3 · Đèn Dụ Ngắt Chiêu 1.0s (`interrupt`)] Đánh >=6 DMG vào Đèn Dụ khi đang tụ sáng 1.0s để hủy cú lao & choáng 2.5s ×1.35!",
           "damage": 22,
           "radius": 12,
           "cooldown": 8.0,
@@ -1893,7 +1911,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "HullbreakerMaelstrom",
           "viName": "Xoáy Nước Khổng Lồ",
-          "vfx": "[Xoáy Hút 10b · 0.8s] Vòng xoáy bong bóng hút vừa phải về tâm rồi nổ cột nước → chạy ngược hướng hút!",
+          "vfx": "[V3 · Xoáy Hút Capped v=3.5 · 10b · 0.8s] Bóng nước xoáy hút nhẹ hơn (v=3.5) rồi nổ cột nước → bơi ngược hướng hút!",
           "damage": 20,
           "radius": 10,
           "cooldown": 11.0,
@@ -1902,13 +1920,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "HullbreakerDepthCrush",
           "viName": "Áp Suất Hủy Diệt",
-          "vfx": "[Ultimate · AoE 14b · 1.4s] Vòng xanh biển đậm 14b ép áp suất rồi bung sóng nước 1 đợt (30 DMG)!",
+          "vfx": "[Ultimate V3 · 40s CD · Donut r<=3.0b · 14b · 1.8s] Vào tâm <=3.0b hoặc thoát >14b → mở 3.0s ×1.25 Recovery!",
           "damage": 30,
           "radius": 14,
           "cooldown": 25.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "Phá Đèn Dụ: Trong 1.0s tụ sáng Abyssal Lunge, đánh >=6 DMG hủy cú lao & choáng 2.5s ×1.35! Maelstrom giới hạn lực hút v=3.5; Depth Crush an toàn tâm r<=3.0b.",
       "icon": "assets/bosses/hullbreaker.png",
       "hasPhases": true
     },
@@ -2030,7 +2049,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "LuxVolcanicEruption",
           "viName": "Núi Lửa Phun Trào",
-          "vfx": "[AoE Cột Magma 12b · 0.8s] Vòng nứt cam-vàng đánh dấu vùng phun 12b → rời vùng cảnh báo (không đặt lava thật)!",
+          "vfx": "[V3 · 5 Làn Dung Nham (`ho=0..288`) · 13b · 1.0s] Đứng vào khe an toàn giữa 5 làn tia lửa → mở 1.2s ×1.15 Recovery!",
           "damage": 28,
           "radius": 12,
           "cooldown": 8.5,
@@ -2039,7 +2058,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "LuxMeteorStomp",
           "viName": "Giẫm Thiên Thạch",
-          "vfx": "[Thiên Thạch 3D Khóa Điểm 10b · 0.8s] Khối Magma 3D rơi từ trên cao xuống đúng vòng marker khóa dưới đất → bước khỏi vòng!",
+          "vfx": "[V3 · 3 Thiên Thạch Đập Vỡ 6s · 10b] Né điểm rơi thiên thạch 3D rồi phá >=2 Thiên Thạch trong 8s để nứt giáp Boss 8.0s ×1.20!",
           "damage": 26,
           "radius": 10,
           "cooldown": 12.0,
@@ -2048,13 +2067,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "LuxExtinctionCataclysm",
           "viName": "Đại Họa Diệt Chủng",
-          "vfx": "[Apex Ultimate · AoE 16b · 1.4s] Vòng cảnh báo 16b + cầu magma cam→trắng → 1 đợt nổ 38 DMG + Slowness II 4s!",
+          "vfx": "[Apex Ultimate V3 · 44s CD · 3 Đợt (12+12+14 DMG) · 16b · 2.2s] Né 3 nhịp nối tiếp (đợt 3 donut r<=3.8b) → thở dốc 3.0s ×1.25!",
           "damage": 38,
           "radius": 16,
           "cooldown": 27.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "3 Thiên Thạch (<Meteor Stomp>): Phá >=2 thiên thạch trong 8s làm nứt giáp 8.0s (×1.20 DMG)! Núi Lửa chia 5 làn tia lửa, Cataclysm 3 đợt (12+12+14 DMG) & mở 3.0s ×1.25 Recovery.",
       "icon": "assets/bosses/luxtructosaurus.png",
       "hasPhases": true
     },
@@ -2113,15 +2133,25 @@ window.TM_WIKI_DATA = {
           "type": "Kỹ năng 2"
         },
         {
+          "name": "DevilInfernoQuadrant",
+          "viName": "Sàn Hỏa Ngục Xoay",
+          "vfx": "[V3 · Nón Lửa Particle 90° · 11b · 1.0s] Rời khỏi múi lửa hạt xoay 90° trước mặt (không đặt block lửa phá địa hình)!",
+          "damage": 14,
+          "radius": 11,
+          "cooldown": 12.0,
+          "type": "Vùng Lửa V3"
+        },
+        {
           "name": "DevilBrimstoneNova",
           "viName": "Tân Tinh Lưu Huỳnh",
-          "vfx": "[Ultimate · AoE 13b · 1.4s] Lõi vàng lưu huỳnh + vòng cảnh báo 13b bùng nổ 1 đợt duy nhất (27 DMG)!",
+          "vfx": "[Ultimate V3 · 38s CD · Donut r<=3.4b · 13b · 1.6s] Vào tâm <=3.4b hoặc thoát >13b → mở 3.0s ×1.25 Recovery!",
           "damage": 27,
           "radius": 13,
           "cooldown": 23.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "Sàn Hỏa Ngục Xoay (particle-only 90° không đốt địa hình) + Brimstone Nova có tâm an toàn r<=3.4b & mở 3.0s ×1.25 Recovery.",
       "icon": "assets/bosses/blazing_devil.png",
       "hasPhases": true
     },
@@ -2164,7 +2194,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "GrimgarEarthquakeSmash",
           "viName": "Chùy Nghiền Địa Chấn",
-          "vfx": "[AoE 7b + Đường Nứt · 0.8s] Giơ rìu đập thẳng tạo vòng 7b & vệt nứt phía trước → rời khỏi vùng đập!",
+          "vfx": "[V3 · Khe Nứt Thẳng 8b · 0.8s] Khe nứt thẳng khóa hướng (không tròn) → né ngang + 1.2s ×1.15 Recovery!",
           "damage": 18,
           "radius": 7,
           "cooldown": 7.5,
@@ -2182,13 +2212,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "GrimgarWarlordRampage",
           "viName": "Chiến Tướng Càn Quét",
-          "vfx": "[Ultimate · 3 Nhịp 10b · 1.4s] Gầm cảnh báo → lao càn quét (8 DMG) → cú bổ kết thúc 10b (16 DMG, tổng 24)!",
+          "vfx": "[Ultimate V3 · 36s CD · 3 Nhịp (6+6+12 DMG) · 10b · 1.4s] Nhịp 5b→7b→10b rõ ràng → kiệt sức 2.5s ×1.30!",
           "damage": 24,
           "radius": 10,
           "cooldown": 22.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "Thanh Giận (0–100): Tích khi nhận sát thương → đầy 100 bật 6.0s Cuồng Nộ rồi tự kiệt sức 2.5s ×1.30! Địa Chấn đi theo khe nứt thẳng 8b.",
       "icon": "assets/bosses/grimgar_bugbear.png",
       "hasPhases": true
     },
@@ -2230,7 +2261,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "MarrowPlagueNova",
           "viName": "Bùng Nổ Dịch Bệnh",
-          "vfx": "[AoE Tròn 8b · 0.8s] Vòng xanh chanh tương phản rõ trên nền hầm mộ → rút khỏi bán kính 8b!",
+          "vfx": "[AoE Tròn 8b · 0.8s] Vòng xanh chanh tương phản rõ + tích 1..5 stack Ôn Dịch → rút khỏi 8b & uống Sữa/đứng Vùng Thanh Tẩy!",
           "damage": 17,
           "radius": 8,
           "cooldown": 8.0,
@@ -2248,13 +2279,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "MarrowPestilenceStorm",
           "viName": "Bão Ôn Dịch",
-          "vfx": "[Ultimate · AoE 12b · 1.4s] Vòng bào tử xanh vàng xoáy 12b bùng nổ 1 đợt (25 DMG) → thoát vòng trong 1.4s!",
+          "vfx": "[Ultimate V3 · 36s CD · Donut r<=2.9b · 12b · 1.6s] Đứng sát tâm <=2.9b hoặc thoát >12b + triệu hồi Vùng Thanh Tẩy → 3.0s ×1.25 Recovery!",
           "damage": 25,
           "radius": 12,
           "cooldown": 23.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "Ôn Dịch 5 Stack (12s): Tích Poison → Weakness + Wither khi trúng đòn; giải sạch tức thì bằng Xô Sữa hoặc bước vào Vùng Thanh Tẩy trắng (<65% HP).",
       "icon": "assets/bosses/blighted_marrow.png",
       "hasPhases": true
     },
@@ -2298,7 +2330,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "MorbexDreadBarrage",
           "viName": "Loạt Đạn Kinh Hoàng",
-          "vfx": "[3 Cầu Quạt Hẹp 14b · 0.8s] Bắn 3 orb tím đen góc -15°/0°/+15° (có khe né rõ, chặn bởi tường) → luồn khe hoặc né ngang!",
+          "vfx": "[V3 · 3 Cầu Quạt Hẹp (`ho=-15/0/+15`) · 14b · 0.8s] Bắn 3 orb tím đen có khe né rõ → luồn khe hoặc né ngang!",
           "damage": 18,
           "radius": 14,
           "cooldown": 7.5,
@@ -2316,13 +2348,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "MorbexSoulHarvest",
           "viName": "Gặt Hái Linh Hồn",
-          "vfx": "[Ultimate · Lưỡi Hái 3D Quét Cung 140° · 13b · 1.4s] Lưỡi Hái 3D khổng lồ quét ngang phía trước → vòng ra sau lưng Boss!",
+          "vfx": "[Ultimate V3 · 36s CD · Lưỡi Hái 3D Cung 140° · 13b · 1.6s] Vòng ra sau lưng Boss → mở 3.0s ×1.25 Recovery!",
           "damage": 26,
           "radius": 13,
           "cooldown": 23.0,
           "type": "Tuyệt Kỹ (<45% HP)"
         }
       ],
+      "v3Signature": "3 Quả Cầu Linh Hồn: Mỗi Orb còn sống giảm 18% sát thương (tối đa -54%). Đạn quạt 3 tia (`ho=-15/0/+15`) + Soul Harvest mở 3.0s ×1.25 Recovery.",
       "icon": "assets/bosses/morbex_feared.png",
       "hasPhases": true
     },
@@ -2379,8 +2412,18 @@ window.TM_WIKI_DATA = {
           "radius": 7,
           "cooldown": 10.0,
           "type": "Kỹ năng 2"
+        },
+        {
+          "name": "FairChallengerShieldParry",
+          "viName": "Thế Đỡ Khiên Thánh",
+          "vfx": "[V3 · Parry 1.5s (`parry`)] Đánh sau lưng hoặc đòn nặng >=14 DMG để phá thế đỡ & làm Boss choáng 1.5s ×1.35!",
+          "damage": 12,
+          "radius": 5,
+          "cooldown": 12.0,
+          "type": "Thế Đỡ V3"
         }
       ],
+      "v3Signature": "MARK Đấu Tay Đôi (20s): Người ngoài MARK gây 40% DMG. Trong FairChallengerShieldParry (1.5s), đánh sau lưng hoặc đòn >=14 DMG phá thế choáng 1.5s (×1.35 DMG).",
       "icon": "assets/bosses/fair_challenger.png",
       "hasPhases": false
     },
@@ -2423,7 +2466,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "MagnetronMagneticPull",
           "viName": "Lực Hút Từ Trường",
-          "vfx": "[6 Mảnh Sắt 3D + Hút 10b · 0.8s] 6 khối sắt 3D bay hội tụ về ngực + lực hút vừa phải rồi xung điện → chạy ra rìa 10b!",
+          "vfx": "[V3 · Pull Cap v=3.5 + 6 Mảnh Sắt 3D · 10b · 1.4s] Chạy ra rìa vòng 10b rồi phản công trong 1.2s ×1.15 Recovery!",
           "damage": 14,
           "radius": 10,
           "cooldown": 7.5,
@@ -2432,13 +2475,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "MagnetronPolarityBeam",
           "viName": "Tia Phân Cực Sấm Sét",
-          "vfx": "[Beam Điện Thẳng 12b · 0.8s] 2 cực từ quay quanh tay rồi bắn tia sét thẳng 12b (chặn bởi tường) → né ngang!",
+          "vfx": "[V3 · Beam Điện Thẳng 12b · 1.1s] Né ngang tia sét thẳng rồi tận dụng 1.2s ×1.15 Recovery lúc cuộn từ hở!",
           "damage": 18,
           "radius": 12,
           "cooldown": 11.0,
           "type": "Kỹ năng 2"
         }
       ],
+      "v3Signature": "Từ Trường Capped (v=3.5): <50% HP kích hoạt 2 Trụ Từ Trường hút nhẹ xung quanh; cả Polarity Beam & Pull đều mở 1.2s ×1.15 Recovery.",
       "icon": "assets/bosses/magnetron.png",
       "hasPhases": false
     },
@@ -2490,13 +2534,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "FarseerMindShatter",
           "viName": "Nghiền Nát Tâm Trí",
-          "vfx": "[Sóng Xung Kích 9b · 0.8s] Vòng sóng tím-trắng mở rộng trên mặt đất → rút khỏi bán kính 9b!",
+          "vfx": "[V3 · Sóng Xung Kích 9b · 0.8s] Rút khỏi vòng sóng 9b → Boss mất tập trung 1.2s ×1.20 Recovery!",
           "damage": 15,
           "radius": 9,
           "cooldown": 11.0,
           "type": "Kỹ năng 2"
         }
       ],
+      "v3Signature": "Ảo Ảnh Tiên Tri: <60% HP triệu hồi 2 Ảo Ảnh Farseer (18 HP); FarseerMindShatter mở 1.2s ×1.20 Recovery.",
       "icon": "assets/bosses/farseer.png",
       "hasPhases": false
     },
@@ -2549,13 +2594,14 @@ window.TM_WIKI_DATA = {
         {
           "name": "MimicLeapingChomp",
           "viName": "Nhảy Vồ Ngoạm",
-          "vfx": "[Khóa Điểm Rơi 5b · 0.8s] Vòng vàng khóa tọa độ tiếp đất trước khi nhảy vồ → bước khỏi vòng 5b!",
+          "vfx": "[V3 Signature · Khóa Điểm 5b · 0.9s → Kẹt Nắp 2.5s ×1.50!] Né khỏi vòng đáp để dụ Boss hụt & lộ sườn +50% DMG trong 2.5s!",
           "damage": 15,
           "radius": 5,
           "cooldown": 8.5,
           "type": "Kỹ năng 2"
         }
       ],
+      "v3Signature": "STAGGER_WINDOW: Né cú vồ MimicLeapingChomp khiến Boss kẹt nắp 2.5s (×1.50 DMG); <50% HP phân thân 2 Rương Mồi Nhử nổ 6 DMG khi vỡ.",
       "icon": "assets/bosses/mimic.png",
       "hasPhases": false
     },
@@ -2679,7 +2725,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "WitchHexPotion",
           "viName": "Kaidaia • Lọ Độc Nguyền",
-          "vfx": "[Lọ Độc 3D Khóa Điểm 12b · 0.8s] Ném Lọ Độc 3D rơi xuống vòng đánh dấu 4.5b → bước khỏi điểm rơi!",
+          "vfx": "[V3 · Lọ Độc 3D R=5b · 0.8s] Vòng độc 5b rõ nét với rìa cảnh báo → bước khỏi điểm rơi!",
           "damage": 13,
           "radius": 12,
           "cooldown": 6.5,
@@ -2687,8 +2733,8 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "WitchCovenRitual",
-          "viName": "Kaidaia • Nghi Lễ Hắc Ám",
-          "vfx": "[Vòng Rune 10b · 0.8s] Vòng rune tím bám mặt đất + hạt Enchant & Dragon Breath → rời vòng 10b!",
+          "viName": "Kaidaia • Ngũ Mang Tinh Hắc Ám",
+          "vfx": "[V3 · Ngũ Mang Tinh (`ho`) + Donut r<=2.5b · 10b · 1.2s] Đứng sát tâm <=2.5b hoặc lùi >10b → mở 1.2s ×1.20 Recovery!",
           "damage": 15,
           "radius": 10,
           "cooldown": 11.0,
@@ -2697,7 +2743,7 @@ window.TM_WIKI_DATA = {
         {
           "name": "MalificaiaBloodHex",
           "viName": "Malificaia • Lọ Độc Huyết Nguyền",
-          "vfx": "[Lọ 3D Khóa Điểm 12b · 0.8s] Nhị Tỷ ném Lọ Độc 3D xuống vòng đánh dấu → né khỏi điểm vỡ!",
+          "vfx": "[Lọ 3D Khóa Điểm 12b · 0.8s] Nhị Tỷ ném Lọ Độc 3D xuống vòng đánh dấu 5b → né khỏi điểm vỡ!",
           "damage": 14,
           "radius": 10,
           "cooldown": 7.0,
@@ -2705,14 +2751,15 @@ window.TM_WIKI_DATA = {
         },
         {
           "name": "SylvanaiaDeathRitual",
-          "viName": "Sylvanaia • Nghi Lễ Hắc Ám",
-          "vfx": "[Vòng Rune 10b · 0.8s] Tam Muội mở vòng rune xanh ngọc bám đất + hơi rồng bùng nổ → rời khỏi vòng 10b!",
+          "viName": "Sylvanaia • Nghi Lễ Băng Nguyền",
+          "vfx": "[V3 · Donut r<=2.5b · 10b · 1.1s] Đứng sát tâm <=2.5b hoặc thoát >10b → mở 1.2s ×1.20 Recovery!",
           "damage": 14,
           "radius": 9.5,
           "cooldown": 9.0,
           "type": "Tam Muội (Model riêng)"
         }
       ],
+      "v3Signature": "Coven Link: Khi >=2 chị em đứng trong 8 block nhận -35% DMG; mỗi chị ngã xuống sẽ buff Speed II + Strength I cho đồng đội còn sống; WitchCovenRitual vẽ Ngũ Mang Tinh với tâm an toàn r<=2.5b.",
       "icon": "assets/bosses/witch_sister.png",
       "hasPhases": false
     }

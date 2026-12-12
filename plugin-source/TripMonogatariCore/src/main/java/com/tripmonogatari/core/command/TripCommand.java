@@ -2,6 +2,7 @@ package com.tripmonogatari.core.command;
 
 import com.tripmonogatari.core.TripMonogatariPlugin;
 import com.tripmonogatari.core.boss.BossCombatListener;
+import com.tripmonogatari.core.boss.BossMechanicsListener;
 import com.tripmonogatari.core.character.AwakeningManager;
 import com.tripmonogatari.core.character.CharacterGui;
 import com.tripmonogatari.core.character.ElementManager;
@@ -26,10 +27,11 @@ import org.bukkit.entity.Player;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Native Paper 26.3 Brigadier command `/trip`
- * (curios | character | race | element | skill | awaken | waystone | grave | status | admin | reload).
+ * (curios | character | race | element | skill | awaken | rank | dummy | waystone | grave | status | admin | reload).
  */
 public final class TripCommand implements BasicCommand {
 
@@ -38,6 +40,7 @@ public final class TripCommand implements BasicCommand {
     private final WaystoneManager waystones;
     private final CorpseGraveManager graves;
     private final BossCombatListener bossCombat;
+    private final BossMechanicsListener bossMechanics;
     private final CharacterGui characterGui;
     private final RaceManager raceManager;
     private final ElementManager elementManager;
@@ -51,6 +54,7 @@ public final class TripCommand implements BasicCommand {
         WaystoneManager waystones,
         CorpseGraveManager graves,
         BossCombatListener bossCombat,
+        BossMechanicsListener bossMechanics,
         CharacterGui characterGui,
         RaceManager raceManager,
         ElementManager elementManager,
@@ -63,6 +67,7 @@ public final class TripCommand implements BasicCommand {
         this.waystones = waystones;
         this.graves = graves;
         this.bossCombat = bossCombat;
+        this.bossMechanics = bossMechanics;
         this.characterGui = characterGui;
         this.raceManager = raceManager;
         this.elementManager = elementManager;
@@ -77,6 +82,7 @@ public final class TripCommand implements BasicCommand {
         WaystoneManager waystones,
         CorpseGraveManager graves,
         BossCombatListener bossCombat,
+        BossMechanicsListener bossMechanics,
         CharacterGui characterGui,
         RaceManager raceManager,
         ElementManager elementManager,
@@ -85,7 +91,7 @@ public final class TripCommand implements BasicCommand {
         ProfileStorage profileStorage
     ) {
         TripCommand cmd = new TripCommand(
-            plugin, curios, waystones, graves, bossCombat,
+            plugin, curios, waystones, graves, bossCombat, bossMechanics,
             characterGui, raceManager, elementManager, awakeningManager, elementSkillManager, profileStorage
         );
         plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
@@ -117,13 +123,18 @@ public final class TripCommand implements BasicCommand {
             case "awaken" -> {
                 if (!isRaceElementEnabled(sender)) return;
                 if (sender instanceof Player p) {
-                    PlayerProfile profile = profileStorage.getOrCreateCached(p.getUniqueId());
-                    if (!profile.hasRace()) {
-                        p.sendMessage(Component.text("✦ Vui lòng chọn Tộc trước qua /trip race!", NamedTextColor.YELLOW));
-                        characterGui.openRaceSelect(p);
-                        return;
-                    }
-                    awakeningManager.triggerAwakening(p);
+                    characterGui.openElementChoice(p);
+                }
+            }
+            case "rank" -> {
+                if (sender instanceof Player p) {
+                    bossMechanics.upgradeHeldItemRank(p);
+                }
+            }
+            case "dummy" -> {
+                if (sender instanceof Player p) {
+                    boolean clear = args.length > 1 && ("clear".equalsIgnoreCase(args[1]) || "remove".equalsIgnoreCase(args[1]));
+                    bossMechanics.spawnOrClearDummy(p, clear);
                 }
             }
             case "skill", "cast" -> {
@@ -158,9 +169,10 @@ public final class TripCommand implements BasicCommand {
                     return;
                 }
                 plugin.reloadConfig();
-                sender.sendMessage(Component.text("✦ Đã tải lại config.yml của TripMonogatariCore!", NamedTextColor.GREEN));
+                bossMechanics.reloadMechanicsConfig();
+                sender.sendMessage(Component.text("✦ Đã tải lại config.yml & boss-mechanics.yml của TripMonogatariCore!", NamedTextColor.GREEN));
             }
-            default -> sender.sendMessage(Component.text("Lệnh: /trip <curios|character|race|element|skill|awaken|waystone|grave|status|reload>", NamedTextColor.YELLOW));
+            default -> sender.sendMessage(Component.text("Lệnh: /trip <curios|character|race|element|skill|awaken|rank|dummy|waystone|grave|status|reload>", NamedTextColor.YELLOW));
         }
     }
 
@@ -169,11 +181,54 @@ public final class TripCommand implements BasicCommand {
             sender.sendMessage(Component.text("Bạn không có quyền admin!", NamedTextColor.RED));
             return;
         }
+        if (args.length >= 2 && "recover".equalsIgnoreCase(args[1])) {
+            if (args.length < 5) {
+                sender.sendMessage(Component.text("Dùng: /trip admin recover <bossUuid> <ticks> <mult>", NamedTextColor.YELLOW));
+                return;
+            }
+            try {
+                UUID bossUuid = UUID.fromString(args[2]);
+                long ticks = Long.parseLong(args[3]);
+                double mult = Double.parseDouble(args[4]);
+                bossMechanics.triggerRecoveryWindow(bossUuid, ticks, mult);
+            } catch (IllegalArgumentException e) {
+                sender.sendMessage(Component.text("Tham số recover không hợp lệ.", NamedTextColor.RED));
+            }
+            return;
+        }
+        if (args.length >= 2 && "parry".equalsIgnoreCase(args[1])) {
+            if (args.length < 4) {
+                sender.sendMessage(Component.text("Dùng: /trip admin parry <bossUuid> <ticks>", NamedTextColor.YELLOW));
+                return;
+            }
+            try {
+                UUID bossUuid = UUID.fromString(args[2]);
+                long ticks = Long.parseLong(args[3]);
+                bossMechanics.triggerParryWindow(bossUuid, ticks);
+            } catch (IllegalArgumentException e) {
+                sender.sendMessage(Component.text("Tham số parry không hợp lệ.", NamedTextColor.RED));
+            }
+            return;
+        }
+        if (args.length >= 2 && "interrupt".equalsIgnoreCase(args[1])) {
+            if (args.length < 4) {
+                sender.sendMessage(Component.text("Dùng: /trip admin interrupt <bossUuid> <ticks>", NamedTextColor.YELLOW));
+                return;
+            }
+            try {
+                UUID bossUuid = UUID.fromString(args[2]);
+                long ticks = Long.parseLong(args[3]);
+                bossMechanics.triggerInterruptWindow(bossUuid, ticks);
+            } catch (IllegalArgumentException e) {
+                sender.sendMessage(Component.text("Tham số interrupt không hợp lệ.", NamedTextColor.RED));
+            }
+            return;
+        }
         if (!isRaceElementEnabled(sender)) {
             return;
         }
         if (args.length < 4) {
-            sender.sendMessage(Component.text("Dùng: /trip admin <race|element> <player> <VALUE>", NamedTextColor.YELLOW));
+            sender.sendMessage(Component.text("Dùng: /trip admin <race|element|recover|parry|interrupt> ...", NamedTextColor.YELLOW));
             return;
         }
         Player target = Bukkit.getPlayerExact(args[2]);
@@ -218,10 +273,13 @@ public final class TripCommand implements BasicCommand {
     @Override
     public Collection<String> suggest(CommandSourceStack stack, String[] args) {
         if (args.length <= 1) {
-            return List.of("curios", "character", "race", "element", "skill", "awaken", "waystone", "grave", "status", "admin", "reload");
+            return List.of("curios", "character", "race", "element", "skill", "awaken", "rank", "dummy", "waystone", "grave", "status", "admin", "reload");
+        }
+        if ("dummy".equalsIgnoreCase(args[0]) && args.length == 2) {
+            return List.of("spawn", "clear");
         }
         if ("admin".equalsIgnoreCase(args[0])) {
-            if (args.length == 2) return List.of("race", "element");
+            if (args.length == 2) return List.of("race", "element", "recover", "parry", "interrupt");
             if (args.length == 3) return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
             if (args.length == 4) {
                 if ("race".equalsIgnoreCase(args[1])) {

@@ -40,48 +40,87 @@ ChallengerJudgmentThrust_Hit:
   Skills:
     - damage{a=17} @Target
 
+# 4.3 FairChallengerShieldParry (V3 Wave 2): 12s CD | 1.5s parry stance (front blocks 75% + 4 reflect; backstab/heavy >=14 DMG breaks -> 1.5s x1.35 stagger)
+FairChallengerShieldParry:
+  Cooldown: 12
+  Conditions:
+    - targetwithin{9}
+  Skills:
+    - state{mid=trip_fair_challenger;s=skill_1;li=2;lo=3} @Self
+    - actionmessage{m="&b&l👑 FAIR CHALLENGER — &eThế Đỡ Khiên Thánh (1.5s)! &7(Đánh sau lưng hoặc đòn nặng >=14 DMG để phá choáng!)"} @PlayersInRadius{r=34}
+    - sound{s=item.shield.block;v=1.6;p=0.95} @Self
+    - effect:particlesphere{p=dust;color=#6AE4FF;size=1.5;r=2.1;a=28;y=1.3} @Self
+    - command{c="trip admin parry <caster.uuid> 30"} @Self
+    - delay 30
+    - sound{s=entity.player.attack.sweep;v=1.8;p=1.0} @Self
+    - effect:particles{p=sweep_attack;a=8;hs=2.4;vs=0.5;s=0.05;y=1.2} @Self
+    - damage{a=12} @PlayersInCone{a=120;r=5}
+
 # ==================== 6. MAGNETRON (Mini T3) ====================
-# 6.1 MagnetronMagneticPull: 7.5s | 10b + 6x 3D Converging Iron Shards + bounded pull | 14 DMG | 0.8s (16t)
+# 6.1 MagnetronMagneticPull (V3): 11s CD | R=10b -> 28t (1.4s) telegraph + 3D Discharge Ring & Iron Shards + 1.2s Recovery Window (x1.15)
 MagnetronMagneticPull:
-  Cooldown: 7
+  Cooldown: 11
   Conditions:
     - targetwithin{14}
   Skills:
     - state{mid=trip_magnetron;s=skill_1;li=2;lo=3} @Self
-    - actionmessage{m="&9&l⚡ MAGNETRON — &bLực Hút Từ Trường! &7(Chạy ra rìa vòng 10b!)"} @PlayersInRadius{r=36}
-    - sound{s=block.beacon.ambient;v=1.7;p=1.25} @Self
+    - actionmessage{m="&9&l⚡ MAGNETRON — &bLực Hút Từ Trường (1.4s)! &7(Thoát ra rìa vòng 10b để né nổ!)"} @PlayersInRadius{r=36}
+    - sound{s=trip_monogatari:combat.telegraph_lock;v=1.5;p=1.05} @Self
+    - sound{s=block.beacon.ambient;v=1.3;p=1.25} @Self
     - command{c="execute positioned <caster.l.x> <caster.l.y> <caster.l.z> rotated <caster.l.yaw> 0 run function trip_monogatari:boss_vfx/magnetron_shards"} @Self
+    - command{c="execute positioned <caster.l.x> <caster.l.y> <caster.l.z> run function trip_monogatari:boss_vfx/discharge_pulse"} @Self
     - effect:particlering{p=dust;color=#3B82F6;size=1.8;r=10;points=60;y=0.2} @Self
-    - delay 10
-    - pull{v=5.5} @PlayersInRadius{r=10}
-    - delay 6
-    - sound{s=entity.lightning_bolt.impact;v=1.5;p=1.35} @Self
+    - delay 12
+    - effect:particlering{p=dust;color=#EF4444;size=1.9;r=10;points=64;y=0.25} @Self
+    - pull{v=3.5} @PlayersInRadius{r=10}
+    - delay 16
+    - sound{s=trip_monogatari:combat.heavy_smash;v=1.6;p=1.15} @Self
+    - sound{s=entity.lightning_bolt.impact;v=1.3;p=1.35} @Self
     - effect:particlesphere{p=electric_spark;r=4.2;a=44;y=1.4} @Self
     - damage{a=14} @PlayersInRadius{r=10}
+    # Recovery Window (V3 Sec 2.2): 1.2s (24t) at x1.15 damage
+    - state{mid=trip_magnetron;s=hurt;li=2;lo=3} @Self
+    - command{c="trip admin recover <caster.uuid> 24 1.15"} @Self
+    - actionmessage{m="&e✦ [QUÁ TẢI] Magnetron xả nhiệt — +15% sát thương trong 1.2s!"} @PlayersInRadius{r=36}
 
-# 6.2 MagnetronPolarityBeam: 11s | 12b locked electric beam | 18 DMG | 0.8s (16t)
+# 6.2 MagnetronPolarityBeam (V3): 11s CD | 12b locked electric beam | 18 DMG | 22t (1.1s) + 1.2s Recovery Window
 MagnetronPolarityBeam:
-  Cooldown: 10
+  Cooldown: 11
   Conditions:
     - targetwithin{15}
   Skills:
     - state{mid=trip_magnetron;s=skill_2;li=2;lo=3} @Self
-    - actionmessage{m="&9&l⚡ MAGNETRON — &bTia Phân Cực Sấm Sét! &7(Né ngang trục tia điện 12b!)"} @PlayersInRadius{r=36}
-    - sound{s=block.copper_bulb.turn_on;v=1.8;p=0.85} @Self
+    - actionmessage{m="&9&l⚡ MAGNETRON — &bTia Phân Cực Sấm Sét (1.1s)! &7(Né ngang trục tia điện 12b!)"} @PlayersInRadius{r=36}
+    - sound{s=trip_monogatari:combat.telegraph_lock;v=1.5;p=0.95} @Self
+    - sound{s=block.copper_bulb.turn_on;v=1.4;p=0.85} @Self
     - skill{s=MagnetronPolarityBeam_Locked} @TargetLocation
 
 MagnetronPolarityBeam_Locked:
   Skills:
     - effect:particleline{p=dust;color=#60A5FA;size=1.7;db=0.4;fromOrigin=true;yOffset=1.55} @Origin
     - effect:particlering{p=dust;color=#EF4444;size=1.3;r=1.8;points=16;y=1.6} @Self
-    - delay 16
-    - sound{s=entity.trident.thunder;v=1.5;p=1.4} @Self
+    - delay 22
+    - sound{s=trip_monogatari:combat.beam_cannon;v=1.6;p=1.1} @Self
+    - sound{s=entity.trident.thunder;v=1.2;p=1.4} @Self
     - projectile{v=30;i=1;hR=1.0;vR=1.5;mr=12;sb=true;hnp=true;syo=1.55;tyo=1.0;sE=false;onTick=VfxLineElectric;onHit=MagnetronPolarityBeam_Hit} @Origin
+    - state{mid=trip_magnetron;s=hurt;li=2;lo=3} @Self
+    - command{c="trip admin recover <caster.uuid> 24 1.15"} @Self
+    - actionmessage{m="&e✦ [QUÁ TẢI] Cuộn từ hở — +15% sát thương trong 1.2s!"} @PlayersInRadius{r=36}
 
 MagnetronPolarityBeam_Hit:
   Skills:
     - effect:particles{p=electric_spark;a=18;hs=0.8;vs=0.8;s=0.1;y=1.0} @Target
     - damage{a=18} @Target
+
+# 6.3 MagnetronSpawnPylons (V3 Wave 1 Polish <50% HP): 2 Magnetic Pylons
+MagnetronSpawnPylons:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_magnetron;s=phase_enrage;li=2;lo=4} @Self
+    - sound{s=block.beacon.activate;v=1.6;p=1.2} @Self
+    - effect:particlering{p=electric_spark;r=5;points=40;y=0.4} @Self
+    - summon{type=TRIP_ADD_MAGNETRON_PYLON;amount=2;radius=5;yRadius=0.5} @Self
+    - actionmessage{m="&9&l⚡ MAGNETRON — &bKích hoạt 2 Trụ Từ Trường! &7(Phá hủy trụ để hết bị kéo!)"} @PlayersInRadius{r=38}
 
 # ==================== 5. FARSEER (Mini T3) ====================
 # 5.1 FarseerPsychicBeam: 7s | 14b narrow locked psychic beam | 16 DMG | 0.8s (16t)
@@ -124,45 +163,86 @@ FarseerMindShatter:
     - sound{s=block.amethyst_block.break;v=1.8;p=0.8} @Self
     - effect:particlering{p=witch;r=9;points=60;y=0.8} @Self
     - damage{a=15} @PlayersInRadius{r=9}
+    - delay 4
+    - state{mid=trip_farseer;s=hurt;li=2;lo=3} @Self
+    - command{c="trip admin recover <caster.uuid> 24 1.20"} @Self
+    - actionmessage{m="&d✦ [LỖ HỔNG TÂM LINH] Farseer mất tập trung — +20% sát thương trong 1.2s!"} @PlayersInRadius{r=36}
 
-# ==================== 1. MIMIC (Mini T1) ====================
-# 1.1 MimicTongueLash: 5.5s | 6b front sweep arc + 3D Crimson Tongue! | 12 DMG | 0.8s (16t)
+# 5.3 FarseerSummonIllusions (V3 Wave 2 <60% HP): Summon 2 Farseer Illusions
+FarseerSummonIllusions:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_farseer;s=phase_enrage;li=2;lo=4} @Self
+    - sound{s=entity.illusioner.mirror_move;v=1.7;p=1.0} @Self
+    - effect:particlesphere{p=witch;r=2.6;a=32;y=1.5} @Self
+    - summon{type=TRIP_ADD_FARSEER_ILLUSION;amount=2;radius=5;yRadius=0.5} @Self
+    - actionmessage{m="&d&l👁 FARSEER — &5Ảo Ảnh Đa Chiều! &7(Hạ 2 phân thân để giữ đội hình!)"} @PlayersInRadius{r=38}
+
+# ==================== 1. MIMIC (Mini T1 — Signature: STAGGER_WINDOW) ====================
+# 1.1 MimicTongueLash (V3): 6s CD | 6b front sweep + 3D Crimson Tongue + lock SFX | 12 DMG | 0.8s (16t)
 MimicTongueLash:
-  Cooldown: 5
+  Cooldown: 6
   Conditions:
     - targetwithin{9}
   Skills:
     - state{mid=trip_mimic;s=skill_1;li=2;lo=3} @Self
-    - actionmessage{m="&6&l📦 MIMIC — &cQuất Lưỡi! &7(Né sang hai bên hoặc lùi khỏi cung 6b!)"} @PlayersInRadius{r=26}
-    - sound{s=block.chest.open;v=1.6;p=0.75} @Self
+    - actionmessage{m="&6&l📦 MIMIC — &cQuất Lưỡi (0.8s)! &7(Né sang hai bên hoặc lùi khỏi cung 6b!)"} @PlayersInRadius{r=26}
+    - sound{s=trip_monogatari:combat.telegraph_lock;v=1.4;p=1.2} @Self
+    - sound{s=block.chest.open;v=1.4;p=0.75} @Self
     - effect:particleline{p=dust;color=#BE123C;size=1.6;db=0.4;fromOrigin=true;yOffset=0.85} @Target
     - delay 16
     - command{c="execute positioned <caster.l.x> <caster.l.y> <caster.l.z> rotated <caster.l.yaw> 0 run function trip_monogatari:boss_vfx/mimic_tongue"} @Self
-    - sound{s=entity.frog.tongue;v=1.8;p=0.7} @Self
+    - sound{s=trip_monogatari:combat.pierce_hit;v=1.5;p=0.9} @Self
+    - sound{s=entity.frog.tongue;v=1.5;p=0.7} @Self
     - effect:particles{p=sweep_attack;a=6;hs=2.2;vs=0.4;s=0.05;y=0.9} @Self
     - damage{a=12} @PlayersInCone{a=100;r=6}
 
-# 1.2 MimicLeapingChomp: 8.5s | 5b target-locked landing circle | 15 DMG | 0.8s (16t)
+# 1.2 MimicLeapingChomp (V3): 9s CD | 5b target-locked landing circle + 3D Telegraph Ring + STAGGER_WINDOW (2.5s x1.50)
 MimicLeapingChomp:
-  Cooldown: 8
+  Cooldown: 9
   Conditions:
     - targetwithin{10}
   Skills:
     - state{mid=trip_mimic;s=skill_2;li=2;lo=3} @Self
-    - actionmessage{m="&6&l📦 MIMIC — &eNhảy Vồ Ngoạm! &7(Né khỏi vòng đáp 5b!)"} @PlayersInRadius{r=26}
-    - sound{s=entity.evoker_fangs.attack;v=1.5;p=0.85} @Self
+    - actionmessage{m="&6&l📦 MIMIC — &eNhảy Vồ Ngoạm (0.9s)! &7(Né khỏi vòng đáp 5b để phản công x1.5!)"} @PlayersInRadius{r=26}
+    - sound{s=trip_monogatari:combat.telegraph_lock;v=1.5;p=1.0} @Self
+    - sound{s=entity.evoker_fangs.attack;v=1.3;p=0.85} @Self
     - skill{s=MimicLeapingChomp_Locked} @TargetLocation
 
 MimicLeapingChomp_Locked:
   Skills:
+    - command{c="execute positioned <origin.l.x> <origin.l.y> <origin.l.z> run function trip_monogatari:boss_vfx/telegraph_ring"} @Origin
     - effect:particlering{p=dust;color=#F59E0B;size=1.7;r=5;points=36;y=0.2} @Origin
-    - delay 8
+    - delay 9
     - effect:particlering{p=dust;color=#FFFFFF;size=1.7;r=5;points=36;y=0.25} @Origin
-    - delay 8
+    - delay 9
     - leap{v=220} @Origin
-    - sound{s=block.chest.close;v=1.8;p=0.65} @Origin
+    - sound{s=trip_monogatari:combat.heavy_smash;v=1.5;p=0.95} @Origin
+    - sound{s=block.chest.close;v=1.5;p=0.65} @Origin
     - effect:particles{p=crit;a=22;hs=2.0;vs=0.6;s=0.08;y=0.6} @Origin
     - damage{a=15} @PlayersNearOrigin{r=5}
+    # Signature STAGGER_WINDOW (V3 Sec 4 & 11): 2.5s (50t) at x1.50 damage while chest stays wide open!
+    - delay 4
+    - state{mid=trip_mimic;s=hurt;li=2;lo=3} @Self
+    - effect:particles{p=totem_of_undying;a=20;hs=0.9;vs=0.9;s=0.05;y=1.2} @Self
+    - command{c="trip admin recover <caster.uuid> 50 1.50"} @Self
+    - actionmessage{m="&a✦ [HỞ SƯỜN] Mimic bị choáng sau cú vồ — +50% sát thương trong 2.5s!"} @PlayersInRadius{r=26}
+
+# 1.3 MimicSummonDecoys & MimicDecoyExplode (V3 Wave 1 Polish <50% HP)
+MimicSummonDecoys:
+  Cooldown: 9999
+  Skills:
+    - state{mid=trip_mimic;s=phase_enrage;li=2;lo=4} @Self
+    - sound{s=entity.illusioner.cast_spell;v=1.5;p=0.9} @Self
+    - effect:particles{p=campfire_cosy_smoke;a=24;hs=1.6;vs=0.8;s=0.05;y=0.8} @Self
+    - summon{type=TRIP_ADD_MIMIC_DECOY;amount=2;radius=4;yRadius=0.5} @Self
+    - actionmessage{m="&6&l📦 MIMIC — &ePhân Thân Rương Mồi Nhử! &7(Coi chừng nổ khi mở nhầm rương!)"} @PlayersInRadius{r=32}
+
+MimicDecoyExplode:
+  Skills:
+    - sound{s=entity.generic.explode;v=1.2;p=1.3} @Self
+    - effect:particles{p=campfire_cosy_smoke;a=18;hs=0.9;vs=0.7;s=0.05;y=0.6} @Self
+    - damage{a=6} @PlayersInRadius{r=3}
 
 # ==================== 3. TAM TỶ PHÙ THỦY (3 Separate Models!) ====================
 # 3.2 WitchHexPotion: 6.5s | 12b target-locked 3D Lobbed Splash Potion! | 13 DMG | 0.8s (16t)
@@ -179,31 +259,59 @@ WitchHexPotion:
 WitchHexPotion_Locked:
   Skills:
     - command{c="execute positioned <origin.x> <origin.y> <origin.z> run function trip_monogatari:boss_vfx/witch_potion_drop"} @Origin
-    - effect:particlering{p=dust;color=#84CC16;size=1.7;r=4.5;points=36;y=0.2} @Origin
+    - effect:particlering{p=dust;color=#84CC16;size=1.7;r=5;points=40;y=0.2} @Origin
+    - effect:particlering{p=dust;color=#A855F7;size=1.3;r=2.5;points=24;y=0.25} @Origin
     - delay 8
-    - effect:particlering{p=dust;color=#FFFFFF;size=1.6;r=4.5;points=36;y=0.25} @Origin
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.6;r=5;points=40;y=0.25} @Origin
     - delay 8
     - sound{s=entity.splash_potion.break;v=1.7;p=0.9} @Origin
-    - effect:particles{p=witch;a=32;hs=2.4;vs=0.8;s=0.08;y=0.5} @Origin
-    - damage{a=13} @PlayersNearOrigin{r=4.5}
+    - effect:particles{p=witch;a=32;hs=2.6;vs=0.8;s=0.08;y=0.5} @Origin
+    - damage{a=13} @PlayersNearOrigin{r=5}
 
-# 3.3 WitchCovenRitual: 11s | 10b ground rune circle + enchant/dragon_breath | 15 DMG | 0.8s (16t)
+# 3.3 WitchCovenRitual (V3 Wave 2): Horizontal Pentagram + Donut safe inner eye (r<=2.5) + 1.2s Recovery (x1.20)
 WitchCovenRitual:
-  Cooldown: 10
+  Cooldown: 14
   Conditions:
     - targetwithin{14}
   Skills:
     - state{mid=trip_witch_kaidaia;s=skill_2;li=2;lo=3} @Self
-    - actionmessage{m="&5&l✦ TAM TỶ PHÙ THỦY — &dNghi Lễ Hắc Ám! &7(Rời khỏi vòng rune tím 10b!)"} @PlayersInRadius{r=36}
+    - actionmessage{m="&5&l✦ TAM TỶ PHÙ THỦY — &dNgũ Mang Tinh Hắc Ám (1.2s)! &7(Đứng sát tâm <=2.5b hoặc lùi >10b!)"} @PlayersInRadius{r=36}
     - sound{s=entity.witch.celebrate;v=1.6;p=0.85} @Self
+    - effect:particlering{p=dust;color=#22C55E;size=1.5;r=2.5;points=24;y=0.25} @Self
     - effect:particlering{p=dust;color=#C084FC;size=1.8;r=10;points=64;y=0.2} @Self
     - effect:particles{p=enchant;a=28;hs=3.0;vs=1.2;s=0.1;y=1.0} @Self
-    - delay 8
+    - delay 12
     - effect:particlering{p=dust;color=#FFFFFF;size=1.8;r=10;points=64;y=0.25} @Self
-    - delay 8
+    - delay 12
     - sound{s=entity.evoker.cast_spell;v=1.7;p=0.9} @Self
+    - projectile{v=22;i=1;hR=0.8;vR=1.3;mr=10;sb=true;hnp=true;syo=1.1;tyo=1.0;sE=false;ho=18;onTick=VfxLineVoid;onHit=WitchPentagram_Hit} @Forward{f=10}
+    - projectile{v=22;i=1;hR=0.8;vR=1.3;mr=10;sb=true;hnp=true;syo=1.1;tyo=1.0;sE=false;ho=162;onTick=VfxLineVoid;onHit=WitchPentagram_Hit} @Forward{f=10}
+    - projectile{v=22;i=1;hR=0.8;vR=1.3;mr=10;sb=true;hnp=true;syo=1.1;tyo=1.0;sE=false;ho=-54;onTick=VfxLineVoid;onHit=WitchPentagram_Hit} @Forward{f=10}
+    - projectile{v=22;i=1;hR=0.8;vR=1.3;mr=10;sb=true;hnp=true;syo=1.1;tyo=1.0;sE=false;ho=90;onTick=VfxLineVoid;onHit=WitchPentagram_Hit} @Forward{f=10}
+    - projectile{v=22;i=1;hR=0.8;vR=1.3;mr=10;sb=true;hnp=true;syo=1.1;tyo=1.0;sE=false;ho=-126;onTick=VfxLineVoid;onHit=WitchPentagram_Hit} @Forward{f=10}
     - effect:particlering{p=dragon_breath;r=10;points=64;y=0.6} @Self
-    - damage{a=15} @PlayersInRadius{r=10}
+    - damage{a=15} @PlayersInRing{min=2.6;max=10.0}
+    - delay 4
+    - state{mid=trip_witch_kaidaia;s=hurt;li=2;lo=3} @Self
+    - command{c="trip admin recover <caster.uuid> 24 1.20"} @Self
+    - actionmessage{m="&d✦ [PHẢN PHỆ MA PHÁP] Kaidaia kiệt sức sau nghi lễ — +20% sát thương trong 1.2s!"} @PlayersInRadius{r=36}
+
+WitchPentagram_Hit:
+  Skills:
+    - effect:particles{p=witch;a=10;hs=0.5;vs=0.5;s=0.06;y=1.0} @Target
+    - damage{a=8} @Target
+
+# 3.4 WitchSisterVengeance (~onDeath on each sister buffs surviving sisters within 30b)
+WitchSisterVengeance:
+  Skills:
+    - potion{t=SPEED;d=200;l=1} @MIR{r=30;t=TRIP_BOSS_WITCH_KAIDAIA}
+    - potion{t=STRENGTH;d=200;l=0} @MIR{r=30;t=TRIP_BOSS_WITCH_KAIDAIA}
+    - potion{t=SPEED;d=200;l=1} @MIR{r=30;t=TRIP_BOSS_WITCH_MALIFICAIA}
+    - potion{t=STRENGTH;d=200;l=0} @MIR{r=30;t=TRIP_BOSS_WITCH_MALIFICAIA}
+    - potion{t=SPEED;d=200;l=1} @MIR{r=30;t=TRIP_BOSS_WITCH_SYLVANAIA}
+    - potion{t=STRENGTH;d=200;l=0} @MIR{r=30;t=TRIP_BOSS_WITCH_SYLVANAIA}
+    - effect:particles{p=witch;a=24;hs=1.2;vs=1.0;s=0.08;y=1.2} @Self
+    - actionmessage{m="&5&l✦ [HUYẾT THỆ PHÙ THỦY] &dMột chị em đã ngã xuống — các chị em còn lại nổi giận!"} @PlayersInRadius{r=38}
 
 # Malificaia (Middle Sister — Lobbed 3D Hex Potion + Crimson Blood Hex)
 MalificaiaBloodHex:
@@ -223,16 +331,21 @@ SylvanaiaDeathRitual:
     - targetwithin{14}
   Skills:
     - state{mid=trip_witch_sylvanaia;s=skill_2;li=2;lo=3} @Self
-    - actionmessage{m="&b&l❄ SYLVANAIA — &dNghi Lễ Hắc Ám! &7(Rời khỏi vòng rune 10b!)"} @PlayersInRadius{r=34}
+    - actionmessage{m="&b&l❄ SYLVANAIA — &dNghi Lễ Băng Nguyền (1.1s)! &7(Đứng sát tâm <=2.5b hoặc lùi >10b!)"} @PlayersInRadius{r=34}
     - sound{s=entity.wither.ambient;v=1.4;p=1.2} @Self
+    - effect:particlering{p=dust;color=#22C55E;size=1.4;r=2.5;points=24;y=0.25} @Self
     - effect:particlering{p=dust;color=#22D3EE;size=1.8;r=10;points=64;y=0.2} @Self
     - effect:particles{p=enchant;a=26;hs=3.0;vs=1.2;s=0.1;y=1.0} @Self
-    - delay 8
+    - delay 11
     - effect:particlering{p=dust;color=#FFFFFF;size=1.8;r=10;points=64;y=0.25} @Self
-    - delay 8
+    - delay 11
     - sound{s=entity.evoker.cast_spell;v=1.6;p=0.85} @Self
     - effect:particlering{p=dragon_breath;r=10;points=64;y=0.6} @Self
-    - damage{a=15} @PlayersInRadius{r=10}
+    - damage{a=15} @PlayersInRing{min=2.6;max=10.0}
+    - delay 4
+    - state{mid=trip_witch_sylvanaia;s=hurt;li=2;lo=3} @Self
+    - command{c="trip admin recover <caster.uuid> 24 1.20"} @Self
+    - actionmessage{m="&b✦ [PHẢN PHỆ MA PHÁP] Sylvanaia kiệt sức — +20% sát thương trong 1.2s!"} @PlayersInRadius{r=34}
 
 # ==================== PROJECTILE TRAIL VFX HELPERS (Lightweight 1-particle ticks) ====================
 VfxLineGold:

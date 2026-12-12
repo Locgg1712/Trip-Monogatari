@@ -371,7 +371,7 @@ public final class ElementSkillManager implements Listener {
             boolean isBoss = BossCombatListener.isBossOrMiniboss(target);
             boolean isPvp = target instanceof Player;
             target.damage(scaledDamage(baseDmg, isBoss, isPvp), magicSource(caster));
-            int sTicks = RaceBalanceRules.scaleControlDurationTicks(slowTicks, isBoss, isPvp, pvpCcMult(), false);
+            int sTicks = RaceBalanceRules.scaleControlDurationTicks(slowTicks, isBoss, isPvp, bossCcMult(), pvpCcMult(), false);
             if (sTicks > 0) {
                 target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, sTicks, isBoss ? 0 : 1));
             }
@@ -543,9 +543,13 @@ public final class ElementSkillManager implements Listener {
     }
 
     private double scaledDamage(double baseDmg, boolean isBoss, boolean isPvp) {
-        double bossMult = plugin.getConfig().getDouble("race-element.boss-damage-multiplier", 0.75);
+        double bossMult = plugin.getConfig().getDouble("race-element.boss-damage-multiplier", 0.50);
         double pvpMult = plugin.getConfig().getDouble("race-element.pvp-damage-multiplier", 0.50);
         return RaceBalanceRules.scaleSkillDamage(baseDmg, isBoss, isPvp, bossMult, pvpMult);
+    }
+
+    private double bossCcMult() {
+        return plugin.getConfig().getDouble("race-element.boss-cc-multiplier", 0.50);
     }
 
     private double pvpCcMult() {

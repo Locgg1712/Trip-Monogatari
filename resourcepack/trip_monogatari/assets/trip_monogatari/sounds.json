@@ -1,0 +1,74 @@
+{
+  "combat.telegraph_lock": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "trip_monogatari:combat/telegraph_lock",
+        "stream": false
+      }
+    ]
+  },
+  "combat.heavy_smash": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "trip_monogatari:combat/heavy_smash",
+        "stream": false
+      }
+    ]
+  },
+  "combat.pierce_hit": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "trip_monogatari:combat/pierce_hit",
+        "stream": false
+      }
+    ]
+  },
+  "combat.beam_cannon": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "trip_monogatari:combat/beam_cannon",
+        "stream": false
+      }
+    ]
+  },
+  "combat.phase_shift": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "trip_monogatari:combat/phase_shift",
+        "stream": false
+      }
+    ]
+  },
+  "combat.boss_victory": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "trip_monogatari:combat/boss_victory",
+        "stream": false
+      }
+    ]
+  },
+  "combat.aura_open": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "trip_monogatari:combat/aura_open",
+        "stream": false
+      }
+    ]
+  },
+  "combat.water_splash": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "trip_monogatari:combat/water_splash",
+        "stream": false
+      }
+    ]
+  }
+}

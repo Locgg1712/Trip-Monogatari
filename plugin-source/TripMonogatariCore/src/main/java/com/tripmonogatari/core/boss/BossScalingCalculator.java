@@ -34,7 +34,7 @@ public final class BossScalingCalculator {
      * HP_final = HP_base * (1 + a * (min(N, maxPlayers) - 1)^b), where b < 1 for diminishing returns.
      */
     public static double scaledMaxHealth(double baseHp, int playerCount, BossTier tier, int maxPlayers) {
-        return scaledMaxHealth(baseHp, playerCount, tier.hpCoeffA, tier.hpExponentB, maxPlayers);
+        return scaledMaxHealth(baseHp, playerCount, tier.hpCoeffA, tier.hpExponentB, maxPlayers, 1.0);
     }
 
     /**
@@ -47,12 +47,27 @@ public final class BossScalingCalculator {
         double exponentB,
         int maxPlayers
     ) {
+        return scaledMaxHealth(baseHp, playerCount, coeffA, exponentB, maxPlayers, 1.0);
+    }
+
+    /**
+     * Configurable overload with optional Solo Factor (V3 Sec 5: e.g. 0.75x HP when N=1 on World Boss).
+     */
+    public static double scaledMaxHealth(
+        double baseHp,
+        int playerCount,
+        double coeffA,
+        double exponentB,
+        int maxPlayers,
+        double soloHpFactor
+    ) {
         if (baseHp <= 0) {
             throw new IllegalArgumentException("baseHp must be positive");
         }
         int clamped = Math.max(1, Math.min(playerCount, Math.max(1, maxPlayers)));
         if (clamped <= 1) {
-            return baseHp;
+            double safeSolo = (Double.isFinite(soloHpFactor) && soloHpFactor > 0.0) ? Math.min(2.0, Math.max(0.25, soloHpFactor)) : 1.0;
+            return baseHp * safeSolo;
         }
         double a = Math.max(0.0, coeffA);
         double b = Math.max(0.05, Math.min(1.0, exponentB));
@@ -74,7 +89,7 @@ public final class BossScalingCalculator {
      * DMG_final = DMG_base * (1 + k_dmg * min(N - 1, maxExtraPlayers)).
      */
     public static double scaledDamage(double baseDamage, int playerCount, BossTier tier, int maxExtraPlayers) {
-        return scaledDamage(baseDamage, playerCount, tier.dmgPerExtraPlayer, maxExtraPlayers);
+        return scaledDamage(baseDamage, playerCount, tier.dmgPerExtraPlayer, maxExtraPlayers, 1.0);
     }
 
     /**
@@ -86,8 +101,25 @@ public final class BossScalingCalculator {
         double dmgPerExtra,
         int maxExtraPlayers
     ) {
+        return scaledDamage(baseDamage, playerCount, dmgPerExtra, maxExtraPlayers, 1.0);
+    }
+
+    /**
+     * Configurable overload with optional Solo Damage Factor (V3 Sec 5: e.g. 0.85x DMG when N=1 on World Boss).
+     */
+    public static double scaledDamage(
+        double baseDamage,
+        int playerCount,
+        double dmgPerExtra,
+        int maxExtraPlayers,
+        double soloDmgFactor
+    ) {
         if (baseDamage <= 0) {
             return 0.0;
+        }
+        if (playerCount <= 1) {
+            double safeSolo = (Double.isFinite(soloDmgFactor) && soloDmgFactor > 0.0) ? Math.min(2.0, Math.max(0.25, soloDmgFactor)) : 1.0;
+            return baseDamage * safeSolo;
         }
         int extra = Math.max(0, Math.min(playerCount - 1, Math.max(0, maxExtraPlayers)));
         return baseDamage * (1.0 + Math.max(0.0, dmgPerExtra) * extra);

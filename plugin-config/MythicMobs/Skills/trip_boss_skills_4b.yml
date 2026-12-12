@@ -25,46 +25,54 @@ VoidWormBeam_Hit:
     - effect:particles{p=dragon_breath;a=18;hs=1.0;vs=1.0;s=0.06;y=1.0} @Target
     - damage{a=26} @Target
 
-# 19.2 VoidWormCoilCrush: 11.5s | 9b contracting coil ring | 24 DMG | 0.8s (16t)
+# 19.2 VoidWormCoilCrush (V3 Wave 3): 11s | 9b 290° coil leaving 70° rear escape corridor + 1.2s Recovery (x1.15)
 VoidWormCoilCrush:
   Cooldown: 11
   Conditions:
     - targetwithin{16}
   Skills:
     - state{mid=trip_void_worm;s=body_coil;li=2;lo=3} @Self
-    - actionmessage{m="&5&l✦ VOID WORM — &dSiết Chặt Vòng Xà! &7(Thoát khỏi vòng 9b đang khép lại!)"} @PlayersInRadius{r=48}
+    - actionmessage{m="&5&l✦ VOID WORM — &dSiết Vòng Xà (1.0s)! &aChạy qua KHE HỞ PHÍA SAU LƯNG!"} @PlayersInRadius{r=48}
     - sound{s=block.end_portal.spawn;v=1.4;p=1.25} @Self
     - effect:particlering{p=dust;color=#A855F7;size=1.8;r=9;points=56;y=0.25} @Self
-    - delay 8
+    - delay 10
     - effect:particlering{p=dust;color=#E879F9;size=1.9;r=6;points=44;y=0.35} @Self
-    - delay 8
+    - delay 10
     - sound{s=entity.enderman.scream;v=1.8;p=0.7} @Self
     - effect:particlering{p=dragon_breath;r=9;points=56;y=0.8} @Self
-    - damage{a=24} @PlayersInRadius{r=9}
-    - throw{v=0.95;vy=0.45} @PlayersInRadius{r=9}
+    - damage{a=24} @PlayersInCone{a=290;r=9}
+    - throw{v=0.95;vy=0.45} @PlayersInCone{a=290;r=9}
+    - delay 4
+    - state{mid=trip_void_worm;s=take_damage;li=2;lo=3} @Self
+    - command{c="trip admin recover <caster.uuid> 24 1.15"} @Self
 
-# 19.3 VoidWormRiftCollapse (Ultimate <45% HP): 25s | 15b | 6x 3D Rift Shards + moderate pull | 34 DMG once | 1.4s (28t)
+# 19.3 VoidWormRiftCollapse (Ultimate <45% HP): 40s | 15b Donut (r<=3.0 safe) + capped pull (v=3.0) + 3.0s Recovery (x1.25)
 VoidWormRiftCollapse:
-  Cooldown: 23
+  Cooldown: 40
   Conditions:
     - targetwithin{22}
   Skills:
     - state{mid=trip_void_worm;s=portal_travel;li=2;lo=4} @Self
-    - actionmessage{m="&d&l✦ VOID WORM — &5SỤP ĐỔ KHÔNG GIAN! &7(Tránh khe nứt tím 15b trong 1.4s!)"} @PlayersInRadius{r=54}
+    - actionmessage{m="&d&l✦ VOID WORM — &5SỤP ĐỔ KHÔNG GIAN (1.8s)! &aVào VÒNG XANH TÂM <=3.0b hoặc thoát >15b!"} @PlayersInRadius{r=54}
     - sound{s=block.end_portal.spawn;v=1.8;p=0.7} @Self
     - command{c="execute positioned <caster.l.x> <caster.l.y> <caster.l.z> rotated <caster.l.yaw> 0 run function trip_monogatari:boss_vfx/void_rift_shards"} @Self
+    - effect:particlering{p=dust;color=#22C55E;size=1.6;r=3.0;points=26;y=0.3} @Self
     - effect:particlering{p=dust;color=#D946EF;size=1.9;r=15;points=80;y=0.2} @Self
     - effect:particlering{p=portal;r=8;points=48;y=0.35} @Self
-    - delay 14
-    - pull{v=4.5} @PlayersInRadius{r=15}
+    - delay 18
+    - pull{v=3.0} @PlayersInRadius{r=15}
     - effect:particlering{p=dust;color=#FFFFFF;size=1.9;r=15;points=80;y=0.25} @Self
-    - delay 14
+    - delay 18
     - state{mid=trip_void_worm;s=body_split_preparation;li=2;lo=4} @Self
     - sound{s=entity.generic.explode;v=2.0;p=0.6} @Self
     - effect:particlesphere{p=dragon_breath;r=5.5;a=56;y=1.6} @Self
     - effect:particlering{p=end_rod;r=15;points=84;y=0.7} @Self
-    - damage{a=34} @PlayersInRadius{r=15}
-    - throw{v=1.1;vy=0.5} @PlayersInRadius{r=15}
+    - damage{a=34} @PlayersInRing{min=3.2;max=15.0}
+    - throw{v=1.1;vy=0.5} @PlayersInRing{min=3.2;max=15.0}
+    - delay 4
+    - state{mid=trip_void_worm;s=take_damage;li=2;lo=4} @Self
+    - command{c="trip admin recover <caster.uuid> 60 1.25"} @Self
+    - actionmessage{m="&d✦ [KHE NỨT HỞ] Void Worm lộ lõi đầu — +25% sát thương trong 3.0s!"} @PlayersInRadius{r=54}
 
 # ==================== 16. WARPED MOSCO (World T3) ====================
 # 16.1 MoscoPounceSlam: 7.5s | 7b target-locked gravity pounce | 20 DMG | 0.8s (16t)
@@ -108,27 +116,43 @@ MoscoHemolymphSpray:
     - effect:particleline{p=crimson_spore;db=0.35;fromOrigin=true;yOffset=1.5} @Target
     - effect:particles{p=dust;color=#EF4444;size=1.8;a=36;hs=3.2;vs=1.0;s=0.1;y=1.2} @Target
     - damage{a=18} @PlayersInCone{a=65;r=12}
+    - delay 4
+    - state{mid=trip_warped_mosco;s=take_damage;li=2;lo=4} @Self
+    - command{c="trip admin recover <caster.uuid> 60 1.50"} @Self
+    - actionmessage{m="&e✦ [LỘ VÒI HÚT] Phản công Warped Mosco — +50% sát thương trong 3.0s!"} @PlayersInRadius{r=42}
 
-# 16.3 MoscoBloodFrenzy (Ultimate <45% HP): 23s | 11b | 28 DMG once | 1.4s (28t)
+# 16.3 MoscoBloodFrenzy (Ultimate <45% HP): 38s | 11b | 28 DMG | 1.6s (32t) + 3.0s Recovery (x1.25)
 MoscoBloodFrenzy:
-  Cooldown: 21
+  Cooldown: 38
   Conditions:
     - targetwithin{18}
   Skills:
     - state{mid=trip_warped_mosco;s=blood_burst;li=2;lo=4} @Self
-    - actionmessage{m="&4&l🩸 WARPED MOSCO — &cCUỒNG HUYẾT! &7(Thoát khỏi vòng 11b trong 1.4s!)"} @PlayersInRadius{r=44}
+    - actionmessage{m="&4&l🩸 WARPED MOSCO — &cCUỒNG HUYẾT (1.6s)! &7(Thoát vòng 11b hoặc phá Túi Huyết!)"} @PlayersInRadius{r=44}
     - sound{s=entity.ender_dragon.flap;v=1.9;p=0.7} @Self
     - effect:particleorbital{p=dust;color=#EF4444;size=1.8;r=6.0;points=24;t=24;i=1;oy=1.5} @Self
     - effect:particlering{p=dust;color=#DC2626;size=1.8;r=11;points=68;y=0.2} @Self
-    - delay 14
+    - delay 16
     - effect:particlering{p=dust;color=#14B8A6;size=1.9;r=11;points=68;y=0.25} @Self
-    - delay 14
+    - delay 16
     - state{mid=trip_warped_mosco;s=wing_slam;li=2;lo=3} @Self
     - sound{s=entity.generic.explode;v=1.9;p=0.8} @Self
     - effect:particlering{p=crimson_spore;r=11;points=72;y=0.8} @Self
     - damage{a=28} @PlayersInRadius{r=11}
     - throw{v=1.05;vy=0.45} @PlayersInRadius{r=11}
     - potion{t=SPEED;d=120;l=1} @Self
+    - delay 4
+    - state{mid=trip_warped_mosco;s=take_damage;li=2;lo=4} @Self
+    - command{c="trip admin recover <caster.uuid> 60 1.25"} @Self
+    - actionmessage{m="&c✦ [CẠN HUYẾT] Warped Mosco thu cánh — +25% sát thương trong 3.0s!"} @PlayersInRadius{r=44}
+
+# 16.4 MoscoSummonBloodSacs (<50% HP): 4 Blood Sacs (-10%/sac; break all -> 2.5s x1.35 stagger)
+MoscoSummonBloodSacs:
+  Cooldown: 9999
+  Skills:
+    - sound{s=entity.slime.squish;v=1.8;p=0.7} @Self
+    - summon{type=TRIP_ADD_BLOOD_SAC;amount=4;radius=9;yRadius=0.5} @Self
+    - actionmessage{m="&c&l🩸 WARPED MOSCO — &4Triệu Hồi 4 Túi Huyết Tương! &7(Phá hết để gây choáng 2.5s!)"} @PlayersInRadius{r=44}
 
 # ==================== 15. THE FORSAKEN (Dungeon T4) ====================
 # 15.1 ForsakenSonicScreech: 8s | 15b sonic cone | 24 DMG | 0.8s (16t)
@@ -145,8 +169,11 @@ ForsakenSonicScreech:
     - delay 16
     - sound{s=entity.warden.sonic_boom;v=2.0;p=0.9} @Self
     - effect:particleline{p=sonic_boom;db=1.4;fromOrigin=true;yOffset=1.9} @Target
-    - damage{a=24} @PlayersInCone{a=55;r=15}
-    - throw{v=0.85;vy=0.3} @PlayersInCone{a=55;r=15}
+    - damage{a=24} @PlayersInCone{a=90;r=15}
+    - throw{v=0.85;vy=0.3} @PlayersInCone{a=90;r=15}
+    - delay 4
+    - state{mid=trip_forsaken;s=hurt;li=2;lo=3} @Self
+    - command{c="trip admin recover <caster.uuid> 24 1.15"} @Self
 
 # 15.2 ForsakenShadowPounce: 10.5s | 8b target-locked pounce circle | 22 DMG | 0.8s (16t)
 ForsakenShadowPounce:
@@ -172,93 +199,129 @@ ForsakenShadowPounce_Locked:
     - effect:particlering{p=sculk_soul;r=8;points=48;y=0.5} @Origin
     - damage{a=22} @PlayersNearOrigin{r=8}
 
-# 15.3 ForsakenAbyssalDarkness (Ultimate <45% HP): 24s | 14b bright-edged dark wave | 30 DMG once | 1.4s (28t)
+# 15.3 ForsakenAbyssalDarkness (Ultimate <45% HP): 38s | 14b Donut (r<=3.0 safe, NO Darkness potion) + 3.0s Recovery (x1.25)
 ForsakenAbyssalDarkness:
-  Cooldown: 22
+  Cooldown: 38
   Conditions:
     - targetwithin{20}
   Skills:
     - state{mid=trip_forsaken;s=phase_enrage;li=2;lo=4} @Self
-    - actionmessage{m="&b&l👁 THE FORSAKEN — &3BÓNG TỐI VỰC THẲM! &7(Chạy ra ngoài viền xanh sáng 14b!)"} @PlayersInRadius{r=48}
+    - actionmessage{m="&b&l👁 THE FORSAKEN — &3BÓNG TỐI VỰC THẲM (1.6s)! &aVào VÒNG XANH TÂM <=3.0b hoặc thoát >14b!"} @PlayersInRadius{r=48}
     - sound{s=entity.warden.angry;v=1.9;p=0.7} @Self
+    - effect:particlering{p=dust;color=#22C55E;size=1.6;r=3.0;points=26;y=0.25} @Self
     - effect:particlering{p=dust;color=#67E8F9;size=2.0;r=14;points=80;y=0.25} @Self
     - effect:particlesphere{p=dust;color=#0891B2;size=1.9;r=4.2;a=48;y=1.8} @Self
-    - delay 14
+    - delay 16
     - effect:particlering{p=dust;color=#FFFFFF;size=2.0;r=14;points=80;y=0.3} @Self
-    - delay 14
+    - delay 16
     - sound{s=entity.warden.sonic_boom;v=2.0;p=0.75} @Self
     - effect:particlering{p=sonic_boom;r=7;points=12;y=1.2} @Self
     - effect:particlering{p=sculk_soul;r=14;points=76;y=0.7} @Self
-    - damage{a=30} @PlayersInRadius{r=14}
-    - throw{v=1.0;vy=0.4} @PlayersInRadius{r=14}
-    - potion{t=DARKNESS;d=60;l=0} @PlayersInRadius{r=14}
+    - damage{a=30} @PlayersInRing{min=3.2;max=14.0}
+    - throw{v=1.0;vy=0.4} @PlayersInRing{min=3.2;max=14.0}
+    - delay 4
+    - state{mid=trip_forsaken;s=hurt;li=2;lo=3} @Self
+    - command{c="trip admin recover <caster.uuid> 60 1.25"} @Self
+    - actionmessage{m="&b✦ [VỌNG ÂM VỠ] The Forsaken mất định hướng — +25% sát thương trong 3.0s!"} @PlayersInRadius{r=48}
 
-# ==================== 18. TREMORZILLA (World T4) ====================
-# 18.1 TremorAtomicBreath: 9s | 18b locked atomic beam | 28 DMG | 0.8s (16t)
+# ==================== 18. TREMORZILLA (World T4 — V3 Pilot Kaiju) ====================
+# 18.1 TremorAtomicBreath (V3): 10s CD | 18b locked atomic beam + 3D HeavenBeam Charge | 28 DMG | 28t (1.4s) + 1.2s Recovery Window
 TremorAtomicBreath:
-  Cooldown: 8
+  Cooldown: 10
   Conditions:
     - targetwithin{24}
   Skills:
     - state{mid=trip_tremorzilla;s=atomic_charge;li=2;lo=3} @Self
-    - actionmessage{m="&a&l☢ TREMORZILLA — &2Hơi Thở Nguyên Tử! &7(Né ngang trục tia xanh 18b!)"} @PlayersInRadius{r=54}
-    - sound{s=entity.warden.sonic_charge;v=2.0;p=0.6} @Self
+    - actionmessage{m="&a&l☢ TREMORZILLA — &2Hơi Thở Nguyên Tử (1.4s)! &7(Né ngang trục tia xanh 18b!)"} @PlayersInRadius{r=54}
+    - sound{s=trip_monogatari:combat.telegraph_lock;v=1.8;p=0.7} @Self
+    - sound{s=entity.warden.sonic_charge;v=1.6;p=0.6} @Self
+    - command{c="execute positioned <caster.l.x> <caster.l.y> <caster.l.z> run function trip_monogatari:boss_vfx/heaven_beam_charge"} @Self
     - skill{s=TremorAtomicBreath_Locked} @TargetLocation
 
 TremorAtomicBreath_Locked:
   Skills:
     - effect:particlesphere{p=dust;color=#4ADE80;size=2.1;r=3.6;a=44;y=3.0} @Self
     - effect:particleline{p=dust;color=#4ADE80;size=2.0;db=0.45;fromOrigin=true;yOffset=2.8} @Origin
-    - delay 16
+    - delay 14
+    - effect:particleline{p=dust;color=#FFFFFF;size=2.1;db=0.45;fromOrigin=true;yOffset=2.8} @Origin
+    - delay 14
     - state{mid=trip_tremorzilla;s=atomic_breath;li=2;lo=4} @Self
-    - sound{s=entity.warden.sonic_boom;v=2.0;p=0.55} @Self
+    - sound{s=trip_monogatari:combat.beam_cannon;v=1.8;p=0.75} @Self
+    - sound{s=entity.warden.sonic_boom;v=1.5;p=0.55} @Self
     - projectile{v=34;i=1;hR=1.4;vR=2.0;mr=18;sb=true;hnp=true;syo=2.8;tyo=1.0;sE=false;onTick=VfxLineAtomic;onHit=TremorAtomicBreath_Hit} @Origin
+    - state{mid=trip_tremorzilla;s=take_damage;li=2;lo=3} @Self
+    - command{c="trip admin recover <caster.uuid> 24 1.15"} @Self
+    - actionmessage{m="&e✦ [XẢ NHIỆT] Cổ họng Tremorzilla hở — +15% sát thương trong 1.2s!"} @PlayersInRadius{r=54}
 
 TremorAtomicBreath_Hit:
   Skills:
     - effect:particles{p=happy_villager;a=24;hs=1.2;vs=1.2;s=0.1;y=1.2} @Target
     - damage{a=28} @Target
 
-# 18.2 TremorTailQuake: 12s | 10b wide tail-sweep cone | 24 DMG | 0.8s (16t)
+# 18.2 TremorTailQuake (V3): 12s CD | 10b tail-sweep cone | 24 DMG | 28t (1.4s for R=10b) + 1.2s Recovery Window
 TremorTailQuake:
-  Cooldown: 11
+  Cooldown: 12
   Conditions:
     - targetwithin{16}
   Skills:
     - state{mid=trip_tremorzilla;s=tail_sweep;li=2;lo=3} @Self
-    - actionmessage{m="&a&l☢ TREMORZILLA — &eQuất Đuôi Địa Chấn! &7(Né khỏi cung quét đuôi 10b!)"} @PlayersInRadius{r=48}
-    - sound{s=entity.ravager.roar;v=1.9;p=0.55} @Self
+    - actionmessage{m="&a&l☢ TREMORZILLA — &eQuất Đuôi Địa Chấn (1.4s)! &7(Né khỏi cung quét đuôi 10b!)"} @PlayersInRadius{r=48}
+    - sound{s=trip_monogatari:combat.telegraph_lock;v=1.7;p=0.75} @Self
+    - sound{s=entity.ravager.roar;v=1.5;p=0.55} @Self
     - effect:particlering{p=dust;color=#4ADE80;size=1.9;r=10;points=64;y=0.25} @Self
-    - delay 16
-    - sound{s=entity.generic.explode;v=2.0;p=0.65} @Self
+    - delay 14
+    - effect:particlering{p=dust;color=#FFFFFF;size=1.9;r=10;points=64;y=0.28} @Self
+    - delay 14
+    - sound{s=trip_monogatari:combat.heavy_smash;v=1.8;p=0.65} @Self
+    - sound{s=entity.generic.explode;v=1.5;p=0.65} @Self
     - effect:particlering{p=dust;color=#86EFAC;size=2.0;r=10;points=68;y=0.55} @Self
     - effect:particles{p=campfire_cosy_smoke;a=32;hs=5.0;vs=0.6;s=0.06;y=0.4} @Self
     - damage{a=24} @PlayersInCone{a=135;r=10}
     - throw{v=1.25;vy=0.55} @PlayersInCone{a=135;r=10}
+    - state{mid=trip_tremorzilla;s=take_damage;li=2;lo=3} @Self
+    - command{c="trip admin recover <caster.uuid> 24 1.15"} @Self
 
-# 18.3 TremorNuclearMeltdown (Ultimate <45% HP): 27s | 15b | 36 DMG once | 1.4s (28t)
+# 18.3 TremorNuclearMeltdown (V3 Ultimate <45% HP): 40s CD | R=15b -> 40t (2.0s) 2-Stage Telegraph + CYAN SAFE DONUT (r=5..7) + 3.0s Recovery Window (x1.25)
 TremorNuclearMeltdown:
-  Cooldown: 25
+  Cooldown: 40
   Conditions:
     - targetwithin{24}
   Skills:
     - state{mid=trip_tremorzilla;s=roar;li=2;lo=4} @Self
-    - actionmessage{m="&2&l☢ TREMORZILLA — &aTAN CHẢY LÒ PHẢN ỨNG! &7(Thoát khỏi vòng 15b trong 1.4s!)"} @PlayersInRadius{r=56}
-    - sound{s=entity.ender_dragon.growl;v=2.0;p=0.55} @Self
+    - actionmessage{m="&2&l☢ TAN CHẢY LÒ (2.0s)! &bChạy vào VÒNG XANH AN TOÀN (r = 5–7b) để sống sót!"} @PlayersInRadius{r=56}
+    - sound{s=trip_monogatari:combat.phase_shift;v=1.9;p=0.7} @Self
+    - sound{s=entity.ender_dragon.growl;v=1.5;p=0.55} @Self
+    # Stage 1 (10t preview): outer ring + cyan safe donut r=6
+    - effect:particlering{p=dust;color=#4ADE80;size=1.8;r=15;points=80;y=0.2} @Self
+    - effect:particlering{p=dust;color=#22D3EE;size=2.2;r=6;points=48;y=0.3} @Self
+    - delay 10
+    # Stage 2 (30t locked): 3D Telegraph Ring + locked bright rings + warning sound
+    - sound{s=trip_monogatari:combat.telegraph_lock;v=1.9;p=0.65} @Self
+    - command{c="execute positioned <caster.l.x> <caster.l.y> <caster.l.z> run function trip_monogatari:boss_vfx/telegraph_ring"} @Self
     - effect:particlesphere{p=dust;color=#EF4444;size=2.2;r=4.8;a=56;y=3.0} @Self
-    - effect:particlering{p=dust;color=#4ADE80;size=2.0;r=15;points=84;y=0.2} @Self
-    - delay 14
-    - sound{s=entity.warden.sonic_charge;v=2.0;p=0.8} @Self
-    - effect:particlesphere{p=dust;color=#FFFFFF;size=2.3;r=5.2;a=60;y=3.0} @Self
-    - effect:particlering{p=dust;color=#FFFFFF;size=2.1;r=15;points=84;y=0.25} @Self
-    - delay 14
+    - effect:particlering{p=dust;color=#EF4444;size=2.1;r=15;points=88;y=0.25} @Self
+    - effect:particlering{p=dust;color=#22D3EE;size=2.4;r=6;points=56;y=0.35} @Self
+    - delay 15
+    - sound{s=entity.warden.sonic_charge;v=1.8;p=0.8} @Self
+    - effect:particlering{p=dust;color=#FFFFFF;size=2.2;r=15;points=88;y=0.28} @Self
+    - effect:particlering{p=dust;color=#22D3EE;size=2.4;r=6;points=56;y=0.35} @Self
+    - delay 15
     - state{mid=trip_tremorzilla;s=stomp;li=2;lo=3} @Self
-    - sound{s=entity.generic.explode;v=2.0;p=0.55} @Self
-    - effect:particlering{p=dust;color=#4ADE80;size=2.3;r=8;points=56;y=0.6} @Self
+    - sound{s=trip_monogatari:combat.heavy_smash;v=2.0;p=0.55} @Self
+    - sound{s=entity.generic.explode;v=1.8;p=0.55} @Self
+    - effect:particlering{p=dust;color=#4ADE80;size=2.3;r=4.5;points=44;y=0.6} @Self
     - effect:particlering{p=dust;color=#86EFAC;size=2.4;r=15;points=88;y=0.7} @Self
     - effect:particles{p=explosion_emitter;a=2;hs=3.5;vs=1.2;s=0.05;y=1.0} @Self
-    - damage{a=36} @PlayersInRadius{r=15}
-    - throw{v=1.25;vy=0.6} @PlayersInRadius{r=15}
+    # Donut safe-zone exclusion: hits r <= 4.8 AND r = 7.2..15.5 (leaves r = 4.9..7.1 safe!)
+    - damage{a=36} @PlayersInRadius{r=4.8}
+    - throw{v=1.25;vy=0.6} @PlayersInRadius{r=4.8}
+    - damage{a=36} @PlayersInRing{min=7.2;max=15.5}
+    - throw{v=1.25;vy=0.6} @PlayersInRing{min=7.2;max=15.5}
+    # Ultimate Recovery Window (V3 Sec 2.2): 3.0s (60t) at x1.25 damage
+    - delay 4
+    - state{mid=trip_tremorzilla;s=take_damage;li=2;lo=4} @Self
+    - command{c="trip admin recover <caster.uuid> 60 1.25"} @Self
+    - actionmessage{m="&a✦ [QUÁ NHIỆT LÒ] Lõi lưng Tremorzilla lộ điểm yếu — +25% sát thương trong 3.0s!"} @PlayersInRadius{r=56}
 
 # ==================== 17. HULLBREAKER (World T4) ====================
 # 17.1 HullbreakerAbyssalLunge: 8s | 12b locked water corridor | 22 DMG | 0.8s (16t)
@@ -274,8 +337,10 @@ HullbreakerAbyssalLunge:
 
 HullbreakerAbyssalLunge_Locked:
   Skills:
+    - command{c="trip admin interrupt <caster.uuid> 20"} @Self
+    - effect:particlesphere{p=dust;color=#FEF08A;size=1.8;r=1.6;a=22;y=2.2} @Self
     - effect:particleline{p=dust;color=#0EA5E9;size=1.9;db=0.45;fromOrigin=true;yOffset=1.4} @Origin
-    - delay 16
+    - delay 20
     - lunge{v=1.9;vy=0.2} @Origin
     - sound{s=entity.dolphin.splash;v=2.0;p=0.55} @Self
     - projectile{v=26;i=1;hR=1.8;vR=2.0;mr=12;sb=true;hnp=true;syo=1.5;tyo=1.0;sE=false;onTick=VfxLineOcean;onHit=HullbreakerAbyssalLunge_Hit} @Origin
@@ -298,62 +363,76 @@ HullbreakerMaelstrom:
     - effect:particleorbital{p=dust;color=#38BDF8;size=1.8;r=9.0;points=28;t=16;i=1;oy=0.9} @Self
     - effect:particlering{p=splash;r=10;points=64;y=0.25} @Self
     - delay 10
-    - pull{v=5.5} @PlayersInRadius{r=10}
+    - pull{v=3.5} @PlayersInRadius{r=10}
     - delay 6
     - state{mid=trip_hullbreaker;s=bite_attack;li=1;lo=3} @Self
     - sound{s=entity.evoker_fangs.attack;v=1.9;p=0.6} @Self
     - effect:particlesphere{p=bubble_pop;r=5.0;a=50;y=1.5} @Self
     - damage{a=20} @PlayersInRadius{r=10}
 
-# 17.3 HullbreakerDepthCrush (Ultimate <45% HP): 25s | 14b | 30 DMG once | 1.4s (28t)
+# 17.3 HullbreakerDepthCrush (Ultimate <45% HP): 40s | 14b Donut (r<=3.0 safe) + 3.0s Recovery (x1.25)
 HullbreakerDepthCrush:
-  Cooldown: 23
+  Cooldown: 40
   Conditions:
     - targetwithin{22}
   Skills:
     - state{mid=trip_hullbreaker;s=phase_enrage;li=2;lo=4} @Self
-    - actionmessage{m="&3&l🌊 HULLBREAKER — &bÁP SUẤT HỦY DIỆT! &7(Thoát khỏi vòng xanh 14b trong 1.4s!)"} @PlayersInRadius{r=54}
+    - actionmessage{m="&3&l🌊 HULLBREAKER — &bÁP SUẤT HỦY DIỆT (1.8s)! &aVào VÒNG XANH TÂM <=3.0b hoặc thoát >14b!"} @PlayersInRadius{r=54}
     - sound{s=entity.elder_guardian.curse;v=2.0;p=0.65} @Self
+    - effect:particlering{p=dust;color=#22C55E;size=1.6;r=3.0;points=26;y=0.25} @Self
     - effect:particlering{p=dust;color=#0284C7;size=2.0;r=14;points=80;y=0.2} @Self
     - effect:particlesphere{p=dust;color=#38BDF8;size=2.0;r=4.6;a=50;y=2.0} @Self
-    - delay 14
+    - delay 18
     - effect:particlering{p=dust;color=#FFFFFF;size=2.0;r=14;points=80;y=0.25} @Self
-    - delay 14
+    - delay 18
     - sound{s=entity.trident.thunder;v=2.0;p=0.7} @Self
     - effect:particlering{p=splash;r=14;points=84;y=0.7} @Self
     - effect:particlering{p=bubble_pop;r=8;points=48;y=0.9} @Self
-    - damage{a=30} @PlayersInRadius{r=14}
-    - throw{v=1.05;vy=0.5} @PlayersInRadius{r=14}
+    - damage{a=30} @PlayersInRing{min=3.2;max=14.0}
+    - throw{v=1.05;vy=0.5} @PlayersInRing{min=3.2;max=14.0}
+    - delay 4
+    - state{mid=trip_hullbreaker;s=take_damage;li=2;lo=4} @Self
+    - command{c="trip admin recover <caster.uuid> 60 1.25"} @Self
+    - actionmessage{m="&b✦ [GIẢM ÁP] Hullbreaker nổi lên thở — +25% sát thương trong 3.0s!"} @PlayersInRadius{r=54}
 
 # ==================== 20. LUXTRUCTOSAURUS (Apex World T5) ====================
-# 20.1 LuxVolcanicEruption: 8.5s | 12b staggered eruption ring | 28 DMG once | 0.8s (16t)
+# 20.1 LuxVolcanicEruption (V3 Wave 3): 9s | 5 staggered lava lanes (ho=0,72,144,216,288) + 1.2s Recovery (x1.15)
 LuxVolcanicEruption:
-  Cooldown: 8
+  Cooldown: 9
   Conditions:
     - targetwithin{20}
   Skills:
     - state{mid=trip_luxtructosaurus;s=skill_volcanic_eruption;li=2;lo=4} @Self
-    - actionmessage{m="&6&l🌋 LUXTRUCTOSAURUS — &cNúi Lửa Phun Trào! &7(Tránh các cột magma trong vòng 12b!)"} @PlayersInRadius{r=54}
+    - actionmessage{m="&6&l🌋 LUXTRUCTOSAURUS — &c5 Làn Dung Nham! &aĐứng vào khe giữa 5 làn tia lửa!"} @PlayersInRadius{r=54}
     - sound{s=entity.ender_dragon.growl;v=2.0;p=0.7} @Self
     - effect:particlering{p=dust;color=#F97316;size=1.9;r=12;points=72;y=0.2} @Self
-    - effect:particlering{p=dust;color=#FACC15;size=1.7;r=6;points=36;y=0.25} @Self
-    - delay 8
+    - delay 10
     - effect:particlering{p=dust;color=#FFFFFF;size=1.8;r=12;points=72;y=0.25} @Self
-    - delay 8
+    - delay 10
     - sound{s=entity.blaze.shoot;v=2.0;p=0.6} @Self
-    - effect:particles{p=lava;a=56;hs=6.0;vs=3.0;s=0.14;y=1.0} @Self
-    - effect:particlering{p=flame;r=12;points=72;y=0.7} @Self
-    - damage{a=28} @PlayersInRadius{r=12}
-    - throw{v=0.95;vy=0.45} @PlayersInRadius{r=12}
+    - projectile{v=22;i=1;hR=1.1;vR=1.8;mr=13;sb=true;hnp=true;syo=1.4;tyo=1.0;sE=false;ho=0;onTick=VfxLineFlame;onHit=LuxVolcanicLane_Hit} @Forward{f=13}
+    - projectile{v=22;i=1;hR=1.1;vR=1.8;mr=13;sb=true;hnp=true;syo=1.4;tyo=1.0;sE=false;ho=72;onTick=VfxLineFlame;onHit=LuxVolcanicLane_Hit} @Forward{f=13}
+    - projectile{v=22;i=1;hR=1.1;vR=1.8;mr=13;sb=true;hnp=true;syo=1.4;tyo=1.0;sE=false;ho=144;onTick=VfxLineFlame;onHit=LuxVolcanicLane_Hit} @Forward{f=13}
+    - projectile{v=22;i=1;hR=1.1;vR=1.8;mr=13;sb=true;hnp=true;syo=1.4;tyo=1.0;sE=false;ho=216;onTick=VfxLineFlame;onHit=LuxVolcanicLane_Hit} @Forward{f=13}
+    - projectile{v=22;i=1;hR=1.1;vR=1.8;mr=13;sb=true;hnp=true;syo=1.4;tyo=1.0;sE=false;ho=288;onTick=VfxLineFlame;onHit=LuxVolcanicLane_Hit} @Forward{f=13}
+    - delay 4
+    - state{mid=trip_luxtructosaurus;s=hurt;li=2;lo=3} @Self
+    - command{c="trip admin recover <caster.uuid> 24 1.15"} @Self
 
-# 20.2 LuxMeteorStomp: 12s | 10b + 3D Falling Magma Meteor on locked target | 26 DMG | 0.8s (16t)
+LuxVolcanicLane_Hit:
+  Skills:
+    - effect:particles{p=lava;a=18;hs=0.8;vs=0.8;s=0.08;y=0.9} @Target
+    - damage{a=24} @Target
+    - throw{v=0.85;vy=0.4} @Target
+
+# 20.2 LuxMeteorStomp: 12s | 10b + 3D Falling Magma Meteor + spawns 3 breakable TRIP_ADD_LUX_METEOR
 LuxMeteorStomp:
   Cooldown: 11
   Conditions:
     - targetwithin{20}
   Skills:
     - state{mid=trip_luxtructosaurus;s=skill_meteor_stomp;li=2;lo=4} @Self
-    - actionmessage{m="&6&l🌋 LUXTRUCTOSAURUS — &eGiẫm Thiên Thạch! &7(Né khỏi điểm rơi thiên thạch 3D!)"} @PlayersInRadius{r=54}
+    - actionmessage{m="&6&l🌋 LUXTRUCTOSAURUS — &eGiẫm Thiên Thạch! &7(Phá >=2 Thiên Thạch trong 6s để nứt giáp Boss!)"} @PlayersInRadius{r=54}
     - sound{s=entity.ravager.roar;v=2.0;p=0.6} @Self
     - skill{s=LuxMeteorStomp_Locked} @TargetLocation
 
@@ -370,31 +449,54 @@ LuxMeteorStomp_Locked:
     - effect:particlering{p=lava;r=10;points=64;y=0.6} @Origin
     - damage{a=26} @PlayersNearOrigin{r=10}
     - throw{v=1.15;vy=0.55} @PlayersNearOrigin{r=10}
+    - summon{type=TRIP_ADD_LUX_METEOR;amount=3;radius=8;yRadius=0.5} @Origin
 
-# 20.3 LuxExtinctionCataclysm (Apex Ultimate <45% HP): 27s | 16b | 38 DMG once + Slowness II 4s | 1.4s (28t)
+LuxMeteorExplode:
+  Skills:
+    - sound{s=entity.generic.explode;v=1.5;p=0.9} @Self
+    - effect:particles{p=explosion;a=6;hs=1.2;vs=0.8;s=0.05;y=0.5} @Self
+    - damage{a=14} @PlayersInRadius{r=5}
+    - remove @Self
+
+# 20.3 LuxExtinctionCataclysm (Apex Ultimate <45% HP): 44s | 16b 3-Wave Cataclysm (12 + 12 + 14 = 38 DMG) | 2.2s (44t) + 3.0s Recovery (x1.25)
 LuxExtinctionCataclysm:
-  Cooldown: 25
+  Cooldown: 44
   Conditions:
     - targetwithin{26}
   Skills:
     - state{mid=trip_luxtructosaurus;s=roar;li=2;lo=4} @Self
-    - actionmessage{m="&4&l🌋 LUXTRUCTOSAURUS — &6ĐẠI HỌA DIỆT CHỦNG! &7(Thoát vòng 16b trong 1.4s!)"} @PlayersInRadius{r=60}
+    - actionmessage{m="&4&l🌋 LUXTRUCTOSAURUS — &6ĐẠI HỌA 3 ĐỢT (2.2s)! &7(Di chuyển giữa 3 nhịp — tổng 38 DMG!)"} @PlayersInRadius{r=60}
     - sound{s=entity.ender_dragon.growl;v=2.0;p=0.55} @Self
     - effect:particlesphere{p=dust;color=#EA580C;size=2.3;r=5.2;a=60;y=3.0} @Self
     - effect:particlering{p=dust;color=#F97316;size=2.1;r=16;points=92;y=0.2} @Self
-    - delay 14
+    - delay 22
     - sound{s=entity.wither.spawn;v=1.7;p=0.7} @Self
     - effect:particlesphere{p=dust;color=#FFFFFF;size=2.3;r=5.8;a=64;y=3.0} @Self
     - effect:particlering{p=dust;color=#FFFFFF;size=2.2;r=16;points=92;y=0.25} @Self
-    - delay 14
+    - delay 22
+    # Wave 1: Front Cone (12 DMG)
     - state{mid=trip_luxtructosaurus;s=flame_breath;li=2;lo=4} @Self
+    - sound{s=entity.blaze.shoot;v=2.0;p=0.6} @Self
+    - effect:particles{p=lava;a=36;hs=4.0;vs=1.2;s=0.12;y=1.0} @Self
+    - damage{a=12} @PlayersInCone{a=130;r=12}
+    - delay 14
+    # Wave 2: Side/Rear Sweeping Shock (12 DMG)
+    - sound{s=entity.generic.explode;v=1.9;p=0.7} @Self
+    - effect:particlering{p=flame;r=9;points=56;y=0.8} @Self
+    - damage{a=12} @PlayersInRadius{r=9}
+    - delay 14
+    # Wave 3: Outer Ring Shockwave r=4..16 (14 DMG)
     - sound{s=entity.generic.explode;v=2.0;p=0.5} @Self
-    - effect:particlering{p=flame;r=10;points=64;y=0.8} @Self
     - effect:particlering{p=dust;color=#FACC15;size=2.4;r=16;points=96;y=0.9} @Self
-    - effect:particles{p=lava;a=64;hs=7.0;vs=3.0;s=0.16;y=1.2} @Self
-    - damage{a=38} @PlayersInRadius{r=16}
-    - throw{v=1.25;vy=0.65} @PlayersInRadius{r=16}
-    - potion{t=SLOWNESS;d=80;l=1} @PlayersInRadius{r=16}
+    - effect:particlering{p=dust;color=#22C55E;size=1.6;r=3.8;points=28;y=0.3} @Self
+    - damage{a=14} @PlayersInRing{min=4.0;max=16.0}
+    - throw{v=1.1;vy=0.55} @PlayersInRing{min=4.0;max=16.0}
+    - potion{t=SLOWNESS;d=80;l=1} @PlayersInRing{min=4.0;max=16.0}
+    # 3.0s (60t) Apex Recovery Window (x1.25)
+    - delay 4
+    - state{mid=trip_luxtructosaurus;s=hurt;li=2;lo=4} @Self
+    - command{c="trip admin recover <caster.uuid> 60 1.25"} @Self
+    - actionmessage{m="&6✦ [HẾT SỨC] Luxtructosaurus thở dốc sau Đại Họa — +25% sát thương trong 3.0s!"} @PlayersInRadius{r=60}
 TripPhase2Shift_void_worm:
   Cooldown: 9999
   Skills:

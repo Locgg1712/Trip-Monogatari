@@ -1,7 +1,7 @@
 # ==============================================================================
 # TripMonogatariCore — Paper 26.3 RPG Companion Plugin Configuration
 # ==============================================================================
-schema-version: 2
+schema-version: 3
 
 guards:
   # Block right-clicking vanilla Eye of Ender onto End Portal Frames (enforces 16 3D Eyes!)
@@ -32,6 +32,19 @@ boss-system:
       b: 0.75
       dmg-per-extra: 0.08
   damage-scale-max-extra-players: 6
+  solo-factor:
+    enabled: true
+    world-boss-hp-mult: 0.75
+    world-boss-dmg-mult: 0.85
+  fatigue:
+    enabled: true
+    window-hours: 24
+    altar-cooldown-seconds: 600
+  altar-rank:
+    enabled: true
+    max-rank: 3
+    dmg-bonus-per-rank: 0.04
+    cd-reduction-per-rank: 0.05
   contribution:
     damage-weight: 1.0
     heal-weight: 0.65
@@ -45,7 +58,7 @@ boss-system:
 
 curios:
   enabled: true
-  # <= 0 = không giới hạn (đã bỏ cộng máu từ SOL nên mở trần HP & DMG của Curios!)
+  # <= 0 = không giới hạn (bỏ cộng máu SOL & giữ nguyên thành tựu +10 Max HP của Stellarity!)
   caps:
     max-health: 0.0
     attack-damage: 0.0
@@ -65,7 +78,8 @@ race-element:
   beastkin-opening-hp-threshold: 0.80
   pvp-damage-multiplier: 0.50
   pvp-cc-multiplier: 0.50
-  boss-damage-multiplier: 0.75
+  boss-damage-multiplier: 0.50
+  boss-cc-multiplier: 0.50
   allow-pvp-skills: true
   skills:
     fire:

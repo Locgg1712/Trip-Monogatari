@@ -20,5 +20,10 @@ execute if entity @s[tag=tm.vfx_meteor] if score @s tm.vfx_ttl matches 1..16 as 
 # Magnetron 6x 3D Iron Shards / Void Worm Rift Shards: pull smoothly inward toward center
 execute if entity @s[tag=tm.vfx_pull] if score @s tm.vfx_ttl matches 1..16 as @e[type=minecraft:block_display,tag=tm.vfx_pull_part,distance=..18] at @s facing entity @n[type=minecraft:marker,tag=tm.vfx_pull] feet run tp @s ^ ^ ^0.42
 
+# V3 Zero-Shader VFX Models (telegraph_ring, heaven_beam_charge, discharge_pulse): slow cinematic spin
+execute if entity @s[tag=tm.vfx_telegraph] as @e[type=minecraft:item_display,tag=tm.vfx_telegraph_part,distance=..32] at @s run tp @s ~ ~ ~ ~6 0
+execute if entity @s[tag=tm.vfx_beam] as @e[type=minecraft:item_display,tag=tm.vfx_beam_part,distance=..32] at @s run tp @s ~ ~ ~ ~12 0
+execute if entity @s[tag=tm.vfx_discharge] as @e[type=minecraft:item_display,tag=tm.vfx_discharge_part,distance=..32] at @s run tp @s ~ ~ ~ ~-10 0
+
 # Guaranteed Auto-Cleanup at ttl <= 0 (0 leaked entities EVER!)
 execute if score @s tm.vfx_ttl matches ..0 run function trip_monogatari:boss_vfx/cleanup

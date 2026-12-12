@@ -12,9 +12,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class BossScalingCalculatorTest {
 
     @Test
-    void soloBossKeepsBaseHealth() {
+    void soloBossKeepsBaseHealthAndWorldSoloFactorApplies() {
         assertEquals(2600.0, BossScalingCalculator.scaledMaxHealth(2600.0, 1, BossTier.WORLD_BOSS, 10), 0.001);
         assertEquals(850.0, BossScalingCalculator.scaledMaxHealth(850.0, 1, BossTier.DUNGEON_BOSS, 10), 0.001);
+        // V3 World Boss Solo Factor (0.75x HP, 0.85x DMG when N=1)
+        assertEquals(1950.0, BossScalingCalculator.scaledMaxHealth(2600.0, 1, BossTier.WORLD_BOSS.hpCoeffA, BossTier.WORLD_BOSS.hpExponentB, 10, 0.75), 0.001);
+        assertEquals(17.0, BossScalingCalculator.scaledDamage(20.0, 1, BossTier.WORLD_BOSS.dmgPerExtraPlayer, 6, 0.85), 0.001);
     }
 
     @Test
