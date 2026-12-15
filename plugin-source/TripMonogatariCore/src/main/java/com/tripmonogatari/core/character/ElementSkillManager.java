@@ -118,7 +118,9 @@ public final class ElementSkillManager implements Listener {
         }
         shield.remainingAbsorb -= absorb;
         event.setDamage(Math.max(0.0, event.getDamage() - absorb));
-        bossCombat.recordMitigationNearActiveBoss(player, absorb);
+        if (bossCombat != null) {
+            bossCombat.recordMitigationNearActiveBoss(player, absorb);
+        }
         player.getWorld().spawnParticle(Particle.BLOCK, player.getLocation().add(0, 1.0, 0), 8, 0.3, 0.4, 0.3, org.bukkit.Material.STONE.createBlockData());
         if (shield.remainingAbsorb <= 0.05) {
             stoneShields.remove(player.getUniqueId());

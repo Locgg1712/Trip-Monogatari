@@ -1,6 +1,6 @@
 # Zero-Tick V2 Ability: Nhật Thực Có Báo Trước (Bùng Nổ Có Báo Trước 0.8s (6s CD))
 particle minecraft:flame ~ ~1 ~ 0.35 0.45 0.35 0.05 10 force
-ignite @s 4
+data modify entity @s Fire set value 80s
 scoreboard players add @p[distance=..7] tm.combo 1
 execute store result score #now tm.misc run time query gametime
 scoreboard players set #cd_ok tm.misc 0

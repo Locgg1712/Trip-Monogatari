@@ -18,12 +18,12 @@
   "actions": [
     {
       "label": {
-        "text": "Mở Hồ Sơ Tộc & Nguyên Tố (/trip character)",
+        "text": "Mở Hồ Sơ Tộc & Nguyên Tố (/char)",
         "color": "aqua"
       },
       "action": {
-        "type": "minecraft:suggest_command",
-        "command": "/trip character"
+        "type": "minecraft:run_command",
+        "command": "/char"
       }
     },
     {

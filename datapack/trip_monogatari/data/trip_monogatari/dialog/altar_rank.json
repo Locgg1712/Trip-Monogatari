@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "⚒ Nâng Cấp Rank Bàn Tế I–III (Datapack 26.3)",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Cầm Vũ Khí / Pháp Khí / Di Vật Boss ở tay chính và 1 Chiến Lợi Phẩm Boss (Trophy) ở tay phụ để nâng tối đa Rank III (+4% sát thương mỗi cấp, không áp dụng cho 16 Cổ Vật).",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "⚒ Nâng Rank Trang Bị Đang Cầm (+4% DMG)",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_rank set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "⬅ Quay Lại Bàn Tế Rèn",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 50"
+      }
+    }
+  ]
+}

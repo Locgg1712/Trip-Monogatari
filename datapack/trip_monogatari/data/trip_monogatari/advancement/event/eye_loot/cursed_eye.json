@@ -4,13 +4,13 @@
     "chest_0": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/bastion_treasure"
+        "loot_tables": "minecraft:chests/bastion_treasure"
       }
     },
     "chest_1": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/bastion_other"
+        "loot_tables": "minecraft:chests/bastion_other"
       }
     }
   },

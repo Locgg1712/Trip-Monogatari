@@ -1,0 +1,71 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Bản Đồ Rèn: Warden · Hell · Quartz",
+                  "color": "#F59E0B",
+                  "bold": true
+                },
+                "minecraft:written_book_content": {
+                  "title": "Nang Cap Warden Hell Quartz",
+                  "author": "Trip Monogatari",
+                  "generation": 0,
+                  "pages": [
+                    {
+                      "raw": {
+                        "text": "CẨM NANG NÂNG CẤP\nWARDEN · HELL · QUARTZ\n\n• Cả 3 nhánh đều nâng từ Đồ Netherite trên Bàn Rèn (Smithing Table).\n• Giữ nguyên 100% Phù Phép, Độ Bền & Tên.\n• KHÔNG thể đổi nhánh sau khi nâng.\n• 3 Mảnh Template CHỈ nhặt từ thế giới & nhân bản bằng 7 Kim Cương.",
+                        "color": "dark_blue"
+                      }
+                    },
+                    {
+                      "raw": {
+                        "text": "1. NHÁNH WARDEN (SCULK)\n\n• Echo Template:\n  Nhặt rương Ancient City hoặc thử thách Warden.\n• Nhân bản:\n  Template (giữa trên) + 1 Sculk Catalyst (giữa) + 7 Kim Cương = 2 Template.\n• Echo Core:\n  Ancient City / Warden.\n• Nâng: Netherite (Giáp/Kiếm/Rìu/Cuốc) + Echo Template + Echo Core.",
+                        "color": "dark_aqua"
+                      }
+                    },
+                    {
+                      "raw": {
+                        "text": "2. NHÁNH HELL (WITHER)\n\n• Wither Template:\n  Nhặt rương Nether Fortress / Bastion / hạ Wither.\n• Nhân bản:\n  Template (giữa trên) + 1 Đầu Wither Skeleton (giữa) + 7 Kim Cương = 2 Template.\n• Wither Core:\n  Hạ Wither / Pháo Đài Nether.\n• Nâng: Netherite (Giáp/Kiếm/Cuốc Đất/Rìu/Cuốc) + Wither Template + Wither Core.",
+                        "color": "dark_red"
+                      }
+                    },
+                    {
+                      "raw": {
+                        "text": "3. NHÁNH QUARTZ (PRISM)\n\n• Prismatic Template:\n  Nhặt rương Dungeon / Mineshaft / Stronghold / đào Geode.\n• Nhân bản:\n  Template (giữa trên) + 1 Khối Amethyst (giữa) + 7 Kim Cương = 2 Template.\n• Prismatic Core:\n  4 Khối Amethyst + 4 Khối Quartz + 1 Kim Cương.\n• Nâng: Netherite (Giáp/Kiếm/Cuốc) & Cung + Prismatic Template + Core.",
+                        "color": "dark_purple"
+                      }
+                    }
+                  ]
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "whq_codex"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Sách tra cứu công thức Smithing Table & Nhân bản Template.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

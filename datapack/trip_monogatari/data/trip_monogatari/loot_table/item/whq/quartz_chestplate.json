@@ -1,0 +1,93 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_chestplate",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Áo Giáp Tinh Thể Lăng Kính",
+                  "color": "#E879F9",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/quartz_chestplate",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:equippable": {
+                  "slot": "chest",
+                  "asset_id": "trip_monogatari:quartz"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "quartz_chestplate",
+                  "trip_monogatari:whq_set": "quartz",
+                  "trip_monogatari:whq_slot": "chestplate"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Bộ Giáp QUARTZ • Nâng Cấp Từ Netherite (20 Def / 12 Tough / 40% KB)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nội tại mảnh: +3% giảm sát thương khi đang có Crystal Guard",
+                  "color": "#E879F9",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Full Set (4/4): Prismatic Guard (nhận đòn tích tối đa 3 Charge → nổ 2 Phép 2.5b, 12s CD) + 5% Precision.",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Khóa nhánh cố định — không thể đổi chéo sang nhánh khác.",
+                  "color": "dark_gray",
+                  "italic": true
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "trip_monogatari:quartz_chestplate_armor",
+                  "attribute": "minecraft:armor",
+                  "amount": 8.0,
+                  "operation": "add_value",
+                  "slot": "chest"
+                },
+                {
+                  "id": "trip_monogatari:quartz_chestplate_tough",
+                  "attribute": "minecraft:armor_toughness",
+                  "amount": 3.0,
+                  "operation": "add_value",
+                  "slot": "chest"
+                },
+                {
+                  "id": "trip_monogatari:quartz_chestplate_kb",
+                  "attribute": "minecraft:knockback_resistance",
+                  "amount": 0.1,
+                  "operation": "add_value",
+                  "slot": "chest"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

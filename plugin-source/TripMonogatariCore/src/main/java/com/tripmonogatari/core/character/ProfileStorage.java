@@ -39,7 +39,14 @@ public final class ProfileStorage {
     }
 
     public CompletableFuture<PlayerProfile> loadOrCreateAsync(UUID uuid) {
-        return db.queryAsync(conn -> loadFromConn(conn, uuid)).thenApply(loaded -> {
+        return db.queryAsync(conn -> {
+            try {
+                return loadFromConn(conn, uuid);
+            } catch (SQLException ex) {
+                plugin.getLogger().warning("Failed to load player profile " + uuid + ": " + ex.getMessage());
+                return null;
+            }
+        }).thenApply(loaded -> {
             PlayerProfile result = loaded != null ? loaded : new PlayerProfile(uuid);
             cache.put(uuid, result);
             return result;

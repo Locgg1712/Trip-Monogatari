@@ -1,0 +1,58 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_upgrade_smithing_template",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Wither Smithing Template",
+                  "color": "#F97316",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/wither_smithing_template",
+                "minecraft:rarity": "epic",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "wither_smithing_template",
+                  "trip_monogatari:whq_template": "hell"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Mảnh Nâng Cấp Smithing Template • Chỉ Nhặt & Nhân Bản",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nhặt tại Rương Nether Fortress / Bastion / hạ Wither (không thể tự chế tạo).",
+                  "color": "aqua",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nhân bản (Bàn Chế Tạo 3×3): Template (giữa trên) + 1 Đầu Wither Skeleton (giữa) + 7 Kim Cương → 2 Template.",
+                  "color": "yellow",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Bàn Rèn (Smithing Table): Đồ Netherite + Wither Template + Wither Core → Bộ Hell.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

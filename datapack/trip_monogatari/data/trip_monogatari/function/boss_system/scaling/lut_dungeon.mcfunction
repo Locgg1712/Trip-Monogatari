@@ -1,0 +1,10 @@
+execute if score @s tm.boss_peak matches 1 run scoreboard players set #mult tm.misc 1000
+execute if score @s tm.boss_peak matches 2 run scoreboard players set #mult tm.misc 1500
+execute if score @s tm.boss_peak matches 3 run scoreboard players set #mult tm.misc 1824
+execute if score @s tm.boss_peak matches 4 run scoreboard players set #mult tm.misc 2103
+execute if score @s tm.boss_peak matches 5 run scoreboard players set #mult tm.misc 2357
+execute if score @s tm.boss_peak matches 6 run scoreboard players set #mult tm.misc 2593
+execute if score @s tm.boss_peak matches 7 run scoreboard players set #mult tm.misc 2817
+execute if score @s tm.boss_peak matches 8 run scoreboard players set #mult tm.misc 3030
+execute if score @s tm.boss_peak matches 9 run scoreboard players set #mult tm.misc 3235
+execute if score @s tm.boss_peak matches 10 run scoreboard players set #mult tm.misc 3432

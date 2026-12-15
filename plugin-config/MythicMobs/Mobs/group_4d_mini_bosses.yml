@@ -34,6 +34,8 @@ TRIP_BOSS_FAIR_CHALLENGER:
   Drops:
     - TRIP_DROP_FAIR_CHALLENGER
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.mini"} @Self ~onSpawn
     - model{mid=trip_fair_challenger;damagetint=true} @Self ~onSpawn
     - state{mid=trip_fair_challenger;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_fair_challenger;s=attack;li=1;lo=2} @Self ~onAttack
@@ -81,6 +83,8 @@ TRIP_BOSS_MAGNETRON:
   Drops:
     - TRIP_DROP_MAGNETRON
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.mini"} @Self ~onSpawn
     - model{mid=trip_magnetron;damagetint=true} @Self ~onSpawn
     - state{mid=trip_magnetron;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_magnetron;s=attack;li=1;lo=2} @Self ~onAttack
@@ -129,6 +133,8 @@ TRIP_BOSS_FARSEER:
   Drops:
     - TRIP_DROP_FARSEER
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.mini"} @Self ~onSpawn
     - model{mid=trip_farseer;damagetint=true} @Self ~onSpawn
     - state{mid=trip_farseer;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_farseer;s=attack;li=1;lo=2} @Self ~onAttack
@@ -173,6 +179,8 @@ TRIP_BOSS_MIMIC:
   Drops:
     - TRIP_DROP_MIMIC
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.mini"} @Self ~onSpawn
     - model{mid=trip_mimic;damagetint=true} @Self ~onSpawn
     - state{mid=trip_mimic;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_mimic;s=attack;li=1;lo=2} @Self ~onAttack
@@ -218,6 +226,8 @@ TRIP_BOSS_WITCH_KAIDAIA:
   Drops:
     - TRIP_DROP_WITCH_SISTER
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.mini"} @Self ~onSpawn
     - model{mid=trip_witch_kaidaia;damagetint=true} @Self ~onSpawn
     - state{mid=trip_witch_kaidaia;s=spawn;li=2;lo=4} @Self ~onSpawn
     - skill{s=WitchSummonSisters} @Self ~onSpawn
@@ -251,6 +261,8 @@ TRIP_BOSS_WITCH_MALIFICAIA:
     - FIRE 0
     - LAVA 0
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.mini"} @Self ~onSpawn
     - model{mid=trip_witch_malificaia;damagetint=true} @Self ~onSpawn
     - state{mid=trip_witch_malificaia;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_witch_malificaia;s=attack;li=1;lo=2} @Self ~onAttack
@@ -280,6 +292,8 @@ TRIP_BOSS_WITCH_SYLVANAIA:
     - FALL 0
     - FREEZE 0
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.mini"} @Self ~onSpawn
     - model{mid=trip_witch_sylvanaia;damagetint=true} @Self ~onSpawn
     - state{mid=trip_witch_sylvanaia;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_witch_sylvanaia;s=attack;li=1;lo=2} @Self ~onAttack

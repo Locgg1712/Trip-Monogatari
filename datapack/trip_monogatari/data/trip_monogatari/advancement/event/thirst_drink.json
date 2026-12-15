@@ -1,0 +1,20 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "drank": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:potion",
+            "minecraft:milk_bucket",
+            "minecraft:honey_bottle"
+          ]
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:survival/thirst_temp/on_drink"
+  }
+}

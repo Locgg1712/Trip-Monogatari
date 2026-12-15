@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "equipment": {
+      "head": {
+        "predicates": {
+          "minecraft:custom_data": {
+            "trip_monogatari:whq_set": "warden"
+          }
+        }
+      },
+      "chest": {
+        "predicates": {
+          "minecraft:custom_data": {
+            "trip_monogatari:whq_set": "warden"
+          }
+        }
+      },
+      "legs": {
+        "predicates": {
+          "minecraft:custom_data": {
+            "trip_monogatari:whq_set": "warden"
+          }
+        }
+      },
+      "feet": {
+        "predicates": {
+          "minecraft:custom_data": {
+            "trip_monogatari:whq_set": "warden"
+          }
+        }
+      }
+    }
+  }
+}

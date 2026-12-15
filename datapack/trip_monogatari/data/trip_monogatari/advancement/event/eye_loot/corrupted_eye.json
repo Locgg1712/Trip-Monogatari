@@ -4,7 +4,7 @@
     "chest_0": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/pillager_outpost"
+        "loot_tables": "minecraft:chests/pillager_outpost"
       }
     },
     "kill_mob": {

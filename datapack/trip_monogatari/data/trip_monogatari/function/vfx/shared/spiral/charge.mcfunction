@@ -1,0 +1,12 @@
+# Shared Primitive: tm:vfx/shared/spiral/charge (inward/upward core helix, 36 particles)
+$execute rotated ~0 0 run particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^2.4 0.14 0.2 0.14 0.02 2 force @a[distance=..64]
+$execute rotated ~36 0 run particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^2.25 0.14 0.2 0.14 0.02 2 force @a[distance=..64]
+$execute rotated ~72 0 run particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^2.1 0.14 0.2 0.14 0.02 2 force @a[distance=..64]
+$execute rotated ~108 0 run particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^1.95 0.14 0.2 0.14 0.02 2 force @a[distance=..64]
+$execute rotated ~144 0 run particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^1.8 0.14 0.2 0.14 0.02 2 force @a[distance=..64]
+$execute rotated ~180 0 run particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^1.65 0.14 0.2 0.14 0.02 2 force @a[distance=..64]
+$execute rotated ~216 0 run particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^1.5 0.14 0.2 0.14 0.02 2 force @a[distance=..64]
+$execute rotated ~252 0 run particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^1.35 0.14 0.2 0.14 0.02 2 force @a[distance=..64]
+$execute rotated ~288 0 run particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^1.2 0.14 0.2 0.14 0.02 2 force @a[distance=..64]
+$execute rotated ~324 0 run particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^1.05 0.14 0.2 0.14 0.02 2 force @a[distance=..64]
+$particle $(accent) ~ ~$(y) ~ 0.65 0.65 0.65 0.08 16 force @a[distance=..64]

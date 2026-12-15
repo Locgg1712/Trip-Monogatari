@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:sequence",
+  "functions": [
+    {
+      "type": "minecraft:set_custom_data",
+      "tag": {
+        "trip_monogatari:altar_rank": 2
+      }
+    },
+    {
+      "type": "minecraft:set_attributes",
+      "replace": false,
+      "modifiers": [
+        {
+          "id": "trip_monogatari:altar_rank_bonus",
+          "attribute": "minecraft:attack_damage",
+          "amount": 0.08,
+          "operation": "add_multiplied_base",
+          "slot": "mainhand"
+        }
+      ]
+    },
+    {
+      "type": "minecraft:set_lore",
+      "entity": "this",
+      "mode": "append",
+      "lore": [
+        {
+          "text": "✦ Rank Bàn Tế II (+8% Sát Thương)",
+          "color": "gold",
+          "italic": false
+        }
+      ]
+    }
+  ]
+}

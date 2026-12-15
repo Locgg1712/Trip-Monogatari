@@ -9,7 +9,7 @@
           "modifier": [
             {
               "type": "minecraft:exploration_map",
-              "destination": "trip_monogatari:boss_loc/hullbreaker",
+              "destination": "#trip_monogatari:boss_loc/hullbreaker",
               "decoration": "minecraft:target_x",
               "zoom": 2,
               "search_radius": 100,

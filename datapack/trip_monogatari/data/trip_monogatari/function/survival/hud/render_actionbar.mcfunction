@@ -1,0 +1,6 @@
+# Unified ActionBar HUD combining Temperature, Thirst & Element Skill cooldown
+# Update remaining element skill CD in seconds if character system is awakened
+execute if score @s tm.elem_id matches 1.. run function trip_monogatari:survival/hud/calc_elem_cd
+execute unless score @s tm.elem_id matches 1.. run title @s actionbar [{"text":"☀ ","color":"gold"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C  |  💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"},{"text":"/20","color":"dark_aqua"}]
+execute if score @s tm.elem_id matches 1.. if score @s tm.elem_cd_sec matches 1.. run title @s actionbar [{"text":"☀ ","color":"gold"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C | 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"},{"text":"/20 | ✦ CD: ","color":"gray"},{"score":{"name":"@s","objective":"tm.elem_cd_sec"},"color":"red"},{"text":"s","color":"red"}]
+execute if score @s tm.elem_id matches 1.. unless score @s tm.elem_cd_sec matches 1.. run title @s actionbar [{"text":"☀ ","color":"gold"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C | 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"},{"text":"/20 | ","color":"gray"},{"text":"✦ Kỹ Năng Sẵn Sàng","color":"green"}]

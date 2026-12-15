@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:iron_golem",
+    "minecraft:vindicator",
+    "minecraft:wither_skeleton",
+    "minecraft:blaze",
+    "minecraft:ravager",
+    "minecraft:elder_guardian",
+    "minecraft:evoker",
+    "minecraft:witch",
+    "minecraft:zombie"
+  ]
+}

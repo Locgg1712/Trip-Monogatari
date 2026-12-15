@@ -1,7 +1,7 @@
 # BƯỚC 3 — HỆ THỐNG 16 MẮT ENDER 3D × NGHI THỨC CỔNG STELLARITY (MC 26.3)
 
 > **Chuẩn End Remastered 1:1:** Tổng cộng **16 Mắt Ender 3D độc quyền** — người chơi chỉ cần sưu tầm & lắp **bất kỳ 12 Mắt khác nhau** vào 12 khung `end_portal_frame` để khai mở Cổng The End (không bao giờ bị kẹt cứng vì thiếu 1 công trình hiếm!).  
-> **Xem trước 16 Mắt 2D/3D:** [preview_12_ender_eyes.png](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/models/previews/preview_12_ender_eyes.png)
+> **Đối chiếu số liệu & Bách khoa hình ảnh:** [`STATUS.md`](../STATUS.md) · [Trang Wiki 16 Mắt Ender](https://locgg1712.github.io/Trip-Monogatari/)
 
 ## 1. Trọn Bộ 3 Dạng Hiển Thị cho Mỗi Mắt (48 Model 2D + 3D)
 1. **Trong Túi Đồ (GUI):** Icon pixel-art 16×16 (`models/item/eye/<id>.json`).

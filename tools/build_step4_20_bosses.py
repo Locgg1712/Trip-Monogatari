@@ -888,7 +888,7 @@ def main() -> int:
                         "entries": [
                             {
                                 "type": "minecraft:item",
-                                "name": b["trophy_base"],
+                                "name": "minecraft:flint",
                                 "modifier": [
                                     {
                                         "type": "minecraft:set_components",
@@ -898,6 +898,7 @@ def main() -> int:
                                                 "color": b["trophy_color"],
                                                 "bold": True,
                                             },
+                                            "minecraft:item_model": f"{NS}:trophy/{b['id']}",
                                             "minecraft:rarity": "epic",
                                             "minecraft:enchantment_glint_override": True,
                                             "minecraft:custom_data": {
@@ -1032,12 +1033,13 @@ WitchSummonSisters:
                         "entries": [
                             {
                                 "type": "minecraft:item",
-                                "name": sm["base"],
+                                "name": "minecraft:flint",
                                 "modifier": [
                                     {
                                         "type": "minecraft:set_components",
                                         "components": {
                                             "minecraft:item_name": {"text": sm["name"], "color": sm["color"], "bold": True},
+                                            "minecraft:item_model": f"{NS}:summon/{sid}",
                                             "minecraft:max_stack_size": 1,
                                             "minecraft:rarity": "epic",
                                             "minecraft:enchantment_glint_override": True,
@@ -1072,10 +1074,11 @@ WitchSummonSisters:
                 "pattern": sm["recipe"]["pattern"],
                 "key": sm["recipe"]["key"],
                 "result": {
-                    "id": sm["base"],
+                    "id": "minecraft:flint",
                     "count": 1,
                     "components": {
                         "minecraft:item_name": {"text": sm["name"], "color": sm["color"], "bold": True},
+                        "minecraft:item_model": f"{NS}:summon/{sid}",
                         "minecraft:max_stack_size": 1,
                         "minecraft:rarity": "epic",
                         "minecraft:enchantment_glint_override": True,
@@ -1096,10 +1099,10 @@ WitchSummonSisters:
         write_text(
             DP / f"data/{NS}/function/boss/summon_{b['id']}.mcfunction",
             f"""
-execute unless items entity @s weapon.mainhand {sm['base']}[minecraft:custom_data~{{"{NS}:item":"summon_{sid}"}}] run tellraw @s [{{"text":"[Bàn Tế Triệu Hồi] ","color":"red","bold":true}},{{"text":"Bạn cần cầm ","color":"gray"}},{{"text":"{sm['name']}","color":"{sm['color']}","bold":true}},{{"text":" trên tay chính để triệu hồi!","color":"gray"}}]
-execute unless items entity @s weapon.mainhand {sm['base']}[minecraft:custom_data~{{"{NS}:item":"summon_{sid}"}}] run return 0
+execute unless items entity @s weapon.mainhand *[minecraft:custom_data~{{"{NS}:item":"summon_{sid}"}}] run tellraw @s [{{"text":"[Bàn Tế Triệu Hồi] ","color":"red","bold":true}},{{"text":"Bạn cần cầm ","color":"gray"}},{{"text":"{sm['name']}","color":"{sm['color']}","bold":true}},{{"text":" trên tay chính để triệu hồi!","color":"gray"}}]
+execute unless items entity @s weapon.mainhand *[minecraft:custom_data~{{"{NS}:item":"summon_{sid}"}}] run return 0
 
-clear @s {sm['base']}[minecraft:custom_data~{{"{NS}:item":"summon_{sid}"}}] 1
+clear @s *[minecraft:custom_data~{{"{NS}:item":"summon_{sid}"}}] 1
 playsound minecraft:entity.wither.spawn hostile @a[distance=..64] ~ ~ ~ 1.4 0.75
 particle minecraft:portal ~ ~1.2 ~ 2.0 1.5 2.0 0.2 120 force
 particle minecraft:end_rod ~ ~1.5 ~ 1.5 2.0 1.5 0.08 80 force
@@ -1134,7 +1137,7 @@ execute at @s run summon minecraft:marker ~ ~0.2 ~ {{Tags:["tm.summon_ritual","t
             f"""
 particle minecraft:explosion_emitter ~ ~1 ~ 0 0 0 1 1 force
 playsound minecraft:entity.ender_dragon.growl hostile @a[distance=..96] ~ ~ ~ 1.5 0.85
-mm mobs spawn {b['mm_id']} 1
+summon minecraft:marker ~ ~ ~ {{Tags:["tm.spawn_boss","tm.spawn.{b['mm_id']}"]}}
 kill @s
 """,
         )

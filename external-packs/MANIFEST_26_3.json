@@ -379,6 +379,61 @@
       "sha512": "2510e68e3b44400e750cd1178aeb455bef1c1ce815b2388a0b0019dfe357355b445532a7fed6db9553ebca506eccb3098604c1032c4efba487b700dfbb2c0ed8",
       "url": "https://cdn.modrinth.com/data/gy7p6YNM/versions/7wOtaXky/Timber-v8.1.1.zip",
       "source": "https://modrinth.com/datapack/timber-datapack"
+    },
+    {
+      "slug": "banner-bedsheets",
+      "category": "decor",
+      "replaces": "Banner Bedsheets (Issue #1)",
+      "version_number": "1.11",
+      "game_versions": [
+        "26.3",
+        "26.4"
+      ],
+      "file": "external-packs/datapacks-26.3/banner-bedsheets-v1-11-26.3-26.4.zip",
+      "sha512": "7745335d212753539608dbac6b1d7ef4f977ac24c6209f4d8725965af71a2ab902244dfb8596386d7c6c0edcf776a697598a94e8d38ba5b3005c26a2d90fa518",
+      "url": "https://cdn.modrinth.com/data/pcN1B3cK/versions/aAHWVGT5/banner-bedsheets-v1-11-26.3-26.4.zip",
+      "source": "https://modrinth.com/datapack/banner-bedsheets"
+    },
+    {
+      "slug": "banner-flags",
+      "category": "decor",
+      "replaces": "Banner Flags (Issue #1)",
+      "version_number": "3.3",
+      "game_versions": [
+        "26.3",
+        "26.4"
+      ],
+      "file": "external-packs/datapacks-26.3/banner-flags-v3.3-26.3-26.4.zip",
+      "sha512": "afc796ad0b7c262734cc441f9d39ce895ba10275d6c1c34c5c7dc5dfb1cee6aa607a56b924f24b354c118a76091c44f4ff72d15018ea993c82d07156ec0f3264",
+      "url": "https://cdn.modrinth.com/data/cCStmVIN/versions/DU7gi5V5/banner-flags-v3.3-26.3-26.4.zip",
+      "source": "https://modrinth.com/datapack/banner-flags"
+    },
+    {
+      "slug": "gardeners-dream",
+      "category": "decor",
+      "replaces": "Gardener's Dream (Issue #1)",
+      "version_number": "2.6.1",
+      "game_versions": [
+        "26.3",
+        "26.4"
+      ],
+      "file": "external-packs/datapacks-26.3/gardeners-dream-v2.6.1-26.3-26.4.zip",
+      "sha512": "ab41b35328c43cb5edf103ca6a955184f23432c16dc8e5af2cba1c396182f856b233115636c24e776c541e42c29e8d39d29cf8eeebca9d5e220980ff8262d3b2",
+      "url": "https://cdn.modrinth.com/data/cPfmk5E3/versions/8UZLtnlR/gardeners-dream-v2.6.1-26.3-26.4.zip",
+      "source": "https://modrinth.com/datapack/gardeners-dream"
+    },
+    {
+      "slug": "mine-treasure",
+      "category": "gacha_loot",
+      "replaces": "Mine Treasure Gacha (Issue #1, load-first a_ prefix)",
+      "version_number": "1.6.5",
+      "game_versions": [
+        "26.3"
+      ],
+      "file": "external-packs/datapacks-26.3/a_mine-treasure-1.6.5.zip",
+      "sha512": "a4f49884f40459f10cabfb9cb59ad943cb4bbac577782128e2677170e8b2325d1dca5ef4dbeb93bf43549e016cc84a8785a08eb61970ffbe5cf55046142b8042",
+      "url": "https://cdn.modrinth.com/data/5y2R1ofr/versions/gmXStium/mine-treasure-1.6.5.zip",
+      "source": "https://modrinth.com/datapack/mine-treasure"
     }
   ],
   "resourcepacks": [

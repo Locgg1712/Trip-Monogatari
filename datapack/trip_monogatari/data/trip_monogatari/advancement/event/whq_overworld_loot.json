@@ -1,0 +1,40 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "d1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/simple_dungeon"
+      }
+    },
+    "d2": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/abandoned_mineshaft"
+      }
+    },
+    "d3": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/stronghold_corridor"
+      }
+    },
+    "d4": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/buried_treasure"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "d1",
+      "d2",
+      "d3",
+      "d4"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:whq/roll_overworld"
+  }
+}

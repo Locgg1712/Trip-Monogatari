@@ -1,7 +1,7 @@
 # BƯỚC 6 — ĂN ĐA DẠNG (`SOL: CARROT`) & 28 LOÀI CÁ 3 CHIỀU KHÔNG GIAN + VFX DUNG NHAM
 
 > **Tương thích 100% `Crop & Kettle v1.4` & `Stellarity 6.0.1`** (0 đè bảng loot câu cá vanilla/Stellarity, 0 polling cho SOL).  
-> **Xem trước 16 Loài Cá & 4 Cần Câu Art gốc:** [preview_step6_fishing.png](file:///c:/Users/Admin/Downloads/Trip%20Monogatari/models/previews/preview_step6_fishing.png)
+> **Đối chiếu số liệu & Bách khoa hình ảnh:** [`STATUS.md`](../STATUS.md) · [Trang Wiki Câu Cá](https://locgg1712.github.io/Trip-Monogatari/)
 
 ## 1. Hệ thống Sưu Tầm Ẩm Thực (`SOL: Carrot` — Zero-Tick Lifestyle/Collection)
 - Theo dõi **40 món ăn khác nhau** (**24 món Vanilla + 16 loài Cá đặc sản**) bằng advancement `minecraft:consume_item` (0 lag TPS).

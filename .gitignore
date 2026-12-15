@@ -21,15 +21,19 @@ dist/
 tools/*.jar
 scratch/
 backup/
+qa-reports/
+*.log
 
 # Gradle / Java / Python caches
 plugin-source/**/.gradle/
 plugin-source/**/build/
 plugin-source/**/bin/
 __pycache__/
+**/__pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+.github/modernize/
 
 # Raw Blockbench working folder (production rigs live in models/bosses/ & plugin-config/BetterModel/models/)
 out/

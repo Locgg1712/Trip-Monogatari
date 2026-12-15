@@ -1,0 +1,33 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "nf": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/nether_bridge"
+      }
+    },
+    "bt": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/bastion_treasure"
+      }
+    },
+    "bo": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/bastion_other"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "nf",
+      "bt",
+      "bo"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:whq/roll_nether"
+  }
+}

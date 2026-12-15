@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "trip_monogatari:quartz"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "trip_monogatari:quartz"
+      }
+    ]
+  }
+}

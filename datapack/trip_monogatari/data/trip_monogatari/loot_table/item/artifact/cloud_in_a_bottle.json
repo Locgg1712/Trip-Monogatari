@@ -5,7 +5,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:glass_bottle",
+          "name": "minecraft:flint",
           "modifier": [
             {
               "type": "minecraft:set_components",

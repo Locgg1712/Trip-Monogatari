@@ -4,13 +4,13 @@
     "chest_0": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/nether_bridge"
+        "loot_tables": "minecraft:chests/nether_bridge"
       }
     },
     "chest_1": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "nova_structures:chests/nether_fortress_overhaul/fortress_overhaul"
+        "loot_tables": "nova_structures:chests/nether_fortress_overhaul/fortress_overhaul"
       }
     }
   },

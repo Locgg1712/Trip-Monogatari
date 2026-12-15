@@ -1,40 +1,27 @@
 {
-  "texture_size": [
-    32,
-    32
-  ],
   "textures": {
-    "0": "trip_monogatari:item/v3_ref/ero_element_witch_vol_2_vfx_bubble_1_1",
-    "particle": "trip_monogatari:item/v3_ref/ero_element_witch_vol_2_vfx_bubble_1_1"
+    "0": "trip_monogatari:item/vfx_clean/water_bubble",
+    "particle": "trip_monogatari:item/vfx_clean/water_bubble"
   },
   "elements": [
     {
       "from": [
-        3,
-        0,
-        8
+        2,
+        2,
+        2
       ],
       "to": [
-        13,
-        10,
-        8
+        14,
+        14,
+        14
       ],
       "faces": {
         "north": {
           "uv": [
             0,
             0,
-            5,
-            5
-          ],
-          "texture": "#0"
-        },
-        "east": {
-          "uv": [
-            0,
-            5.5,
-            0,
-            10.5
+            16,
+            16
           ],
           "texture": "#0"
         },
@@ -42,59 +29,51 @@
           "uv": [
             0,
             0,
-            5,
-            5
+            16,
+            16
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#0"
         },
         "west": {
           "uv": [
-            5.5,
             0,
-            5.5,
-            5
+            0,
+            16,
+            16
           ],
           "texture": "#0"
         },
         "up": {
           "uv": [
-            5.5,
-            5.5,
-            0.5,
-            5.5
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#0"
         },
         "down": {
           "uv": [
-            11,
             0,
-            6,
-            0
+            0,
+            16,
+            16
           ],
           "texture": "#0"
         }
-      },
-      "rotation": {
-        "angle": 0,
-        "axis": "y",
-        "origin": [
-          8,
-          8,
-          8
-        ]
       }
     }
   ],
-  "gui_light": "front",
   "display": {
-    "thirdperson_righthand": {
-      "translation": [
-        0,
-        7.75,
-        0
-      ]
-    },
     "fixed": {
       "rotation": [
         0,

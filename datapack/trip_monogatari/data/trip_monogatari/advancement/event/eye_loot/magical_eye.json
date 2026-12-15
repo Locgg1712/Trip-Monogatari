@@ -4,19 +4,19 @@
     "chest_0": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/woodland_mansion"
+        "loot_tables": "minecraft:chests/woodland_mansion"
       }
     },
     "chest_1": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "nova_structures:chests/mansion_overhaul/mansion_overhaul_library"
+        "loot_tables": "nova_structures:chests/mansion_overhaul/mansion_overhaul_library"
       }
     },
     "chest_2": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "nova_structures:chests/mansion_overhaul/supply_emerald"
+        "loot_tables": "nova_structures:chests/mansion_overhaul/supply_emerald"
       }
     },
     "kill_mob": {

@@ -1,0 +1,12 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {}
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:whq/combat/on_kill"
+  }
+}

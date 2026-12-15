@@ -693,7 +693,7 @@ def main() -> int:
             cname = f"chest_{ci}"
             criteria[cname] = {
                 "trigger": "minecraft:player_generates_container_loot",
-                "conditions": {"loot_table": chest_lt},
+                "conditions": {"loot_tables": chest_lt},
             }
             req_or.append(cname)
         if eye["mob"]:

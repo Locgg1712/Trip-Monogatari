@@ -11,7 +11,7 @@
     "S": "minecraft:fermented_spider_eye"
   },
   "result": {
-    "id": "minecraft:glass_bottle",
+    "id": "minecraft:flint",
     "count": 1,
     "components": {
       "minecraft:item_name": {
@@ -42,7 +42,8 @@
           "color": "gray",
           "italic": true
         }
-      ]
+      ],
+      "minecraft:item_model": "trip_monogatari:summon/coven_chalice_summon"
     }
   }
 }

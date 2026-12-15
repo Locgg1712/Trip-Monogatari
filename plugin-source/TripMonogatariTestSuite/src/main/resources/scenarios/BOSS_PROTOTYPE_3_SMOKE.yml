@@ -1,0 +1,72 @@
+id: BOSS_PROTOTYPE_3_SMOKE
+name: Phase 5 Prototype 3 Boss Smoke & Cleanup (Mimic, Magnetron, Tremorzilla)
+version: 1
+
+requirements:
+  plugins:
+    - MythicMobs
+    - BetterModel
+    - TripMonogatariCore
+
+session:
+  safety_mode: CONTROLLED
+  timeout_seconds: 240
+
+steps:
+  - id: check_dependencies
+    action: system.check_dependencies
+
+  - id: summon_mimic
+    action: boss.summon
+    mob_id: TRIP_BOSS_MIMIC
+
+  - id: inspect_mimic
+    action: boss.inspect
+    assertions:
+      - entity_exists
+      - health_valid
+
+  - id: gate_mimic
+    action: boss.combat_gate_test
+    thresholds:
+      - 50
+
+  - id: cleanup_mimic
+    action: session.cleanup
+
+  - id: summon_magnetron
+    action: boss.summon
+    mob_id: TRIP_BOSS_MAGNETRON
+
+  - id: inspect_magnetron
+    action: boss.inspect
+    assertions:
+      - entity_exists
+      - health_valid
+
+  - id: gate_magnetron
+    action: boss.combat_gate_test
+    thresholds:
+      - 50
+
+  - id: cleanup_magnetron
+    action: session.cleanup
+
+  - id: summon_tremorzilla
+    action: boss.summon
+    mob_id: TRIP_BOSS_TREMORZILLA
+
+  - id: inspect_tremorzilla
+    action: boss.inspect
+    assertions:
+      - entity_exists
+      - health_valid
+
+  - id: cleanup_final
+    action: session.cleanup
+
+report:
+  include_events: true
+  include_assertions: true
+  include_metrics: true
+  generate_ai_bundle: true

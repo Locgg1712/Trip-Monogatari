@@ -1,0 +1,100 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_leggings",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Quần Cộng Hưởng Warden",
+                  "color": "#22D3EE",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/warden_leggings",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:equippable": {
+                  "slot": "legs",
+                  "asset_id": "trip_monogatari:warden"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "warden_leggings",
+                  "trip_monogatari:whq_set": "warden",
+                  "trip_monogatari:whq_slot": "leggings"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Bộ Giáp WARDEN • Nâng Cấp Từ Netherite (20 Def / 12 Tough / 40% KB)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nội tại mảnh: +5% tốc độ đi lén (Sneaking Speed)",
+                  "color": "#22D3EE",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Full Set (4/4): Resonant Sense (12b rung động, 8s CD) + 15% Echo Disruption (-15% tốc mob 1.5s).",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Khóa nhánh cố định — không thể đổi chéo sang nhánh khác.",
+                  "color": "dark_gray",
+                  "italic": true
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "trip_monogatari:warden_leggings_armor",
+                  "attribute": "minecraft:armor",
+                  "amount": 6.0,
+                  "operation": "add_value",
+                  "slot": "legs"
+                },
+                {
+                  "id": "trip_monogatari:warden_leggings_tough",
+                  "attribute": "minecraft:armor_toughness",
+                  "amount": 3.0,
+                  "operation": "add_value",
+                  "slot": "legs"
+                },
+                {
+                  "id": "trip_monogatari:warden_leggings_kb",
+                  "attribute": "minecraft:knockback_resistance",
+                  "amount": 0.1,
+                  "operation": "add_value",
+                  "slot": "legs"
+                },
+                {
+                  "id": "trip_monogatari:warden_sneak",
+                  "attribute": "minecraft:sneaking_speed",
+                  "amount": 0.05,
+                  "operation": "add_value",
+                  "slot": "legs"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_boots",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Giày Tinh Thể Lăng Kính",
+                  "color": "#E879F9",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/quartz_boots",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:equippable": {
+                  "slot": "feet",
+                  "asset_id": "trip_monogatari:quartz"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "quartz_boots",
+                  "trip_monogatari:whq_set": "quartz",
+                  "trip_monogatari:whq_slot": "boots"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Bộ Giáp QUARTZ • Nâng Cấp Từ Netherite (20 Def / 12 Tough / 40% KB)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nội tại mảnh: +5% tốc độ khi không nhận sát thương trong 4s",
+                  "color": "#E879F9",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Full Set (4/4): Prismatic Guard (nhận đòn tích tối đa 3 Charge → nổ 2 Phép 2.5b, 12s CD) + 5% Precision.",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Khóa nhánh cố định — không thể đổi chéo sang nhánh khác.",
+                  "color": "dark_gray",
+                  "italic": true
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "trip_monogatari:quartz_boots_armor",
+                  "attribute": "minecraft:armor",
+                  "amount": 3.0,
+                  "operation": "add_value",
+                  "slot": "feet"
+                },
+                {
+                  "id": "trip_monogatari:quartz_boots_tough",
+                  "attribute": "minecraft:armor_toughness",
+                  "amount": 3.0,
+                  "operation": "add_value",
+                  "slot": "feet"
+                },
+                {
+                  "id": "trip_monogatari:quartz_boots_kb",
+                  "attribute": "minecraft:knockback_resistance",
+                  "amount": 0.1,
+                  "operation": "add_value",
+                  "slot": "feet"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

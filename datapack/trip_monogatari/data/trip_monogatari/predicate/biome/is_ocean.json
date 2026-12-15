@@ -1,6 +1,6 @@
 {
-  "condition": "minecraft:location_check",
   "predicate": {
     "biomes": "#minecraft:is_ocean"
-  }
+  },
+  "type": "minecraft:location_check"
 }

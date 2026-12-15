@@ -342,8 +342,8 @@ def main() -> int:
     )
 
     # Biome predicates for zero-lag biome-aware fishing
-    write_json(DP / f"data/{NS}/predicate/biome/is_ocean.json", {"condition": "minecraft:location_check", "predicate": {"biomes": "#minecraft:is_ocean"}})
-    write_json(DP / f"data/{NS}/predicate/biome/is_jungle.json", {"condition": "minecraft:location_check", "predicate": {"biomes": "#minecraft:is_jungle"}})
+    write_json(DP / f"data/{NS}/predicate/biome/is_ocean.json", {"type": "minecraft:location_check", "predicate": {"biomes": "#minecraft:is_ocean"}})
+    write_json(DP / f"data/{NS}/predicate/biome/is_jungle.json", {"type": "minecraft:location_check", "predicate": {"biomes": "#minecraft:is_jungle"}})
 
     write_text(
         DP / f"data/{NS}/function/fishing/on_overworld_catch.mcfunction",

@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LLL",
+    "LCL",
+    "LLL"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "minecraft:book",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Ba Lô Thám Hiểm • Bậc I (9 Ô)",
+        "color": "#4ADE80",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:backpack/explorer_default",
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "rare",
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "traveler_backpack",
+        "trip_monogatari:is_backpack": true,
+        "trip_monogatari:backpack_id": "main",
+        "trip_monogatari:backpack_slots": 9,
+        "trip_monogatari:backpack_skin": "explorer_default"
+      },
+      "minecraft:lore": [
+        {
+          "text": "Ba Lô Cầm Tay 3D • Mở Rộng 6 Bậc (9 → 18 → 27 → 45 → 90 → 180 Ô)",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "✦ Chuột Phải: Mở kho đồ di động (HỖ TRỢ ĐỂ CẢ HỘP SHULKER!).",
+          "color": "#4ADE80",
+          "italic": false
+        },
+        {
+          "text": "✦ Bọc full Sắt/Vàng/Kim Cương/Netherite quanh Ba Lô để lên Bậc II–V (5 giao diện chung).",
+          "color": "#38BDF8",
+          "italic": false
+        },
+        {
+          "text": "✦ Bậc VI (180 Ô • 4 Trang): 3 Sao Nether + 1 Vật Phẩm Đặc Biệt → 11 giao diện riêng!",
+          "color": "#C084FC",
+          "italic": false
+        },
+        {
+          "text": "Shift + Chuột Phải (hoặc /trip backpack) để xem công thức & nâng trực tiếp.",
+          "color": "gray",
+          "italic": true
+        }
+      ]
+    }
+  }
+}

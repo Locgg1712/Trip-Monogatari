@@ -39,6 +39,8 @@ TRIP_BOSS_REDSTONE_GOLEM:
   Drops:
     - TRIP_DROP_REDSTONE_GOLEM
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.raid"} @Self ~onSpawn
     - model{mid=trip_redstone_golem;damagetint=true} @Self ~onSpawn
     - state{mid=trip_redstone_golem;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=RedstoneSlam} @Target ~onTimer:160
@@ -85,6 +87,8 @@ TRIP_BOSS_MEGA_KNIGHT:
   Drops:
     - TRIP_DROP_MEGA_KNIGHT
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.raid"} @Self ~onSpawn
     - model{mid=trip_mega_knight;damagetint=true} @Self ~onSpawn
     - state{mid=trip_mega_knight;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=MegaLeapSlam} @Target ~onTimer:170
@@ -129,6 +133,8 @@ TRIP_BOSS_SHOGUN:
   Drops:
     - TRIP_DROP_MASTER_SAMURAI
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.raid"} @Self ~onSpawn
     - model{mid=trip_master_samurai;damagetint=true} @Self ~onSpawn
     - state{mid=trip_master_samurai;s=awaken;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_master_samurai;s=attack;li=1;lo=2} @Self ~onAttack
@@ -174,6 +180,8 @@ TRIP_BOSS_ROYAL_GUARD:
   Drops:
     - TRIP_DROP_ROYAL_GUARD
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.mini"} @Self ~onSpawn
     - model{mid=trip_royal_guard;damagetint=true} @Self ~onSpawn
     - state{mid=trip_royal_guard;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=GuardSpearThrust} @Target ~onTimer:130
@@ -216,6 +224,8 @@ TRIP_BOSS_THE_IMMORTAL:
   Drops:
     - TRIP_DROP_THE_IMMORTAL
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.dungeon"} @Self ~onSpawn
     - model{mid=trip_the_immortal;damagetint=true} @Self ~onSpawn
     - state{mid=trip_the_immortal;s=attack;li=1;lo=2} @Self ~onAttack
     - skill{s=ImmortalBurrowAmbush} @Target ~onTimer:170

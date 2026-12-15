@@ -4,25 +4,25 @@
     "chest_0": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/abandoned_mineshaft"
+        "loot_tables": "minecraft:chests/abandoned_mineshaft"
       }
     },
     "chest_1": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "hopo:chests/mineshaft/abandoned_miners_stuff"
+        "loot_tables": "hopo:chests/mineshaft/abandoned_miners_stuff"
       }
     },
     "chest_2": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "hopo:chests/mineshaft/base/diamond"
+        "loot_tables": "hopo:chests/mineshaft/base/diamond"
       }
     },
     "chest_3": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "hopo:chests/mineshaft/base/emerald"
+        "loot_tables": "hopo:chests/mineshaft/base/emerald"
       }
     }
   },

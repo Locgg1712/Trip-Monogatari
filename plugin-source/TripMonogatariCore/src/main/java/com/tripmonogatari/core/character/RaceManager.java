@@ -274,8 +274,8 @@ public final class RaceManager implements Listener {
             return;
         }
         PlayerProfile profile = storage.getCached(player.getUniqueId());
-        if (profile != null && profile.getRace() == RaceType.DEMON) {
-            int newSeconds = Math.max(1, Math.round(event.getDuration() * 0.75f));
+        if (profile != null && profile.getRace() == RaceType.DEMON && event.getDuration() > 0.0f) {
+            float newSeconds = Math.min(event.getDuration(), Math.max(0.25f, event.getDuration() * 0.75f));
             event.setDuration(newSeconds);
         }
     }

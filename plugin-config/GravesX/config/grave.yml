@@ -934,9 +934,9 @@ settings:
         # Create a grave if an entity dies to a player.
         player: true
         # Create a grave if an entity dies to an entity.
-        entity: false
+        entity: true
         # Create a grave if an entity dies to environmental causes.
-        environmental: false
+        environmental: true
         # Only create graves for entities that were killed for these reasons. If you use any reason, make sure to disable ALL as it will cause issues.
         reason:
           #- CONTACT

@@ -1,0 +1,49 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:amethyst_shard",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Lõi Lăng Kính Tinh Thể (Prismatic Core)",
+                  "color": "#E879F9",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/prismatic_core",
+                "minecraft:max_stack_size": 16,
+                "minecraft:rarity": "rare",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "prismatic_core",
+                  "trip_monogatari:whq_core": "quartz"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Lõi Nâng Cấp Smithing Table • Nhánh QUARTZ",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Chế từ 4 Khối Amethyst + 4 Khối Quartz + 1 Kim Cương (hoặc rương Dungeon) — đặt ô 3 Bàn Rèn cùng Prismatic Template.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+id: DATAPACK_CORE_VERIFICATION
+name: Trip Monogatari Datapack-First & Boss Engine Verification
+version: 1
+
+requirements:
+  plugins:
+    - TripMonogatariCore
+
+session:
+  safety_mode: SAFE
+  timeout_seconds: 90
+
+steps:
+  - id: check_dependencies
+    action: system.check_dependencies
+
+  - id: datapack_loaded
+    action: datapack.check_loaded
+
+  - id: player_profile
+    action: player.inspect
+
+  - id: diagnostics
+    action: system.diagnostics_snapshot
+
+  - id: cleanup
+    action: session.cleanup
+
+report:
+  include_events: true
+  include_assertions: true
+  include_metrics: true
+  generate_ai_bundle: true

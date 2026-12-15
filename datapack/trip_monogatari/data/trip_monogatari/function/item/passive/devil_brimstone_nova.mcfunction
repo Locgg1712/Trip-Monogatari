@@ -1,7 +1,7 @@
 # Zero-Tick V2 Ability: Trừng Phạt Lưu Huỳnh (Thiêu Đốt & Trừng Phạt (3.5s CD))
 particle minecraft:flame ~ ~1 ~ 0.35 0.45 0.35 0.05 12 force
 execute store result score #onfire tm.misc run data get entity @s Fire 1
-ignite @s 4
+data modify entity @s Fire set value 80s
 execute store result score #now tm.misc run time query gametime
 scoreboard players set #cd_ok tm.misc 0
 execute unless score @p[distance=..8] tm.wp_cd matches 1.. run scoreboard players set #cd_ok tm.misc 1

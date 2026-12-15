@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "trip_monogatari:hell"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "trip_monogatari:hell"
+      }
+    ]
+  }
+}

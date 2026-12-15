@@ -1,0 +1,18 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "melee": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "damage": {
+          "type": {
+            "is_direct": true
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:curios/ironclad/on_discharge"
+  }
+}

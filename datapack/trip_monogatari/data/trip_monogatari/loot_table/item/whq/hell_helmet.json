@@ -1,0 +1,93 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_helmet",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Mũ Linh Hồn Địa Ngục",
+                  "color": "#F97316",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/hell_helmet",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:equippable": {
+                  "slot": "head",
+                  "asset_id": "trip_monogatari:hell"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "hell_helmet",
+                  "trip_monogatari:whq_set": "hell",
+                  "trip_monogatari:whq_slot": "helmet"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Bộ Giáp HELL • Nâng Cấp Từ Netherite (20 Def / 12 Tough / 40% KB)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nội tại mảnh: +10% kháng hiệu ứng Wither",
+                  "color": "#F97316",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Full Set (4/4): 20% Soul Decay (0.5 dmg/s × 4s, -10% hồi máu, 8s CD) + Soul Guard (-20% Wither/Độc).",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Khóa nhánh cố định — không thể đổi chéo sang nhánh khác.",
+                  "color": "dark_gray",
+                  "italic": true
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "trip_monogatari:hell_helmet_armor",
+                  "attribute": "minecraft:armor",
+                  "amount": 3.0,
+                  "operation": "add_value",
+                  "slot": "head"
+                },
+                {
+                  "id": "trip_monogatari:hell_helmet_tough",
+                  "attribute": "minecraft:armor_toughness",
+                  "amount": 3.0,
+                  "operation": "add_value",
+                  "slot": "head"
+                },
+                {
+                  "id": "trip_monogatari:hell_helmet_kb",
+                  "attribute": "minecraft:knockback_resistance",
+                  "amount": 0.1,
+                  "operation": "add_value",
+                  "slot": "head"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

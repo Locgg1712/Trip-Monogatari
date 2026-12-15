@@ -4,19 +4,19 @@
     "chest_0": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/jungle_temple"
+        "loot_tables": "minecraft:chests/jungle_temple"
       }
     },
     "chest_1": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "nova_structures:chests/jungle_temple_treasure"
+        "loot_tables": "nova_structures:chests/jungle_temple_treasure"
       }
     },
     "chest_2": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "nova_structures:archaelogy/jungle_temple"
+        "loot_tables": "nova_structures:archaelogy/jungle_temple"
       }
     }
   },

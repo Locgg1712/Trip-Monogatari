@@ -9,7 +9,7 @@
           "modifier": [
             {
               "type": "minecraft:exploration_map",
-              "destination": "trip_monogatari:boss_loc/luxtructosaurus",
+              "destination": "#trip_monogatari:boss_loc/luxtructosaurus",
               "decoration": "minecraft:target_x",
               "zoom": 2,
               "search_radius": 100,

@@ -11,7 +11,7 @@
     "D": "minecraft:diamond_block"
   },
   "result": {
-    "id": "minecraft:slime_ball",
+    "id": "minecraft:flint",
     "count": 1,
     "components": {
       "minecraft:item_name": {
@@ -42,7 +42,8 @@
           "color": "gray",
           "italic": true
         }
-      ]
+      ],
+      "minecraft:item_model": "trip_monogatari:summon/nuclear_core_summon"
     }
   }
 }

@@ -4,13 +4,13 @@
     "chest_0": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/igloo_chest"
+        "loot_tables": "minecraft:chests/igloo_chest"
       }
     },
     "chest_1": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/village/village_snowy_house"
+        "loot_tables": "minecraft:chests/village/village_snowy_house"
       }
     }
   },

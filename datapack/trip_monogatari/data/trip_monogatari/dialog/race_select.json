@@ -1,0 +1,110 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "🧬 Chọn Chủng Tộc (Khóa Cố Định)",
+    "color": "green",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "• Tiên Tộc: -20% rơi, +0.5 bước | Người Lùn: +10% đào, -15% nổ | Nhân Tộc: -15% CD, +15% EXP\n• Ác Quỷ: -25% cháy, kháng nóng | Thiên Tộc: kháng Wither/Curse | Hải Tộc: +20% bơi, +15% oxy\n• Long Duệ: kháng lửa/lava | Thú Nhân: +12% đòn đầu >80% HP, +10% tốc không giáp",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "✦ Tiên Tộc (Elf)",
+        "color": "#4ADE80"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 101"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Người Lùn (Dwarf)",
+        "color": "#F59E0B"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 102"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Nhân Tộc (Human)",
+        "color": "#60A5FA"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 103"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Ác Quỷ (Demon)",
+        "color": "#EF4444"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 104"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Thiên Tộc (Celestial)",
+        "color": "#FEF08A"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 105"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Hải Tộc (Merfolk)",
+        "color": "#22D3EE"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 106"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Long Duệ (Dragonkin)",
+        "color": "#FB923C"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 107"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Thú Nhân (Beastkin)",
+        "color": "#C084FC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 108"
+      }
+    },
+    {
+      "label": {
+        "text": "⬅ Quay Lại Hồ Sơ",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 1"
+      }
+    }
+  ]
+}

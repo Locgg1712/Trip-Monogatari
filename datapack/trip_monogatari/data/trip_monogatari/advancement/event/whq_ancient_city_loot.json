@@ -1,0 +1,26 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "ac1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/ancient_city"
+      }
+    },
+    "ac2": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/ancient_city_ice_box"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ac1",
+      "ac2"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:whq/roll_ancient_city"
+  }
+}

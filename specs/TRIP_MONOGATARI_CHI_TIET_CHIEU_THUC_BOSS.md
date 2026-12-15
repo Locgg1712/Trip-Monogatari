@@ -1,6 +1,6 @@
 # TRIP MONOGATARI — ĐẶC TẢ CHI TIẾT KỸ NĂNG BOSS
 
-> **Phạm vi ([`../STATUS.md`](../STATUS.md) mục `A2`):** `20` Boss Encounter (`19` Boss đơn thể + `1` nhóm Tam Tỷ Phù Thủy) = **`22` Mob & `22` Model `.bbmodel`**. Tài liệu này mô tả chi tiết **`55` chiêu người chơi nhìn thấy** (`13` cho 6 Mini-Boss + `42` cho 14 Boss lớn); tổng cấu hình YAML thực tế là **`129` MythicMobs Skill entries** (tính cả các skill phụ `_Locked`, `_Hit`, VFX đường đạn `VfxLine*`, chuyển Phase). `TremorNuclearMeltdown` dùng đúng `delay 28` (`1.4s`).
+> **Phạm vi ([`../STATUS.md`](../STATUS.md) mục `A2`):** `20` Boss Encounter (`19` Boss đơn thể + `1` nhóm Tam Tỷ Phù Thủy) = **`22` Mob & `22` Model `.bbmodel`**. Tài liệu này mô tả chi tiết **`55` chiêu người chơi nhìn thấy** (`13` cho 6 Mini-Boss + `42` cho 14 Boss lớn); bản mở rộng Combat V3 ([`TRIP_MONOGATARI_BOSS_COMBAT_REDESIGN_V3.md`](TRIP_MONOGATARI_BOSS_COMBAT_REDESIGN_V3.md)) đã nâng tổng cấu hình YAML thực tế lên **`147` MythicMobs Skill entries** (tính cả các skill phụ `_Locked`, `_Hit`, VFX đường đạn `VfxLine*`, add & cơ chế chữ ký V3). `TremorNuclearMeltdown` dùng đúng `delay 28` (`1.4s`).
 > **Nền tảng mục tiêu:** Paper 26.3 · Java 25 · MythicMobs 5.14 · BetterModel 3.8 · Unified Resource Pack (Zero-Shader · không cần Oraxen) · vanilla client.
 > **Quy ước:** Thông số chu kỳ, tầm, AoE, sát thương và Telegraph được giữ theo tài liệu gốc. Mô tả hoạt ảnh/VFX, cách né và triển khai là đề xuất sản xuất để đội model/animation/plugin thực hiện.
 

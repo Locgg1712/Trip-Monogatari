@@ -1,7 +1,7 @@
 # 🐉 BÁCH KHOA 20 BOSS 3D — SỨC MẠNH, KỸ NĂNG, 3 PHASE & RƠI ĐỒ (`Paper 26.3`)
 
 > **Kiến trúc kỹ thuật:** **22 model `.bbmodel` 256×256 chuẩn QA 93–98/100** trong `plugin-config/BetterModel/models/trip_*.bbmodel` (19 Boss + **3 chị em Phù Thủy riêng biệt** `Kaidaia`, `Malificaia`, `Sylvanaia`) + **32 cấu hình Mob MythicMobs** (`22` Boss + `9` Add `TRIP_ADD_*` + `1` Dummy `TRIP_DUMMY`) + **147 Skills MythicMobs 5.14** trọn bộ **Combat Redesign V3 (20/20 Boss)** + **14 Thủ Hộ Công Trình (Zero-Tick)** + **6 Bàn Tế Triệu Hồi Cố Định (không chế tạo được · 0 dòng lệnh!)** + **Đấu Trường La Mã Cổ Đại Tremorzilla 51×23×37** (`trip_monogatari:tremorzilla_arena`, Jigsaw 2 mảnh West+East; nguồn schematic: [Arena - Roman style](https://www.planetminecraft.com/project/arena-roman-style-survival-friendly/)) + **12 trang `Biên Niên Sử 20 Boss`**.  
-> Tài liệu liên quan: [Combat Redesign V3 (20/20 Boss)](../specs/TRIP_MONOGATARI_BOSS_COMBAT_REDESIGN_V3.md) · [Chi tiết 129 Skills & Telegraph VFX](../specs/TRIP_MONOGATARI_CHI_TIET_CHIEU_THUC_BOSS.md) · [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 24 Phần Thưởng Boss V2 & 16 Cổ Vật](VU_KHI_VA_CO_VAT_STEP5.md)
+> Tài liệu liên quan: [Combat Redesign V3 (20/20 Boss)](../specs/TRIP_MONOGATARI_BOSS_COMBAT_REDESIGN_V3.md) · [Đặc tả nền Chiêu thức & Telegraph VFX](../specs/TRIP_MONOGATARI_CHI_TIET_CHIEU_THUC_BOSS.md) · [Lộ trình người chơi từ A–Z](LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md) · [Bách khoa 24 Phần Thưởng Boss V2 & 16 Cổ Vật](VU_KHI_VA_CO_VAT_STEP5.md)
 
 ---
 

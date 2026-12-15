@@ -1,0 +1,32 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "used_vanilla_eye": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "minecraft:end_portal_frame"
+                }
+              }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "minecraft:ender_eye"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:end_remastered/portal/block_vanilla_eye"
+  }
+}

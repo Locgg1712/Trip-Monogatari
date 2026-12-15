@@ -1,0 +1,80 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "🧬 Hồ Sơ Nhân Vật — 8 Tộc × 9 Nguyên Tố",
+    "color": "aqua",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Chọn 1/8 Chủng Tộc (khóa cố định) và Thức Tỉnh 1/9 Nguyên Tố (rút 3 ứng viên → chọn 1). Thi triển kỹ năng bằng Chuột Phải Ấn Thức Tỉnh hoặc /trigger tm_skill (Hệ số Boss & PvP: ×0.50).",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "🧬 Chọn 1 Trong 8 Chủng Tộc",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 10"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Thức Tỉnh Nguyên Tố (Rút 3 Chọn 1)",
+        "color": "light_purple"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 20"
+      }
+    },
+    {
+      "label": {
+        "text": "📋 Xem Hồ Sơ Hiện Tại",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 30"
+      }
+    },
+    {
+      "label": {
+        "text": "🔮 Nhận Lại Ấn Thức Tỉnh (Chuột Phải Cast)",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 40"
+      }
+    },
+    {
+      "label": {
+        "text": "⚡ Thi Triển Kỹ Năng Ngay",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_char set 50"
+      }
+    },
+    {
+      "label": {
+        "text": "⬅ Quay Lại Sổ Tay Chính",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 1"
+      }
+    }
+  ]
+}

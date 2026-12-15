@@ -11,7 +11,7 @@
     "H": "minecraft:heart_of_the_sea"
   },
   "result": {
-    "id": "minecraft:nautilus_shell",
+    "id": "minecraft:flint",
     "count": 1,
     "components": {
       "minecraft:item_name": {
@@ -42,7 +42,8 @@
           "color": "gray",
           "italic": true
         }
-      ]
+      ],
+      "minecraft:item_model": "trip_monogatari:summon/abyssal_pearl_summon"
     }
   }
 }

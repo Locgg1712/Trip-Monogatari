@@ -11,7 +11,7 @@
     "B": "minecraft:blaze_rod"
   },
   "result": {
-    "id": "minecraft:warped_fungus",
+    "id": "minecraft:flint",
     "count": 1,
     "components": {
       "minecraft:item_name": {
@@ -42,7 +42,8 @@
           "color": "gray",
           "italic": true
         }
-      ]
+      ],
+      "minecraft:item_model": "trip_monogatari:summon/hemolymph_sac"
     }
   }
 }

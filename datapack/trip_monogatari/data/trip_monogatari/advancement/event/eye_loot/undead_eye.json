@@ -4,13 +4,13 @@
     "chest_0": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/simple_dungeon"
+        "loot_tables": "minecraft:chests/simple_dungeon"
       }
     },
     "chest_1": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/stronghold_corridor"
+        "loot_tables": "minecraft:chests/stronghold_corridor"
       }
     }
   },

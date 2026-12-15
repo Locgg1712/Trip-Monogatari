@@ -2,7 +2,7 @@ name: TripMonogatariCore
 version: '${version}'
 main: com.tripmonogatari.core.TripMonogatariPlugin
 api-version: '26.3'
-description: Core RPG Companion Plugin for Trip Monogatari (Paper 26.3)
+description: Minimal Technical-Exception Kernel for Trip Monogatari Datapack-First (Paper 26.3)
 authors:
   - TripMonogatari
 dependencies:
@@ -10,15 +10,7 @@ dependencies:
     MythicMobs:
       load: BEFORE
       required: false
-      join-classpath: true
-    PlaceholderAPI:
-      load: BEFORE
-      required: false
-      join-classpath: true
-    Oraxen:
-      load: BEFORE
-      required: false
-      join-classpath: true
+      join-classpath: false
     GravesX:
       load: BEFORE
       required: false

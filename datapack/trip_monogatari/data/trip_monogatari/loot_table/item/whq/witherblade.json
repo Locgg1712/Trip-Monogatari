@@ -1,0 +1,77 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Hắc Kiếm Witherblade",
+                  "color": "#F97316",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/witherblade",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "witherblade",
+                  "trip_monogatari:whq_weapon": "witherblade",
+                  "trip_monogatari:whq_set": "hell"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Vũ Khí / Công Cụ Nhánh HELL • Nâng Từ Netherite (Smithing Table)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "✦ 15% áp dụng Ấn Ký Linh Hồn (Soul Mark 3s — +5% sát thương nhận, 8s CD).",
+                  "color": "#F97316",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Cộng hưởng Hell 4/4: kéo dài Soul Decay thêm 1s.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "minecraft:base_attack_damage",
+                  "attribute": "minecraft:attack_damage",
+                  "amount": 6.0,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "minecraft:base_attack_speed",
+                  "attribute": "minecraft:attack_speed",
+                  "amount": -2.4,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

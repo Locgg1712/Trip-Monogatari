@@ -1,0 +1,49 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:echo_shard",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Lõi Cộng Hưởng Echo (Echo Core)",
+                  "color": "#22D3EE",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/echo_core",
+                "minecraft:max_stack_size": 16,
+                "minecraft:rarity": "rare",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "echo_core",
+                  "trip_monogatari:whq_core": "warden"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Lõi Nâng Cấp Smithing Table • Nhánh WARDEN",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Nhặt tại Ancient City / thưởng thử thách Warden — đặt ô 3 Bàn Rèn cùng Echo Template.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+id: SERVER_SMOKE_TEST
+name: Server Startup & Dependency Smoke Test
+version: 1
+
+requirements:
+  plugins:
+    - TripMonogatariCore
+    - MythicMobs
+    - BetterModel
+    - GravesX
+
+session:
+  safety_mode: SAFE
+  timeout_seconds: 60
+
+steps:
+  - id: check_dependencies
+    action: system.check_dependencies
+
+  - id: datapack_loaded
+    action: datapack.check_loaded
+
+  - id: diagnostics
+    action: system.diagnostics_snapshot
+
+  - id: cleanup
+    action: session.cleanup
+
+report:
+  include_events: true
+  include_assertions: true
+  include_metrics: true
+  generate_ai_bundle: true

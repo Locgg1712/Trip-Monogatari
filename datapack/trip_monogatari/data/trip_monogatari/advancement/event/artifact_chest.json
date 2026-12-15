@@ -4,31 +4,31 @@
     "c1": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/simple_dungeon"
+        "loot_tables": "minecraft:chests/simple_dungeon"
       }
     },
     "c2": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/abandoned_mineshaft"
+        "loot_tables": "minecraft:chests/abandoned_mineshaft"
       }
     },
     "c3": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/buried_treasure"
+        "loot_tables": "minecraft:chests/buried_treasure"
       }
     },
     "c4": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/ancient_city"
+        "loot_tables": "minecraft:chests/ancient_city"
       }
     },
     "c5": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/bastion_treasure"
+        "loot_tables": "minecraft:chests/bastion_treasure"
       }
     }
   },

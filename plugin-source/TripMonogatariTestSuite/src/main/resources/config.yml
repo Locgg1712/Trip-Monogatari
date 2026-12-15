@@ -1,0 +1,38 @@
+# TripMonogatariTestSuite Configuration (TRIP_MONOGATARI_TEST_SUITE_GUIDE_V1.md)
+# Developer/QA tool only — never modifies gameplay mechanics or production data.
+
+logging:
+  enabled: true
+  format:
+    - JSONL
+    - MARKDOWN
+  include_stack_traces: true
+  include_metrics: true
+  metrics_interval_seconds: 5
+
+  privacy:
+    redact_player_names: true
+    redact_chat: true
+    redact_secrets: true
+    export_requires_confirmation: true
+
+  retention:
+    days: 30
+    max_sessions: 500
+
+ai:
+  generate_analysis_bundle: true
+  # MUST stay false: plugin writes local files only, never uploads externally.
+  auto_upload: false
+  include_environment: true
+  include_events: true
+  include_assertions: true
+  include_errors: true
+  max_stack_trace_frames_in_ai_bundle: 25
+
+safety:
+  default_mode: SAFE
+  destructive_confirmation_ttl_seconds: 60
+  default_scenario_timeout_seconds: 300
+  # Optional explicit resource pack version/hash label recorded in environment.json if known
+  resource_pack_build: "UNKNOWN"

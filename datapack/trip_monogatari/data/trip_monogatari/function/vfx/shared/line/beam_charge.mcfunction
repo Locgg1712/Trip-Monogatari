@@ -1,0 +1,10 @@
+# Shared Primitive: tm:vfx/shared/line/beam_charge (converging charge along ^ ^y ^d, 38 particles)
+$particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^1.5 0.16 0.16 0.16 0.02 3 force @a[distance=..64]
+$particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^3.0 0.16 0.16 0.16 0.02 3 force @a[distance=..64]
+$particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^4.5 0.16 0.16 0.16 0.02 3 force @a[distance=..64]
+$particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^6.0 0.16 0.16 0.16 0.02 3 force @a[distance=..64]
+$particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^7.5 0.16 0.16 0.16 0.02 3 force @a[distance=..64]
+$particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^9.0 0.16 0.16 0.16 0.02 3 force @a[distance=..64]
+$particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^10.5 0.16 0.16 0.16 0.02 3 force @a[distance=..64]
+$particle minecraft:dust{color:$(rgb),scale:1.9} ^ ^$(y) ^12.0 0.16 0.16 0.16 0.02 3 force @a[distance=..64]
+$particle $(accent) ^ ^$(y) ^1.2 0.45 0.45 0.45 0.08 14 force @a[distance=..64]

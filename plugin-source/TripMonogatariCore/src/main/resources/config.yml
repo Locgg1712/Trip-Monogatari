@@ -4,13 +4,21 @@
 schema-version: 3
 
 guards:
-  # Block right-clicking vanilla Eye of Ender onto End Portal Frames (enforces 16 3D Eyes!)
-  block-vanilla-ender-eye-portal: true
-  # Block using trip_monogatari custom items as ingredients in unintended vanilla recipes
+  # [MIGRATED TO DATAPACK — Wave 1] Handled by trip_monogatari:end_remastered/portal/block_vanilla_eye & interaction slots.
+  # Rollback: set true to re-enable Java EndPortalGuardListener.
+  block-vanilla-ender-eye-portal: false
+  # [PLUGIN_REQUIRED] Block using trip_monogatari custom items in unintended vanilla recipes / repairitem
   block-custom-item-vanilla-craft: true
 
 boss-system:
   enabled: true
+  # [MIGRATED TO DATAPACK — Wave 3] Boss HP Scaling (V1 + Solo 0.75x), 20 DropTables, Altar Rank I-III,
+  # Plague/Milk/Purify & TRIP_DUMMY DPS now run in Datapack. Java keeps ONLY synchronous Phase Gate clamp,
+  # Phylactery lethal guard, pre-damage directional/parry/recovery math, UTC 24h Fatigue & multi-role meter.
+  # Rollback: set datapack-owned.scaling/companion to false and altar-rank.enabled to true.
+  datapack-owned:
+    scaling: true
+    companion: true
   combat-radius: 48.0
   max-scaling-players: 10
   # Diminishing-return curve (Rework V1): HP_final = HP_base * (1 + a * (min(N, maxPlayers) - 1)^b)
@@ -40,8 +48,9 @@ boss-system:
     enabled: true
     window-hours: 24
     altar-cooldown-seconds: 600
+  # [MIGRATED TO DATAPACK — Wave 3] Handled by trip_monogatari:boss_system/altar_rank/* (/trigger tm_rank).
   altar-rank:
-    enabled: true
+    enabled: false
     max-rank: 3
     dmg-bonus-per-rank: 0.04
     cd-reduction-per-rank: 0.05
@@ -56,8 +65,10 @@ boss-system:
     min-effective-score: 25.0
   broadcast-leaderboard: true
 
+# [MIGRATED TO DATAPACK — Wave 2] Handled by trip_monogatari:curios/* + /trigger tm_curios (Dialog 26.3) & curios/ironclad/*.
+# Rollback: set enabled: true to re-enable Java CuriosGuiManager & IroncladCounterListener.
 curios:
-  enabled: true
+  enabled: false
   # <= 0 = không giới hạn (bỏ cộng máu SOL & giữ nguyên thành tựu +10 Max HP của Stellarity!)
   caps:
     max-health: 0.0
@@ -67,8 +78,10 @@ curios:
     luck: 4.0
     entity-interaction-range: 0.5
 
+# [MIGRATED TO DATAPACK — Wave 2] Handled by trip_monogatari:character/* + /trigger tm_char & /trigger tm_skill + Element Focus item.
+# Rollback: set enabled: true to re-enable Java Race/Element & CharacterGui.
 race-element:
-  enabled: true
+  enabled: false
   enable-sneak-swap-cast: true
   activation-rate-limit-ms: 300
   human-cooldown-multiplier: 0.85
@@ -118,18 +131,32 @@ race-element:
       cast-range: 10.0
       pull-radius: 5.0
 
+# [MIGRATED TO DATAPACK — Wave 2] WHQ Altar Forging, Template Duplication, Set Bonuses, 11 Weapons/Tools & Geode drop run in Datapack.
+# Java retains ONLY the proven 8-line EntityRegainHealthEvent -10% Soul Decay heal reduction when datapack-owned=true.
+# Rollback: set smithing-enabled: true and datapack-owned: false.
+equipment:
+  smithing-enabled: false
+  datapack-owned: true
+
 survival:
+  # [MIGRATED TO DATAPACK — Wave 1] Handled by trip_monogatari:survival/waystones/* + /trigger tm_waystone (Dialog 26.3).
+  # Rollback: set true to re-enable Java WaystoneManager.
   waystones:
-    enabled: true
+    enabled: false
     teleport-cooldown-seconds: 45
     max-waystones-per-player: 16
-  # Delegated to GravesX by default (no PlayerDeathEvent conflict); set enabled: true only if GravesX is uninstalled
+  # [PLUGIN_REQUIRED] Handheld 9->180 slot 4-page Shulker-compatible Backpack GUI & SQLite
+  backpacks:
+    enabled: true
+  # [NOT_IN_MIGRATION_SCOPE] Delegated to external GravesX; keep disabled unless GravesX is uninstalled
   corpse-graves:
     enabled: false
     expire-minutes: 120
     keep-xp-percent: 0.75
+  # [MIGRATED TO DATAPACK — Wave 1] Handled by trip_monogatari:survival/thirst_temp/* & unified ActionBar HUD.
+  # Rollback: set true to re-enable Java ThirstTempTask.
   thirst-temp:
-    enabled: true
+    enabled: false
     tick-interval: 40
     thirst-drain-seconds: 45
     show-actionbar: true

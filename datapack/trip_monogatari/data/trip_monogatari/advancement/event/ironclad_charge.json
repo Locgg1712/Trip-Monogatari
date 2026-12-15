@@ -1,0 +1,35 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "damaged": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "id": "#minecraft:is_fall",
+                "expected": false
+              },
+              {
+                "id": "#minecraft:is_fire",
+                "expected": false
+              },
+              {
+                "id": "#minecraft:is_drowning",
+                "expected": false
+              },
+              {
+                "id": "#minecraft:bypasses_invulnerability",
+                "expected": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:curios/ironclad/on_charge"
+  }
+}

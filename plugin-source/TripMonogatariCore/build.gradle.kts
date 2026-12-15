@@ -18,6 +18,7 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:$paperApiVersion")
     implementation("org.xerial:sqlite-jdbc:3.49.1.0")
 
+    testImplementation("io.papermc.paper:paper-api:$paperApiVersion")
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

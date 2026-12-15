@@ -4,25 +4,25 @@
     "chest_0": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/buried_treasure"
+        "loot_tables": "minecraft:chests/buried_treasure"
       }
     },
     "chest_1": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "minecraft:chests/shipwreck_treasure"
+        "loot_tables": "minecraft:chests/shipwreck_treasure"
       }
     },
     "chest_2": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "hopo:chests/small_ruin_cold"
+        "loot_tables": "hopo:chests/small_ruin_cold"
       }
     },
     "chest_3": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "hopo:chests/small_ruin_warm"
+        "loot_tables": "hopo:chests/small_ruin_warm"
       }
     }
   },

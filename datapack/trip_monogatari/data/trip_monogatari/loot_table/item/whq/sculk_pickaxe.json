@@ -1,0 +1,77 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_pickaxe",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Cuốc Cộng Hưởng Sculk",
+                  "color": "#22D3EE",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/sculk_pickaxe",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "sculk_pickaxe",
+                  "trip_monogatari:whq_weapon": "sculk_pickaxe",
+                  "trip_monogatari:whq_set": "warden"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Vũ Khí / Công Cụ Nhánh WARDEN • Nâng Từ Netherite (Smithing Table)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Hiệu suất ngang Netherite; đào Sculk/Deepslate có 10% nhận lại 1 Echo Shard (10s CD).",
+                  "color": "#22D3EE",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Dùng độc lập không cần mặc giáp.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "minecraft:base_attack_damage",
+                  "attribute": "minecraft:attack_damage",
+                  "amount": 5.0,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "minecraft:base_attack_speed",
+                  "attribute": "minecraft:attack_speed",
+                  "amount": -2.8,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

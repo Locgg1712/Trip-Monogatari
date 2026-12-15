@@ -134,7 +134,9 @@ public final class BossMechanicsListener implements Listener {
             }
 
             if (isTrainingDummy(target)) {
-                handleDummyHit(attacker, target, event);
+                if (!plugin.getConfig().getBoolean("boss-system.datapack-owned.companion", true)) {
+                    handleDummyHit(attacker, target, event);
+                }
                 return;
             }
 
@@ -155,7 +157,8 @@ public final class BossMechanicsListener implements Listener {
                 double soloDmg = plugin.getConfig().getDouble("boss-system.solo-factor.world-boss-dmg-mult", 0.85);
                 event.setDamage(BossScalingCalculator.scaledDamage(event.getDamage(), 1, 0.0, 0, soloDmg));
             }
-            if (tier != null && normalizedBossName(attackerMob).contains("blighted marrow")) {
+            if (!plugin.getConfig().getBoolean("boss-system.datapack-owned.companion", true)
+                && tier != null && normalizedBossName(attackerMob).contains("blighted marrow")) {
                 long now = System.currentTimeMillis();
                 int stacks = engine.addPlagueStack(victim.getUniqueId(), now);
                 if (stacks <= 2) {
@@ -427,6 +430,7 @@ public final class BossMechanicsListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlayerConsumeMilk(PlayerItemConsumeEvent event) {
+        if (plugin.getConfig().getBoolean("boss-system.datapack-owned.companion", true)) return;
         if (event.getItem().getType() == Material.MILK_BUCKET) {
             Player player = event.getPlayer();
             if (engine.getPlagueStacks(player.getUniqueId(), System.currentTimeMillis()) > 0) {
@@ -451,8 +455,9 @@ public final class BossMechanicsListener implements Listener {
         }
         lastMoveCheckMs.put(player.getUniqueId(), now);
 
-        // 1. Blighted Marrow Purify Zone cleanse
-        if (engine.getPlagueStacks(player.getUniqueId(), now) > 0
+        // 1. Blighted Marrow Purify Zone cleanse (delegated to Datapack when companion=true)
+        if (!plugin.getConfig().getBoolean("boss-system.datapack-owned.companion", true)
+            && engine.getPlagueStacks(player.getUniqueId(), now) > 0
             && countNearbyTagged(to, "trip_purify_beacon", "vung thanh tay", 3.5, null) > 0) {
             engine.clearPlagueStacks(player.getUniqueId());
             player.removePotionEffect(PotionEffectType.POISON);
@@ -919,7 +924,7 @@ public final class BossMechanicsListener implements Listener {
         if (item == null || item.getType().isAir()) {
             return false;
         }
-        String rawCustom = String.valueOf(item.getData(DataComponentTypes.CUSTOM_DATA));
+        String rawCustom = item.hasItemMeta() ? item.getItemMeta().getAsComponentString() : "";
         if (rawCustom.contains("trip_monogatari:is_artifact")) {
             return false;
         }
@@ -938,7 +943,7 @@ public final class BossMechanicsListener implements Listener {
         if (item == null || item.getType().isAir()) {
             return null;
         }
-        String raw = String.valueOf(item.getData(DataComponentTypes.CUSTOM_DATA));
+        String raw = item.hasItemMeta() ? item.getItemMeta().getAsComponentString() : "";
         if (!raw.contains("trip_monogatari:boss_trophy")) {
             return null;
         }

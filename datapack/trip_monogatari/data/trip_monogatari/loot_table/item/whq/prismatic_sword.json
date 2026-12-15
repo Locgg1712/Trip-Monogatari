@@ -1,0 +1,77 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Kiếm Lăng Kính Prismatic",
+                  "color": "#E879F9",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/prismatic_sword",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "prismatic_sword",
+                  "trip_monogatari:whq_weapon": "prismatic_sword",
+                  "trip_monogatari:whq_set": "quartz"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Vũ Khí / Công Cụ Nhánh QUARTZ • Nâng Từ Netherite (Smithing Table)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Đòn thứ 3 bắn tia tinh thể ngắn +2.0 Phép (6s CD).",
+                  "color": "#E879F9",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Cộng hưởng Quartz 4/4: hồi CD tia tinh thể nhanh hơn 10% (5.4s).",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "minecraft:base_attack_damage",
+                  "attribute": "minecraft:attack_damage",
+                  "amount": 6.0,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "minecraft:base_attack_speed",
+                  "attribute": "minecraft:attack_speed",
+                  "amount": -2.3,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

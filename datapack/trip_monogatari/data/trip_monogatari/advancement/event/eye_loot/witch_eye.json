@@ -4,13 +4,13 @@
     "chest_0": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "nova_structures:chests/swamp_hut/swamp_hut_chest"
+        "loot_tables": "nova_structures:chests/swamp_hut/swamp_hut_chest"
       }
     },
     "chest_1": {
       "trigger": "minecraft:player_generates_container_loot",
       "conditions": {
-        "loot_table": "nova_structures:chests/swamp_hut/swamp_hut_barrel"
+        "loot_tables": "nova_structures:chests/swamp_hut/swamp_hut_barrel"
       }
     },
     "kill_mob": {

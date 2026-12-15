@@ -1460,10 +1460,10 @@
             <tr><th>Nền tảng</th><td>PaperMC 26.3</td></tr>
             <tr><th>Java</th><td>JDK 25 LTS</td></tr>
             <tr><th>Client</th><td>100% Vanilla 26.3</td></tr>
-            <tr><th>Unified RP</th><td><code>19.53 MB</code> (Zero-Shader duy nhất)</td></tr>
+            <tr><th>Unified RP</th><td><code>19.66 MB</code> (Zero-Shader · 520 PNG chuẩn)</td></tr>
             <tr><th>Datapacks</th><td>27 gói (0 lỗi 26.3)</td></tr>
             <tr><th>Boss 3D</th><td>22 Model • 32 Mobs • 147 Skills V3</td></tr>
-            <tr><th>Thần Binh 3D</th><td>24 món • 24 Kỹ năng riêng</td></tr>
+            <tr><th>Trang Bị 3D</th><td>24 Thần Binh • 25 Giáp • 16 Ba Lô • 27 Vũ Khí mở rộng</td></tr>
           </table>
         </aside>
       </div>

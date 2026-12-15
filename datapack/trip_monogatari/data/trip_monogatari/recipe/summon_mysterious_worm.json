@@ -11,7 +11,7 @@
     "N": "minecraft:nether_star"
   },
   "result": {
-    "id": "minecraft:chorus_fruit",
+    "id": "minecraft:flint",
     "count": 1,
     "components": {
       "minecraft:item_name": {
@@ -42,7 +42,8 @@
           "color": "gray",
           "italic": true
         }
-      ]
+      ],
+      "minecraft:item_model": "trip_monogatari:summon/mysterious_worm"
     }
   }
 }

@@ -1,0 +1,58 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_upgrade_smithing_template",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Prismatic Smithing Template",
+                  "color": "#E879F9",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/prismatic_smithing_template",
+                "minecraft:rarity": "epic",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "prismatic_smithing_template",
+                  "trip_monogatari:whq_template": "quartz"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Mảnh Nâng Cấp Smithing Template • Chỉ Nhặt & Nhân Bản",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nhặt tại Rương Dungeon / Mineshaft / Stronghold / Geode Overworld (không thể tự chế tạo).",
+                  "color": "aqua",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Nhân bản (Bàn Chế Tạo 3×3): Template (giữa trên) + 1 Khối Thạch Anh Tím (giữa) + 7 Kim Cương → 2 Template.",
+                  "color": "yellow",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Bàn Rèn (Smithing Table): Đồ Netherite/Cung + Prismatic Template + Prismatic Core → Bộ Quartz.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

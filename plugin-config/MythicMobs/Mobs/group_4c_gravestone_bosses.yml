@@ -39,6 +39,8 @@ TRIP_BOSS_BLAZING_DEVIL:
   Drops:
     - TRIP_DROP_BLAZING_DEVIL
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.dungeon"} @Self ~onSpawn
     - model{mid=trip_blazing_devil;damagetint=true} @Self ~onSpawn
     - state{mid=trip_blazing_devil;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_blazing_devil;s=attack;li=1;lo=2} @Self ~onAttack
@@ -86,6 +88,8 @@ TRIP_BOSS_GRIMGAR:
   Drops:
     - TRIP_DROP_GRIMGAR_BUGBEAR
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.dungeon"} @Self ~onSpawn
     - model{mid=trip_grimgar_bugbear;damagetint=true} @Self ~onSpawn
     - state{mid=trip_grimgar_bugbear;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_grimgar_bugbear;s=attack;li=1;lo=2} @Self ~onAttack
@@ -132,9 +136,12 @@ TRIP_BOSS_BLIGHTED_MARROW:
   Drops:
     - TRIP_DROP_BLIGHTED_MARROW
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.dungeon"} @Self ~onSpawn
     - model{mid=trip_blighted_marrow;damagetint=true} @Self ~onSpawn
     - state{mid=trip_blighted_marrow;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_blighted_marrow;s=attack;li=1;lo=2} @Self ~onAttack
+    - command{c="execute at <caster.uuid> as @a[distance=..5] run function trip_monogatari:boss_system/plague/apply_stack"} @Self ~onAttack
     - skill{s=MarrowPlagueNova} @Target ~onTimer:160
     - skill{s=MarrowBlightCleave} @Target ~onTimer:210
     - skill{s=TripPhase2Shift_blighted_marrow} @Self ~onDamaged <65% 1
@@ -184,6 +191,8 @@ TRIP_BOSS_MORBEX:
   Drops:
     - TRIP_DROP_MORBEX_FEARED
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.dungeon"} @Self ~onSpawn
     - model{mid=trip_morbex_feared;damagetint=true} @Self ~onSpawn
     - state{mid=trip_morbex_feared;s=spawn;li=2;lo=4} @Self ~onSpawn
     - skill{s=MorbexSummonOrbs} @Self ~onSpawn

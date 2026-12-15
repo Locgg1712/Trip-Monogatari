@@ -1,0 +1,3 @@
+summon minecraft:iron_golem ^ ^ ^2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:["trip_dummy"],CustomName:{"text":"[TRIP_DUMMY] Hình Nhân Đo DPS","color":"gold","bold":true},CustomNameVisible:1b,attributes:[{id:"minecraft:max_health",base:100000.0d},{id:"minecraft:knockback_resistance",base:1.0d}]}
+execute as @n[type=minecraft:iron_golem,tag=trip_dummy,distance=..6] run data modify entity @s Health set value 100000.0f
+tellraw @s [{"text":"✦ [TRIP_DUMMY] ","color":"gold","bold":true},{"text":"Đã triệu hồi Hình Nhân Đo DPS! Đánh thử để xem DPS trượt 5s — gõ /trigger tm_dummy set 2 để dọn.","color":"green"}]

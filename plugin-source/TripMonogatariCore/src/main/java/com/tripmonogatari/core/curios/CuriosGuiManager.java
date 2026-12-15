@@ -113,11 +113,15 @@ public final class CuriosGuiManager implements Listener {
         if (item == null || item.getType().isAir()) {
             return false;
         }
-        var raw = item.getData(DataComponentTypes.CUSTOM_DATA);
-        return raw != null && String.valueOf(raw).contains(customItemKey);
+        String raw = item.hasItemMeta() ? item.getItemMeta().getAsComponentString() : "";
+        return raw.contains(customItemKey);
     }
 
     public void openGui(Player player) {
+        if (!plugin.getConfig().getBoolean("curios.enabled", false)) {
+            player.sendMessage(Component.text("✦ [Curios Datapack] Dùng /trigger tm_curios set 1 để mở 6 ô Cổ Vật!", NamedTextColor.AQUA));
+            return;
+        }
         CuriosHolder holder = new CuriosHolder(player.getUniqueId());
         Inventory inv = Bukkit.createInventory(
             holder,
@@ -369,7 +373,7 @@ public final class CuriosGuiManager implements Listener {
             return false;
         }
         // Prevent double-stacking Stellarity trinkets inside Trip's Curios GUI
-        String rawCustom = String.valueOf(item.getData(DataComponentTypes.CUSTOM_DATA));
+        String rawCustom = item.getItemMeta().getAsComponentString();
         if (rawCustom.contains("stellarity")) {
             return false;
         }

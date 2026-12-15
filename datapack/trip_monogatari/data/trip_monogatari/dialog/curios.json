@@ -1,0 +1,120 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "💍 Khoang 6 Ô Cổ Vật Curios (Datapack 26.3)",
+    "color": "aqua",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Cầm Cổ Vật hoặc Di Vật Boss trên tay chính rồi bấm [Đeo Cổ Vật]. Giữ nguyên toàn bộ NBT/Phù Phép, mở trần Máu & Sát thương (trần Giáp +6, Tốc +20%, May +4, Tầm +0.5b), chặn trinket Stellarity.",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "✦ Đeo Cổ Vật Đang Cầm Tay Chính",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_curios set 10"
+      }
+    },
+    {
+      "label": {
+        "text": "📋 Xem 6 Ô Đang Đeo & Tháo Nhanh",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_curios set 30"
+      }
+    },
+    {
+      "label": {
+        "text": "✖ Tháo Ô Mũ / Đầu (HEAD)",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_curios set 21"
+      }
+    },
+    {
+      "label": {
+        "text": "✖ Tháo Ô Dây Chuyền (NECKLACE)",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_curios set 22"
+      }
+    },
+    {
+      "label": {
+        "text": "✖ Tháo Ô Nhẫn (RING)",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_curios set 23"
+      }
+    },
+    {
+      "label": {
+        "text": "✖ Tháo Ô Thắt Lưng (BELT)",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_curios set 24"
+      }
+    },
+    {
+      "label": {
+        "text": "✖ Tháo Ô Găng Tay (HANDS)",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_curios set 25"
+      }
+    },
+    {
+      "label": {
+        "text": "✖ Tháo Ô Giày (BOOTS)",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_curios set 26"
+      }
+    },
+    {
+      "label": {
+        "text": "♻ Đồng Bộ Lại Chỉ Số",
+        "color": "light_purple"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_curios set 40"
+      }
+    },
+    {
+      "label": {
+        "text": "⬅ Quay Lại Sổ Tay Chính",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 1"
+      }
+    }
+  ]
+}

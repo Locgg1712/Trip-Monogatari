@@ -1,0 +1,220 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "🌀 Hệ Thống Waystones (16 Điểm · Datapack 26.3)",
+    "color": "aqua",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Đứng cạnh Lodestone bấm [Lưu Waystone Mới] hoặc dùng La Bàn chuột phải lên Lodestone để lưu (tối đa 16 điểm, hồi chiêu dịch chuyển 45s).",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "📍 Lưu Waystone Mới (Cạnh Lodestone)",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 100"
+      }
+    },
+    {
+      "label": {
+        "text": "📋 Xem Danh Sách Tọa Độ Đã Lưu",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 200"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #1",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 1"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #2",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #3",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 3"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #4",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 4"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #5",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 5"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #6",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 6"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #7",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 7"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #8",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 8"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #9",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 9"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #10",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 10"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #11",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 11"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #12",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 12"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #13",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 13"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #14",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 14"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #15",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 15"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Dịch chuyển Điểm #16",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 16"
+      }
+    },
+    {
+      "label": {
+        "text": "🗑 Xóa Điểm Waystone Cuối Cùng",
+        "color": "red"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_waystone set 300"
+      }
+    },
+    {
+      "label": {
+        "text": "⬅ Quay Lại Sổ Tay Chính",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 1"
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@
           "modifier": [
             {
               "type": "minecraft:exploration_map",
-              "destination": "minecraft:eye_of_ender_located",
+              "destination": "#minecraft:eye_of_ender_located",
               "decoration": "minecraft:target_x",
               "zoom": 2,
               "search_radius": 100,

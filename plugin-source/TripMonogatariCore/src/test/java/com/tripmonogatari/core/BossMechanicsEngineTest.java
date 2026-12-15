@@ -5,6 +5,7 @@ import com.tripmonogatari.core.boss.BossMechanicsEngine.FatigueRewardScale;
 import com.tripmonogatari.core.boss.BossMechanicsEngine.PhaseGateResult;
 import com.tripmonogatari.core.character.ElementType;
 import com.tripmonogatari.core.character.PlayerProfile;
+import com.tripmonogatari.core.survival.BackpackManager;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -232,5 +233,16 @@ class BossMechanicsEngineTest {
         assertFalse(engine.recordLuxMeteorBreak(bossId, t0));
         assertFalse(engine.recordLuxMeteorBreak(bossId, t0 + 9000L)); // first expired (>8000ms)
         assertTrue(engine.recordLuxMeteorBreak(bossId, t0 + 10_000L)); // 2 within 8000ms -> shatter
+    }
+
+    @Test
+    void handheldBackpackMetadataParsesSafely() {
+        String raw = "{\"trip_monogatari:is_backpack\":1b,\"trip_monogatari:backpack_slots\":27}";
+        assertEquals(27, BackpackManager.parseBackpackSlots(raw));
+        assertEquals("scavenger_adventurer", BackpackManager.resolveActiveSkin(27, "unknown_skin"));
+        assertEquals(18, BackpackManager.parseBackpackSlots("trip_monogatari:backpack_slots:18"));
+        assertEquals(9, BackpackManager.parseBackpackSlots("trip_monogatari:backpack_slots:3"));
+        assertEquals("nomad_caravan", BackpackManager.resolveActiveSkin(180, "nomad_caravan"));
+        assertEquals(BackpackManager.DEFAULT_SKIN, BackpackManager.resolveActiveSkin(9, ""));
     }
 }

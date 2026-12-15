@@ -229,7 +229,7 @@ PASSIVES: dict[str, dict] = {
         "cmds": [
             "particle minecraft:flame ~ ~1 ~ 0.35 0.45 0.35 0.05 12 force",
             "execute store result score #onfire tm.misc run data get entity @s Fire 1",
-            "ignite @s 4",
+            "data modify entity @s Fire set value 80s",
             *cd_check_calls("tm.wp_cd", 70, "item/passive/sub_devil_gate"),
         ],
         "sub_funcs": {
@@ -320,7 +320,7 @@ PASSIVES: dict[str, dict] = {
         "desc": "Thiêu mục tiêu 4s. Đòn 3 (6s CD): đánh dấu Hố Nắng 0.8s dưới đất rồi bùng nổ 4.0b (+5.5 Phép & Fire Resistance 5s)!",
         "cmds": [
             "particle minecraft:flame ~ ~1 ~ 0.35 0.45 0.35 0.05 10 force",
-            "ignite @s 4",
+            "data modify entity @s Fire set value 80s",
             "scoreboard players add @p[distance=..7] tm.combo 1",
             *cd_check_calls("tm.wp_cd", 120, "item/passive/sub_sunbreak_gate"),
         ],
@@ -704,7 +704,8 @@ WEAPONS = [
         "name": "Nhãn Cầu Tiên Tri Farseer",
         "color": "#C084FC",
         "tier": 3,
-        "base": "minecraft:ender_eye",
+        "base": "minecraft:flint",
+        "forge_base": "minecraft:ender_eye",
         "model": f"{NS}:relic/farseer_oracle_eye",
         "dmg": None,
         "spd": None,
@@ -1300,7 +1301,7 @@ kill @s
 particle minecraft:explosion_emitter ~ ~0.8 ~ 0.3 0.3 0.3 0 1 force @a[distance=..36]
 particle minecraft:lava ~ ~0.7 ~ 1.8 0.7 1.8 0.12 32 force @a[distance=..36]
 playsound minecraft:entity.generic.explode player @a[distance=..24] ~ ~ ~ 1.0 0.75
-execute as @e[{ENEMY_AOE},distance=..4.0] run ignite @s 4
+execute as @e[{ENEMY_AOE},distance=..4.0] run data modify entity @s Fire set value 80s
 execute as @e[{ENEMY_AOE},distance=..4.0] run damage @s 5.5 {NS}:rpg_magic
 kill @s
 """,
@@ -1784,7 +1785,7 @@ def main() -> int:
     ]
     for boss_id, w in boss_to_weapon.items():
         wid = w["id"]
-        req_main = w["base"]
+        req_main = w.get("forge_base", w["base"])
         forge_dispatch.append(
             f'execute if score #forged tm.misc matches 0 if items entity @s weapon.offhand *[minecraft:custom_data~{{"{NS}:item":"trophy_{boss_id}"}}] if items entity @s weapon.mainhand {req_main} run function {NS}:forge/exec_{boss_id}'
         )
@@ -1922,7 +1923,8 @@ tellraw @s [{{"text":"✦ [BÀN TẾ RÈN] ","color":"gold","bold":true}},{{"tex
             bm = boss_meta.get(bid, {})
             trophy_nm = bm.get("trophy_name", f"Chiến Lợi Phẩm {bid}")
             boss_nm = "Shogun" if bid == "master_samurai" else bm.get("title", bid)
-            req_nm = base_vi.get(w["base"], w["base"].replace("minecraft:", ""))
+            forge_mat = w.get("forge_base", w["base"])
+            req_nm = base_vi.get(forge_mat, forge_mat.replace("minecraft:", ""))
             sk_name = PASSIVES[w["passive"]]["name"] if w.get("passive") else w["ability_title"]
             page_comps.extend(
                 [
@@ -2109,7 +2111,7 @@ tellraw @a[distance=..16] [{{"text":"📖 [THẦN BINH CỔ THƯ V2] ","color":"
     ]
     for boss_id, w in boss_to_weapon.items():
         wid = w["id"]
-        req_main = w["base"]
+        req_main = w.get("forge_base", w["base"])
         altar_checks.append(
             f'execute if score #altar_crafted tm.misc matches 0 '
             f'if entity @e[type=item,distance=..1.6,nbt={{Item:{{id:"{req_main}"}}}}] '

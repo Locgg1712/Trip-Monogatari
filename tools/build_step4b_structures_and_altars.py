@@ -677,7 +677,7 @@ def main() -> int:
                                 "modifier": [
                                     {
                                         "type": "minecraft:exploration_map",
-                                        "destination": f"{NS}:boss_loc/{bid}",
+                                        "destination": f"#{NS}:boss_loc/{bid}",
                                         "decoration": "minecraft:target_x",
                                         "zoom": 2,
                                         "search_radius": 100,
@@ -836,7 +836,7 @@ execute if score #g_spawned tm.misc matches 0 positioned ~ ~0.5 ~ run function {
 scoreboard players set #g_spawned tm.misc 1
 particle minecraft:soul_fire_flame ~ ~1 ~ 1.0 1.0 1.0 0.12 45 force
 playsound minecraft:entity.elder_guardian.curse hostile @a[distance=..48] ~ ~ ~ 1.0 0.8
-mm mobs spawn {g['mm_id']} 1
+summon minecraft:marker ~ ~ ~ {{Tags:["tm.spawn_boss","tm.spawn.{g['mm_id']}"]}}
 tellraw @a[distance=..48] [{{"text":"⚠ [THỦ HỘ CÔNG TRÌNH] ","color":"red","bold":true}},{{"text":"{g['title']}","color":"{g['color']}","bold":true}},{{"text":" đã thức tỉnh và đang canh giữ công trình này!","color":"gray"}}]
 """,
         )

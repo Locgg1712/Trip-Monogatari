@@ -19,5 +19,9 @@ execute if score @s tm_dialog matches 51 at @s run function trip_monogatari:forg
 execute if score @s tm_dialog matches 60 run dialog show @s trip_monogatari:sol_fishing_guide
 execute if score @s tm_dialog matches 61 run function trip_monogatari:sol/show_progress
 execute if score @s tm_dialog matches 70 run dialog show @s trip_monogatari:quest_book
+execute if score @s tm_dialog matches 80 run dialog show @s trip_monogatari:waystones
+execute if score @s tm_dialog matches 85 run dialog show @s trip_monogatari:curios
+execute if score @s tm_dialog matches 90 run dialog show @s trip_monogatari:character
+execute if score @s tm_dialog matches 95 run dialog show @s trip_monogatari:altar_rank
 scoreboard players set @s tm_dialog 0
 scoreboard players enable @s tm_dialog

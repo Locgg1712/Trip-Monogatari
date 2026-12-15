@@ -2,7 +2,7 @@
 window.TM_WIKI_DATA = {
   "meta": {
     "name": "Trip Monogatari",
-    "version": "1.3.0 • Paper 26.3 (V2.1 + Tộc Hệ V0.2)",
+    "version": "1.4.0 • Paper 26.3 (Datapack-First · Phase 5 Boss VFX & 31 Packs)",
     "repoUrl": "https://github.com/Locgg1712/Trip-Monogatari",
     "counts": {
       "bosses": 20,
@@ -13,7 +13,7 @@ window.TM_WIKI_DATA = {
       "fish": 28,
       "rods": 5,
       "quests": 246,
-      "datapacks": 26,
+      "datapacks": 30,
       "solFoods": 52,
       "recipes": 15,
       "races": 8,
@@ -3642,7 +3642,7 @@ window.TM_WIKI_DATA = {
       "bossIcon": "assets/bosses/farseer.png",
       "color": "#C084FC",
       "tier": 3,
-      "base": "ender_eye",
+      "base": "flint",
       "model": "trip_monogatari:relic/farseer_oracle_eye",
       "icon": "assets/weapons/farseer_watcher_claymore.png",
       "dmg": null,
@@ -8376,58 +8376,91 @@ window.TM_WIKI_DATA = {
       "version": "v8.1.1",
       "replaces": "TreeChop",
       "source": "https://modrinth.com/datapack/timber-datapack"
+    },
+    {
+      "slug": "banner-bedsheets",
+      "category": "decor",
+      "version": "1.11",
+      "replaces": "Banner Bedsheets (Issue #1)",
+      "source": "https://modrinth.com/datapack/banner-bedsheets"
+    },
+    {
+      "slug": "banner-flags",
+      "category": "decor",
+      "version": "3.3",
+      "replaces": "Banner Flags (Issue #1)",
+      "source": "https://modrinth.com/datapack/banner-flags"
+    },
+    {
+      "slug": "gardeners-dream",
+      "category": "decor",
+      "version": "2.6.1",
+      "replaces": "Gardener's Dream (Issue #1)",
+      "source": "https://modrinth.com/datapack/gardeners-dream"
+    },
+    {
+      "slug": "mine-treasure",
+      "category": "gacha_loot",
+      "version": "1.6.5",
+      "replaces": "Mine Treasure Gacha (Issue #1, load-first a_ prefix)",
+      "source": "https://modrinth.com/datapack/mine-treasure"
     }
   ],
   "commands": [
     {
-      "cmd": "/trigger tm_dialog",
+      "cmd": "/menu (hoặc /trip, /tm)",
       "role": "Người chơi",
-      "desc": "Mở Sổ Tay 4 Nhánh V2.1 & Bảng Điều Khiển RPG 26.3 (4 Tab Thành Tựu, 16 Mắt Ender, World Boss, Bàn Tế Rèn 3D)"
+      "desc": "Mở ngay Sổ Tay Hub 26.3 & Bảng Điều Khiển RPG (4 Nhánh V2.1, Tộc Hệ, Cổ Vật, Waystones, 16 Mắt Ender, 20 Boss, Bàn Tế Rèn 3D)"
     },
     {
-      "cmd": "/trip character (hoặc /trip race)",
+      "cmd": "/char (hoặc /nhanvat)",
       "role": "Người chơi",
-      "desc": "Mở Hồ Sơ Nhân Vật — chọn 1/8 Tộc & Thức Tỉnh ngẫu nhiên 1/9 Nguyên Tố (lưu SQLite theo UUID)"
+      "desc": "Mở Hồ Sơ Nhân Vật — chọn 1/8 Tộc & Thức Tỉnh rút 3 ứng viên chọn 1/9 Nguyên Tố (lưu bền vững trong Datapack)"
+    },
+    {
+      "cmd": "/curios (hoặc /phukien)",
+      "role": "Người chơi",
+      "desc": "Mở giao diện 6 Ô Cổ Vật & Phụ Kiện (Head, Necklace, Ring, Belt, Hands, Boots) mở trần HP/DMG"
+    },
+    {
+      "cmd": "/ws (hoặc /waystone)",
+      "role": "Người chơi",
+      "desc": "Mở bảng dịch chuyển nhanh 16 Waystone (Shift + Chuột phải Lodestone để lưu, CD 45s)"
+    },
+    {
+      "cmd": "/bp (hoặc /balo, /backpack)",
+      "role": "Người chơi",
+      "desc": "Mở Ba Lô Cầm Tay 3D 6 Bậc (9 → 180 ô · 4 Trang, chứa được Hộp Shulker, 11 giao diện Bậc VI)"
+    },
+    {
+      "cmd": "/quest (hoặc /nhiemvu)",
+      "role": "Người chơi",
+      "desc": "Mở Sổ Nhiệm Vụ 4 Nhánh V2.1 & xem tiến trình 10 Chương Thành Tựu (hoặc nhấn phím L)"
     },
     {
       "cmd": "/trip skill (hoặc Shift + F)",
       "role": "Người chơi",
-      "desc": "Thi triển Kỹ Năng Nguyên Tố duy nhất (hồi chiêu lưu bền vững qua relog/restart, tuân thủ giới hạn Boss & PvP)"
+      "desc": "Thi triển Kỹ Năng Nguyên Tố duy nhất (hồi chiêu lưu bền vững, hệ số Boss ×0.50 DMG/CC)"
     },
     {
-      "cmd": "Phím L (Advancements)",
+      "cmd": "/trip help",
       "role": "Người chơi",
-      "desc": "Mở cây 4 Tab Thành Tựu Trip Monogatari (89 Mốc / 10 Chương) cùng Thành Tựu Stellarity, Incendium & Dungeons & Taverns"
-    },
-    {
-      "cmd": "/trip curios (hoặc /trip)",
-      "role": "Người chơi",
-      "desc": "Mở giao diện 6 Ô Cổ Vật & Phụ Kiện (Head, Necklace, Ring, Belt, Hands, Boots) lưu SQLite chống dupe"
-    },
-    {
-      "cmd": "/trip waystone [tên]",
-      "role": "Người chơi",
-      "desc": "Dịch chuyển nhanh giữa tối đa 16 Waystone (Shift + Chuột phải Lodestone để lưu, CD 45s)"
+      "desc": "Bảng lệnh gọn 1 màn hình kèm nút bấm trực tiếp trong chat"
     },
     {
       "cmd": "/graves (hoặc /trip grave)",
       "role": "Người chơi",
-      "desc": "Mở GUI Bia Mộ 3D GravesX (Hologram, bảo vệ chủ mộ & La bàn chỉ đường; chuột phải trực tiếp vào mộ nhận 100% đồ & 75% EXP, tồn tại 120 phút)"
+      "desc": "Mở GUI Bia Mộ 3D GravesX (Hologram, bảo vệ chủ mộ & La bàn chỉ đường; chuột phải lấy 100% đồ & 75% EXP trong 120 phút)"
     },
     {
-      "cmd": "/trip admin <race|element> <player> <VAL>",
-      "role": "Admin",
-      "desc": "Ghi đè Tộc hoặc Nguyên Tố cho người chơi (có ghi audit log SQLite)"
+      "cmd": "/tmtest (hoặc /tmtest tp <boss>, /tmtest vfx <boss>)",
+      "role": "QA / Admin",
+      "desc": "Mở bảng kiểm thử 20 Boss: Chuột trái dịch tới Đền/Công trình thật + phát Vật Triệu Hồi, Chuột phải spawn nhanh, Shift+Click xem VFX"
     },
     {
-      "cmd": "/mm mobs spawn TRIP_BOSS_<ID>",
+      "cmd": "/trip admin <race|element|recover|parry|interrupt>",
       "role": "Admin",
-      "desc": "Triệu hồi kiểm thử nhanh bất kỳ Boss nào trong 20 Boss 3D"
-    },
-    {
-      "cmd": "/loot give @s loot trip_monogatari:item/...",
-      "role": "Admin",
-      "desc": "Lấy nhanh Thần Binh 3D, 16 Mắt Ender (`eye/all_16_bundle`) hoặc Cổ Vật (`artifact/random_artifact`)"
+      "desc": "Lệnh quản trị & hook nội bộ V3 cho 20 Boss"
     }
   ]
 };

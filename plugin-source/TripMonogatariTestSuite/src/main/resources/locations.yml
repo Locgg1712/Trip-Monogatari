@@ -1,0 +1,3 @@
+# Test Arena & Waypoint Locations for /tmtest location
+# Add or update in-game using: /tmtest location set <name>
+locations: {}

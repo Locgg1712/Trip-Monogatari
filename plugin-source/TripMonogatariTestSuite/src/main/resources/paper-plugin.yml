@@ -1,0 +1,41 @@
+name: TripMonogatariTestSuite
+version: '${version}'
+main: com.tripmonogatari.testsuite.TripMonogatariTestSuitePlugin
+api-version: '26.3'
+description: Developer/QA Testing & AI-Readable Structured Logging Suite for Trip Monogatari (Paper 26.3)
+authors:
+  - TripMonogatari
+dependencies:
+  server:
+    TripMonogatariCore:
+      load: BEFORE
+      required: false
+      join-classpath: false
+    MythicMobs:
+      load: BEFORE
+      required: false
+      join-classpath: false
+    BetterModel:
+      load: BEFORE
+      required: false
+      join-classpath: false
+    GravesX:
+      load: BEFORE
+      required: false
+      join-classpath: false
+permissions:
+  tmtest.use:
+    description: Base permission to open TestSuite book/GUI and run SAFE inspection commands.
+    default: op
+  tmtest.controlled:
+    description: Allows CONTROLLED test sessions that create session-owned temporary test entities/tasks.
+    default: op
+  tmtest.destructive:
+    description: Allows DESTRUCTIVE test sessions (requires explicit confirmation token).
+    default: op
+  tmtest.export:
+    description: Allows exporting and pruning session reports / AI analysis bundles.
+    default: op
+  tmtest.cleanup:
+    description: Allows running session cleanup commands.
+    default: op

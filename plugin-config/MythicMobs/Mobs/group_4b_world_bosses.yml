@@ -39,6 +39,8 @@ TRIP_BOSS_VOID_WORM:
   Drops:
     - TRIP_DROP_VOID_WORM
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.world"} @Self ~onSpawn
     - model{mid=trip_void_worm;damagetint=true} @Self ~onSpawn
     - state{mid=trip_void_worm;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_void_worm;s=attack;li=1;lo=2} @Self ~onAttack
@@ -89,6 +91,8 @@ TRIP_BOSS_WARPED_MOSCO:
   Drops:
     - TRIP_DROP_WARPED_MOSCO
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.world"} @Self ~onSpawn
     - model{mid=trip_warped_mosco;damagetint=true} @Self ~onSpawn
     - state{mid=trip_warped_mosco;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_warped_mosco;s=attack;li=1;lo=2} @Self ~onAttack
@@ -141,6 +145,8 @@ TRIP_BOSS_THE_FORSAKEN:
   Drops:
     - TRIP_DROP_FORSAKEN
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.dungeon"} @Self ~onSpawn
     - model{mid=trip_forsaken;damagetint=true} @Self ~onSpawn
     - state{mid=trip_forsaken;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_forsaken;s=attack;li=1;lo=2} @Self ~onAttack
@@ -191,6 +197,8 @@ TRIP_BOSS_TREMORZILLA:
   Drops:
     - TRIP_DROP_TREMORZILLA
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.world"} @Self ~onSpawn
     - model{mid=trip_tremorzilla;damagetint=true} @Self ~onSpawn
     - state{mid=trip_tremorzilla;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_tremorzilla;s=attack;li=1;lo=2} @Self ~onAttack
@@ -237,6 +245,8 @@ TRIP_BOSS_HULLBREAKER:
   Drops:
     - TRIP_DROP_HULLBREAKER
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.world"} @Self ~onSpawn
     - model{mid=trip_hullbreaker;damagetint=true} @Self ~onSpawn
     - state{mid=trip_hullbreaker;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_hullbreaker;s=attack;li=1;lo=2} @Self ~onAttack
@@ -287,6 +297,8 @@ TRIP_BOSS_LUXTRUCTOSAURUS:
   Drops:
     - TRIP_DROP_LUXTRUCTOSAURUS
   Skills:
+    - command{c="tag <caster.uuid> add trip_boss"} @Self ~onSpawn
+    - command{c="tag <caster.uuid> add tm.tier.world"} @Self ~onSpawn
     - model{mid=trip_luxtructosaurus;damagetint=true} @Self ~onSpawn
     - state{mid=trip_luxtructosaurus;s=spawn;li=2;lo=4} @Self ~onSpawn
     - state{mid=trip_luxtructosaurus;s=attack;li=1;lo=2} @Self ~onAttack

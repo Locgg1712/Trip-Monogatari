@@ -1,0 +1,49 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Lõi Linh Hồn Wither (Wither Core)",
+                  "color": "#F97316",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/wither_core",
+                "minecraft:max_stack_size": 16,
+                "minecraft:rarity": "rare",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "wither_core",
+                  "trip_monogatari:whq_core": "hell"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Lõi Nâng Cấp Smithing Table • Nhánh HELL",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "Rơi từ Wither / rương Pháo Đài Nether — đặt ô 3 Bàn Rèn cùng Wither Template.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

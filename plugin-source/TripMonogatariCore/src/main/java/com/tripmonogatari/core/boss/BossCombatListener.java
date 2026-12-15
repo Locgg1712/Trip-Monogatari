@@ -79,7 +79,11 @@ public final class BossCombatListener implements Listener {
                 long prev = lastScaleTime.getOrDefault(boss.getUniqueId(), 0L);
                 if (now - prev >= 5000L) {
                     lastScaleTime.put(boss.getUniqueId(), now);
-                    applyDynamicScaling(boss, tier);
+                    if (plugin.getConfig().getBoolean("boss-system.datapack-owned.scaling", true)) {
+                        updatePeakParticipantsOnly(boss);
+                    } else {
+                        applyDynamicScaling(boss, tier);
+                    }
                 }
                 return;
             }
@@ -295,6 +299,14 @@ public final class BossCombatListener implements Listener {
         double newCurrent = BossScalingCalculator.preservedCurrentHealth(boss.getHealth(), oldMax, newMax);
         maxHpAttr.setBaseValue(newMax);
         boss.setHealth(Math.min(newMax, newCurrent));
+    }
+
+    private void updatePeakParticipantsOnly(LivingEntity boss) {
+        double radius = plugin.getConfig().getDouble("boss-system.combat-radius", 48.0);
+        int nearbyPlayers = (int) boss.getWorld().getNearbyPlayers(boss.getLocation(), radius).stream()
+            .filter(p -> !p.isDead() && p.getGameMode() == GameMode.SURVIVAL)
+            .count();
+        peakParticipants.merge(boss.getUniqueId(), Math.max(1, nearbyPlayers), Math::max);
     }
 
     public int getPeakParticipants(UUID bossId) {

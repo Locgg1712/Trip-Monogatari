@@ -1,0 +1,12 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {}
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:character/race_on_hit"
+  }
+}

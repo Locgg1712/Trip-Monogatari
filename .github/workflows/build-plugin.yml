@@ -5,10 +5,12 @@ on:
     branches: ["main"]
     paths:
       - "plugin-source/TripMonogatariCore/**"
+      - "plugin-source/TripMonogatariTestSuite/**"
       - ".github/workflows/build-plugin.yml"
   pull_request:
     paths:
       - "plugin-source/TripMonogatariCore/**"
+      - "plugin-source/TripMonogatariTestSuite/**"
       - ".github/workflows/build-plugin.yml"
   workflow_dispatch:
 
@@ -28,21 +30,29 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "9.1.0"
+          gradle-version: "9.9.3"
 
-      - name: Run unit tests & build JAR
+      - name: Run unit tests & build TripMonogatariCore JAR
         working-directory: plugin-source/TripMonogatariCore
         run: gradle test build --no-daemon
 
-      - name: Upload JUnit test report
+      - name: Run unit tests & build TripMonogatariTestSuite JAR
+        working-directory: plugin-source/TripMonogatariTestSuite
+        run: gradle test build --no-daemon
+
+      - name: Upload JUnit test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: TripMonogatariCore-test-report
-          path: plugin-source/TripMonogatariCore/build/reports/tests/test
+          name: plugin-test-reports
+          path: |
+            plugin-source/TripMonogatariCore/build/reports/tests/test
+            plugin-source/TripMonogatariTestSuite/build/reports/tests/test
 
-      - name: Upload TripMonogatariCore JAR
+      - name: Upload Plugin JARs
         uses: actions/upload-artifact@v4
         with:
-          name: TripMonogatariCore-jar
-          path: plugin-source/TripMonogatariCore/build/libs/TripMonogatariCore-*.jar
+          name: plugin-jars
+          path: |
+            plugin-source/TripMonogatariCore/build/libs/TripMonogatariCore-*.jar
+            plugin-source/TripMonogatariTestSuite/build/libs/TripMonogatariTestSuite-*.jar

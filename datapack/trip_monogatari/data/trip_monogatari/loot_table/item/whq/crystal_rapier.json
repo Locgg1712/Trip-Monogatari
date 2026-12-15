@@ -1,0 +1,84 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_sword",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Kiếm Đâm Tinh Thể Rapier",
+                  "color": "#E879F9",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:whq/crystal_rapier",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "crystal_rapier",
+                  "trip_monogatari:whq_weapon": "crystal_rapier",
+                  "trip_monogatari:whq_set": "quartz"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Vũ Khí / Công Cụ Nhánh QUARTZ • Nâng Từ Netherite (Smithing Table)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Tốc đánh siêu nhanh 2.0/s + thêm 0.2 block tầm đâm chính xác (không xuyên tường).",
+                  "color": "#E879F9",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Cộng hưởng Quartz 4/4: đòn đâm kích hoạt Precision +5%.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "minecraft:base_attack_damage",
+                  "attribute": "minecraft:attack_damage",
+                  "amount": 5.0,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "minecraft:base_attack_speed",
+                  "attribute": "minecraft:attack_speed",
+                  "amount": -2.0,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                },
+                {
+                  "id": "trip_monogatari:crystal_rapier_reach",
+                  "attribute": "minecraft:entity_interaction_range",
+                  "amount": 0.2,
+                  "operation": "add_value",
+                  "slot": "mainhand"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
