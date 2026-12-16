@@ -1388,6 +1388,19 @@ def build_production_sheets(models: list[SpiritModelBuilder]) -> None:
         cx0 = 48 + i * col_w
         if i == 4:
             dr.line([(cx0 - 8, 86), (cx0 - 8, H - 20)], fill=(96, 114, 146, 255), width=2)
+        if m.model_id == "cinderheart":
+            import build_cinderheart_v3 as _c3
+            cm = _c3.CinderheartV3()
+            raw_h_units = max(c.to[1] for c in cm.cubes) - min(c.frm[1] for c in cm.cubes)
+            desired_px_h = cm.target_height_blocks * 16.0 * px_per_unit
+            eff_scale = desired_px_h / max(raw_h_units, 1.0)
+            rw = col_w + 80
+            ren = _c3.render_cinderheart(cm, rw, 500, yaw_deg=-26.0, pitch_deg=10.0, fixed_scale=eff_scale)
+            sc.alpha_composite(ren, (cx0 - 40, ground_y - 440))
+            dr.text((cx0 + 10, ground_y + 14), "Cinderheart V3", fill=(255, 243, 160, 255), font=f_nm)
+            dr.text((cx0 + 10, ground_y + 36), f"{cm.target_height_blocks}b • {len(cm.cubes)} cubes", fill=(188, 200, 220, 255), font=f_sm)
+            dr.text((cx0 + 10, ground_y + 54), "Ancient Spirit", fill=(138, 152, 178, 255), font=f_sm)
+            continue
         raw_h_units = max(c.to[1] for c in m.cubes) - min(c.frm[1] for c in m.cubes)
         desired_px_h = m.target_height_blocks * 16.0 * px_per_unit
         eff_scale = desired_px_h / max(raw_h_units, 1.0)
@@ -1431,6 +1444,10 @@ def main() -> None:
     ]
 
     for b in builders:
+        if b.model_id == "cinderheart":
+            import build_cinderheart_v3 as _c3
+            _c3.main()
+            continue
         out_dir = DELIV / b.category / b.model_id
         out_dir.mkdir(parents=True, exist_ok=True)
         b.export_bbmodel(out_dir / f"{b.model_id}.bbmodel")
