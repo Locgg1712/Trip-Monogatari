@@ -1,0 +1,68 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "c1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/jungle_temple"
+      }
+    },
+    "c2": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/desert_pyramid"
+      }
+    },
+    "c3": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/simple_dungeon"
+      }
+    },
+    "c4": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/stronghold_library"
+      }
+    },
+    "c5": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/ancient_city"
+      }
+    },
+    "c6": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/ruined_portal"
+      }
+    },
+    "c7": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/underwater_ruin_big"
+      }
+    },
+    "c8": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/woodland_mansion"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:spirit_realm/gate/fragment_loot"
+  }
+}

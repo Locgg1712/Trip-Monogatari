@@ -1,0 +1,140 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "🗡 Cây Kỹ Năng: Thích Khách",
+    "color": "#06B6D4",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Tốc độ Ẩn Ảnh, nhát chém khai cuộc Chí Mạng và thân pháp Độc Ảnh né tránh linh hoạt.\n• Ẩn Ảnh (Tốc Độ / Ẩn Thân): Bộ Pháp Ẩn Thân [1đ] → Rơi Như Bóng Đêm [2đ] → Hòa Vào Bóng Tối [3đ]\n• Chí Mạng (Đòn Khai Cuộc): Đòn Rạch Chớp Nhoáng [1đ] → Mũi Dao Chí Tử [2đ] → Ám Sát Khai Cuộc [3đ]\n• Độc Ảnh (Linh Hoạt / Né Tránh): Phản Xạ Nhạy Bén [1đ] → Độc Dược Linh Hoạt [2đ] → Thân Ảnh Khó Lường [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 3,
+  "actions": [
+    {
+      "label": {
+        "text": "[T1·1đ] Bộ Pháp Ẩn Thân (Ẩn Ảnh)",
+        "color": "#22D3EE"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 137"
+      }
+    },
+    {
+      "label": {
+        "text": "[T1·1đ] Đòn Rạch Chớp Nhoáng (Chí Mạng)",
+        "color": "#38BDF8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 140"
+      }
+    },
+    {
+      "label": {
+        "text": "[T1·1đ] Phản Xạ Nhạy Bén (Độc Ảnh)",
+        "color": "#14B8A6"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 143"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Rơi Như Bóng Đêm (Ẩn Ảnh)",
+        "color": "#22D3EE"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 138"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Mũi Dao Chí Tử (Chí Mạng)",
+        "color": "#38BDF8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 141"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Độc Dược Linh Hoạt (Độc Ảnh)",
+        "color": "#14B8A6"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 144"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Hòa Vào Bóng Tối (Ẩn Ảnh)",
+        "color": "#22D3EE"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 139"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Ám Sát Khai Cuộc (Chí Mạng)",
+        "color": "#38BDF8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 142"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Thân Ảnh Khó Lường (Độc Ảnh)",
+        "color": "#14B8A6"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 145"
+      }
+    },
+    {
+      "label": {
+        "text": "📊 Xem Điểm & Nút Đã Mở",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "♻ Tẩy Điểm Kỹ Năng",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 9"
+      }
+    },
+    {
+      "label": {
+        "text": "⬅ Về Sổ Chức Nghiệp",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 1"
+      }
+    }
+  ]
+}

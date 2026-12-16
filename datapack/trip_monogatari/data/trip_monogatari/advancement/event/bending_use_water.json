@@ -1,0 +1,26 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "use_block": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": [
+          {
+            "type": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:carrot_on_a_stick",
+              "predicates": {
+                "minecraft:custom_data": {
+                  "trip_monogatari:bending_element": "WATER"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:ability/on_block_use_dispatch"
+  }
+}

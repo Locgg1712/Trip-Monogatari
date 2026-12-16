@@ -1,0 +1,49 @@
+{
+  "description": {
+    "text": "Động Cơ Cất Cánh",
+    "color": "#F472B6"
+  },
+  "supported_items": [
+    "minecraft:elytra"
+  ],
+  "weight": 2,
+  "max_level": 1,
+  "min_cost": {
+    "base": 22,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 56,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 6,
+  "slots": [
+    "chest"
+  ],
+  "effects": {
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "trip_monogatari:enchants/propulsion"
+        },
+        "requirements": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "flags": {
+              "is_on_ground": true,
+              "is_in_water": false
+            },
+            "minecraft:type_specific/player": {
+              "input": {
+                "jump": true,
+                "sneak": true
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

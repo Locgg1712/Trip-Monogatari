@@ -13,6 +13,9 @@ import com.tripmonogatari.core.character.ProfileStorage;
 import com.tripmonogatari.core.character.RaceManager;
 import com.tripmonogatari.core.character.RaceType;
 import com.tripmonogatari.core.curios.CuriosGuiManager;
+import com.tripmonogatari.core.spirit.SpiritElement;
+import com.tripmonogatari.core.spirit.SpiritProfile;
+import com.tripmonogatari.core.spirit.SpiritProfileManager;
 import com.tripmonogatari.core.survival.BackpackManager;
 import com.tripmonogatari.core.survival.CorpseGraveManager;
 import com.tripmonogatari.core.survival.WaystoneManager;
@@ -25,6 +28,7 @@ import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -33,17 +37,23 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
 /**
- * Native Paper 26.3 Brigadier commands for Trip Monogatari (Datapack-First UX):
+ * Native Paper 26.3 Brigadier commands for Trip Monogatari (Physical-First UX):
  *  - `/trip` (aliases: `/tm`, `/menu`) -> opens Main Hub Dialog immediately when called with no args
- *  - 1-word player shortcuts: `/char` (`/nhanvat`), `/curios` (`/phukien`),
- *    `/waystone` (`/ws`), `/backpack` (`/bp`, `/balo`), `/quest` (`/nhiemvu`)
+ *  - 1-word player shortcuts: `/char` (`/nhanvat`), `/quest` (`/nhiemvu`)
+ *  - Physical world/item systems (Waystones Lodestone, Handheld Backpacks, Hộp Cổ Vật Curios Pouch)
+ *    have NO top-level chat shortcuts so players interact physically in-world.
  *  - Preserves all `/trip admin` MythicMobs hooks (`recover`, `parry`, `interrupt`), `status`, and `reload`.
  */
 public final class TripCommand implements BasicCommand {
+
+    public static final Set<String> REGISTERED_PLAYER_COMMANDS = Set.of(
+        "trip", "tm", "menu", "char", "nhanvat", "quest", "nhiemvu"
+    );
 
     private static final Pattern DIALOG_ID_PATTERN = Pattern.compile("^[a-z0-9_]{1,64}$");
     private static final Pattern SAFE_PLAYER_NAME = Pattern.compile("^[A-Za-z0-9_.]{1,32}$");
@@ -62,6 +72,7 @@ public final class TripCommand implements BasicCommand {
     private final AwakeningManager awakeningManager;
     private final ElementSkillManager elementSkillManager;
     private final ProfileStorage profileStorage;
+    private final SpiritProfileManager spiritManager;
 
     private TripCommand(
         TripMonogatariPlugin plugin,
@@ -76,7 +87,8 @@ public final class TripCommand implements BasicCommand {
         ElementManager elementManager,
         AwakeningManager awakeningManager,
         ElementSkillManager elementSkillManager,
-        ProfileStorage profileStorage
+        ProfileStorage profileStorage,
+        SpiritProfileManager spiritManager
     ) {
         this.plugin = plugin;
         this.curios = curios;
@@ -91,6 +103,7 @@ public final class TripCommand implements BasicCommand {
         this.awakeningManager = awakeningManager;
         this.elementSkillManager = elementSkillManager;
         this.profileStorage = profileStorage;
+        this.spiritManager = spiritManager;
     }
 
     public static void register(
@@ -106,19 +119,18 @@ public final class TripCommand implements BasicCommand {
         ElementManager elementManager,
         AwakeningManager awakeningManager,
         ElementSkillManager elementSkillManager,
-        ProfileStorage profileStorage
+        ProfileStorage profileStorage,
+        SpiritProfileManager spiritManager
     ) {
         TripCommand cmd = new TripCommand(
             plugin, curios, backpacks, waystones, graves, bossCombat, bossMechanics,
-            characterGui, raceManager, elementManager, awakeningManager, elementSkillManager, profileStorage
+            characterGui, raceManager, elementManager, awakeningManager, elementSkillManager, profileStorage,
+            spiritManager
         );
         plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             var registrar = event.registrar();
             registrar.register("trip", "Mở Menu Chính & Lệnh Trip Monogatari", List.of("tm", "menu"), cmd);
             registrar.register("char", "Mở Hồ Sơ Tộc & Nguyên Tố", List.of("nhanvat"), shortcut(cmd, "char"));
-            registrar.register("curios", "Mở Khoang 6 Ô Cổ Vật Curios", List.of("phukien"), shortcut(cmd, "curios"));
-            registrar.register("waystone", "Mở Bảng Dịch Chuyển 16 Waystones", List.of("ws"), shortcut(cmd, "waystone"));
-            registrar.register("backpack", "Mở & Nâng Cấp Ba Lô Lữ Hành", List.of("bp", "balo"), shortcut(cmd, "backpack"));
             registrar.register("quest", "Mở Sổ Tay 4 Nhánh & 10 Chương Thành Tựu", List.of("nhiemvu"), shortcut(cmd, "quest"));
         });
     }
@@ -151,7 +163,7 @@ public final class TripCommand implements BasicCommand {
                 openDatapackDialog(p, "main");
                 return;
             }
-            sender.sendMessage(Component.text("Usage: /trip <status|reload|admin ...> (Player shortcuts: /trip, /char, /curios, /waystone, /backpack, /quest)", NamedTextColor.YELLOW));
+            sender.sendMessage(Component.text("Usage: /trip <status|reload|admin ...> (Player shortcuts: /trip, /char, /quest)", NamedTextColor.YELLOW));
             return;
         }
 
@@ -173,20 +185,12 @@ public final class TripCommand implements BasicCommand {
             }
             case "curios", "phukien" -> {
                 if (sender instanceof Player p) {
-                    if (curios != null && plugin.getConfig().getBoolean("curios.enabled", false)) {
-                        curios.openGui(p);
-                    } else {
-                        openDatapackDialog(p, "curios");
-                    }
+                    p.sendMessage(Component.text("✦ [Hộp Cổ Vật] Cầm Hộp Cổ Vật trên tay và Chuột Phải để mở khoang 6 ô kéo-thả!", NamedTextColor.LIGHT_PURPLE));
                 }
             }
             case "waystone", "ws" -> {
                 if (sender instanceof Player p) {
-                    if (waystones != null && plugin.getConfig().getBoolean("survival.waystones.enabled", false)) {
-                        waystones.listOrTeleport(p, args.length > 1 ? args[1] : null);
-                    } else {
-                        openDatapackDialog(p, "waystones");
-                    }
+                    p.sendMessage(Component.text("✦ [Waystone] Chuột Phải trực tiếp vào khối Đá Định Hướng (Lodestone) ngoài thế giới để dịch chuyển!", NamedTextColor.GREEN));
                 }
             }
             case "quest", "nhiemvu" -> {
@@ -196,11 +200,7 @@ public final class TripCommand implements BasicCommand {
             }
             case "backpack", "bp", "balo", "bag" -> {
                 if (sender instanceof Player p) {
-                    if (backpacks == null || !plugin.getConfig().getBoolean("survival.backpacks.enabled", true)) {
-                        p.sendMessage(Component.text("Hệ thống Ba Lô đang tắt trong config.yml.", NamedTextColor.RED));
-                        return;
-                    }
-                    backpacks.openUpgradeGui(p);
+                    p.sendMessage(Component.text("✦ [Ba Lô] Cầm Ba Lô trên tay và Chuột Phải để mở (Shift + Chuột Phải để nâng cấp)!", NamedTextColor.YELLOW));
                 }
             }
             case "boss" -> {
@@ -324,25 +324,20 @@ public final class TripCommand implements BasicCommand {
     }
 
     private void sendHelpCheatSheet(CommandSender sender) {
-        sender.sendMessage(Component.text("═══ ✦ Trip Monogatari — Bảng Lệnh Nhanh ✦ ═══", NamedTextColor.GOLD, TextDecoration.BOLD));
+        sender.sendMessage(Component.text("═══ ✦ Trip Monogatari — Sổ Tay & Tương Tác Thế Giới ✦ ═══", NamedTextColor.GOLD, TextDecoration.BOLD));
         if (sender instanceof Player) {
             Component buttons = Component.empty()
-                .append(chatButton("[Mở Menu]", "/trip", "Mở Sổ Tay & Menu Chính", NamedTextColor.GOLD))
+                .append(chatButton("[Mở Menu]", "/menu", "Mở Sổ Tay & Menu Chính", NamedTextColor.GOLD))
                 .append(Component.text(" "))
                 .append(chatButton("[Nhân Vật]", "/char", "Mở Hồ Sơ Tộc & Nguyên Tố", NamedTextColor.AQUA))
                 .append(Component.text(" "))
-                .append(chatButton("[Phụ Kiện]", "/curios", "Mở 6 Ô Cổ Vật Curios", NamedTextColor.LIGHT_PURPLE))
-                .append(Component.text(" "))
-                .append(chatButton("[Waystone]", "/waystone", "Mở 16 Điểm Dịch Chuyển", NamedTextColor.GREEN))
-                .append(Component.text(" "))
-                .append(chatButton("[Balo]", "/bp", "Mở & Nâng Cấp Ba Lô", NamedTextColor.YELLOW));
+                .append(chatButton("[Nhiệm Vụ]", "/quest", "Mở 4 Nhánh & 10 Chương Thành Tựu", NamedTextColor.GREEN));
             sender.sendMessage(buttons);
         }
-        sender.sendMessage(Component.text("• /trip (/tm, /menu) — Mở Menu Chính | /quest (/nhiemvu) — 4 Nhánh & Thành Tựu", NamedTextColor.GRAY));
-        sender.sendMessage(Component.text("• /char (/nhanvat) — Tộc & Nguyên Tố | /curios (/phukien) — 6 Ô Cổ Vật", NamedTextColor.GRAY));
-        sender.sendMessage(Component.text("• /waystone (/ws) — Dịch Chuyển | /bp (/balo) — Ba Lô | /trip boss · /trip rank · /trip grave", NamedTextColor.GRAY));
+        sender.sendMessage(Component.text("• Lệnh nhanh: /menu (/trip, /tm) · /char (/nhanvat) · /quest (/nhiemvu) · /trip boss · /trip rank · /trip grave", NamedTextColor.GRAY));
+        sender.sendMessage(Component.text("• Tương tác vật lý: Waystone (Chuột Phải khối Lodestone) · Ba Lô (Chuột Phải trên tay) · Hộp Cổ Vật (Chuột Phải mở 6 ô kéo-thả)", NamedTextColor.AQUA));
         if (sender.hasPermission("tripmonogatari.admin")) {
-            sender.sendMessage(Component.text("• [Admin] /trip status · /trip reload · /trip admin <recover|parry|interrupt>", NamedTextColor.DARK_GRAY));
+            sender.sendMessage(Component.text("• [Admin] /trip status · /trip reload · /trip admin <spirit|recover|parry|interrupt>", NamedTextColor.DARK_GRAY));
         }
     }
 
@@ -364,15 +359,21 @@ public final class TripCommand implements BasicCommand {
         sender.sendMessage(Component.text("═══ [TripMonogatariCore 26.3 — Phase 5 Minimal Kernel] ═══", NamedTextColor.GOLD));
         sender.sendMessage(Component.text("• Java Kernel Active: CraftGuard=" + cfg.getBoolean("guards.block-custom-item-vanilla-craft", true)
             + " | Backpack=" + (backpacks != null)
+            + " | CuriosGui=" + (curios != null)
+            + " | SpiritProfile=" + (spiritManager != null)
             + " | BossKernel=" + (bossMechanics != null) + " (tracked=" + tracked + ", SpawnBridge=" + cfg.getBoolean("boss-system.enabled", true) + ")"
             + " | SoulDecayHealHook=true", NamedTextColor.GREEN));
-        sender.sendMessage(Component.text("• Datapack-Owned: EndPortalGuard, ThirstTempHUD, Waystones, WHQ Altar/Combat, Curios+Ironclad, RaceElement, BossDrops/Scaling/Rank/Plague/Dummy", NamedTextColor.AQUA));
+        sender.sendMessage(Component.text("• Datapack-Owned: EndPortalGuard, ThirstTempHUD, Waystones, WHQ Altar/Combat, RaceElement, BossDrops/Scaling/Rank/Plague/Dummy", NamedTextColor.AQUA));
         sender.sendMessage(Component.text("• External GravesX: " + (hasGravesX ? "ACTIVE (NOT_IN_MIGRATION_SCOPE)" : "Not installed"), NamedTextColor.YELLOW));
     }
 
     private void handleAdmin(CommandSender sender, String[] args) {
         if (!sender.hasPermission("tripmonogatari.admin")) {
             sender.sendMessage(Component.text("Bạn không có quyền admin!", NamedTextColor.RED));
+            return;
+        }
+        if (args.length >= 2 && "spirit".equalsIgnoreCase(args[1])) {
+            handleAdminSpirit(sender, args);
             return;
         }
         if (args.length >= 2 && "recover".equalsIgnoreCase(args[1])) {
@@ -460,12 +461,138 @@ public final class TripCommand implements BasicCommand {
         }
     }
 
+    private void handleAdminSpirit(CommandSender sender, String[] args) {
+        if (spiritManager == null) {
+            sender.sendMessage(Component.text("✖ SpiritProfileManager chưa được khởi tạo.", NamedTextColor.RED));
+            return;
+        }
+        if (args.length < 4) {
+            sender.sendMessage(Component.text("Dùng: /trip admin spirit <status|reset|set|soul> <player> [FIRE|WATER|AIR|EARTH]", NamedTextColor.YELLOW));
+            return;
+        }
+        String action = args[2].toLowerCase(Locale.ROOT);
+        String targetArg = args[3];
+        Player onlineTarget = Bukkit.getPlayerExact(targetArg);
+        UUID targetUuid = onlineTarget != null ? onlineTarget.getUniqueId() : resolveTargetUuid(targetArg);
+        String targetLabel = onlineTarget != null ? onlineTarget.getName() : targetArg;
+        if (targetUuid == null) {
+            sender.sendMessage(Component.text("✖ Không tìm thấy người chơi (online/cached/UUID): " + targetArg, NamedTextColor.RED));
+            return;
+        }
+        String actor = "ADMIN:" + sender.getName();
+
+        switch (action) {
+            case "status" -> {
+                SpiritProfile profile = spiritManager.getOrLoadSync(targetUuid);
+                sender.sendMessage(Component.text("═══ [SpiritProfile: " + targetLabel + "] ═══", NamedTextColor.GOLD));
+                sender.sendMessage(Component.text(
+                    "• Element: " + (profile.element() != null ? profile.element().name() + " (" + profile.element().displayName + ", tm.elem_id=" + profile.scoreboardElementId() + ")" : "NONE (tm.elem_id=0)")
+                        + " | Source: " + (profile.elementSource() != null ? profile.elementSource().name() : "NONE")
+                        + " | SoulClaimed: " + (profile.spiritSoulClaimed() != null ? profile.spiritSoulClaimed().name() : "NONE"),
+                    NamedTextColor.AQUA
+                ));
+                sender.sendMessage(Component.text(
+                    "• LegacyElement: " + (profile.legacyElement() != null ? profile.legacyElement() : "NONE")
+                        + " | NeedsMigration: " + profile.needsMigration()
+                        + " | AwakenedAt: " + profile.awakenedAtEpochMs(),
+                    NamedTextColor.GRAY
+                ));
+                sender.sendMessage(Component.text(
+                    "• Trials: FIRE=" + profile.trialFire()
+                        + " | WATER=" + profile.trialWater()
+                        + " | AIR=" + profile.trialAir()
+                        + " | EARTH=" + profile.trialEarth(),
+                    NamedTextColor.YELLOW
+                ));
+            }
+            case "reset" -> {
+                SpiritProfile updated = spiritManager.adminResetElement(targetUuid, actor);
+                if (onlineTarget != null) {
+                    spiritManager.syncElementScoreboard(onlineTarget, updated.element());
+                    onlineTarget.sendMessage(Component.text(
+                        "✦ [Admin] Nguyên tố Linh Giới của bạn đã được đặt lại. Bạn có thể liên kết lại tại Điện Tâm Linh.",
+                        NamedTextColor.YELLOW
+                    ));
+                }
+                sender.sendMessage(Component.text(
+                    "✦ Đã reset Spirit Element cho " + targetLabel + " (tm.elem_id=0, đã ghi profile_audit_log).",
+                    NamedTextColor.GREEN
+                ));
+            }
+            case "set" -> {
+                if (args.length < 5) {
+                    sender.sendMessage(Component.text("Dùng: /trip admin spirit set <player> <FIRE|WATER|AIR|EARTH>", NamedTextColor.YELLOW));
+                    return;
+                }
+                SpiritElement element = SpiritElement.fromName(args[4]).orElse(null);
+                if (element == null) {
+                    sender.sendMessage(Component.text("✖ Nguyên tố không hợp lệ. Chỉ chấp nhận: FIRE, WATER, AIR, EARTH.", NamedTextColor.RED));
+                    return;
+                }
+                spiritManager.adminSetElement(targetUuid, element, actor);
+                if (onlineTarget != null) {
+                    spiritManager.syncElementScoreboard(onlineTarget, element);
+                    spiritManager.grantBendingSkillGems(onlineTarget, element);
+                    onlineTarget.sendMessage(Component.text(
+                        "✦ [Admin] Nguyên tố Linh Giới của bạn đã được đặt thành " + element.displayName + " (" + element.name() + ").",
+                        element.color
+                    ));
+                }
+                sender.sendMessage(Component.text(
+                    "✦ Đã đặt Spirit Element " + element.name() + " (" + element.displayName + ") cho " + targetLabel + " (đã ghi profile_audit_log).",
+                    NamedTextColor.GREEN
+                ));
+            }
+            case "soul" -> {
+                if (onlineTarget == null) {
+                    sender.sendMessage(Component.text("✖ Người chơi phải đang online để nhận Spirit Soul: " + targetArg, NamedTextColor.RED));
+                    return;
+                }
+                if (args.length < 5) {
+                    sender.sendMessage(Component.text("Dùng: /trip admin spirit soul <player> <FIRE|WATER|AIR|EARTH>", NamedTextColor.YELLOW));
+                    return;
+                }
+                SpiritElement element = SpiritElement.fromName(args[4]).orElse(null);
+                if (element == null) {
+                    sender.sendMessage(Component.text("✖ Nguyên tố không hợp lệ. Chỉ chấp nhận: FIRE, WATER, AIR, EARTH.", NamedTextColor.RED));
+                    return;
+                }
+                boolean granted = spiritManager.adminGrantSpiritSoul(onlineTarget, element, actor);
+                if (granted) {
+                    SpiritProfile profile = spiritManager.getOrLoadSync(onlineTarget.getUniqueId());
+                    String trialHint = profile.trialProgress(element) == SpiritProfile.TrialState.COMPLETED
+                        ? ""
+                        : " (Lưu ý: trial_" + element.key + "=" + profile.trialProgress(element) + "; cần hoàn thành thử thách hoặc tag tm.spirit_trial_done." + element.key + " để liên kết)";
+                    sender.sendMessage(Component.text(
+                        "✦ Đã trao " + element.soulDisplayTitle + " cho " + onlineTarget.getName() + " (đã ghi profile_audit_log)." + trialHint,
+                        NamedTextColor.GREEN
+                    ));
+                } else {
+                    sender.sendMessage(Component.text("✖ Không thể trao Spirit Soul cho " + onlineTarget.getName() + ".", NamedTextColor.RED));
+                }
+            }
+            default -> sender.sendMessage(Component.text(
+                "Dùng: /trip admin spirit <status|reset|set|soul> <player> [FIRE|WATER|AIR|EARTH]",
+                NamedTextColor.YELLOW
+            ));
+        }
+    }
+
+    private static UUID resolveTargetUuid(String raw) {
+        try {
+            return UUID.fromString(raw);
+        } catch (IllegalArgumentException ignored) {
+        }
+        OfflinePlayer cached = Bukkit.getOfflinePlayerIfCached(raw);
+        return cached != null ? cached.getUniqueId() : null;
+    }
+
     @Override
     public Collection<String> suggest(CommandSourceStack stack, String[] args) {
         var cfg = plugin.getConfig();
         if (args.length <= 1) {
             List<String> subs = new ArrayList<>(List.of(
-                "menu", "char", "curios", "waystone", "quest", "backpack", "boss", "rank", "dummy", "skill", "grave", "help", "status"
+                "menu", "char", "quest", "boss", "rank", "dummy", "skill", "grave", "help", "status"
             ));
             if (stack.getSender().hasPermission("tripmonogatari.admin")) {
                 subs.addAll(List.of("admin", "reload"));
@@ -481,11 +608,23 @@ public final class TripCommand implements BasicCommand {
         }
         if ("admin".equals(sub) && stack.getSender().hasPermission("tripmonogatari.admin")) {
             if (args.length == 2) {
-                List<String> adminSubs = new ArrayList<>(List.of("recover", "parry", "interrupt"));
+                List<String> adminSubs = new ArrayList<>(List.of("spirit", "recover", "parry", "interrupt"));
                 if (raceManager != null && cfg.getBoolean("race-element.enabled", false)) {
                     adminSubs.addAll(List.of("race", "element"));
                 }
                 return filterPrefix(adminSubs, args[1]);
+            }
+            if ("spirit".equalsIgnoreCase(args[1])) {
+                if (args.length == 3) {
+                    return filterPrefix(List.of("status", "reset", "set", "soul"), args[2]);
+                }
+                if (args.length == 4) {
+                    return filterPrefix(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[3]);
+                }
+                if (args.length == 5 && ("set".equalsIgnoreCase(args[2]) || "soul".equalsIgnoreCase(args[2]))) {
+                    return filterPrefix(Arrays.stream(SpiritElement.values()).map(Enum::name).toList(), args[4]);
+                }
+                return List.of();
             }
             if (args.length == 3) {
                 return filterPrefix(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[2]);

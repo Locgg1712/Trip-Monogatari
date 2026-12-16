@@ -340,57 +340,368 @@ def build_thirst_temp_and_hud() -> None:
 
 
 def build_waystones() -> None:
-    """Wave 1C: 16-Slot Waystones (data storage + macro cross-dim /tp + native 26.3 Dialog)."""
-    # Zero-tick Compass on Lodestone bind advancement
-    write_json(
+    """Wave 1C (W1 Physical World-Space): 16-Slot Physical Lodestone Waystones (MC 26.3 Datapack).
+
+    Strict Physical Rules:
+      - NO portable Waystone item, NO /ws command, NO remote teleport or chat list.
+      - Placed Lodestone -> marker (tm.waystone_node) + hugging interaction (tm.waystone_interact).
+      - Right-click bare Lodestone OR interaction -> auto-anchor + auto-register (up to 16, deduped) + native Dialog.
+      - Teleport requires standing near an active physical Lodestone (<= 5.5 blocks).
+      - 45s cooldown (tm.ws_cd, decremented 1/s in main_1s) applied ONLY on successful safe landing.
+      - 1-tick forceload verifies destination Lodestone still exists (else auto-invalidates slot, 0 CD)
+        and tests 5 safe landing offsets against #waystone_passable / #waystone_hazard (aborts safely if blocked, 0 CD).
+    """
+    # Remove obsolete pre-W1 compass/chat-list files if present
+    for obsolete in (
         DP / "advancement" / "event" / "waystone_bind_compass.json",
+        DP / "function" / "survival" / "waystones" / "on_compass_bind.mcfunction",
+        DP / "function" / "survival" / "waystones" / "list_saved.mcfunction",
+        DP / "function" / "survival" / "waystones" / "print_slot_macro.mcfunction",
+        DP / "function" / "survival" / "waystones" / "print_slot_req.mcfunction",
+        DP / "function" / "survival" / "waystones" / "try_save_near_lodestone.mcfunction",
+        DP / "function" / "survival" / "waystones" / "save_here.mcfunction",
+    ):
+        if obsolete.exists():
+            obsolete.unlink()
+
+    # Block tags for Safe Landing Check
+    write_json(
+        DP / "tags" / "block" / "waystone_passable.json",
+        {
+            "replace": False,
+            "values": [
+                "minecraft:air",
+                "minecraft:cave_air",
+                "minecraft:void_air",
+                "minecraft:short_grass",
+                "minecraft:tall_grass",
+                "minecraft:fern",
+                "minecraft:snow",
+                "minecraft:torch",
+                "minecraft:wall_torch",
+                "minecraft:soul_torch",
+                "minecraft:lantern",
+                "minecraft:soul_lantern",
+                "#minecraft:wool_carpets",
+                "#minecraft:buttons",
+                "#minecraft:pressure_plates",
+                "#minecraft:signs",
+                "#minecraft:banners",
+            ],
+        },
+    )
+    write_json(
+        DP / "tags" / "block" / "waystone_hazard.json",
+        {
+            "replace": False,
+            "values": [
+                "minecraft:air",
+                "minecraft:cave_air",
+                "minecraft:void_air",
+                "minecraft:lava",
+                "minecraft:fire",
+                "minecraft:soul_fire",
+                "minecraft:magma_block",
+                "minecraft:campfire",
+                "minecraft:soul_campfire",
+                "minecraft:cactus",
+                "minecraft:sweet_berry_bush",
+                "minecraft:wither_rose",
+                "minecraft:powder_snow",
+                "minecraft:water",
+            ],
+        },
+    )
+
+    # Zero-tick Advancements (MC 26.3 schema)
+    write_json(
+        DP / "advancement" / "event" / "waystone_place.json",
         {
             "parent": f"{NS}:event/root",
             "criteria": {
-                "bind_lodestone": {
-                    "trigger": "minecraft:item_used_on_block",
+                "place_lodestone": {
+                    "trigger": "minecraft:placed_block",
                     "conditions": {
                         "location": {
-                            "type": "minecraft:all_of",
-                            "terms": [
-                                {
-                                    "type": "minecraft:location_check",
-                                    "predicate": {
-                                        "block": {"blocks": "minecraft:lodestone"}
-                                    },
-                                },
-                                {
-                                    "type": "minecraft:match_tool",
-                                    "predicate": {"items": "minecraft:compass"},
-                                },
-                            ],
+                            "type": "minecraft:location_check",
+                            "predicate": {
+                                "block": {"blocks": "minecraft:lodestone"}
+                            },
                         }
                     },
                 }
             },
-            "rewards": {"function": f"{NS}:survival/waystones/on_compass_bind"},
+            "rewards": {"function": f"{NS}:survival/waystones/on_place"},
+        },
+    )
+    write_json(
+        DP / "advancement" / "event" / "waystone_interact.json",
+        {
+            "parent": f"{NS}:event/root",
+            "criteria": {
+                "use_lodestone": {
+                    "trigger": "minecraft:default_block_use",
+                    "conditions": {
+                        "location": {
+                            "type": "minecraft:location_check",
+                            "predicate": {
+                                "block": {"blocks": "minecraft:lodestone"}
+                            },
+                        }
+                    },
+                },
+                "use_interact": {
+                    "trigger": "minecraft:player_interacted_with_entity",
+                    "conditions": {
+                        "entity": {
+                            "type": "minecraft:entity_properties",
+                            "entity": "this",
+                            "predicate": {
+                                "entity_type": "minecraft:interaction",
+                                "nbt": '{Tags:["tm.waystone_interact"]}',
+                            },
+                        }
+                    },
+                },
+            },
+            "requirements": [["use_lodestone", "use_interact"]],
+            "rewards": {"function": f"{NS}:survival/waystones/on_interact"},
         },
     )
 
+    # Placement handler: anchor marker + hugging interaction on newly placed Lodestone
     write_fn(
-        "survival/waystones/on_compass_bind.mcfunction",
+        "survival/waystones/on_place.mcfunction",
         [
-            f"advancement revoke @s only {NS}:event/waystone_bind_compass",
+            f"advancement revoke @s only {NS}:event/waystone_place",
             "execute unless score #waystones tm.cfg matches 1 run return 0",
-            f"function {NS}:survival/waystones/save_here",
+            f"execute at @s run function {NS}:survival/waystones/find_target_lodestone",
+            "execute unless score #ws_found tm.misc matches 1 run return 0",
+            "execute at @n[type=minecraft:marker,tag=tm.waystone_node,distance=..6] run particle minecraft:enchant ~ ~0.9 ~ 0.35 0.35 0.35 0.05 12",
+            "playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.5 1.25",
+            "scoreboard players set @s tm.hud_alert_cd 3",
+            'title @s actionbar [{"text":"✦ Đã đặt Waystone! Chuột phải vào Lodestone để kích hoạt & dịch chuyển.","color":"aqua"}]',
         ],
     )
 
-    # Trigger dispatcher (/trigger tm_waystone)
+    # Physical interaction handler: anchor -> auto-register (max 16, deduped) -> open Native Dialog
+    write_fn(
+        "survival/waystones/on_interact.mcfunction",
+        [
+            f"advancement revoke @s only {NS}:event/waystone_interact",
+            "execute unless score #waystones tm.cfg matches 1 run return 0",
+            f"execute unless score @s tm.pid matches 1.. run function {NS}:survival/assign_pid",
+            f"execute at @s run function {NS}:survival/waystones/find_target_lodestone",
+            "execute unless score #ws_found tm.misc matches 1 run return 0",
+            # Scan slots 1..16 to detect duplicate (dim,bx,by,bz), first free slot, and active count
+            "scoreboard players set #ws_dup tm.misc 0",
+            "scoreboard players set #ws_free tm.misc 0",
+            "scoreboard players set #ws_active tm.misc 0",
+            "scoreboard players set #ws_last tm.misc 0",
+            f"data modify storage {NS}:temp ws_scan set value {{}}",
+            f"execute store result storage {NS}:temp ws_scan.pid int 1 run scoreboard players get @s tm.pid",
+            f"function {NS}:survival/waystones/scan_slots with storage {NS}:temp ws_scan",
+            "scoreboard players operation @s tm.ws_count = #ws_active tm.misc",
+            # Auto-register if NOT already saved at exact (dim, bx, by, bz)
+            f"execute if score #ws_dup tm.misc matches 0 if score #ws_free tm.misc matches 1..16 run function {NS}:survival/waystones/register_new",
+            "execute if score #ws_dup tm.misc matches 0 if score #ws_free tm.misc matches 0 run playsound minecraft:entity.villager.no player @s ~ ~ ~ 0.7 1.0",
+            "execute if score #ws_dup tm.misc matches 0 if score #ws_free tm.misc matches 0 run scoreboard players set @s tm.hud_alert_cd 3",
+            'execute if score #ws_dup tm.misc matches 0 if score #ws_free tm.misc matches 0 run title @s actionbar [{"text":"✖ Đã đầy 16/16 Waystone! Hãy xóa bớt điểm trong menu để lưu thêm.","color":"red"}]',
+            "execute if score #ws_dup tm.misc matches 1.. run playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.45 1.35",
+            # Always open Native MC 26.3 Interactive Dialog (zero chat spam)
+            f"dialog show @s {NS}:waystones",
+        ],
+    )
+
+    write_fn(
+        "survival/waystones/register_new.mcfunction",
+        [
+            f"data modify storage {NS}:temp ws_save set value {{}}",
+            f"execute store result storage {NS}:temp ws_save.pid int 1 run scoreboard players get @s tm.pid",
+            f"execute store result storage {NS}:temp ws_save.slot int 1 run scoreboard players get #ws_free tm.misc",
+            f"function {NS}:survival/waystones/save_macro with storage {NS}:temp ws_save",
+            "scoreboard players add @s tm.ws_count 1",
+            "playsound minecraft:block.beacon.activate master @s ~ ~ ~ 0.8 1.35",
+            "execute at @n[type=minecraft:marker,tag=tm.waystone_node,distance=..6] run particle minecraft:portal ~ ~0.9 ~ 0.45 0.55 0.45 0.08 28",
+            f"advancement grant @s only {NS}:quests/ch1_waystone",
+            "scoreboard players set @s tm.hud_alert_cd 3",
+            'title @s actionbar [{"text":"✦ Đã kích hoạt Waystone #","color":"aqua","bold":true},{"score":{"name":"#ws_free","objective":"tm.misc"},"color":"gold","bold":true},{"text":" (","color":"gray"},{"score":{"name":"@s","objective":"tm.ws_count"},"color":"green"},{"text":"/16)","color":"gray"}]',
+        ],
+    )
+
+    write_fn(
+        "survival/waystones/save_macro.mcfunction",
+        [
+            f'$data modify storage {NS}:waystones players."p$(pid)"."s$(slot)" set from storage {NS}:temp ws_cur',
+        ],
+    )
+
+    # Locate the placed/clicked Lodestone via 24-step eye raycast + compact nearby fallback
+    write_fn(
+        "survival/waystones/find_target_lodestone.mcfunction",
+        [
+            "scoreboard players set #ws_found tm.misc 0",
+            "scoreboard players set #ws_ray tm.misc 0",
+            f"execute anchored eyes positioned ^ ^ ^0.25 run function {NS}:survival/waystones/ray_step",
+            f"execute if score #ws_found tm.misc matches 0 align xyz run function {NS}:survival/waystones/fallback_nearby",
+            f"execute if score #ws_found tm.misc matches 0 if entity @e[type=minecraft:marker,tag=tm.waystone_node,distance=..5.5] at @n[type=minecraft:marker,tag=tm.waystone_node,distance=..5.5] if block ~ ~ ~ minecraft:lodestone run function {NS}:survival/waystones/anchor_here",
+        ],
+    )
+
+    write_fn(
+        "survival/waystones/ray_step.mcfunction",
+        [
+            "execute if score #ws_found tm.misc matches 1 run return 0",
+            f"execute if block ~ ~ ~ minecraft:lodestone run function {NS}:survival/waystones/anchor_here",
+            "execute if score #ws_found tm.misc matches 1 run return 0",
+            f"execute if entity @e[type=minecraft:marker,tag=tm.waystone_node,distance=..0.65] at @n[type=minecraft:marker,tag=tm.waystone_node,distance=..0.65] if block ~ ~ ~ minecraft:lodestone run function {NS}:survival/waystones/anchor_here",
+            "execute if score #ws_found tm.misc matches 1 run return 0",
+            "scoreboard players add #ws_ray tm.misc 1",
+            f"execute if score #ws_ray tm.misc matches ..24 positioned ^ ^ ^0.25 run function {NS}:survival/waystones/ray_step",
+        ],
+    )
+
+    # Compact fallback around player (sorted nearest-first) if edge-angle click/place missed ray
+    offsets = sorted(
+        [(dx, dy, dz) for dx in range(-2, 3) for dy in range(-1, 3) for dz in range(-2, 3)],
+        key=lambda t: t[0] * t[0] + (t[1] - 1) * (t[1] - 1) + t[2] * t[2],
+    )
+    fallback_lines = ["# Fallback search around aligned player block if eye ray missed"]
+    for dx, dy, dz in offsets:
+        fallback_lines.append(
+            f"execute if score #ws_found tm.misc matches 0 positioned ~{dx} ~{dy} ~{dz} if block ~ ~ ~ minecraft:lodestone run function {NS}:survival/waystones/anchor_aligned"
+        )
+    write_fn("survival/waystones/fallback_nearby.mcfunction", fallback_lines)
+
+    write_fn(
+        "survival/waystones/anchor_here.mcfunction",
+        [
+            f"execute align xyz run function {NS}:survival/waystones/anchor_aligned",
+        ],
+    )
+
+    write_fn(
+        "survival/waystones/anchor_aligned.mcfunction",
+        [
+            "# Executed at exact integer corner (bx, by, bz) of a confirmed minecraft:lodestone",
+            "scoreboard players set #ws_has_node tm.misc 0",
+            "execute positioned ~0.5 ~0.5 ~0.5 if entity @e[type=minecraft:marker,tag=tm.waystone_node,distance=..0.4] run scoreboard players set #ws_has_node tm.misc 1",
+            f"execute if score #ws_has_node tm.misc matches 0 run function {NS}:survival/waystones/spawn_node_aligned",
+            'execute positioned ~0.5 ~-0.03 ~0.5 unless entity @e[type=minecraft:interaction,tag=tm.waystone_interact,distance=..0.4] run summon minecraft:interaction ~ ~ ~ {width:1.06f,height:1.06f,response:1b,Tags:["tm.waystone_interact"]}',
+            f"data modify storage {NS}:temp ws_cur set value {{}}",
+            f"execute positioned ~0.5 ~0.5 ~0.5 run data modify storage {NS}:temp ws_cur.bx set from entity @n[type=minecraft:marker,tag=tm.waystone_node,distance=..0.4] data.bx",
+            f"execute positioned ~0.5 ~0.5 ~0.5 run data modify storage {NS}:temp ws_cur.by set from entity @n[type=minecraft:marker,tag=tm.waystone_node,distance=..0.4] data.by",
+            f"execute positioned ~0.5 ~0.5 ~0.5 run data modify storage {NS}:temp ws_cur.bz set from entity @n[type=minecraft:marker,tag=tm.waystone_node,distance=..0.4] data.bz",
+            f"data modify storage {NS}:temp ws_cur.dim set from entity @s Dimension",
+            "scoreboard players set #ws_found tm.misc 1",
+        ],
+    )
+
+    write_fn(
+        "survival/waystones/spawn_node_aligned.mcfunction",
+        [
+            'summon minecraft:marker ~ ~ ~ {Tags:["tm.marker","tm.waystone_node","tm.ws_new"],data:{}}',
+            "execute store result entity @n[type=minecraft:marker,tag=tm.ws_new,distance=..0.2] data.bx int 1 run data get entity @n[type=minecraft:marker,tag=tm.ws_new,distance=..0.2] Pos[0] 1",
+            "execute store result entity @n[type=minecraft:marker,tag=tm.ws_new,distance=..0.2] data.by int 1 run data get entity @n[type=minecraft:marker,tag=tm.ws_new,distance=..0.2] Pos[1] 1",
+            "execute store result entity @n[type=minecraft:marker,tag=tm.ws_new,distance=..0.2] data.bz int 1 run data get entity @n[type=minecraft:marker,tag=tm.ws_new,distance=..0.2] Pos[2] 1",
+            "tp @n[type=minecraft:marker,tag=tm.ws_new,distance=..0.2] ~0.5 ~0.5 ~0.5",
+            "tag @e[type=minecraft:marker,tag=tm.ws_new,distance=..1.0] remove tm.ws_new",
+        ],
+    )
+
+    # 1-second marker watchdog & gentle ambient particle (dispatched from loop/marker/main)
+    write_fn(
+        "survival/waystones/tick_node.mcfunction",
+        [
+            "# Cleanup orphaned interaction & marker if the Lodestone was broken",
+            "execute unless block ~ ~ ~ minecraft:lodestone run kill @e[type=minecraft:interaction,tag=tm.waystone_interact,distance=..1.2]",
+            "execute unless block ~ ~ ~ minecraft:lodestone run kill @s",
+            "execute unless block ~ ~ ~ minecraft:lodestone run return 0",
+            "# Gentle ambient Waystone particle (1 particle/sec, players within 24 blocks)",
+            "execute if entity @p[distance=..24] run particle minecraft:enchant ~ ~0.9 ~ 0.35 0.35 0.35 0.05 1 normal @a[distance=..24]",
+        ],
+    )
+
+    # Sparse-slot scanner (1..16): counts active slots, finds first free slot, last occupied slot, and exact (dim,bx,by,bz) duplicate
+    scan_lines = [
+        f"$function {NS}:survival/waystones/check_slot {{pid:$(pid),slot:{slot}}}"
+        for slot in range(1, 17)
+    ]
+    write_fn("survival/waystones/scan_slots.mcfunction", scan_lines)
+
+    write_fn(
+        "survival/waystones/check_slot.mcfunction",
+        [
+            f'$execute unless data storage {NS}:waystones players."p$(pid)"."s$(slot)" if score #ws_free tm.misc matches 0 run scoreboard players set #ws_free tm.misc $(slot)',
+            f'$execute unless data storage {NS}:waystones players."p$(pid)"."s$(slot)" run return 0',
+            "scoreboard players add #ws_active tm.misc 1",
+            "$scoreboard players set #ws_last tm.misc $(slot)",
+            "execute if score #ws_dup tm.misc matches 1.. run return 0",
+            f"data modify storage {NS}:temp ws_cmp set from storage {NS}:temp ws_cur",
+            f'$execute store success score #ws_diff tm.misc run data modify storage {NS}:temp ws_cmp merge from storage {NS}:waystones players."p$(pid)"."s$(slot)"',
+            "$execute if score #ws_diff tm.misc matches 0 run scoreboard players set #ws_dup tm.misc $(slot)",
+        ],
+    )
+
+    write_fn(
+        "survival/waystones/recount_slots.mcfunction",
+        [
+            "scoreboard players set #ws_active tm.misc 0",
+            "scoreboard players set #ws_free tm.misc 0",
+            "scoreboard players set #ws_last tm.misc 0",
+            "scoreboard players set #ws_dup tm.misc 1",
+            f"data modify storage {NS}:temp ws_scan set value {{}}",
+            f"execute store result storage {NS}:temp ws_scan.pid int 1 run scoreboard players get @s tm.pid",
+            f"function {NS}:survival/waystones/scan_slots with storage {NS}:temp ws_scan",
+            "scoreboard players operation @s tm.ws_count = #ws_active tm.misc",
+        ],
+    )
+
+    # Delete highest occupied Waystone slot
+    write_fn(
+        "survival/waystones/delete_last.mcfunction",
+        [
+            f"execute unless score @s tm.pid matches 1.. run function {NS}:survival/assign_pid",
+            f"function {NS}:survival/waystones/recount_slots",
+            "execute unless score #ws_last tm.misc matches 1.. run playsound minecraft:entity.villager.no player @s ~ ~ ~ 0.7 1.0",
+            "execute unless score #ws_last tm.misc matches 1.. run scoreboard players set @s tm.hud_alert_cd 3",
+            'execute unless score #ws_last tm.misc matches 1.. run title @s actionbar [{"text":"✖ Chưa có điểm Waystone nào để xóa.","color":"yellow"}]',
+            "execute unless score #ws_last tm.misc matches 1.. run return 0",
+            f"data modify storage {NS}:temp ws_del set value {{}}",
+            f"execute store result storage {NS}:temp ws_del.pid int 1 run scoreboard players get @s tm.pid",
+            f"execute store result storage {NS}:temp ws_del.slot int 1 run scoreboard players get #ws_last tm.misc",
+            f"function {NS}:survival/waystones/delete_macro with storage {NS}:temp ws_del",
+            "scoreboard players remove @s tm.ws_count 1",
+            "playsound minecraft:block.grindstone.use player @s ~ ~ ~ 0.6 1.2",
+            "scoreboard players set @s tm.hud_alert_cd 3",
+            'title @s actionbar [{"text":"🗑 Đã xóa Waystone #","color":"gold"},{"score":{"name":"#ws_last","objective":"tm.misc"},"color":"red","bold":true}]',
+        ],
+    )
+
+    write_fn(
+        "survival/waystones/delete_macro.mcfunction",
+        [
+            f'$data remove storage {NS}:waystones players."p$(pid)"."s$(slot)"',
+        ],
+    )
+
+    # Strict Physical-Proximity Trigger Dispatcher (/trigger tm_waystone)
     dispatch_lines = [
-        "execute unless score #waystones tm.cfg matches 1 run tellraw @s [{\"text\":\"[Waystone] \",\"color\":\"red\"},{\"text\":\"Hệ thống Waystone đang tắt.\",\"color\":\"gray\"}]",
+        'execute unless score #waystones tm.cfg matches 1 run title @s actionbar [{"text":"✖ Hệ thống Waystone đang tắt.","color":"red"}]',
         "execute unless score #waystones tm.cfg matches 1 run scoreboard players set @s tm_waystone 0",
         "execute unless score #waystones tm.cfg matches 1 run scoreboard players enable @s tm_waystone",
         "execute unless score #waystones tm.cfg matches 1 run return 0",
-        f"execute if score @s tm_waystone matches 100 at @s run function {NS}:survival/waystones/try_save_near_lodestone",
-        f"execute if score @s tm_waystone matches 200 run function {NS}:survival/waystones/list_saved",
+        "# Strict physical proximity guard: MUST stand near an active physical Lodestone Waystone (<= 5.5 blocks)",
+        "scoreboard players set #ws_near tm.misc 0",
+        "execute at @s if entity @e[type=minecraft:marker,tag=tm.waystone_node,distance=..5.5] at @n[type=minecraft:marker,tag=tm.waystone_node,distance=..5.5] if block ~ ~ ~ minecraft:lodestone run scoreboard players set #ws_near tm.misc 1",
+        "execute if score #ws_near tm.misc matches 0 run playsound minecraft:entity.villager.no player @s ~ ~ ~ 0.8 1.0",
+        "execute if score #ws_near tm.misc matches 0 run scoreboard players set @s tm.hud_alert_cd 3",
+        'execute if score #ws_near tm.misc matches 0 run title @s actionbar [{"text":"✖ Chỉ dùng được khi đứng cạnh khối Lodestone (Waystone) đã kích hoạt!","color":"red"}]',
+        'execute if score #ws_near tm.misc matches 0 run tellraw @s [{"text":"[Waystone] ","color":"red","bold":true},{"text":"Không thể dịch chuyển từ xa! Hãy tới gần và chuột phải trực tiếp vào một khối ","color":"yellow"},{"text":"Lodestone (Waystone)","color":"aqua","bold":true},{"text":" trong thế giới.","color":"yellow"}]',
+        "execute if score #ws_near tm.misc matches 0 run scoreboard players set @s tm_waystone 0",
+        "execute if score #ws_near tm.misc matches 0 run scoreboard players enable @s tm_waystone",
+        "execute if score #ws_near tm.misc matches 0 run return 0",
         f"execute if score @s tm_waystone matches 300 run function {NS}:survival/waystones/delete_last",
-        f"execute if score @s tm_waystone matches 999 run dialog show @s {NS}:waystones",
     ]
     for slot in range(1, 17):
         dispatch_lines.append(
@@ -402,195 +713,128 @@ def build_waystones() -> None:
     ]
     write_fn("survival/waystones/handle_trigger.mcfunction", dispatch_lines)
 
-    # Check nearby Lodestone (within 3x3x3 around player) when invoked via Dialog/trigger
-    lodestone_checks = [
-        "scoreboard players set #found_ls tm.misc 0",
-    ]
-    for dx in (-2, -1, 0, 1, 2):
-        for dy in (-1, 0, 1, 2):
-            for dz in (-2, -1, 0, 1, 2):
-                if abs(dx) <= 2 and abs(dz) <= 2:
-                    lodestone_checks.append(
-                        f"execute if score #found_ls tm.misc matches 0 if block ~{dx} ~{dy} ~{dz} minecraft:lodestone run scoreboard players set #found_ls tm.misc 1"
-                    )
-    lodestone_checks += [
-        "execute if score #found_ls tm.misc matches 0 run playsound minecraft:entity.villager.no player @s ~ ~ ~ 0.8 1.0",
-        'execute if score #found_ls tm.misc matches 0 run tellraw @s [{"text":"[Waystone] ","color":"red"},{"text":"Hãy đứng cạnh khối Đá Nam Châm (Lodestone, trong bán kính 2 block) rồi bấm Lưu — hoặc dùng La Bàn chuột phải trực tiếp lên Lodestone!","color":"yellow"}]',
-        f"execute if score #found_ls tm.misc matches 1 run function {NS}:survival/waystones/save_here",
-    ]
-    write_fn("survival/waystones/try_save_near_lodestone.mcfunction", lodestone_checks)
-
-    # Save current location into next slot 1..16
-    write_fn(
-        "survival/waystones/save_here.mcfunction",
-        [
-            f"execute unless score @s tm.pid matches 1.. run function {NS}:survival/assign_pid",
-            "execute if score @s tm.ws_count matches 16.. run playsound minecraft:entity.villager.no player @s ~ ~ ~ 0.8 1.0",
-            'execute if score @s tm.ws_count matches 16.. run tellraw @s [{"text":"[Waystone] ","color":"red"},{"text":"Bạn đã đạt giới hạn tối đa 16 Waystone! Hãy xóa bớt điểm cuối trong menu Waystone. ","color":"yellow"}]',
-            "execute if score @s tm.ws_count matches 16.. run return 0",
-            "scoreboard players add @s tm.ws_count 1",
-            # Prepare macro args in storage trip_monogatari:temp ws_save
-            f"data modify storage {NS}:temp ws_save set value {{}}",
-            f"execute store result storage {NS}:temp ws_save.pid int 1 run scoreboard players get @s tm.pid",
-            f"execute store result storage {NS}:temp ws_save.slot int 1 run scoreboard players get @s tm.ws_count",
-            f"execute store result storage {NS}:temp ws_save.x int 1 run data get entity @s Pos[0] 1",
-            f"execute store result storage {NS}:temp ws_save.y int 1 run data get entity @s Pos[1] 1",
-            f"execute store result storage {NS}:temp ws_save.z int 1 run data get entity @s Pos[2] 1",
-            f"data modify storage {NS}:temp ws_save.dim set from entity @s Dimension",
-            f"function {NS}:survival/waystones/save_macro with storage {NS}:temp ws_save",
-            "playsound minecraft:block.beacon.activate master @s ~ ~ ~ 0.8 1.35",
-            "particle minecraft:portal ~ ~1 ~ 0.4 0.6 0.4 0.1 25",
-            'tellraw @s [{"text":"[Waystone] ","color":"aqua","bold":true},{"text":"Đã lưu điểm Waystone #","color":"green"},{"score":{"name":"@s","objective":"tm.ws_count"},"color":"gold","bold":true},{"text":"! Mở menu bằng ","color":"green"},{"text":"/trigger tm_waystone set 999","color":"aqua","underlined":true,"click_event":{"action":"run_command","command":"/trigger tm_waystone set 999"}}]',
-        ],
-    )
-
-    write_fn(
-        "survival/waystones/save_macro.mcfunction",
-        [
-            f'$data modify storage {NS}:waystones players."p$(pid)"."s$(slot)" set value {{dim:"$(dim)",x:$(x),y:$(y),z:$(z)}}',
-        ],
-    )
-
-    # Delete last saved slot
-    write_fn(
-        "survival/waystones/delete_last.mcfunction",
-        [
-            "execute unless score @s tm.ws_count matches 1.. run tellraw @s [{\"text\":\"[Waystone] \",\"color\":\"yellow\"},{\"text\":\"Chưa có điểm Waystone nào để xóa.\",\"color\":\"gray\"}]",
-            "execute unless score @s tm.ws_count matches 1.. run return 0",
-            f"data modify storage {NS}:temp ws_del set value {{}}",
-            f"execute store result storage {NS}:temp ws_del.pid int 1 run scoreboard players get @s tm.pid",
-            f"execute store result storage {NS}:temp ws_del.slot int 1 run scoreboard players get @s tm.ws_count",
-            f"function {NS}:survival/waystones/delete_macro with storage {NS}:temp ws_del",
-            'tellraw @s [{"text":"[Waystone] ","color":"gold"},{"text":"Đã xóa Waystone #","color":"yellow"},{"score":{"name":"@s","objective":"tm.ws_count"},"color":"red"}]',
-            "scoreboard players remove @s tm.ws_count 1",
-        ],
-    )
-
-    write_fn(
-        "survival/waystones/delete_macro.mcfunction",
-        [
-            f'$data remove storage {NS}:waystones players."p$(pid)"."s$(slot)"',
-        ],
-    )
-
-    # List saved waystones in chat with clickable teleport buttons
-    list_lines = [
-        f"execute unless score @s tm.pid matches 1.. run function {NS}:survival/assign_pid",
-        "execute unless score @s tm.ws_count matches 1.. run tellraw @s [{\"text\":\"[Waystone] \",\"color\":\"aqua\"},{\"text\":\"Bạn chưa lưu điểm nào. Đứng cạnh Lodestone bấm Lưu hoặc dùng La Bàn chuột phải lên Lodestone!\",\"color\":\"yellow\"}]",
-        "execute unless score @s tm.ws_count matches 1.. run return 0",
-        'tellraw @s [{"text":"══════ 🌀 DANH SÁCH WAYSTONE (","color":"aqua","bold":true},{"score":{"name":"@s","objective":"tm.ws_count"},"color":"gold"},{"text":"/16) ══════","color":"aqua","bold":true}]',
-    ]
-    for slot in range(1, 17):
-        list_lines.append(
-            f"execute if score @s tm.ws_count matches {slot}.. run function {NS}:survival/waystones/print_slot_req {{slot:{slot}}}"
-        )
-    write_fn("survival/waystones/list_saved.mcfunction", list_lines)
-
-    write_fn(
-        "survival/waystones/print_slot_req.mcfunction",
-        [
-            f"data modify storage {NS}:temp ws_print set value {{}}",
-            f"execute store result storage {NS}:temp ws_print.pid int 1 run scoreboard players get @s tm.pid",
-            f"$data modify storage {NS}:temp ws_print.slot set value $(slot)",
-            f"function {NS}:survival/waystones/print_slot_macro with storage {NS}:temp ws_print",
-        ],
-    )
-
-    write_fn(
-        "survival/waystones/print_slot_macro.mcfunction",
-        [
-            f'$tellraw @s [{{"text":"  [Điểm #$(slot)] ","color":"gold","bold":true,"click_event":{{"action":"run_command","command":"/trigger tm_waystone set $(slot)"}}}},{{"nbt":"players.p$(pid).s$(slot).dim","storage":"{NS}:waystones","color":"light_purple"}},{{"text":" (","color":"gray"}},{{"nbt":"players.p$(pid).s$(slot).x","storage":"{NS}:waystones","color":"white"}},{{"text":", ","color":"gray"}},{{"nbt":"players.p$(pid).s$(slot).y","storage":"{NS}:waystones","color":"white"}},{{"text":", ","color":"gray"}},{{"nbt":"players.p$(pid).s$(slot).z","storage":"{NS}:waystones","color":"white"}},{{"text":") — [Bấm Dịch Chuyển]","color":"green","click_event":{{"action":"run_command","command":"/trigger tm_waystone set $(slot)"}}}}]',
-        ],
-    )
-
-    # Teleport request with 45s (900t) gametime cooldown
+    # Teleport request: check 45s cooldown (tm.ws_cd, decremented 1/s in main_1s) -> load destination
     write_fn(
         "survival/waystones/teleport_req.mcfunction",
         [
             f"execute unless score @s tm.pid matches 1.. run function {NS}:survival/assign_pid",
-            "$scoreboard players set #req_slot tm.misc $(slot)",
-            "execute unless score @s tm.ws_count >= #req_slot tm.misc run playsound minecraft:entity.villager.no player @s ~ ~ ~ 0.8 1.0",
-            'execute unless score @s tm.ws_count >= #req_slot tm.misc run tellraw @s [{"text":"[Waystone] ","color":"red"},{"text":"Ô Waystone này chưa được lưu!","color":"yellow"}]',
-            "execute unless score @s tm.ws_count >= #req_slot tm.misc run return 0",
-            "# Cooldown check (45s = 900 ticks)",
-            "execute store result score #now tm.misc run time query gametime",
-            "scoreboard players operation #rem tm.misc = @s tm.ws_cd",
-            "scoreboard players operation #rem tm.misc -= #now tm.misc",
-            "execute if score #rem tm.misc matches 1.. run scoreboard players add #rem tm.misc 19",
-            "scoreboard players set #c20 tm.misc 20",
-            "execute if score #rem tm.misc matches 1.. run scoreboard players operation #rem tm.misc /= #c20 tm.misc",
-            'execute if score #rem tm.misc matches 1.. run tellraw @s [{"text":"[Waystone] ","color":"red"},{"text":"Đang hồi chiêu dịch chuyển: còn ","color":"yellow"},{"score":{"name":"#rem","objective":"tm.misc"},"color":"gold"},{"text":" giây.","color":"yellow"}]',
-            "execute if score #rem tm.misc matches 1.. run return 0",
-            # Read slot into temp storage and execute cross-dim macro /tp
+            "execute if score @s tm.ws_cd matches 1.. run playsound minecraft:entity.villager.no player @s ~ ~ ~ 0.8 1.0",
+            "execute if score @s tm.ws_cd matches 1.. run scoreboard players set @s tm.hud_alert_cd 3",
+            'execute if score @s tm.ws_cd matches 1.. run title @s actionbar [{"text":"⏳ Waystone đang hồi chiêu: còn ","color":"yellow"},{"score":{"name":"@s","objective":"tm.ws_cd"},"color":"gold","bold":true},{"text":"s","color":"yellow"}]',
+            "execute if score @s tm.ws_cd matches 1.. run return 0",
             f"data modify storage {NS}:temp ws_tp_key set value {{}}",
             f"execute store result storage {NS}:temp ws_tp_key.pid int 1 run scoreboard players get @s tm.pid",
             f"$data modify storage {NS}:temp ws_tp_key.slot set value $(slot)",
             f"function {NS}:survival/waystones/teleport_load with storage {NS}:temp ws_tp_key",
-            # Apply 900t cooldown
-            "scoreboard players operation @s tm.ws_cd = #now tm.misc",
-            "scoreboard players add @s tm.ws_cd 900",
         ],
     )
 
     write_fn(
         "survival/waystones/teleport_load.mcfunction",
         [
+            f'$execute unless data storage {NS}:waystones players."p$(pid)"."s$(slot)" run playsound minecraft:entity.villager.no player @s ~ ~ ~ 0.8 1.0',
+            f'$execute unless data storage {NS}:waystones players."p$(pid)"."s$(slot)" run scoreboard players set @s tm.hud_alert_cd 3',
+            f'$execute unless data storage {NS}:waystones players."p$(pid)"."s$(slot)" run title @s actionbar [{{"text":"✖ Ô Waystone #$(slot) chưa được kích hoạt!","color":"red"}}]',
+            f'$execute unless data storage {NS}:waystones players."p$(pid)"."s$(slot)" run return 0',
             f'$data modify storage {NS}:temp ws_tp_dst set from storage {NS}:waystones players."p$(pid)"."s$(slot)"',
+            # Legacy save-format compatibility fallback (x/y/z -> bx/by/bz)
+            f"execute unless data storage {NS}:temp ws_tp_dst.bx run data modify storage {NS}:temp ws_tp_dst.bx set from storage {NS}:temp ws_tp_dst.x",
+            f"execute unless data storage {NS}:temp ws_tp_dst.by run data modify storage {NS}:temp ws_tp_dst.by set from storage {NS}:temp ws_tp_dst.y",
+            f"execute unless data storage {NS}:temp ws_tp_dst.bz run data modify storage {NS}:temp ws_tp_dst.bz set from storage {NS}:temp ws_tp_dst.z",
+            f"$data modify storage {NS}:temp ws_tp_dst.pid set value $(pid)",
+            f"$data modify storage {NS}:temp ws_tp_dst.slot set value $(slot)",
             f"function {NS}:survival/waystones/teleport_exec with storage {NS}:temp ws_tp_dst",
         ],
     )
 
+    # 1-tick forceload: verify destination Lodestone still exists + probe 5 safe landing offsets + always cleanup
     write_fn(
         "survival/waystones/teleport_exec.mcfunction",
         [
-            "particle minecraft:portal ~ ~1 ~ 0.4 0.7 0.4 0.1 25",
-            "$execute in $(dim) run tp @s $(x) $(y) $(z)",
-            "execute at @s run playsound minecraft:entity.enderman.teleport master @s ~ ~ ~ 0.9 1.0",
-            "execute at @s run particle minecraft:portal ~ ~1 ~ 0.4 0.7 0.4 0.1 30",
-            'tellraw @s [{"text":"[Waystone] ","color":"aqua","bold":true},{"text":"Dịch chuyển thành công! (Hồi chiêu 45s)","color":"green"}]',
+            "$execute in $(dim) run forceload add $(bx) $(bz)",
+            "scoreboard players set #ws_valid tm.misc 0",
+            "$execute in $(dim) if block $(bx) $(by) $(bz) minecraft:lodestone run scoreboard players set #ws_valid tm.misc 1",
+            # If destination Lodestone was destroyed: invalidate slot, recount, remove forceload, 0 CD consumed
+            f'$execute if score #ws_valid tm.misc matches 0 run data remove storage {NS}:waystones players."p$(pid)"."s$(slot)"',
+            f"execute if score #ws_valid tm.misc matches 0 run function {NS}:survival/waystones/recount_slots",
+            "$execute if score #ws_valid tm.misc matches 0 in $(dim) run forceload remove $(bx) $(bz)",
+            "execute if score #ws_valid tm.misc matches 0 run playsound minecraft:entity.villager.no player @s ~ ~ ~ 0.9 0.8",
+            "execute if score #ws_valid tm.misc matches 0 run scoreboard players set @s tm.hud_alert_cd 4",
+            '$execute if score #ws_valid tm.misc matches 0 run title @s actionbar [{"text":"✖ Waystone #$(slot) đã bị phá hủy và tự động gỡ bỏ!","color":"red"}]',
+            '$execute if score #ws_valid tm.misc matches 0 run tellraw @s [{"text":"[Waystone] ","color":"red","bold":true},{"text":"Waystone #$(slot) tại ","color":"yellow"},{"text":"$(dim) ($(bx), $(by), $(bz))","color":"gray"},{"text":" đã bị phá hủy — đã tự động hủy liên kết (không tốn hồi chiêu).","color":"yellow"}]',
+            "execute if score #ws_valid tm.misc matches 0 run return 0",
+            # Destination Lodestone exists: probe 5 candidate safe landing spots
+            "scoreboard players set #ws_landed tm.misc 0",
+            '$execute in $(dim) positioned $(bx) $(by) $(bz) run summon minecraft:marker ~ ~ ~ {Tags:["tm.ws_probe"]}',
+            f"$execute in $(dim) positioned $(bx) $(by) $(bz) at @n[type=minecraft:marker,tag=tm.ws_probe,distance=..1] run function {NS}:survival/waystones/try_land",
+            # ALWAYS clean up probe marker and remove forceload
+            "$execute in $(dim) positioned $(bx) $(by) $(bz) run kill @e[type=minecraft:marker,tag=tm.ws_probe,distance=..2]",
+            "$execute in $(dim) run forceload remove $(bx) $(bz)",
+            # If all 5 landing offsets were blocked/unsafe -> abort cleanly, 0 CD consumed
+            "execute if score #ws_landed tm.misc matches 0 run playsound minecraft:entity.villager.no player @s ~ ~ ~ 0.9 0.8",
+            "execute if score #ws_landed tm.misc matches 0 run scoreboard players set @s tm.hud_alert_cd 4",
+            '$execute if score #ws_landed tm.misc matches 0 run title @s actionbar [{"text":"✖ Điểm đến Waystone #$(slot) bị chặn hoặc không an toàn!","color":"red"}]',
+            '$execute if score #ws_landed tm.misc matches 0 run tellraw @s [{"text":"[Waystone] ","color":"red","bold":true},{"text":"Không tìm thấy vị trí đáp an toàn quanh Waystone #$(slot) (bị lấp kín hoặc có dung nham/vực thẳm). Đã hủy dịch chuyển (không tốn hồi chiêu).","color":"yellow"}]',
         ],
     )
 
-    # Native MC 26.3 Waystone Dialog
+    write_fn(
+        "survival/waystones/try_land.mcfunction",
+        [
+            f"execute positioned ~1 ~ ~ run function {NS}:survival/waystones/test_offset",
+            f"execute positioned ~-1 ~ ~ run function {NS}:survival/waystones/test_offset",
+            f"execute positioned ~ ~ ~1 run function {NS}:survival/waystones/test_offset",
+            f"execute positioned ~ ~ ~-1 run function {NS}:survival/waystones/test_offset",
+            f"execute positioned ~ ~1 ~ run function {NS}:survival/waystones/test_offset",
+        ],
+    )
+
+    write_fn(
+        "survival/waystones/test_offset.mcfunction",
+        [
+            "execute if score #ws_landed tm.misc matches 1 run return 0",
+            f"execute if block ~ ~ ~ #{NS}:waystone_passable if block ~ ~1 ~ #{NS}:waystone_passable unless block ~ ~-1 ~ #{NS}:waystone_hazard run function {NS}:survival/waystones/commit_tp",
+        ],
+    )
+
+    write_fn(
+        "survival/waystones/commit_tp.mcfunction",
+        [
+            "execute at @s run particle minecraft:portal ~ ~1 ~ 0.4 0.7 0.4 0.1 25",
+            "tp @s ~0.5 ~ ~0.5",
+            "execute at @s run playsound minecraft:entity.enderman.teleport master @s ~ ~ ~ 0.9 1.0",
+            "execute at @s run particle minecraft:portal ~ ~1 ~ 0.4 0.7 0.4 0.1 30",
+            "scoreboard players set @s tm.ws_cd 45",
+            "scoreboard players set #ws_landed tm.misc 1",
+            "scoreboard players set @s tm.hud_alert_cd 3",
+            'title @s actionbar [{"text":"✦ Dịch chuyển Waystone thành công! ","color":"aqua","bold":true},{"text":"(Hồi chiêu 45s)","color":"gray"}]',
+        ],
+    )
+
+    # Interactive Native MC 26.3 Waystone Dialog (opened ONLY by physical Lodestone interaction; NO chat list button!)
     actions = [
         {
-            "label": {"text": "📍 Lưu Waystone Mới (Cạnh Lodestone)", "color": "green"},
-            "action": {"type": "minecraft:run_command", "command": "trigger tm_waystone set 100"},
-        },
-        {
-            "label": {"text": "📋 Xem Danh Sách Tọa Độ Đã Lưu", "color": "aqua"},
-            "action": {"type": "minecraft:run_command", "command": "trigger tm_waystone set 200"},
-        },
-    ]
-    for slot in range(1, 17):
-        actions.append(
-            {
-                "label": {"text": f"🌀 Dịch chuyển Điểm #{slot}", "color": "gold"},
-                "action": {"type": "minecraft:run_command", "command": f"trigger tm_waystone set {slot}"},
-            }
-        )
-    actions.append(
-        {
-            "label": {"text": "🗑 Xóa Điểm Waystone Cuối Cùng", "color": "red"},
-            "action": {"type": "minecraft:run_command", "command": "trigger tm_waystone set 300"},
+            "label": {"text": f"🌀 Dịch chuyển Điểm #{slot}", "color": "gold"},
+            "action": {"type": "minecraft:run_command", "command": f"trigger tm_waystone set {slot}"},
         }
-    )
+        for slot in range(1, 17)
+    ]
     actions.append(
         {
-            "label": {"text": "⬅ Quay Lại Sổ Tay Chính", "color": "gray"},
-            "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 1"},
+            "label": {"text": "🗑 Xóa Điểm Waystone Cuối", "color": "red"},
+            "action": {"type": "minecraft:run_command", "command": "trigger tm_waystone set 300"},
         }
     )
     write_json(
         DP / "dialog" / "waystones.json",
         {
             "type": "minecraft:multi_action",
-            "title": {"text": "🌀 Hệ Thống Waystones (16 Điểm · Datapack 26.3)", "color": "aqua", "bold": True},
+            "title": {"text": "🌀 Trụ Dịch Chuyển Waystone (16 Điểm)", "color": "aqua", "bold": True},
             "body": [
                 {
                     "type": "minecraft:plain_message",
                     "contents": {
-                        "text": "Đứng cạnh Lodestone bấm [Lưu Waystone Mới] hoặc dùng La Bàn chuột phải lên Lodestone để lưu (tối đa 16 điểm, hồi chiêu dịch chuyển 45s).",
+                        "text": "Chuột phải trực tiếp lên khối Lodestone để tự động kích hoạt điểm này (tối đa 16 điểm). Chọn điểm đến bên dưới khi đứng cạnh một Waystone — hồi chiêu 45s, tự kiểm tra an toàn & tự hủy nếu khối đích bị phá.",
                         "color": "gray",
                     },
                 }

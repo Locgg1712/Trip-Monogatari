@@ -1,3 +1,4 @@
+execute unless score #curios_dp tm.cfg matches 1 run return run advancement revoke @s only trip_monogatari:event/ironclad_discharge
 execute unless entity @s[tag=tm.curio.ironclad_gauntlets] run return run advancement revoke @s only trip_monogatari:event/ironclad_discharge
 execute unless score @s tm.ic_stacks matches 3.. run return run advancement revoke @s only trip_monogatari:event/ironclad_discharge
 execute store result score #now tm.misc run time query gametime

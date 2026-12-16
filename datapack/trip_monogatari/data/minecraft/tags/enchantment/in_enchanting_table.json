@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "trip_monogatari:vampiric_edge",
+    "trip_monogatari:executioner",
+    "trip_monogatari:frostbite",
+    "trip_monogatari:venom_strike",
+    "trip_monogatari:momentum",
+    "trip_monogatari:rebound",
+    "trip_monogatari:eternal_frost",
+    "trip_monogatari:accuracy_shot",
+    "trip_monogatari:vitality",
+    "trip_monogatari:venom_protection",
+    "trip_monogatari:step_assist",
+    "trip_monogatari:agility",
+    "trip_monogatari:builder_arm",
+    "trip_monogatari:steadfast",
+    "trip_monogatari:auto_smelt",
+    "trip_monogatari:magnet",
+    "trip_monogatari:experience_boost",
+    "trip_monogatari:haste_miner",
+    "trip_monogatari:replenish"
+  ]
+}

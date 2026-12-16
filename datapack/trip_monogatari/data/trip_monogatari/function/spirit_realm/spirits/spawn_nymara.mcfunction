@@ -1,0 +1,3 @@
+summon minecraft:item_display ~ ~1.35 ~ {Tags:["tm.spirit_vis","tm.spirit_model.nymara","smithed.entity"],item:{id:"minecraft:flint",count:1,components:{"minecraft:item_model":"trip_monogatari:spirit/nymara"}},item_display:"fixed",billboard:"fixed",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.65f,1.65f,1.65f]}}
+summon minecraft:interaction ~ ~ ~ {Tags:["tm.spirit_interact","tm.spirit_npc","tm.spirit_npc.nymara","smithed.entity"],width:1.8f,height:2.4f,response:true}
+summon minecraft:text_display ~ ~2.8 ~ {Tags:["tm.spirit_vis","smithed.entity"],billboard:"center",background:1073741824,text:{text:"✦ Nymara — Linh Thể Thủy",color:"#70DCEB",bold:true}}

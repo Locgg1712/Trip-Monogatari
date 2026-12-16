@@ -1,0 +1,978 @@
+{
+  "schema_version": "1.0",
+  "namespace": "trip_monogatari",
+  "design_notes": "5 Independent Classes decoupled from 8 Races & 4 Bending Elements. Add Tier 4-5 branches or 100+ nodes by appending to this JSON and re-running tools/build_wave_d2_classes.py.",
+  "skill_point_cap": 15,
+  "starter_skill_points": 1,
+  "attribute_caps": {
+    "attack_damage_mult": {
+      "attribute": "minecraft:attack_damage",
+      "operation": "add_multiplied_base",
+      "modifier_id": "trip_monogatari:class_atk_dmg",
+      "max": 0.15,
+      "min": 0.0
+    },
+    "attack_speed_mult": {
+      "attribute": "minecraft:attack_speed",
+      "operation": "add_multiplied_base",
+      "modifier_id": "trip_monogatari:class_atk_spd",
+      "max": 0.15,
+      "min": 0.0
+    },
+    "max_health_add": {
+      "attribute": "minecraft:max_health",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_max_hp",
+      "max": 6.0,
+      "min": 0.0
+    },
+    "armor_add": {
+      "attribute": "minecraft:armor",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_armor",
+      "max": 4.0,
+      "min": 0.0
+    },
+    "armor_toughness_add": {
+      "attribute": "minecraft:armor_toughness",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_toughness",
+      "max": 3.0,
+      "min": 0.0
+    },
+    "knockback_resistance_add": {
+      "attribute": "minecraft:knockback_resistance",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_kb_res",
+      "max": 0.25,
+      "min": 0.0
+    },
+    "movement_speed_mult": {
+      "attribute": "minecraft:movement_speed",
+      "operation": "add_multiplied_base",
+      "modifier_id": "trip_monogatari:class_move_spd",
+      "max": 0.12,
+      "min": 0.0
+    },
+    "luck_add": {
+      "attribute": "minecraft:luck",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_luck",
+      "max": 3.0,
+      "min": 0.0
+    },
+    "entity_interaction_range_add": {
+      "attribute": "minecraft:entity_interaction_range",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_reach",
+      "max": 0.50,
+      "min": 0.0
+    },
+    "safe_fall_distance_add": {
+      "attribute": "minecraft:safe_fall_distance",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_safe_fall",
+      "max": 3.0,
+      "min": 0.0
+    },
+    "fall_damage_mult_reduce": {
+      "attribute": "minecraft:fall_damage_multiplier",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_fall_red",
+      "max": 0.0,
+      "min": -0.20
+    },
+    "step_height_add": {
+      "attribute": "minecraft:step_height",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_step",
+      "max": 0.50,
+      "min": 0.0
+    },
+    "sneaking_speed_add": {
+      "attribute": "minecraft:sneaking_speed",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_sneak",
+      "max": 0.25,
+      "min": 0.0
+    },
+    "sweeping_damage_ratio_add": {
+      "attribute": "minecraft:sweeping_damage_ratio",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_sweep",
+      "max": 0.25,
+      "min": 0.0
+    },
+    "explosion_kb_res_add": {
+      "attribute": "minecraft:explosion_knockback_resistance",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_exp_kb",
+      "max": 0.25,
+      "min": 0.0
+    },
+    "movement_efficiency_add": {
+      "attribute": "minecraft:movement_efficiency",
+      "operation": "add_value",
+      "modifier_id": "trip_monogatari:class_move_eff",
+      "max": 0.20,
+      "min": 0.0
+    }
+  },
+  "milestone_sp_sources": [
+    {"key": "b_mimic", "advancement": "trip_monogatari:boss_hunter/b_mimic", "label_vi": "Hạ Boss Mimic"},
+    {"key": "b_royal_guard", "advancement": "trip_monogatari:boss_hunter/b_royal_guard", "label_vi": "Hạ Boss Royal Guard"},
+    {"key": "b_grimgar", "advancement": "trip_monogatari:boss_hunter/b_grimgar", "label_vi": "Hạ Boss Grimgar"},
+    {"key": "b_the_immortal", "advancement": "trip_monogatari:boss_hunter/b_the_immortal", "label_vi": "Hạ Boss The Immortal"},
+    {"key": "b_mega_knight", "advancement": "trip_monogatari:boss_hunter/b_mega_knight", "label_vi": "Hạ Boss Mega Knight"},
+    {"key": "b_redstone_golem", "advancement": "trip_monogatari:boss_hunter/b_redstone_golem", "label_vi": "Hạ Boss Redstone Golem"},
+    {"key": "b_witch_sister", "advancement": "trip_monogatari:boss_hunter/b_witch_sister", "label_vi": "Hạ Tam Tỷ Phù Thủy"},
+    {"key": "b_fair_challenger", "advancement": "trip_monogatari:boss_hunter/b_fair_challenger", "label_vi": "Hạ Fair Challenger"},
+    {"key": "b_farseer", "advancement": "trip_monogatari:boss_hunter/b_farseer", "label_vi": "Hạ Boss Farseer"},
+    {"key": "b_morbex", "advancement": "trip_monogatari:boss_hunter/b_morbex", "label_vi": "Hạ Boss Morbex"},
+    {"key": "b_blighted_marrow", "advancement": "trip_monogatari:boss_hunter/b_blighted_marrow", "label_vi": "Hạ Blighted Marrow"},
+    {"key": "b_magnetron", "advancement": "trip_monogatari:boss_hunter/b_magnetron", "label_vi": "Hạ Boss Magnetron"},
+    {"key": "b_blazing_devil", "advancement": "trip_monogatari:boss_hunter/b_blazing_devil", "label_vi": "Hạ Blazing Devil"},
+    {"key": "b_warped_mosco", "advancement": "trip_monogatari:boss_hunter/b_warped_mosco", "label_vi": "Hạ Warped Mosco"},
+    {"key": "b_shogun", "advancement": "trip_monogatari:boss_hunter/b_shogun", "label_vi": "Hạ Shogun"},
+    {"key": "b_hullbreaker", "advancement": "trip_monogatari:boss_hunter/b_hullbreaker", "label_vi": "Hạ Hullbreaker"},
+    {"key": "b_forsaken", "advancement": "trip_monogatari:boss_hunter/b_forsaken", "label_vi": "Hạ The Forsaken"},
+    {"key": "b_void_worm", "advancement": "trip_monogatari:boss_hunter/b_void_worm", "label_vi": "Hạ Void Worm"},
+    {"key": "b_tremorzilla", "advancement": "trip_monogatari:boss_hunter/b_tremorzilla", "label_vi": "Hạ Tremorzilla"},
+    {"key": "b_luxtructosaurus", "advancement": "trip_monogatari:boss_hunter/b_luxtructosaurus", "label_vi": "Hạ Luxtructosaurus"},
+    {"key": "b_wither_vanilla", "advancement": "trip_monogatari:boss_hunter/b_wither_vanilla", "label_vi": "Hạ Wither Vanilla"}
+  ],
+  "classes": [
+    {
+      "id": "warrior",
+      "num_id": 1,
+      "title_vi": "Kiếm Sĩ",
+      "icon": "⚔",
+      "color": "#EF4444",
+      "summary_vi": "Bậc thầy cận chiến: tăng nhịp chém, sức bền Bất Khuất và phá giáp dứt điểm.",
+      "branches": [
+        {
+          "id": "sword_arts",
+          "title_vi": "Kiếm Đạo",
+          "role_vi": "Nhịp Cận Chiến",
+          "color": "#F87171",
+          "nodes": [
+            {
+              "id": "war_sa_1",
+              "code": 101,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_speed_mult", "value": 0.04}
+              ],
+              "cap": "attack_speed <= +15%",
+              "title_vi": "Nhịp Kiếm Khởi Đầu",
+              "desc_vi": "+4% Tốc độ đánh cơ bản."
+            },
+            {
+              "id": "war_sa_2",
+              "code": 102,
+              "tier": 2,
+              "prereq": "war_sa_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_speed_mult", "value": 0.05},
+                {"stat": "sweeping_damage_ratio_add", "value": 0.12}
+              ],
+              "cap": "sweep <= +25%",
+              "title_vi": "Quét Kiếm Lưu Chuyển",
+              "desc_vi": "+5% Tốc độ đánh & +12% Sát thương quét kiếm."
+            },
+            {
+              "id": "war_sa_3",
+              "code": 103,
+              "tier": 3,
+              "prereq": "war_sa_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_damage_mult", "value": 0.05},
+                {"stat": "entity_interaction_range_add", "value": 0.35}
+              ],
+              "cap": "attack_damage <= +15%, reach <= +0.5b",
+              "title_vi": "Kiếm Tâm Tối Thượng",
+              "desc_vi": "+5% Sát thương cận chiến & +0.35 tầm với đánh."
+            }
+          ]
+        },
+        {
+          "id": "unyielding",
+          "title_vi": "Bất Khuất",
+          "role_vi": "Hồi Phục / Lì Đòn",
+          "color": "#FB923C",
+          "nodes": [
+            {
+              "id": "war_un_1",
+              "code": 104,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "max_health_add", "value": 2.0}
+              ],
+              "cap": "max_health <= +6.0 HP",
+              "title_vi": "Thể Phách Chiến Binh",
+              "desc_vi": "+2 Máu tối đa (+1 Tim)."
+            },
+            {
+              "id": "war_un_2",
+              "code": 105,
+              "tier": 2,
+              "prereq": "war_un_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "armor_add", "value": 1.5},
+                {"stat": "knockback_resistance_add", "value": 0.10}
+              ],
+              "cap": "armor <= +4.0, kb_res <= +25%",
+              "title_vi": "Ý Chí Thép",
+              "desc_vi": "+1.5 Giáp & +10% Kháng đẩy lùi."
+            },
+            {
+              "id": "war_un_3",
+              "code": 106,
+              "tier": 3,
+              "prereq": "war_un_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "max_health_add", "value": 2.0},
+                {"perk": "warrior_grit"}
+              ],
+              "cap": "Regen I 3s khi bị đánh lúc HP thấp (12s CD)",
+              "title_vi": "Bất Khuất Phản Sinh",
+              "desc_vi": "+2 Máu tối đa; khi máu thấp nhận Hồi Máu I (3s, 12s CD)."
+            }
+          ]
+        },
+        {
+          "id": "armor_breaker",
+          "title_vi": "Phá Giáp",
+          "role_vi": "Bùng Nổ / Kết Liễu",
+          "color": "#DC2626",
+          "nodes": [
+            {
+              "id": "war_ab_1",
+              "code": 107,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_damage_mult", "value": 0.04}
+              ],
+              "cap": "attack_damage <= +15%",
+              "title_vi": "Lưỡi Kiếm Sắc Bén",
+              "desc_vi": "+4% Sát thương tấn công."
+            },
+            {
+              "id": "war_ab_2",
+              "code": 108,
+              "tier": 2,
+              "prereq": "war_ab_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "movement_speed_mult", "value": 0.05},
+                {"stat": "knockback_resistance_add", "value": 0.10}
+              ],
+              "cap": "move_speed <= +12%",
+              "title_vi": "Xung Kích Phá Thế",
+              "desc_vi": "+5% Tốc chạy & +10% Kháng đẩy lùi."
+            },
+            {
+              "id": "war_ab_3",
+              "code": 109,
+              "tier": 3,
+              "prereq": "war_ab_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_damage_mult", "value": 0.06},
+                {"stat": "sweeping_damage_ratio_add", "value": 0.12}
+              ],
+              "cap": "attack_damage <= +15%",
+              "title_vi": "Nhát Chém Kết Liễu",
+              "desc_vi": "+6% Sát thương tấn công & +12% Sát thương quét."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mage",
+      "num_id": 2,
+      "title_vi": "Pháp Sư",
+      "icon": "✦",
+      "color": "#A855F7",
+      "summary_vi": "Tinh thông Cộng Hưởng giảm hồi chiêu, Kết Giới Hộ Mệnh và tia phép Tinh Tú (0 Mana bloat).",
+      "branches": [
+        {
+          "id": "resonance",
+          "title_vi": "Cộng Hưởng",
+          "role_vi": "Tập Trung / Hồi Chiêu",
+          "color": "#C084FC",
+          "nodes": [
+            {
+              "id": "mag_re_1",
+              "code": 110,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "entity_interaction_range_add", "value": 0.30}
+              ],
+              "cap": "reach <= +0.5b",
+              "title_vi": "Mạch Năng Lượng",
+              "desc_vi": "+0.30 Tầm tương tác pháp khí."
+            },
+            {
+              "id": "mag_re_2",
+              "code": 111,
+              "tier": 2,
+              "prereq": "mag_re_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "movement_speed_mult", "value": 0.05},
+                {"stat": "luck_add", "value": 1.0}
+              ],
+              "cap": "move_speed <= +12%, luck <= +3.0",
+              "title_vi": "Dòng Chảy Tập Trung",
+              "desc_vi": "+5% Tốc chạy & +1.0 May mắn."
+            },
+            {
+              "id": "mag_re_3",
+              "code": 112,
+              "tier": 3,
+              "prereq": "mag_re_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_speed_mult", "value": 0.06},
+                {"perk": "mage_resonance_cd"}
+              ],
+              "cap": "Tăng tốc hồi chiêu Nguyên Tố (+1s mỗi 4s)",
+              "title_vi": "Cộng Hưởng Tinh Thuần",
+              "desc_vi": "+6% Tốc đánh & tăng tốc hồi chiêu Kỹ Năng Nguyên Tố."
+            }
+          ]
+        },
+        {
+          "id": "warding",
+          "title_vi": "Hộ Mệnh",
+          "role_vi": "Kết Giới / Tiện Ích",
+          "color": "#818CF8",
+          "nodes": [
+            {
+              "id": "mag_wa_1",
+              "code": 113,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "armor_add", "value": 1.5}
+              ],
+              "cap": "armor <= +4.0",
+              "title_vi": "Áo Choàng Ma Pháp",
+              "desc_vi": "+1.5 Giáp hộ thân."
+            },
+            {
+              "id": "mag_wa_2",
+              "code": 114,
+              "tier": 2,
+              "prereq": "mag_wa_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "armor_toughness_add", "value": 1.5},
+                {"stat": "explosion_kb_res_add", "value": 0.15}
+              ],
+              "cap": "toughness <= +3.0, exp_kb <= +25%",
+              "title_vi": "Kháng Chấn Khí Quyển",
+              "desc_vi": "+1.5 Độ cứng giáp & +15% Kháng đẩy lùi vụ nổ."
+            },
+            {
+              "id": "mag_wa_3",
+              "code": 115,
+              "tier": 3,
+              "prereq": "mag_wa_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "max_health_add", "value": 2.0},
+                {"perk": "mage_barrier"}
+              ],
+              "cap": "Absorption I (6s) mỗi 20s",
+              "title_vi": "Kết Giới Hộ Mệnh",
+              "desc_vi": "+2 Máu tối đa; mỗi 20s tạo lớp Khiên Hấp Thụ I (6s)."
+            }
+          ]
+        },
+        {
+          "id": "astral",
+          "title_vi": "Tinh Tú",
+          "role_vi": "Phép / AoE",
+          "color": "#E879F9",
+          "nodes": [
+            {
+              "id": "mag_as_1",
+              "code": 116,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_damage_mult", "value": 0.04}
+              ],
+              "cap": "attack_damage <= +15%",
+              "title_vi": "Tia Sáng Tinh Tú",
+              "desc_vi": "+4% Sát thương tấn công."
+            },
+            {
+              "id": "mag_as_2",
+              "code": 117,
+              "tier": 2,
+              "prereq": "mag_as_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "entity_interaction_range_add", "value": 0.20},
+                {"stat": "luck_add", "value": 1.0}
+              ],
+              "cap": "reach <= +0.5b, luck <= +3.0",
+              "title_vi": "Vùng Cộng Hưởng Rộng",
+              "desc_vi": "+0.20 Tầm tương tác & +1.0 May mắn."
+            },
+            {
+              "id": "mag_as_3",
+              "code": 118,
+              "tier": 3,
+              "prereq": "mag_as_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_damage_mult", "value": 0.06},
+                {"perk": "mage_starburst"}
+              ],
+              "cap": "2 sát thương phép AoE 3b khi đánh trúng (4s CD)",
+              "title_vi": "Tinh Cầu Phá Hủy",
+              "desc_vi": "+6% Sát thương; đòn đánh nổ tia sao 2 sát thương phép (4s CD)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ranger",
+      "num_id": 3,
+      "title_vi": "Cung Thủ",
+      "icon": "🏹",
+      "color": "#22C55E",
+      "summary_vi": "Chuẩn xác Bách Phát, cơ động Du Kích thả diều và trực giác Thợ Săn kho báu.",
+      "branches": [
+        {
+          "id": "deadeye",
+          "title_vi": "Bách Phát",
+          "role_vi": "Chuẩn Xác",
+          "color": "#4ADE80",
+          "nodes": [
+            {
+              "id": "rng_de_1",
+              "code": 119,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_damage_mult", "value": 0.04}
+              ],
+              "cap": "attack_damage <= +15%",
+              "title_vi": "Tầm Nhìn Ưng Nhãn",
+              "desc_vi": "+4% Sát thương tấn công."
+            },
+            {
+              "id": "rng_de_2",
+              "code": 120,
+              "tier": 2,
+              "prereq": "rng_de_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_speed_mult", "value": 0.05},
+                {"stat": "entity_interaction_range_add", "value": 0.25}
+              ],
+              "cap": "attack_speed <= +15%, reach <= +0.5b",
+              "title_vi": "Dây Cung Căng Nhanh",
+              "desc_vi": "+5% Tốc đánh & +0.25 Tầm tương tác."
+            },
+            {
+              "id": "rng_de_3",
+              "code": 121,
+              "tier": 3,
+              "prereq": "rng_de_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_damage_mult", "value": 0.06},
+                {"stat": "luck_add", "value": 1.0}
+              ],
+              "cap": "attack_damage <= +15%, luck <= +3.0",
+              "title_vi": "Mũi Tên Xuyên Tâm",
+              "desc_vi": "+6% Sát thương & +1.0 May mắn."
+            }
+          ]
+        },
+        {
+          "id": "skirmisher",
+          "title_vi": "Du Kích",
+          "role_vi": "Cơ Động / Thả Diều",
+          "color": "#34D399",
+          "nodes": [
+            {
+              "id": "rng_sk_1",
+              "code": 122,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "movement_speed_mult", "value": 0.04}
+              ],
+              "cap": "move_speed <= +12%",
+              "title_vi": "Bước Chân Rừng Xanh",
+              "desc_vi": "+4% Tốc độ di chuyển."
+            },
+            {
+              "id": "rng_sk_2",
+              "code": 123,
+              "tier": 2,
+              "prereq": "rng_sk_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "step_height_add", "value": 0.50},
+                {"stat": "safe_fall_distance_add", "value": 2.0}
+              ],
+              "cap": "step <= +0.5b, safe_fall <= +3.0b",
+              "title_vi": "Nhảy Vượt Địa Hình",
+              "desc_vi": "+0.5 Độ cao bước & +2.0 block rơi an toàn."
+            },
+            {
+              "id": "rng_sk_3",
+              "code": 124,
+              "tier": 3,
+              "prereq": "rng_sk_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "movement_speed_mult", "value": 0.06},
+                {"stat": "movement_efficiency_add", "value": 0.15}
+              ],
+              "cap": "move_speed <= +12%, move_eff <= +20%",
+              "title_vi": "Thân Pháp Du Kích",
+              "desc_vi": "+6% Tốc chạy & +15% Hiệu suất di chuyển địa hình."
+            }
+          ]
+        },
+        {
+          "id": "tracker",
+          "title_vi": "Thợ Săn",
+          "role_vi": "Truy Dấu / Kho Báu",
+          "color": "#86EFAC",
+          "nodes": [
+            {
+              "id": "rng_tr_1",
+              "code": 125,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "luck_add", "value": 1.0}
+              ],
+              "cap": "luck <= +3.0",
+              "title_vi": "Khứu Giác Kho Báu",
+              "desc_vi": "+1.0 May mắn (tăng chất lượng rương & câu cá)."
+            },
+            {
+              "id": "rng_tr_2",
+              "code": 126,
+              "tier": 2,
+              "prereq": "rng_tr_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "max_health_add", "value": 2.0},
+                {"stat": "sneaking_speed_add", "value": 0.15}
+              ],
+              "cap": "max_health <= +6.0, sneak <= +25%",
+              "title_vi": "Bản Năng Sinh Tồn",
+              "desc_vi": "+2 Máu tối đa & +15% Tốc độ di chuyển khi ngồi."
+            },
+            {
+              "id": "rng_tr_3",
+              "code": 127,
+              "tier": 3,
+              "prereq": "rng_tr_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "luck_add", "value": 2.0},
+                {"stat": "attack_damage_mult", "value": 0.04}
+              ],
+              "cap": "luck <= +3.0, attack_damage <= +15%",
+              "title_vi": "Chúa Tể Săn Bắn",
+              "desc_vi": "+2.0 May mắn & +4% Sát thương tấn công."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paladin",
+      "num_id": 4,
+      "title_vi": "Hộ Vệ",
+      "icon": "🛡",
+      "color": "#F59E0B",
+      "summary_vi": "Bức tường Thánh Thuẫn, hào quang Hộ Vệ giải hiệu ứng cho tổ đội và phản chấn Trừng Phạt.",
+      "branches": [
+        {
+          "id": "aegis",
+          "title_vi": "Thánh Thuẫn",
+          "role_vi": "Giáp / Phòng Thủ",
+          "color": "#FBBF24",
+          "nodes": [
+            {
+              "id": "pal_ae_1",
+              "code": 128,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "armor_add", "value": 1.5}
+              ],
+              "cap": "armor <= +4.0",
+              "title_vi": "Giáp Thánh Khởi Nguyên",
+              "desc_vi": "+1.5 Giáp phòng thủ."
+            },
+            {
+              "id": "pal_ae_2",
+              "code": 129,
+              "tier": 2,
+              "prereq": "pal_ae_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "armor_toughness_add", "value": 1.5},
+                {"stat": "knockback_resistance_add", "value": 0.15}
+              ],
+              "cap": "toughness <= +3.0, kb_res <= +25%",
+              "title_vi": "Bức Tường Không Lùi",
+              "desc_vi": "+1.5 Độ cứng giáp & +15% Kháng đẩy lùi."
+            },
+            {
+              "id": "pal_ae_3",
+              "code": 130,
+              "tier": 3,
+              "prereq": "pal_ae_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "armor_add", "value": 2.5},
+                {"stat": "max_health_add", "value": 2.0}
+              ],
+              "cap": "armor <= +4.0, max_health <= +6.0",
+              "title_vi": "Thánh Thuẫn Bất Hoại",
+              "desc_vi": "+2.5 Giáp & +2 Máu tối đa."
+            }
+          ]
+        },
+        {
+          "id": "vanguard",
+          "title_vi": "Hộ Vệ",
+          "role_vi": "Hào Quang / Thanh Tẩy",
+          "color": "#FDE047",
+          "nodes": [
+            {
+              "id": "pal_vg_1",
+              "code": 131,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "max_health_add", "value": 2.0}
+              ],
+              "cap": "max_health <= +6.0",
+              "title_vi": "Trái Tim Hộ Vệ",
+              "desc_vi": "+2 Máu tối đa (+1 Tim)."
+            },
+            {
+              "id": "pal_vg_2",
+              "code": 132,
+              "tier": 2,
+              "prereq": "pal_vg_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"perk": "paladin_team_aura"}
+              ],
+              "cap": "Regen I (3s) cho đồng đội 8b mỗi 6s",
+              "title_vi": "Hào Quang Cổ Vũ",
+              "desc_vi": "Mỗi 6s ban Hồi Máu I (3s) cho đồng đội trong bán kính 8 block."
+            },
+            {
+              "id": "pal_vg_3",
+              "code": 133,
+              "tier": 3,
+              "prereq": "pal_vg_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "armor_toughness_add", "value": 1.5},
+                {"perk": "paladin_cleanse"}
+              ],
+              "cap": "Thanh tẩy Độc/Suy Yếu/Chậm 8b mỗi 8s",
+              "title_vi": "Thánh Quang Thanh Tẩy",
+              "desc_vi": "+1.5 Độ cứng giáp; mỗi 8s xóa Độc/Suy Yếu/Chậm quanh 8 block."
+            }
+          ]
+        },
+        {
+          "id": "retribution",
+          "title_vi": "Trừng Phạt",
+          "role_vi": "Phản Đòn / Chống Chịu",
+          "color": "#D97706",
+          "nodes": [
+            {
+              "id": "pal_rt_1",
+              "code": 134,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_damage_mult", "value": 0.04}
+              ],
+              "cap": "attack_damage <= +15%",
+              "title_vi": "Chùy Thánh Trừng Phạt",
+              "desc_vi": "+4% Sát thương tấn công."
+            },
+            {
+              "id": "pal_rt_2",
+              "code": 135,
+              "tier": 2,
+              "prereq": "pal_rt_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "knockback_resistance_add", "value": 0.10},
+                {"stat": "explosion_kb_res_add", "value": 0.20}
+              ],
+              "cap": "kb_res <= +25%, exp_kb <= +25%",
+              "title_vi": "Thân Xác Chống Nổ",
+              "desc_vi": "+10% Kháng đẩy lùi & +20% Kháng hất tung vụ nổ."
+            },
+            {
+              "id": "pal_rt_3",
+              "code": 136,
+              "tier": 3,
+              "prereq": "pal_rt_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "max_health_add", "value": 2.0},
+                {"perk": "paladin_counter"}
+              ],
+              "cap": "Phản chấn 2 sát thương phép 4b khi bị đánh (5s CD)",
+              "title_vi": "Phán Quyết Phản Chấn",
+              "desc_vi": "+2 Máu tối đa; bị đánh phát xung 2 sát thương phép 4b (5s CD)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assassin",
+      "num_id": 5,
+      "title_vi": "Thích Khách",
+      "icon": "🗡",
+      "color": "#06B6D4",
+      "summary_vi": "Tốc độ Ẩn Ảnh, nhát chém khai cuộc Chí Mạng và thân pháp Độc Ảnh né tránh linh hoạt.",
+      "branches": [
+        {
+          "id": "shadowstep",
+          "title_vi": "Ẩn Ảnh",
+          "role_vi": "Tốc Độ / Ẩn Thân",
+          "color": "#22D3EE",
+          "nodes": [
+            {
+              "id": "asn_ss_1",
+              "code": 137,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "movement_speed_mult", "value": 0.04},
+                {"stat": "sneaking_speed_add", "value": 0.15}
+              ],
+              "cap": "move_speed <= +12%, sneak <= +25%",
+              "title_vi": "Bộ Pháp Ẩn Thân",
+              "desc_vi": "+4% Tốc chạy & +15% Tốc độ di chuyển khi ngồi."
+            },
+            {
+              "id": "asn_ss_2",
+              "code": 138,
+              "tier": 2,
+              "prereq": "asn_ss_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "safe_fall_distance_add", "value": 2.5},
+                {"stat": "fall_damage_mult_reduce", "value": -0.15}
+              ],
+              "cap": "safe_fall <= +3.0b, fall_dmg >= -20%",
+              "title_vi": "Rơi Như Bóng Đêm",
+              "desc_vi": "+2.5 block rơi an toàn & -15% Sát thương rơi."
+            },
+            {
+              "id": "asn_ss_3",
+              "code": 139,
+              "tier": 3,
+              "prereq": "asn_ss_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "movement_speed_mult", "value": 0.06},
+                {"stat": "sneaking_speed_add", "value": 0.10}
+              ],
+              "cap": "move_speed <= +12%, sneak <= +25%",
+              "title_vi": "Hòa Vào Bóng Tối",
+              "desc_vi": "+6% Tốc chạy & +10% Tốc độ di chuyển khi ngồi."
+            }
+          ]
+        },
+        {
+          "id": "lethality",
+          "title_vi": "Chí Mạng",
+          "role_vi": "Đòn Khai Cuộc",
+          "color": "#38BDF8",
+          "nodes": [
+            {
+              "id": "asn_le_1",
+              "code": 140,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_speed_mult", "value": 0.05}
+              ],
+              "cap": "attack_speed <= +15%",
+              "title_vi": "Đòn Rạch Chớp Nhoáng",
+              "desc_vi": "+5% Tốc độ đánh."
+            },
+            {
+              "id": "asn_le_2",
+              "code": 141,
+              "tier": 2,
+              "prereq": "asn_le_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_damage_mult", "value": 0.05},
+                {"stat": "attack_speed_mult", "value": 0.05}
+              ],
+              "cap": "attack_damage <= +15%, attack_speed <= +15%",
+              "title_vi": "Mũi Dao Chí Tử",
+              "desc_vi": "+5% Sát thương & +5% Tốc độ đánh."
+            },
+            {
+              "id": "asn_le_3",
+              "code": 142,
+              "tier": 3,
+              "prereq": "asn_le_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "attack_damage_mult", "value": 0.06},
+                {"perk": "assassin_opening"}
+              ],
+              "cap": "Speed I (2s) + 2 sát thương phụ khi ra đòn (4s CD)",
+              "title_vi": "Ám Sát Khai Cuộc",
+              "desc_vi": "+6% Sát thương; ra đòn nhận Tốc Độ I (2s) & +2 sát thương phụ (4s CD)."
+            }
+          ]
+        },
+        {
+          "id": "venom_step",
+          "title_vi": "Độc Ảnh",
+          "role_vi": "Linh Hoạt / Né Tránh",
+          "color": "#14B8A6",
+          "nodes": [
+            {
+              "id": "asn_vs_1",
+              "code": 143,
+              "tier": 1,
+              "prereq": null,
+              "cost": 1,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "armor_add", "value": 1.0},
+                {"stat": "entity_interaction_range_add", "value": 0.25}
+              ],
+              "cap": "armor <= +4.0, reach <= +0.5b",
+              "title_vi": "Phản Xạ Nhạy Bén",
+              "desc_vi": "+1.0 Giáp & +0.25 Tầm với đánh."
+            },
+            {
+              "id": "asn_vs_2",
+              "code": 144,
+              "tier": 2,
+              "prereq": "asn_vs_1",
+              "cost": 2,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "luck_add", "value": 1.5},
+                {"perk": "assassin_venom"}
+              ],
+              "cap": "Độc I (3s) lên quái khi đánh trúng (6s CD)",
+              "title_vi": "Độc Dược Linh Hoạt",
+              "desc_vi": "+1.5 May mắn; đòn đánh gây Độc I (3s) lên quái (6s CD)."
+            },
+            {
+              "id": "asn_vs_3",
+              "code": 145,
+              "tier": 3,
+              "prereq": "asn_vs_2",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {"stat": "max_health_add", "value": 2.0},
+                {"stat": "attack_speed_mult", "value": 0.04},
+                {"stat": "step_height_add", "value": 0.50}
+              ],
+              "cap": "max_health <= +6.0, step <= +0.5b",
+              "title_vi": "Thân Ảnh Khó Lường",
+              "desc_vi": "+2 Máu tối đa, +4% Tốc đánh & +0.5 Độ cao bước."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

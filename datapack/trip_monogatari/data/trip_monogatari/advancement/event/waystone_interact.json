@@ -1,0 +1,40 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "use_lodestone": {
+      "trigger": "minecraft:default_block_use",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "minecraft:lodestone"
+            }
+          }
+        }
+      }
+    },
+    "use_interact": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:interaction",
+            "nbt": "{Tags:[\"tm.waystone_interact\"]}"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "use_lodestone",
+      "use_interact"
+    ]
+  ],
+  "rewards": {
+    "function": "trip_monogatari:survival/waystones/on_interact"
+  }
+}

@@ -1,1 +1,1 @@
-$data modify storage trip_monogatari:waystones players."p$(pid)"."s$(slot)" set value {dim:"$(dim)",x:$(x),y:$(y),z:$(z)}
+$data modify storage trip_monogatari:waystones players."p$(pid)"."s$(slot)" set from storage trip_monogatari:temp ws_cur

@@ -1,0 +1,140 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "⚔ Cây Kỹ Năng: Kiếm Sĩ",
+    "color": "#EF4444",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Bậc thầy cận chiến: tăng nhịp chém, sức bền Bất Khuất và phá giáp dứt điểm.\n• Kiếm Đạo (Nhịp Cận Chiến): Nhịp Kiếm Khởi Đầu [1đ] → Quét Kiếm Lưu Chuyển [2đ] → Kiếm Tâm Tối Thượng [3đ]\n• Bất Khuất (Hồi Phục / Lì Đòn): Thể Phách Chiến Binh [1đ] → Ý Chí Thép [2đ] → Bất Khuất Phản Sinh [3đ]\n• Phá Giáp (Bùng Nổ / Kết Liễu): Lưỡi Kiếm Sắc Bén [1đ] → Xung Kích Phá Thế [2đ] → Nhát Chém Kết Liễu [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 3,
+  "actions": [
+    {
+      "label": {
+        "text": "[T1·1đ] Nhịp Kiếm Khởi Đầu (Kiếm Đạo)",
+        "color": "#F87171"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 101"
+      }
+    },
+    {
+      "label": {
+        "text": "[T1·1đ] Thể Phách Chiến Binh (Bất Khuất)",
+        "color": "#FB923C"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 104"
+      }
+    },
+    {
+      "label": {
+        "text": "[T1·1đ] Lưỡi Kiếm Sắc Bén (Phá Giáp)",
+        "color": "#DC2626"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 107"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Quét Kiếm Lưu Chuyển (Kiếm Đạo)",
+        "color": "#F87171"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 102"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Ý Chí Thép (Bất Khuất)",
+        "color": "#FB923C"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 105"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Xung Kích Phá Thế (Phá Giáp)",
+        "color": "#DC2626"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 108"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Kiếm Tâm Tối Thượng (Kiếm Đạo)",
+        "color": "#F87171"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 103"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Bất Khuất Phản Sinh (Bất Khuất)",
+        "color": "#FB923C"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 106"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Nhát Chém Kết Liễu (Phá Giáp)",
+        "color": "#DC2626"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 109"
+      }
+    },
+    {
+      "label": {
+        "text": "📊 Xem Điểm & Nút Đã Mở",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "♻ Tẩy Điểm Kỹ Năng",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 9"
+      }
+    },
+    {
+      "label": {
+        "text": "⬅ Về Sổ Chức Nghiệp",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 1"
+      }
+    }
+  ]
+}

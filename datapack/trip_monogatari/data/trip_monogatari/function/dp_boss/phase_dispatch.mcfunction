@@ -1,0 +1,23 @@
+# Dispatch Phase Gates (Mini: <50% P2; Raid/Dungeon/World: <65% P2, <35% P3)
+execute if entity @s[tag=tm.bid.blazing_devil] run function trip_monogatari:dp_boss/phase/blazing_devil
+execute if entity @s[tag=tm.bid.blighted_marrow] run function trip_monogatari:dp_boss/phase/blighted_marrow
+execute if entity @s[tag=tm.bid.fair_challenger] run function trip_monogatari:dp_boss/phase/fair_challenger
+execute if entity @s[tag=tm.bid.farseer] run function trip_monogatari:dp_boss/phase/farseer
+execute if entity @s[tag=tm.bid.forsaken] run function trip_monogatari:dp_boss/phase/forsaken
+execute if entity @s[tag=tm.bid.grimgar_bugbear] run function trip_monogatari:dp_boss/phase/grimgar_bugbear
+execute if entity @s[tag=tm.bid.hullbreaker] run function trip_monogatari:dp_boss/phase/hullbreaker
+execute if entity @s[tag=tm.bid.luxtructosaurus] run function trip_monogatari:dp_boss/phase/luxtructosaurus
+execute if entity @s[tag=tm.bid.magnetron] run function trip_monogatari:dp_boss/phase/magnetron
+execute if entity @s[tag=tm.bid.master_samurai] run function trip_monogatari:dp_boss/phase/master_samurai
+execute if entity @s[tag=tm.bid.mega_knight] run function trip_monogatari:dp_boss/phase/mega_knight
+execute if entity @s[tag=tm.bid.mimic] run function trip_monogatari:dp_boss/phase/mimic
+execute if entity @s[tag=tm.bid.morbex_feared] run function trip_monogatari:dp_boss/phase/morbex_feared
+execute if entity @s[tag=tm.bid.redstone_golem] run function trip_monogatari:dp_boss/phase/redstone_golem
+execute if entity @s[tag=tm.bid.royal_guard] run function trip_monogatari:dp_boss/phase/royal_guard
+execute if entity @s[tag=tm.bid.the_immortal] run function trip_monogatari:dp_boss/phase/the_immortal
+execute if entity @s[tag=tm.bid.tremorzilla] run function trip_monogatari:dp_boss/phase/tremorzilla
+execute if entity @s[tag=tm.bid.void_worm] run function trip_monogatari:dp_boss/phase/void_worm
+execute if entity @s[tag=tm.bid.warped_mosco] run function trip_monogatari:dp_boss/phase/warped_mosco
+execute if entity @s[tag=tm.bid.witch_kaidaia] run function trip_monogatari:dp_boss/phase/witch_kaidaia
+execute if entity @s[tag=tm.bid.witch_malificaia] run function trip_monogatari:dp_boss/phase/witch_malificaia
+execute if entity @s[tag=tm.bid.witch_sylvanaia] run function trip_monogatari:dp_boss/phase/witch_sylvanaia

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "trip_monogatari:soul_reap",
+    "trip_monogatari:storm_arrow",
+    "trip_monogatari:echo_shot",
+    "trip_monogatari:lava_walker",
+    "trip_monogatari:armored_elytra",
+    "trip_monogatari:kinetic_protection",
+    "trip_monogatari:propulsion"
+  ]
+}

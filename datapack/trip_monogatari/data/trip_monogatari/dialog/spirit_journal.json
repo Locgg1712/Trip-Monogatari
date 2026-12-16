@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✦ Nhật Ký Linh Giới — Four Spirits",
+    "color": "aqua",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Có một cõi giới nằm giữa thế giới vật chất và thế giới linh hồn. Bốn dòng nguyên tố được canh giữ bởi bốn Linh Thể cổ xưa — mỗi người chỉ có thể liên kết với một Linh Hồn Nguyên Tố duy nhất.\n\n• Hỏa (Cinderheart — Verdant Ember Sanctum): Tìm nơi tro bay xoáy giữa rừng cháy, vách đá đen nứt cam và miệng núi lửa tắt một nửa.\n• Thủy (Nymara — Moonwell Sanctuary): Lắng nghe tiếng chuông nước, tìm dòng nước phát sáng xanh lam và hồ trăng cổ.\n• Phong (Zephyra — Skyborne Monastery): Quan sát hướng lá bay, vòng bụi gió và những cột đá khắc lông vũ vươn cao trên mây.\n• Thổ (Terrava — Rootbound Citadel): Cảm nhận mặt đất rung nhẹ, rễ cây cổ xuyên qua đá sâu và những tinh thể nâu lục.\n\nKhi vượt qua Thử Thách và nhận Spirit Soul, hãy mang tới Điện Tâm Linh (Heart of Spirits) để làm lễ liên kết.",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "📜 Xem Tiến Độ Mảnh & Thử Thách",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 1"
+      }
+    },
+    {
+      "label": {
+        "text": "💎 Khôi Phục Spirit Soul Bị Mất",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "⚡ Nhận Lại 3 Ấn Bending",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 3"
+      }
+    },
+    {
+      "label": {
+        "text": "🌀 Thoát Kẹt Thử Thách / Về Overworld",
+        "color": "red"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 4"
+      }
+    }
+  ]
+}

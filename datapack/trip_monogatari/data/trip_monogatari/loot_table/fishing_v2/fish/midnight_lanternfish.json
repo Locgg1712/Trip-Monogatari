@@ -1,0 +1,70 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_salmon",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Cá Đèn Lồng Nửa Đêm (Midnight Lanternfish)",
+                  "color": "#6366F1",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:fishing_midnight_lanternfish",
+                "minecraft:food": {
+                  "nutrition": 7,
+                  "saturation": 8.6,
+                  "can_always_eat": true
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 1.4,
+                  "animation": "eat",
+                  "on_consume_effects": [
+                    {
+                      "type": "minecraft:apply_effects",
+                      "effects": [
+                        {
+                          "id": "minecraft:water_breathing",
+                          "duration": 600,
+                          "amplifier": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "minecraft:rarity": "rare",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "fish_midnight_lanternfish",
+                  "trip_monogatari:is_custom_fish": true,
+                  "trip_monogatari:fish_zone": "night_rare"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Đặc sản vùng: Đêm Khuya Huyền Bí",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Ăn để nhận hiệu ứng đặc biệt từ loài cá!",
+                  "color": "green",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

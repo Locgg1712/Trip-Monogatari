@@ -1,0 +1,14 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "trip_monogatari:spirit_realm"
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:spirit_realm/on_enter_realm"
+  }
+}

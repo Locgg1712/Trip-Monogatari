@@ -1,0 +1,4 @@
+# MC 26.3 Macro Item Modifier: tag fish with exact cm, Rarity & Environment
+$item modify entity @n[type=minecraft:item,tag=tm.fish_fresh,distance=..4] contents {type:"minecraft:set_name",target:"custom_name",name:{text:"$(rarity_icon) $(name) [$(cm) cm]",color:"$(rarity_color)",italic:false,bold:true}}
+$item modify entity @n[type=minecraft:item,tag=tm.fish_fresh,distance=..4] contents {type:"minecraft:set_lore",entity:"this",mode:"append",lore:[{text:"✦ Phẩm Chất: $(rarity_vi) · Kích Thước: $(cm) cm",color:"$(rarity_color)",italic:false},{text:"✦ Môi Trường: $(env_vi)",color:"aqua",italic:false}]}
+$item modify entity @n[type=minecraft:item,tag=tm.fish_fresh,distance=..4] contents {type:"minecraft:set_custom_data",tag:{"trip_monogatari:fish_cm":$(cm),"trip_monogatari:fish_rarity":$(rarity_id)}}

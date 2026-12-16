@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:iron_ingot",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "minecraft:flint",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Sổ Chức Nghiệp (5 Phái · Cây Kỹ Năng)",
+        "color": "#F59E0B",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:class_codex",
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "rare",
+      "minecraft:enchantment_glint_override": true,
+      "minecraft:damage_resistant": {
+        "types": "#minecraft:is_fire"
+      },
+      "minecraft:consumable": {
+        "consume_seconds": 3600.0,
+        "animation": "none",
+        "has_consume_particles": false
+      },
+      "minecraft:use_cooldown": {
+        "seconds": 0.5,
+        "cooldown_group": "trip_monogatari:class_codex"
+      },
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "class_codex"
+      },
+      "minecraft:lore": [
+        {
+          "text": "Chuột Phải để mở Cây Kỹ Năng 5 Chức Nghiệp!",
+          "color": "#FEF08A",
+          "italic": false
+        },
+        {
+          "text": "Độc lập hoàn toàn với 8 Chủng Tộc & 4 Hệ Ngự Thuật.",
+          "color": "aqua",
+          "italic": false
+        },
+        {
+          "text": "Nhận +1 Điểm Kỹ Năng khi hạ Boss (tối đa 15 điểm).",
+          "color": "green",
+          "italic": false
+        },
+        {
+          "text": "Chế tạo: 1 Sách + 1 Thỏi Sắt + 1 Lông Vũ",
+          "color": "gray",
+          "italic": true
+        }
+      ]
+    }
+  }
+}

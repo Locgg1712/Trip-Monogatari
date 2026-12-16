@@ -1,0 +1,41 @@
+{
+  "description": {
+    "text": "Nam Châm Thu Hút",
+    "color": "#38BDF8"
+  },
+  "supported_items": "#minecraft:enchantable/mining",
+  "weight": 4,
+  "max_level": 1,
+  "min_cost": {
+    "base": 14,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 44,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "trip_monogatari:enchants/magnet"
+        },
+        "requirements": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "flags": {
+              "is_sneaking": false
+            },
+            "periodic_tick": 4
+          }
+        }
+      }
+    ]
+  }
+}

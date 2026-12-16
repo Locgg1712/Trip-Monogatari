@@ -1,0 +1,16 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "hurt": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "blocked": false
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:classes/on_hurt"
+  }
+}

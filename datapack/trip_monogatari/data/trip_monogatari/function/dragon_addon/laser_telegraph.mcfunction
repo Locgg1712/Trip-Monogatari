@@ -1,0 +1,13 @@
+# 12-point dashed purple telegraph line (12 particles <= 72)
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^3 0.05 0.05 0.05 0 1 force @a[distance=..96]
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^6 0.05 0.05 0.05 0 1 force @a[distance=..96]
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^9 0.05 0.05 0.05 0 1 force @a[distance=..96]
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^12 0.05 0.05 0.05 0 1 force @a[distance=..96]
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^15 0.05 0.05 0.05 0 1 force @a[distance=..96]
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^18 0.05 0.05 0.05 0 1 force @a[distance=..96]
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^21 0.05 0.05 0.05 0 1 force @a[distance=..96]
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^24 0.05 0.05 0.05 0 1 force @a[distance=..96]
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^27 0.05 0.05 0.05 0 1 force @a[distance=..96]
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^30 0.05 0.05 0.05 0 1 force @a[distance=..96]
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^33 0.05 0.05 0.05 0 1 force @a[distance=..96]
+particle minecraft:dust{color:[0.75,0.2,0.95],scale:2.0} ^ ^ ^36 0.05 0.05 0.05 0 1 force @a[distance=..96]

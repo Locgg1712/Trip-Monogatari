@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Chào mừng tới Trip Monogatari (MC 26.3 Datapack-First)! Dùng lệnh ngắn hoặc bấm trực tiếp bên dưới:\n• /menu (Hub) · /char (Tộc & Nguyên Tố) · /curios (6 Ô Cổ Vật) · /ws (Waystones) · /bp (Balo) · /quest (Nhiệm Vụ) · Phím [L]",
+        "text": "Chào mừng tới Trip Monogatari (MC 26.3 Datapack-First)! Dùng lệnh ngắn hoặc vật phẩm vật lý trong thế giới:\n• /menu (Hub) · /char (Tộc & Nguyên Tố) · Hộp Cổ Vật (6 Ô Curios) · Ba Lô 3D · Chuột phải Lodestone (Waystones) · /quest (Nhiệm Vụ) · Phím [L]",
         "color": "gray"
       }
     }
@@ -44,16 +44,6 @@
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_dialog set 85"
-      }
-    },
-    {
-      "label": {
-        "text": "🌀 Waystones 16 Điểm (Dialog)",
-        "color": "green"
-      },
-      "action": {
-        "type": "minecraft:run_command",
-        "command": "trigger tm_dialog set 80"
       }
     },
     {

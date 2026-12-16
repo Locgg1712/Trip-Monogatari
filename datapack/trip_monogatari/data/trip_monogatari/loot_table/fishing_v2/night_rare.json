@@ -1,0 +1,24 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:fishing_v2/fish/lunar_koi",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:fishing_v2/fish/midnight_lanternfish",
+          "weight": 35
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:fishing_v2/fish/starlight_manta",
+          "weight": 25
+        }
+      ]
+    }
+  ]
+}

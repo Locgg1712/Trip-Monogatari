@@ -1,0 +1,1 @@
+{"textures":{"0":"trip_monogatari:entity/boss_dp/grimgar_bugbear","particle":"trip_monogatari:entity/boss_dp/grimgar_bugbear"},"elements":[{"from":[-1.9423,-15.5001,8.0],"to":[17.9423,8.0,8.0],"faces":{"north":{"uv":[1.25,8.6875,2.625,10.3125],"texture":"#0"},"south":{"uv":[1.25,8.6875,2.625,10.3125],"texture":"#0"}}}],"display":{"fixed":{"scale":[1,1,1]}}}

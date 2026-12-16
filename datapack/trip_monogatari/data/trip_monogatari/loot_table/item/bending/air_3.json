@@ -1,0 +1,65 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:carrot_on_a_stick",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Phong Ấn III — Repelling Gust",
+                  "color": "#B8F5E8",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:bending/air_3",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "rare",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "bending_air_3",
+                  "trip_monogatari:bending_skill": "air_3",
+                  "trip_monogatari:bending_element": "AIR",
+                  "trip_monogatari:bending_slot": 3
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Kỹ Năng Điều Khiển Nguyên Tố • Hồi chiêu: 14s",
+                    "color": "gold",
+                    "italic": false
+                  },
+                  {
+                    "text": "Nhìn địch gần + Chuột Phải: luồng gió đẩy lùi 6b (giảm knockback Boss/PvP).",
+                    "color": "#E5E7EB",
+                    "italic": false
+                  },
+                  {
+                    "text": "Gắn trực tiếp trên Hotbar — Chuột Phải để thi triển.",
+                    "color": "gray",
+                    "italic": true
+                  }
+                ],
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:use_cooldown": {
+                  "seconds": 14.0,
+                  "cooldown_group": "trip_monogatari:bending_air_3"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

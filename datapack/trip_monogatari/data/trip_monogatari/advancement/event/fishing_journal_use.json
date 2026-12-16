@@ -1,0 +1,21 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:flint",
+          "predicates": {
+            "minecraft:custom_data": {
+              "trip_monogatari:item": "fishing_journal"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:fishing_v2/open_journal"
+  }
+}

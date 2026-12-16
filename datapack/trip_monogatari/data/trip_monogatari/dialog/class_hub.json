@@ -1,0 +1,110 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "⚔ Sổ Chức Nghiệp — 5 Phái & Cây Kỹ Năng",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Chọn 1 trong 5 Chức Nghiệp độc lập (không khóa Chủng Tộc hay Ngự Thuật). Hạ Boss & đạt mốc lớn nhận +1 Điểm Kỹ Năng (tối đa 15 điểm). Mỗi chức nghiệp có 3 nhánh × 3 tầng (T1: 1đ · T2: 2đ · T3: 3đ) — mọi chỉ số đều kẹp trần cân bằng Boss V3.",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "⚔ Kiếm Sĩ (Kiếm Đạo · Bất Khuất · Phá Giáp)",
+        "color": "#EF4444"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 11"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Pháp Sư (Cộng Hưởng · Hộ Mệnh · Tinh Tú)",
+        "color": "#A855F7"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 12"
+      }
+    },
+    {
+      "label": {
+        "text": "🏹 Cung Thủ (Bách Phát · Du Kích · Thợ Săn)",
+        "color": "#22C55E"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 13"
+      }
+    },
+    {
+      "label": {
+        "text": "🛡 Hộ Vệ (Thánh Thuẫn · Hộ Vệ · Trừng Phạt)",
+        "color": "#F59E0B"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 14"
+      }
+    },
+    {
+      "label": {
+        "text": "🗡 Thích Khách (Ẩn Ảnh · Chí Mạng · Độc Ảnh)",
+        "color": "#06B6D4"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 15"
+      }
+    },
+    {
+      "label": {
+        "text": "🌳 Mở Cây Kỹ Năng Chức Nghiệp Hiện Tại",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 3"
+      }
+    },
+    {
+      "label": {
+        "text": "📊 Xem Hồ Sơ & Điểm Kỹ Năng (SP)",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "♻ Tẩy Toàn Bộ Điểm & Đổi Chức Nghiệp",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 9"
+      }
+    },
+    {
+      "label": {
+        "text": "⬅ Quay Lại Sổ Tay Chính",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 1"
+      }
+    }
+  ]
+}

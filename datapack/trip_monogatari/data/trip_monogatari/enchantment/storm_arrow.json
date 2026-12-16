@@ -1,0 +1,61 @@
+{
+  "description": {
+    "text": "Mũi Tên Sấm Sét",
+    "color": "#FACC15"
+  },
+  "supported_items": [
+    "minecraft:bow",
+    "minecraft:crossbow"
+  ],
+  "weight": 2,
+  "max_level": 1,
+  "min_cost": {
+    "base": 24,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 55,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 6,
+  "slots": [
+    "mainhand",
+    "offhand"
+  ],
+  "effects": {
+    "minecraft:post_attack": [
+      {
+        "enchanted": "attacker",
+        "affected": "victim",
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "trip_monogatari:enchants/storm_arrow"
+        },
+        "requirements": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:damage_source_properties",
+              "predicate": {
+                "tags": [
+                  {
+                    "id": "#minecraft:is_projectile",
+                    "expected": true
+                  },
+                  {
+                    "id": "#minecraft:bypasses_invulnerability",
+                    "expected": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:random_chance",
+              "chance": 0.35
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

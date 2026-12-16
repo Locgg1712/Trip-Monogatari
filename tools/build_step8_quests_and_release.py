@@ -541,7 +541,7 @@ def build_5_chapter_quests() -> int:
                 {
                     "type": "minecraft:plain_message",
                     "contents": {
-                        "text": "Chào mừng tới Trip Monogatari (MC 26.3 Datapack-First)! Dùng lệnh ngắn hoặc bấm trực tiếp bên dưới:\n• /menu (Hub) · /char (Tộc & Nguyên Tố) · /curios (6 Ô Cổ Vật) · /ws (Waystones) · /bp (Balo) · /quest (Nhiệm Vụ) · Phím [L]",
+                        "text": "Chào mừng tới Trip Monogatari (MC 26.3 Datapack-First)! Dùng lệnh ngắn hoặc vật phẩm vật lý trong thế giới:\n• /menu (Hub) · /char (Tộc & Nguyên Tố) · Hộp Cổ Vật (6 Ô Curios) · Ba Lô 3D · Chuột phải Lodestone (Waystones) · /quest (Nhiệm Vụ) · Phím [L]",
                         "color": "gray",
                     },
                 }
@@ -551,7 +551,6 @@ def build_5_chapter_quests() -> int:
                 {"label": {"text": "📖 4 Nhánh V2.1 & 10 Chương Thành Tựu", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 70"}},
                 {"label": {"text": "🧬 Hồ Sơ 8 Tộc & 9 Nguyên Tố (Dialog)", "color": "aqua"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 90"}},
                 {"label": {"text": "💍 Khoang 6 Ô Cổ Vật Curios (Dialog)", "color": "light_purple"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 85"}},
-                {"label": {"text": "🌀 Waystones 16 Điểm (Dialog)", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 80"}},
                 {"label": {"text": "👁 16 Mắt Ender 3D & Cổng End", "color": "light_purple"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 30"}},
                 {"label": {"text": "🐉 20 Boss 3D & Bàn Tế Triệu Hồi", "color": "red"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 40"}},
                 {"label": {"text": "⚒ Bàn Tế Rèn Boss & WHQ 3D", "color": "yellow"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_dialog set 50"}},

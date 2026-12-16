@@ -1,7 +1,7 @@
 {
   "type": "minecraft:multi_action",
   "title": {
-    "text": "🌀 Hệ Thống Waystones (16 Điểm · Datapack 26.3)",
+    "text": "🌀 Trụ Dịch Chuyển Waystone (16 Điểm)",
     "color": "aqua",
     "bold": true
   },
@@ -9,33 +9,13 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Đứng cạnh Lodestone bấm [Lưu Waystone Mới] hoặc dùng La Bàn chuột phải lên Lodestone để lưu (tối đa 16 điểm, hồi chiêu dịch chuyển 45s).",
+        "text": "Chuột phải trực tiếp lên khối Lodestone để tự động kích hoạt điểm này (tối đa 16 điểm). Chọn điểm đến bên dưới khi đứng cạnh một Waystone — hồi chiêu 45s, tự kiểm tra an toàn & tự hủy nếu khối đích bị phá.",
         "color": "gray"
       }
     }
   ],
   "columns": 2,
   "actions": [
-    {
-      "label": {
-        "text": "📍 Lưu Waystone Mới (Cạnh Lodestone)",
-        "color": "green"
-      },
-      "action": {
-        "type": "minecraft:run_command",
-        "command": "trigger tm_waystone set 100"
-      }
-    },
-    {
-      "label": {
-        "text": "📋 Xem Danh Sách Tọa Độ Đã Lưu",
-        "color": "aqua"
-      },
-      "action": {
-        "type": "minecraft:run_command",
-        "command": "trigger tm_waystone set 200"
-      }
-    },
     {
       "label": {
         "text": "🌀 Dịch chuyển Điểm #1",
@@ -198,22 +178,12 @@
     },
     {
       "label": {
-        "text": "🗑 Xóa Điểm Waystone Cuối Cùng",
+        "text": "🗑 Xóa Điểm Waystone Cuối",
         "color": "red"
       },
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_waystone set 300"
-      }
-    },
-    {
-      "label": {
-        "text": "⬅ Quay Lại Sổ Tay Chính",
-        "color": "gray"
-      },
-      "action": {
-        "type": "minecraft:run_command",
-        "command": "trigger tm_dialog set 1"
       }
     }
   ]

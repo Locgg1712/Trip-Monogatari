@@ -1,0 +1,54 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Spirit Soul: Gale",
+                  "color": "#B8F5E8",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:spirit/spirit_soul_gale",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "spirit_soul_gale",
+                  "trip_monogatari:spirit_soul": "AIR",
+                  "trip_monogatari:soul_bound": true
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Linh Hồn Nguyên Tố Phong do Zephyra trao tặng.",
+                    "color": "#E8F0E8",
+                    "italic": false
+                  },
+                  {
+                    "text": "Mang tới Điện Tâm Linh (Heart of Spirits) để liên kết Phong.",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "❝ Biết khi nào tiến lên và khi nào buông mình theo gió. ❞",
+                    "color": "#AAAAAA",
+                    "italic": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

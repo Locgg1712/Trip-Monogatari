@@ -65,10 +65,9 @@ boss-system:
     min-effective-score: 25.0
   broadcast-leaderboard: true
 
-# [MIGRATED TO DATAPACK — Wave 2] Handled by trip_monogatari:curios/* + /trigger tm_curios (Dialog 26.3) & curios/ironclad/*.
-# Rollback: set enabled: true to re-enable Java CuriosGuiManager & IroncladCounterListener.
+# [PLUGIN_REQUIRED — Wave A] Drag-and-drop 6-slot Curios Container GUI opened via physical item 'curios_pouch' + SQLite anti-dupe; Datapack Curios attribute loop disabled (#curios_dp=0) for zero duplicate execution.
 curios:
-  enabled: false
+  enabled: true
   # <= 0 = không giới hạn (bỏ cộng máu SOL & giữ nguyên thành tựu +10 Max HP của Stellarity!)
   caps:
     max-health: 0.0

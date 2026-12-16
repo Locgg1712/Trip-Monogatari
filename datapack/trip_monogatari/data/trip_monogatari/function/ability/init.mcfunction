@@ -1,0 +1,17 @@
+scoreboard objectives add tm.used_bending minecraft.used:minecraft.carrot_on_a_stick
+scoreboard objectives add tm.cd_b1 dummy
+scoreboard objectives add tm.cd_b2 dummy
+scoreboard objectives add tm.cd_b3 dummy
+scoreboard objectives add tm.b_ok dummy
+scoreboard objectives add tm.b_mod dummy
+scoreboard objectives add tm.b_charge dummy
+scoreboard objectives add tm.b_shield_t dummy
+scoreboard objectives add tm.b_wshield_t dummy
+scoreboard objectives add tm.b_step dummy
+scoreboard objectives add tm.b_x dummy
+scoreboard objectives add tm.b_y dummy
+scoreboard objectives add tm.b_z dummy
+scoreboard objectives add tm.temp_ttl dummy
+scoreboard objectives add tm.proj_ttl dummy
+scoreboard objectives add tm.proj_el dummy
+scoreboard objectives add tm.b_fired_t dummy

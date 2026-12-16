@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "🎣 Sổ Tay Kỷ Lục Câu Cá — Tide V2 (28 Loài)",
+    "color": "aqua",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Hệ thống Câu Cá V2 theo Vùng × Độ Sâu × Thời Tiết × Giờ Đêm (giữ nguyên 100% 12 loài Cá Hư Không Stellarity ở The End!).\n• 4 Phẩm chất: Thường (60%) · Hiếm (26%) · Sử Thi (11%) · Huyền Thoại (3%) — kích thước 18–240 cm.\n• Canh tâm ★ trên thanh Căng Dây ActionBar khi giật cần: +1 Phẩm chất, +25% chiều dài cm & thêm cơ hội Rương Kho Báu!",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "🏆 Xem Kỷ Lục Cá Nhân (Tổng Cá · Best cm · Rương)",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_fish set 1"
+      }
+    },
+    {
+      "label": {
+        "text": "🗺 Bản Đồ 8 Vùng Câu & 28 Loài Cá Đặc Sản",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_fish set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "🎁 Hướng Dẫn Thanh Căng Dây & 3 Bậc Rương Kho Báu",
+        "color": "light_purple"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_fish set 3"
+      }
+    },
+    {
+      "label": {
+        "text": "⬅ Quay Lại Sổ Tay Chính",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_dialog set 1"
+      }
+    }
+  ]
+}

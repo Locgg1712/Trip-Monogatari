@@ -1,0 +1,58 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:carrot_on_a_stick",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Bản Đồ Linh Giới Rách (Torn Spirit Map)",
+                  "color": "#E9DFA5",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:spirit/torn_spirit_map",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "uncommon",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "torn_spirit_map",
+                  "trip_monogatari:is_spirit_map": true
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Chuột phải để mở Nhật Ký Linh Giới & manh mối 4 Linh Thể.",
+                    "color": "#B8F5E8",
+                    "italic": false
+                  },
+                  {
+                    "text": "Bốn dấu ấn mờ dẫn lối về cõi giới nằm giữa hai thế giới.",
+                    "color": "gray",
+                    "italic": true
+                  }
+                ],
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:use_cooldown": {
+                  "seconds": 1.0,
+                  "cooldown_group": "trip_monogatari:torn_spirit_map"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

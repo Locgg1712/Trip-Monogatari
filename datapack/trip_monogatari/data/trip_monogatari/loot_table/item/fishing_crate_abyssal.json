@@ -1,0 +1,50 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Rương Vực Thẳm (Huyền Thoại)",
+                  "color": "#C084FC",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:fishing_crate_abyssal",
+                "minecraft:max_stack_size": 16,
+                "minecraft:rarity": "epic",
+                "minecraft:consumable": {
+                  "consume_seconds": 0.35,
+                  "animation": "none",
+                  "sound": "minecraft:block.barrel.open",
+                  "has_consume_particles": false
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "fishing_crate_abyssal"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Giữ Chuột Phải để mở Rương Vực Thẳm (Mảnh Netherite, Trái Tim Biển & Cần Hải Thần).",
+                    "color": "#E2E8F0",
+                    "italic": false
+                  },
+                  {
+                    "text": "✦ Chiến lợi phẩm từ Hệ Thống Câu Cá V2!",
+                    "color": "gold",
+                    "italic": true
+                  }
+                ],
+                "minecraft:enchantment_glint_override": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

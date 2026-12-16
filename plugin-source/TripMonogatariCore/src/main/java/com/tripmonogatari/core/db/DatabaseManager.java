@@ -14,6 +14,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
+import java.util.logging.Logger;
 
 /**
  * Asynchronous single-writer SQLite persistence manager.
@@ -21,19 +22,33 @@ import java.util.function.Function;
  */
 public final class DatabaseManager {
 
-    private static final int SCHEMA_VERSION = 4;
+    public static final int SCHEMA_VERSION = 5;
 
     private final TripMonogatariPlugin plugin;
+    private final Logger logger;
+    private final File overrideDbFile;
     private final ExecutorService dbExecutor;
     private Connection connection;
 
     public DatabaseManager(TripMonogatariPlugin plugin) {
+        this(plugin, plugin.getLogger(), null);
+    }
+
+    private DatabaseManager(TripMonogatariPlugin plugin, Logger logger, File overrideDbFile) {
         this.plugin = plugin;
+        this.logger = logger != null ? logger : Logger.getLogger("TripMonogatari-SQLite");
+        this.overrideDbFile = overrideDbFile;
         this.dbExecutor = Executors.newSingleThreadExecutor(r -> {
             Thread t = new Thread(r, "TripMonogatari-SQLite");
             t.setDaemon(true);
             return t;
         });
+    }
+
+    public static DatabaseManager createStandalone(File dbFile, Logger logger) {
+        DatabaseManager manager = new DatabaseManager(null, logger, dbFile);
+        manager.initialize();
+        return manager;
     }
 
     public static java.util.Set<String> resolveRequiredTables(
@@ -46,6 +61,8 @@ public final class DatabaseManager {
     ) {
         java.util.Set<String> tables = new java.util.LinkedHashSet<>();
         tables.add("meta");
+        tables.add("spirit_profiles");
+        tables.add("profile_audit_log");
         if (backpacksEnabled) tables.add("handheld_backpacks");
         if (bossFatigueEnabled) tables.add("boss_fatigue");
         if (curiosEnabled) tables.add("curios_slots");
@@ -53,27 +70,37 @@ public final class DatabaseManager {
         if (gravesEnabled) tables.add("graves");
         if (raceElementEnabled) {
             tables.add("player_profiles");
-            tables.add("profile_audit_log");
         }
         return java.util.Collections.unmodifiableSet(tables);
     }
 
     public void initialize() {
         try {
-            File dataDir = plugin.getDataFolder();
-            if (!dataDir.exists() && !dataDir.mkdirs()) {
-                throw new IllegalStateException("Failed to create plugin data folder: " + dataDir);
+            File dbFile;
+            java.util.Set<String> activeTables;
+            if (overrideDbFile != null) {
+                File parent = overrideDbFile.getParentFile();
+                if (parent != null && !parent.exists() && !parent.mkdirs()) {
+                    throw new IllegalStateException("Failed to create DB parent folder: " + parent);
+                }
+                dbFile = overrideDbFile;
+                activeTables = resolveRequiredTables(false, false, false, false, false, false);
+            } else {
+                File dataDir = plugin.getDataFolder();
+                if (!dataDir.exists() && !dataDir.mkdirs()) {
+                    throw new IllegalStateException("Failed to create plugin data folder: " + dataDir);
+                }
+                var cfg = plugin.getConfig();
+                activeTables = resolveRequiredTables(
+                    cfg.getBoolean("survival.backpacks.enabled", true),
+                    cfg.getBoolean("boss-system.enabled", true) && cfg.getBoolean("boss-system.fatigue.enabled", true),
+                    cfg.getBoolean("curios.enabled", true),
+                    cfg.getBoolean("survival.waystones.enabled", false),
+                    cfg.getBoolean("survival.corpse-graves.enabled", false),
+                    cfg.getBoolean("race-element.enabled", false)
+                );
+                dbFile = new File(dataDir, "trip_monogatari.db");
             }
-            var cfg = plugin.getConfig();
-            java.util.Set<String> activeTables = resolveRequiredTables(
-                cfg.getBoolean("survival.backpacks.enabled", true),
-                cfg.getBoolean("boss-system.enabled", true) && cfg.getBoolean("boss-system.fatigue.enabled", true),
-                cfg.getBoolean("curios.enabled", false),
-                cfg.getBoolean("survival.waystones.enabled", false),
-                cfg.getBoolean("survival.corpse-graves.enabled", false),
-                cfg.getBoolean("race-element.enabled", false)
-            );
-            File dbFile = new File(dataDir, "trip_monogatari.db");
             connection = DriverManager.getConnection("jdbc:sqlite:" + dbFile.getAbsolutePath());
             try (Statement st = connection.createStatement()) {
                 st.execute("PRAGMA journal_mode=WAL;");
@@ -145,6 +172,24 @@ public final class DatabaseManager {
                         );
                     """);
                 }
+                if (activeTables.contains("spirit_profiles")) {
+                    st.execute("""
+                        CREATE TABLE IF NOT EXISTS spirit_profiles (
+                            player_uuid TEXT PRIMARY KEY,
+                            element TEXT,
+                            legacy_element TEXT,
+                            element_source TEXT,
+                            spirit_soul_claimed TEXT,
+                            trial_fire TEXT NOT NULL DEFAULT 'NOT_STARTED',
+                            trial_water TEXT NOT NULL DEFAULT 'NOT_STARTED',
+                            trial_air TEXT NOT NULL DEFAULT 'NOT_STARTED',
+                            trial_earth TEXT NOT NULL DEFAULT 'NOT_STARTED',
+                            awakened_at BIGINT NOT NULL DEFAULT 0,
+                            needs_migration INTEGER NOT NULL DEFAULT 0,
+                            profile_version INTEGER NOT NULL DEFAULT 2
+                        );
+                    """);
+                }
                 if (activeTables.contains("profile_audit_log")) {
                     st.execute("""
                         CREATE TABLE IF NOT EXISTS profile_audit_log (
@@ -178,7 +223,7 @@ public final class DatabaseManager {
                 st.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('schema_version', '" + SCHEMA_VERSION + "');");
             }
         } catch (SQLException e) {
-            plugin.getLogger().severe("Failed to initialize SQLite DB: " + e.getMessage());
+            logger.severe("Failed to initialize SQLite DB: " + e.getMessage());
         }
     }
 
@@ -189,7 +234,7 @@ public final class DatabaseManager {
                     task.accept(connection);
                 }
             } catch (SQLException e) {
-                plugin.getLogger().warning("SQLite async write error: " + e.getMessage());
+                logger.warning("SQLite async write error: " + e.getMessage());
             }
         }, dbExecutor);
     }
@@ -202,10 +247,40 @@ public final class DatabaseManager {
                 }
                 return query.apply(connection);
             } catch (SQLException e) {
-                plugin.getLogger().warning("SQLite async query error: " + e.getMessage());
+                logger.warning("SQLite async query error: " + e.getMessage());
                 return null;
             }
         }, dbExecutor);
+    }
+
+    public <T> T callSync(SQLFunction<T> task) {
+        if (!dbExecutor.isShutdown()) {
+            try {
+                return CompletableFuture.supplyAsync(() -> {
+                    try {
+                        if (connection == null || connection.isClosed()) {
+                            throw new IllegalStateException("SQLite connection is closed");
+                        }
+                        return task.apply(connection);
+                    } catch (SQLException e) {
+                        throw new IllegalStateException("SQLite sync call error: " + e.getMessage(), e);
+                    }
+                }, dbExecutor).get(5, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException("SQLite sync call interrupted", e);
+            } catch (Exception e) {
+                throw new IllegalStateException("SQLite sync call failed: " + e.getMessage(), e);
+            }
+        }
+        try {
+            if (connection == null || connection.isClosed()) {
+                throw new IllegalStateException("SQLite connection is closed");
+            }
+            return task.apply(connection);
+        } catch (SQLException e) {
+            throw new IllegalStateException("SQLite sync error: " + e.getMessage(), e);
+        }
     }
 
     public void runSync(SQLConsumer task) {
@@ -216,10 +291,10 @@ public final class DatabaseManager {
                 return;
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                plugin.getLogger().warning("SQLite sync-awaited write interrupted: " + e);
+                logger.warning("SQLite sync-awaited write interrupted: " + e);
                 return;
             } catch (Exception e) {
-                plugin.getLogger().warning("SQLite sync-awaited write error: " + e);
+                logger.warning("SQLite sync-awaited write error: " + e);
                 return;
             }
         }
@@ -228,7 +303,7 @@ public final class DatabaseManager {
                 task.accept(connection);
             }
         } catch (SQLException e) {
-            plugin.getLogger().warning("SQLite sync error: " + e.getMessage());
+            logger.warning("SQLite sync error: " + e.getMessage());
         }
     }
 
@@ -254,6 +329,11 @@ public final class DatabaseManager {
     @FunctionalInterface
     public interface SQLConsumer {
         void accept(Connection conn) throws SQLException;
+    }
+
+    @FunctionalInterface
+    public interface SQLFunction<T> {
+        T apply(Connection conn) throws SQLException;
     }
 
     private static void ensureColumnExists(Statement st, String table, String colName, String colDef) throws SQLException {

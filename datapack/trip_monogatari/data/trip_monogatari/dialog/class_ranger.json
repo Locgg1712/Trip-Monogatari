@@ -1,0 +1,140 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "🏹 Cây Kỹ Năng: Cung Thủ",
+    "color": "#22C55E",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Chuẩn xác Bách Phát, cơ động Du Kích thả diều và trực giác Thợ Săn kho báu.\n• Bách Phát (Chuẩn Xác): Tầm Nhìn Ưng Nhãn [1đ] → Dây Cung Căng Nhanh [2đ] → Mũi Tên Xuyên Tâm [3đ]\n• Du Kích (Cơ Động / Thả Diều): Bước Chân Rừng Xanh [1đ] → Nhảy Vượt Địa Hình [2đ] → Thân Pháp Du Kích [3đ]\n• Thợ Săn (Truy Dấu / Kho Báu): Khứu Giác Kho Báu [1đ] → Bản Năng Sinh Tồn [2đ] → Chúa Tể Săn Bắn [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 3,
+  "actions": [
+    {
+      "label": {
+        "text": "[T1·1đ] Tầm Nhìn Ưng Nhãn (Bách Phát)",
+        "color": "#4ADE80"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 119"
+      }
+    },
+    {
+      "label": {
+        "text": "[T1·1đ] Bước Chân Rừng Xanh (Du Kích)",
+        "color": "#34D399"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 122"
+      }
+    },
+    {
+      "label": {
+        "text": "[T1·1đ] Khứu Giác Kho Báu (Thợ Săn)",
+        "color": "#86EFAC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 125"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Dây Cung Căng Nhanh (Bách Phát)",
+        "color": "#4ADE80"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 120"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Nhảy Vượt Địa Hình (Du Kích)",
+        "color": "#34D399"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 123"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Bản Năng Sinh Tồn (Thợ Săn)",
+        "color": "#86EFAC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 126"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Mũi Tên Xuyên Tâm (Bách Phát)",
+        "color": "#4ADE80"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 121"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Thân Pháp Du Kích (Du Kích)",
+        "color": "#34D399"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 124"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Chúa Tể Săn Bắn (Thợ Săn)",
+        "color": "#86EFAC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 127"
+      }
+    },
+    {
+      "label": {
+        "text": "📊 Xem Điểm & Nút Đã Mở",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "♻ Tẩy Điểm Kỹ Năng",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 9"
+      }
+    },
+    {
+      "label": {
+        "text": "⬅ Về Sổ Chức Nghiệp",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 1"
+      }
+    }
+  ]
+}

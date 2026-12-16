@@ -19,8 +19,13 @@ execute if score @s tm_dialog matches 51 at @s run function trip_monogatari:forg
 execute if score @s tm_dialog matches 60 run dialog show @s trip_monogatari:sol_fishing_guide
 execute if score @s tm_dialog matches 61 run function trip_monogatari:sol/show_progress
 execute if score @s tm_dialog matches 70 run dialog show @s trip_monogatari:quest_book
-execute if score @s tm_dialog matches 80 run dialog show @s trip_monogatari:waystones
-execute if score @s tm_dialog matches 85 run dialog show @s trip_monogatari:curios
+execute if score @s tm_dialog matches 80 run scoreboard players set @s tm.hud_alert_cd 4
+execute if score @s tm_dialog matches 80 run title @s actionbar [{"text":"✦ Waystone: Đặt & chuột phải trực tiếp vào khối Lodestone trong thế giới!","color":"aqua"}]
+execute if score @s tm_dialog matches 80 run tellraw @s [{"text":"[Waystone] ","color":"aqua","bold":true},{"text":"Waystone chỉ kích hoạt & dịch chuyển trực tiếp tại khối ","color":"gray"},{"text":"Lodestone","color":"gold","bold":true},{"text":" trong thế giới (tối đa 16 điểm, hồi chiêu 45s — không dịch chuyển từ xa).","color":"gray"}]
+execute if score @s tm_dialog matches 85 if score #curios_dp tm.cfg matches 1 run dialog show @s trip_monogatari:curios
+execute if score @s tm_dialog matches 85 unless score #curios_dp tm.cfg matches 1 run scoreboard players set @s tm.hud_alert_cd 4
+execute if score @s tm_dialog matches 85 unless score #curios_dp tm.cfg matches 1 run title @s actionbar [{"text":"✦ Chuột phải Hộp Cổ Vật (Curios) để mở khoang 6 ô kéo-thả!","color":"light_purple"}]
+execute if score @s tm_dialog matches 85 unless score #curios_dp tm.cfg matches 1 run tellraw @s [{"text":"[Hộp Cổ Vật] ","color":"light_purple","bold":true},{"text":"Hãy chuột phải vào ","color":"gray"},{"text":"Hộp Cổ Vật (Curios)","color":"gold","bold":true},{"text":" để mở khoang 6 ô kéo-thả Cổ Vật & Di Vật! (Chế lại: 4 Da thuộc + 1 Mảnh Thạch Anh Tím)","color":"gray"}]
 execute if score @s tm_dialog matches 90 run dialog show @s trip_monogatari:character
 execute if score @s tm_dialog matches 95 run dialog show @s trip_monogatari:altar_rank
 scoreboard players set @s tm_dialog 0

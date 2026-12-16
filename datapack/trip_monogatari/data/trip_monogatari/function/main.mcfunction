@@ -18,7 +18,17 @@ execute as @e[type=minecraft:marker,tag=tm.marker] at @s run function trip_monog
 
 # Staggered player & boss clocks
 execute as @a at @s run function trip_monogatari:loop/player/main_1t
+function trip_monogatari:ability/tick_1t
+execute as @a[scores={tm_class=1..}] at @s run function trip_monogatari:classes/handle_trigger
+execute as @a[scores={tm_fish=1..}] at @s run function trip_monogatari:fishing_v2/handle_trigger
+function trip_monogatari:fishing_v2/tick_2t
 execute if score #tick tm.clock matches 0 run execute as @a at @s run function trip_monogatari:loop/player/main_1s
 execute if score #tick tm.clock matches 0 run function trip_monogatari:boss_system/dummy/tick_1s
 execute if score #tick tm.clock matches 0 run function trip_monogatari:boss_engine/tick_1s
+function trip_monogatari:dp_boss/tick
+execute if score #tick tm.clock matches 0 run function trip_monogatari:dragon_addon/tick_1s
+execute if score #tick tm.clock matches 0 run function trip_monogatari:enchants/tick_1s
+execute if score #tick tm.clock matches 0 run function trip_monogatari:spirit_realm/tick_1s
+execute if score #tick tm.clock matches 0 run function trip_monogatari:classes/tick_1s
+execute if score #tick tm.clock matches 0 run function trip_monogatari:fishing_v2/tick_1s
 execute if score #tick tm.clock matches 0 if score #tick_5s tm.clock matches 0 run function trip_monogatari:boss_system/scaling/tick_5s

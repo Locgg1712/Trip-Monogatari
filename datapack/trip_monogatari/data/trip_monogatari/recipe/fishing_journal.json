@@ -1,0 +1,55 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:cod"
+  ],
+  "result": {
+    "id": "minecraft:flint",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Sổ Tay Kỷ Lục Câu Cá (28 Loài)",
+        "color": "#38BDF8",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:fishing_journal",
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "uncommon",
+      "minecraft:enchantment_glint_override": true,
+      "minecraft:damage_resistant": {
+        "types": "#minecraft:is_fire"
+      },
+      "minecraft:consumable": {
+        "consume_seconds": 3600.0,
+        "animation": "none",
+        "has_consume_particles": false
+      },
+      "minecraft:use_cooldown": {
+        "seconds": 0.5,
+        "cooldown_group": "trip_monogatari:fishing_journal"
+      },
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "fishing_journal"
+      },
+      "minecraft:lore": [
+        {
+          "text": "Chuột Phải để xem Kỷ Lục Cá Nhân (cm), 8 Vùng Câu & Mẹo Canh Tâm!",
+          "color": "#BAE6FD",
+          "italic": false
+        },
+        {
+          "text": "28 loài cá (16 Aquaculture/Nether + 12 Hang/Băng/Đêm/Bão) + 3 Rương Kho Báu.",
+          "color": "green",
+          "italic": false
+        },
+        {
+          "text": "Chế tạo: 1 Sách + 1 Cá Tuyết Sống",
+          "color": "gray",
+          "italic": true
+        }
+      ]
+    }
+  }
+}

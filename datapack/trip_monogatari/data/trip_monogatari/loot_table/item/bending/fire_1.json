@@ -1,0 +1,65 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:carrot_on_a_stick",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Hỏa Ấn I — Fire Blast",
+                  "color": "#F07824",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:bending/fire_1",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "rare",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "bending_fire_1",
+                  "trip_monogatari:bending_skill": "fire_1",
+                  "trip_monogatari:bending_element": "FIRE",
+                  "trip_monogatari:bending_slot": 1
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Kỹ Năng Điều Khiển Nguyên Tố • Hồi chiêu: 6s",
+                    "color": "gold",
+                    "italic": false
+                  },
+                  {
+                    "text": "Nhìn mục tiêu + Chuột Phải: phóng cầu lửa nhanh (không cháy lan, Boss ×0.50).",
+                    "color": "#E5E7EB",
+                    "italic": false
+                  },
+                  {
+                    "text": "Gắn trực tiếp trên Hotbar — Chuột Phải để thi triển.",
+                    "color": "gray",
+                    "italic": true
+                  }
+                ],
+                "minecraft:unbreakable": {},
+                "minecraft:tooltip_display": {
+                  "hidden_components": [
+                    "minecraft:unbreakable"
+                  ]
+                },
+                "minecraft:use_cooldown": {
+                  "seconds": 6.0,
+                  "cooldown_group": "trip_monogatari:bending_fire_1"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

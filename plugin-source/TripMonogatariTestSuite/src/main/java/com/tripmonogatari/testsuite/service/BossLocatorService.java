@@ -1,10 +1,17 @@
 package com.tripmonogatari.testsuite.service;
 
 import com.tripmonogatari.testsuite.TripMonogatariTestSuitePlugin;
+import com.tripmonogatari.testsuite.model.ScenarioDefinition;
+import com.tripmonogatari.testsuite.model.TestEnums.AssertionStatus;
+import com.tripmonogatari.testsuite.model.TestEnums.Severity;
+import com.tripmonogatari.testsuite.model.TestRecords.AssertionRecord;
+import com.tripmonogatari.testsuite.model.TestRecords.EventRecord;
 import com.tripmonogatari.testsuite.registry.BossLocationCatalog;
 import com.tripmonogatari.testsuite.registry.BossLocationCatalog.BossEntry;
 import com.tripmonogatari.testsuite.registry.BossLocationCatalog.SpawnMode;
 import com.tripmonogatari.testsuite.scenario.ScenarioActionRegistry;
+import com.tripmonogatari.testsuite.session.TestSession;
+import com.tripmonogatari.testsuite.session.TestSession.EntityAnchor;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.registry.tag.TagKey;
@@ -23,20 +30,30 @@ import org.bukkit.World;
 import org.bukkit.World.Environment;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Tameable;
+import org.bukkit.entity.Villager;
 import org.bukkit.generator.structure.Structure;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scoreboard.Objective;
+import org.bukkit.scoreboard.Score;
+import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.util.StructureSearchResult;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * Locates REAL worldgen Boss Sanctuaries & Structure Guardian locations across Overworld/Nether/End,
@@ -47,6 +64,12 @@ public final class BossLocatorService {
 
     private static final int DEFAULT_SEARCH_RADIUS_CHUNKS = 100;
     private static final int END_SEARCH_RADIUS_CHUNKS = 120;
+
+    public static final String CFG_OBJECTIVE = "tm.cfg";
+    public static final String BOSS_BACKEND_ENTRY = "#boss_backend";
+    public static final String DP_BOSS_DESPAWN_ALL_CMD = "function trip_monogatari:dp_boss/despawn_all";
+
+    private static final Set<String> DP_AUX_TAGS = Set.of("tm.dp_boss_core", "tm.dp_hitbox", "tm.dp_rig", "trip_boss");
 
     private final TripMonogatariTestSuitePlugin plugin;
 
@@ -230,6 +253,182 @@ public final class BossLocatorService {
     }
 
     // =========================================================================
+    // WAVE B DUAL-BACKEND SUPPORT (DATAPACK BOSS ENGINE vs LEGACY MYTHICMOBS)
+    // =========================================================================
+
+    /**
+     * Evaluates `#boss_backend` score semantics: unset or non-zero => Datapack Boss Engine (`1`),
+     * explicit `0` => Legacy MythicMobs/BetterModel rollback.
+     */
+    public static boolean isDatapackBackendScore(boolean scoreSet, int scoreValue) {
+        return !scoreSet || scoreValue != 0;
+    }
+
+    /**
+     * Returns true when `#boss_backend` in scoreboard `tm.cfg` selects the Datapack Boss Engine.
+     */
+    public boolean isDatapackBossBackend() {
+        Scoreboard sb = Bukkit.getScoreboardManager().getMainScoreboard();
+        Objective cfg = sb.getObjective(CFG_OBJECTIVE);
+        if (cfg == null) {
+            return true;
+        }
+        Score score = cfg.getScore(BOSS_BACKEND_ENTRY);
+        return isDatapackBackendScore(score.isScoreSet(), score.getScore());
+    }
+
+    /**
+     * Switches `#boss_backend` in `tm.cfg` between Datapack Boss Engine (`1`) and MythicMobs rollback (`0`).
+     */
+    public boolean setBossBackend(boolean datapack) {
+        Scoreboard sb = Bukkit.getScoreboardManager().getMainScoreboard();
+        if (sb.getObjective(CFG_OBJECTIVE) == null) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "scoreboard objectives add " + CFG_OBJECTIVE + " dummy");
+        }
+        return Bukkit.dispatchCommand(Bukkit.getConsoleSender(), buildBackendToggleCommand(datapack));
+    }
+
+    /**
+     * Dispatches `function trip_monogatari:dp_boss/despawn_all` to clean up Datapack boss cores, rigs, and hitboxes.
+     */
+    public boolean despawnAllDatapackBosses() {
+        return Bukkit.dispatchCommand(Bukkit.getConsoleSender(), DP_BOSS_DESPAWN_ALL_CMD);
+    }
+
+    /**
+     * Spawns a cataloged Boss via the 100% Datapack Boss Engine (`trip_monogatari:dp_boss/spawn/<bossId>`)
+     * at a safe anchor in front of the tester, and registers spawned cores/rigs/hitboxes with the TestSession.
+     */
+    public AssertionRecord spawnDatapackBoss(TestSession session, Player actor, BossEntry boss) {
+        long t0 = System.currentTimeMillis();
+        String actorUuid = actor != null ? actor.getUniqueId().toString() : "CONSOLE";
+        Location anchor = ScenarioActionRegistry.computeSafeSpawnAnchor(actor);
+        String dimKey = worldDimensionKey(anchor.getWorld());
+
+        Set<UUID> before = new HashSet<>();
+        for (Entity e : anchor.getWorld().getNearbyEntities(anchor, 12, 12, 12)) {
+            before.add(e.getUniqueId());
+        }
+
+        String cmd = buildDatapackSpawnCommand(dimKey, anchor.getX(), anchor.getY(), anchor.getZ(), boss.bossId());
+        boolean dispatched = Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd);
+
+        List<LivingEntity> newlySpawnedLiving = new ArrayList<>();
+        int auxTracked = 0;
+        for (Entity e : anchor.getWorld().getNearbyEntities(anchor, 12, 12, 12)) {
+            if (before.contains(e.getUniqueId())) continue;
+            if (e instanceof Player || e instanceof Villager) continue;
+            if (e instanceof Tameable t && t.isTamed()) continue;
+
+            Location l = e.getLocation();
+            EntityAnchor ea = new EntityAnchor(l.getWorld().getName(), l.getBlockX() >> 4, l.getBlockZ() >> 4);
+            if (e instanceof LivingEntity le) {
+                newlySpawnedLiving.add(le);
+                session.registerOwnedEntity(le.getUniqueId(), ea);
+            } else if (hasAnyTag(e.getScoreboardTags(), DP_AUX_TAGS)) {
+                session.registerOwnedMarker(e.getUniqueId());
+                auxTracked++;
+            }
+        }
+
+        if (!dispatched || newlySpawnedLiving.isEmpty()) {
+            Map<String, Object> actual = new LinkedHashMap<>();
+            actual.put("backend", "datapack");
+            actual.put("boss_id", boss.bossId());
+            actual.put("command_dispatched", dispatched);
+            actual.put("spawned", false);
+            actual.put("aux_entities", auxTracked);
+            EventRecord ev = session.recordEvent(
+                "WARN", "BOSS", "DP_BOSS_SPAWN_UNVERIFIED",
+                actorUuid, anchor.getWorld().getName(),
+                "Dispatched Datapack boss spawn (" + boss.bossId() + ") but no eligible LivingEntity core found",
+                actual
+            );
+            return session.recordAssertion(
+                session.getScenarioId(), "manual", "boss-dp-spawn",
+                Map.of("boss_id", boss.bossId(), "backend", "datapack", "spawned", true),
+                actual,
+                AssertionStatus.FAIL,
+                List.of(ev.eventId()),
+                System.currentTimeMillis() - t0,
+                Severity.HIGH
+            );
+        }
+
+        LivingEntity primary = newlySpawnedLiving.get(0);
+        for (LivingEntity cand : newlySpawnedLiving) {
+            if (cand.getScoreboardTags().contains("tm.dp_boss_core")) {
+                primary = cand;
+                break;
+            }
+            if (cand.getScoreboardTags().contains("trip_boss")) {
+                primary = cand;
+            }
+        }
+
+        Location pl = primary.getLocation();
+        session.setActiveBoss(primary.getUniqueId(), boss.bossId(), new EntityAnchor(pl.getWorld().getName(), pl.getBlockX() >> 4, pl.getBlockZ() >> 4));
+
+        Map<String, Object> actual = new LinkedHashMap<>();
+        actual.put("backend", "datapack");
+        actual.put("boss_id", boss.bossId());
+        actual.put("spawned", true);
+        actual.put("entity_uuid", primary.getUniqueId().toString());
+        actual.put("living_count", newlySpawnedLiving.size());
+        actual.put("aux_entities", auxTracked);
+        EventRecord ev = session.recordEvent(
+            "INFO", "BOSS", "DP_BOSS_SPAWNED",
+            actorUuid, anchor.getWorld().getName(),
+            "Spawned Datapack Boss " + boss.bossId() + " (living=" + newlySpawnedLiving.size() + ", aux=" + auxTracked + ")",
+            actual
+        );
+        return session.recordAssertion(
+            session.getScenarioId(), "manual", "boss-dp-spawn",
+            Map.of("boss_id", boss.bossId(), "backend", "datapack", "spawned", true),
+            actual,
+            AssertionStatus.PASS,
+            List.of(ev.eventId()),
+            System.currentTimeMillis() - t0,
+            Severity.INFO
+        );
+    }
+
+    /**
+     * Builds the Datapack Boss Engine spawn command using Locale.ROOT coordinates.
+     */
+    public static String buildDatapackSpawnCommand(String dimensionKey, double x, double y, double z, String bossId) {
+        if (bossId == null || !ScenarioDefinition.SAFE_IDENTIFIER.matcher(bossId).matches()) {
+            throw new IllegalArgumentException("Invalid bossId for Datapack spawn: " + bossId);
+        }
+        if (dimensionKey == null || dimensionKey.isBlank()
+            || dimensionKey.indexOf(' ') >= 0
+            || dimensionKey.indexOf(';') >= 0
+            || dimensionKey.indexOf('\n') >= 0
+            || dimensionKey.indexOf('\r') >= 0) {
+            throw new IllegalArgumentException("Invalid dimension key: " + dimensionKey);
+        }
+        return String.format(
+            Locale.ROOT,
+            "execute in %s positioned %.2f %.2f %.2f run function trip_monogatari:dp_boss/spawn/%s",
+            dimensionKey, x, y, z, bossId
+        );
+    }
+
+    /**
+     * Builds the scoreboard toggle command for `#boss_backend` in `tm.cfg` (`1` = Datapack, `0` = MythicMobs).
+     */
+    public static String buildBackendToggleCommand(boolean datapack) {
+        return "scoreboard players set " + BOSS_BACKEND_ENTRY + " " + CFG_OBJECTIVE + " " + (datapack ? "1" : "0");
+    }
+
+    private static boolean hasAnyTag(Collection<String> entityTags, Set<String> wanted) {
+        for (String tag : entityTags) {
+            if (wanted.contains(tag)) return true;
+        }
+        return false;
+    }
+
+    // =========================================================================
     // INTERNAL STRUCTURE LOCATING & SAFE LANDING LOGIC
     // =========================================================================
 
@@ -401,7 +600,7 @@ public final class BossLocatorService {
         row.append(chatBtn(
             "[Triệu Hồi Trực Tiếp]",
             "/tmtest spawn " + boss.bossId(),
-            "Triệu hồi nhanh MythicMob " + boss.mythicId() + " ngay trước mặt",
+            "Triệu hồi nhanh Boss " + boss.bossId() + " ngay trước mặt (Datapack Engine / hoặc dùng legacy)",
             NamedTextColor.GOLD
         )).append(Component.text(" "));
         row.append(chatBtn(

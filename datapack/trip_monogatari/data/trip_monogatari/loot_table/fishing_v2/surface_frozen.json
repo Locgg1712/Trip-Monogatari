@@ -1,0 +1,29 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:fishing_v2/fish/frost_cod",
+          "weight": 32
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:fishing_v2/fish/glacier_pike",
+          "weight": 26
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:fishing_v2/fish/aurora_char",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/pink_salmon",
+          "weight": 22
+        }
+      ]
+    }
+  ]
+}

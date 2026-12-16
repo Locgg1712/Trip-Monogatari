@@ -1,7 +1,8 @@
 # BOSS_20_AUDIT.md — Kiểm Kê Chi Tiết 20 Boss Encounter (Tách 6 Trụ Cột Kiến Trúc)
 
 > **Yêu cầu tiên quyết (Quyết định A1):** Trước khi quyết định giữ hay bỏ `MythicMobs 5.14` / `BetterModel 3.8` / `TripMonogatariCore` cho hệ thống Boss, phải phân tách từng Boss trên **6 trụ cột**: **(1) Model & Animation**, **(2) AI & Targeting**, **(3) Combat Mechanics & Skills**, **(4) Scaling**, **(5) Loot**, **(6) Reward & Progression**, gán đúng trạng thái và chỉ kết luận `PLUGIN_REQUIRED` khi có bằng chứng kỹ thuật.  
-> **Phạm vi kiểm kê:** Toàn bộ **20 Boss Encounter** = **22 Boss Mob** (19 Boss đơn thể + 3 Chị Em Phù Thủy `Kaidaia`/`Malificaia`/`Sylvanaia`) + **9 Add (`TRIP_ADD_*`)** + **1 `TRIP_DUMMY`** + **147 MythicMobs Skills** + **20 DropTables** + **22 BetterModel `.bbmodel`**.
+> **Cập nhật V4 Đợt B (`IMPLEMENTED` · chờ live benchmark Paper 26.3):** Theo quyết định `/grill-me` tại [`TIEN_TRINH_PHAT_TRIEN_V4_ROADMAP.md`](TIEN_TRINH_PHAT_TRIEN_V4_ROADMAP.md), toàn bộ **20 Boss (22 Model, `2,198` cubes)** đã được biên dịch sang **100% Datapack (`dp_boss/*` — `345` part models `item_display` + `32` multi-part `minecraft:interaction` hitboxes + `BossHitboxBridgeListener.java`)** chạy mặc định (`#boss_backend = 1`), đồng thời giữ nguyên 100% cấu hình `MythicMobs 5.14` + `BetterModel 3.8` làm nhánh rollback (`#boss_backend = 0` / `/tmtest boss backend mythic`) tới khi nghiệm thu MSPT thực tế trên Paper 26.3.
+> **Phạm vi kiểm kê:** Toàn bộ **20 Boss Encounter** = **22 Boss Mob** (19 Boss đơn thể + 3 Chị Em Phù Thủy `Kaidaia`/`Malificaia`/`Sylvanaia`) + **9 Add (`TRIP_ADD_*`)** + **1 `TRIP_DUMMY`** + **147 MythicMobs Skills** + **20 DropTables** + **22 Model `.bbmodel` & 345 part models Datapack**.
 
 ---
 

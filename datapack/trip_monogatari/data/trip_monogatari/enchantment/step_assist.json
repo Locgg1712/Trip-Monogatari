@@ -1,0 +1,31 @@
+{
+  "description": {
+    "text": "Bước Cao",
+    "color": "#60A5FA"
+  },
+  "supported_items": "#minecraft:enchantable/foot_armor",
+  "weight": 4,
+  "max_level": 1,
+  "min_cost": {
+    "base": 14,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 44,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 3,
+  "slots": [
+    "feet"
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "id": "trip_monogatari:enchantment.step_assist",
+        "attribute": "minecraft:step_height",
+        "amount": 0.5,
+        "operation": "add_value"
+      }
+    ]
+  }
+}

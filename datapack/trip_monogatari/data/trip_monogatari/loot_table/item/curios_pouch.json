@@ -1,0 +1,52 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Hộp Cổ Vật (Curios)",
+                  "color": "#C084FC",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:curios_pouch",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "rare",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "curios_pouch"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Chuột phải để mở khoang 6 ô kéo-thả Cổ Vật & Di Vật!",
+                    "color": "#E9D5FF",
+                    "italic": false
+                  },
+                  {
+                    "text": "6 Ô: Đầu · Dây Chuyền · Nhẫn · Thắt Lưng · Găng Tay · Giày",
+                    "color": "gold",
+                    "italic": false
+                  },
+                  {
+                    "text": "Chế tạo lại: 4 Da thuộc + 1 Mảnh Thạch Anh Tím",
+                    "color": "gray",
+                    "italic": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "description": {
+    "text": "Băng Cắn",
+    "color": "#38BDF8"
+  },
+  "supported_items": "#minecraft:enchantable/sharp_weapon",
+  "weight": 5,
+  "max_level": 2,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 38,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 3,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "minecraft:post_attack": [
+      {
+        "enchanted": "attacker",
+        "affected": "victim",
+        "effect": {
+          "type": "minecraft:all_of",
+          "effects": [
+            {
+              "type": "minecraft:apply_mob_effect",
+              "to_apply": "minecraft:slowness",
+              "min_duration": {
+                "type": "minecraft:linear",
+                "base": 2.5,
+                "per_level_above_first": 1.5
+              },
+              "max_duration": {
+                "type": "minecraft:linear",
+                "base": 3.5,
+                "per_level_above_first": 1.5
+              },
+              "min_amplifier": 0,
+              "max_amplifier": {
+                "type": "minecraft:linear",
+                "base": 0,
+                "per_level_above_first": 1
+              }
+            },
+            {
+              "type": "minecraft:run_function",
+              "function": "trip_monogatari:enchants/frostbite"
+            }
+          ]
+        },
+        "requirements": {
+          "type": "minecraft:damage_source_properties",
+          "predicate": {
+            "is_direct": true,
+            "tags": [
+              {
+                "id": "#trip_monogatari:melee",
+                "expected": true
+              },
+              {
+                "id": "#minecraft:bypasses_invulnerability",
+                "expected": false
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "use_hoe": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_tool",
+          "predicate": {
+            "predicates": {
+              "minecraft:enchantments": [
+                {
+                  "enchantments": "trip_monogatari:replenish"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:enchants/replenish_use"
+  }
+}

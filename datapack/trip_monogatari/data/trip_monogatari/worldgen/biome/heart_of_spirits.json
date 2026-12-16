@@ -1,0 +1,57 @@
+{
+  "temperature": 0.7,
+  "downfall": 0.5,
+  "has_precipitation": false,
+  "attributes": {
+    "minecraft:visual/fog_color": 5143198,
+    "minecraft:visual/sky_color": 3499151,
+    "minecraft:visual/water_fog_color": 1985390,
+    "minecraft:visual/ambient_particles": {
+      "modifier": "override",
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:end_rod"
+          },
+          "probability": 0.0008
+        }
+      ]
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "spawn_costs": {},
+      "spawns_by_category": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      }
+    }
+  },
+  "effects": {
+    "water_color": 5162472,
+    "grass_color": 6474138,
+    "foliage_color": 5683340
+  },
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:trees_cherry",
+      "minecraft:patch_grass_plain",
+      "minecraft:flower_default"
+    ],
+    []
+  ]
+}

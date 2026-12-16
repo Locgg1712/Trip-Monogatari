@@ -49,6 +49,49 @@
 
 ---
 
+## 2b. Drag-and-Drop 6-Slot Curios Accessory Container GUI (`Hộp Cổ Vật`)
+
+- **Status:** `APPROVED` *(Wave A user decision — proven MC 26.3 container limitation; pending live Paper 26.3 `TESTED`)*
+- **Plugin:** `TripMonogatariCore`
+- **Module:** `core/curios/CuriosGuiManager.java` + `IroncladCounterListener.java` + SQLite `curios_slots`
+- **Exact capability required:** Open a native drag-and-drop 6-slot accessory chest GUI (`Head / Necklace / Ring / Belt / Hands / Boots`) when the player right-clicks physical item `Hộp Cổ Vật` (`trip_monogatari:curios_pouch`), allowing direct drag-and-drop from the player's inventory without holding relics in mainhand or typing chat commands, while enforcing slot type matching, B2 stat caps (open HP/DMG), Stellarity trinket exclusion, and anti-dupe SQLite persistence.
+- **Why Datapack cannot provide it:** Vanilla MC 26.3 `dialog` has buttons only and NO drag-and-drop item inventory slots (requiring clunky mainhand-hold equip). Datapack `chest_minecart` GUIs lack synchronous per-slot `custom_data` validation and are vulnerable to chunk-unload/lag duplication.
+- **Smallest plugin responsibility:** 27-slot Drag-and-Drop GUI + right-click `curios_pouch` listener + SQLite `curios_slots` persistence + Ironclad Counter listener reading those slots.
+- **Datapack responsibilities retained:** All 16 Artifacts + 6 Boss Relics + `Hộp Cổ Vật` (`loot_table/item/curios_pouch.json`, `recipe/curios_pouch.json`, `textures/item/curios_pouch.png`), and Datapack Curios execution is strictly gated off (`#curios_dp tm.cfg = 0`) for zero duplicate execution.
+- **Rollback plan:** Set `curios.enabled: false` in `config.yml` and set `#curios_dp tm.cfg 1` in Datapack.
+- **Last reviewed:** 2026-12-16
+
+---
+
+## 2c. Authoritative Spirit Soul Atomic Binding, Protection & 9→4 Legacy Migration
+
+- **Status:** `APPROVED` *(Wave D1 user spec `TRIP_MONOGATARI_FOUR_ELEMENTS_SPIRIT_AWAKENING_V1.md` §5, §9, §13; `61/61` Core JUnit 5 PASS; awaiting live Paper 26.3 `TESTED`)*
+- **Plugin:** `TripMonogatariCore`
+- **Module:** `core/spirit/{SpiritElement, SpiritProfile, SpiritProfileManager, SpiritSoulListener}.java` + SQLite schema v5 (`spirit_profiles`, `profile_audit_log`)
+- **Exact capability required:**
+  1. Non-destructive one-time migration from legacy 9-element `player_profiles` (`FIRE/WATER/WIND/EARTH` mapped; `LIGHTNING/ICE/LIGHT/SHADOW/VOID` preserved as `LEGACY_UNMAPPED` with `needs_migration = 1` without silent overwrite).
+  2. Atomic per-UUID Spirit Soul binding at Heart of Spirits pedestals (DB transaction first, consume 1 Soul second, synchronous rollback if item removal fails) immune to disconnect/dupe exploits.
+  3. Keep-on-death (`EventPriority.LOW`, GravesX-compatible), anti-drop, anti-burn, and anti-villager-trade protection for `Spirit Soul` and `Bending Skill Gems`, plus audited `/trip admin spirit` overrides.
+- **Why Datapack cannot provide it:** Vanilla Datapack scoreboards lack atomic SQLite rollback transactions across disconnects, cannot cancel `PlayerDropItemEvent` / `InventoryClickEvent` (villager trade) / `PlayerDeathEvent` before GravesX snapshots drops, and cannot perform non-destructive SQLite schema migrations with persistent UTC audit logs.
+- **Datapack responsibilities retained:** 100% of Spirit Realm dimension/biomes/Jigsaw structures, 4 3D voxel Spirits & 4 Trial Guardians, 4×3 Trials, 12 Elemental Bending Skills (`ability/*`), and 4 Avatar Celestial Events (`celestial/*`).
+- **Data exchanged between plugin and Datapack:** Scoreboard `tm.elem_id` (`0..4`), player tag `tm.spirit_trial_done.<FIRE|WATER|AIR|EARTH>`, pedestal interaction tag `tm.spirit_pedestal.<ELEMENT>`, scoped `custom_data` keys `trip_monogatari:spirit_soul` & `trip_monogatari:bending_skill`, loot tables `trip_monogatari:item/spirit/*` & `trip_monogatari:item/bending/*`.
+- **Last reviewed:** 2026-12-16
+
+---
+
+## 2d. Multi-Part Datapack Boss Hitbox Damage Bridge (`Wave B`)
+
+- **Status:** `APPROVED` *(Wave B user decision — 22 Bosses migrated to 100% Datapack `item_display` + `interaction` hitboxes; awaiting live Paper 26.3 `TESTED`)*
+- **Plugin:** `TripMonogatariCore`
+- **Module:** `core/boss/BossHitboxBridgeListener.java`
+- **Exact capability required:** Forward melee (`PrePlayerAttackEntityEvent`) and projectile (`ProjectileHitEvent`) hits landed on enlarged multi-part `minecraft:interaction` hitbox shells (`tm.dp_hitbox`, `tm.boss_uid`, `tm.hitbox_{head,body,tail}`) directly to the invisible core boss entity with 250ms per-attacker ICD and Void Worm directional multiplier (`1.25×` head / `0.75×` body), solving the small vanilla hitbox issue on giant 3D boss models.
+- **Why Datapack cannot provide it:** Vanilla `minecraft:interaction` entities cannot natively forward weapon enchantments, critical hits, sweep damage, or arrow/trident velocity damage to a separate living entity synchronously without losing attacker attribution and weapon attributes.
+- **Datapack responsibilities retained:** All 22 Boss 3D rigs (`345` `item_display` parts), `32` positioned hitbox shells, animations, attacks, phase shifts, VFX, and loot drops (`dp_boss/*`).
+- **Rollback plan:** Switch `#boss_backend tm.cfg 0` (or `/tmtest boss backend mythic`) to fall back immediately to preserved `MythicMobs + BetterModel` configs.
+- **Last reviewed:** 2026-12-16
+
+---
+
 ## 3. Synchronous Boss Phase Gate Clamping, Pre-Damage Multipliers & 24h UTC Fatigue
 
 - **Status:** `NEEDS_TECHNICAL_VALIDATION` *(partial proven limitations, partial to be benchmarked on Paper 26.3)*
@@ -100,7 +143,7 @@
 
 ## 5. BetterModel 3.8 — 22 Custom 3D Boss Rigs & Smooth Animation Rendering
 
-- **Status:** `NEEDS_TECHNICAL_VALIDATION` *(Temporarily kept per locked Decision D4 in `STATUS.md`; NOT assumed permanently required)*
+- **Status:** `NEEDS_TECHNICAL_VALIDATION` *(Preserved as zero-downtime rollback backend `#boss_backend = 0` after Wave B migrated 22 Bosses to Datapack `item_display` + multi-part hitboxes)*
 - **Plugin:** `bettermodel-3.8.0-paper.jar`
 - **Module:** `plugin-config/BetterModel/models/trip_*.bbmodel` (22 models, 54–235 cubes each, 189 animation states)
 - **Exact capability required:** Render 22 complex articulated `.bbmodel` rigs (up to 235 cubes & 20 animations per boss, up to 3 simultaneous sisters in Witch Coven) with packet-level bone interpolation, `damagetint`, and smooth `li/lo` transition blending on Vanilla Client 26.3.

@@ -1,0 +1,23 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "mine": {
+      "trigger": "minecraft:item_durability_changed",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:enchantments": [
+              {
+                "enchantments": "trip_monogatari:haste_miner",
+                "levels": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:enchants/haste_miner_1"
+  }
+}

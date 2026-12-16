@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "trip_monogatari:item/spirit/spirit_soul_gale"
+  }
+}

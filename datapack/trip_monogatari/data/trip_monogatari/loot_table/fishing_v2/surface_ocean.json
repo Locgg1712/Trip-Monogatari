@@ -1,0 +1,29 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/tuna",
+          "weight": 32
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/atlantic_halibut",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:item/fish/pink_salmon",
+          "weight": 26
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:fishing_v2/fish/abyssal_angler",
+          "weight": 12
+        }
+      ]
+    }
+  ]
+}

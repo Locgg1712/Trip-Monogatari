@@ -18,6 +18,12 @@ scoreboard objectives add tm.boss_base_hp dummy
 scoreboard objectives add tm.boss_peak dummy
 scoreboard objectives add tm.boss_scaled_n dummy
 function trip_monogatari:boss_engine/init
+function trip_monogatari:dp_boss/init
+function trip_monogatari:dragon_addon/init
+function trip_monogatari:enchants/init
+function trip_monogatari:spirit_realm/init
+function trip_monogatari:classes/init
+function trip_monogatari:fishing_v2/init
 scoreboard objectives add tm.plague dummy
 scoreboard objectives add tm.plague_exp dummy
 scoreboard objectives add tm.d_h1 dummy
@@ -148,6 +154,7 @@ execute unless score #end_remastered tm.cfg matches 0..1 run scoreboard players 
 execute unless score #sol_carrot tm.cfg matches 0..1 run scoreboard players set #sol_carrot tm.cfg 1
 execute unless score #thirst_temp tm.cfg matches 0..1 run scoreboard players set #thirst_temp tm.cfg 1
 execute unless score #waystones tm.cfg matches 0..1 run scoreboard players set #waystones tm.cfg 1
+execute unless score #curios_dp tm.cfg matches 0..1 run scoreboard players set #curios_dp tm.cfg 0
 execute unless score #initialized tm.misc matches 1 run scoreboard players set #initialized tm.misc 1
 
 scoreboard players enable @a tm_dialog

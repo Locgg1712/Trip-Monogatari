@@ -1,0 +1,78 @@
+{
+  "description": {
+    "text": "Chống Va Đập",
+    "color": "#38BDF8"
+  },
+  "supported_items": [
+    "minecraft:elytra"
+  ],
+  "weight": 3,
+  "max_level": 2,
+  "min_cost": {
+    "base": 14,
+    "per_level_above_first": 12
+  },
+  "max_cost": {
+    "base": 46,
+    "per_level_above_first": 12
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "chest"
+  ],
+  "effects": {
+    "minecraft:damage_protection": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 6.0,
+            "per_level_above_first": 6.0
+          }
+        },
+        "requirements": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "flags": {
+                  "is_fall_flying": true
+                }
+              }
+            },
+            {
+              "type": "minecraft:damage_source_properties",
+              "predicate": {
+                "tags": [
+                  {
+                    "id": "#minecraft:bypasses_armor",
+                    "expected": true
+                  },
+                  {
+                    "id": "#minecraft:bypasses_invulnerability",
+                    "expected": false
+                  },
+                  {
+                    "id": "#minecraft:is_fire",
+                    "expected": false
+                  },
+                  {
+                    "id": "#minecraft:is_drowning",
+                    "expected": false
+                  },
+                  {
+                    "id": "#minecraft:witch_resistant_to",
+                    "expected": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

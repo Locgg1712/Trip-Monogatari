@@ -1,0 +1,5 @@
+execute if score @s tm.sr_cinder_done matches 1.. unless items entity @s container.* minecraft:flint[minecraft:custom_data~{"trip_monogatari:spirit_soul":"FIRE"}] run loot give @s loot trip_monogatari:item/spirit/spirit_soul_flame
+execute if score @s tm.sr_nymara_done matches 1.. unless items entity @s container.* minecraft:flint[minecraft:custom_data~{"trip_monogatari:spirit_soul":"WATER"}] run loot give @s loot trip_monogatari:item/spirit/spirit_soul_tide
+execute if score @s tm.sr_zephyra_done matches 1.. unless items entity @s container.* minecraft:flint[minecraft:custom_data~{"trip_monogatari:spirit_soul":"AIR"}] run loot give @s loot trip_monogatari:item/spirit/spirit_soul_gale
+execute if score @s tm.sr_terrava_done matches 1.. unless items entity @s container.* minecraft:flint[minecraft:custom_data~{"trip_monogatari:spirit_soul":"EARTH"}] run loot give @s loot trip_monogatari:item/spirit/spirit_soul_stone
+tellraw @s [{"text":"[Spirit Realm] ","color":"aqua","bold":true},{"text":"Đã kiểm tra & khôi phục Spirit Soul hợp lệ (nếu bạn đã vượt Thử Thách và làm thất lạc).","color":"green"}]

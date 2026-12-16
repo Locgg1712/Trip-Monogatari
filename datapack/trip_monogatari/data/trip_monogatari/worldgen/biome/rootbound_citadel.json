@@ -1,0 +1,56 @@
+{
+  "temperature": 0.6,
+  "downfall": 0.7,
+  "has_precipitation": false,
+  "attributes": {
+    "minecraft:visual/fog_color": 3884850,
+    "minecraft:visual/sky_color": 2831908,
+    "minecraft:visual/water_fog_color": 2372383,
+    "minecraft:visual/ambient_particles": {
+      "modifier": "override",
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:spore_blossom_air"
+          },
+          "probability": 0.0025
+        }
+      ]
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "spawn_costs": {},
+      "spawns_by_category": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+      }
+    }
+  },
+  "effects": {
+    "water_color": 4880470,
+    "grass_color": 6128199,
+    "foliage_color": 5206075
+  },
+  "carvers": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:trees_old_growth_spruce_taiga",
+      "minecraft:patch_large_fern"
+    ],
+    []
+  ]
+}

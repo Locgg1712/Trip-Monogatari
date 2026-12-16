@@ -1,0 +1,111 @@
+{
+  "description": {
+    "text": "Hút Huyết",
+    "color": "#F43F5E"
+  },
+  "supported_items": "#minecraft:enchantable/sharp_weapon",
+  "weight": 3,
+  "max_level": 2,
+  "min_cost": {
+    "base": 14,
+    "per_level_above_first": 12
+  },
+  "max_cost": {
+    "base": 45,
+    "per_level_above_first": 12
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "minecraft:post_attack": [
+      {
+        "enchanted": "attacker",
+        "affected": "attacker",
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "trip_monogatari:enchants/vampiric_edge_1"
+        },
+        "requirements": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:damage_source_properties",
+              "predicate": {
+                "is_direct": true,
+                "tags": [
+                  {
+                    "id": "#trip_monogatari:melee",
+                    "expected": true
+                  },
+                  {
+                    "id": "#minecraft:bypasses_invulnerability",
+                    "expected": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:random_chance",
+              "chance": {
+                "type": "minecraft:enchantment_level",
+                "amount": {
+                  "type": "minecraft:lookup",
+                  "values": [
+                    1.0,
+                    0.0
+                  ],
+                  "fallback": 0.0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "enchanted": "attacker",
+        "affected": "attacker",
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "trip_monogatari:enchants/vampiric_edge_2"
+        },
+        "requirements": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:damage_source_properties",
+              "predicate": {
+                "is_direct": true,
+                "tags": [
+                  {
+                    "id": "#trip_monogatari:melee",
+                    "expected": true
+                  },
+                  {
+                    "id": "#minecraft:bypasses_invulnerability",
+                    "expected": false
+                  }
+                ]
+              }
+            },
+            {
+              "type": "minecraft:random_chance",
+              "chance": {
+                "type": "minecraft:enchantment_level",
+                "amount": {
+                  "type": "minecraft:lookup",
+                  "values": [
+                    0.0,
+                    1.0
+                  ],
+                  "fallback": 0.0
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

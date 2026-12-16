@@ -1,5 +1,7 @@
 package com.tripmonogatari.core;
 
+import com.tripmonogatari.core.command.TripCommand;
+import com.tripmonogatari.core.curios.CuriosGuiManager;
 import com.tripmonogatari.core.db.DatabaseManager;
 import com.tripmonogatari.core.guard.CustomItemCraftGuard;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -32,7 +34,6 @@ class Phase5KernelConfigTest {
 
         // Migrated to Datapack 26.3 (Waves 1-3) -> MUST be disabled by default (pass default true so missing keys fail!)
         assertFalse(cfg.getBoolean("guards.block-vanilla-ender-eye-portal", true), "EndPortalGuard is Datapack-owned");
-        assertFalse(cfg.getBoolean("curios.enabled", true), "Curios + Ironclad are Datapack-owned");
         assertFalse(cfg.getBoolean("race-element.enabled", true), "Race & Element are Datapack-owned");
         assertFalse(cfg.getBoolean("survival.waystones.enabled", true), "Waystones are Datapack-owned");
         assertFalse(cfg.getBoolean("survival.thirst-temp.enabled", true), "Thirst/Temp HUD is Datapack-owned");
@@ -46,16 +47,55 @@ class Phase5KernelConfigTest {
         // Proven Minimal-Kernel Exceptions -> MUST remain active
         assertTrue(cfg.getBoolean("guards.block-custom-item-vanilla-craft", false), "CustomItemCraftGuard is PLUGIN_REQUIRED");
         assertTrue(cfg.getBoolean("survival.backpacks.enabled", false), "BackpackManager (9->180 Shulker) is PLUGIN_REQUIRED");
+        assertTrue(cfg.getBoolean("curios.enabled", false), "CuriosGuiManager (6-slot drag-and-drop) is PLUGIN_REQUIRED");
         assertTrue(cfg.getBoolean("boss-system.enabled", false), "Boss synchronous PhaseGate/PreDmg/Meter kernel is active");
         assertTrue(cfg.getBoolean("boss-system.fatigue.enabled", false), "24h UTC Fatigue is active");
+
+        // B2 Curios caps preserved
+        assertEquals(0.0, cfg.getDouble("curios.caps.max-health", -1.0));
+        assertEquals(0.0, cfg.getDouble("curios.caps.attack-damage", -1.0));
+        assertEquals(6.0, cfg.getDouble("curios.caps.armor", -1.0));
+        assertEquals(0.20, cfg.getDouble("curios.caps.movement-speed-mult", -1.0));
+        assertEquals(4.0, cfg.getDouble("curios.caps.luck", -1.0));
+        assertEquals(0.5, cfg.getDouble("curios.caps.entity-interaction-range", -1.0));
     }
 
     @Test
     void customItemCraftGuardChecksOnlyCustomDataComponentNotAnvilOrBookText() {
         assertTrue(CustomItemCraftGuard.hasTripCustomData("[minecraft:custom_data={\"trip_monogatari:item\":\"element_focus\"}]"));
+        assertTrue(CustomItemCraftGuard.hasTripCustomData("[minecraft:custom_data={\"trip_monogatari:item\":\"curios_pouch\"}]"));
         assertFalse(CustomItemCraftGuard.hasTripCustomData("[minecraft:custom_name='\"trip_monogatari:renamed\"']"));
         assertFalse(CustomItemCraftGuard.hasTripCustomData("[minecraft:written_book_content={pages:[\"trip_monogatari:guide\"]}]"));
         assertFalse(CustomItemCraftGuard.hasTripCustomData(""));
+    }
+
+    @Test
+    void tripCommandRemovesPhysicalWaystoneBackpackAndCuriosTopLevelShortcuts() {
+        assertEquals(
+            Set.of("trip", "tm", "menu", "char", "nhanvat", "quest", "nhiemvu"),
+            TripCommand.REGISTERED_PLAYER_COMMANDS
+        );
+        for (String removed : Set.of("waystone", "ws", "backpack", "bp", "balo", "curios", "phukien")) {
+            assertFalse(
+                TripCommand.REGISTERED_PLAYER_COMMANDS.contains(removed),
+                "Physical-first Wave A must NOT register top-level command: " + removed
+            );
+        }
+    }
+
+    @Test
+    void curiosPouchMatcherRequiresScopedCustomDataAndRejectsSpoofedText() {
+        assertTrue(CuriosGuiManager.isCuriosPouchComponentString("[minecraft:custom_data={\"trip_monogatari:item\":\"curios_pouch\"}]"));
+        assertTrue(CuriosGuiManager.isCuriosPouchComponentString("[minecraft:custom_data={trip_monogatari:item:\"curios_pouch\"}]"));
+        assertTrue(CuriosGuiManager.isCuriosPouchComponentString("[minecraft:custom_data={tier:1,\"trip_monogatari:item\":\"curios_pouch\",v:2}]"));
+
+        assertFalse(CuriosGuiManager.isCuriosPouchComponentString("[minecraft:custom_data={\"trip_monogatari:item\":\"element_focus\"}]"));
+        assertFalse(CuriosGuiManager.isCuriosPouchComponentString("[minecraft:custom_data={\"trip_monogatari:item\":\"curios_pouch_fake\"}]"));
+        assertFalse(CuriosGuiManager.isCuriosPouchComponentString("[minecraft:custom_name='\"trip_monogatari:item\":\"curios_pouch\"']"));
+        assertFalse(CuriosGuiManager.isCuriosPouchComponentString("[minecraft:written_book_content={pages:['trip_monogatari:item:\"curios_pouch\"']}]"));
+        assertFalse(CuriosGuiManager.isCuriosPouchComponentString("[minecraft:custom_data={other:1},minecraft:custom_name='{\"trip_monogatari:item\":\"curios_pouch\"}']"));
+        assertFalse(CuriosGuiManager.isCuriosPouchComponentString(""));
+        assertFalse(CuriosGuiManager.isCuriosPouchComponentString(null));
     }
 
     @Test
@@ -84,21 +124,25 @@ class Phase5KernelConfigTest {
         Set<String> minimalTables = DatabaseManager.resolveRequiredTables(
             true,  // backpacks
             true,  // bossFatigue
-            false, // curios
+            true,  // curios (Wave A 6-slot drag-and-drop GUI)
             false, // waystones
             false, // graves
             false  // raceElement
         );
-        assertEquals(Set.of("meta", "handheld_backpacks", "boss_fatigue"), minimalTables);
+        assertEquals(
+            Set.of("meta", "spirit_profiles", "profile_audit_log", "handheld_backpacks", "boss_fatigue", "curios_slots"),
+            minimalTables
+        );
 
         Set<String> rollbackTables = DatabaseManager.resolveRequiredTables(
             true, true, true, true, true, true
         );
-        assertEquals(8, rollbackTables.size());
+        assertEquals(9, rollbackTables.size());
         assertTrue(rollbackTables.containsAll(Set.of(
-            "meta", "handheld_backpacks", "boss_fatigue",
+            "meta", "spirit_profiles", "profile_audit_log",
+            "handheld_backpacks", "boss_fatigue",
             "curios_slots", "waystones", "graves",
-            "player_profiles", "profile_audit_log"
+            "player_profiles"
         )));
     }
 }

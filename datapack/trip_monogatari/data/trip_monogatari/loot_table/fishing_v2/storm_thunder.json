@@ -1,0 +1,24 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:fishing_v2/fish/thunder_barracuda",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:fishing_v2/fish/tempest_marlin",
+          "weight": 35
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "trip_monogatari:fishing_v2/fish/abyssal_angler",
+          "weight": 25
+        }
+      ]
+    }
+  ]
+}

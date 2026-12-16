@@ -1,0 +1,48 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Mảnh Linh Giới II — Ánh Trăng",
+                  "color": "#70DCEB",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:spirit/spirit_fragment_2",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "rare",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "spirit_fragment_2",
+                  "trip_monogatari:spirit_fragment": 2
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Mảnh cổ vật thứ hai mở khóa Cổng Spirit Gate.",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "Đem tới Ancient Spirit Shrine để nạp vào cổng.",
+                    "color": "#70DCEB",
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

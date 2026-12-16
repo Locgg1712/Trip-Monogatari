@@ -16,12 +16,15 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
@@ -35,13 +38,19 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
+import java.util.regex.Pattern;
 
 /**
- * Anti-dupe 6-Slot Curios Accessory GUI (/trip curios) backed by async SQLite.
- * Connects directly to all 16 Step 5 Artifacts (head, ring, necklace, belt, hands, boots)
+ * Anti-dupe 6-Slot Curios Accessory GUI (opened physically via right-clicking `Hộp Cổ Vật` / `curios_pouch`)
+ * backed by async SQLite. Connects directly to all 16 Step 5 Artifacts (head, ring, necklace, belt, hands, boots)
  * and enforces hard stat caps to preserve server balance.
  */
 public final class CuriosGuiManager implements Listener {
+
+    private static final String CUSTOM_DATA_PREFIX = "minecraft:custom_data=";
+    private static final Pattern CURIOS_POUCH_PATTERN = Pattern.compile(
+        "(?:[{,]\\s*)[\"']?trip_monogatari:item[\"']?\\s*:\\s*[\"']curios_pouch[\"'](?=\\s*[,}])"
+    );
 
     public enum CurioSlot {
         HEAD(10, "head", "Ô Mũ Cổ Vật (Head)"),
@@ -117,9 +126,80 @@ public final class CuriosGuiManager implements Listener {
         return raw.contains(customItemKey);
     }
 
+    public static boolean isCuriosPouch(ItemStack item) {
+        if (item == null || item.getType().isAir() || !item.hasItemMeta()) {
+            return false;
+        }
+        return isCuriosPouchComponentString(item.getItemMeta().getAsComponentString());
+    }
+
+    public static boolean isCuriosPouchComponentString(String raw) {
+        if (raw == null || raw.isEmpty()) {
+            return false;
+        }
+        int idx = raw.indexOf(CUSTOM_DATA_PREFIX);
+        if (idx < 0) {
+            return false;
+        }
+        int pos = idx + CUSTOM_DATA_PREFIX.length();
+        while (pos < raw.length() && Character.isWhitespace(raw.charAt(pos))) {
+            pos++;
+        }
+        if (pos >= raw.length() || raw.charAt(pos) != '{') {
+            return false;
+        }
+        int start = pos;
+        int depth = 0;
+        char quoteChar = 0;
+        for (int i = start; i < raw.length(); i++) {
+            char c = raw.charAt(i);
+            if (quoteChar != 0) {
+                if (c == '\\' && i + 1 < raw.length()) {
+                    i++;
+                } else if (c == quoteChar) {
+                    quoteChar = 0;
+                }
+            } else {
+                if (c == '"' || c == '\'') {
+                    quoteChar = c;
+                } else if (c == '{') {
+                    depth++;
+                } else if (c == '}') {
+                    depth--;
+                    if (depth == 0) {
+                        String payload = raw.substring(start, i + 1);
+                        return CURIOS_POUCH_PATTERN.matcher(payload).find();
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onCuriosPouchUse(PlayerInteractEvent event) {
+        Action action = event.getAction();
+        if (action != Action.RIGHT_CLICK_AIR && action != Action.RIGHT_CLICK_BLOCK) {
+            return;
+        }
+        EquipmentSlot hand = event.getHand();
+        if (hand != EquipmentSlot.HAND && hand != EquipmentSlot.OFF_HAND) {
+            return;
+        }
+        if (!isCuriosPouch(event.getItem())) {
+            return;
+        }
+        event.setCancelled(true);
+        Player player = event.getPlayer();
+        if (player.getOpenInventory().getTopInventory().getHolder() instanceof CuriosHolder) {
+            return;
+        }
+        openGui(player);
+    }
+
     public void openGui(Player player) {
-        if (!plugin.getConfig().getBoolean("curios.enabled", false)) {
-            player.sendMessage(Component.text("✦ [Curios Datapack] Dùng /trigger tm_curios set 1 để mở 6 ô Cổ Vật!", NamedTextColor.AQUA));
+        if (!plugin.getConfig().getBoolean("curios.enabled", true)) {
+            player.sendMessage(Component.text("✦ [Curios] Khoang 6 ô Cổ Vật đang tắt trong config.yml.", NamedTextColor.RED));
             return;
         }
         CuriosHolder holder = new CuriosHolder(player.getUniqueId());
@@ -370,6 +450,9 @@ public final class CuriosGuiManager implements Listener {
 
     private static boolean isValidForSlot(ItemStack item, CurioSlot slot) {
         if (item == null || item.getType().isAir() || !item.hasItemMeta()) {
+            return false;
+        }
+        if (isCuriosPouch(item)) {
             return false;
         }
         // Prevent double-stacking Stellarity trinkets inside Trip's Curios GUI

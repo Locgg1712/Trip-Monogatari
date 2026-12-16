@@ -1,0 +1,30 @@
+{
+  "structures": [
+    {
+      "structure": "trip_monogatari:heart_of_spirits",
+      "weight": 2
+    },
+    {
+      "structure": "trip_monogatari:ember_sanctum",
+      "weight": 2
+    },
+    {
+      "structure": "trip_monogatari:moonwell_sanctum",
+      "weight": 2
+    },
+    {
+      "structure": "trip_monogatari:skyborne_monastery",
+      "weight": 2
+    },
+    {
+      "structure": "trip_monogatari:rootbound_citadel",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 22,
+    "separation": 8,
+    "salt": 94827153
+  }
+}

@@ -286,7 +286,7 @@ def check_phase5_plugin_shrink() -> None:
         expected_flags = [
             (("guards", "block-vanilla-ender-eye-portal"), False),
             (("guards", "block-custom-item-vanilla-craft"), True),
-            (("curios", "enabled"), False),
+            (("curios", "enabled"), True),
             (("race-element", "enabled"), False),
             (("survival", "waystones", "enabled"), False),
             (("survival", "thirst-temp", "enabled"), False),
@@ -376,7 +376,22 @@ def check_phase5_plugin_shrink() -> None:
         if death_cfg.get("entity") is not True or death_cfg.get("environmental") is not True:
             errors.append(f"[PHASE5-GRAVESX] GravesX grave.yml death.entity={death_cfg.get('entity')!r}, environmental={death_cfg.get('environmental')!r} (expected True)")
 
-    print("[PHASE5-CHECK] Zero-duplicate config, paper-plugin.yml deps, 20 DP boss drops, Boss Engine/VFX budget (<=80), refs & GravesX verified.")
+    # Wave A Guard: Zero-duplicate Curios (#curios_dp=0 in DP when Java CuriosGuiManager is active) + Physical Waystone W1 assets
+    init_mcf = dp_fn_root / "init.mcfunction"
+    if not init_mcf.exists() or "#curios_dp tm.cfg" not in init_mcf.read_text(encoding="utf-8"):
+        errors.append("[WAVEA-CURIOS] init.mcfunction missing '#curios_dp tm.cfg 0' zero-duplicate gate")
+    for req_dp in (
+        DP / "data/trip_monogatari/tags/block/waystone_passable.json",
+        DP / "data/trip_monogatari/tags/block/waystone_hazard.json",
+        DP / "data/trip_monogatari/advancement/event/waystone_interact.json",
+        DP / "data/trip_monogatari/advancement/event/waystone_place.json",
+        DP / "data/trip_monogatari/loot_table/item/curios_pouch.json",
+        DP / "data/trip_monogatari/recipe/curios_pouch.json",
+    ):
+        if not req_dp.exists():
+            errors.append(f"[WAVEA-ASSET] Missing required Wave A file: {req_dp.relative_to(ROOT)}")
+
+    print("[PHASE5-CHECK] Zero-duplicate config, paper-plugin.yml deps, 20 DP boss drops, Boss Engine/VFX budget (<=80), Wave A Waystone/Curios & GravesX verified.")
 
 
 def check_mc26_3_json_schemas() -> None:
@@ -437,6 +452,112 @@ def check_mc26_3_json_schemas() -> None:
     print(f"[MC26.3-SCHEMA] {checked} datapack JSONs checked for Paper 26.3 schema compliance.")
 
 
+def check_v4_waves_b_to_e() -> None:
+    """V4 Waves B, C, D1, D2, E Guard: Datapack Bosses, Dragon+Enchants, Spirit Realm, Classes, Fishing V2."""
+    dp_ns = DP / "data" / "trip_monogatari"
+    dp_fn = dp_ns / "function"
+
+    # Never overwrite Stellarity namespace
+    if (DP / "data" / "stellarity").exists():
+        errors.append("[V4-ISO] Datapack must NEVER overwrite 'data/stellarity/' namespace!")
+
+    # Wave B: 22 Datapack Boss rigs + textures + hooks
+    boss_spawns = list((dp_fn / "dp_boss" / "spawn").glob("*.mcfunction")) if (dp_fn / "dp_boss" / "spawn").exists() else []
+    boss_texs = list((RP / "assets" / "trip_monogatari" / "textures" / "entity" / "boss_dp").glob("*.png")) if (RP / "assets" / "trip_monogatari" / "textures" / "entity" / "boss_dp").exists() else []
+    if len(boss_spawns) < 22:
+        errors.append(f"[WAVEB-BOSS] Expected >=22 dp_boss/spawn/*.mcfunction, found {len(boss_spawns)}")
+    if len(boss_texs) < 22:
+        errors.append(f"[WAVEB-TEX] Expected >=22 textures/entity/boss_dp/*.png, found {len(boss_texs)}")
+    for req in ("dp_boss/init", "dp_boss/tick", "dp_boss/despawn_all"):
+        if not (dp_fn / f"{req}.mcfunction").exists():
+            errors.append(f"[WAVEB-FN] Missing trip_monogatari:{req}")
+
+    # Wave C: True Ending Dragon Add-on + 26 Curated Enchants (zero BeyondEnchant)
+    for req in ("dragon_addon/init", "dragon_addon/tick_1s", "enchants/init", "enchants/tick_1s"):
+        if not (dp_fn / f"{req}.mcfunction").exists():
+            errors.append(f"[WAVEC-FN] Missing trip_monogatari:{req}")
+    ench_jsons = list((dp_ns / "enchantment").rglob("*.json")) if (dp_ns / "enchantment").exists() else []
+    if len(ench_jsons) < 38:
+        errors.append(f"[WAVEC-ENCH] Expected >=38 enchantments (12 technical + 26 custom), found {len(ench_jsons)}")
+    mc_ench_tags = DP / "data" / "minecraft" / "tags" / "enchantment"
+    if mc_ench_tags.exists():
+        for tf in mc_ench_tags.glob("*.json"):
+            td = json.loads(tf.read_text(encoding="utf-8"))
+            if td.get("replace") is not False:
+                errors.append(f"[WAVEC-TAG] {tf.relative_to(ROOT)} must set '\"replace\": false'")
+
+    # Wave D1: Spirit Realm dimension, 5 biomes, standalone noise_router, 6 NBTs, 4 Souls, 12 Bending Gems, Java tag contract
+    for req_p in (
+        dp_ns / "dimension_type" / "spirit_realm.json",
+        dp_ns / "dimension" / "spirit_realm.json",
+        dp_ns / "worldgen" / "noise_settings" / "spirit_realm.json",
+        dp_ns / "dialog" / "spirit_journal.json",
+        dp_fn / "spirit_realm" / "init.mcfunction",
+        dp_fn / "spirit_realm" / "tick_1s.mcfunction",
+        dp_fn / "ability" / "tick_1t.mcfunction",
+    ):
+        if not req_p.exists():
+            errors.append(f"[WAVED1-ASSET] Missing {req_p.relative_to(ROOT)}")
+    ns_path = dp_ns / "worldgen" / "noise_settings" / "spirit_realm.json"
+    if ns_path.exists() and "effective_continentalness" in ns_path.read_text(encoding="utf-8"):
+        errors.append("[WAVED1-NOISE] spirit_realm noise_settings must not depend on Terralith-only effective_continentalness")
+    sr_biomes = list((dp_ns / "worldgen" / "biome").glob("*.json")) if (dp_ns / "worldgen" / "biome").exists() else []
+    if len(sr_biomes) < 5:
+        errors.append(f"[WAVED1-BIOME] Expected >=5 Spirit Realm biomes, found {len(sr_biomes)}")
+    for nbt_name in ("heart_of_spirits", "ember_sanctum", "moonwell_sanctum", "skyborne_monastery", "rootbound_citadel", "ancient_spirit_shrine"):
+        np = dp_ns / "structure" / f"{nbt_name}.nbt"
+        if not np.exists() or np.read_bytes()[:2] != b"\x1f\x8b":
+            errors.append(f"[WAVED1-NBT] Missing or non-GZIP structure NBT: {np.relative_to(ROOT)}")
+    for soul in ("spirit_soul_flame", "spirit_soul_tide", "spirit_soul_gale", "spirit_soul_stone"):
+        if not (dp_ns / "loot_table" / "item" / "spirit" / f"{soul}.json").exists():
+            errors.append(f"[WAVED1-SOUL] Missing loot_table/item/spirit/{soul}.json")
+    for el in ("fire", "water", "air", "earth"):
+        for slot in (1, 2, 3):
+            if not (dp_ns / "loot_table" / "item" / "bending" / f"{el}_{slot}.json").exists():
+                errors.append(f"[WAVED1-GEM] Missing loot_table/item/bending/{el}_{slot}.json")
+        rew = dp_fn / "spirit_realm" / "trials" / f"reward_{el}.mcfunction"
+        if not rew.exists() or f"tm.spirit_trial_done.{el.upper()}" not in rew.read_text(encoding="utf-8"):
+            errors.append(f"[WAVED1-BRIDGE] reward_{el}.mcfunction missing Java bridge tag tm.spirit_trial_done.{el.upper()}")
+
+    # Wave D2: 5 Classes & Extensible Skill Tree
+    if not (ROOT / "tools" / "class_skill_tree_schema.json").exists():
+        errors.append("[WAVED2-SCHEMA] Missing tools/class_skill_tree_schema.json")
+    for req_p in (
+        dp_fn / "classes" / "init.mcfunction",
+        dp_fn / "classes" / "tick_1s.mcfunction",
+        dp_ns / "dialog" / "class_hub.json",
+        dp_ns / "loot_table" / "item" / "class_codex.json",
+    ):
+        if not req_p.exists():
+            errors.append(f"[WAVED2-ASSET] Missing {req_p.relative_to(ROOT)}")
+
+    # Wave E: Tide-Style Fishing V2 (Stellarity End-Safe)
+    for req_p in (
+        dp_fn / "fishing_v2" / "init.mcfunction",
+        dp_fn / "fishing_v2" / "tick_2t.mcfunction",
+        dp_fn / "fishing_v2" / "tick_1s.mcfunction",
+        dp_ns / "dialog" / "fishing_journal.json",
+        dp_ns / "loot_table" / "item" / "fishing_journal.json",
+    ):
+        if not req_p.exists():
+            errors.append(f"[WAVEE-ASSET] Missing {req_p.relative_to(ROOT)}")
+    fv2_tick = dp_fn / "fishing_v2" / "tick_2t.mcfunction"
+    if fv2_tick.exists() and "dim/is_end" not in fv2_tick.read_text(encoding="utf-8"):
+        errors.append("[WAVEE-END-SAFE] fishing_v2/tick_2t.mcfunction missing Stellarity End dimension guard (dim/is_end)")
+
+    # Verify Batch-1 + Batch-2 hooks wired in init.mcfunction and main.mcfunction
+    init_txt = (dp_fn / "init.mcfunction").read_text(encoding="utf-8")
+    main_txt = (dp_fn / "main.mcfunction").read_text(encoding="utf-8")
+    for hook in ("dp_boss/init", "dragon_addon/init", "enchants/init", "spirit_realm/init", "classes/init", "fishing_v2/init"):
+        if hook not in init_txt:
+            errors.append(f"[V4-HOOK] init.mcfunction missing hook: {hook}")
+    for hook in ("dp_boss/tick", "dragon_addon/tick_1s", "enchants/tick_1s", "ability/tick_1t", "spirit_realm/tick_1s", "classes/tick_1s", "fishing_v2/tick_2t", "fishing_v2/tick_1s"):
+        if hook not in main_txt:
+            errors.append(f"[V4-HOOK] main.mcfunction missing hook: {hook}")
+
+    print(f"[V4-WAVES-CHECK] Wave B ({len(boss_spawns)} DP bosses) | Wave C ({len(ench_jsons)} enchants) | Wave D1 ({len(sr_biomes)} Spirit biomes, 6 NBTs, 4 Souls, 12 Gems) | Wave D2 (5 classes) | Wave E (Fishing V2 End-Safe) verified.")
+
+
 def main() -> int:
     check_dp_lint()
     check_mc26_3_json_schemas()
@@ -444,6 +565,7 @@ def main() -> int:
     check_plugin_configs()
     check_dist_rp_zero_shaders()
     check_phase5_plugin_shrink()
+    check_v4_waves_b_to_e()
 
     if warnings:
         print("\nWARNINGS:")

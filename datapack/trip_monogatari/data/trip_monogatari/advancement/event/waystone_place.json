@@ -1,0 +1,21 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "place_lodestone": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "minecraft:lodestone"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:survival/waystones/on_place"
+  }
+}

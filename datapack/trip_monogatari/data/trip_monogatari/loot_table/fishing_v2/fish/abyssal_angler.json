@@ -1,0 +1,70 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_salmon",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Cá Quỷ Vực Thẳm (Abyssal Angler)",
+                  "color": "#EC4899",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:fishing_abyssal_angler",
+                "minecraft:food": {
+                  "nutrition": 9,
+                  "saturation": 11.2,
+                  "can_always_eat": true
+                },
+                "minecraft:consumable": {
+                  "consume_seconds": 1.4,
+                  "animation": "eat",
+                  "on_consume_effects": [
+                    {
+                      "type": "minecraft:apply_effects",
+                      "effects": [
+                        {
+                          "id": "minecraft:conduit_power",
+                          "duration": 400,
+                          "amplifier": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "minecraft:rarity": "rare",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "fish_abyssal_angler",
+                  "trip_monogatari:is_custom_fish": true,
+                  "trip_monogatari:fish_zone": "storm_thunder"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Đặc sản vùng: Vực Thẳm / Bão Tố",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "Ăn để nhận hiệu ứng đặc biệt từ loài cá!",
+                  "color": "green",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

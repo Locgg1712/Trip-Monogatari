@@ -1,0 +1,16 @@
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:1}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:2}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:3}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:4}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:5}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:6}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:7}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:8}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:9}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:10}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:11}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:12}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:13}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:14}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:15}
+$function trip_monogatari:survival/waystones/check_slot {pid:$(pid),slot:16}

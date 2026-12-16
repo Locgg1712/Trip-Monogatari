@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "trip_monogatari:ancient_spirit_shrine",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 14,
+    "salt": 61842907
+  }
+}

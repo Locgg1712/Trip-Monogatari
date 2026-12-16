@@ -161,10 +161,18 @@ public final class TmTestCommand implements BasicCommand {
     private void handleQuickSpawn(CommandSender sender, String[] args, int bossArgIdx) {
         if (!checkModePermission(sender, SafetyMode.CONTROLLED)) return;
         if (args.length <= bossArgIdx) {
-            sender.sendMessage(Component.text("Usage: /tmtest spawn <boss_id|TRIP_BOSS_ID> — Ví dụ: /tmtest spawn tremorzilla", NamedTextColor.YELLOW));
+            sender.sendMessage(Component.text("Usage: /tmtest spawn <boss_id|TRIP_BOSS_ID> [legacy] — Ví dụ: /tmtest spawn tremorzilla", NamedTextColor.YELLOW));
             return;
         }
         String raw = args[bossArgIdx].trim();
+        String modeArg = args.length > bossArgIdx + 1 ? args[bossArgIdx + 1].trim().toLowerCase(Locale.ROOT) : "";
+        boolean forceLegacy = "legacy".equals(modeArg) || "mythic".equals(modeArg);
+        boolean forceDatapack = "datapack".equals(modeArg) || "dp".equals(modeArg);
+        if (!modeArg.isEmpty() && !forceLegacy && !forceDatapack) {
+            sender.sendMessage(Component.text("✖ Tham số backend không hợp lệ: '" + modeArg + "'. Dùng `legacy` hoặc `datapack` (hoặc bỏ trống).", NamedTextColor.RED));
+            return;
+        }
+
         Optional<BossEntry> catalogEntry = BossLocationCatalog.find(raw);
         String mobId = catalogEntry.map(BossEntry::mythicId).orElse(raw);
         if (!ScenarioDefinition.SAFE_IDENTIFIER.matcher(mobId).matches()) {
@@ -177,8 +185,21 @@ public final class TmTestCommand implements BasicCommand {
         TestSession s = ensureControlledSessionForQuickSpawn(sender, actorId, actor != null ? actor.getWorld().getName() : null);
         if (s == null) return;
 
-        AssertionRecord rec = runSingleAction(s, actor, "boss.summon", Map.of("mob_id", mobId));
-        reportLastAction(sender, "spawn " + mobId, rec);
+        boolean useDatapack = !forceLegacy
+            && catalogEntry.isPresent()
+            && (forceDatapack || plugin.getBossLocatorService().isDatapackBossBackend());
+
+        AssertionRecord rec;
+        String label;
+        if (useDatapack) {
+            BossEntry entry = catalogEntry.get();
+            rec = plugin.getBossLocatorService().spawnDatapackBoss(s, actor, entry);
+            label = "spawn " + entry.bossId() + " [Datapack Engine]";
+        } else {
+            rec = runSingleAction(s, actor, "boss.summon", Map.of("mob_id", mobId));
+            label = "spawn " + mobId + " [Legacy MythicMobs]";
+        }
+        reportLastAction(sender, label, rec);
 
         if (actor != null) {
             if (actor.getGameMode() == GameMode.CREATIVE) {
@@ -192,6 +213,10 @@ public final class TmTestCommand implements BasicCommand {
                     .append(BossLocatorService.chatBtn("[Xem Hiệu Ứng VFX]", "/tmtest vfx " + b.bossId(), "Trình chiếu VFX của " + b.displayName(), NamedTextColor.LIGHT_PURPLE))
                     .append(Component.text(" "))
                     .append(BossLocatorService.chatBtn("[TP Tới Đền/Công Trình]", "/tmtest tp " + b.bossId(), "Dịch tới nơi triệu hồi thật của Boss", NamedTextColor.AQUA))
+                    .append(Component.text(" "))
+                    .append(useDatapack
+                        ? BossLocatorService.chatBtn("[So Sánh Legacy]", "/tmtest spawn " + b.bossId() + " legacy", "Triệu hồi bản MythicMobs để so sánh", NamedTextColor.GOLD)
+                        : BossLocatorService.chatBtn("[So Sánh Datapack]", "/tmtest spawn " + b.bossId() + " datapack", "Triệu hồi bản Datapack 26.3 để so sánh", NamedTextColor.GREEN))
                     .append(Component.text(" "));
             }
             actions = actions
@@ -297,25 +322,32 @@ public final class TmTestCommand implements BasicCommand {
             ));
         }
 
-        // Also sweep any nearby datapack-triggered `trip_boss` test mobs within 64 blocks of the player
+        // 1. Run Datapack Boss Engine global despawn (cleans cores, rigs, and interaction hitboxes)
+        boolean dpDespawned = plugin.getBossLocatorService().despawnAllDatapackBosses();
+
+        // 2. Also sweep any nearby datapack-triggered `trip_boss` / `tm.dp_*` test entities within 64 blocks of the player
         int nearbyBossesRemoved = 0;
         if (sender instanceof Player p) {
             for (Entity e : p.getNearbyEntities(64, 64, 64)) {
-                if (!(e instanceof LivingEntity)) continue;
                 if (e instanceof Player || e instanceof Villager) continue;
                 if (e instanceof Tameable t && t.isTamed()) continue;
-                if (e.getScoreboardTags().contains("trip_boss") || e.getScoreboardTags().contains("tm.test_spawned")) {
+                Set<String> tags = e.getScoreboardTags();
+                boolean isDpAux = tags.contains("tm.dp_boss_core")
+                    || tags.contains("tm.dp_hitbox")
+                    || tags.contains("tm.dp_rig");
+                boolean isBossLiving = (e instanceof LivingEntity)
+                    && (tags.contains("trip_boss") || tags.contains("tm.test_spawned"));
+                if (isDpAux || isBossLiving) {
                     e.remove();
                     nearbyBossesRemoved++;
                 }
             }
         }
-        if (active.isEmpty() || nearbyBossesRemoved > 0) {
-            sender.sendMessage(Component.text(
-                "✔ Đã dọn thêm " + nearbyBossesRemoved + " Boss/thực thể test (`trip_boss`) trong bán kính 64 block (Session removed=" + sessionRemoved + ").",
-                NamedTextColor.GREEN
-            ));
-        }
+        sender.sendMessage(Component.text(
+            "✔ Đã chạy `dp_boss/despawn_all` (" + (dpDespawned ? "OK" : "skipped")
+                + ") và dọn thêm " + nearbyBossesRemoved + " thực thể test trong bán kính 64 block (Session removed=" + sessionRemoved + ").",
+            NamedTextColor.GREEN
+        ));
     }
 
     private void handleQuickRun(CommandSender sender, String[] args) {
@@ -330,7 +362,8 @@ public final class TmTestCommand implements BasicCommand {
         sender.sendMessage(Component.text("═══ TripMonogatari TestSuite — Menu Lệnh Nhanh ═══", NamedTextColor.GOLD, TextDecoration.BOLD));
         sender.sendMessage(helpLine("/tmtest", "Mở thẳng Giao Diện GUI kiểm thử (20 Boss & Scenarios)", "/tmtest gui"));
         sender.sendMessage(helpLine("/tmtest tp <boss>", "Dịch tới Đền Triệu Hồi / Công Trình THẬT + phát Vật Triệu Hồi", "/tmtest gui bosses"));
-        sender.sendMessage(helpLine("/tmtest spawn <boss>", "Triệu hồi trực tiếp Boss ngay trước mặt (spot-test)", "/tmtest gui bosses"));
+        sender.sendMessage(helpLine("/tmtest spawn <boss> [legacy]", "Triệu hồi Boss (Datapack Engine mặc định, thêm `legacy` để dùng MythicMobs)", "/tmtest gui bosses"));
+        sender.sendMessage(helpLine("/tmtest boss backend <datapack|mythic>", "Chuyển đổi nhanh giữa 100% Datapack Boss Engine và MythicMobs Rollback", "/tmtest boss backend"));
         sender.sendMessage(helpLine("/tmtest vfx <boss>", "Xem thử toàn bộ hiệu ứng hạt VFX (Phase 2 + Cast + Phase 3)", "/tmtest vfx tremorzilla"));
         sender.sendMessage(helpLine("/tmtest kit", "Nhận bộ Giáp/Kiếm test + 6 Vật Triệu Hồi Đền Tế", "/tmtest kit"));
         sender.sendMessage(helpLine("/tmtest clean", "Dọn dẹp Boss test & thực thể của phiên hiện tại", "/tmtest clean"));
@@ -523,6 +556,7 @@ public final class TmTestCommand implements BasicCommand {
             case "tp", "locate" -> handleBossLocateTeleport(sender, args, 2);
             case "vfx" -> handleBossVfx(sender, args, 2);
             case "spawn" -> handleQuickSpawn(sender, args, 2);
+            case "backend" -> handleBossBackend(sender, args);
             case "inspect" -> {
                 TestSession s = plugin.getSessionManager().requireSessionAccess(actorId, true, SafetyMode.SAFE);
                 reportLastAction(sender, "boss.inspect", runSingleAction(s, actor, "boss.inspect", Map.of()));
@@ -540,8 +574,50 @@ public final class TmTestCommand implements BasicCommand {
                 reportLastAction(sender, "boss.combat_gate_test " + thresholds, runSingleAction(s, actor, "boss.combat_gate_test", Map.of("thresholds", thresholds)));
             }
             case "cleanup" -> handleCleanup(sender);
-            default -> sender.sendMessage(Component.text("Usage: /tmtest boss <list|tp <id>|spawn <id>|vfx <id>|inspect|directhp <pct>|combatgate [pct]|cleanup>", NamedTextColor.YELLOW));
+            default -> sender.sendMessage(Component.text("Usage: /tmtest boss <list|tp <id>|spawn <id> [legacy]|backend <datapack|mythic>|vfx <id>|inspect|directhp <pct>|combatgate [pct]|cleanup>", NamedTextColor.YELLOW));
         }
+    }
+
+    private void handleBossBackend(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            boolean isDp = plugin.getBossLocatorService().isDatapackBossBackend();
+            sender.sendMessage(Component.text(
+                "✦ Boss Backend hiện tại: " + (isDp ? "DATAPACK (#boss_backend = 1)" : "MYTHIC ROLLBACK (#boss_backend = 0)"),
+                isDp ? NamedTextColor.GREEN : NamedTextColor.GOLD
+            ));
+            sender.sendMessage(Component.text("• Chuyển nhanh: ", NamedTextColor.GRAY)
+                .append(BossLocatorService.chatBtn("[Datapack Engine]", "/tmtest boss backend datapack", "Đặt #boss_backend tm.cfg = 1", NamedTextColor.GREEN))
+                .append(Component.text(" "))
+                .append(BossLocatorService.chatBtn("[MythicMobs Rollback]", "/tmtest boss backend mythic", "Đặt #boss_backend tm.cfg = 0", NamedTextColor.GOLD)));
+            return;
+        }
+        if (!checkModePermission(sender, SafetyMode.CONTROLLED)) return;
+
+        String mode = args[2].trim().toLowerCase(Locale.ROOT);
+        boolean datapack;
+        if ("datapack".equals(mode) || "dp".equals(mode) || "1".equals(mode)) {
+            datapack = true;
+        } else if ("mythic".equals(mode) || "legacy".equals(mode) || "mm".equals(mode) || "0".equals(mode)) {
+            datapack = false;
+        } else {
+            sender.sendMessage(Component.text("Usage: /tmtest boss backend <datapack|mythic>", NamedTextColor.YELLOW));
+            return;
+        }
+
+        plugin.getBossLocatorService().setBossBackend(datapack);
+        String backendName = datapack ? "datapack" : "mythic";
+        sender.sendMessage(Component.text(
+            datapack
+                ? "✔ Đã chuyển Boss Backend sang 100% Datapack Boss Engine (`#boss_backend tm.cfg = 1`)."
+                : "✔ Đã chuyển Boss Backend sang MythicMobs/BetterModel Rollback (`#boss_backend tm.cfg = 0`).",
+            datapack ? NamedTextColor.GREEN : NamedTextColor.GOLD
+        ));
+        plugin.getSessionManager().getActiveSession().ifPresent(s ->
+            s.recordEvent("INFO", "BOSS", "BOSS_BACKEND_SWITCHED", actorUuid(sender).toString(),
+                sender instanceof Player p ? p.getWorld().getName() : null,
+                "Switched boss backend to " + backendName,
+                Map.of("backend", backendName, "score", datapack ? 1 : 0))
+        );
     }
 
     private void handleMob(CommandSender sender, String[] args) {
@@ -803,7 +879,7 @@ public final class TmTestCommand implements BasicCommand {
                 case "run" -> plugin.getScenarios().keySet().stream().filter(o -> o.toLowerCase(Locale.ROOT).startsWith(cur)).toList();
                 case "gui" -> List.of("dashboard", "bosses", "scenarios").stream().filter(o -> o.startsWith(cur)).toList();
                 case "session" -> List.of("create", "confirm", "info", "close").stream().filter(o -> o.startsWith(cur)).toList();
-                case "boss" -> List.of("list", "tp", "locate", "spawn", "vfx", "inspect", "directhp", "combatgate", "cleanup").stream().filter(o -> o.startsWith(cur)).toList();
+                case "boss" -> List.of("list", "tp", "locate", "spawn", "backend", "vfx", "inspect", "directhp", "combatgate", "cleanup").stream().filter(o -> o.startsWith(cur)).toList();
                 case "mob" -> List.of("list", "spawn", "dummy").stream().filter(o -> o.startsWith(cur)).toList();
                 case "skill" -> List.of("list", "search", "cast").stream().filter(o -> o.startsWith(cur)).toList();
                 case "location" -> List.of("list", "set", "tp").stream().filter(o -> o.startsWith(cur)).toList();
@@ -814,6 +890,9 @@ public final class TmTestCommand implements BasicCommand {
             };
         }
         if (args.length == 3) {
+            if ("spawn".equals(sub)) {
+                return List.of("legacy", "datapack").stream().filter(o -> o.startsWith(cur)).toList();
+            }
             if ("session".equals(sub) && "create".equalsIgnoreCase(args[1])) {
                 return List.of("SAFE", "CONTROLLED", "DESTRUCTIVE").stream().filter(o -> o.toLowerCase(Locale.ROOT).startsWith(cur)).toList();
             }
@@ -829,12 +908,18 @@ public final class TmTestCommand implements BasicCommand {
             if ("boss".equals(sub) && "spawn".equalsIgnoreCase(args[1])) {
                 return suggestBossIds(cur, true);
             }
+            if ("boss".equals(sub) && "backend".equalsIgnoreCase(args[1])) {
+                return List.of("datapack", "mythic").stream().filter(o -> o.startsWith(cur)).toList();
+            }
             if ("mob".equals(sub) && "spawn".equalsIgnoreCase(args[1])) {
                 return plugin.getRegistryScanner().scanLiveServer().mobIds().stream().filter(o -> o.toLowerCase(Locale.ROOT).startsWith(cur)).toList();
             }
             if ("location".equals(sub) && "tp".equalsIgnoreCase(args[1])) {
                 return plugin.getSavedLocations().keySet().stream().filter(o -> o.toLowerCase(Locale.ROOT).startsWith(cur)).toList();
             }
+        }
+        if (args.length == 4 && "boss".equals(sub) && "spawn".equalsIgnoreCase(args[1])) {
+            return List.of("legacy", "datapack").stream().filter(o -> o.startsWith(cur)).toList();
         }
         return List.of();
     }

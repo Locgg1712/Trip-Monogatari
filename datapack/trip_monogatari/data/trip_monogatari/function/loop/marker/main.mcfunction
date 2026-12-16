@@ -7,3 +7,4 @@ execute if entity @s[tag=tm.summon_altar] run function trip_monogatari:summon_al
 execute if entity @s[tag=tm.lava_fish_node] run function trip_monogatari:fishing/lava_node/tick
 execute if entity @s[tag=tm.vfx_ctrl] run function trip_monogatari:boss_vfx/tick_ctrl
 execute if entity @s[tag=tm.wp_telegraph] run function trip_monogatari:item/active/tick_telegraph
+execute if score #tick tm.clock matches 0 if entity @s[tag=tm.waystone_node] run function trip_monogatari:survival/waystones/tick_node

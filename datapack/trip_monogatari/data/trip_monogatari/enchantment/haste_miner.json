@@ -1,0 +1,22 @@
+{
+  "description": {
+    "text": "Đào Thần Tốc",
+    "color": "#FDE047"
+  },
+  "supported_items": "#minecraft:enchantable/mining",
+  "weight": 4,
+  "max_level": 2,
+  "min_cost": {
+    "base": 14,
+    "per_level_above_first": 12
+  },
+  "max_cost": {
+    "base": 46,
+    "per_level_above_first": 12
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {}
+}

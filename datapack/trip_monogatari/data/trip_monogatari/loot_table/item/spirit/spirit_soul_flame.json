@@ -1,0 +1,54 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Spirit Soul: Flame",
+                  "color": "#F07824",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:spirit/spirit_soul_flame",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:is_fire"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "spirit_soul_flame",
+                  "trip_monogatari:spirit_soul": "FIRE",
+                  "trip_monogatari:soul_bound": true
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Linh Hồn Nguyên Tố Hỏa do Cinderheart trao tặng.",
+                    "color": "#FFD45A",
+                    "italic": false
+                  },
+                  {
+                    "text": "Mang tới Điện Tâm Linh (Heart of Spirits) để liên kết Hỏa.",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "text": "❝ Ngọn lửa mạnh nhất biết mình cần bảo vệ điều gì. ❞",
+                    "color": "#AAAAAA",
+                    "italic": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

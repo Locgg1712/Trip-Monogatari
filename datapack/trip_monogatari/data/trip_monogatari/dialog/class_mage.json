@@ -1,0 +1,140 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✦ Cây Kỹ Năng: Pháp Sư",
+    "color": "#A855F7",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Tinh thông Cộng Hưởng giảm hồi chiêu, Kết Giới Hộ Mệnh và tia phép Tinh Tú (0 Mana bloat).\n• Cộng Hưởng (Tập Trung / Hồi Chiêu): Mạch Năng Lượng [1đ] → Dòng Chảy Tập Trung [2đ] → Cộng Hưởng Tinh Thuần [3đ]\n• Hộ Mệnh (Kết Giới / Tiện Ích): Áo Choàng Ma Pháp [1đ] → Kháng Chấn Khí Quyển [2đ] → Kết Giới Hộ Mệnh [3đ]\n• Tinh Tú (Phép / AoE): Tia Sáng Tinh Tú [1đ] → Vùng Cộng Hưởng Rộng [2đ] → Tinh Cầu Phá Hủy [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 3,
+  "actions": [
+    {
+      "label": {
+        "text": "[T1·1đ] Mạch Năng Lượng (Cộng Hưởng)",
+        "color": "#C084FC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 110"
+      }
+    },
+    {
+      "label": {
+        "text": "[T1·1đ] Áo Choàng Ma Pháp (Hộ Mệnh)",
+        "color": "#818CF8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 113"
+      }
+    },
+    {
+      "label": {
+        "text": "[T1·1đ] Tia Sáng Tinh Tú (Tinh Tú)",
+        "color": "#E879F9"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 116"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Dòng Chảy Tập Trung (Cộng Hưởng)",
+        "color": "#C084FC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 111"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Kháng Chấn Khí Quyển (Hộ Mệnh)",
+        "color": "#818CF8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 114"
+      }
+    },
+    {
+      "label": {
+        "text": "[T2·2đ] Vùng Cộng Hưởng Rộng (Tinh Tú)",
+        "color": "#E879F9"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 117"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Cộng Hưởng Tinh Thuần (Cộng Hưởng)",
+        "color": "#C084FC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 112"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Kết Giới Hộ Mệnh (Hộ Mệnh)",
+        "color": "#818CF8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 115"
+      }
+    },
+    {
+      "label": {
+        "text": "[T3·3đ] Tinh Cầu Phá Hủy (Tinh Tú)",
+        "color": "#E879F9"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 118"
+      }
+    },
+    {
+      "label": {
+        "text": "📊 Xem Điểm & Nút Đã Mở",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "♻ Tẩy Điểm Kỹ Năng",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 9"
+      }
+    },
+    {
+      "label": {
+        "text": "⬅ Về Sổ Chức Nghiệp",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 1"
+      }
+    }
+  ]
+}

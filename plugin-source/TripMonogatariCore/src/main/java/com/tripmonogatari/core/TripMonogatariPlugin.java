@@ -1,6 +1,7 @@
 package com.tripmonogatari.core;
 
 import com.tripmonogatari.core.boss.BossCombatListener;
+import com.tripmonogatari.core.boss.BossHitboxBridgeListener;
 import com.tripmonogatari.core.boss.BossMechanicsListener;
 import com.tripmonogatari.core.boss.BossSpawnBridgeTask;
 import com.tripmonogatari.core.character.AwakeningManager;
@@ -18,6 +19,8 @@ import com.tripmonogatari.core.equipment.EquipmentSetBonusListener;
 import com.tripmonogatari.core.equipment.SmithingEquipmentListener;
 import com.tripmonogatari.core.guard.CustomItemCraftGuard;
 import com.tripmonogatari.core.guard.EndPortalGuardListener;
+import com.tripmonogatari.core.spirit.SpiritProfileManager;
+import com.tripmonogatari.core.spirit.SpiritSoulListener;
 import com.tripmonogatari.core.survival.BackpackManager;
 import com.tripmonogatari.core.survival.CorpseGraveManager;
 import com.tripmonogatari.core.survival.ThirstTempTask;
@@ -31,13 +34,14 @@ import java.io.File;
  * Main entrypoint for TripMonogatariCore (Paper 26.3 — Phase 5 Minimal Kernel).
  *
  * Under Trip Monogatari's Datapack-First architecture, all migrated gameplay modules
- * (EndPortalGuard, Thirst/Temp HUD, Waystones, WHQ Altar/Combat, Curios + Ironclad,
+ * (EndPortalGuard, Thirst/Temp HUD, Waystones, WHQ Altar/Combat,
  * 8 Races x 9 Elements, Boss Drops/Scaling/Altar Rank/Plague/Dummy) are disabled by default
  * and lazily instantiated ONLY if an admin flips their rollback toggle in config.yml.
  *
  * Active minimal-kernel exceptions (registered in .ai/PLUGIN_EXCEPTION_REGISTER.md):
  *  - CustomItemCraftGuard (vanilla recipes ignore custom_data / repairitem)
  *  - BackpackManager (handheld 9->180 slot 4-page Shulker-compatible GUI + SQLite)
+ *  - CuriosGuiManager + IroncladCounterListener (6-slot drag-and-drop Curios GUI via `curios_pouch` + SQLite)
  *  - Boss Combat/Mechanics Kernel (synchronous Phase Gate clamp, Phylactery lethal guard,
  *    pre-damage directional/parry/recovery math, 24h UTC Fatigue, multi-role meter)
  *  - EquipmentSetBonusListener -10% Soul Decay heal reduction hook (EntityRegainHealthEvent)
@@ -47,6 +51,7 @@ public final class TripMonogatariPlugin extends JavaPlugin {
     private DatabaseManager database;
     private BossCombatListener bossCombat;
     private BossMechanicsListener bossMechanics;
+    private BossHitboxBridgeListener bossHitboxBridge;
     private BossSpawnBridgeTask bossSpawnBridge;
     private CuriosGuiManager curiosGui;
     private IroncladCounterListener ironcladCounter;
@@ -57,6 +62,8 @@ public final class TripMonogatariPlugin extends JavaPlugin {
     private AwakeningManager awakeningManager;
     private ElementSkillManager elementSkillManager;
     private CharacterGui characterGui;
+    private SpiritProfileManager spiritProfileManager;
+    private SpiritSoulListener spiritSoulListener;
     private WaystoneManager waystones;
     private BackpackManager backpacks;
     private CorpseGraveManager graves;
@@ -89,15 +96,17 @@ public final class TripMonogatariPlugin extends JavaPlugin {
             activeKernel.add("CustomItemCraftGuard");
         }
 
-        // 2. Boss Minimal Kernel (Phase Gate clamp, Phylactery, pre-damage mults, 24h UTC Fatigue, multi-role meter, Spawn Bridge)
+        // 2. Boss Minimal Kernel (Phase Gate clamp, Phylactery, pre-damage mults, 24h UTC Fatigue, multi-role meter, Spawn Bridge, Hitbox Bridge)
         if (cfg.getBoolean("boss-system.enabled", true)) {
             this.bossCombat = new BossCombatListener(this);
             this.bossMechanics = new BossMechanicsListener(this, database, bossCombat);
+            this.bossHitboxBridge = new BossHitboxBridgeListener(this);
             pm.registerEvents(bossCombat, this);
             pm.registerEvents(bossMechanics, this);
+            pm.registerEvents(bossHitboxBridge, this);
             this.bossSpawnBridge = new BossSpawnBridgeTask(this);
             this.bossSpawnBridge.runTaskTimer(this, 5L, 5L);
-            activeKernel.add("BossKernel(PhaseGate/PreDmg/Meter/Fatigue/SpawnBridge)");
+            activeKernel.add("BossKernel(PhaseGate/PreDmg/Meter/Fatigue/SpawnBridge/HitboxBridge)");
             if (cfg.getBoolean("boss-system.datapack-owned.scaling", true)) {
                 datapackOwned.add("BossScaling");
             }
@@ -109,14 +118,14 @@ public final class TripMonogatariPlugin extends JavaPlugin {
             }
         }
 
-        // 3. Curios + Ironclad (Migrated to Datapack; lazy rollback only)
-        if (cfg.getBoolean("curios.enabled", false)) {
+        // 3. Curios + Ironclad ([PLUGIN_REQUIRED — Wave A] 6-slot drag-and-drop GUI via physical `curios_pouch` + SQLite)
+        if (cfg.getBoolean("curios.enabled", true)) {
             this.curiosGui = new CuriosGuiManager(this, database);
             this.ironcladCounter = new IroncladCounterListener(this, curiosGui);
             pm.registerEvents(curiosGui, this);
             pm.registerEvents(ironcladCounter, this);
             curiosGui.setOnCuriosChanged(ironcladCounter::handleCuriosChanged);
-            activeKernel.add("Curios(rollback)");
+            activeKernel.add("CuriosGui(6-slot+Ironclad)");
         } else {
             datapackOwned.add("Curios+Ironclad");
         }
@@ -137,6 +146,14 @@ public final class TripMonogatariPlugin extends JavaPlugin {
         } else {
             datapackOwned.add("RaceElement");
         }
+
+        // 4b. Four Elements & Spirit Awakening SQLite Authority (Always active in minimal kernel — Spec Section 9.1)
+        this.spiritProfileManager = new SpiritProfileManager(this, database);
+        this.spiritProfileManager.migrateLegacyProfilesIfNeeded();
+        this.spiritSoulListener = new SpiritSoulListener(this, spiritProfileManager);
+        pm.registerEvents(spiritSoulListener, this);
+        this.spiritSoulListener.startTrialTagWatcher();
+        activeKernel.add("SpiritAwakening(SQLite+AtomicBind+Migration9to4)");
 
         // 5. Survival Modules (Waystones & Thirst/Temp migrated to Datapack; Backpack active exception; GravesX external)
         if (cfg.getBoolean("survival.waystones.enabled", false)) {
@@ -195,7 +212,8 @@ public final class TripMonogatariPlugin extends JavaPlugin {
         // 6. Register unified /trip command via Paper Lifecycle / Brigadier
         TripCommand.register(
             this, curiosGui, backpacks, waystones, graves, bossCombat, bossMechanics,
-            characterGui, raceManager, elementManager, awakeningManager, elementSkillManager, profileStorage
+            characterGui, raceManager, elementManager, awakeningManager, elementSkillManager, profileStorage,
+            spiritProfileManager
         );
 
         getLogger().info("TripMonogatariCore v" + getPluginMeta().getVersion() + " enabled (Phase 5 Minimal Kernel).");
@@ -205,6 +223,9 @@ public final class TripMonogatariPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (spiritSoulListener != null) {
+            spiritSoulListener.stopTrialTagWatcher();
+        }
         if (bossSpawnBridge != null) {
             try {
                 bossSpawnBridge.cancel();
@@ -234,5 +255,9 @@ public final class TripMonogatariPlugin extends JavaPlugin {
 
     public DatabaseManager getDatabase() {
         return database;
+    }
+
+    public SpiritProfileManager getSpiritProfileManager() {
+        return spiritProfileManager;
     }
 }

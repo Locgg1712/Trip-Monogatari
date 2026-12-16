@@ -1,0 +1,3 @@
+summon minecraft:item_display ~ ~1.2 ~ {Tags:["tm.spirit_vis","tm.spirit_cartographer_vis","smithed.entity"],item:{id:"minecraft:flint",count:1,components:{"minecraft:item_model":"trip_monogatari:spirit/torn_spirit_map"}},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.2f,1.2f,1.2f]}}
+summon minecraft:interaction ~ ~ ~ {Tags:["tm.spirit_interact","tm.spirit_cartographer_interact","smithed.entity"],width:1.4f,height:2.2f,response:true}
+summon minecraft:text_display ~ ~2.4 ~ {Tags:["tm.spirit_vis","smithed.entity"],billboard:"center",background:1073741824,text:{text:"🧭 Spirit Cartographer — Người Vẽ Bản Đồ Linh Giới",color:"#E9DFA5",bold:true}}

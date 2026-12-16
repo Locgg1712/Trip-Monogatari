@@ -1,0 +1,21 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "interact": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:interaction",
+            "nbt": "{Tags:[\"tm.spirit_interact\"]}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:spirit_realm/on_interact_dispatch"
+  }
+}
