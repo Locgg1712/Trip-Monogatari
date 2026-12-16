@@ -1414,6 +1414,19 @@ def build_production_sheets(models: list[SpiritModelBuilder]) -> None:
             dr.text((cx0 + 10, ground_y + 36), f"{zm.target_height_blocks}b • {len(zm.cubes)} cubes", fill=(188, 200, 220, 255), font=f_sm)
             dr.text((cx0 + 10, ground_y + 54), "Ancient Spirit", fill=(138, 152, 178, 255), font=f_sm)
             continue
+        if m.model_id == "terrava":
+            import build_terrava_v3 as _t3
+            tm = _t3.TerravaV3()
+            raw_h_units = max(c.to[1] for c in tm.cubes) - min(c.frm[1] for c in tm.cubes)
+            desired_px_h = tm.target_height_blocks * 16.0 * px_per_unit
+            eff_scale = desired_px_h / max(raw_h_units, 1.0)
+            rw = col_w + 90
+            ren = _t3.render_terrava(tm, rw, 500, yaw_deg=-26.0, pitch_deg=10.0, fixed_scale=eff_scale)
+            sc.alpha_composite(ren, (cx0 - 45, ground_y - 440))
+            dr.text((cx0 + 10, ground_y + 14), "Terrava V3", fill=(198, 242, 106, 255), font=f_nm)
+            dr.text((cx0 + 10, ground_y + 36), f"{tm.target_height_blocks}b • {len(tm.cubes)} cubes", fill=(188, 200, 220, 255), font=f_sm)
+            dr.text((cx0 + 10, ground_y + 54), "Ancient Spirit", fill=(138, 152, 178, 255), font=f_sm)
+            continue
         raw_h_units = max(c.to[1] for c in m.cubes) - min(c.frm[1] for c in m.cubes)
         desired_px_h = m.target_height_blocks * 16.0 * px_per_unit
         eff_scale = desired_px_h / max(raw_h_units, 1.0)
@@ -1464,6 +1477,10 @@ def main() -> None:
         if b.model_id == "zephyra":
             import build_zephyra_v3 as _z3
             _z3.main()
+            continue
+        if b.model_id == "terrava":
+            import build_terrava_v3 as _t3
+            _t3.main()
             continue
         out_dir = DELIV / b.category / b.model_id
         out_dir.mkdir(parents=True, exist_ok=True)
