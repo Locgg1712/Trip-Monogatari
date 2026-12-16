@@ -27,7 +27,8 @@
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "element_focus",
                   "trip_monogatari:is_element_focus": true
-                }
+                },
+                "minecraft:item_model": "trip_monogatari:element_focus"
               }
             },
             {

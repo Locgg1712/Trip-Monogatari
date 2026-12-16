@@ -13,7 +13,7 @@
     "S": "minecraft:smithing_table"
   },
   "result": {
-    "id": "minecraft:amethyst_cluster",
+    "id": "minecraft:flint",
     "count": 1,
     "components": {
       "minecraft:item_name": {
@@ -43,7 +43,8 @@
           "color": "aqua",
           "italic": false
         }
-      ]
+      ],
+      "minecraft:item_model": "trip_monogatari:forge_altar_core"
     }
   }
 }

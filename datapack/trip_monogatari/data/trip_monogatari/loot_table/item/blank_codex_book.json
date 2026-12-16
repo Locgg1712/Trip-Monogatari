@@ -36,7 +36,8 @@
                     "color": "gray",
                     "italic": false
                   }
-                ]
+                ],
+                "minecraft:item_model": "trip_monogatari:blank_codex_book"
               }
             }
           ]

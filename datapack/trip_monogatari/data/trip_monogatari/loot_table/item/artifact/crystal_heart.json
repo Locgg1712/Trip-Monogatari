@@ -5,7 +5,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:amethyst_shard",
+          "name": "minecraft:flint",
           "modifier": [
             {
               "type": "minecraft:set_components",
@@ -28,7 +28,8 @@
                   "trip_monogatari:item": "artifact_crystal_heart",
                   "trip_monogatari:is_artifact": true,
                   "trip_monogatari:curio_slot": "necklace"
-                }
+                },
+                "minecraft:item_model": "trip_monogatari:artifact/crystal_heart"
               }
             },
             {
@@ -47,7 +48,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Đeo trực tiếp hoặc gắn vào 6 Ô /trip curios",
+                  "text": "Đeo trực tiếp hoặc gắn vào 6 Ô Hộp Cổ Vật (6 Ô Phụ Kiện)",
                   "color": "aqua",
                   "italic": true
                 }

@@ -417,7 +417,8 @@
                     "color": "gray",
                     "italic": true
                   }
-                ]
+                ],
+                "minecraft:item_model": "trip_monogatari:boss_guide_book"
               }
             }
           ]

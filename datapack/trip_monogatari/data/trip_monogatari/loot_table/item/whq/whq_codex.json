@@ -48,7 +48,8 @@
                 },
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "whq_codex"
-                }
+                },
+                "minecraft:item_model": "trip_monogatari:whq_codex"
               }
             },
             {

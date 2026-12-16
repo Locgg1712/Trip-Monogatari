@@ -970,6 +970,11 @@ def build_spirit_3d_models() -> None:
         ],
     }
 
+    # Delegate 8 3D Spirit & Trial Guardian models to V2 Blockbench Redesign Spec builder
+    import build_spirit_realm_models_v2 as _v2_models
+    _v2_models.main()
+    return
+
     for name, pal in palettes.items():
         _make_spirit_atlas(RP / "textures" / "entity" / "spirit" / f"{name}.png", pal)
         write_json(RP / "models" / "spirit" / f"{name}.json", {

@@ -28,7 +28,8 @@
                   "trip_monogatari:item": "artifact_cloud_in_a_bottle",
                   "trip_monogatari:is_artifact": true,
                   "trip_monogatari:curio_slot": "belt"
-                }
+                },
+                "minecraft:item_model": "trip_monogatari:artifact/cloud_in_a_bottle"
               }
             },
             {
@@ -47,7 +48,7 @@
                   "italic": false
                 },
                 {
-                  "text": "Đeo trực tiếp hoặc gắn vào 6 Ô /trip curios",
+                  "text": "Đeo trực tiếp hoặc gắn vào 6 Ô Hộp Cổ Vật (6 Ô Phụ Kiện)",
                   "color": "aqua",
                   "italic": true
                 }

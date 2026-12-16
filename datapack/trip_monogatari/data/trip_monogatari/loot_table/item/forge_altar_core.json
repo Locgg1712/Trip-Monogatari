@@ -5,7 +5,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:amethyst_cluster",
+          "name": "minecraft:flint",
           "modifier": [
             {
               "type": "minecraft:set_components",
@@ -37,7 +37,8 @@
                     "color": "aqua",
                     "italic": false
                   }
-                ]
+                ],
+                "minecraft:item_model": "trip_monogatari:forge_altar_core"
               }
             }
           ]

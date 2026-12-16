@@ -1,7 +1,6 @@
 {
-  "parent": "item/goat_horn",
+  "parent": "trip_monogatari:item/ranged/heimdall_horn",
   "textures": {
-    "layer0": "item/goat_horn",
     "0": "trip_monogatari:item/ranged/heimdall_horn"
   },
   "display": {

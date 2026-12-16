@@ -594,7 +594,8 @@
                     "color": "gray",
                     "italic": false
                   }
-                ]
+                ],
+                "minecraft:item_model": "trip_monogatari:forge_codex"
               }
             }
           ]
