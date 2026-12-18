@@ -18,7 +18,7 @@
 
 ### Bước A — Cài Plugins (`plugins/`)
 1. Chép **9 plugin nền** từ `server-plugins/` vào `plugins/`:
-   - **Boss Model/AI tạm giữ (xem `BOSS_20_AUDIT.md`):** `MythicMobs-5.14.0.jar`, `bettermodel-3.8.0-paper.jar`
+   - **Boss Model/AI rollback (`#boss_backend = 0`, xem `STATUS.md`):** `MythicMobs-5.14.0.jar`, `bettermodel-3.8.0-paper.jar`
    - **Bia Mộ 3D ngoài phạm vi chuyển đổi:** `GravesX-2026.4.9.3.jar` *(đã bật `death.entity: true` & `death.environmental: true` trong `grave.yml`)*
    - **Hạ tầng vận hành:** `EssentialsX-2.22.0.jar`, `PlaceholderAPI-2.12.3.jar`, `VaultUnlocked-2.20.3.jar`, `multiverse-core-5.8.2.jar`, `Chunky-Paper-1.5.66.jar`, `SkinsRestorer.jar`
    - **KHÔNG chép `oraxen-1.221.0.jar`** *(không sử dụng — `STATUS.md` D2)*.
@@ -37,7 +37,7 @@ Chỉ phát hành **1 bản RP thống nhất duy nhất** (gộp `Crop & Kettle
 
 | File phát hành duy nhất | Số file / Dung lượng | SHA-1 (dán vào `server.properties`) |
 |---|---|---|
-| `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `9485` files · `21.68 MB` | `71380a647c12415395f36d1faf34f9cefc9fa7e9` |
+| `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `9485` files · `21.83 MB` | `d94a7a10c9cdf443189b5921188a47c008b4b438` |
 
 ### Bước D — Khởi Động & Nạp Model
 1. Khởi động Paper 26.3 → kiểm tra log khởi động `[Java Kernel Active]` vs `[Datapack-Owned]` của `TripMonogatariCore` và kiểm tra `/trip status`.

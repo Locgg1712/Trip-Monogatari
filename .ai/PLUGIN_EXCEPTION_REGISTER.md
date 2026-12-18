@@ -1,6 +1,6 @@
 # PLUGIN EXCEPTION REGISTER — Trip Monogatari
 
-> Tuân thủ mẫu chuẩn Mục 9 của [`BAT_DAU_CHUYEN_DOI_PLUGIN_SANG_DATAPACK.md`](../BAT_DAU_CHUYEN_DOI_PLUGIN_SANG_DATAPACK.md).  
+> Tuân thủ kiến trúc tại [`.ai/DATAPACK_FIRST_ARCHITECTURE.md`](DATAPACK_FIRST_ARCHITECTURE.md).  
 > Quy tắc: Mỗi ngoại lệ chỉ cấp cho **1 năng lực kỹ thuật cụ thể**, không cấp chung cho cả plugin. Mọi mục chưa có thử nghiệm chạy thật trên Paper 26.3 phải ghi rõ `NEEDS_TECHNICAL_VALIDATION`.
 
 ---
@@ -165,7 +165,7 @@
 
 ## 6. MythicMobs 5.14 — Multi-Player `ImmunityTable`, `ThreatTable` & BetterModel Bridge
 
-- **Status:** `NEEDS_TECHNICAL_VALIDATION` *(Under progressive decomposition per `BOSS_20_AUDIT.md`)*
+- **Status:** `NEEDS_TECHNICAL_VALIDATION` *(Rollback mode `#boss_backend = 0`; status tracked in [`STATUS.md`](../STATUS.md))*
 - **Plugin:** `MythicMobs-5.14.0.jar`
 - **Module:** `plugin-config/MythicMobs/Mobs/*.yml` & `Skills/*.yml` (DropTables migrated to Datapack)
 - **Exact capability required:**
@@ -173,8 +173,8 @@
   2. `ThreatTable`: Weighted multi-player aggro targeting for arbitrary vanilla mob types (`IRON_GOLEM`, `VINDICATOR`, `BLAZE`, `RAVAGER`, `ELDER_GUARDIAN`, `WITCH`, `EVOKER`, `WITHER_SKELETON`, `ZOMBIE`).
   3. Triggering BetterModel `model{}` and `state{}` animations synchronized with boss attacks.
 - **Why Datapack cannot provide it (Pending Prototype):** Vanilla mobs share a single global `HurtTime` across all attackers and cannot arbitrarily set `Mob.setTarget()` via NBT for most mob types. Triggering BetterModel without MythicMobs requires prototyping a direct BetterModel command/API bridge.
-- **Datapack approaches investigated:** See full 20-Boss decomposition in [`BOSS_20_AUDIT.md`](../BOSS_20_AUDIT.md). DropTables, HP scaling, 3D VFX, Altar Rank, Plague, Noise, Add-Death Stagger, and Dummy DPS are migrated to Datapack first; full skill/AI prototype requires Paper 26.3 testing.
-- **Test/prototype evidence:** Static audit complete in `BOSS_20_AUDIT.md`; live Paper 26.3 prototype for BetterModel bridge & per-attacker damage queue pending.
+- **Datapack approaches investigated:** All 22 Boss models, DropTables, HP scaling, 3D VFX, Altar Rank, Plague, Noise, Add-Death Stagger, and Dummy DPS are migrated to Datapack (Wave B, summarized in [`STATUS.md`](../STATUS.md)); full live Paper 26.3 benchmark pending.
+- **Test/prototype evidence:** Static validation complete (`tests/validate.py` 0 errors); live Paper 26.3 prototype for BetterModel bridge & per-attacker damage queue pending.
 - **Why Resource Pack or Vanilla Entity cannot solve it:** Vanilla entity AI/HurtTime engine behavior.
 - **Smallest plugin responsibility:** Temporarily holds `ImmunityTable`, `ThreatTable`, and BetterModel animation calls while Loot, Scaling, and Companion mechanics move to Datapack.
 - **Datapack responsibilities retained:** 20 Boss DropTables (`loot_table/boss_drop/*` + `boss_system/drops/*`), 3D Boss VFX (`boss_vfx/*`), Boss HP Scaling, Summon Altars & Structure Guardians, Companion Mechanics.

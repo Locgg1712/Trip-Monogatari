@@ -1490,6 +1490,6 @@
 ## 5. Nguồn thông số
 
 - `HE_THONG_20_BOSS_STEP4.md`: danh sách boss, Mob ID, kỹ năng, chu kỳ, phạm vi, sát thương, Telegraph và cơ chế Phase.
-- `TIEN_TRINH_TAI_HIEN_TRIP_MONOGATARI.md`: kiến trúc triển khai Bước 4 bằng MythicMobs + BetterModel.
+- `STATUS.md`: nguồn sự thật duy nhất về kiến trúc triển khai 20 Boss (Datapack-First + MythicMobs/BetterModel rollback).
 - Những mô tả animation, VFX, cách né và yêu cầu triển khai trong tài liệu này là **đề xuất thiết kế chi tiết**, cần được duyệt trước khi chuyển thành YAML chính thức.
 

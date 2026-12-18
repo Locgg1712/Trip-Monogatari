@@ -1,6 +1,6 @@
 # AGENTS.md — Trip Monogatari Repository Rules & Mandatory Loading Policy
 
-> Đồng bộ với [`.AGENT.md`](.AGENT.md) và [`BAT_DAU_CHUYEN_DOI_PLUGIN_SANG_DATAPACK.md`](BAT_DAU_CHUYEN_DOI_PLUGIN_SANG_DATAPACK.md).
+> Đồng bộ với [`.AGENT.md`](.AGENT.md) và [`.ai/DATAPACK_FIRST_ARCHITECTURE.md`](.ai/DATAPACK_FIRST_ARCHITECTURE.md).
 
 ## 1. Mandatory Document Loading Order
 Before every development task, read:
@@ -8,7 +8,6 @@ Before every development task, read:
 2. `STATUS.md` — Single Source of Truth for locked gameplay numbers and states
 3. `.ai/DATAPACK_FIRST_ARCHITECTURE.md` — Datapack-First architectural law
 4. `.ai/PLUGIN_EXCEPTION_REGISTER.md` — Approved & under-validation plugin exceptions
-5. `MIGRATION_AUDIT.md` & `BOSS_20_AUDIT.md` — Current migration state & 20-Boss decomposition
 
 ## 2. Architecture Enforcement (Locked by User)
 - **Datapack-First:** Minecraft 26.3 Datapack + Unified Zero-Shader Resource Pack is the mandatory default implementation layer for ALL gameplay, progression, crafting, equipment, character systems, items, loot, scaling, and boss mechanics that Vanilla 26.3 can stably express.

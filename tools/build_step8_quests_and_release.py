@@ -713,7 +713,7 @@ def write_install_guide(rel: dict) -> None:
         "",
         "### Bước A — Cài Plugins (`plugins/`)",
         "1. Chép **9 plugin nền** từ `server-plugins/` vào `plugins/`:",
-        "   - **Boss Model/AI tạm giữ (xem `BOSS_20_AUDIT.md`):** `MythicMobs-5.14.0.jar`, `bettermodel-3.8.0-paper.jar`",
+        "   - **Boss Model/AI rollback (`#boss_backend = 0`, xem `STATUS.md`):** `MythicMobs-5.14.0.jar`, `bettermodel-3.8.0-paper.jar`",
         "   - **Bia Mộ 3D ngoài phạm vi chuyển đổi:** `GravesX-2026.4.9.3.jar` *(đã bật `death.entity: true` & `death.environmental: true` trong `grave.yml`)*",
         "   - **Hạ tầng vận hành:** `EssentialsX-2.22.0.jar`, `PlaceholderAPI-2.12.3.jar`, `VaultUnlocked-2.20.3.jar`, `multiverse-core-5.8.2.jar`, `Chunky-Paper-1.5.66.jar`, `SkinsRestorer.jar`",
         "   - **KHÔNG chép `oraxen-1.221.0.jar`** *(không sử dụng — `STATUS.md` D2)*.",

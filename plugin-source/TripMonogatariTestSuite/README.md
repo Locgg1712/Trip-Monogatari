@@ -1,6 +1,6 @@
 # TripMonogatariTestSuite (Paper 26.3 · Java 25 LTS)
 
-Plugin công cụ kiểm thử QA & xuất log có cấu trúc đọc bằng AI cho **Trip Monogatari**, triển khai theo [`TRIP_MONOGATARI_TEST_SUITE_GUIDE_V1.md`](../../TRIP_MONOGATARI_TEST_SUITE_GUIDE_V1.md).
+Plugin công cụ kiểm thử QA & xuất log có cấu trúc đọc bằng AI cho **Trip Monogatari** (Paper 26.3 / Java 25 LTS).
 
 > **Nguyên tắc an toàn:** Đây là plugin Developer/QA thuần túy — **không** sửa cơ chế gameplay hay dữ liệu của `TripMonogatariCore`, `MythicMobs`, `BetterModel`, `GravesX` hay Datapack. Mặc định **local-only (`auto_upload: false`)**, có chế độ redact secret/tên người chơi và chỉ cleanup tài nguyên thuộc ownership của phiên test hiện tại.
 
