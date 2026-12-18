@@ -1846,10 +1846,13 @@ dialog show @s trip_monogatari:spirit_journal
         ("terrava", "✦ Terrava — Linh Thể Thổ", "#8CBF65", 4, "tm.sr_terrava_done", "EARTH", "earth"),
     ]
     for sname, label, col, tid, done_obj, el_upper, el_lower in spirit_meta:
+        disp_y = "1.85" if sname == "cinderheart" else "1.35"
+        hit_w, hit_h = ("1.4f", "4.2f") if sname == "cinderheart" else ("1.8f", "2.4f")
+        name_y = "4.8" if sname == "cinderheart" else "2.8"
         write_text(sp / f"spawn_{sname}.mcfunction", f"""
-summon minecraft:item_display ~ ~1.35 ~ {{Tags:["tm.spirit_vis","tm.spirit_model.{sname}","smithed.entity"],item:{{id:"minecraft:flint",count:1,components:{{"minecraft:item_model":"trip_monogatari:spirit/{sname}"}}}},item_display:"fixed",billboard:"fixed",brightness:{{sky:15,block:15}},transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.65f,1.65f,1.65f]}}}}
-summon minecraft:interaction ~ ~ ~ {{Tags:["tm.spirit_interact","tm.spirit_npc","tm.spirit_npc.{sname}","smithed.entity"],width:1.8f,height:2.4f,response:true}}
-summon minecraft:text_display ~ ~2.8 ~ {{Tags:["tm.spirit_vis","smithed.entity"],billboard:"center",background:1073741824,text:{{text:"{label}",color:"{col}",bold:true}}}}
+summon minecraft:item_display ~ ~{disp_y} ~ {{Tags:["tm.spirit_vis","tm.spirit_model.{sname}","smithed.entity"],item:{{id:"minecraft:flint",count:1,components:{{"minecraft:item_model":"trip_monogatari:spirit/{sname}"}}}},item_display:"fixed",billboard:"fixed",brightness:{{sky:15,block:15}},transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.65f,1.65f,1.65f]}}}}
+summon minecraft:interaction ~ ~ ~ {{Tags:["tm.spirit_interact","tm.spirit_npc","tm.spirit_npc.{sname}","smithed.entity"],width:{hit_w},height:{hit_h},response:true}}
+summon minecraft:text_display ~ ~{name_y} ~ {{Tags:["tm.spirit_vis","smithed.entity"],billboard:"center",background:1073741824,text:{{text:"{label}",color:"{col}",bold:true}}}}
 """)
 
     write_text(sp / "on_interact_spirit.mcfunction", """

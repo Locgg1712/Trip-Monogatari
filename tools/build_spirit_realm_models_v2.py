@@ -1389,15 +1389,15 @@ def build_production_sheets(models: list[SpiritModelBuilder]) -> None:
         if i == 4:
             dr.line([(cx0 - 8, 86), (cx0 - 8, H - 20)], fill=(96, 114, 146, 255), width=2)
         if m.model_id == "cinderheart":
-            import build_cinderheart_v3 as _c3
-            cm = _c3.CinderheartV3()
+            import build_cinderheart_v4 as _c4
+            cm = _c4.CinderheartV4()
             raw_h_units = max(c.to[1] for c in cm.cubes) - min(c.frm[1] for c in cm.cubes)
             desired_px_h = cm.target_height_blocks * 16.0 * px_per_unit
             eff_scale = desired_px_h / max(raw_h_units, 1.0)
             rw = col_w + 80
-            ren = _c3.render_cinderheart(cm, rw, 500, yaw_deg=-26.0, pitch_deg=10.0, fixed_scale=eff_scale)
+            ren = _c4.render_cinderheart(cm, rw, 500, yaw_deg=-26.0, pitch_deg=10.0, fixed_scale=eff_scale)
             sc.alpha_composite(ren, (cx0 - 40, ground_y - 440))
-            dr.text((cx0 + 10, ground_y + 14), "Cinderheart V3", fill=(255, 243, 160, 255), font=f_nm)
+            dr.text((cx0 + 10, ground_y + 14), "Cinderheart V4", fill=(255, 248, 196, 255), font=f_nm)
             dr.text((cx0 + 10, ground_y + 36), f"{cm.target_height_blocks}b • {len(cm.cubes)} cubes", fill=(188, 200, 220, 255), font=f_sm)
             dr.text((cx0 + 10, ground_y + 54), "Ancient Spirit", fill=(138, 152, 178, 255), font=f_sm)
             continue
@@ -1426,6 +1426,20 @@ def build_production_sheets(models: list[SpiritModelBuilder]) -> None:
             dr.text((cx0 + 10, ground_y + 14), "Terrava V3", fill=(198, 242, 106, 255), font=f_nm)
             dr.text((cx0 + 10, ground_y + 36), f"{tm.target_height_blocks}b • {len(tm.cubes)} cubes", fill=(188, 200, 220, 255), font=f_sm)
             dr.text((cx0 + 10, ground_y + 54), "Ancient Spirit", fill=(138, 152, 178, 255), font=f_sm)
+            continue
+        if m.model_id == "flame_sentinel":
+            import build_flame_sentinel_v3 as _fs3
+            fm = _fs3.FlameSentinelV3()
+            raw_h_units = max(c.to[1] for c in fm.cubes) - min(c.frm[1] for c in fm.cubes)
+            # Render at ~3.0b visual height on the 0..3.5b Spirit Realm lineup chart while noting 5.5b full spec scale
+            desired_px_h = 3.05 * 16.0 * px_per_unit
+            eff_scale = desired_px_h / max(raw_h_units, 1.0)
+            rw = col_w + 110
+            ren = _fs3.render_flame_sentinel(fm, rw, 500, yaw_deg=-26.0, pitch_deg=10.0, fixed_scale=eff_scale)
+            sc.alpha_composite(ren, (cx0 - 55, ground_y - 440))
+            dr.text((cx0 + 10, ground_y + 14), "Flame Sentinel V3", fill=(255, 230, 127, 255), font=f_nm)
+            dr.text((cx0 + 10, ground_y + 36), f"{fm.target_height_blocks}b • {len(fm.cubes)} cubes", fill=(188, 200, 220, 255), font=f_sm)
+            dr.text((cx0 + 10, ground_y + 54), "Trial Guardian", fill=(138, 152, 178, 255), font=f_sm)
             continue
         raw_h_units = max(c.to[1] for c in m.cubes) - min(c.frm[1] for c in m.cubes)
         desired_px_h = m.target_height_blocks * 16.0 * px_per_unit
@@ -1471,8 +1485,8 @@ def main() -> None:
 
     for b in builders:
         if b.model_id == "cinderheart":
-            import build_cinderheart_v3 as _c3
-            _c3.main()
+            import build_cinderheart_v4 as _c4
+            _c4.main()
             continue
         if b.model_id == "zephyra":
             import build_zephyra_v3 as _z3
@@ -1481,6 +1495,10 @@ def main() -> None:
         if b.model_id == "terrava":
             import build_terrava_v3 as _t3
             _t3.main()
+            continue
+        if b.model_id == "flame_sentinel":
+            import build_flame_sentinel_v3 as _fs3
+            _fs3.main()
             continue
         out_dir = DELIV / b.category / b.model_id
         out_dir.mkdir(parents=True, exist_ok=True)

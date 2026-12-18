@@ -24,6 +24,8 @@ scoreboard objectives add tm.sr_chk_x dummy
 scoreboard objectives add tm.sr_chk_y dummy
 scoreboard objectives add tm.sr_chk_z dummy
 scoreboard objectives add tm.sr_node_id dummy
+scoreboard objectives add tm.fs_cycle dummy
+scoreboard objectives add tm.fs_step dummy
 scoreboard players enable @a tm_spirit
 function trip_monogatari:ability/init
 function trip_monogatari:celestial/init
