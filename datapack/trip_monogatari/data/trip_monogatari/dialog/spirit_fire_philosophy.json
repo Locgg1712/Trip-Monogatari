@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✦ Eternal Flame — Triết Lý Hỏa",
+    "color": "#FF9638",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Ngọn lửa mạnh nhất không phải ngọn lửa thiêu rụi tất cả, mà là ngọn lửa biết mình cần bảo vệ điều gì. Sức mạnh thiếu kiểm soát chỉ còn tro tàn. Ta không chiến đấu với người tìm đường — hãy đến gặp Ignis Warden tại The Crucible of Resolve để chứng minh ý chí và sự điềm tĩnh của ngươi.",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "◈ Tới Gặp Ignis Warden (Nhận Thử Thách)",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 23"
+      }
+    },
+    {
+      "label": {
+        "text": "🐢 Hỏi về Cổ Quy",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 21"
+      }
+    }
+  ]
+}

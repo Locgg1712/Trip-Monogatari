@@ -1,4 +1,4 @@
-# Wave D1 — Spirit Realm & Celestial Events Scoreboard Initialization
+# Wave D1 + Four Elements V3.0 — Spirit Realm, 4x5 Trials & Entities Scoreboards
 scoreboard objectives add tm_spirit trigger
 scoreboard objectives add tm.sr_frags dummy
 scoreboard objectives add tm.sr_f1 dummy
@@ -23,9 +23,37 @@ scoreboard objectives add tm.sr_ret_z dummy
 scoreboard objectives add tm.sr_chk_x dummy
 scoreboard objectives add tm.sr_chk_y dummy
 scoreboard objectives add tm.sr_chk_z dummy
+scoreboard objectives add tm.sp_alt_x dummy
+scoreboard objectives add tm.sp_alt_y dummy
+scoreboard objectives add tm.sp_alt_z dummy
 scoreboard objectives add tm.sr_node_id dummy
-scoreboard objectives add tm.fs_cycle dummy
-scoreboard objectives add tm.fs_step dummy
+scoreboard objectives add tm.elem_fire_state dummy
+scoreboard objectives add tm.elem_water_state dummy
+scoreboard objectives add tm.elem_air_state dummy
+scoreboard objectives add tm.elem_earth_state dummy
+scoreboard objectives add tm.trial_cp dummy
+scoreboard objectives add tm.trial_fails dummy
+scoreboard objectives add tm.trial_sub dummy
+scoreboard objectives add tm.trial_phase dummy
+scoreboard objectives add tm.trial_bal dummy
+scoreboard objectives add tm.trial_hold dummy
+scoreboard objectives add tm.trial_carry dummy
+scoreboard objectives add tm.tr_w_m1 dummy
+scoreboard objectives add tm.tr_w_m2 dummy
+scoreboard objectives add tm.tr_w_m3 dummy
+scoreboard objectives add tm.tr_w_m4 dummy
+scoreboard objectives add tm.tr_a_l1 dummy
+scoreboard objectives add tm.tr_a_l2 dummy
+scoreboard objectives add tm.tr_a_l3 dummy
+scoreboard objectives add tm.tr_e_r1 dummy
+scoreboard objectives add tm.tr_e_r2 dummy
+scoreboard objectives add tm.tr_e_r3 dummy
+scoreboard objectives add tm.tr_e_r4 dummy
+scoreboard objectives add tm.tr_e_r5 dummy
+scoreboard objectives add tm.tr_e_r6 dummy
+scoreboard objectives add tm.tr_e_k1 dummy
+scoreboard objectives add tm.tr_e_k2 dummy
 scoreboard players enable @a tm_spirit
+function trip_monogatari:spirit_realm/entities/init
 function trip_monogatari:ability/init
 function trip_monogatari:celestial/init

@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Tiếng Nói Bên Kia Chân Trời — Linh Thể Phong",
+    "color": "#C8FFF2",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Chào người tìm đường đã đặt chân tới Eye of the Gale (Skyborne Monastery).\n\nTa là Zephyra — Linh Thể gìn giữ dòng chảy nguyên tố Phong. Ta không chiến đấu và cũng không ban phát sức mạnh một cách mù quáng.\n\nNếu ngươi muốn nhận Spirit Soul: Gale, hãy trò chuyện để hiểu về nguồn cội, rồi bước tới The Unbound Aerie để Gale Sentinel dẫn dắt 5 giai đoạn của The Trial of Freedom (Thử Thách Tự Do).",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "🐢 Hỏi về Kỷ Nguyên Cổ Quy",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 41"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Triết Lý Nguyên Tố Phong",
+        "color": "#C8FFF2"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 42"
+      }
+    },
+    {
+      "label": {
+        "text": "◈ Tới Gặp Gale Sentinel (Vào Thử Thách)",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 43"
+      }
+    },
+    {
+      "label": {
+        "text": "📜 Đóng Hội Thoại",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 1"
+      }
+    }
+  ]
+}

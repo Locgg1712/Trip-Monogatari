@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✦ Zephyra — Triết Lý Phong",
+    "color": "#C8FFF2",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Tự do không phải là chạy trốn hay liều lĩnh nhảy vào khoảng không mù quáng. Tự do là biết lắng nghe chiều gió, cân nhắc lựa chọn và biết khi nào nên nương theo luồng khí. Hãy gặp Gale Sentinel tại The Unbound Aerie (không cần Elytra!).",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "◈ Tới Gặp Gale Sentinel (Nhận Thử Thách)",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 43"
+      }
+    },
+    {
+      "label": {
+        "text": "🐢 Hỏi về Cổ Quy",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 41"
+      }
+    }
+  ]
+}

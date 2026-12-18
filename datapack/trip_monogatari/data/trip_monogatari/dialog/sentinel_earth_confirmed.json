@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "◈ Rootwarden — Đã Xác Nhận Thử Thách!",
+    "color": "green",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Ngươi đã hoàn thành cả 5/5 giai đoạn của The Trial of Endurance (Thử Thách Kiên Định) một cách trọn vẹn!\n\nTa đã đóng ấn xác nhận (SENTINEL_CONFIRMED) vào hành trình của ngươi. Ta không giữ Spirit Soul: Stone — hãy quay trở về The Deep Foundation gặp Terrava để tiến hành Nghi Thức Công Nhận!",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "✦ Mở Lối Quay Về Gặp Terrava",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 57"
+      }
+    }
+  ]
+}

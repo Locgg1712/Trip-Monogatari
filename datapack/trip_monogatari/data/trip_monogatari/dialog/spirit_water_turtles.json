@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "🐢 Nymara — Ký Ức Cổ Quy",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Dưới sự dẫn dắt của các Cổ Quy (Ancient Turtles), những cộng đồng ven sông và ven biển đầu tiên học cách sống hòa hợp với mưa, dòng chảy và thủy triều trước Cuộc Rời Đi Lớn. Ta — Nymara — không phải Cổ Quy, mà là Linh Thể lưu giữ dòng ký ức trong trẻo ấy.",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "✦ Nghe Triết Lý Thủy",
+        "color": "#6EE7F8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 32"
+      }
+    },
+    {
+      "label": {
+        "text": "◈ Tới Gặp Tideborn Warden",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 33"
+      }
+    }
+  ]
+}

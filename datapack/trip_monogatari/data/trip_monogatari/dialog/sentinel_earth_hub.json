@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "◈ Rootwarden — The Trial of Endurance (Thử Thách Kiên Định)",
+    "color": "#86EFAC",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Ta là Rootwarden, Hộ Vệ của The Buried Foundation. Ta không đánh bại ngươi và ngươi cũng không thể tiêu diệt ta — nơi này chỉ kiểm chứng phẩm chất qua 5 giai đoạn công bằng:\n\n  1. Read the Foundation\n  2. Restore the Roots\n  3. Weight of the Stone\n  4. The Living Foundation\n  5. What You Leave Behind\n\n• Không mất đồ, không yêu cầu Elytra hay đào phá block.\n• Lưu Checkpoint tự động sau từng giai đoạn.\n• Ta chỉ xác nhận hoàn thành; chỉ Terrava mới có quyền trao Spirit Soul: Stone.",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "▶ Bắt Đầu / Tiếp Tục Từ Checkpoint",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 54"
+      }
+    },
+    {
+      "label": {
+        "text": "💡 Xin Gợi Ý Giai Đoạn Hiện Tại",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 55"
+      }
+    },
+    {
+      "label": {
+        "text": "🔄 Làm Lại Giai Đoạn Đang Chơi",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 56"
+      }
+    },
+    {
+      "label": {
+        "text": "↩ Quay Về Gặp Terrava",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 57"
+      }
+    }
+  ]
+}

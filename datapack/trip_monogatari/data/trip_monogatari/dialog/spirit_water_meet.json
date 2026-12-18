@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Người Giữ Thủy Triều Sống — Linh Thể Thủy",
+    "color": "#6EE7F8",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Chào người tìm đường đã đặt chân tới Moonwell (Moonwell Sanctuary).\n\nTa là Nymara — Linh Thể gìn giữ dòng chảy nguyên tố Thủy. Ta không chiến đấu và cũng không ban phát sức mạnh một cách mù quáng.\n\nNếu ngươi muốn nhận Spirit Soul: Tide, hãy trò chuyện để hiểu về nguồn cội, rồi bước tới The Drowned Confluence để Tideborn Warden dẫn dắt 5 giai đoạn của The Trial of Adaptation (Thử Thách Thích Nghi).",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "🐢 Hỏi về Kỷ Nguyên Cổ Quy",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 31"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Triết Lý Nguyên Tố Thủy",
+        "color": "#6EE7F8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 32"
+      }
+    },
+    {
+      "label": {
+        "text": "◈ Tới Gặp Tideborn Warden (Vào Thử Thách)",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 33"
+      }
+    },
+    {
+      "label": {
+        "text": "📜 Đóng Hội Thoại",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 1"
+      }
+    }
+  ]
+}

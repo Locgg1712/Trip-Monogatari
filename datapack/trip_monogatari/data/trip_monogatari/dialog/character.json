@@ -75,6 +75,16 @@
         "type": "minecraft:run_command",
         "command": "trigger tm_dialog set 1"
       }
+    },
+    {
+      "label": {
+        "text": "⚙ Bảng Chỉnh Kỹ Năng & HUD",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_skill_cfg set 1"
+      }
     }
   ]
 }

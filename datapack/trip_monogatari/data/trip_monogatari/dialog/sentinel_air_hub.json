@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "◈ Gale Sentinel — The Trial of Freedom (Thử Thách Tự Do)",
+    "color": "#C8FFF2",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Ta là Gale Sentinel, Hộ Vệ của The Unbound Aerie. Ta không đánh bại ngươi và ngươi cũng không thể tiêu diệt ta — nơi này chỉ kiểm chứng phẩm chất qua 5 giai đoạn công bằng:\n\n  1. Listen to the Wind\n  2. The Unseen Path\n  3. The Three Horizons\n  4. Choose Your Route\n  5. The Open Sky\n\n• Không mất đồ, không yêu cầu Elytra hay đào phá block.\n• Lưu Checkpoint tự động sau từng giai đoạn.\n• Ta chỉ xác nhận hoàn thành; chỉ Zephyra mới có quyền trao Spirit Soul: Gale.",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "▶ Bắt Đầu / Tiếp Tục Từ Checkpoint",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 44"
+      }
+    },
+    {
+      "label": {
+        "text": "💡 Xin Gợi Ý Giai Đoạn Hiện Tại",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 45"
+      }
+    },
+    {
+      "label": {
+        "text": "🔄 Làm Lại Giai Đoạn Đang Chơi",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 46"
+      }
+    },
+    {
+      "label": {
+        "text": "↩ Quay Về Gặp Zephyra",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 47"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "Ngọn Lửa Sơ Khai — Linh Thể Hỏa",
+    "color": "#FF9638",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Chào người tìm đường đã đặt chân tới Ember Altar (Verdant Ember Sanctum).\n\nTa là Eternal Flame — Linh Thể gìn giữ dòng chảy nguyên tố Hỏa. Ta không chiến đấu và cũng không ban phát sức mạnh một cách mù quáng.\n\nNếu ngươi muốn nhận Spirit Soul: Flame, hãy trò chuyện để hiểu về nguồn cội, rồi bước tới The Crucible of Resolve để Ignis Warden dẫn dắt 5 giai đoạn của The Trial of Resolve (Thử Thách Ý Chí).",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "🐢 Hỏi về Kỷ Nguyên Cổ Quy",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 21"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Triết Lý Nguyên Tố Hỏa",
+        "color": "#FF9638"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 22"
+      }
+    },
+    {
+      "label": {
+        "text": "◈ Tới Gặp Ignis Warden (Vào Thử Thách)",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 23"
+      }
+    },
+    {
+      "label": {
+        "text": "📜 Đóng Hội Thoại",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "textures": {
+    "0": "trip_monogatari:entity/spirits/eternal_flame",
+    "particle": "trip_monogatari:entity/spirits/eternal_flame"
+  },
+  "elements": [
+    {
+      "from": [
+        7.0962,
+        1.6731,
+        8.4519
+      ],
+      "to": [
+        31.5001,
+        22.9135,
+        8.4519
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.875,
+            5.0625,
+            9.875,
+            7.6875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            9.9375,
+            5.0625,
+            12.9375,
+            7.6875
+          ],
+          "texture": "#0"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8.0,
+          8.9038,
+          8.4519
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        9.3558,
+        -15.5001,
+        5.0173
+      ],
+      "to": [
+        31.5001,
+        5.7404,
+        5.0173
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.0,
+            5.0625,
+            15.75,
+            7.4375
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            7.75,
+            2.75,
+            10.125
+          ],
+          "texture": "#0"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10.2596,
+          -1.0385,
+          5.0173
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ],
+  "display": {
+    "fixed": {
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

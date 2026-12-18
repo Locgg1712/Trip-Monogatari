@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✦ Terrava — Thử Thách Chưa Trọn Vẹn",
+    "color": "#86EFAC",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Ta cảm nhận bước chân ngươi đã chạm tới The Buried Foundation, nhưng Rootwarden chưa gửi ấn chứng hoàn thành cả 5 giai đoạn của The Trial of Endurance (Thử Thách Kiên Định).\n\nĐừng vội nản lòng — tiến độ Checkpoint của ngươi luôn được giữ lại. Hãy quay lại cùng Rootwarden và hoàn tất hành trình!",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "◈ Quay Lại Gặp Rootwarden",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 53"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Nghe Lại Triết Lý",
+        "color": "#86EFAC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 52"
+      }
+    }
+  ]
+}

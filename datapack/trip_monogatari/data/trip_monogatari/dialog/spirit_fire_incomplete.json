@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✦ Eternal Flame — Thử Thách Chưa Trọn Vẹn",
+    "color": "#FF9638",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Ta cảm nhận bước chân ngươi đã chạm tới The Crucible of Resolve, nhưng Ignis Warden chưa gửi ấn chứng hoàn thành cả 5 giai đoạn của The Trial of Resolve (Thử Thách Ý Chí).\n\nĐừng vội nản lòng — tiến độ Checkpoint của ngươi luôn được giữ lại. Hãy quay lại cùng Ignis Warden và hoàn tất hành trình!",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "◈ Quay Lại Gặp Ignis Warden",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 23"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Nghe Lại Triết Lý",
+        "color": "#FF9638"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 22"
+      }
+    }
+  ]
+}

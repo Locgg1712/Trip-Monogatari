@@ -1,0 +1,49 @@
+{
+  "textures": {
+    "0": "trip_monogatari:entity/spirits/tideborn_warden",
+    "particle": "trip_monogatari:entity/spirits/tideborn_warden"
+  },
+  "elements": [
+    {
+      "from": [
+        5.55,
+        7.0,
+        8.1
+      ],
+      "to": [
+        10.45,
+        10.5,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.625,
+            2.9375,
+            5.5,
+            3.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            2.9375,
+            4.625,
+            3.5
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "fixed": {
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

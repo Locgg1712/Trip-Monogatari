@@ -1,3 +1,2 @@
-summon minecraft:item_display ~ ~1.35 ~ {Tags:["tm.spirit_vis","tm.spirit_model.nymara","smithed.entity"],item:{id:"minecraft:sea_lantern",count:1},item_display:"fixed",billboard:"fixed",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.2f,1.2f,1.2f]}}
-summon minecraft:interaction ~ ~ ~ {Tags:["tm.spirit_interact","tm.spirit_npc","tm.spirit_npc.nymara","smithed.entity"],width:1.8f,height:2.4f,response:true}
-summon minecraft:text_display ~ ~2.8 ~ {Tags:["tm.spirit_vis","smithed.entity"],billboard:"center",background:1073741824,text:{text:"✦ Nymara — Linh Thể Thủy",color:"#70DCEB",bold:true}}
+# Spawns Heroic Multi-Part Rig for ✦ Nymara — Linh Thể Thủy (and paired Sentinel nearby if not already present)
+function trip_monogatari:spirit_realm/entities/nymara/spawn

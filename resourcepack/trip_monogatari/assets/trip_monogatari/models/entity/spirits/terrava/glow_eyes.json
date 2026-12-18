@@ -1,0 +1,81 @@
+{
+  "textures": {
+    "0": "trip_monogatari:entity/spirits/terrava",
+    "particle": "trip_monogatari:entity/spirits/terrava"
+  },
+  "elements": [
+    {
+      "from": [
+        5.55,
+        7.4,
+        7.98
+      ],
+      "to": [
+        7.65,
+        8.85,
+        7.98
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            0.0625,
+            5.375,
+            0.3125
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.0,
+            0.0625,
+            5.375,
+            0.3125
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        8.35,
+        7.4,
+        7.98
+      ],
+      "to": [
+        10.45,
+        8.85,
+        7.98
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.4375,
+            0.0625,
+            5.8125,
+            0.3125
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.4375,
+            0.0625,
+            5.8125,
+            0.3125
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "fixed": {
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

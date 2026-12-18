@@ -37,6 +37,8 @@ import java.util.regex.Pattern;
 public final class SpiritProfileManager {
 
     public static final String TRIAL_DONE_TAG_PREFIX = "tm.spirit_trial_done.";
+    public static final String SENTINEL_CONFIRMED_TAG_PREFIX = "tm.spirit_sentinel_confirmed.";
+    public static final String SOUL_GRANTED_TAG_PREFIX = "tm.spirit_soul_granted.";
     public static final String PEDESTAL_TAG_PREFIX = "tm.spirit_pedestal.";
     public static final String ELEM_ID_OBJECTIVE = "tm.elem_id";
 
@@ -50,6 +52,9 @@ public final class SpiritProfileManager {
     );
     private static final Pattern BENDING_SKILL_PATTERN = Pattern.compile(
         "(?:[{,]\\s*)[\"']?trip_monogatari:bending_skill[\"']?\\s*:\\s*(?:[\"']([A-Za-z0-9_:-]+)[\"']|(1b?|true))(?=\\s*[,}])"
+    );
+    private static final Pattern ELEMENT_FOCUS_PATTERN = Pattern.compile(
+        "(?:[{,]\\s*)[\"']?trip_monogatari:item[\"']?\\s*:\\s*[\"']element_focus[\"'](?=\\s*[,}])"
     );
 
     public enum BindOutcome {
@@ -263,8 +268,20 @@ public final class SpiritProfileManager {
         return isBendingGemComponentString(item.getItemMeta().getAsComponentString());
     }
 
+    public static boolean isElementFocusComponentString(String componentString) {
+        String customData = extractCustomDataBlock(componentString);
+        return customData != null && ELEMENT_FOCUS_PATTERN.matcher(customData).find();
+    }
+
+    public static boolean isElementFocus(ItemStack item) {
+        if (item == null || item.getType().isAir() || !item.hasItemMeta()) {
+            return false;
+        }
+        return isElementFocusComponentString(item.getItemMeta().getAsComponentString());
+    }
+
     public static boolean isProtectedSpiritItem(ItemStack item) {
-        return isSpiritSoul(item) || isBendingSkillGem(item);
+        return isSpiritSoul(item) || isBendingSkillGem(item) || isElementFocus(item);
     }
 
     // =========================================================================

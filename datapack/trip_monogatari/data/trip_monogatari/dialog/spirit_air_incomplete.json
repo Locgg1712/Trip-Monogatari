@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✦ Zephyra — Thử Thách Chưa Trọn Vẹn",
+    "color": "#C8FFF2",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Ta cảm nhận bước chân ngươi đã chạm tới The Unbound Aerie, nhưng Gale Sentinel chưa gửi ấn chứng hoàn thành cả 5 giai đoạn của The Trial of Freedom (Thử Thách Tự Do).\n\nĐừng vội nản lòng — tiến độ Checkpoint của ngươi luôn được giữ lại. Hãy quay lại cùng Gale Sentinel và hoàn tất hành trình!",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "◈ Quay Lại Gặp Gale Sentinel",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 43"
+      }
+    },
+    {
+      "label": {
+        "text": "✦ Nghe Lại Triết Lý",
+        "color": "#C8FFF2"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 42"
+      }
+    }
+  ]
+}

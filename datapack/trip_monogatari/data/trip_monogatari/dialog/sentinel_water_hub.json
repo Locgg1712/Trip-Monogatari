@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "◈ Tideborn Warden — The Trial of Adaptation (Thử Thách Thích Nghi)",
+    "color": "#6EE7F8",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Ta là Tideborn Warden, Hộ Vệ của The Drowned Confluence. Ta không đánh bại ngươi và ngươi cũng không thể tiêu diệt ta — nơi này chỉ kiểm chứng phẩm chất qua 5 giai đoạn công bằng:\n\n  1. Changing Currents\n  2. The Four Reflections\n  3. The Sinking Archive\n  4. The Balanced Flow\n  5. Still Water\n\n• Không mất đồ, không yêu cầu Elytra hay đào phá block.\n• Lưu Checkpoint tự động sau từng giai đoạn.\n• Ta chỉ xác nhận hoàn thành; chỉ Nymara mới có quyền trao Spirit Soul: Tide.",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "▶ Bắt Đầu / Tiếp Tục Từ Checkpoint",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 34"
+      }
+    },
+    {
+      "label": {
+        "text": "💡 Xin Gợi Ý Giai Đoạn Hiện Tại",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 35"
+      }
+    },
+    {
+      "label": {
+        "text": "🔄 Làm Lại Giai Đoạn Đang Chơi",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 36"
+      }
+    },
+    {
+      "label": {
+        "text": "↩ Quay Về Gặp Nymara",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 37"
+      }
+    }
+  ]
+}

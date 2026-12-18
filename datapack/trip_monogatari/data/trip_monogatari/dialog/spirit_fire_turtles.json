@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "🐢 Eternal Flame — Ký Ức Cổ Quy",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Thuở xa xưa, loài người sống dưới sự che chở của các Cổ Quy (Ancient Turtles) và được ban cho khả năng kết nối với dòng chảy nguyên tố. Khi trưởng thành, nhân loại dần rời đi để tự dựng nên nền văn minh của riêng mình (Cuộc Rời Đi Lớn), mang theo hơi ấm bếp lửa đầu tiên. Ta — Eternal Flame — lưu giữ ký ức về ngọn lửa sơ khai ấy trong Linh Giới.",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "✦ Nghe Triết Lý Hỏa",
+        "color": "#FF9638"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 22"
+      }
+    },
+    {
+      "label": {
+        "text": "◈ Tới Gặp Ignis Warden",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 23"
+      }
+    }
+  ]
+}

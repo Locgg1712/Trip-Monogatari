@@ -1,0 +1,35 @@
+# EARTH Stage E (5/5) — What You Leave Behind
+function trip_monogatari:spirit_realm/trials/cleanup_player
+scoreboard players set @s tm.sr_trial_id 4
+scoreboard players set @s tm.sr_trial_stage 5
+scoreboard players set @s tm.sr_trial_prog 0
+scoreboard players set @s tm.trial_sub 0
+scoreboard players set @s tm.trial_phase 0
+scoreboard players set @s tm.trial_bal 50
+scoreboard players set @s tm.trial_hold 0
+scoreboard players set @s tm.trial_carry 0
+scoreboard players set @s tm.sr_trial_t 360
+title @s title {"text":"Giai Đoạn 5/5","color":"#86EFAC","bold":true}
+title @s subtitle {"text":"What You Leave Behind","color":"white"}
+tellraw @s [{"text":"[Rootwarden — 5/5 What You Leave Behind] ","color":"#86EFAC","bold":true},{"text":"Ngươi chỉ còn đúng 2 Lõi Khóa cho 3 công trình: [Nền Móng Trung Tâm], [Cầu Đá Chung], và [Hầm Kho Báu Lối Tắt]. Hãy chọn điều ngươi muốn để lại cho thành trì!","color":"white"}]
+playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.7 1.1
+scoreboard players set @s tm.tr_e_k1 0
+scoreboard players set @s tm.tr_e_k2 0
+summon minecraft:interaction ~-5 ~0 ~5 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_el_earth","tm.tr_st_5","tm.tr_idx_1","smithed.entity"],width:1.4f,height:1.9f,response:true}
+scoreboard players operation @n[type=minecraft:interaction,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:text_display ~-5 ~1.7 ~5 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_lbl_5_1","smithed.entity"],billboard:"center",background:1073741824,text:{text:"🏛 Gia Cố Nền Móng Trung Tâm (Chung)",color:"#86EFAC",bold:true}}
+scoreboard players operation @n[type=minecraft:text_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:item_display ~-5 ~0.8 ~5 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_vis_5_1","smithed.entity"],item:{id:"minecraft:emerald_block",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+scoreboard players operation @n[type=minecraft:item_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:interaction ~5 ~0 ~5 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_el_earth","tm.tr_st_5","tm.tr_idx_2","smithed.entity"],width:1.4f,height:1.9f,response:true}
+scoreboard players operation @n[type=minecraft:interaction,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:text_display ~5 ~1.7 ~5 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_lbl_5_2","smithed.entity"],billboard:"center",background:1073741824,text:{text:"🌉 Gia Cố Cầu Đá Cộng Đồng (Chung)",color:"#A3E635",bold:true}}
+scoreboard players operation @n[type=minecraft:text_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:item_display ~5 ~0.8 ~5 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_vis_5_2","smithed.entity"],item:{id:"minecraft:mossy_stone_bricks",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+scoreboard players operation @n[type=minecraft:item_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:interaction ~0 ~0 ~8 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_el_earth","tm.tr_st_5","tm.tr_idx_3","smithed.entity"],width:1.4f,height:1.9f,response:true}
+scoreboard players operation @n[type=minecraft:interaction,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:text_display ~0 ~1.7 ~8 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_lbl_5_3","smithed.entity"],billboard:"center",background:1073741824,text:{text:"💰 Hầm Kho Báu Lối Tắt (Cá Nhân)",color:"#FACC15",bold:true}}
+scoreboard players operation @n[type=minecraft:text_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:item_display ~0 ~0.8 ~8 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_vis_5_3","smithed.entity"],item:{id:"minecraft:gold_block",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+scoreboard players operation @n[type=minecraft:item_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid

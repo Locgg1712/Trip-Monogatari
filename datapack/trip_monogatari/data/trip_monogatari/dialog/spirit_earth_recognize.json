@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✨ Nghi Thức Công Nhận — Terrava",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Rootwarden đã xác nhận ngươi hoàn thành trọn vẹn 5 giai đoạn của The Trial of Endurance (Thử Thách Kiên Định).\n\n\"Ngươi đã chọn nâng đỡ nền móng chung thay vì lợi ích ngắn hạn. Hãy đón nhận Spirit Soul: Stone và mang tới Điện Tâm Linh (Heart of Spirits).\"\n\nNgươi có sẵn lòng đón nhận Spirit Soul: Stone từ ta và mang nó tới Điện Tâm Linh (Heart of Spirits) để cử hành nghi thức liên kết?",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "✨ Tiếp Nhận Spirit Soul: Stone (Cử Hành Nghi Thức Công Nhận)",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 58"
+      }
+    }
+  ]
+}

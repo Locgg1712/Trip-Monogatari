@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✨ Nghi Thức Công Nhận — Zephyra",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Gale Sentinel đã xác nhận ngươi hoàn thành trọn vẹn 5 giai đoạn của The Trial of Freedom (Thử Thách Tự Do).\n\n\"Ngươi đã biết lắng nghe tiếng gió và chọn tự do đi kèm tỉnh thức. Hãy đón nhận Spirit Soul: Gale và mang tới Điện Tâm Linh (Heart of Spirits).\"\n\nNgươi có sẵn lòng đón nhận Spirit Soul: Gale từ ta và mang nó tới Điện Tâm Linh (Heart of Spirits) để cử hành nghi thức liên kết?",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "✨ Tiếp Nhận Spirit Soul: Gale (Cử Hành Nghi Thức Công Nhận)",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 48"
+      }
+    }
+  ]
+}

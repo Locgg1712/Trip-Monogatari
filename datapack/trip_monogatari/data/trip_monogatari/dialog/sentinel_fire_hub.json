@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "◈ Ignis Warden — The Trial of Resolve (Thử Thách Ý Chí)",
+    "color": "#FF9638",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Ta là Ignis Warden, Hộ Vệ của The Crucible of Resolve. Ta không đánh bại ngươi và ngươi cũng không thể tiêu diệt ta — nơi này chỉ kiểm chứng phẩm chất qua 5 giai đoạn công bằng:\n\n  1. Walk Through Ash\n  2. The Fading Flame\n  3. The Three Hearths\n  4. Controlled Inferno\n  5. The Final Ember\n\n• Không mất đồ, không yêu cầu Elytra hay đào phá block.\n• Lưu Checkpoint tự động sau từng giai đoạn.\n• Ta chỉ xác nhận hoàn thành; chỉ Eternal Flame mới có quyền trao Spirit Soul: Flame.",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "▶ Bắt Đầu / Tiếp Tục Từ Checkpoint",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 24"
+      }
+    },
+    {
+      "label": {
+        "text": "💡 Xin Gợi Ý Giai Đoạn Hiện Tại",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 25"
+      }
+    },
+    {
+      "label": {
+        "text": "🔄 Làm Lại Giai Đoạn Đang Chơi",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 26"
+      }
+    },
+    {
+      "label": {
+        "text": "↩ Quay Về Gặp Eternal Flame",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 27"
+      }
+    }
+  ]
+}

@@ -333,6 +333,31 @@ class SpiritProfileMigrationTest {
         }
     }
 
+    @Test
+    void sentinelConfirmationDoesNotGrantSoulAndFocusItemIsProtected() {
+        // Canon Role Lock: Sentinel tag alone MUST NOT be treated as Spirit-granted trial_done!
+        Set<String> sentinelOnlyTags = Set.of(
+            SpiritProfileManager.SENTINEL_CONFIRMED_TAG_PREFIX + "FIRE",
+            SpiritProfileManager.SENTINEL_CONFIRMED_TAG_PREFIX + "WATER"
+        );
+        assertTrue(SpiritProfileManager.extractCompletedTrialElements(sentinelOnlyTags).isEmpty());
+
+        Set<String> spiritGrantedTags = Set.of(
+            SpiritProfileManager.SENTINEL_CONFIRMED_TAG_PREFIX + "FIRE",
+            SpiritProfileManager.TRIAL_DONE_TAG_PREFIX + "FIRE",
+            SpiritProfileManager.SOUL_GRANTED_TAG_PREFIX + "FIRE"
+        );
+        assertEquals(Set.of(SpiritElement.FIRE), SpiritProfileManager.extractCompletedTrialElements(spiritGrantedTags));
+
+        // Element Focus item protection
+        assertTrue(SpiritProfileManager.isElementFocusComponentString(
+            "[minecraft:custom_data={\"trip_monogatari:item\":\"element_focus\"}]"
+        ));
+        assertFalse(SpiritProfileManager.isElementFocusComponentString(
+            "[minecraft:custom_name='\"element_focus\"']"
+        ));
+    }
+
     private static void assertUnmappedPreserved(SpiritProfile profile, String expectedLegacy) {
         assertNull(profile.element(), "Unmapped legacy element must leave bound element NULL");
         assertEquals(expectedLegacy, profile.legacyElement());

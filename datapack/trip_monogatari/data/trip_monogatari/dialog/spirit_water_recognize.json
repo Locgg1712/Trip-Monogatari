@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✨ Nghi Thức Công Nhận — Nymara",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Tideborn Warden đã xác nhận ngươi hoàn thành trọn vẹn 5 giai đoạn của The Trial of Adaptation (Thử Thách Thích Nghi).\n\n\"Ngươi đã biết lắng nghe nhịp điệu mặt hồ thay vì vùng vẫy ngược dòng. Hãy đón nhận Spirit Soul: Tide và mang tới Điện Tâm Linh (Heart of Spirits).\"\n\nNgươi có sẵn lòng đón nhận Spirit Soul: Tide từ ta và mang nó tới Điện Tâm Linh (Heart of Spirits) để cử hành nghi thức liên kết?",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": {
+        "text": "✨ Tiếp Nhận Spirit Soul: Tide (Cử Hành Nghi Thức Công Nhận)",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 38"
+      }
+    }
+  ]
+}

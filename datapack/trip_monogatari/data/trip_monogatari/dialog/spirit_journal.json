@@ -1,7 +1,7 @@
 {
   "type": "minecraft:multi_action",
   "title": {
-    "text": "✦ Nhật Ký Linh Giới — Four Spirits",
+    "text": "✦ Nhật Ký Linh Giới — Tứ Nguyên Tố V3",
     "color": "aqua",
     "bold": true
   },
@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Có một cõi giới nằm giữa thế giới vật chất và thế giới linh hồn. Bốn dòng nguyên tố được canh giữ bởi bốn Linh Thể cổ xưa — mỗi người chỉ có thể liên kết với một Linh Hồn Nguyên Tố duy nhất.\n\n• Hỏa (Cinderheart — Verdant Ember Sanctum): Tìm nơi tro bay xoáy giữa rừng cháy, vách đá đen nứt cam và miệng núi lửa tắt một nửa.\n• Thủy (Nymara — Moonwell Sanctuary): Lắng nghe tiếng chuông nước, tìm dòng nước phát sáng xanh lam và hồ trăng cổ.\n• Phong (Zephyra — Skyborne Monastery): Quan sát hướng lá bay, vòng bụi gió và những cột đá khắc lông vũ vươn cao trên mây.\n• Thổ (Terrava — Rootbound Citadel): Cảm nhận mặt đất rung nhẹ, rễ cây cổ xuyên qua đá sâu và những tinh thể nâu lục.\n\nKhi vượt qua Thử Thách và nhận Spirit Soul, hãy mang tới Điện Tâm Linh (Heart of Spirits) để làm lễ liên kết.",
+        "text": "Thuở sơ khai, các Cổ Quy (Ancient Turtles) đã trao khả năng kết nối nguyên tố cho nhân loại. Ngày nay, 4 dòng nguyên tố cổ xưa được gìn giữ trong Spirit Realm bởi 4 Linh Thể và 4 Hộ Vệ Thử Thách:\n\n• Hỏa (Eternal Flame & Ignis Warden — Verdant Ember Sanctum): Tìm vòng tro bay giữa rừng cháy & miệng núi lửa cổ.\n• Thủy (Nymara & Tideborn Warden — Moonwell Sanctuary): Lắng nghe chuông nước, tìm dòng chảy phát sáng xanh lam & hồ trăng cổ.\n• Phong (Zephyra & Gale Sentinel — Skyborne Monastery): Quan sát hướng lá bay, vòng bụi gió & tu viện đảo bay (không cần Elytra).\n• Thổ (Terrava & Rootwarden — Rootbound Citadel): Cảm nhận mặt đất rung nhẹ, rễ cổ thụ xuyên đá & tinh thể lục bảo.\n\nVòng hành trình: Gặp Linh Thể → Qua 5 giai đoạn Thử Thách của Hộ Vệ → Trở về Linh Thể làm Lễ Công Nhận nhận Spirit Soul → Liên kết tại Điện Tâm Linh.",
         "color": "gray"
       }
     }
@@ -18,12 +18,22 @@
   "actions": [
     {
       "label": {
-        "text": "📜 Xem Tiến Độ Mảnh & Thử Thách",
+        "text": "📜 Xem Tiến Độ & Checkpoint",
         "color": "gold"
       },
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_spirit set 1"
+      }
+    },
+    {
+      "label": {
+        "text": "⚙ Bảng Chỉnh Kỹ Năng & HUD",
+        "color": "yellow"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_skill_cfg set 1"
       }
     },
     {
@@ -48,7 +58,7 @@
     },
     {
       "label": {
-        "text": "🌀 Thoát Kẹt Thử Thách / Về Overworld",
+        "text": "🌀 Đặt Lại Giai Đoạn / Về Overworld",
         "color": "red"
       },
       "action": {

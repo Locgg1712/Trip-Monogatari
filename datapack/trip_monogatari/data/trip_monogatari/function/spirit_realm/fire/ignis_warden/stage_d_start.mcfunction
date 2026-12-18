@@ -1,0 +1,34 @@
+# FIRE Stage D (4/5) — Controlled Inferno
+function trip_monogatari:spirit_realm/trials/cleanup_player
+scoreboard players set @s tm.sr_trial_id 1
+scoreboard players set @s tm.sr_trial_stage 4
+scoreboard players set @s tm.sr_trial_prog 0
+scoreboard players set @s tm.trial_sub 0
+scoreboard players set @s tm.trial_phase 0
+scoreboard players set @s tm.trial_bal 50
+scoreboard players set @s tm.trial_hold 0
+scoreboard players set @s tm.trial_carry 0
+scoreboard players set @s tm.sr_trial_t 360
+title @s title {"text":"Giai Đoạn 4/5","color":"#FF9638","bold":true}
+title @s subtitle {"text":"Controlled Inferno","color":"white"}
+tellraw @s [{"text":"[Ignis Warden — 4/5 Controlled Inferno] ","color":"#FF9638","bold":true},{"text":"Lò rèn đang quá nhiệt! Điều chỉnh 3 Van Áp Suất để giữ đồng hồ Nhiệt Lượng nằm gọn trong vùng an toàn (40–60) suốt 12 giây.","color":"white"}]
+playsound minecraft:block.bell.resonate player @s ~ ~ ~ 0.7 1.1
+scoreboard players set @s tm.trial_bal 72
+summon minecraft:interaction ~-5 ~0 ~4 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_el_fire","tm.tr_st_4","tm.tr_idx_1","smithed.entity"],width:1.4f,height:1.9f,response:true}
+scoreboard players operation @n[type=minecraft:interaction,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:text_display ~-5 ~1.7 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_lbl_4_1","smithed.entity"],billboard:"center",background:1073741824,text:{text:"⚙ Van Xả Áp (-12 Nhiệt)",color:"#60A5FA",bold:true}}
+scoreboard players operation @n[type=minecraft:text_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:item_display ~-5 ~0.8 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_vis_4_1","smithed.entity"],item:{id:"minecraft:lever",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+scoreboard players operation @n[type=minecraft:item_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:interaction ~0 ~0 ~6 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_el_fire","tm.tr_st_4","tm.tr_idx_2","smithed.entity"],width:1.4f,height:1.9f,response:true}
+scoreboard players operation @n[type=minecraft:interaction,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:text_display ~0 ~1.7 ~6 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_lbl_4_2","smithed.entity"],billboard:"center",background:1073741824,text:{text:"⚙ Van Ổn Định (→50 Nhiệt)",color:"#FACC15",bold:true}}
+scoreboard players operation @n[type=minecraft:text_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:item_display ~0 ~0.8 ~6 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_vis_4_2","smithed.entity"],item:{id:"minecraft:copper_bulb",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+scoreboard players operation @n[type=minecraft:item_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:interaction ~5 ~0 ~4 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_el_fire","tm.tr_st_4","tm.tr_idx_3","smithed.entity"],width:1.4f,height:1.9f,response:true}
+scoreboard players operation @n[type=minecraft:interaction,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:text_display ~5 ~1.7 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_lbl_4_3","smithed.entity"],billboard:"center",background:1073741824,text:{text:"⚙ Van Bơm Nhiệt (+10 Nhiệt)",color:"#F87171",bold:true}}
+scoreboard players operation @n[type=minecraft:text_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:item_display ~5 ~0.8 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_vis_4_3","smithed.entity"],item:{id:"minecraft:lever",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+scoreboard players operation @n[type=minecraft:item_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid

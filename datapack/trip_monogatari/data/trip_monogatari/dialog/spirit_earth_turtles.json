@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "🐢 Terrava — Ký Ức Cổ Quy",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Sau Cuộc Rời Đi Lớn rời khỏi vùng đất của các Cổ Quy (Ancient Turtles), loài người đặt những viên đá nền móng đầu tiên, dựng nên mái ấm và bám rễ vào đất mẹ. Ta — Terrava — lưu giữ ký ức về sự bền bỉ, trách nhiệm và nền móng sống ấy.",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "✦ Nghe Triết Lý Thổ",
+        "color": "#86EFAC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 52"
+      }
+    },
+    {
+      "label": {
+        "text": "◈ Tới Gặp Rootwarden",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 53"
+      }
+    }
+  ]
+}

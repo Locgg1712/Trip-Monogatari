@@ -1,4 +1,5 @@
 scoreboard objectives add tm.used_bending minecraft.used:minecraft.carrot_on_a_stick
+scoreboard objectives add tm_skill_cfg trigger
 scoreboard objectives add tm.cd_b1 dummy
 scoreboard objectives add tm.cd_b2 dummy
 scoreboard objectives add tm.cd_b3 dummy
@@ -15,3 +16,13 @@ scoreboard objectives add tm.temp_ttl dummy
 scoreboard objectives add tm.proj_ttl dummy
 scoreboard objectives add tm.proj_el dummy
 scoreboard objectives add tm.b_fired_t dummy
+scoreboard objectives add tm.skill_slot dummy
+scoreboard objectives add tm.skill_mode dummy
+scoreboard objectives add tm.hud_mode dummy
+scoreboard objectives add tm.cd_s1 dummy
+scoreboard objectives add tm.cd_s2 dummy
+scoreboard objectives add tm.cd_s3 dummy
+scoreboard objectives add tm.cd_act dummy
+scoreboard objectives add tm.cd_min dummy
+scoreboard objectives add tm.cd_sec dummy
+scoreboard players enable @a tm_skill_cfg

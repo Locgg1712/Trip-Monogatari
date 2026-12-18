@@ -1,0 +1,1 @@
+function trip_monogatari:spirit_realm/entities/nymara/spawn

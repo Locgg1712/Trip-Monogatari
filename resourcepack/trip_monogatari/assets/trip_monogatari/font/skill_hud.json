@@ -1,0 +1,418 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "": 2,
+        "": 4,
+        "": 6,
+        "": -2
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/slot_empty.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/elem_fire.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/elem_water.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/elem_air.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/elem_earth.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/cel_solar_eclipse.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/cel_full_moon.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/cel_lunar_eclipse.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/cel_sozin_comet.png",
+      "ascent": 9,
+      "height": 12,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/fire_1_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/fire_1_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/fire_1_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/fire_2_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/fire_2_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/fire_2_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/fire_3_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/fire_3_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/fire_3_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/water_1_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/water_1_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/water_1_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/water_2_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/water_2_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/water_2_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/water_3_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/water_3_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/water_3_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/air_1_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/air_1_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/air_1_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/air_2_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/air_2_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/air_2_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/air_3_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/air_3_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/air_3_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/earth_1_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/earth_1_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/earth_1_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/earth_2_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/earth_2_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/earth_2_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/earth_3_ready.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/earth_3_active.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "trip_monogatari:font/skill_hud/earth_3_cd.png",
+      "ascent": 12,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    }
+  ]
+}

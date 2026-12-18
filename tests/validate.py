@@ -566,7 +566,41 @@ def check_v4_waves_b_to_e() -> None:
             if '"minecraft:item_model": "trip_monogatari:' not in lt_txt:
                 errors.append(f"[NO-VANILLA-ITEM] {lt_p.relative_to(ROOT)} missing custom trip_monogatari minecraft:item_model")
 
-    print(f"[V4-WAVES-CHECK] Wave B ({len(boss_spawns)} DP bosses) | Wave C ({len(ench_jsons)} enchants) | Wave D1 ({len(sr_biomes)} Spirit biomes, 6 NBTs, 4 Souls, 12 Gems) | Wave D2 (5 classes) | Wave E (Fishing V2 End-Safe) | {custom_items_checked} custom items verified.")
+    # Guard: Four Elements V3.0 (8 Heroic Rigs + 20 Trial Stages + 32 Dialogs + Zero-Shader Skill HUD)
+    v3_entities = ("eternal_flame", "ignis_warden", "nymara", "tideborn_warden", "zephyra", "gale_sentinel", "terrava", "rootwarden")
+    for ent in v3_entities:
+        if not (ROOT / "models" / "spirits" / f"{ent}.bbmodel").exists():
+            errors.append(f"[FOUR-ELEMENTS-V3] Missing tracked .bbmodel: models/spirits/{ent}.bbmodel")
+        if not (RP / "assets" / "trip_monogatari" / "textures" / "entity" / "spirits" / f"{ent}.png").exists():
+            errors.append(f"[FOUR-ELEMENTS-V3] Missing RP texture: textures/entity/spirits/{ent}.png")
+        mdir = RP / "assets" / "trip_monogatari" / "models" / "entity" / "spirits" / ent
+        if not mdir.exists() or len(list(mdir.glob("*.json"))) < 5:
+            errors.append(f"[FOUR-ELEMENTS-V3] Missing compiled RP part models in {mdir.relative_to(ROOT)}")
+        if not (dp_fn / "spirit_realm" / "entities" / ent / "spawn.mcfunction").exists():
+            errors.append(f"[FOUR-ELEMENTS-V3] Missing DP rig spawner: spirit_realm/entities/{ent}/spawn.mcfunction")
+
+    for el, sn in (("fire", "ignis_warden"), ("water", "tideborn_warden"), ("air", "gale_sentinel"), ("earth", "rootwarden")):
+        for code in ("a", "b", "c", "d", "e"):
+            st_fn = dp_fn / "spirit_realm" / el / sn / f"stage_{code}_start.mcfunction"
+            if not st_fn.exists():
+                errors.append(f"[FOUR-ELEMENTS-V3] Missing trial stage: {st_fn.relative_to(ROOT)}")
+
+    skill_font = RP / "assets" / "trip_monogatari" / "font" / "skill_hud.json"
+    if not skill_font.exists():
+        errors.append("[SKILL-HUD] Missing Zero-Shader font/skill_hud.json")
+    hud_pngs = list((RP / "assets" / "trip_monogatari" / "textures" / "font" / "skill_hud").glob("*.png")) if (RP / "assets" / "trip_monogatari" / "textures" / "font" / "skill_hud").exists() else []
+    if len(hud_pngs) < 45:
+        errors.append(f"[SKILL-HUD] Expected >=45 HUD glyph PNGs, found {len(hud_pngs)}")
+    for req_hud in (
+        dp_ns / "dialog" / "element_skill_config.json",
+        dp_fn / "ability" / "hud_render.mcfunction",
+        dp_fn / "ability" / "skill_cfg_trigger.mcfunction",
+        dp_fn / "ability" / "focus_cast.mcfunction",
+    ):
+        if not req_hud.exists():
+            errors.append(f"[SKILL-HUD] Missing {req_hud.relative_to(ROOT)}")
+
+    print(f"[V4-WAVES-CHECK] Wave B ({len(boss_spawns)} DP bosses) | Wave C ({len(ench_jsons)} enchants) | Wave D1 ({len(sr_biomes)} Spirit biomes, 6 NBTs, 8 Heroic V3 rigs, 20 Trial stages, 4 Souls, 12 Gems) | Skill HUD ({len(hud_pngs)} glyphs) | Wave D2 (5 classes) | Wave E (Fishing V2 End-Safe) | {custom_items_checked} custom items verified.")
 
 
 def main() -> int:

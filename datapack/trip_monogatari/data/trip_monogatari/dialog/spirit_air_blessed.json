@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✦ Zephyra — Chúc Phúc Cổ Xưa",
+    "color": "#C8FFF2",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Ngươi đã nhận được sự công nhận của ta cùng Spirit Soul: Gale.\n\nHãy mang Linh Hồn ấy về Điện Tâm Linh (Heart of Spirits) và cầm trên tay chính để liên kết tại bệ Phong. (Nếu vô tình thất lạc Linh Hồn trước khi liên kết, ngươi có thể khôi phục an toàn tại Nhật Ký Linh Giới.)",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "💎 Khôi Phục Spirit Soul (nếu mất)",
+        "color": "aqua"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "⚡ Bảng Chỉnh Kỹ Năng Nguyên Tố",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_skill_cfg set 1"
+      }
+    }
+  ]
+}

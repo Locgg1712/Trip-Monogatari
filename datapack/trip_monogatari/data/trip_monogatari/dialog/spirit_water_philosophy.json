@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "✦ Nymara — Triết Lý Thủy",
+    "color": "#6EE7F8",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Nước không cần chiến thắng bằng cách chống lại mọi thứ. Khi gặp đá lớn, nước chọn chảy vòng quanh và tìm lối đi mới. Hãy tới gặp Tideborn Warden tại The Drowned Confluence để lắng nghe dòng chảy và chứng minh sự kiên nhẫn của ngươi.",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "◈ Tới Gặp Tideborn Warden (Nhận Thử Thách)",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 33"
+      }
+    },
+    {
+      "label": {
+        "text": "🐢 Hỏi về Cổ Quy",
+        "color": "gold"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 31"
+      }
+    }
+  ]
+}

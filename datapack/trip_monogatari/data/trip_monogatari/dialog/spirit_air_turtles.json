@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "🐢 Zephyra — Ký Ức Cổ Quy",
+    "color": "gold",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Vào thời khắc nhân loại ngước nhìn vượt khỏi những vùng đất được Cổ Quy (Ancient Turtles) che chở để hướng ra chân trời rộng mở trong Cuộc Rời Đi Lớn, làn gió đầu tiên đã mang theo khát vọng tự do ấy. Ta — Zephyra — gìn giữ hơi thở tự do có trách nhiệm đó.",
+        "color": "white"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "✦ Nghe Triết Lý Phong",
+        "color": "#C8FFF2"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 42"
+      }
+    },
+    {
+      "label": {
+        "text": "◈ Tới Gặp Gale Sentinel",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_spirit set 43"
+      }
+    }
+  ]
+}
