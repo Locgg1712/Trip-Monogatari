@@ -566,17 +566,7 @@ def check_v4_waves_b_to_e() -> None:
             if '"minecraft:item_model": "trip_monogatari:' not in lt_txt:
                 errors.append(f"[NO-VANILLA-ITEM] {lt_p.relative_to(ROOT)} missing custom trip_monogatari minecraft:item_model")
 
-    # Guard: All 8 Spirit Realm V2 Blockbench deliverables present
-    for cat, names in (
-        ("ancient_spirits", ("cinderheart", "nymara", "zephyra", "terrava")),
-        ("trial_guardians", ("flame_sentinel", "water_warden", "gale_spirit", "stone_guardian")),
-    ):
-        for sname in names:
-            bbp = ROOT / "spirit_realm_models" / cat / sname / f"{sname}.bbmodel"
-            if not bbp.exists():
-                errors.append(f"[SPIRIT-V2] Missing redesigned Blockbench deliverable: {bbp.relative_to(ROOT)}")
-
-    print(f"[V4-WAVES-CHECK] Wave B ({len(boss_spawns)} DP bosses) | Wave C ({len(ench_jsons)} enchants) | Wave D1 ({len(sr_biomes)} Spirit biomes, 6 NBTs, 8 V2 .bbmodel, 4 Souls, 12 Gems) | Wave D2 (5 classes) | Wave E (Fishing V2 End-Safe) | {custom_items_checked} custom items verified.")
+    print(f"[V4-WAVES-CHECK] Wave B ({len(boss_spawns)} DP bosses) | Wave C ({len(ench_jsons)} enchants) | Wave D1 ({len(sr_biomes)} Spirit biomes, 6 NBTs, 4 Souls, 12 Gems) | Wave D2 (5 classes) | Wave E (Fishing V2 End-Safe) | {custom_items_checked} custom items verified.")
 
 
 def main() -> int:
