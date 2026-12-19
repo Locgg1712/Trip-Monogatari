@@ -8,6 +8,12 @@ Before every development task, read:
 2. `STATUS.md` — Single Source of Truth for locked gameplay numbers and states
 3. `.ai/DATAPACK_FIRST_ARCHITECTURE.md` — Datapack-First architectural law
 4. `.ai/PLUGIN_EXCEPTION_REGISTER.md` — Approved & under-validation plugin exceptions
+5. `.ai/CONTEXT_MAP.md` — Scoped task-to-file routing map (and `.ai/SESSION_HANDOFF.md` when starting a new session)
+
+## 1.1 Lazy Context Loading Policy
+- Route every task through [`.ai/CONTEXT_MAP.md`](.ai/CONTEXT_MAP.md) and open ONLY the 1–3 builder scripts/source files for that subsystem.
+- Prefer editing `tools/build_*.py` generators instead of reading generated JSON/mcfunction folders.
+- Do **NOT** scan `mod-source/`, `dist/`, `out/`, `server-resourcepack tham khao/`, `wiki/data.js`, `resourcepack/trip_monogatari/models/boss/`, or entire `dp_boss/`/`spirit_realm/` folders unless explicitly requested or debugging one specific file.
 
 ## 2. Architecture Enforcement (Locked by User)
 - **Datapack-First:** Minecraft 26.3 Datapack + Unified Zero-Shader Resource Pack is the mandatory default implementation layer for ALL gameplay, progression, crafting, equipment, character systems, items, loot, scaling, and boss mechanics that Vanilla 26.3 can stably express.
