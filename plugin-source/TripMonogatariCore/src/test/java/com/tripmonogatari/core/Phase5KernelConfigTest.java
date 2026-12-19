@@ -50,6 +50,10 @@ class Phase5KernelConfigTest {
         assertTrue(cfg.getBoolean("curios.enabled", false), "CuriosGuiManager (6-slot drag-and-drop) is PLUGIN_REQUIRED");
         assertTrue(cfg.getBoolean("boss-system.enabled", false), "Boss synchronous PhaseGate/PreDmg/Meter kernel is active");
         assertTrue(cfg.getBoolean("boss-system.fatigue.enabled", false), "24h UTC Fatigue is active");
+        assertTrue(cfg.getBoolean("wildlife.enabled", false), "QuirkyWildlife (Option B) is active");
+        assertTrue(cfg.getInt("wildlife.max-active-per-world", 99) <= 12, "QuirkyWildlife cap must stay safe for 6GB/400% CPU");
+        assertTrue(cfg.getInt("wildlife.max-ribbits-per-world", 99) <= 16, "Ribbits cap must stay safe for 6GB/400% CPU");
+        assertTrue(cfg.getDouble("wildlife.animation-active-radius", 99.0) <= 36.0, "Proximity animation radius must stay tight");
 
         // B2 Curios caps preserved
         assertEquals(0.0, cfg.getDouble("curios.caps.max-health", -1.0));

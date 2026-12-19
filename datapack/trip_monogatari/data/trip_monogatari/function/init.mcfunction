@@ -14,6 +14,8 @@ scoreboard objectives add tm_char trigger
 scoreboard objectives add tm_skill trigger
 scoreboard objectives add tm_rank trigger
 scoreboard objectives add tm_dummy trigger
+scoreboard objectives add tm_compass trigger
+scoreboard objectives add tm_titles trigger
 scoreboard objectives add tm.boss_base_hp dummy
 scoreboard objectives add tm.boss_peak dummy
 scoreboard objectives add tm.boss_scaled_n dummy
@@ -25,6 +27,7 @@ function trip_monogatari:spirit_realm/init
 function trip_monogatari:classes/init
 function trip_monogatari:fishing_v2/init
 function trip_monogatari:mod_wave1/init
+function trip_monogatari:mod_wave2/init
 scoreboard objectives add tm.plague dummy
 scoreboard objectives add tm.plague_exp dummy
 scoreboard objectives add tm.d_h1 dummy
@@ -192,4 +195,6 @@ scoreboard players enable @a tm_char
 scoreboard players enable @a tm_skill
 scoreboard players enable @a tm_rank
 scoreboard players enable @a tm_dummy
+scoreboard players enable @a tm_compass
+scoreboard players enable @a tm_titles
 tellraw @a[tag=tm.admin] [{"text":"[Trip Monogatari] ","color":"gold","bold":true},{"text":"Core + 16 Mắt Ender 3D (26.3) đã tải thành công!","color":"green"}]

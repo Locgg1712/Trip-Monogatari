@@ -1,0 +1,70 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CCC",
+    "CGC",
+    "K K"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:glass_pane",
+    "K": "minecraft:dried_kelp"
+  },
+  "result": {
+    "id": "minecraft:iron_helmet",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Mũ Lặn Đồng Thau",
+        "color": "#38BDF8",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:mod_wave2/scuba_helmet",
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "uncommon",
+      "minecraft:equippable": {
+        "slot": "head",
+        "asset_id": "trip_monogatari:scuba"
+      },
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "scuba_helmet",
+        "trip_monogatari:scuba_set": true,
+        "trip_monogatari:scuba_slot": "helmet"
+      },
+      "minecraft:lore": [
+        {
+          "text": "Scuba Gear • Bộ Lặn Biển Sâu (14 Giáp • Wave 2)",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "✦ Nhìn Rõ Dưới Nước (Night Vision) + +4 Oxygen Bonus.",
+          "color": "#5EEAD4",
+          "italic": false
+        },
+        {
+          "text": "✦ 2/4+: Trục vớt kho báu đáy biển (22%) • 4/4: Dolphin's Grace + Haste II.",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "minecraft:attribute_modifiers": [
+        {
+          "id": "trip_monogatari:scuba_helmet_armor",
+          "type": "minecraft:armor",
+          "amount": 2.0,
+          "operation": "add_value",
+          "slot": "head"
+        },
+        {
+          "id": "trip_monogatari:scuba_oxygen",
+          "type": "minecraft:oxygen_bonus",
+          "amount": 4.0,
+          "operation": "add_value",
+          "slot": "head"
+        }
+      ]
+    }
+  }
+}

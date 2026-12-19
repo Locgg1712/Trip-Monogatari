@@ -251,6 +251,7 @@ def check_phase5_plugin_shrink() -> None:
             (("boss-system", "altar-rank", "enabled"), False),
             (("boss-system", "datapack-owned", "scaling"), True),
             (("boss-system", "datapack-owned", "companion"), True),
+            (("wildlife", "enabled"), True),
         ]
         for keys, expected in expected_flags:
             cur = cfg
@@ -546,7 +547,85 @@ def check_v4_waves_b_to_e() -> None:
     if "mod_wave1/tick_2t" not in main_txt or "mod_wave1/tick_1s" not in main_txt:
         errors.append("[MOD-WAVE1-HOOK] main.mcfunction missing mod_wave1 tick hooks")
 
-    print(f"[V4-WAVES-CHECK] Wave B ({len(boss_spawns)} DP bosses) | Wave C ({len(ench_jsons)} enchants) | Wave D1 ({len(sr_biomes)} Spirit biomes, 6 NBTs, 8 Heroic V3 rigs, 20 Trial stages, 4 Souls, 12 Gems) | Skill HUD ({len(hud_pngs)} glyphs) | Wave D2 (5 classes) | Wave E (Fishing V2 End-Safe) | Mod Wave 1 ({len(w1_items)} items, 9 recipes) | {custom_items_checked} custom items verified.")
+    # Mod Recreation Wave 2 check (5 items, 5 recipes, scuba equipment + armor layers, dialog, 8 mob loots, salvage, 3 hooks)
+    w2_items = ("natures_compass", "scuba_helmet", "scuba_chestplate", "scuba_leggings", "scuba_boots")
+    for wid in w2_items:
+        if not (dp_ns / "loot_table" / "item" / "mod_wave2" / f"{wid}.json").exists():
+            errors.append(f"[MOD-WAVE2-ITEM] Missing loot_table/item/mod_wave2/{wid}.json")
+        if not (dp_ns / "recipe" / f"mod_wave2_{wid}.json").exists():
+            errors.append(f"[MOD-WAVE2-RECIPE] Missing recipe/mod_wave2_{wid}.json")
+    for req_rp in (
+        RP / "assets" / "trip_monogatari" / "equipment" / "scuba.json",
+        RP / "assets" / "trip_monogatari" / "textures" / "entity" / "equipment" / "humanoid" / "scuba.png",
+        RP / "assets" / "trip_monogatari" / "textures" / "entity" / "equipment" / "humanoid_leggings" / "scuba.png",
+    ):
+        if not req_rp.exists():
+            errors.append(f"[MOD-WAVE2-RP] Missing {req_rp.relative_to(ROOT)}")
+    if not (dp_ns / "dialog" / "natures_compass.json").exists():
+        errors.append("[MOD-WAVE2-DIALOG] Missing dialog/natures_compass.json")
+    if not (dp_ns / "loot_table" / "mod_wave2" / "abyssal_salvage.json").exists():
+        errors.append("[MOD-WAVE2-SALVAGE] Missing loot_table/mod_wave2/abyssal_salvage.json")
+    w2_mob_loots = list((dp_ns / "loot_table" / "entities" / "mod_wave2").glob("*.json")) if (dp_ns / "loot_table" / "entities" / "mod_wave2").exists() else []
+    if len(w2_mob_loots) < 8:
+        errors.append(f"[MOD-WAVE2-MOBS] Expected >=8 loot_table/entities/mod_wave2/*.json, found {len(w2_mob_loots)}")
+    for hook in ("mod_wave2/init", "mod_wave2/tick_1s", "mod_wave2/tick_2s"):
+        if not (dp_fn / f"{hook}.mcfunction").exists():
+            errors.append(f"[MOD-WAVE2-FN] Missing trip_monogatari:{hook}")
+    if "mod_wave2/init" not in init_txt:
+        errors.append("[MOD-WAVE2-HOOK] init.mcfunction missing mod_wave2/init")
+    if "mod_wave2/tick_1s" not in main_txt or "mod_wave2/tick_2s" not in main_txt:
+        errors.append("[MOD-WAVE2-HOOK] main.mcfunction missing mod_wave2 tick hooks")
+
+    # Option B: Quirky Wildlife (Alex's Mobs) + Ribbits (5 frog-villager professions, articulated ItemDisplay rigs)
+    wl_mobs = (
+        "raccoon", "seagull", "crow",
+        "ribbit_nitwit", "ribbit_merchant", "ribbit_fisherman", "ribbit_gardener", "ribbit_sorcerer",
+    )
+    for wm in wl_mobs:
+        if not (ROOT / "models" / "wildlife" / f"{wm}.bbmodel").exists():
+            errors.append(f"[WILDLIFE-BBMODEL] Missing models/wildlife/{wm}.bbmodel")
+        if not (RP / "assets" / "trip_monogatari" / "textures" / "entity" / "wildlife" / f"{wm}.png").exists():
+            errors.append(f"[WILDLIFE-TEX] Missing textures/entity/wildlife/{wm}.png")
+    if not (RP / "assets" / "trip_monogatari" / "textures" / "entity" / "wildlife" / "ribbit_props.png").exists():
+        errors.append("[WILDLIFE-TEX] Missing textures/entity/wildlife/ribbit_props.png")
+
+    wl_parts = (
+        "raccoon_body", "raccoon_head", "raccoon_leg_fl", "raccoon_leg_fr", "raccoon_leg_bl", "raccoon_leg_br", "raccoon_tail",
+        "seagull_body", "seagull_head", "seagull_wing_l", "seagull_wing_r",
+        "crow_body", "crow_head", "crow_wing_l", "crow_wing_r",
+        "ribbit_nitwit_body", "ribbit_merchant_body", "ribbit_fisherman_body", "ribbit_gardener_body", "ribbit_sorcerer_body",
+        "ribbit_arm_l", "ribbit_arm_r", "ribbit_leg_l", "ribbit_leg_r",
+        "ribbit_umbrella", "ribbit_umbrella_daisy",
+        "ribbit_inst_guitar", "ribbit_inst_bongo", "ribbit_inst_flute", "ribbit_inst_cello",
+        "ribbit_tool_rod", "ribbit_tool_can", "ribbit_tool_staff",
+    )
+    for wp in wl_parts:
+        if not (RP / "assets" / "trip_monogatari" / "models" / "entity" / "wildlife" / f"{wp}.json").exists():
+            errors.append(f"[WILDLIFE-MODEL] Missing models/entity/wildlife/{wp}.json")
+        if not (RP / "assets" / "trip_monogatari" / "items" / "entity" / "wildlife" / f"{wp}.json").exists():
+            errors.append(f"[WILDLIFE-ITEMDEF] Missing items/entity/wildlife/{wp}.json")
+    for wi in ("raccoon_tail", "crow_feather", "frontier_cap", "ribbit_maraca"):
+        if not (dp_ns / "loot_table" / "item" / "wildlife" / f"{wi}.json").exists():
+            errors.append(f"[WILDLIFE-ITEM] Missing loot_table/item/wildlife/{wi}.json")
+    rv_nbt = dp_ns / "structure" / "ribbit_swamp_village.nbt"
+    if not rv_nbt.exists() or rv_nbt.read_bytes()[:2] != b"\x1f\x8b":
+        errors.append("[RIBBIT-VILLAGE] Missing or non-GZIP structure/ribbit_swamp_village.nbt")
+    for req_rv in (
+        dp_ns / "tags" / "worldgen" / "biome" / "has_structure" / "ribbit_swamp_village.json",
+        dp_ns / "worldgen" / "template_pool" / "ribbit_swamp_village.json",
+        dp_ns / "worldgen" / "structure" / "ribbit_swamp_village.json",
+        dp_ns / "worldgen" / "structure_set" / "ribbit_swamp_village.json",
+    ):
+        if not req_rv.exists():
+            errors.append(f"[RIBBIT-VILLAGE] Missing {req_rv.relative_to(ROOT)}")
+    for req_wl in (
+        RP / "assets" / "trip_monogatari" / "equipment" / "frontier_cap.json",
+        RP / "assets" / "trip_monogatari" / "textures" / "entity" / "equipment" / "humanoid" / "frontier_cap.png",
+    ):
+        if not req_wl.exists():
+            errors.append(f"[WILDLIFE-RP] Missing {req_wl.relative_to(ROOT)}")
+
+    print(f"[V4-WAVES-CHECK] Wave B ({len(boss_spawns)} DP bosses) | Wave C ({len(ench_jsons)} enchants) | Wave D1 ({len(sr_biomes)} Spirit biomes, 6 NBTs, 8 Heroic V3 rigs, 20 Trial stages, 4 Souls, 12 Gems) | Skill HUD ({len(hud_pngs)} glyphs) | Wave D2 (5 classes) | Wave E (Fishing V2 End-Safe) | Mod Wave 1 ({len(w1_items)} items, 9 recipes) | Mod Wave 2 ({len(w2_items)} items, 5 recipes, {len(w2_mob_loots)} mob loots) | Wildlife+Ribbits ({len(wl_mobs)} models, {len(wl_parts)} articulated parts, 4 items) | {custom_items_checked} custom items verified.")
 
 
 def main() -> int:

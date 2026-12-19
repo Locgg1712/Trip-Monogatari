@@ -1,0 +1,1 @@
+$tellraw @s [{"text":"🧭 La Bàn: ","color":"#4ADE80","bold":true},{"text":"$(name)","color":"$(color)","bold":true},{"text":" cách khoảng ","color":"gray"},{"score":{"name":"#d0","objective":"tm.misc"},"color":"aqua"},{"text":" block về hướng ","color":"gray"},{"text":"$(dir)","color":"gold","bold":true},{"text":".","color":"gray"}]

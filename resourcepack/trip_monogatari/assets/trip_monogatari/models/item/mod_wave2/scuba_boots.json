@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "trip_monogatari:item/mod_wave2/scuba_boots"
+  }
+}

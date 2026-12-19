@@ -1,0 +1,52 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Xúc Xắc Nhạc Ếch (Maraca)",
+                  "color": "#4ADE80",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:wildlife/ribbit_maraca",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "rare",
+                "minecraft:use_cooldown": {
+                  "seconds": 0.4,
+                  "cooldown_group": "trip_monogatari:ribbit_maraca"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "ribbit_maraca"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Ribbits • Nhạc Cụ Đầm Lầy",
+                    "color": "gold",
+                    "italic": false
+                  },
+                  {
+                    "text": "✦ Chuột Phải lắc Maraca để gọi Ếch Nhạc Công (Nitwit) quanh 16b mở Ban Nhạc hòa tấu!",
+                    "color": "#4ADE80",
+                    "italic": false
+                  },
+                  {
+                    "text": "Mua từ Ếch Thương Nhân bằng 3 Amethyst Shard.",
+                    "color": "gray",
+                    "italic": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

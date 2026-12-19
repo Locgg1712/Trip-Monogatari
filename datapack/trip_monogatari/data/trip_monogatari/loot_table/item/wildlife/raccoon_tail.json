@@ -1,0 +1,42 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Đuôi Gấu Mèo (Raccoon Tail)",
+                  "color": "#CBD5E1",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:wildlife/raccoon_tail",
+                "minecraft:rarity": "uncommon",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "raccoon_tail"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Quirky Wildlife • Chiến Lợi Phẩm Gấu Mèo",
+                    "color": "gold",
+                    "italic": false
+                  },
+                  {
+                    "text": "✦ Cầm kèm Mũ Da chuột phải vào Gấu Mèo đã thuần hóa để dệt Mũ Lông Gấu Mèo (+8% Tốc Chạy).",
+                    "color": "#CBD5E1",
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

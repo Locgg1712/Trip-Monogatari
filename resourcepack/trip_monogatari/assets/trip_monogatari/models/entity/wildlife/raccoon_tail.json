@@ -1,0 +1,129 @@
+{
+  "textures": {
+    "0": "trip_monogatari:entity/wildlife/raccoon",
+    "particle": "trip_monogatari:entity/wildlife/raccoon"
+  },
+  "elements": [
+    {
+      "from": [
+        6.0,
+        6.0,
+        7.5
+      ],
+      "to": [
+        10.0,
+        10.0,
+        16.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.25,
+            9.25,
+            3.25,
+            10.25
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            9.25,
+            2.25,
+            10.25
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            9.25,
+            6.5,
+            10.25
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3.25,
+            9.25,
+            5.5,
+            10.25
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            2.25,
+            7.0,
+            3.25,
+            9.25
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            3.25,
+            7.0,
+            4.25,
+            9.25
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "none": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ]
+    },
+    "gui": {
+      "rotation": [
+        22,
+        135,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

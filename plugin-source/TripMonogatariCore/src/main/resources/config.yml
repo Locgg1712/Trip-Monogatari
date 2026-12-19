@@ -159,3 +159,15 @@ survival:
     tick-interval: 40
     thirst-drain-seconds: 45
     show-actionbar: true
+
+# [PLUGIN_REQUIRED — Option B] Alex's Mobs-inspired Quirky Wildlife + Ribbits (5 professions, Frog Band, Leaf Umbrella)
+# Hard-capped for 6 GB RAM / 400% CPU (2-5 players) with proximity-gated articulated ItemDisplay rigs (Zero BetterModel/MythicMobs).
+# Rollback: set enabled: false to disable all spawns, listeners, and animation tasks.
+wildlife:
+  enabled: true
+  max-active-per-world: 10
+  max-ribbits-per-world: 12
+  natural-spawn-chance: 0.28
+  animation-active-radius: 28.0
+  raccoon-steal-cooldown-seconds: 60
+  seagull-steal-cooldown-seconds: 30

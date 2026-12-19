@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:location_check",
+  "predicate": {
+    "biomes": "#trip_monogatari:w2_arid"
+  }
+}

@@ -7,6 +7,8 @@ scoreboard players enable @s tm_rank
 scoreboard players enable @s tm_dummy
 scoreboard players enable @s tm_class
 scoreboard players enable @s tm_fish
+scoreboard players enable @s tm_compass
+scoreboard players enable @s tm_titles
 execute unless score @s tm.pid matches 1.. run function trip_monogatari:survival/assign_pid
 execute if score @s tm.ws_cd matches 46.. run scoreboard players set @s tm.ws_cd 45
 execute if score @s tm.ws_cd matches 1.. run scoreboard players remove @s tm.ws_cd 1

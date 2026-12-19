@@ -1,0 +1,22 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "blocked": false,
+          "type": {
+            "source_entity": {
+              "entity_type": "minecraft:enderman",
+              "nbt": "{Tags:[\"tm.w2_end_nether\"]}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:mod_wave2/mobs/on_enderman_hit_nether"
+  }
+}

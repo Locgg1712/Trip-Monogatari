@@ -19,6 +19,9 @@ import com.tripmonogatari.core.spirit.SpiritProfileManager;
 import com.tripmonogatari.core.survival.BackpackManager;
 import com.tripmonogatari.core.survival.CorpseGraveManager;
 import com.tripmonogatari.core.survival.WaystoneManager;
+import com.tripmonogatari.core.wildlife.QuirkyWildlifeManager;
+import com.tripmonogatari.core.wildlife.RibbitProfession;
+import com.tripmonogatari.core.wildlife.WildlifeType;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
@@ -73,6 +76,7 @@ public final class TripCommand implements BasicCommand {
     private final ElementSkillManager elementSkillManager;
     private final ProfileStorage profileStorage;
     private final SpiritProfileManager spiritManager;
+    private final QuirkyWildlifeManager wildlifeManager;
 
     private TripCommand(
         TripMonogatariPlugin plugin,
@@ -88,7 +92,8 @@ public final class TripCommand implements BasicCommand {
         AwakeningManager awakeningManager,
         ElementSkillManager elementSkillManager,
         ProfileStorage profileStorage,
-        SpiritProfileManager spiritManager
+        SpiritProfileManager spiritManager,
+        QuirkyWildlifeManager wildlifeManager
     ) {
         this.plugin = plugin;
         this.curios = curios;
@@ -104,6 +109,7 @@ public final class TripCommand implements BasicCommand {
         this.elementSkillManager = elementSkillManager;
         this.profileStorage = profileStorage;
         this.spiritManager = spiritManager;
+        this.wildlifeManager = wildlifeManager;
     }
 
     public static void register(
@@ -120,12 +126,13 @@ public final class TripCommand implements BasicCommand {
         AwakeningManager awakeningManager,
         ElementSkillManager elementSkillManager,
         ProfileStorage profileStorage,
-        SpiritProfileManager spiritManager
+        SpiritProfileManager spiritManager,
+        QuirkyWildlifeManager wildlifeManager
     ) {
         TripCommand cmd = new TripCommand(
             plugin, curios, backpacks, waystones, graves, bossCombat, bossMechanics,
             characterGui, raceManager, elementManager, awakeningManager, elementSkillManager, profileStorage,
-            spiritManager
+            spiritManager, wildlifeManager
         );
         plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             var registrar = event.registrar();
@@ -376,6 +383,10 @@ public final class TripCommand implements BasicCommand {
             handleAdminSpirit(sender, args);
             return;
         }
+        if (args.length >= 2 && "wildlife".equalsIgnoreCase(args[1])) {
+            handleAdminWildlife(sender, args);
+            return;
+        }
         if (args.length >= 2 && "recover".equalsIgnoreCase(args[1])) {
             if (bossMechanics == null) return;
             if (args.length < 5) {
@@ -458,6 +469,75 @@ public final class TripCommand implements BasicCommand {
             target.sendMessage(Component.text("✦ [Admin] Nguyên Tố của bạn đã được đặt thành " + el.displayName + " — " + el.skillName + ".", el.color));
         } else {
             sender.sendMessage(Component.text("Dùng: /trip admin <race|element> <player> <VALUE>", NamedTextColor.YELLOW));
+        }
+    }
+
+    private void handleAdminWildlife(CommandSender sender, String[] args) {
+        if (wildlifeManager == null) {
+            sender.sendMessage(Component.text("✖ QuirkyWildlife đang tắt trong config.yml (wildlife.enabled: false).", NamedTextColor.RED));
+            return;
+        }
+        if (args.length < 3) {
+            sender.sendMessage(Component.text("Dùng: /trip admin wildlife <spawn|clear|status> [raccoon|seagull|crow]", NamedTextColor.YELLOW));
+            return;
+        }
+        String action = args[2].toLowerCase(Locale.ROOT);
+        switch (action) {
+            case "status" -> {
+                int cap = plugin.getConfig().getInt("wildlife.max-active-per-world", 10);
+                int rCap = plugin.getConfig().getInt("wildlife.max-ribbits-per-world", 12);
+                sender.sendMessage(Component.text(
+                    "✦ [Wildlife+Ribbits] Đang hoạt động: " + wildlifeManager.countAllActive() + " mob (wildlife cap=" + cap + ", ribbits cap=" + rCap + ").",
+                    NamedTextColor.AQUA
+                ));
+            }
+            case "clear" -> {
+                if (!(sender instanceof Player p)) {
+                    sender.sendMessage(Component.text("✖ Cần người chơi trong world để clear.", NamedTextColor.RED));
+                    return;
+                }
+                int removed = wildlifeManager.clearAllInWorld(p.getWorld());
+                sender.sendMessage(Component.text("✦ Đã dọn " + removed + " mob Wildlife/Ribbits trong world hiện tại.", NamedTextColor.GREEN));
+            }
+            case "spawn" -> {
+                if (!(sender instanceof Player p)) {
+                    sender.sendMessage(Component.text("✖ Cần người chơi trong world để spawn.", NamedTextColor.RED));
+                    return;
+                }
+                String kind = args.length >= 4 ? args[3].toLowerCase(Locale.ROOT) : "";
+                var spawnLoc = p.getLocation().add(p.getLocation().getDirection().setY(0).normalize().multiply(2.5));
+                if ("ribbit_village".equals(kind)) {
+                    wildlifeManager.placeRibbitVillageAt(p.getLocation());
+                    sender.sendMessage(Component.text("✦ Đã dựng Làng Ếch Đầm Lầy (ribbit_swamp_village) và thả đủ 5 nghề Ribbits!", NamedTextColor.GREEN));
+                    return;
+                }
+                if ("ribbit_band".equals(kind)) {
+                    wildlifeManager.spawnRibbitBandShowcase(spawnLoc);
+                    sender.sendMessage(Component.text("✦ Đã triệu hồi Ban Nhạc Ếch (4 nhạc cụ: Guitar/Bongo/Flute/Cello)!", NamedTextColor.GREEN));
+                    return;
+                }
+                if ("ribbit_cluster".equals(kind)) {
+                    wildlifeManager.spawnRibbitCluster(spawnLoc);
+                    sender.sendMessage(Component.text("✦ Đã triệu hồi cụm Làng Ếch Ribbits (3-4 con)!", NamedTextColor.GREEN));
+                    return;
+                }
+                if (kind.startsWith("ribbit_")) {
+                    RibbitProfession prof = RibbitProfession.fromKey(kind.substring("ribbit_".length()));
+                    if (prof != null) {
+                        wildlifeManager.spawnRibbit(spawnLoc, prof);
+                        sender.sendMessage(Component.text("✦ Đã triệu hồi " + prof.displayName() + " (" + kind + ").", NamedTextColor.GREEN));
+                        return;
+                    }
+                }
+                WildlifeType type = WildlifeType.fromKey(kind);
+                if (type == null) {
+                    sender.sendMessage(Component.text("Dùng: /trip admin wildlife spawn <raccoon|seagull|crow|ribbit_nitwit|ribbit_merchant|ribbit_fisherman|ribbit_gardener|ribbit_sorcerer|ribbit_band|ribbit_cluster>", NamedTextColor.YELLOW));
+                    return;
+                }
+                wildlifeManager.spawnWildlife(spawnLoc, type);
+                sender.sendMessage(Component.text("✦ Đã triệu hồi " + type.displayName() + " (" + type.key() + ").", NamedTextColor.GREEN));
+            }
+            default -> sender.sendMessage(Component.text("Dùng: /trip admin wildlife <spawn|clear|status> [raccoon|seagull|crow]", NamedTextColor.YELLOW));
         }
     }
 
@@ -608,11 +688,24 @@ public final class TripCommand implements BasicCommand {
         }
         if ("admin".equals(sub) && stack.getSender().hasPermission("tripmonogatari.admin")) {
             if (args.length == 2) {
-                List<String> adminSubs = new ArrayList<>(List.of("spirit", "recover", "parry", "interrupt"));
+                List<String> adminSubs = new ArrayList<>(List.of("spirit", "wildlife", "recover", "parry", "interrupt"));
                 if (raceManager != null && cfg.getBoolean("race-element.enabled", false)) {
                     adminSubs.addAll(List.of("race", "element"));
                 }
                 return filterPrefix(adminSubs, args[1]);
+            }
+            if ("wildlife".equalsIgnoreCase(args[1])) {
+                if (args.length == 3) {
+                    return filterPrefix(List.of("spawn", "clear", "status"), args[2]);
+                }
+                if (args.length == 4 && "spawn".equalsIgnoreCase(args[2])) {
+                    return filterPrefix(List.of(
+                        "raccoon", "seagull", "crow",
+                        "ribbit_nitwit", "ribbit_merchant", "ribbit_fisherman",
+                        "ribbit_gardener", "ribbit_sorcerer", "ribbit_band", "ribbit_cluster", "ribbit_village"
+                    ), args[3]);
+                }
+                return List.of();
             }
             if ("spirit".equalsIgnoreCase(args[1])) {
                 if (args.length == 3) {

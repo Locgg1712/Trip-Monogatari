@@ -1,0 +1,1 @@
+$tellraw @s [{"text":"🧭 La Bàn: ","color":"#4ADE80","bold":true},{"text":"Bạn đang ở ngay trong / sát bên ","color":"gray"},{"text":"$(name)","color":"$(color)","bold":true},{"text":" (<20 block)!","color":"green"}]

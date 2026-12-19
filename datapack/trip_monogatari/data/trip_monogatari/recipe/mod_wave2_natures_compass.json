@@ -1,0 +1,62 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LSL",
+    "SCS",
+    "LSL"
+  ],
+  "key": {
+    "L": "#minecraft:logs",
+    "S": "#minecraft:saplings",
+    "C": "minecraft:compass"
+  },
+  "result": {
+    "id": "minecraft:flint",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "La Bàn Thiên Nhiên (Nature's Compass)",
+        "color": "#4ADE80",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:mod_wave2/natures_compass",
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "rare",
+      "minecraft:consumable": {
+        "consume_seconds": 3600.0,
+        "animation": "none",
+        "has_consume_particles": false
+      },
+      "minecraft:use_cooldown": {
+        "seconds": 1.0,
+        "cooldown_group": "trip_monogatari:natures_compass"
+      },
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "natures_compass"
+      },
+      "minecraft:lore": [
+        {
+          "text": "Nature's Compass • Dò 16 Quần Xã (Wave 2)",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "✦ Chuột Phải: mở bảng chọn 12 biome Overworld & 4 biome Nether.",
+          "color": "#4ADE80",
+          "italic": false
+        },
+        {
+          "text": "✦ Chỉ hướng 8 chiều + khoảng cách + tia hạt dẫn đường (CD 10s).",
+          "color": "#BAE6FD",
+          "italic": false
+        },
+        {
+          "text": "Chế tạo: 4 Gỗ + 4 Mầm Cây + 1 La Bàn.",
+          "color": "gray",
+          "italic": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_leggings",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Quần Lặn Áp Suất",
+                  "color": "#38BDF8",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:mod_wave2/scuba_leggings",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "uncommon",
+                "minecraft:equippable": {
+                  "slot": "legs",
+                  "asset_id": "trip_monogatari:scuba"
+                },
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "scuba_leggings",
+                  "trip_monogatari:scuba_set": true,
+                  "trip_monogatari:scuba_slot": "leggings"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "entity": "this",
+              "mode": "replace_all",
+              "lore": [
+                {
+                  "text": "Scuba Gear • Bộ Lặn Biển Sâu (14 Giáp • Wave 2)",
+                  "color": "gold",
+                  "italic": false
+                },
+                {
+                  "text": "✦ Kháng hoàn toàn Áp Suất Đáy Biển (Abyssal Pressure).",
+                  "color": "#5EEAD4",
+                  "italic": false
+                },
+                {
+                  "text": "✦ 2/4+: Trục vớt kho báu đáy biển (22%) • 4/4: Dolphin's Grace + Haste II.",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "type": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "trip_monogatari:scuba_leggings_armor",
+                  "attribute": "minecraft:armor",
+                  "amount": 4.0,
+                  "operation": "add_value",
+                  "slot": "legs"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

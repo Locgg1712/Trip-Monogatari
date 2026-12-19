@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "C C",
+    "INI",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "I": "minecraft:iron_ingot",
+    "N": "minecraft:nautilus_shell"
+  },
+  "result": {
+    "id": "minecraft:iron_chestplate",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Áo Lặn Bình Dưỡng Khí",
+        "color": "#38BDF8",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:mod_wave2/scuba_chestplate",
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "uncommon",
+      "minecraft:equippable": {
+        "slot": "chest",
+        "asset_id": "trip_monogatari:scuba"
+      },
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "scuba_chestplate",
+        "trip_monogatari:scuba_set": true,
+        "trip_monogatari:scuba_slot": "chestplate"
+      },
+      "minecraft:lore": [
+        {
+          "text": "Scuba Gear • Bộ Lặn Biển Sâu (14 Giáp • Wave 2)",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "✦ Hô Hấp Dưới Nước + Đào Nhanh (Haste I) khi lặn.",
+          "color": "#5EEAD4",
+          "italic": false
+        },
+        {
+          "text": "✦ 2/4+: Trục vớt kho báu đáy biển (22%) • 4/4: Dolphin's Grace + Haste II.",
+          "color": "gray",
+          "italic": false
+        }
+      ],
+      "minecraft:attribute_modifiers": [
+        {
+          "id": "trip_monogatari:scuba_chestplate_armor",
+          "type": "minecraft:armor",
+          "amount": 5.0,
+          "operation": "add_value",
+          "slot": "chest"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "trip_monogatari:ribbit_swamp_village",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "location": "trip_monogatari:ribbit_swamp_village",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

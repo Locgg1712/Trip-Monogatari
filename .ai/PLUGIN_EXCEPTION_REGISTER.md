@@ -92,6 +92,25 @@
 
 ---
 
+## 2e. Quirky Wildlife & Ribbits — Event-Driven AI & Proximity-Gated Articulated `ItemDisplay` Rigs
+
+- **Status:** `APPROVED` *(User-requested Option B + Ribbits Modrinth upgrade on 2026-12-19; tuned for 6 GB RAM / 400% CPU, 2–5 players; awaiting live Paper 26.3 `TESTED`)*
+- **Plugin:** `TripMonogatariCore`
+- **Module:** `core/wildlife/{WildlifeType, RibbitProfession, RibbitInstrument, WildlifeBehaviorLogic, ArticulatedRig, QuirkyWildlifeManager}.java`
+- **Exact capability required:**
+  1. **Raccoon (`Gấu Mèo` — base `Fox`, 5 articulated parts):** Untamed pilfers 1 plain vanilla food item from nearby `Chest`/`Barrel` (60s CD), washes it upright with animated paws + splash, tames on `Egg`/`Sweet Berries`/`Chicken`, weaves `Frontier Cap` from `Leather Helmet` + `Raccoon Tail`.
+  2. **Seagull (`Mòng Biển` — base `Parrot`, 4 articulated parts):** Flaps wings continuously in flight, swoops to steal 1 plain vanilla food held by survival players within 10b (30s per-player immunity, skipped within 48b of active Bosses), bribes cleanly with fish for 120s immunity + coastal gift.
+  3. **Crow (`Quạ Đen` — base `Parrot`, 4 articulated parts):** Flaps wings continuously in flight, untamed scavenges dropped vanilla shiny items; tamed on `Pumpkin Seeds` delivers safe ground drops to owner and grants 60s `Night Vision + Speed I` on `Crow Feather`.
+  4. **Ribbits (`Ếch Làng Đầm Lầy` — base `Frog`, 6–7 articulated parts, 5 professions):** Spawned in Swamp/Mangrove Swamp clusters (3–4 frogs, `>= 64b` apart, cap `12`/world). `Nitwit` frogs form synchronized 4-instrument **Frog Bands** (`Guitar`, `Bongo`, `Flute`, `Cello`) with harmonized `note_block` melodies; `Merchant` & `Fisherman` open native Bukkit `Merchant` trade GUIs using **`Amethyst Shard`** (including **`Maraca`**); `Gardener` waters crops; `Sorcerer` casts buffs; all deploy a **Leaf Umbrella** (`Slow Falling`) in rain or falling (`>1.5b`) and relocate home on `Shift + Right-Click` with `Amethyst Shard`.
+  5. **Proximity-Gated Articulated Animation Engine:** 3-tick `ItemDisplay` `Transformation` SLERP sync (`interpolationDuration=3`) gated strictly to `animation-active-radius: 28.0` blocks around online players (zero animation packets/CPU beyond 28b), ZERO `BetterModel`/`MythicMobs`/`Oraxen`.
+- **Why Datapack cannot provide it:** Vanilla Datapack functions cannot safely inspect/mutate arbitrary `Chest`/`Barrel` slots while filtering custom/renamed/enchanted items, cannot open dynamic `Merchant` trade GUIs backed by `Amethyst Shard`, cannot synchronously compute smooth quaternion limb/instrument/umbrella animations per active mob with proximity sleep and chunk-reload rig re-attachment.
+- **Anti-grief & Performance guarantees:** Hard caps `wildlife.max-active-per-world: 10` and `wildlife.max-ribbits-per-world: 12`. NEVER steals `trip_monogatari:*` custom items, renamed items, enchanted items, Shulker Boxes, Backpacks, or high-value foods (`Golden Apple`, `Enchanted Golden Apple`, `Chorus Fruit`).
+- **Datapack & RP responsibilities retained:** 8 tracked `.bbmodel` archives (`models/wildlife/{raccoon,seagull,crow,ribbit_nitwit,ribbit_merchant,ribbit_fisherman,ribbit_gardener,ribbit_sorcerer}.bbmodel`), articulated RP part models + 5 dynamic props + 3 profession tools, 4 custom 16×16 icons (`raccoon_tail`, `crow_feather`, `frontier_cap`, `ribbit_maraca`), native `equipment/frontier_cap.json`, and 4 canonical item loot tables (`loot_table/item/wildlife/*`).
+- **Rollback plan:** Set `wildlife.enabled: false` in `config.yml` (1-line toggle disables all spawns, tasks, and listeners).
+- **Last reviewed:** 2026-12-19
+
+---
+
 ## 3. Synchronous Boss Phase Gate Clamping, Pre-Damage Multipliers & 24h UTC Fatigue
 
 - **Status:** `NEEDS_TECHNICAL_VALIDATION` *(partial proven limitations, partial to be benchmarked on Paper 26.3)*

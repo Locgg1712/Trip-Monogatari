@@ -24,6 +24,7 @@ import com.tripmonogatari.core.survival.BackpackManager;
 import com.tripmonogatari.core.survival.CorpseGraveManager;
 import com.tripmonogatari.core.survival.ThirstTempTask;
 import com.tripmonogatari.core.survival.WaystoneManager;
+import com.tripmonogatari.core.wildlife.QuirkyWildlifeManager;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -66,6 +67,7 @@ public final class TripMonogatariPlugin extends JavaPlugin {
     private BackpackManager backpacks;
     private CorpseGraveManager graves;
     private ThirstTempTask thirstTemp;
+    private QuirkyWildlifeManager wildlifeManager;
 
     @Override
     public void onEnable() {
@@ -205,11 +207,19 @@ public final class TripMonogatariPlugin extends JavaPlugin {
             datapackOwned.add("ThirstTempHUD");
         }
 
+        // 5c. Quirky Wildlife ([PLUGIN_REQUIRED — Option B] Raccoon, Seagull, Crow — 1 ItemDisplay/mob, capped)
+        if (cfg.getBoolean("wildlife.enabled", true)) {
+            this.wildlifeManager = new QuirkyWildlifeManager(this);
+            pm.registerEvents(wildlifeManager, this);
+            this.wildlifeManager.startTasks();
+            activeKernel.add("QuirkyWildlife(Raccoon/Seagull/Crow)");
+        }
+
         // 6. Register unified /trip command via Paper Lifecycle / Brigadier
         TripCommand.register(
             this, curiosGui, backpacks, waystones, graves, bossCombat, bossMechanics,
             characterGui, raceManager, elementManager, awakeningManager, elementSkillManager, profileStorage,
-            spiritProfileManager
+            spiritProfileManager, wildlifeManager
         );
 
         getLogger().info("TripMonogatariCore v" + getPluginMeta().getVersion() + " enabled (Phase 5 Minimal Kernel).");
@@ -219,6 +229,9 @@ public final class TripMonogatariPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (wildlifeManager != null) {
+            wildlifeManager.shutdown();
+        }
         if (spiritSoulListener != null) {
             spiritSoulListener.stopTrialTagWatcher();
         }

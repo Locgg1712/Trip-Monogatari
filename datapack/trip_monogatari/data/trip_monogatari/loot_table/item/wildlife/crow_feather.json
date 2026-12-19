@@ -1,0 +1,42 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Lông Quạ Đen (Crow Feather)",
+                  "color": "#818CF8",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:wildlife/crow_feather",
+                "minecraft:rarity": "uncommon",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "crow_feather"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Quirky Wildlife • Chiến Lợi Phẩm Quạ Đen",
+                    "color": "gold",
+                    "italic": false
+                  },
+                  {
+                    "text": "✦ Tặng Quạ Đen đã thuần hóa để nhận 60s Nhìn Đêm + Tốc Chạy I.",
+                    "color": "#818CF8",
+                    "italic": false
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

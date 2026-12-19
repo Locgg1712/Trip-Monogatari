@@ -1,0 +1,180 @@
+{
+  "type": "minecraft:multi_action",
+  "title": {
+    "text": "🧭 La Bàn Thiên Nhiên — Chọn Quần Xã",
+    "color": "#4ADE80",
+    "bold": true
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "text": "Chọn quần xã muốn dò tìm (12 Overworld · 4 Nether).\nCầm La Bàn Thiên Nhiên trên tay chính hoặc tay phụ. Hồi chiêu 10s giữa các lần quét.",
+        "color": "gray"
+      }
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": {
+        "text": "🌿 Rừng Hoa Anh Đào",
+        "color": "#F9A8D4"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 1"
+      }
+    },
+    {
+      "label": {
+        "text": "🌿 Rừng Rậm Nhiệt Đới",
+        "color": "#4ADE80"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 2"
+      }
+    },
+    {
+      "label": {
+        "text": "🌿 Sa Mạc",
+        "color": "#FACC15"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 3"
+      }
+    },
+    {
+      "label": {
+        "text": "🌿 Đất Đỏ Badlands",
+        "color": "#FB923C"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 4"
+      }
+    },
+    {
+      "label": {
+        "text": "🌿 Miền Tuyết & Băng",
+        "color": "#7DD3FC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 5"
+      }
+    },
+    {
+      "label": {
+        "text": "🌿 Đảo Nấm",
+        "color": "#E879F9"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 6"
+      }
+    },
+    {
+      "label": {
+        "text": "🌿 Hang Xanh Lush Caves",
+        "color": "#86EFAC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 7"
+      }
+    },
+    {
+      "label": {
+        "text": "🌿 Deep Dark",
+        "color": "#22D3EE"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 8"
+      }
+    },
+    {
+      "label": {
+        "text": "🌿 Đầm Lầy Đước",
+        "color": "#34D399"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 9"
+      }
+    },
+    {
+      "label": {
+        "text": "🌿 Rừng Tối Dark Forest",
+        "color": "#A78BFA"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 10"
+      }
+    },
+    {
+      "label": {
+        "text": "🌿 Biển San Hô Ấm",
+        "color": "#2DD4BF"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 11"
+      }
+    },
+    {
+      "label": {
+        "text": "🌿 Đại Dương Sâu",
+        "color": "#38BDF8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 12"
+      }
+    },
+    {
+      "label": {
+        "text": "🔥 Rừng Đỏ Crimson",
+        "color": "#F87171"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 13"
+      }
+    },
+    {
+      "label": {
+        "text": "🔥 Rừng Xanh Warped",
+        "color": "#2DD4BF"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 14"
+      }
+    },
+    {
+      "label": {
+        "text": "🔥 Thung Lũng Linh Hồn",
+        "color": "#67E8F9"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 15"
+      }
+    },
+    {
+      "label": {
+        "text": "🔥 Đồng Bằng Basalt",
+        "color": "#94A3B8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_compass set 16"
+      }
+    }
+  ]
+}
