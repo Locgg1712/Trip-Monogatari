@@ -89,7 +89,9 @@ def build_rp_assets() -> None:
         },
     }
     for name, pal in arrow_specs.items():
-        paint_16(arrow_grid, pal).save(tex_dir / f"{name}.png")
+        p = tex_dir / f"{name}.png"
+        if not p.exists():
+            paint_16(arrow_grid, pal).save(p)
 
     totem_grid = [
         "....OOOOOOOO....",
@@ -124,7 +126,9 @@ def build_rp_assets() -> None:
         },
     }
     for name, pal in totem_specs.items():
-        paint_16(totem_grid, pal).save(tex_dir / f"{name}.png")
+        p = tex_dir / f"{name}.png"
+        if not p.exists():
+            paint_16(totem_grid, pal).save(p)
 
     xp_tome_grid = [
         "....OOOOOOOOO...",
