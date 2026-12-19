@@ -137,7 +137,7 @@ public final class TripCommand implements BasicCommand {
         plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             var registrar = event.registrar();
             registrar.register("trip", "Mở Menu Chính & Lệnh Trip Monogatari", List.of("tm", "menu"), cmd);
-            registrar.register("char", "Mở Hồ Sơ Tộc & Nguyên Tố", List.of("nhanvat"), shortcut(cmd, "char"));
+            registrar.register("char", "Mở Hồ Sơ Chức Nghiệp & Linh Giới", List.of("nhanvat"), shortcut(cmd, "char"));
             registrar.register("quest", "Mở Sổ Tay 4 Nhánh & 10 Chương Thành Tựu", List.of("nhiemvu"), shortcut(cmd, "quest"));
         });
     }
@@ -181,13 +181,18 @@ public final class TripCommand implements BasicCommand {
                     openDatapackDialog(p, "main");
                 }
             }
-            case "char", "nhanvat", "character", "race", "element" -> {
+            case "char", "nhanvat", "character", "class" -> {
                 if (sender instanceof Player p) {
                     if (isRollbackRaceElementEnabled()) {
                         characterGui.open(p);
                     } else {
-                        openDatapackDialog(p, "character");
+                        openDatapackDialog(p, "class_hub");
                     }
+                }
+            }
+            case "spirit", "element" -> {
+                if (sender instanceof Player p) {
+                    openDatapackDialog(p, "spirit_journal");
                 }
             }
             case "curios", "phukien" -> {
@@ -233,7 +238,7 @@ public final class TripCommand implements BasicCommand {
                     if (isRollbackRaceElementEnabled()) {
                         characterGui.openElementChoice(p);
                     } else {
-                        openDatapackDialog(p, "character");
+                        openDatapackDialog(p, "spirit_journal");
                     }
                 }
             }
@@ -242,7 +247,7 @@ public final class TripCommand implements BasicCommand {
                     if (isRollbackRaceElementEnabled()) {
                         elementSkillManager.activateSkill(p);
                     } else {
-                        triggerDatapackScore(p, "tm_skill", 1);
+                        triggerDatapackScore(p, "tm_skill_cfg", 1);
                     }
                 }
             }

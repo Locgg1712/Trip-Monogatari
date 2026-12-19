@@ -37,7 +37,7 @@ Chỉ phát hành **1 bản RP thống nhất duy nhất** (gộp `Crop & Kettle
 
 | File phát hành duy nhất | Số file / Dung lượng | SHA-1 (dán vào `server.properties`) |
 |---|---|---|
-| `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `5837` files · `20.49 MB` | `bd986438d020da9b3037525fdb343c43787587bf` |
+| `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` | `5837` files · `20.49 MB` | `e8293a65df25a76cf0513e7913e28f4ff92a6a78` |
 
 ### Bước D — Khởi Động & Kiểm Chứng Nhanh
 1. Khởi động Paper 26.3 → kiểm tra log khởi động `[Java Kernel Active]` vs `[Datapack-Owned]` của `TripMonogatariCore` và kiểm tra `/trip status`.

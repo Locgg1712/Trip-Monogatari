@@ -28,7 +28,7 @@ execute if score @s tm.thirst_drain matches 22.. run scoreboard players set @s t
 execute if score @s tm.thirst matches ..-1 run scoreboard players set @s tm.thirst 0
 # Debuffs: Dehydration (<=3), Extreme Heat (>=46C unless Demon or Fire Resistance), Extreme Cold (<=-8C)
 execute if score @s tm.thirst matches ..3 run effect give @s minecraft:slowness 4 0 true
-execute if score @s tm.temp matches 46.. unless entity @s[tag=tm.race.demon] unless predicate trip_monogatari:player/has_fire_res run effect give @s minecraft:weakness 4 0 true
+execute if score @s tm.temp matches 46.. unless predicate trip_monogatari:player/has_fire_res run effect give @s minecraft:weakness 4 0 true
 execute if score @s tm.temp matches ..-8 run effect give @s minecraft:slowness 4 0 true
 execute if score @s tm.temp matches ..-8 if score #tick_4s tm.clock matches 0 run damage @s 1 minecraft:freeze
 # Render Unified ActionBar HUD (when no transient combat/boss alert is active)

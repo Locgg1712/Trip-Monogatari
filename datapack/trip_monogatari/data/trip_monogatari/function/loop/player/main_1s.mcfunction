@@ -1,8 +1,6 @@
 scoreboard players enable @s tm_dialog
 scoreboard players enable @s tm_waystone
 scoreboard players enable @s tm_curios
-scoreboard players enable @s tm_char
-scoreboard players enable @s tm_skill
 scoreboard players enable @s tm_rank
 scoreboard players enable @s tm_dummy
 scoreboard players enable @s tm_class
@@ -19,6 +17,5 @@ execute if score #end_remastered tm.cfg matches 1 if items entity @s weapon.* mi
 execute if entity @e[type=item,distance=..6] run function trip_monogatari:altar/scan_core_nearby
 execute if score #tick_2s tm.clock matches 0 run function trip_monogatari:survival/thirst_temp/tick_2s
 function trip_monogatari:whq/combat/tick_1s
-function trip_monogatari:character/tick_1s
 function trip_monogatari:boss_system/plague/tick_1s
 function trip_monogatari:item/relic/tick_1s

@@ -26,7 +26,8 @@ execute if score @s tm_dialog matches 85 if score #curios_dp tm.cfg matches 1 ru
 execute if score @s tm_dialog matches 85 unless score #curios_dp tm.cfg matches 1 run scoreboard players set @s tm.hud_alert_cd 4
 execute if score @s tm_dialog matches 85 unless score #curios_dp tm.cfg matches 1 run title @s actionbar [{"text":"✦ Chuột phải Hộp Cổ Vật (Curios) để mở khoang 6 ô kéo-thả!","color":"light_purple"}]
 execute if score @s tm_dialog matches 85 unless score #curios_dp tm.cfg matches 1 run tellraw @s [{"text":"[Hộp Cổ Vật] ","color":"light_purple","bold":true},{"text":"Hãy chuột phải vào ","color":"gray"},{"text":"Hộp Cổ Vật (Curios)","color":"gold","bold":true},{"text":" để mở khoang 6 ô kéo-thả Cổ Vật & Di Vật! (Chế lại: 4 Da thuộc + 1 Mảnh Thạch Anh Tím)","color":"gray"}]
-execute if score @s tm_dialog matches 90 run dialog show @s trip_monogatari:character
+execute if score @s tm_dialog matches 90 run dialog show @s trip_monogatari:spirit_journal
+execute if score @s tm_dialog matches 92 run dialog show @s trip_monogatari:class_hub
 execute if score @s tm_dialog matches 95 run dialog show @s trip_monogatari:altar_rank
 scoreboard players set @s tm_dialog 0
 scoreboard players enable @s tm_dialog

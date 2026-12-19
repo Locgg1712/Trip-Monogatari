@@ -1,6 +1,4 @@
 scoreboard players set @s tm.used_stick 0
-# Match Element Focus Rune (9 Elements active skill) first
-execute if items entity @s weapon.* minecraft:warped_fungus_on_a_stick[minecraft:custom_data~{"trip_monogatari:is_element_focus":true}] run return run function trip_monogatari:character/skill/cast
 # Match mainhand or offhand Boss Focuses (warped_fungus_on_a_stick + use_cooldown handles client/server CD!)
 execute if items entity @s weapon.* minecraft:warped_fungus_on_a_stick[minecraft:custom_data~{"trip_monogatari:item":"weapon_marrow_plague_longsword"}] run return run function trip_monogatari:item/active/plague_bell
 execute if items entity @s weapon.* minecraft:warped_fungus_on_a_stick[minecraft:custom_data~{"trip_monogatari:item":"weapon_tremor_creation_splitter"}] run return run function trip_monogatari:item/active/reactor_core

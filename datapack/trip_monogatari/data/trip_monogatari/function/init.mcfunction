@@ -10,8 +10,6 @@ scoreboard objectives add tm.got_sh_map dummy
 scoreboard objectives add tm_dialog trigger
 scoreboard objectives add tm_waystone trigger
 scoreboard objectives add tm_curios trigger
-scoreboard objectives add tm_char trigger
-scoreboard objectives add tm_skill trigger
 scoreboard objectives add tm_rank trigger
 scoreboard objectives add tm_dummy trigger
 scoreboard objectives add tm_compass trigger
@@ -43,14 +41,9 @@ scoreboard objectives add tm.deaths deathCount
 scoreboard objectives add tm.hud_alert_cd dummy
 scoreboard objectives add tm.ws_count dummy
 scoreboard objectives add tm.ws_cd dummy
-scoreboard objectives add tm.race_id dummy
 scoreboard objectives add tm.elem_id dummy
 scoreboard objectives add tm.elem_cd_until dummy
 scoreboard objectives add tm.elem_cd_sec dummy
-scoreboard objectives add tm.cand1 dummy
-scoreboard objectives add tm.cand2 dummy
-scoreboard objectives add tm.cand3 dummy
-scoreboard objectives add tm.awaken_t dummy
 scoreboard objectives add tm.cur_head dummy
 scoreboard objectives add tm.cur_necklace dummy
 scoreboard objectives add tm.cur_ring dummy
@@ -191,8 +184,6 @@ execute unless score #initialized tm.misc matches 1 run scoreboard players set #
 scoreboard players enable @a tm_dialog
 scoreboard players enable @a tm_waystone
 scoreboard players enable @a tm_curios
-scoreboard players enable @a tm_char
-scoreboard players enable @a tm_skill
 scoreboard players enable @a tm_rank
 scoreboard players enable @a tm_dummy
 scoreboard players enable @a tm_compass
