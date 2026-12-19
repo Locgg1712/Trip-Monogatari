@@ -25,6 +25,9 @@
                   "trip_monogatari:item": "quartz_bow",
                   "trip_monogatari:whq_weapon": "quartz_bow",
                   "trip_monogatari:whq_set": "quartz"
+                },
+                "minecraft:enchantments": {
+                  "trip_monogatari:_technical/quartz_crystal_mark": 1
                 }
               }
             },
@@ -34,17 +37,17 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Vũ Khí / Công Cụ Nhánh QUARTZ • Nâng Từ Netherite (Smithing Table)",
+                  "text": "Vũ Khí / Công Cụ Nhánh QUARTZ • Nâng Từ Netherite (Bàn Tế Rèn 3D)",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "✦ Tốc kéo dây Vanilla + vệt hạt tinh thể; +5% sát thương tối đa khi bắn chuẩn.",
+                  "text": "✦ Mũi tên gắn Crystal Mark (tối đa 3, hết hạn 6s) → đủ 3 nổ Crystal Burst +2.5 sát thương kỹ năng (8s CD/mục tiêu).",
                   "color": "#E879F9",
                   "italic": false
                 },
                 {
-                  "text": "✦ Dùng độc lập không cần mặc giáp.",
+                  "text": "✦ Dùng độc lập • Hệ số Boss, không stun/phá phase.",
                   "color": "gray",
                   "italic": false
                 }

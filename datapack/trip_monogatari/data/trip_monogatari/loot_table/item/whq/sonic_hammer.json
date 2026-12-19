@@ -34,17 +34,17 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Vũ Khí / Công Cụ Nhánh WARDEN • Nâng Từ Netherite (Smithing Table)",
+                  "text": "Vũ Khí / Công Cụ Nhánh WARDEN • Nâng Từ Netherite (Bàn Tế Rèn 3D)",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "✦ Đòn nặng 20% làm gián đoạn mob thường đang niệm chiêu (6s CD; không ngắt Boss miễn phí).",
+                  "text": "✦ 20% gây Slowness II + Weakness (6s CD; giảm thời lượng trên Boss).",
                   "color": "#22D3EE",
                   "italic": false
                 },
                 {
-                  "text": "✦ Cộng hưởng Warden 4/4: kéo dài Echo Disruption thêm 0.5s.",
+                  "text": "✦ Dùng độc lập • Khống chế nhịp giao tranh.",
                   "color": "gray",
                   "italic": false
                 }

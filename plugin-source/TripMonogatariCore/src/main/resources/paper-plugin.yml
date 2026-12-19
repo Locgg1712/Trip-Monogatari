@@ -7,10 +7,6 @@ authors:
   - TripMonogatari
 dependencies:
   server:
-    MythicMobs:
-      load: BEFORE
-      required: false
-      join-classpath: false
     GravesX:
       load: BEFORE
       required: false

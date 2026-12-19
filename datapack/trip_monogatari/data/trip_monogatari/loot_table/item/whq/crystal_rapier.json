@@ -34,17 +34,17 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Vũ Khí / Công Cụ Nhánh QUARTZ • Nâng Từ Netherite (Smithing Table)",
+                  "text": "Vũ Khí / Công Cụ Nhánh QUARTZ • Nâng Từ Netherite (Bàn Tế Rèn 3D)",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "✦ Tốc đánh siêu nhanh 2.0/s + thêm 0.2 block tầm đâm chính xác (không xuyên tường).",
+                  "text": "✦ Hoạt động độc lập: mỗi 4 đòn +0.75 sát thương kỹ năng & Glowing 3s (8s CD).",
                   "color": "#E879F9",
                   "italic": false
                 },
                 {
-                  "text": "✦ Cộng hưởng Quartz 4/4: đòn đâm kích hoạt Precision +5%.",
+                  "text": "✦ Không cần mặc Quartz 4/4 • Không nhân đôi proc.",
                   "color": "gray",
                   "italic": false
                 }

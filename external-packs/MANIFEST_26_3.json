@@ -462,31 +462,6 @@
   ],
   "plugins": [
     {
-      "slug": "bettermodel",
-      "category": "boss_model_engine",
-      "replaces": "3D .bbmodel renderer for MythicMobs",
-      "version_number": "3.8.0",
-      "game_versions": [
-        "1.21.4",
-        "1.21.5",
-        "1.21.6",
-        "1.21.7",
-        "1.21.8",
-        "1.21.9",
-        "1.21.10",
-        "1.21.11",
-        "26.1",
-        "26.1.1",
-        "26.1.2",
-        "26.2",
-        "26.3"
-      ],
-      "file": "server-plugins/bettermodel-3.8.0-paper.jar",
-      "sha512": "8d72d9132ff8d7c895ef7fc339811b67b893e531ca1a17ddaf9a4c3c1a0405e81162480e1dbba1348ba777c90b16173a21265ab7049da827cbb42785c25f2f6e",
-      "url": "https://cdn.modrinth.com/data/4h8rX3rt/versions/50Z2mzEV/bettermodel-3.8.0-paper.jar",
-      "source": "https://modrinth.com/plugin/bettermodel"
-    },
-    {
       "slug": "gravesx",
       "category": "death_graves",
       "replaces": "Corpse / Tombstone Mod (Bia Mộ Giữ Đồ 3D khi chết)",

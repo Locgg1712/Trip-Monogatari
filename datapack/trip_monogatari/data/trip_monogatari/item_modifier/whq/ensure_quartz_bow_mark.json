@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:set_enchantments",
+  "enchantments": {
+    "trip_monogatari:_technical/quartz_crystal_mark": 1
+  },
+  "add": true
+}

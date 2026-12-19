@@ -5,7 +5,20 @@
       "trigger": "minecraft:player_hurt_entity",
       "conditions": {
         "damage": {
-          "blocked": false
+          "blocked": false,
+          "type": {
+            "is_direct": true,
+            "tags": [
+              {
+                "id": "#trip_monogatari:melee",
+                "expected": true
+              },
+              {
+                "id": "#minecraft:bypasses_invulnerability",
+                "expected": false
+              }
+            ]
+          }
         }
       }
     }

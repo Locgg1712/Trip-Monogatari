@@ -15,6 +15,7 @@
                   "color": "#F59E0B",
                   "bold": true
                 },
+                "minecraft:item_model": "trip_monogatari:whq_codex",
                 "minecraft:written_book_content": {
                   "title": "Nang Cap Warden Hell Quartz",
                   "author": "Trip Monogatari",
@@ -22,25 +23,25 @@
                   "pages": [
                     {
                       "raw": {
-                        "text": "CẨM NANG NÂNG CẤP\nWARDEN · HELL · QUARTZ\n\n• Cả 3 nhánh đều nâng từ Đồ Netherite trên Bàn Rèn (Smithing Table).\n• Giữ nguyên 100% Phù Phép, Độ Bền & Tên.\n• KHÔNG thể đổi nhánh sau khi nâng.\n• 3 Mảnh Template CHỈ nhặt từ thế giới & nhân bản bằng 7 Kim Cương.",
+                        "text": "CẨM NANG WHQ V2\nWARDEN · HELL · QUARTZ\n\n• 3 nhánh nâng từ Netherite trên Bàn Tế Rèn 3D (20 Def / 12 Tough / 40% KB).\n• Giữ 100% Phù Phép & khóa nhánh.\n• 3 Template CHỈ nhặt từ thế giới & nhân bản 7 Kim Cương → 2.",
                         "color": "dark_blue"
                       }
                     },
                     {
                       "raw": {
-                        "text": "1. NHÁNH WARDEN (SCULK)\n\n• Echo Template:\n  Nhặt rương Ancient City hoặc thử thách Warden.\n• Nhân bản:\n  Template (giữa trên) + 1 Sculk Catalyst (giữa) + 7 Kim Cương = 2 Template.\n• Echo Core:\n  Ancient City / Warden.\n• Nâng: Netherite (Giáp/Kiếm/Rìu/Cuốc) + Echo Template + Echo Core.",
+                        "text": "1. WARDEN (Echo/Control)\n• 2/4: Echo Awareness 9b (12s CD).\n• 4/4: Resonant Sense 13.5b + Echo Disruption 15% (8s CD).\n• Echo Greatsword: đòn 4 Sonic Boom +2.5 (4/4 còn 3 đòn, 7s CD).\n• Sonic Hammer: 20% Slow II + Weak (6s).\n• Sculk Pickaxe: 10 Sculk → +1 Echo Shard (30s).",
                         "color": "dark_aqua"
                       }
                     },
                     {
                       "raw": {
-                        "text": "2. NHÁNH HELL (WITHER)\n\n• Wither Template:\n  Nhặt rương Nether Fortress / Bastion / hạ Wither.\n• Nhân bản:\n  Template (giữa trên) + 1 Đầu Wither Skeleton (giữa) + 7 Kim Cương = 2 Template.\n• Wither Core:\n  Hạ Wither / Pháo Đài Nether.\n• Nâng: Netherite (Giáp/Kiếm/Cuốc Đất/Rìu/Cuốc) + Wither Template + Wither Core.",
+                        "text": "2. HELL (Soul/Nether)\n• 2/4: -15% Burning, -10% Wither.\n• 4/4: Soul Decay 20% DoT 4s, -10% hồi máu; Boots Speed I Nether.\n• Witherblade: 15% +1.0 & Weak 3s (8s).\n• Soul Reaper: hạ quái tích tối đa 3 (+1.5/tầng).\n• Infernal Axe: 15% đốt 3s (7s).\n• Hell Pickaxe: Auto-Smelt vanilla.",
                         "color": "dark_red"
                       }
                     },
                     {
                       "raw": {
-                        "text": "3. NHÁNH QUARTZ (PRISM)\n\n• Prismatic Template:\n  Nhặt rương Dungeon / Mineshaft / Stronghold / đào Geode.\n• Nhân bản:\n  Template (giữa trên) + 1 Khối Amethyst (giữa) + 7 Kim Cương = 2 Template.\n• Prismatic Core:\n  4 Khối Amethyst + 4 Khối Quartz + 1 Kim Cương.\n• Nâng: Netherite (Giáp/Kiếm/Cuốc) & Cung + Prismatic Template + Core.",
+                        "text": "3. QUARTZ (Crystal/Counter)\n• 2/4: Crystal Charge (2 tầng).\n• 4/4: Charge 3 + Prismatic Pulse 3.5b +2.0 (12s); Boots Speed I ngoài combat 4s.\n• Prismatic Sword: 3 đòn +2.0 (6s / 5.4s).\n• Crystal Rapier (độc lập): 4 đòn +0.75 & Glow 3s (8s).\n• Quartz Bow: 3 Mark → Burst +2.5 (8s).\n• Prism Pickaxe: 15% Amethyst (10s).",
                         "color": "dark_purple"
                       }
                     }
@@ -48,8 +49,7 @@
                 },
                 "minecraft:custom_data": {
                   "trip_monogatari:item": "whq_codex"
-                },
-                "minecraft:item_model": "trip_monogatari:whq_codex"
+                }
               }
             },
             {

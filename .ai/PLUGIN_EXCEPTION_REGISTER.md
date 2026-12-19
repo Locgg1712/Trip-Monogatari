@@ -141,50 +141,15 @@
 
 ---
 
-## 5. BetterModel 3.8 — 22 Custom 3D Boss Rigs & Smooth Animation Rendering
+## 5. BetterModel 3.8 — REMOVED / SUPERSEDED
 
-- **Status:** `NEEDS_TECHNICAL_VALIDATION` *(Preserved as zero-downtime rollback backend `#boss_backend = 0` after Wave B migrated 22 Bosses to Datapack `item_display` + multi-part hitboxes)*
-- **Plugin:** `bettermodel-3.8.0-paper.jar`
-- **Module:** `plugin-config/BetterModel/models/trip_*.bbmodel` (22 models, 54–235 cubes each, 189 animation states)
-- **Exact capability required:** Render 22 complex articulated `.bbmodel` rigs (up to 235 cubes & 20 animations per boss, up to 3 simultaneous sisters in Witch Coven) with packet-level bone interpolation, `damagetint`, and smooth `li/lo` transition blending on Vanilla Client 26.3.
-- **Why Datapack cannot provide it (Pending Benchmark):** Animated Java / `item_display` rigs spawn 50–150+ real server-side entities per boss ticked every tick via mcfunction, without smooth client bone interpolation or packet-only entity tracking.
-- **Datapack approaches investigated:** `minecraft-rpg-datapack-craft` Archetype A (Animated Java `item_display` rig + `HurtTime` swap). Requires Paper 26.3 MSPT benchmark with 3–5 concurrent bosses before reversing D4.
-- **Test/prototype evidence:** Pending live Paper 26.3 MSPT benchmark (`STATUS.md` D4 currently locks BetterModel).
-- **Why Resource Pack or Vanilla Entity cannot solve it:** Vanilla entities have fixed skeletons; pure RP cannot add custom animated multi-bone boss skeletons without either Display Entities (Animated Java) or packet-level model engine (BetterModel).
-- **Smallest plugin responsibility:** Model rendering and bone animation playback ONLY (no gameplay decisions, no loot, no scaling).
-- **Datapack responsibilities retained:** Boss spawning triggers, 3D skill VFX (`boss_vfx/*`), 20 Drop Tables, HP Scaling, companion mechanics.
-- **Data exchanged between plugin and Datapack:** BetterModel `mid` + animation `state` identifiers.
-- **Dependencies:** Paper 26.3, SkinsRestorer (soft), MythicMobs (current trigger bridge).
-- **Performance considerations:** Packet-only fake entities minimize server tick overhead vs hundreds of real Display Entities.
-- **Security considerations:** Visual-only packet rendering.
-- **Rollback plan:** Existing 22 `.bbmodel` configs preserved unchanged in `plugin-config/BetterModel/models/`.
-- **Approval:** Temporarily kept per D4; requires explicit user re-approval + benchmark to replace.
-- **Last reviewed:** 2026-12-13
+- **Status:** `REMOVED / SUPERSEDED` *(Permanently removed by explicit user decision on 2026-12-19. Jars, configs, `dist/plugin-config/BetterModel`, and `BetterModel-build.zip` deleted; all 22 bosses render 100% via Datapack `item_display` rigs in `dp_boss/*` and source `.bbmodel` files remain in `models/bosses/`.)*
 
 ---
 
-## 6. MythicMobs 5.14 — Multi-Player `ImmunityTable`, `ThreatTable` & BetterModel Bridge
+## 6. MythicMobs 5.14 — REMOVED / SUPERSEDED
 
-- **Status:** `NEEDS_TECHNICAL_VALIDATION` *(Rollback mode `#boss_backend = 0`; status tracked in [`STATUS.md`](../STATUS.md))*
-- **Plugin:** `MythicMobs-5.14.0.jar`
-- **Module:** `plugin-config/MythicMobs/Mobs/*.yml` & `Skills/*.yml` (DropTables migrated to Datapack)
-- **Exact capability required:**
-  1. `ImmunityTable`: Independent per-attacker hurt invulnerability ticks so 4–10 co-op players do not cancel each other's attacks on a shared 10-tick vanilla `HurtTime`.
-  2. `ThreatTable`: Weighted multi-player aggro targeting for arbitrary vanilla mob types (`IRON_GOLEM`, `VINDICATOR`, `BLAZE`, `RAVAGER`, `ELDER_GUARDIAN`, `WITCH`, `EVOKER`, `WITHER_SKELETON`, `ZOMBIE`).
-  3. Triggering BetterModel `model{}` and `state{}` animations synchronized with boss attacks.
-- **Why Datapack cannot provide it (Pending Prototype):** Vanilla mobs share a single global `HurtTime` across all attackers and cannot arbitrarily set `Mob.setTarget()` via NBT for most mob types. Triggering BetterModel without MythicMobs requires prototyping a direct BetterModel command/API bridge.
-- **Datapack approaches investigated:** All 22 Boss models, DropTables, HP scaling, 3D VFX, Altar Rank, Plague, Noise, Add-Death Stagger, and Dummy DPS are migrated to Datapack (Wave B, summarized in [`STATUS.md`](../STATUS.md)); full live Paper 26.3 benchmark pending.
-- **Test/prototype evidence:** Static validation complete (`tests/validate.py` 0 errors); live Paper 26.3 prototype for BetterModel bridge & per-attacker damage queue pending.
-- **Why Resource Pack or Vanilla Entity cannot solve it:** Vanilla entity AI/HurtTime engine behavior.
-- **Smallest plugin responsibility:** Temporarily holds `ImmunityTable`, `ThreatTable`, and BetterModel animation calls while Loot, Scaling, and Companion mechanics move to Datapack.
-- **Datapack responsibilities retained:** 20 Boss DropTables (`loot_table/boss_drop/*` + `boss_system/drops/*`), 3D Boss VFX (`boss_vfx/*`), Boss HP Scaling, Summon Altars & Structure Guardians, Companion Mechanics.
-- **Data exchanged between plugin and Datapack:** Datapack summons `minecraft:marker` tagged `["tm.spawn_boss","tm.spawn.<MYTHIC_ID>"]` → `TripMonogatariCore` (`BossSpawnBridgeTask`, validated `^[A-Z0-9_]{3,64}$`, removes marker before dispatch) invokes `mm mobs spawn` cleanly after Paper 26.3 startup (zero raw `/mm` commands inside `.mcfunction`); MythicMobs invokes `function trip_monogatari:boss_engine/*`, `vfx/*`, `boss_vfx/*`, `boss_system/drops/*`; shared scoreboard tags (`trip_boss`, `trip_*`).
-- **Dependencies:** Paper 26.3, BetterModel 3.8.
-- **Performance considerations:** Event/timer driven (`BossSpawnBridgeTask` polls every 5t for `Marker` entities only); zero duplicate logic between MM, Java, and DP.
-- **Security considerations:** Prevent double loot drops between MM DropTables and DP loot functions; strict regex whitelist in `BossSpawnBridgeTask` prevents command injection.
-- **Rollback plan:** Original MythicMobs configs backed up before edits; DropTables simply delegate to DP functions and can be reverted cleanly.
-- **Approval:** Under progressive validation per User Decision A1 (`BossSpawnBridgeTest` 6/6 PASS on JDK 25).
-- **Last reviewed:** 2026-12-15
+- **Status:** `REMOVED / SUPERSEDED` *(Permanently removed by explicit user decision on 2026-12-19. Jars, configs, `dist/plugin-config/MythicMobs`, `BossSpawnBridgeTask`, `tm.spawn_boss` markers, and `paper-plugin.yml` dependencies deleted. All 20 boss spawners invoke `trip_monogatari:dp_boss/spawn/*` directly.)*
 
 ---
 

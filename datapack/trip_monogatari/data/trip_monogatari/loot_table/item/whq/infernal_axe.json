@@ -34,17 +34,17 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Vũ Khí / Công Cụ Nhánh HELL • Nâng Từ Netherite (Smithing Table)",
+                  "text": "Vũ Khí / Công Cụ Nhánh HELL • Nâng Từ Netherite (Bàn Tế Rèn 3D)",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "✦ Đòn nặng có 15% gây Thiêu Đốt 3s & đẩy nhẹ (7s CD).",
+                  "text": "✦ 15% gây Thiêu Đốt 3s (7s CD; giảm trên Boss).",
                   "color": "#F97316",
                   "italic": false
                 },
                 {
-                  "text": "✦ Dùng độc lập không cần mặc giáp.",
+                  "text": "✦ Dùng độc lập • Không cộng dồn DoT vô hạn.",
                   "color": "gray",
                   "italic": false
                 }

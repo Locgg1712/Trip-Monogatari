@@ -34,17 +34,17 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Vũ Khí / Công Cụ Nhánh HELL • Nâng Từ Netherite (Smithing Table)",
+                  "text": "Vũ Khí / Công Cụ Nhánh HELL • Nâng Từ Netherite (Bàn Tế Rèn 3D)",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "✦ Hạ mob thu 1 Mảnh Linh Hồn (tối đa 3 mảnh, 5s CD) → đòn sau xả nhẹ +1.5 Phép.",
+                  "text": "✦ Hạ quái hợp lệ (không tính Boss) tích 1 Soul Fragment (tối đa 3) → đòn kế tiêu thụ toàn bộ (+1.5/tầng).",
                   "color": "#F97316",
                   "italic": false
                 },
                 {
-                  "text": "✦ Cộng hưởng Hell 4/4: hạ mục tiêu đang bị Soul Decay nhận thêm 1 mảnh (8s CD).",
+                  "text": "✦ Dùng độc lập • Hệ số Boss khi xả stack.",
                   "color": "gray",
                   "italic": false
                 }

@@ -3,7 +3,6 @@ package com.tripmonogatari.core;
 import com.tripmonogatari.core.boss.BossCombatListener;
 import com.tripmonogatari.core.boss.BossHitboxBridgeListener;
 import com.tripmonogatari.core.boss.BossMechanicsListener;
-import com.tripmonogatari.core.boss.BossSpawnBridgeTask;
 import com.tripmonogatari.core.character.AwakeningManager;
 import com.tripmonogatari.core.character.CharacterGui;
 import com.tripmonogatari.core.character.CooldownManager;
@@ -52,7 +51,6 @@ public final class TripMonogatariPlugin extends JavaPlugin {
     private BossCombatListener bossCombat;
     private BossMechanicsListener bossMechanics;
     private BossHitboxBridgeListener bossHitboxBridge;
-    private BossSpawnBridgeTask bossSpawnBridge;
     private CuriosGuiManager curiosGui;
     private IroncladCounterListener ironcladCounter;
     private ProfileStorage profileStorage;
@@ -96,7 +94,7 @@ public final class TripMonogatariPlugin extends JavaPlugin {
             activeKernel.add("CustomItemCraftGuard");
         }
 
-        // 2. Boss Minimal Kernel (Phase Gate clamp, Phylactery, pre-damage mults, 24h UTC Fatigue, multi-role meter, Spawn Bridge, Hitbox Bridge)
+        // 2. Boss Minimal Kernel (Phase Gate clamp, Phylactery, pre-damage mults, 24h UTC Fatigue, multi-role meter, Hitbox Bridge)
         if (cfg.getBoolean("boss-system.enabled", true)) {
             this.bossCombat = new BossCombatListener(this);
             this.bossMechanics = new BossMechanicsListener(this, database, bossCombat);
@@ -104,9 +102,7 @@ public final class TripMonogatariPlugin extends JavaPlugin {
             pm.registerEvents(bossCombat, this);
             pm.registerEvents(bossMechanics, this);
             pm.registerEvents(bossHitboxBridge, this);
-            this.bossSpawnBridge = new BossSpawnBridgeTask(this);
-            this.bossSpawnBridge.runTaskTimer(this, 5L, 5L);
-            activeKernel.add("BossKernel(PhaseGate/PreDmg/Meter/Fatigue/SpawnBridge/HitboxBridge)");
+            activeKernel.add("BossKernel(PhaseGate/PreDmg/Meter/Fatigue/HitboxBridge)");
             if (cfg.getBoolean("boss-system.datapack-owned.scaling", true)) {
                 datapackOwned.add("BossScaling");
             }
@@ -225,12 +221,6 @@ public final class TripMonogatariPlugin extends JavaPlugin {
     public void onDisable() {
         if (spiritSoulListener != null) {
             spiritSoulListener.stopTrialTagWatcher();
-        }
-        if (bossSpawnBridge != null) {
-            try {
-                bossSpawnBridge.cancel();
-            } catch (IllegalStateException ignored) {
-            }
         }
         if (thirstTemp != null) {
             try {

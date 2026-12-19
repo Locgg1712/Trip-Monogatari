@@ -1,4 +1,3 @@
-scoreboard players set @s tm.m_amethyst 0
 execute if score #now tm.misc < @s tm.geode_cd run return 0
 execute store result score #roll tm.misc run random value 1..1000
 execute unless score #roll tm.misc matches ..15 run return 0

@@ -13,6 +13,6 @@ scoreboard objectives add tm.boss_cur_pos dummy
 scoreboard objectives add tm.boss_moving dummy
 scoreboard objectives add tm.boss_phase dummy
 scoreboard objectives add tm.dp_t2 dummy
-# Default backend = 1 (100% Datapack Boss Rigs); set to 0 for MythicMobs rollback
-execute unless score #boss_backend tm.cfg matches 0..1 run scoreboard players set #boss_backend tm.cfg 1
+# 100% Datapack Boss Engine (MythicMobs/BetterModel permanently removed)
+scoreboard players set #boss_backend tm.cfg 1
 execute unless score #next_uid tm.boss_uid matches 1.. run scoreboard players set #next_uid tm.boss_uid 100

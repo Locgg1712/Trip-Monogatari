@@ -106,17 +106,17 @@ class Phase5KernelConfigTest {
         var serverDeps = yml.getConfigurationSection("dependencies.server");
         assertNotNull(serverDeps, "dependencies.server section must exist");
 
-        // Removed unused dependencies in Phase 5
+        // Removed unused dependencies (MythicMobs, BetterModel, Oraxen, PlaceholderAPI)
         assertFalse(serverDeps.contains("Oraxen"), "Oraxen is unused (STATUS D2 REJECTED)");
         assertFalse(serverDeps.contains("PlaceholderAPI"), "TripMonogatariCore has zero PlaceholderAPI code references");
+        assertFalse(serverDeps.contains("MythicMobs"), "MythicMobs permanently removed (100% Datapack Boss Engine)");
+        assertFalse(serverDeps.contains("BetterModel"), "BetterModel permanently removed (100% Datapack Boss Engine)");
 
         // Retained soft hooks (non-required, isolated classpath)
-        assertTrue(serverDeps.contains("MythicMobs"));
         assertTrue(serverDeps.contains("GravesX"));
         assertTrue(serverDeps.contains("Graves"));
-        assertFalse(serverDeps.getBoolean("MythicMobs.required", true));
         assertFalse(serverDeps.getBoolean("GravesX.required", true));
-        assertFalse(serverDeps.getBoolean("MythicMobs.join-classpath", true));
+        assertFalse(serverDeps.getBoolean("GravesX.join-classpath", true));
     }
 
     @Test

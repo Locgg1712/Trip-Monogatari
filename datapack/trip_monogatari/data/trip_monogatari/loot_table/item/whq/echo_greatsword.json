@@ -34,17 +34,17 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Vũ Khí / Công Cụ Nhánh WARDEN • Nâng Từ Netherite (Smithing Table)",
+                  "text": "Vũ Khí / Công Cụ Nhánh WARDEN • Nâng Từ Netherite (Bàn Tế Rèn 3D)",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "✦ Mỗi đòn tích 1 Echo (tối đa 3); đòn 4 nổ xung Sculk 2.5 Phép (7s CD).",
+                  "text": "✦ Đòn 4 nổ Sonic Boom +2.5 sát thương kỹ năng (7s CD; hệ số Boss).",
                   "color": "#22D3EE",
                   "italic": false
                 },
                 {
-                  "text": "✦ Cộng hưởng Warden 4/4: giảm nhịp tích Echo còn 3 đòn (+5% tối đa).",
+                  "text": "✦ Cộng hưởng Warden 4/4: rút combo còn 3 đòn (không xóa cooldown).",
                   "color": "gray",
                   "italic": false
                 }

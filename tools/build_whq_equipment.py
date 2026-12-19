@@ -496,28 +496,26 @@ def build_datapack_items_and_discovery() -> None:
     # 3. 12 ARMOR PIECES (3 Full Sets — Exact Netherite 20 Def / 12 Tough / 40% KB Res)
     # -------------------------------------------------------------------------
     armor_defs = [
-        # WARDEN (Detection / Control / Anti-mobility)
-        ("warden", "helmet", "Mũ Cộng Hưởng Warden", "#22D3EE", 3, "head", "+1.5b tầm phát hiện rung động (Resonant Sense)", []),
-        ("warden", "chestplate", "Áo Giáp Cộng Hưởng Warden", "#22D3EE", 8, "chest", "Giữ nguyên giáp Netherite • Kích hoạt bộ 4 món", []),
-        ("warden", "leggings", "Quần Cộng Hưởng Warden", "#22D3EE", 6, "legs", "+5% tốc độ đi lén (Sneaking Speed)", [
-            {"id": f"{NS}:warden_sneak", "attribute": "minecraft:sneaking_speed", "amount": 0.05, "operation": "add_value", "slot": "legs"}
-        ]),
-        ("warden", "boots", "Giày Cộng Hưởng Warden", "#22D3EE", 3, "feet", "Giảm 10% thời gian bị Làm Chậm (Slowness)", []),
-        # HELL (Attrition / Curse / Anti-defense)
-        ("hell", "helmet", "Mũ Linh Hồn Địa Ngục", "#F97316", 3, "head", "+10% kháng hiệu ứng Wither", []),
-        ("hell", "chestplate", "Áo Giáp Linh Hồn Địa Ngục", "#F97316", 8, "chest", "Giảm 5% sát thương Lửa nội bộ", []),
-        ("hell", "leggings", "Quần Linh Hồn Địa Ngục", "#F97316", 6, "legs", "+5% hiệu quả chống Độc (Poison)", []),
-        ("hell", "boots", "Giày Linh Hồn Địa Ngục", "#F97316", 3, "feet", "+5% tốc độ di chuyển khi ở The Nether", []),
-        # QUARTZ (Refraction / Counter / Precision)
-        ("quartz", "helmet", "Mũ Tinh Thể Lăng Kính", "#E879F9", 3, "head", "+2% kháng sát thương đạn/tên (Projectile)", []),
-        ("quartz", "chestplate", "Áo Giáp Tinh Thể Lăng Kính", "#E879F9", 8, "chest", "+3% giảm sát thương khi đang có Crystal Guard", []),
-        ("quartz", "leggings", "Quần Tinh Thể Lăng Kính", "#E879F9", 6, "legs", "Ổn định nhịp tích tụ tinh thể • Bộ 4 món Quartz", []),
-        ("quartz", "boots", "Giày Tinh Thể Lăng Kính", "#E879F9", 3, "feet", "+5% tốc độ khi không nhận sát thương trong 4s", []),
+        # WARDEN (Echo / Control)
+        ("warden", "helmet", "Mũ Cộng Hưởng Warden", "#22D3EE", 3, "head", "Thuộc bộ Warden • Kích hoạt mốc 2/4 & 4/4", []),
+        ("warden", "chestplate", "Áo Giáp Cộng Hưởng Warden", "#22D3EE", 8, "chest", "Thuộc bộ Warden • Kích hoạt mốc 2/4 & 4/4", []),
+        ("warden", "leggings", "Quần Cộng Hưởng Warden", "#22D3EE", 6, "legs", "Thuộc bộ Warden • Kích hoạt mốc 2/4 & 4/4", []),
+        ("warden", "boots", "Giày Cộng Hưởng Warden", "#22D3EE", 3, "feet", "Thuộc bộ Warden • Kích hoạt mốc 2/4 & 4/4", []),
+        # HELL (Soul / Nether Survival)
+        ("hell", "helmet", "Mũ Linh Hồn Địa Ngục", "#F97316", 3, "head", "Thuộc bộ Hell • Kích hoạt mốc 2/4 & 4/4", []),
+        ("hell", "chestplate", "Áo Giáp Linh Hồn Địa Ngục", "#F97316", 8, "chest", "Thuộc bộ Hell • Kích hoạt mốc 2/4 & 4/4", []),
+        ("hell", "leggings", "Quần Linh Hồn Địa Ngục", "#F97316", 6, "legs", "Thuộc bộ Hell • Kích hoạt mốc 2/4 & 4/4", []),
+        ("hell", "boots", "Giày Linh Hồn Địa Ngục", "#F97316", 3, "feet", "Nether Mobility: Speed I khi ở The Nether", []),
+        # QUARTZ (Crystal / Counterattack)
+        ("quartz", "helmet", "Mũ Tinh Thể Lăng Kính", "#E879F9", 3, "head", "Thuộc bộ Quartz • Kích hoạt mốc 2/4 & 4/4", []),
+        ("quartz", "chestplate", "Áo Giáp Tinh Thể Lăng Kính", "#E879F9", 8, "chest", "Thuộc bộ Quartz • Kích hoạt mốc 2/4 & 4/4", []),
+        ("quartz", "leggings", "Quần Tinh Thể Lăng Kính", "#E879F9", 6, "legs", "Thuộc bộ Quartz • Kích hoạt mốc 2/4 & 4/4", []),
+        ("quartz", "boots", "Giày Tinh Thể Lăng Kính", "#E879F9", 3, "feet", "Quartz Mobility: Speed I khi ngoài giao tranh 4s", []),
     ]
     set_summaries = {
-        "warden": "Full Set (4/4): Resonant Sense (12b rung động, 8s CD) + 15% Echo Disruption (-15% tốc mob 1.5s).",
-        "hell": "Full Set (4/4): 20% Soul Decay (0.5 dmg/s × 4s, -10% hồi máu, 8s CD) + Soul Guard (-20% Wither/Độc).",
-        "quartz": "Full Set (4/4): Prismatic Guard (nhận đòn tích tối đa 3 Charge → nổ 2 Phép 2.5b, 12s CD) + 5% Precision.",
+        "warden": "2/4: Echo Awareness (quái 9b, 12s CD, không xuyên tường/PvP) • 4/4: Resonant Sense (13.5b, 8s CD) + Echo Disruption (15% Slowness + sculk pop, 8s CD, giảm trên Boss).",
+        "hell": "2/4: Infernal Resistance (-15% thời lượng Burning, -10% thời lượng Wither, không miễn nhiễm) • 4/4: Soul Decay (20% DoT 4s, -10% hồi máu, 8s CD).",
+        "quartz": "2/4: Crystal Charge (tối đa 2 tầng khi nhận đòn, có ICD) • 4/4: Crystal Charge (tối đa 3 tầng) + Prismatic Pulse (3.5b, +2.0 DMG kỹ năng & Slowness ngắn, 12s CD).",
     }
     for branch, piece, vi_name, color, defense, slot, perk, extra_mods in armor_defs:
         iid = f"{branch}_{piece}"
@@ -558,29 +556,29 @@ def build_datapack_items_and_discovery() -> None:
     weapons = [
         # (id, branch, vi_name, base_id, color, dmg, spd, reach_bonus, desc, synergy)
         ("echo_greatsword", "warden", "Đại Kiếm Cộng Hưởng Echo", "minecraft:netherite_sword", "#22D3EE", 7.5, -2.4, 0.0,
-         "Mỗi đòn tích 1 Echo (tối đa 3); đòn 4 nổ xung Sculk 2.5 Phép (7s CD).", "Cộng hưởng Warden 4/4: giảm nhịp tích Echo còn 3 đòn (+5% tối đa)."),
+         "Đòn 4 nổ Sonic Boom +2.5 sát thương kỹ năng (7s CD; hệ số Boss).", "Cộng hưởng Warden 4/4: rút combo còn 3 đòn (không xóa cooldown)."),
         ("sonic_hammer", "warden", "Chiến Búa Sóng Âm Sonic", "minecraft:netherite_axe", "#22D3EE", 10.0, -3.1, 0.0,
-         "Đòn nặng 20% làm gián đoạn mob thường đang niệm chiêu (6s CD; không ngắt Boss miễn phí).", "Cộng hưởng Warden 4/4: kéo dài Echo Disruption thêm 0.5s."),
+         "20% gây Slowness II + Weakness (6s CD; giảm thời lượng trên Boss).", "Dùng độc lập • Khống chế nhịp giao tranh."),
         ("sculk_pickaxe", "warden", "Cuốc Cộng Hưởng Sculk", "minecraft:netherite_pickaxe", "#22D3EE", 6.0, -2.8, 0.0,
-         "Hiệu suất ngang Netherite; đào Sculk/Deepslate có 10% nhận lại 1 Echo Shard (10s CD).", "Dùng độc lập không cần mặc giáp."),
+         "Echo Resonance: phá 10 khối Sculk hợp lệ → +1 Echo Shard (30s CD; không nhân Fortune).", "Hỗ trợ Silk Touch • Tiến trình lưu theo người chơi."),
 
         ("witherblade", "hell", "Hắc Kiếm Witherblade", "minecraft:netherite_sword", "#F97316", 7.0, -2.4, 0.0,
-         "15% áp dụng Ấn Ký Linh Hồn (Soul Mark 3s — +5% sát thương nhận, 8s CD).", "Cộng hưởng Hell 4/4: kéo dài Soul Decay thêm 1s."),
+         "15% gây +1.0 sát thương kỹ năng & Weakness 3s (8s CD; giảm trên Boss).", "Dùng độc lập • Không ghi đè Weakness mạnh hơn."),
         ("soul_reaper", "hell", "Lưỡi Hái Thu Hồn Soul Reaper", "minecraft:netherite_hoe", "#F97316", 8.0, -2.8, 0.0,
-         "Hạ mob thu 1 Mảnh Linh Hồn (tối đa 3 mảnh, 5s CD) → đòn sau xả nhẹ +1.5 Phép.", "Cộng hưởng Hell 4/4: hạ mục tiêu đang bị Soul Decay nhận thêm 1 mảnh (8s CD)."),
+         "Hạ quái hợp lệ (không tính Boss) tích 1 Soul Fragment (tối đa 3) → đòn kế tiêu thụ toàn bộ (+1.5/tầng).", "Dùng độc lập • Hệ số Boss khi xả stack."),
         ("infernal_axe", "hell", "Chiến Phủ Địa Ngục Infernal", "minecraft:netherite_axe", "#F97316", 10.0, -3.0, 0.0,
-         "Đòn nặng có 15% gây Thiêu Đốt 3s & đẩy nhẹ (7s CD).", "Dùng độc lập không cần mặc giáp."),
+         "15% gây Thiêu Đốt 3s (7s CD; giảm trên Boss).", "Dùng độc lập • Không cộng dồn DoT vô hạn."),
         ("hell_pickaxe", "hell", "Cuốc Rèn Địa Ngục Hellforged", "minecraft:netherite_pickaxe", "#F97316", 6.0, -2.8, 0.0,
-         "Hiệu suất ngang Netherite; đào Ancient Debris / Blackstone phát âm thanh rèn cổ (không nhân đôi quặng).", "Dùng độc lập không cần mặc giáp."),
+         "Infernal Auto-Smelt: tự nung drop có công thức Lò Nung vanilla (tính Fortune trước, ưu tiên Silk Touch).", "Giữ nguyên XP vanilla • Không đào lan khối."),
 
         ("prismatic_sword", "quartz", "Kiếm Lăng Kính Prismatic", "minecraft:netherite_sword", "#E879F9", 7.0, -2.3, 0.0,
-         "Đòn thứ 3 bắn tia tinh thể ngắn +2.0 Phép (6s CD).", "Cộng hưởng Quartz 4/4: hồi CD tia tinh thể nhanh hơn 10% (5.4s)."),
+         "Mỗi 3 đòn +2.0 sát thương kỹ năng (6s CD; hệ số Boss).", "Cộng hưởng Quartz 4/4: cooldown giảm còn 5.4s."),
         ("crystal_rapier", "quartz", "Kiếm Đâm Tinh Thể Rapier", "minecraft:netherite_sword", "#E879F9", 6.0, -2.0, 0.2,
-         "Tốc đánh siêu nhanh 2.0/s + thêm 0.2 block tầm đâm chính xác (không xuyên tường).", "Cộng hưởng Quartz 4/4: đòn đâm kích hoạt Precision +5%."),
+         "Hoạt động độc lập: mỗi 4 đòn +0.75 sát thương kỹ năng & Glowing 3s (8s CD).", "Không cần mặc Quartz 4/4 • Không nhân đôi proc."),
         ("quartz_bow", "quartz", "Cung Tinh Thể Quartz", "minecraft:bow", "#E879F9", 0.0, 0.0, 0.0,
-         "Tốc kéo dây Vanilla + vệt hạt tinh thể; +5% sát thương tối đa khi bắn chuẩn.", "Dùng độc lập không cần mặc giáp."),
+         "Mũi tên gắn Crystal Mark (tối đa 3, hết hạn 6s) → đủ 3 nổ Crystal Burst +2.5 sát thương kỹ năng (8s CD/mục tiêu).", "Dùng độc lập • Hệ số Boss, không stun/phá phase."),
         ("prism_pickaxe", "quartz", "Cuốc Lăng Kính Prism", "minecraft:netherite_pickaxe", "#E879F9", 6.0, -2.8, 0.0,
-         "Hiệu suất ngang Netherite; đào Amethyst/Quartz có 15% rơi thêm 1 mảnh tinh thể (10s CD).", "Dùng độc lập không cần mặc giáp."),
+         "Phá khối Amethyst hợp lệ có 15% nhận thêm 1 Amethyst Shard (10s CD).", "Không nhân Fortune • Không kích hoạt khi có Silk Touch."),
     ]
     for wid, branch, vi_name, base_id, color, dmg, spd, reach, desc, syn in weapons:
         mods = []
@@ -591,23 +589,26 @@ def build_datapack_items_and_discovery() -> None:
             mods.append({"id": "minecraft:base_attack_speed", "attribute": "minecraft:attack_speed", "amount": spd, "operation": "add_value", "slot": "mainhand"})
         if reach > 0:
             mods.append({"id": f"{NS}:{wid}_reach", "attribute": "minecraft:entity_interaction_range", "amount": reach, "operation": "add_value", "slot": "mainhand"})
+        item_comps = {
+            "minecraft:item_name": {"text": vi_name, "color": color, "bold": True},
+            "minecraft:item_model": f"{NS}:whq/{wid}",
+            "minecraft:max_stack_size": 1,
+            "minecraft:rarity": "epic",
+            "minecraft:damage_resistant": {"types": "#minecraft:is_fire"},
+            "minecraft:custom_data": {
+                "trip_monogatari:item": wid,
+                "trip_monogatari:whq_weapon": wid,
+                "trip_monogatari:whq_set": branch,
+            },
+        }
+        if wid == "quartz_bow":
+            item_comps["minecraft:enchantments"] = {f"{NS}:_technical/quartz_crystal_mark": 1}
         write_item_loot(
             f"whq/{wid}",
             base_id,
-            {
-                "minecraft:item_name": {"text": vi_name, "color": color, "bold": True},
-                "minecraft:item_model": f"{NS}:whq/{wid}",
-                "minecraft:max_stack_size": 1,
-                "minecraft:rarity": "epic",
-                "minecraft:damage_resistant": {"types": "#minecraft:is_fire"},
-                "minecraft:custom_data": {
-                    "trip_monogatari:item": wid,
-                    "trip_monogatari:whq_weapon": wid,
-                    "trip_monogatari:whq_set": branch,
-                },
-            },
+            item_comps,
             [
-                {"text": f"Vũ Khí / Công Cụ Nhánh {branch.upper()} • Nâng Từ Netherite (Smithing Table)", "color": "gold", "italic": False},
+                {"text": f"Vũ Khí / Công Cụ Nhánh {branch.upper()} • Nâng Từ Netherite (Bàn Tế Rèn 3D)", "color": "gold", "italic": False},
                 {"text": "✦ " + desc, "color": color, "italic": False},
                 {"text": "✦ " + syn, "color": "gray", "italic": False},
             ],
@@ -618,16 +619,17 @@ def build_datapack_items_and_discovery() -> None:
     # 5. UPGRADE CODEX BOOK (`whq_codex` — Section 8: Recipe guide only, NEVER grants templates!)
     # -------------------------------------------------------------------------
     pages = [
-        {"raw": {"text": "CẨM NANG NÂNG CẤP\nWARDEN · HELL · QUARTZ\n\n• Cả 3 nhánh đều nâng từ Đồ Netherite trên Bàn Rèn (Smithing Table).\n• Giữ nguyên 100% Phù Phép, Độ Bền & Tên.\n• KHÔNG thể đổi nhánh sau khi nâng.\n• 3 Mảnh Template CHỈ nhặt từ thế giới & nhân bản bằng 7 Kim Cương.", "color": "dark_blue"}},
-        {"raw": {"text": "1. NHÁNH WARDEN (SCULK)\n\n• Echo Template:\n  Nhặt rương Ancient City hoặc thử thách Warden.\n• Nhân bản:\n  Template (giữa trên) + 1 Sculk Catalyst (giữa) + 7 Kim Cương = 2 Template.\n• Echo Core:\n  Ancient City / Warden.\n• Nâng: Netherite (Giáp/Kiếm/Rìu/Cuốc) + Echo Template + Echo Core.", "color": "dark_aqua"}},
-        {"raw": {"text": "2. NHÁNH HELL (WITHER)\n\n• Wither Template:\n  Nhặt rương Nether Fortress / Bastion / hạ Wither.\n• Nhân bản:\n  Template (giữa trên) + 1 Đầu Wither Skeleton (giữa) + 7 Kim Cương = 2 Template.\n• Wither Core:\n  Hạ Wither / Pháo Đài Nether.\n• Nâng: Netherite (Giáp/Kiếm/Cuốc Đất/Rìu/Cuốc) + Wither Template + Wither Core.", "color": "dark_red"}},
-        {"raw": {"text": "3. NHÁNH QUARTZ (PRISM)\n\n• Prismatic Template:\n  Nhặt rương Dungeon / Mineshaft / Stronghold / đào Geode.\n• Nhân bản:\n  Template (giữa trên) + 1 Khối Amethyst (giữa) + 7 Kim Cương = 2 Template.\n• Prismatic Core:\n  4 Khối Amethyst + 4 Khối Quartz + 1 Kim Cương.\n• Nâng: Netherite (Giáp/Kiếm/Cuốc) & Cung + Prismatic Template + Core.", "color": "dark_purple"}},
+        {"raw": {"text": "CẨM NANG WHQ V2\nWARDEN · HELL · QUARTZ\n\n• 3 nhánh nâng từ Netherite trên Bàn Tế Rèn 3D (20 Def / 12 Tough / 40% KB).\n• Giữ 100% Phù Phép & khóa nhánh.\n• 3 Template CHỈ nhặt từ thế giới & nhân bản 7 Kim Cương → 2.", "color": "dark_blue"}},
+        {"raw": {"text": "1. WARDEN (Echo/Control)\n• 2/4: Echo Awareness 9b (12s CD).\n• 4/4: Resonant Sense 13.5b + Echo Disruption 15% (8s CD).\n• Echo Greatsword: đòn 4 Sonic Boom +2.5 (4/4 còn 3 đòn, 7s CD).\n• Sonic Hammer: 20% Slow II + Weak (6s).\n• Sculk Pickaxe: 10 Sculk → +1 Echo Shard (30s).", "color": "dark_aqua"}},
+        {"raw": {"text": "2. HELL (Soul/Nether)\n• 2/4: -15% Burning, -10% Wither.\n• 4/4: Soul Decay 20% DoT 4s, -10% hồi máu; Boots Speed I Nether.\n• Witherblade: 15% +1.0 & Weak 3s (8s).\n• Soul Reaper: hạ quái tích tối đa 3 (+1.5/tầng).\n• Infernal Axe: 15% đốt 3s (7s).\n• Hell Pickaxe: Auto-Smelt vanilla.", "color": "dark_red"}},
+        {"raw": {"text": "3. QUARTZ (Crystal/Counter)\n• 2/4: Crystal Charge (2 tầng).\n• 4/4: Charge 3 + Prismatic Pulse 3.5b +2.0 (12s); Boots Speed I ngoài combat 4s.\n• Prismatic Sword: 3 đòn +2.0 (6s / 5.4s).\n• Crystal Rapier (độc lập): 4 đòn +0.75 & Glow 3s (8s).\n• Quartz Bow: 3 Mark → Burst +2.5 (8s).\n• Prism Pickaxe: 15% Amethyst (10s).", "color": "dark_purple"}},
     ]
     write_item_loot(
         "whq/whq_codex",
         "minecraft:written_book",
         {
             "minecraft:item_name": {"text": "Bản Đồ Rèn: Warden · Hell · Quartz", "color": "#F59E0B", "bold": True},
+            "minecraft:item_model": f"{NS}:whq_codex",
             "minecraft:written_book_content": {
                 "title": "Nang Cap Warden Hell Quartz",
                 "author": "Trip Monogatari",

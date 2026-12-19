@@ -34,17 +34,17 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Vũ Khí / Công Cụ Nhánh WARDEN • Nâng Từ Netherite (Smithing Table)",
+                  "text": "Vũ Khí / Công Cụ Nhánh WARDEN • Nâng Từ Netherite (Bàn Tế Rèn 3D)",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "✦ Hiệu suất ngang Netherite; đào Sculk/Deepslate có 10% nhận lại 1 Echo Shard (10s CD).",
+                  "text": "✦ Echo Resonance: phá 10 khối Sculk hợp lệ → +1 Echo Shard (30s CD; không nhân Fortune).",
                   "color": "#22D3EE",
                   "italic": false
                 },
                 {
-                  "text": "✦ Dùng độc lập không cần mặc giáp.",
+                  "text": "✦ Hỗ trợ Silk Touch • Tiến trình lưu theo người chơi.",
                   "color": "gray",
                   "italic": false
                 }

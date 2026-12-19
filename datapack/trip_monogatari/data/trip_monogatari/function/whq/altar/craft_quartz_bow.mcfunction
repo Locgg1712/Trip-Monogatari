@@ -11,6 +11,7 @@ execute as @n[type=item,distance=..1.6,nbt={Item:{components:{"minecraft:custom_
 execute as @n[type=item,distance=..1.6,nbt={Item:{components:{"minecraft:custom_data":{"trip_monogatari:whq_core":"quartz"}}}}] run function trip_monogatari:altar/consume_one
 loot spawn ~ ~0.35 ~ loot trip_monogatari:item/whq/quartz_bow
 execute as @n[type=item,distance=..1.5,tag=!tm.altar_old] run function trip_monogatari:whq/altar/post_spawn_merge
+execute as @n[type=item,distance=..1.5,tag=!tm.altar_old] run data modify entity @s Item.components."minecraft:enchantments"."trip_monogatari:_technical/quartz_crystal_mark" set value 1
 tag @e[type=item,distance=..2.5,tag=tm.altar_old] remove tm.altar_old
 particle minecraft:totem_of_undying ~ ~0.6 ~ 0.55 0.55 0.55 0.14 40 force
 particle minecraft:end_rod ~ ~0.5 ~ 0.45 0.45 0.45 0.1 20 force

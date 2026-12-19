@@ -25,8 +25,10 @@
       label: "Trip Monogatari RPG",
       items: [
         { id: "races", label: "8 Tộc & 9 Nguyên Tố", badge: `${DATA.meta.counts.raceCombos || 72} Kết Hợp` },
+        { id: "elements", label: "Tứ Nguyên Tố & 5 Nghề", badge: "V3.0" },
         { id: "bosses", label: "20 Boss 3D & Scaling", badge: DATA.meta.counts.bosses },
         { id: "weapons", label: "24 Phần Thưởng Boss V2", badge: "V2 Balance" },
+        { id: "whq", label: "3 Bộ Giáp WHQ V2", badge: "23 Món" },
         { id: "tierlist", label: "Xếp Hạng Vũ Khí (Tier S+)", badge: `${DATA.meta.counts.tierTotal} Món` },
         { id: "artifacts", label: "Cổ Vật & Phụ Kiện", badge: `${DATA.meta.counts.artifacts} Món` },
         { id: "eyes", label: "16 Mắt Ender 3D", badge: "12/16 Mở" },
@@ -37,7 +39,7 @@
     {
       label: "Thế Giới & Triển Khai",
       items: [
-        { id: "worldgen", label: "Thế Giới & 26 Datapack", badge: "26.3" },
+        { id: "worldgen", label: `Thế Giới & ${DATA.meta.counts.datapacks || 31} Datapack`, badge: "26.3" },
         { id: "install", label: "Cài Đặt & Credits", badge: "4 Bước" },
       ],
     },
@@ -289,7 +291,7 @@
       <div class="wiki-title-bar">
         <div>
           <h1>Trip Monogatari Wiki</h1>
-          <p class="wiki-subtitle">Bách khoa toàn thư RPG cho <strong>PaperMC 26.3</strong> — 100% Vanilla Client, 20 Boss 3D BetterModel, 24 Thần Binh 3D có kỹ năng cốt truyện riêng &amp; 16 Mắt Ender 3D.</p>
+          <p class="wiki-subtitle">Bách khoa toàn thư RPG cho <strong>PaperMC 26.3</strong> — 100% Vanilla Client, Zero-Shader, <strong>20 Boss 3D Datapack</strong> (không cần BetterModel/MythicMobs), WHQ V2, Tứ Nguyên Tố V3.0 &amp; 16 Mắt Ender 3D.</p>
         </div>
         <div class="badge-row">
           <span class="badge gold">Paper 26.3 • Java 25</span>
@@ -723,7 +725,7 @@
       ${breadcrumbs("20 Boss 3D & Party Scaling")}
       <div class="wiki-title-bar">
         <div>
-          <h1>🐉 20 Boss 3D BetterModel &amp; Máy Tính Party Scaling</h1>
+          <h1>🐉 20 Boss 3D Datapack &amp; Máy Tính Party Scaling</h1>
           <p class="wiki-subtitle">Ảnh render 3D riêng cho từng Boss — bấm vào bất kỳ Boss nào để xem Infobox đầy đủ, 3 Phase, kỹ năng chi tiết &amp; công thức triệu hồi 3×3.</p>
         </div>
       </div>
@@ -761,7 +763,7 @@
       </section>
 
       <div class="filter-bar">
-        <input id="bossSearchInput" class="filter-input" type="search" placeholder="Tìm tên Boss, địa điểm, ID MythicMobs..." value="${esc(state.bossQuery)}" />
+        <input id="bossSearchInput" class="filter-input" type="search" placeholder="Tìm tên Boss, địa điểm, ID Boss Datapack..." value="${esc(state.bossQuery)}" />
         <div class="tab-pills">
           ${[
             ["ALL", `Tất cả (${DATA.bosses.length})`],
@@ -1351,14 +1353,154 @@
       ${renderNavboxAndFooter()}`;
   }
 
-  // ==================== PAGE 9: WORLDGEN & 26 DATAPACKS ====================
-  function renderWorldgen() {
+  // ==================== PAGE: WHQ EQUIPMENT BALANCE V2 ====================
+  function renderWhq() {
+    const branches = DATA.whqBranches || [];
     return `
-      ${breadcrumbs("Thế Giới & 26 Datapack 26.3")}
+      ${breadcrumbs("3 Bộ Giáp WHQ V2 (23 Món)")}
       <div class="wiki-title-bar">
         <div>
-          <h1>🌍 Thế Giới 3 Chiều Không Gian &amp; 26 Datapack MC 26.3</h1>
-          <p class="wiki-subtitle">Tất cả 24 Datapack chính chủ Modrinth 26.3 + 2 Datapack cốt lõi &amp; cầu tương thích (<code>Stellarity × Nullscape</code> = 28 biome The End, 0 xung đột).</p>
+          <h1>🛡️ 3 Bộ Giáp WHQ V2 — Warden · Hell · Quartz</h1>
+          <p class="wiki-subtitle">12 mảnh giáp (đồng nhất <strong>20 Armor / 12 Toughness / 40% KB Res</strong>) + 11 vũ khí/công cụ nhánh • 100% Datapack-First (giữ duy nhất hook Java <code>-10%</code> hồi máu Soul Decay).</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge gold">Bàn Tế Rèn 3D</span>
+          <span class="badge emerald">Giữ 100% Phù Phép</span>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-bottom:14px">
+        <h4>⚖️ Nguyên Tắc Cân Bằng WHQ V2</h4>
+        <p style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.65">
+          • Cả 3 nhánh đều nâng cấp từ <strong>Netherite gốc</strong> trên Bàn Tế Rèn 3D, giữ <strong>100% phù phép</strong> và khóa nhánh (không đổi chéo, không đè Stellarity/Incendium).<br/>
+          • <strong>3 Smithing Template</strong> chỉ nhặt từ thế giới và nhân bản bằng <code>1 Template + 1 Catalyst + 7 Kim Cương → 2 Template</code>.<br/>
+          • Chống swap giáp giữ buff, giới hạn stack/cooldown rõ ràng và áp dụng hệ số Boss riêng cho mọi hiệu ứng sát thương/khống chế.
+        </p>
+      </div>
+
+      ${branches
+        .map(
+          (br) => `
+        <div class="card" style="margin-bottom:16px;border-left:3px solid ${esc(br.color)}">
+          <div class="card-title-row" style="margin-bottom:10px">
+            ${itemSlot(br.icon, br.name, "md", true)}
+            <div style="flex:1">
+              <h3 style="color:${esc(br.color)};font-size:1.12rem;margin:0">${esc(br.name)}</h3>
+              <div class="sub-id">${esc(br.identity)}</div>
+            </div>
+            <span class="badge gold">${esc(br.stats)}</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:12px">
+            <div style="padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--surface-slot)">
+              <strong style="color:${esc(br.color)}">Mốc 2/4</strong>
+              <p style="margin:4px 0 0;font-size:0.83rem;color:var(--text-muted)">${esc(br.set2)}</p>
+            </div>
+            <div style="padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--surface-slot)">
+              <strong style="color:${esc(br.color)}">Mốc 4/4</strong>
+              <p style="margin:4px 0 0;font-size:0.83rem;color:var(--text-muted)">${esc(br.set4)}</p>
+            </div>
+          </div>
+          <div class="sub-id" style="margin-bottom:10px">
+            • <strong>Boots:</strong> ${esc(br.boots)}<br/>
+            • <strong>Template:</strong> ${esc(br.template)}<br/>
+            • <strong>Core:</strong> ${esc(br.core)}
+          </div>
+          <div class="grid-3">
+            ${br.weapons
+              .map(
+                (w) => `
+              <div class="card" style="padding:10px">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                  ${itemSlot(w.icon, w.name, "sm", true)}
+                  <div>
+                    <div style="font-weight:700;color:${esc(br.color)};font-size:0.9rem">${esc(w.name)}</div>
+                    <div class="sub-id">${esc(w.role)}</div>
+                  </div>
+                </div>
+                <p style="margin:0;font-size:0.8rem;color:var(--text-muted);line-height:1.5">${esc(w.desc)}</p>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </div>`
+        )
+        .join("")}
+
+      ${renderNavboxAndFooter()}`;
+  }
+
+  // ==================== PAGE: FOUR ELEMENTS V3.0 & 5 CLASSES ====================
+  function renderFourElements() {
+    const fe = DATA.fourElements || { pairs: [], celestialEvents: [] };
+    const classes = DATA.classes || [];
+    return `
+      ${breadcrumbs("Tứ Nguyên Tố V3.0 & 5 Chức Nghiệp")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>🌪️ Tứ Nguyên Tố V3.0 (Spirit Realm) &amp; 5 Chức Nghiệp</h1>
+          <p class="wiki-subtitle">8 rig voxel anh hùng (4 Linh Thể + 4 Hộ Vệ), <strong>20 giai đoạn thử thách (A–E)</strong>, Zero-Shader Skill HUD (45 glyph) &amp; 5 Chức Nghiệp mở rộng.</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge gold">${esc(fe.dimension || "spirit_realm")}</span>
+          <span class="badge emerald">100% Datapack + SQLite v5</span>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-bottom:14px">
+        <h4>📜 Canon Cổ Quy &amp; Giao Diện Kỹ Năng Zero-Shader</h4>
+        <p style="margin:0;font-size:0.84rem;color:var(--text-muted);line-height:1.65">
+          • <strong>Vai trò tách bạch:</strong> ${esc(fe.canon || "")}<br/>
+          • <strong>Skill HUD &amp; Cấu hình:</strong> ${esc(fe.hud || "")}<br/>
+          • <strong>4 Sự kiện Thiên Văn Avatar:</strong> ${(fe.celestialEvents || []).map((ev) => `<span class="badge">${esc(ev)}</span>`).join(" ")}
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px">
+        ${(fe.pairs || [])
+          .map(
+            (p) => `
+          <div class="card" style="border-top:3px solid ${esc(p.color)}">
+            <div class="card-title-row" style="margin-bottom:8px">
+              ${itemSlot(p.icon, p.soul, "md", true)}
+              <div>
+                <h3 style="color:${esc(p.color)};margin:0">${esc(p.element)} — ${esc(p.zone)}</h3>
+                <div class="sub-id">Linh Thể: <strong>${esc(p.spirit)}</strong> • Hộ Vệ: <strong>${esc(p.sentinel)}</strong></div>
+              </div>
+            </div>
+            <div class="sub-id" style="margin-bottom:8px">Phần thưởng Linh Thể: <span class="badge gold">${esc(p.soul)}</span></div>
+            <ul class="clean" style="font-size:0.82rem;color:var(--text-muted);line-height:1.6">
+              ${(p.stages || []).map((st) => `<li>${esc(st)}</li>`).join("")}
+            </ul>
+          </div>`
+          )
+          .join("")}
+      </div>
+
+      <h2 class="wiki-h2">⚔️ 5 Chức Nghiệp Độc Lập (Cây Kỹ Năng 45 Node — <code>class_codex</code>)</h2>
+      <div class="grid-3">
+        ${classes
+          .map(
+            (c) => `
+          <div class="card" style="border-left:3px solid ${esc(c.color)}">
+            <h3 style="color:${esc(c.color)};margin:0 0 6px">${esc(c.name)}</h3>
+            <p style="margin:0;font-size:0.83rem;color:var(--text-muted)">${esc(c.role)}</p>
+          </div>`
+          )
+          .join("")}
+      </div>
+
+      ${renderNavboxAndFooter()}`;
+  }
+
+  // ==================== PAGE 9: WORLDGEN & DATAPACKS ====================
+  function renderWorldgen() {
+    const dpTotal = DATA.meta.counts.datapacks || (DATA.datapacks.length + 2);
+    return `
+      ${breadcrumbs(`Thế Giới & ${dpTotal} Datapack 26.3`)}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>🌍 Thế Giới 3 Chiều Không Gian &amp; ${dpTotal} Datapack MC 26.3</h1>
+          <p class="wiki-subtitle">Tất cả ${DATA.datapacks.length} Datapack chính chủ Modrinth 26.3 + 2 Datapack cốt lõi &amp; cầu tương thích (<code>Stellarity × Nullscape</code> = 28 biome The End + <code>Spirit Realm</code> 5 biome, 0 xung đột).</p>
         </div>
       </div>
 
@@ -1379,7 +1521,7 @@
         )
         .join("")}
 
-      <h2 class="wiki-h2">📦 Danh Sách Đầy Đủ 26 Datapack Cài Đặt Trên Paper 26.3</h2>
+      <h2 class="wiki-h2">📦 Danh Sách Đầy Đủ ${dpTotal} Datapack Cài Đặt Trên Paper 26.3</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>#</th><th>Datapack</th><th>Nhóm</th><th>Phiên bản</th><th>Vai trò / Thay thế</th></tr></thead>
@@ -1397,18 +1539,18 @@
               )
               .join("")}
             <tr>
-              <td>25</td>
+              <td>${DATA.datapacks.length + 1}</td>
               <td><strong>zzz_trip_stellarity_nullscape_compat_26_3</strong></td>
               <td><span class="badge gold">compat</span></td>
               <td><code>1.0.0</code></td>
               <td style="color:var(--text-muted)">Gộp sạch 28 quần xã The End giữa Stellarity 6.0.1 &amp; Nullscape (0 lỗi)</td>
             </tr>
             <tr>
-              <td>26</td>
+              <td>${DATA.datapacks.length + 2}</td>
               <td><strong>zzzz_trip_monogatari_26_3</strong></td>
               <td><span class="badge emerald">core_rpg</span></td>
-              <td><code>1.1.0</code></td>
-              <td style="color:var(--text-muted)">16 Mắt Ender 3D, 24 Thần Binh 3D (24 kỹ năng riêng), 16 Cổ Vật, 40 SOL, 16 Cá, 4 Tab Thành Tựu (89 mốc)</td>
+              <td><code>2.0.0</code></td>
+              <td style="color:var(--text-muted)">100% Datapack Boss Engine (22 rig 3D + 32 hitbox), WHQ V2 (23 món), Four Elements V3.0 (Spirit Realm · 8 Heroic Rigs · 20 Trial Stages · Skill HUD), 5 Chức Nghiệp, Câu Cá V2 (40 loài), 16 Mắt Ender 3D, 40 SOL &amp; 4 Tab Thành Tựu (92 mốc)</td>
             </tr>
           </tbody>
         </table>
@@ -1419,12 +1561,14 @@
 
   // ==================== PAGE 10: INSTALL & CREDITS ====================
   function renderInstall() {
+    const rp = DATA.meta.rpStats || { files: 0, sizeMb: "0.00", sha1: "N/A" };
+    const dpTotal = DATA.meta.counts.datapacks || 31;
     return `
       ${breadcrumbs("Cài Đặt Server & Credits")}
       <div class="wiki-title-bar">
         <div>
           <h1>🚀 Cài Đặt Server Paper 26.3 (4 Bước) &amp; Credits</h1>
-          <p class="wiki-subtitle">Yêu cầu <strong>PaperMC 26.3</strong> + <strong>Java 25 LTS</strong>. Người chơi chỉ cần Minecraft Vanilla 26.3 sạch (tải Unified RP <code>19.25 MB</code>).</p>
+          <p class="wiki-subtitle">Yêu cầu <strong>PaperMC 26.3</strong> + <strong>Java 25 LTS</strong>. Người chơi chỉ cần Minecraft Vanilla 26.3 sạch (tải 1 Unified RP Zero-Shader <code>${esc(rp.sizeMb)} MB</code> — <strong>không cần BetterModel/MythicMobs/Oraxen</strong>).</p>
         </div>
       </div>
 
@@ -1434,9 +1578,9 @@
             <h3>4 Bước Triển Khai Máy Chủ</h3>
             <ol style="line-height:1.85;color:var(--text-muted)">
               <li><strong>Đóng gói <code>dist/</code>:</strong> Chạy <code>python tools/download_modrinth_26_3.py</code>, <code>python tools/download_blades_of_majestica.py</code>, <code>python tools/build_step1_compat.py</code>, và <code>python tools/build_step8_quests_and_release.py</code>.</li>
-              <li><strong>Cài Plugins:</strong> Chép <code>MythicMobs 5.14</code>, <code>BetterModel 3.8</code>, <code>GravesX 2026.4.9.3</code>, <code>Oraxen</code>, <code>EssentialsX</code>, <code>PlaceholderAPI</code>, <code>VaultUnlocked</code>, <code>Multiverse-Core</code>, <code>Chunky</code>, <code>SkinsRestorer</code> và build <code>TripMonogatariCore</code> (JDK 25 <code>gradle build</code>) vào <code>plugins/</code>. Chép <code>dist/plugin-config/BetterModel</code>, <code>MythicMobs</code> &amp; <code>GravesX</code> vào <code>plugins/</code>.</li>
-              <li><strong>Cài 26 Datapacks:</strong> Chép toàn bộ <code>dist/datapacks/*.zip</code> vào <code>&lt;world&gt;/datapacks/</code> trên world mới.</li>
-              <li><strong>Gắn Unified Resource Pack:</strong> Chọn <code>trip_monogatari_unified_rp_26_3.zip</code> hoặc bản <code>_noshaders.zip</code> (an toàn tuyệt đối cho Vulkan/Oraxen), khởi động server &amp; chạy <code>/bm reload</code> → <code>/mm reload</code>.</li>
+              <li><strong>Cài Plugins:</strong> Chép <code>GravesX 2026.4.9.3</code>, <code>PacketEvents 2.15.1</code>, <code>InteractiveChat 2026.1.3</code>, <code>EssentialsX</code>, <code>PlaceholderAPI</code>, <code>VaultUnlocked</code>, <code>Multiverse-Core</code>, <code>Chunky</code>, <code>SkinsRestorer</code> và build <code>TripMonogatariCore</code> (JDK 25 <code>gradle test build</code>) vào <code>plugins/</code>. Chép <code>dist/plugin-config/GravesX</code> vào <code>plugins/</code>.</li>
+              <li><strong>Cài ${dpTotal} Datapacks:</strong> Chép toàn bộ <code>dist/datapacks/*.zip</code> vào <code>&lt;world&gt;/datapacks/</code> trên world mới.</li>
+              <li><strong>Gắn 1 Unified Resource Pack (Zero-Shader):</strong> Dùng duy nhất <code>trip_monogatari_unified_rp_26_3.zip</code> (SHA-1: <code>${esc(rp.sha1)}</code>) gắn vào <code>server.properties</code> rồi khởi động server — không cần chạy lệnh reload Boss!</li>
             </ol>
           </div>
 
@@ -1444,7 +1588,7 @@
             <h3>🙏 Nguồn Cộng Đồng &amp; Credits</h3>
             <ul class="clean" style="line-height:1.75">
               <li><strong>Worldgen &amp; Structures (Modrinth 26.3):</strong> Stardust Labs (<code>Terralith</code>, <code>Incendium</code>, <code>Nullscape</code>), Kohara (<code>Stellarity 6.0.1</code>), NovaWostra (<code>Dungeons &amp; Taverns</code> + Overhauls), Biban_Auriu (<code>Towns &amp; Towers</code>), Hoponopono (<code>Hopo</code>), <code>Structory</code>, <code>Explorify</code>, <code>Katter's Structures</code>, <code>Tidal Towns</code>.</li>
-              <li><strong>Farming, 3D Weapons &amp; Model Engine:</strong> Creature Comforts (<code>Crop &amp; Kettle</code>), Eftann (<code>Blades of Majestica</code>), toxicity188 (<code>BetterModel 3.8</code> MIT), Ranull / Legoman99573 (<code>GravesX</code>), <code>Timber Datapack</code>.</li>
+              <li><strong>Farming, 3D Weapons &amp; Graves:</strong> Creature Comforts (<code>Crop &amp; Kettle</code>), Eftann (<code>Blades of Majestica</code>), Ranull / Legoman99573 (<code>GravesX</code>), <code>Timber Datapack</code>, <code>warden-pack</code> / <code>hell-pack</code> / <code>quartz-pack</code>.</li>
               <li><strong>Schematic Đấu Trường La Mã Tremorzilla:</strong> <a href="https://www.planetminecraft.com/project/arena-roman-style-survival-friendly/" target="_blank" rel="noopener">Arena - Roman style (Survival Friendly)</a> (PlanetMinecraft).</li>
               <li><strong>Cảm hứng &amp; Tài nguyên Modpack gốc (server cá nhân phi thương mại):</strong> Trip Monogatari Modpack (<code>End Remastered</code>, <code>Aquaculture 2</code>, <code>Nether Depths Upgrade</code>, <code>Alex's Mobs/Caves</code>, <code>Gravestone Dungeons</code>, <code>Illager Additions</code>, <code>The Undead Revamped</code>, <code>Artifacts</code>).</li>
             </ul>
@@ -1460,10 +1604,10 @@
             <tr><th>Nền tảng</th><td>PaperMC 26.3</td></tr>
             <tr><th>Java</th><td>JDK 25 LTS</td></tr>
             <tr><th>Client</th><td>100% Vanilla 26.3</td></tr>
-            <tr><th>Unified RP</th><td><code>19.66 MB</code> (Zero-Shader · 520 PNG chuẩn)</td></tr>
-            <tr><th>Datapacks</th><td>27 gói (0 lỗi 26.3)</td></tr>
-            <tr><th>Boss 3D</th><td>22 Model • 32 Mobs • 147 Skills V3</td></tr>
-            <tr><th>Trang Bị 3D</th><td>24 Thần Binh • 25 Giáp • 16 Ba Lô • 27 Vũ Khí mở rộng</td></tr>
+            <tr><th>Unified RP</th><td><code>${esc(rp.sizeMb)} MB</code> (${rp.files} files · Zero-Shader)</td></tr>
+            <tr><th>Datapacks</th><td>${dpTotal} gói (0 lỗi 26.3)</td></tr>
+            <tr><th>Boss 3D</th><td>100% Datapack (22 Rig · 345 Parts · 32 Hitbox)</td></tr>
+            <tr><th>WHQ V2 &amp; Elements</th><td>3 Bộ Giáp (23 món) • 8 Heroic Rigs • 20 Trials • 5 Nghề</td></tr>
           </table>
         </aside>
       </div>
@@ -1659,6 +1803,16 @@
         items: wepHits.map((w) => ({ icon: w.icon, title: w.name, sub: `Tier ${w.tier} · ${w.passiveName}`, action: `data-weapon-modal="${esc(w.id)}"` })),
       });
     }
+    const whqItems = (DATA.whqBranches || []).flatMap((br) => [
+      { icon: br.icon, title: br.name, sub: `${br.set2} · ${br.set4}`, kw: `${br.id} ${br.name} ${br.set2} ${br.set4}`.toLowerCase() },
+      ...br.weapons.map((w) => ({ icon: w.icon, title: w.name, sub: `${br.id.toUpperCase()} · ${w.desc}`, kw: `${w.id} ${w.name} ${w.role} ${w.desc}`.toLowerCase() })),
+    ]).filter((it) => it.kw.includes(q)).slice(0, 6);
+    if (whqItems.length) {
+      groups.push({
+        label: "🛡️ WHQ Equipment Balance V2",
+        items: whqItems.map((it) => ({ icon: it.icon, px: true, title: it.title, sub: it.sub, action: `data-nav="whq"` })),
+      });
+    }
     const eyeHits = DATA.eyes.filter((e) => e.name.toLowerCase().includes(q) || e.en.toLowerCase().includes(q) || e.source.toLowerCase().includes(q)).slice(0, 4);
     if (eyeHits.length) {
       groups.push({
@@ -1711,8 +1865,10 @@
     switch (state.section) {
       case "guide": appEl.innerHTML = renderGuide(); break;
       case "races": appEl.innerHTML = renderRaces(); break;
+      case "elements": appEl.innerHTML = renderFourElements(); break;
       case "bosses": appEl.innerHTML = renderBosses(); break;
       case "weapons": appEl.innerHTML = renderWeapons(); break;
+      case "whq": appEl.innerHTML = renderWhq(); break;
       case "tierlist": appEl.innerHTML = renderTierList(); break;
       case "artifacts": appEl.innerHTML = renderArtifacts(); break;
       case "eyes": appEl.innerHTML = renderEyes(); break;

@@ -11,6 +11,7 @@ Exports `wiki/data.js` directly from canonical Steps 1–8 sources with ZERO com
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import zipfile
@@ -1134,11 +1135,116 @@ def main() -> int:
         },
     ]
 
+    # Export WHQ V2 & Spirit Soul icons
+    whq_tex_dir = RP / "whq"
+    whq_out_dir = ASSETS / "icons" / "whq"
+    if whq_tex_dir.exists():
+        for png in sorted(whq_tex_dir.glob("*.png")):
+            copy_square_icon(png, whq_out_dir / png.name)
+    spirit_tex_dir = RP / "spirit"
+    spirit_out_dir = ASSETS / "icons" / "spirit"
+    if spirit_tex_dir.exists():
+        for png in sorted(spirit_tex_dir.glob("*.png")):
+            copy_square_icon(png, spirit_out_dir / png.name)
+
+    whq_branches = [
+        {
+            "id": "warden",
+            "name": "Warden — Echo / Control",
+            "color": "#22D3EE",
+            "identity": "Cảm nhận sinh vật, kiểm soát nhịp giao tranh và cộng hưởng âm vang (không vượt DPS endgame).",
+            "stats": "20 Armor • 12 Toughness • 40% KB Res (đồng nhất Netherite)",
+            "template": "Echo Smithing Template (Ancient City / Warden; nhân bản: 1 Sculk Catalyst + 7 Kim Cương → 2 Template)",
+            "core": "Echo Core (Ancient City / Warden)",
+            "set2": "Echo Awareness: phát hiện quái thù địch trong 9 block (CD 12s, không xuyên tường, không tiết lộ PvP).",
+            "set4": "Resonant Sense (13.5 block, CD 8s) + Echo Disruption (15% gây Slowness + sculk pop, CD 8s, giảm trên Boss).",
+            "boots": "Giữ đồng nhất chỉ số cơ bản; kích hoạt cùng bộ 2/4 & 4/4.",
+            "icon": "assets/icons/whq/warden_chestplate.png",
+            "weapons": [
+                {"id": "echo_greatsword", "name": "Echo Greatsword", "role": "Combo / Sonic Boom", "icon": "assets/icons/whq/echo_greatsword.png", "desc": "Đòn thứ 4 nổ Sonic Boom +2.5 sát thương kỹ năng (Warden 4/4 rút còn 3 đòn, CD 7s; hệ số Boss)."},
+                {"id": "sonic_hammer", "name": "Sonic Hammer", "role": "Khống chế", "icon": "assets/icons/whq/sonic_hammer.png", "desc": "20% gây Slowness II + Weakness (Boss giảm còn I / 1s), CD 6s."},
+                {"id": "sculk_pickaxe", "name": "Sculk Pickaxe", "role": "Khai thác Sculk", "icon": "assets/icons/whq/sculk_pickaxe.png", "desc": "Echo Resonance: phá 10 khối trong 6 loại Sculk hợp lệ → +1 Echo Shard (CD 30s, hỗ trợ Silk Touch, không nhân Fortune)."},
+            ],
+        },
+        {
+            "id": "hell",
+            "name": "Hell — Soul / Nether Survival",
+            "color": "#F97316",
+            "identity": "Sinh tồn tại Nether, giảm hiệu ứng bất lợi và khai khoáng luyện kim (không miễn nhiễm tuyệt đối).",
+            "stats": "20 Armor • 12 Toughness • 40% KB Res (đồng nhất Netherite)",
+            "template": "Wither Smithing Template (Nether Fortress / Bastion / Wither; nhân bản: 1 Đầu Wither Skeleton + 7 Kim Cương → 2 Template)",
+            "core": "Wither Core (Hạ Wither / Pháo Đài Nether)",
+            "set2": "Infernal Resistance: giảm 15% thời lượng Burning & 10% thời lượng Wither (không miễn nhiễm).",
+            "set4": "Soul Decay (20% DoT 4s, tick global 1 lần/s, giảm 10% hồi máu qua hook Java, CD 8s) + Nether Mobility.",
+            "boots": "Hell Boots: Speed I khi ở The Nether.",
+            "icon": "assets/icons/whq/hell_chestplate.png",
+            "weapons": [
+                {"id": "witherblade", "name": "Witherblade", "role": "Suy yếu", "icon": "assets/icons/whq/witherblade.png", "desc": "15% gây +1.0 sát thương kỹ năng & Weakness 3s (Boss +0.5 / 1s, không ghi đè Weakness sẵn), CD 8s."},
+                {"id": "soul_reaper", "name": "Soul Reaper", "role": "Tích stack linh hồn", "icon": "assets/icons/whq/soul_reaper.png", "desc": "Hạ quái thường (không tính Boss) tích 1 Soul Fragment (max 3, CD 5s, hết hạn 20s) → đòn kế xả toàn bộ (+1.5/tầng, ×0.5 Boss)."},
+                {"id": "infernal_axe", "name": "Infernal Axe", "role": "Thiêu đốt", "icon": "assets/icons/whq/infernal_axe.png", "desc": "15% gây Thiêu Đốt 3s (Boss 1.5s, không cộng dồn vô hạn), CD 7s."},
+                {"id": "hell_pickaxe", "name": "Hell Pickaxe", "role": "Khai khoáng luyện kim", "icon": "assets/icons/whq/hell_pickaxe.png", "desc": "Infernal Auto-Smelt: tự nung drop công thức Lò Nung vanilla (tính Fortune trước, ưu tiên Silk Touch, giữ nguyên XP)."},
+            ],
+        },
+        {
+            "id": "quartz",
+            "name": "Quartz — Crystal / Counterattack",
+            "color": "#E879F9",
+            "identity": "Tích lũy năng lượng tinh thể khi bị đánh, phản công đúng nhịp và cơ động ngoài giao tranh.",
+            "stats": "20 Armor • 12 Toughness • 40% KB Res (đồng nhất Netherite)",
+            "template": "Prismatic Smithing Template (Dungeon / Mineshaft / Stronghold / Geode 1.5%; nhân bản: 1 Khối Amethyst + 7 Kim Cương → 2 Template)",
+            "core": "Prismatic Core (4 Khối Amethyst + 4 Khối Quartz + 1 Kim Cương)",
+            "set2": "Crystal Charge: tích tối đa 2 tầng khi nhận đòn hợp lệ (ICD 1s, hết hạn 6s).",
+            "set4": "Crystal Charge (max 3 tầng) + Prismatic Pulse (đủ 3 tầng bùng xung 3.5b +2.0 DMG kỹ năng & Slowness ngắn, CD 12s).",
+            "boots": "Quartz Boots: Speed I khi không giao tranh đủ 4s.",
+            "icon": "assets/icons/whq/quartz_chestplate.png",
+            "weapons": [
+                {"id": "prismatic_sword", "name": "Prismatic Sword", "role": "Combo tinh thể", "icon": "assets/icons/whq/prismatic_sword.png", "desc": "Mỗi 3 đòn +2.0 sát thương kỹ năng (CD 6s; Quartz 4/4 giảm còn 5.4s; ×0.5 Boss)."},
+                {"id": "crystal_rapier", "name": "Crystal Rapier", "role": "Đánh dấu độc lập", "icon": "assets/icons/whq/crystal_rapier.png", "desc": "Hoạt động độc lập (không cần Quartz 4/4): mỗi 4 đòn +0.75 sát thương kỹ năng & Glowing 3s, CD 8s."},
+                {"id": "quartz_bow", "name": "Quartz Bow", "role": "Đánh dấu tầm xa", "icon": "assets/icons/whq/quartz_bow.png", "desc": "Mũi tên gắn Crystal Mark (max 3, hết hạn 6s) → đủ 3 nổ Crystal Burst +2.5 sát thương kỹ năng (CD 8s/mục tiêu, ×0.5 Boss)."},
+                {"id": "prism_pickaxe", "name": "Prism Pickaxe", "role": "Khai thác Amethyst", "icon": "assets/icons/whq/prism_pickaxe.png", "desc": "15% nhận thêm 1 Amethyst Shard trên 5 loại khối Amethyst (CD 10s, không Silk Touch, không nhân Fortune)."},
+            ],
+        },
+    ]
+
+    four_elements = {
+        "dimension": "trip_monogatari:spirit_realm (5 biome + 6 cấu trúc Jigsaw .nbt)",
+        "canon": "Cổ Quy (Ancient Turtles) & Cuộc Rời Đi Lớn — Linh Thể (0 combat, chỉ ban Spirit Soul) tách bạch tuyệt đối với Hộ Vệ (không chết, xác nhận Trial).",
+        "hud": "Zero-Shader Bitmap Font Skill HUD (45 glyph pixel-art khung viền vàng + 12 icon × 3 trạng thái) · Bảng Chỉnh Kỹ Năng `/trigger tm_skill_cfg` (3 chế độ Cast + 3 kiểu HUD).",
+        "pairs": [
+            {"element": "Hỏa (Fire)", "color": "#FF9638", "spirit": "Eternal Flame", "sentinel": "Ignis Warden", "zone": "Verdant Ember Sanctum", "soul": "Spirit Soul: Flame", "icon": "assets/icons/spirit/spirit_soul_flame.png", "stages": ["A: Walk Through Ash", "B: The Fading Flame", "C: The Three Hearths", "D: Controlled Inferno", "E: The Final Ember"]},
+            {"element": "Thủy (Water)", "color": "#6EE7F8", "spirit": "Nymara", "sentinel": "Tideborn Warden", "zone": "Moonwell Sanctuary", "soul": "Spirit Soul: Tide", "icon": "assets/icons/spirit/spirit_soul_tide.png", "stages": ["A: Changing Currents", "B: The Four Reflections", "C: The Sinking Archive", "D: The Balanced Flow", "E: Still Water"]},
+            {"element": "Phong (Air)", "color": "#C8FFF2", "spirit": "Zephyra", "sentinel": "Gale Sentinel", "zone": "Skyborne Monastery", "soul": "Spirit Soul: Gale", "icon": "assets/icons/spirit/spirit_soul_gale.png", "stages": ["A: Listen to the Wind", "B: The Unseen Path", "C: The Three Horizons", "D: Choose Your Route", "E: The Open Sky"]},
+            {"element": "Thổ (Earth)", "color": "#86EFAC", "spirit": "Terrava", "sentinel": "Rootwarden", "zone": "Rootbound Citadel", "soul": "Spirit Soul: Stone", "icon": "assets/icons/spirit/spirit_soul_stone.png", "stages": ["A: The Living Path", "B: Roots of Memory", "C: Three Pillars", "D: Burden & Balance", "E: Hold the Ground"]},
+        ],
+        "celestialEvents": ["Solar Eclipse", "Full Moon", "Lunar Eclipse", "Sozin's Comet"],
+    }
+
+    classes_data = [
+        {"id": "warrior", "name": "Chiến Binh (Warrior)", "color": "#EF4444", "role": "Cận chiến, giáp trụ & sát thương ổn định"},
+        {"id": "mage", "name": "Pháp Sư (Mage)", "color": "#A855F7", "role": "Sát thương phép, hồi chiêu & nguyên tố"},
+        {"id": "ranger", "name": "Xạ Thủ (Ranger)", "color": "#22C55E", "role": "Tầm xa, tốc độ di chuyển & chí mạng"},
+        {"id": "paladin", "name": "Hiệp Sĩ (Paladin)", "color": "#FACC15", "role": "Chống chịu, hồi phục & bảo vệ đồng đội"},
+        {"id": "assassin", "name": "Sát Thủ (Assassin)", "color": "#38BDF8", "role": "Cơ động, tốc đánh & kết liễu mục tiêu"},
+    ]
+
+    # Dynamic Unified RP stats from dist/
+    rp_zip = ROOT / "dist" / "resourcepacks" / "trip_monogatari_unified_rp_26_3.zip"
+    rp_stats = {"files": 0, "sizeMb": "0.00", "sha1": "N/A"}
+    if rp_zip.exists():
+        h = hashlib.sha1()
+        with rp_zip.open("rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        with zipfile.ZipFile(rp_zip) as z:
+            n_files = len(z.namelist())
+        rp_stats = {"files": n_files, "sizeMb": f"{rp_zip.stat().st_size / 1024 / 1024:.2f}", "sha1": h.hexdigest()}
+
     wiki_data = {
         "meta": {
             "name": "Trip Monogatari",
-            "version": "1.4.0 • Paper 26.3 (Datapack-First · Phase 5 Boss VFX & 31 Packs)",
+            "version": "2.0.0 • Paper 26.3 (100% Datapack Bosses · WHQ V2 · Four Elements V3.0)",
             "repoUrl": "https://github.com/Locgg1712/Trip-Monogatari",
+            "rpStats": rp_stats,
             "counts": {
                 "bosses": len(bosses_data),
                 "eyes": len(eyes_data),
@@ -1154,10 +1260,17 @@ def main() -> int:
                 "races": len(races_data),
                 "elements": len(elements_data),
                 "raceCombos": len(races_data) * len(elements_data),
+                "whqItems": 23,
+                "spiritRigs": 8,
+                "trialStages": 20,
+                "classes": len(classes_data),
             },
         },
         "races": races_data,
         "elements": elements_data,
+        "whqBranches": whq_branches,
+        "fourElements": four_elements,
+        "classes": classes_data,
         "gameplayBranches": gameplay_branches,
         "tierList": tier_list,
         "bosses": bosses_data,
@@ -1174,15 +1287,15 @@ def main() -> int:
         "datapacks": ext_packs,
         "commands": [
             {"cmd": "/menu (hoặc /trip, /tm)", "role": "Người chơi", "desc": "Mở ngay Sổ Tay Hub 26.3 & Bảng Điều Khiển RPG (4 Nhánh V2.1, Tộc Hệ, 16 Mắt Ender, 20 Boss, Bàn Tế Rèn 3D)"},
-            {"cmd": "Khối Waystone (Lodestone vật lý)", "role": "Tương tác thế giới", "desc": "Đi tới Lodestone & Chuột Phải trực tiếp để đăng ký (tối đa 16 điểm) và mở GUI Dialog dịch chuyển (CD 45s, kiểm tra phá hủy & đáp an toàn — không dùng lệnh /ws)"},
-            {"cmd": "Ba Lô Cầm Tay (Chuột Phải / Shift+Chuột Phải)", "role": "Vật phẩm vật lý", "desc": "Cầm Ba Lô bấm Chuột Phải mở kho (9 → 180 ô · 4 Trang, chứa Shulker), Shift+Chuột Phải nâng cấp & đổi 11 skin 3D (không dùng lệnh /bp)"},
-            {"cmd": "Hộp Cổ Vật (Chuột Phải)", "role": "Vật phẩm vật lý", "desc": "Mở thẳng GUI 6 Ô Kéo-Thả Cổ Vật & Di Vật (Head, Necklace, Ring, Belt, Hands, Boots — không cần cầm tay chính, không cần lệnh chat)"},
+            {"cmd": "/trigger tm_spirit · /trigger tm_skill_cfg", "role": "Tứ Nguyên Tố V3", "desc": "Mở Nhật Ký Linh Giới (Spirit Realm) & Bảng Chỉnh Kỹ Năng (3 chế độ Cast + 3 kiểu Skill HUD Zero-Shader)"},
+            {"cmd": "Khối Waystone (Lodestone vật lý)", "role": "Tương tác thế giới", "desc": "Đi tới Lodestone & Chuột Phải trực tiếp để đăng ký (tối đa 16 điểm) và mở GUI Dialog dịch chuyển (CD 45s, kiểm tra phá hủy & đáp an toàn)"},
+            {"cmd": "Ba Lô Cầm Tay (Chuột Phải / Shift+Chuột Phải)", "role": "Vật phẩm vật lý", "desc": "Cầm Ba Lô bấm Chuột Phải mở kho (9 → 180 ô · 4 Trang, chứa Shulker), Shift+Chuột Phải nâng cấp & đổi 11 skin 3D"},
+            {"cmd": "Hộp Cổ Vật (Chuột Phải)", "role": "Vật phẩm vật lý", "desc": "Mở thẳng GUI 6 Ô Kéo-Thả Cổ Vật & Di Vật (Head, Necklace, Ring, Belt, Hands, Boots)"},
             {"cmd": "/char (hoặc /nhanvat)", "role": "Người chơi", "desc": "Mở Hồ Sơ Nhân Vật — chọn 1/8 Tộc & quản lý Nguyên Tố"},
             {"cmd": "/quest (hoặc /nhiemvu)", "role": "Người chơi", "desc": "Mở Sổ Nhiệm Vụ 4 Nhánh V2.1 & xem tiến trình 10 Chương Thành Tựu (hoặc nhấn phím L)"},
             {"cmd": "[item] / [inv] trong chat", "role": "InteractiveChat", "desc": "Khoe trực tiếp vật phẩm đang cầm hoặc túi đồ ngay trong khung chat Vanilla"},
-            {"cmd": "/graves (hoặc /trip grave)", "role": "Người chơi", "desc": "Mở GUI Bia Mộ 3D GravesX (Hologram, bảo vệ chủ mộ & La bàn chỉ đường; chuột phải lấy 100% đồ & 75% EXP trong 120 phút)"},
-            {"cmd": "/tmtest (hoặc /tmtest tp <boss>, /tmtest vfx <boss>)", "role": "QA / Admin", "desc": "Mở bảng kiểm thử 20 Boss: Chuột trái dịch tới Đền/Công trình thật + phát Vật Triệu Hồi, Chuột phải spawn nhanh, Shift+Click xem VFX"},
-            {"cmd": "/trip admin <race|element|recover|parry|interrupt>", "role": "Admin", "desc": "Lệnh quản trị & hook nội bộ V3 cho 20 Boss"},
+            {"cmd": "/graves (hoặc /trip grave)", "role": "Người chơi", "desc": "Mở GUI Bia Mộ 3D GravesX (100% đồ & 75% EXP trong 120 phút)"},
+            {"cmd": "/tmtest (tp / spawn / vfx / clean)", "role": "QA / Admin", "desc": "Kiểm thử 20 Boss 100% Datapack Boss Engine: dịch tới Đền thật, spawn nhanh, xem VFX & dọn dẹp"},
         ],
     }
 

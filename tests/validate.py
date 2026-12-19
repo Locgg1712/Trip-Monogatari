@@ -151,100 +151,53 @@ def check_resourcepack() -> None:
 
 
 def check_plugin_configs() -> None:
-    if not CFG.exists():
-        return
-    try:
-        import yaml  # type: ignore
-    except ImportError:
-        warnings.append("[YAML] PyYAML not installed; skipping YAML parse check")
-        return
+    # 1. Guard: BetterModel, MythicMobs & Oraxen are permanently removed
+    forbidden_paths = [
+        CFG / "BetterModel",
+        CFG / "MythicMobs",
+        ROOT / "dist" / "plugin-config" / "BetterModel",
+        ROOT / "dist" / "plugin-config" / "MythicMobs",
+        ROOT / "external-packs" / "resourcepacks-26.3" / "BetterModel-build.zip",
+    ]
+    for fp in forbidden_paths:
+        if fp.exists():
+            errors.append(f"[NO-LEGACY-PLUGINS] Forbidden legacy path still exists: {fp.relative_to(ROOT)}")
 
-    mm_mobs, mm_skills, mm_drops = set(), set(), set()
-    bm_models: dict[str, set[str]] = {}
-    bm_dir = CFG / "BetterModel" / "models"
-    if bm_dir.exists():
-        for bf in bm_dir.glob("*.bbmodel"):
-            try:
-                bd = json.loads(bf.read_text(encoding="utf-8"))
-                bm_models[bf.stem] = {a.get("name", "") for a in (bd.get("animations") or [])}
-            except Exception as e:
-                errors.append(f"[BM] Invalid bbmodel JSON {bf.name}: {e}")
+    sp_dir = ROOT / "server-plugins"
+    if sp_dir.exists():
+        for jar in sp_dir.glob("*.jar"):
+            lname = jar.name.lower()
+            if lname.startswith(("bettermodel", "mythicmobs", "oraxen")):
+                errors.append(f"[NO-LEGACY-PLUGINS] Forbidden legacy jar still exists: {jar.relative_to(ROOT)}")
 
-    mm_dir = CFG / "MythicMobs"
-    if mm_dir.exists():
-        for f in (mm_dir / "Mobs").rglob("*.yml"):
-            doc = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
-            if isinstance(doc, dict):
-                mm_mobs |= set(doc.keys())
-        for f in (mm_dir / "Skills").rglob("*.yml"):
-            doc = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
-            if isinstance(doc, dict):
-                mm_skills |= set(doc.keys())
-        for f in (mm_dir / "DropTables").rglob("*.yml"):
-            doc = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
-            if isinstance(doc, dict):
-                mm_drops |= set(doc.keys())
+    # 2. Validate 22 canonical Boss source .bbmodel files in models/bosses/
+    boss_models_dir = ROOT / "models" / "bosses"
+    bb_files = sorted(boss_models_dir.glob("*.bbmodel")) if boss_models_dir.exists() else []
+    if len(bb_files) != 22:
+        errors.append(f"[BOSS-BBMODEL] Expected 22 models/bosses/*.bbmodel, found {len(bb_files)}")
+    for bf in bb_files:
+        try:
+            json.loads(bf.read_text(encoding="utf-8"))
+        except Exception as e:
+            errors.append(f"[BOSS-BBMODEL] Invalid bbmodel JSON {bf.name}: {e}")
 
-        for f in list((mm_dir / "Mobs").rglob("*.yml")) + list((mm_dir / "Skills").rglob("*.yml")):
-            txt = f.read_text(encoding="utf-8")
-            for i, line in enumerate(txt.splitlines(), 1):
-                if re.search(r"(Type|Disguise)\s*:\s*PLAYER\b", line, re.I):
-                    errors.append(f"[MM-FORBIDDEN] {f.relative_to(ROOT)}:{i}: {line.strip()}")
-            for s in set(re.findall(r"skill\{s=([A-Za-z0-9_]+)", txt)):
-                if s not in mm_skills:
-                    errors.append(f"[MM-SKILL] {f.relative_to(ROOT)}: unknown skill '{s}'")
-            for mid in set(re.findall(r"model\{mid=([A-Za-z0-9_]+)", txt)):
-                if mid not in bm_models:
-                    errors.append(f"[BM-MODEL] {f.relative_to(ROOT)}: missing BetterModel '{mid}.bbmodel'")
-            for mid, anim in set(re.findall(r"state\{mid=([A-Za-z0-9_]+);s=([A-Za-z0-9_.\-]+)", txt)):
-                if mid not in bm_models:
-                    errors.append(f"[BM-STATE] {f.relative_to(ROOT)}: missing BetterModel '{mid}.bbmodel'")
-                elif anim not in bm_models[mid]:
-                    errors.append(f"[BM-ANIM] {f.relative_to(ROOT)}: model '{mid}' missing anim '{anim}'")
-
-        for f in (mm_dir / "Mobs").rglob("*.yml"):
-            doc = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
-            for mob_id, mcfg in doc.items():
-                for drop_ref in (mcfg.get("Drops") or []):
-                    if isinstance(drop_ref, str) and drop_ref.startswith("TRIP_DROP_") and drop_ref not in mm_drops:
-                        errors.append(f"[MM-DROP-REF] {f.name} ({mob_id}): missing drop table '{drop_ref}'")
-
-        for f in (mm_dir / "DropTables").rglob("*.yml"):
-            txt = f.read_text(encoding="utf-8")
-            if re.search(r"cmd\{c=", txt):
-                errors.append(f"[MM-DROP] {f}: use 'cmd=' instead of 'c='")
-            for lt in set(re.findall(r"loot\s+trip_monogatari:([a-z0-9_/]+)", txt)):
-                lt_path = DP / "data/trip_monogatari/loot_table" / f"{lt}.json"
-                if not lt_path.exists():
-                    errors.append(f"[MM-LOOT] {f.name}: missing DP loot table 'trip_monogatari:{lt}'")
-
-    for f in (mm_dir / "Skills").rglob("*.yml"):
-        txt = f.read_text(encoding="utf-8")
-        if "PlayersInCone" in txt:
-            errors.append(f"[MM-FREE] {f.relative_to(ROOT)}: unsupported '@PlayersInCone' (use '@EIC{{...;target=players}}')")
-        if re.search(r"yRadius=\d+\.\d+", txt):
-            errors.append(f"[MM-FREE] {f.relative_to(ROOT)}: decimal yRadius triggers MythicMobs Premium placeholder warning (use integer)")
-
+    # 3. Guard: ZERO legacy MythicMobs bridge commands/markers in any .mcfunction
     for mcf in DP.rglob("*.mcfunction"):
         txt = mcf.read_text(encoding="utf-8")
         if re.search(r"^\s*mm mobs spawn\b", txt, re.M):
-            errors.append(f"[DP->MM] {mcf.relative_to(ROOT)}: raw 'mm mobs spawn' fails Paper 26.3 startup parse (use tm.spawn_boss marker)")
+            errors.append(f"[NO-LEGACY-DP] {mcf.relative_to(ROOT)}: legacy 'mm mobs spawn' forbidden")
+        if "tm.spawn_boss" in txt or re.search(r"\btm\.spawn\.[A-Z0-9_]+", txt):
+            errors.append(f"[NO-LEGACY-DP] {mcf.relative_to(ROOT)}: legacy tm.spawn_boss marker forbidden (use dp_boss/spawn/*)")
         if re.search(r"(?:^|\brun\s+)ignite\s+@", txt, re.M):
             errors.append(f"[DP-CMD] {mcf.relative_to(ROOT)}: non-vanilla 'ignite' command (use data modify Fire)")
         if re.search(r"particle\s+(?:minecraft:)?(?:block|block_marker|falling_dust|dust_pillar)\{[^}]*block_state:\{Name:", txt):
             errors.append(f"[DP-PARTICLE] {mcf.relative_to(ROOT)}: legacy MC 26.2 particle block_state:{{Name:...}} syntax")
-        for mob_id in re.findall(r"tm\.spawn\.([A-Z0-9_]+)", txt):
-            if mob_id not in mm_mobs:
-                errors.append(f"[DP->MM] {mcf.relative_to(ROOT)}: unknown MythicMob '{mob_id}'")
 
     for f in CFG.rglob("*.yml"):
         if "GENERIC_ATTACK_DAMAGE" in f.read_text(encoding="utf-8"):
             errors.append(f"[LEGACY-ATTR] {f.relative_to(ROOT)}: GENERIC_ATTACK_DAMAGE")
 
-    print(
-        f"[PLUGIN-CHECK] BetterModel: {len(bm_models)} .bbmodel | "
-        f"MythicMobs: {len(mm_mobs)} mobs, {len(mm_skills)} skills, {len(mm_drops)} drop tables checked."
-    )
+    print(f"[PURE-DP-CHECK] 0 legacy plugins (BetterModel/MythicMobs/Oraxen removed) | {len(bb_files)} source .bbmodel verified.")
 
 
 def check_dist_rp_zero_shaders() -> None:
@@ -306,48 +259,24 @@ def check_phase5_plugin_shrink() -> None:
             if cur is not expected:
                 errors.append(f"[PHASE5-CFG] {'.'.join(keys)} = {cur!r}, expected {expected!r} (duplicate/kernel mismatch)")
 
-    if not pp_path.exists():
-        errors.append(f"[PHASE5-DEP] Missing required descriptor: {pp_path.relative_to(ROOT)}")
-    elif yaml_mod is not None:
-        pp = yaml_mod.safe_load(pp_path.read_text(encoding="utf-8")) or {}
-        deps = ((pp.get("dependencies") or {}).get("server") or {})
-        for forbidden in ("Oraxen", "PlaceholderAPI"):
-            if forbidden in deps:
-                errors.append(f"[PHASE5-DEP] paper-plugin.yml still lists unused dependency '{forbidden}'")
+    for check_pp in (
+        pp_path,
+        ROOT / "plugin-source" / "TripMonogatariTestSuite" / "src" / "main" / "resources" / "paper-plugin.yml",
+    ):
+        if not check_pp.exists():
+            errors.append(f"[PHASE5-DEP] Missing required descriptor: {check_pp.relative_to(ROOT)}")
+        elif yaml_mod is not None:
+            pp = yaml_mod.safe_load(check_pp.read_text(encoding="utf-8")) or {}
+            deps = ((pp.get("dependencies") or {}).get("server") or {})
+            for forbidden in ("Oraxen", "PlaceholderAPI", "MythicMobs", "BetterModel"):
+                if forbidden in deps:
+                    errors.append(f"[PHASE5-DEP] {check_pp.relative_to(ROOT)} still lists removed dependency '{forbidden}'")
 
-    # Verify MythicMobs DropTables delegate to Datapack (strip # comment lines before scanning)
-    mm_drops = CFG / "MythicMobs" / "DropTables" / "trip_boss_drops.yml"
-    if mm_drops.exists():
-        active_lines = [l for l in mm_drops.read_text(encoding="utf-8").splitlines() if not l.lstrip().startswith("#")]
-        active_txt = "\n".join(active_lines)
-        if "<trigger.name>" in active_txt:
-            errors.append("[PHASE5-DROPS] trip_boss_drops.yml still contains legacy '<trigger.name>' drop lines")
-        if len(re.findall(r"function trip_monogatari:boss_system/drops/[a-z0-9_]+", active_txt)) < 20:
-            errors.append("[PHASE5-DROPS] Expected all 20 Boss DropTables to delegate to trip_monogatari:boss_system/drops/*")
-
-    # Verify all boss_vfx / boss_engine / vfx commands include entity dimension anchor and target existing DP functions, and <=80 particle ring budget
-    mm_skills = CFG / "MythicMobs" / "Skills"
+    # Verify 20 canonical Datapack Boss Drop functions exist
     dp_fn_root = DP / "data" / "trip_monogatari" / "function"
-    if mm_skills.exists():
-        for sf in sorted(mm_skills.glob("*.yml")):
-            for i, line in enumerate(sf.read_text(encoding="utf-8").splitlines(), 1):
-                if line.lstrip().startswith("#"):
-                    continue
-                if any(tok in line for tok in ("boss_vfx/", "boss_engine/", "trip_monogatari:vfx/")):
-                    if "execute at <caster.uuid>" not in line and "execute as <caster.uuid> at @s" not in line:
-                        errors.append(f"[PHASE5-VFX] {sf.name}:{i}: DP boss VFX/engine call missing caster dimension anchor")
-                for m_fn in re.finditer(r"function\s+trip_monogatari:([a-z0-9_/\-]+)", line):
-                    fn_path = dp_fn_root / f"{m_fn.group(1)}.mcfunction"
-                    if not fn_path.exists():
-                        errors.append(f"[PHASE5-REF] {sf.name}:{i}: missing DP function trip_monogatari:{m_fn.group(1)}")
-                for m_ph in re.finditer(r"boss_engine/phase_enter\s+\{boss:'([a-z0-9_]+)',phase:(\d+)\}", line):
-                    ph_fn = dp_fn_root / "vfx" / m_ph.group(1) / f"phase_{m_ph.group(2)}.mcfunction"
-                    if not ph_fn.exists():
-                        errors.append(f"[PHASE5-MACRO] {sf.name}:{i}: phase_enter target missing {ph_fn.name} for boss '{m_ph.group(1)}'")
-                for m_pe in re.finditer(r"effect:particle[a-z]*\{([^}]*)\}", line, re.I):
-                    for m_cnt in re.finditer(r"\b(?:points|a)=(\d+)", m_pe.group(1)):
-                        if int(m_cnt.group(1)) > 80:
-                            errors.append(f"[PHASE5-BUDGET] {sf.name}:{i}: particle count {m_cnt.group(0)} exceeds 80 budget cap")
+    drop_fns = list((dp_fn_root / "boss_system" / "drops").glob("*.mcfunction")) if (dp_fn_root / "boss_system" / "drops").exists() else []
+    if len(drop_fns) < 20:
+        errors.append(f"[PHASE5-DROPS] Expected >=20 DP boss drop functions, found {len(drop_fns)}")
 
     # Verify Boss Engine core cleanup + orphan watchdog
     tick_ctrl = dp_fn_root / "boss_vfx" / "tick_ctrl.mcfunction"

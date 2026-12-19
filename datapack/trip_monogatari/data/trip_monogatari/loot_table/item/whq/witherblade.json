@@ -34,17 +34,17 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Vũ Khí / Công Cụ Nhánh HELL • Nâng Từ Netherite (Smithing Table)",
+                  "text": "Vũ Khí / Công Cụ Nhánh HELL • Nâng Từ Netherite (Bàn Tế Rèn 3D)",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "✦ 15% áp dụng Ấn Ký Linh Hồn (Soul Mark 3s — +5% sát thương nhận, 8s CD).",
+                  "text": "✦ 15% gây +1.0 sát thương kỹ năng & Weakness 3s (8s CD; giảm trên Boss).",
                   "color": "#F97316",
                   "italic": false
                 },
                 {
-                  "text": "✦ Cộng hưởng Hell 4/4: kéo dài Soul Decay thêm 1s.",
+                  "text": "✦ Dùng độc lập • Không ghi đè Weakness mạnh hơn.",
                   "color": "gray",
                   "italic": false
                 }

@@ -34,17 +34,17 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Vũ Khí / Công Cụ Nhánh HELL • Nâng Từ Netherite (Smithing Table)",
+                  "text": "Vũ Khí / Công Cụ Nhánh HELL • Nâng Từ Netherite (Bàn Tế Rèn 3D)",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "✦ Hiệu suất ngang Netherite; đào Ancient Debris / Blackstone phát âm thanh rèn cổ (không nhân đôi quặng).",
+                  "text": "✦ Infernal Auto-Smelt: tự nung drop có công thức Lò Nung vanilla (tính Fortune trước, ưu tiên Silk Touch).",
                   "color": "#F97316",
                   "italic": false
                 },
                 {
-                  "text": "✦ Dùng độc lập không cần mặc giáp.",
+                  "text": "✦ Giữ nguyên XP vanilla • Không đào lan khối.",
                   "color": "gray",
                   "italic": false
                 }

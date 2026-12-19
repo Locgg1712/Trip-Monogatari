@@ -17,7 +17,7 @@
 
 ## 🖼️ Trưng Bày Hình Ảnh Thực Tế (Render 3D & Cảnh Quan Thế Giới)
 
-### 🐉 World Boss & Boss Đỉnh Cao 3D (`BetterModel 3.8` + `MythicMobs 5.14`)
+### 🐉 World Boss & Boss Đỉnh Cao 3D (100% Datapack `item_display` + `interaction` hitboxes)
 <p align="center">
   <img src="wiki/assets/bosses/luxtructosaurus.png" width="19%" alt="Luxtructosaurus Tier 5" />
   <img src="wiki/assets/bosses/void_worm.png" width="19%" alt="Void Worm Tier 4" />
@@ -52,7 +52,7 @@
 | Trụ cột nội dung | Chi tiết đã hoàn thiện (0 lỗi `dp_lint --target 26.3`) |
 |---|---|
 | **🌍 Thế giới & Công trình (`31` Datapacks)** | **`29` Datapack Modrinth 26.3** (`Terralith`, `Incendium`, `Stellarity 6.0.1 × Nullscape 2.0.1` gộp **28 biome The End**, `Dungeons & Taverns` + **`9` gói Overhaul**, `Towns & Towers`, `Tidal Towns`, `Hopo` ×3, `Structory` + `Towers`, `Explorify`, `Katter's Structures`, `Crop & Kettle v1.4`, `Timber` + 4 gói trang trí/gacha 26.3: `Banner Bedsheets`, `Banner Flags`, `Gardener's Dream`, `Mine Treasure`) + **`1` cầu nối Stellarity × Nullscape** + **`1` lõi `trip_monogatari`** *(tích hợp sẵn `Fast Leaf Decay` & **Đấu Trường La Mã Cổ Đại Tremorzilla `51×23×37`**)*! |
-| **🐉 20 Boss (22 Model 3D Datapack + Hitbox Đa Vùng)** | **20 Boss Encounter** (`22` Model `256×256`, `2,198` cubes) đã chuyển sang **100% Datapack (`345` khớp `item_display` + `32` hitbox `interaction` đa vùng + `BossHitboxBridgeListener`)** kèm nhánh rollback `MythicMobs 5.14` + `BetterModel 3.8` (`#boss_backend`), **14 Thủ Hộ Công Trình** + **6 Bàn Tế Triệu Hồi** + **5 chiêu Rồng `True Ending`** gắn an toàn lên Rồng `Stellarity 6.0.1` + **`26` Phù Phép chuẩn MC 26.3**. |
+| **🐉 20 Boss (22 Model 3D Datapack + Hitbox Đa Vùng)** | **20 Boss Encounter** (`22` Model `256×256`, `2,198` cubes) chạy **100% Datapack (`345` khớp `item_display` + `32` hitbox `interaction` đa vùng + `BossHitboxBridgeListener`)** — **đã gỡ vĩnh viễn `MythicMobs`, `BetterModel` và `Oraxen`**, kèm **14 Thủ Hộ Công Trình**, **6 Bàn Tế Triệu Hồi**, **5 chiêu Rồng `True Ending`** gắn an toàn lên Rồng `Stellarity 6.0.1` & **`26` Phù Phép chuẩn MC 26.3**. |
 | **⚒️ Bàn Tế Rèn 3D & Thần Binh Cổ Thư** | Chuẩn **Stellarity 6.0.1**: hạ bất kỳ Boss nào → **Bàn Tế Rèn 3D** phát sáng mọc ngay tại chỗ + rơi **Sách Ấn Ký Trống** (hoặc dựng cố định ở nhà bằng **Lõi Bàn Tế**). Ném Sách lên Bàn Tế → nhận **Thần Binh Cổ Thư** (đủ 24 công thức). Ném **Vũ Khí Nền + Chiến Lợi Phẩm Boss** lên bệ → rèn 3D & **giữ nguyên 100% Phù Phép (Enchantments)**! |
 | **⚔️ 24 Phần Thưởng Boss V2, 3 Nhánh Giáp Smithing (Warden · Hell · Quartz) & Ba Lô 6 Bậc (`9 → 180` Ô)** | **24 Phần Thưởng Boss V2** tái cân bằng cùng **Stellarity 6.0.1 & Incendium 5.5.4** + **3 Nhánh Trang Bị Smithing Table** (**Warden · Hell · Quartz**: `12` mảnh giáp `20 Def / 12 Tough / 40% KB` native `equipment/` Zero-OptiFine, `11` vũ khí/công cụ, `3` Smithing Template **chỉ nhặt & nhân bản 7 Kim Cương**) + **16 Cổ Vật** + **1 Ba Lô Cầm Tay 3D 6 Bậc (`9 → 180` Ô · 4 Trang, để được Shulker)** (`465/465` PNG chuẩn). |
 | **👁️ 16 Mắt Ender 3D × Cổng Stellarity** | Chuẩn 1:1 **End Remastered** (2D GUI, Khối Đá Mắt 3D lắp khung, Khối Cầu Mắt 3D bay xoay). Lắp bất kỳ **12/16 Mắt khác nhau** kích hoạt hoạt ảnh mở cổng 170-tick của `Stellarity` với đúng 12 Mắt 3D bạn lắp! |
@@ -72,12 +72,10 @@ Trip Monogatari/
 ├── resourcepack/trip_monogatari/      # Resource Pack lõi 26.3 Zero-Shader (1,446 JSON: 691 item defs, 749 models, 559 PNGs chuẩn, 8 SFX .ogg)
 ├── models/bosses/                     # 22 file .bbmodel gốc & tài nguyên kiểm định
 ├── plugin-config/
-│   ├── BetterModel/models/            # 22 file trip_*.bbmodel (rollback #boss_backend=0)
-│   ├── GravesX/config/                # Cấu hình Bia Mộ 3D GravesX (120 phút, bảo vệ chủ, 75% EXP)
-│   └── MythicMobs/                    # 32 Mob, 147 Skills V3, 20 DropTables (rollback #boss_backend=0)
+│   └── GravesX/config/                # Cấu hình Bia Mộ 3D GravesX (120 phút, bảo vệ chủ, 75% EXP)
 ├── plugin-source/
-│   ├── TripMonogatariCore/            # Java Minimal Kernel Paper 26.3 (JDK 25 / 61 JUnit tests / Curios Pouch + Hitbox Bridge + Spirit SQLite v5)
-│   └── TripMonogatariTestSuite/       # Plugin QA độc lập (JDK 25 / 25 JUnit tests / dò & TP tới Đền thật 20 Boss + dual-backend switcher)
+│   ├── TripMonogatariCore/            # Java Minimal Kernel Paper 26.3 (JDK 25 / 56 JUnit tests / Curios Pouch + Hitbox Bridge + Spirit SQLite v5)
+│   └── TripMonogatariTestSuite/       # Plugin QA độc lập (JDK 25 / 25 JUnit tests / dò & TP tới Đền thật 20 Boss + VFX preview)
 ├── specs/                             # 4 đặc tả hoạt động (Combat V3, Four Elements & Spirit Awakening V1, Tộc Hệ V0.2, Chi tiết chiêu Boss) + README.md
 ├── STATUS.md                          # Nguồn sự thật duy nhất (số liệu, quy tắc cân bằng, quyết định & trạng thái)
 ├── wiki/                              # Trang Bách Khoa Toàn Thư tương tác (12 trang — GitHub Pages)
@@ -133,6 +131,6 @@ Xem chi tiết cài đặt máy chủ tại **[INSTALL_PAPER_26_3.md](INSTALL_PA
 ## 🙏 Nguồn Cộng Đồng & Credits
 
 - **Thế giới, Công trình & Vật phẩm (Modrinth 26.3):** Stardust Labs (`Terralith`, `Incendium`, `Nullscape`), Kohara (`Stellarity 6.0.1`), NovaWostra (`Dungeons & Taverns` + 9 Overhauls), Biban_Auriu (`Towns & Towers`), Hoponopono (`Hopo` Mineshaft / Portals / Underwater Ruins), `Structory` & `Structory: Towers`, `Explorify`, Katter (`Katter's Structures v2.9`), `Tidal Towns`, Creature Comforts (`Crop & Kettle v1.4`), `Timber`.
-- **Model 3D, Resource Pack & Plugins Nền:** Eftann (`Blades of Majestica`), Modrinth (`warden-pack`, `hell-pack`, `quartz-pack` chuyển native MC 26.3 Zero-OptiFine), toxicity188 (`BetterModel 3.8` MIT), Lumine (`MythicMobs 5.14`), Ranull / Legoman99573 (`GravesX` Modrinth). *(Zero-Shader RP — không dùng Oraxen hay OptiFine).*
+- **Model 3D, Resource Pack & Plugins Nền:** Eftann (`Blades of Majestica`), Modrinth (`warden-pack`, `hell-pack`, `quartz-pack` chuyển native MC 26.3 Zero-OptiFine), Ranull / Legoman99573 (`GravesX` Modrinth), `PacketEvents`, `InteractiveChat`. *(100% Datapack Boss Engine — đã gỡ `BetterModel`, `MythicMobs`, `Oraxen` và không dùng OptiFine).*
 - **Schematic Đấu Trường La Mã Tremorzilla:** [Arena - Roman style (Survival Friendly)](https://www.planetminecraft.com/project/arena-roman-style-survival-friendly/) (PlanetMinecraft).
 - **Trang Wiki Live (Auto-deploy GitHub Pages):** https://locgg1712.github.io/Trip-Monogatari/

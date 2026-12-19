@@ -1,0 +1,1 @@
+execute as @a if items entity @s weapon.mainhand *[minecraft:custom_data~{"trip_monogatari:whq_weapon":"hell_pickaxe"}] unless predicate trip_monogatari:whq/holding_silk_touch at @s run function trip_monogatari:whq/combat/hell_autosmelt_scan

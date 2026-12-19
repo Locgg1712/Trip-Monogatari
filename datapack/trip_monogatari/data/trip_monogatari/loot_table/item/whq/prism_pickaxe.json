@@ -34,17 +34,17 @@
               "mode": "replace_all",
               "lore": [
                 {
-                  "text": "Vũ Khí / Công Cụ Nhánh QUARTZ • Nâng Từ Netherite (Smithing Table)",
+                  "text": "Vũ Khí / Công Cụ Nhánh QUARTZ • Nâng Từ Netherite (Bàn Tế Rèn 3D)",
                   "color": "gold",
                   "italic": false
                 },
                 {
-                  "text": "✦ Hiệu suất ngang Netherite; đào Amethyst/Quartz có 15% rơi thêm 1 mảnh tinh thể (10s CD).",
+                  "text": "✦ Phá khối Amethyst hợp lệ có 15% nhận thêm 1 Amethyst Shard (10s CD).",
                   "color": "#E879F9",
                   "italic": false
                 },
                 {
-                  "text": "✦ Dùng độc lập không cần mặc giáp.",
+                  "text": "✦ Không nhân Fortune • Không kích hoạt khi có Silk Touch.",
                   "color": "gray",
                   "italic": false
                 }

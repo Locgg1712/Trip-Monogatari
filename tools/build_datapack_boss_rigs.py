@@ -32,7 +32,7 @@ from typing import Any
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-BB_DIR = ROOT / "plugin-config" / "BetterModel" / "models"
+BB_DIR = ROOT / "models" / "bosses"
 RP_NS = ROOT / "resourcepack" / "trip_monogatari" / "assets" / "trip_monogatari"
 DP_FN = ROOT / "datapack" / "trip_monogatari" / "data" / "trip_monogatari" / "function"
 
@@ -725,8 +725,8 @@ def generate_dp_boss_system(boss_parts_map: dict[str, list[ConsolidatedPart]]) -
         "scoreboard objectives add tm.boss_moving dummy",
         "scoreboard objectives add tm.boss_phase dummy",
         "scoreboard objectives add tm.dp_t2 dummy",
-        "# Default backend = 1 (100% Datapack Boss Rigs); set to 0 for MythicMobs rollback",
-        "execute unless score #boss_backend tm.cfg matches 0..1 run scoreboard players set #boss_backend tm.cfg 1",
+        "# 100% Datapack Boss Engine (MythicMobs/BetterModel permanently removed)",
+        "scoreboard players set #boss_backend tm.cfg 1",
         "execute unless score #next_uid tm.boss_uid matches 1.. run scoreboard players set #next_uid tm.boss_uid 100",
     ])
 
@@ -1271,16 +1271,17 @@ def patch_boss_spawners() -> int:
         for line in lines:
             stripped = line.strip()
             if f"dp_boss/spawn/{boss_id}" in stripped:
-                # Already idempotently routed — skip old line, rewrite cleanly on marker line
+                new_lines.append(f"function trip_monogatari:dp_boss/spawn/{boss_id}")
+                replaced = True
                 continue
             if f'tm.spawn.{mythic_id}' in stripped:
-                new_lines.append(f"execute if score #boss_backend tm.cfg matches 1 run function trip_monogatari:dp_boss/spawn/{boss_id}")
-                new_lines.append(f'execute unless score #boss_backend tm.cfg matches 1 run summon minecraft:marker ~ ~ ~ {{Tags:["tm.spawn_boss","tm.spawn.{mythic_id}"]}}')
-                replaced = True
+                if not replaced:
+                    new_lines.append(f"function trip_monogatari:dp_boss/spawn/{boss_id}")
+                    replaced = True
             else:
                 new_lines.append(line)
         if not replaced:
-            raise RuntimeError(f"Did not find tm.spawn.{mythic_id} in {path}")
+            raise RuntimeError(f"Did not find dp_boss/spawn/{boss_id} or tm.spawn.{mythic_id} in {path}")
         path.write_text("\n".join(new_lines) + "\n", encoding="utf-8", newline="\n")
         patched += 1
     return patched
@@ -1301,7 +1302,7 @@ def main() -> None:
     MODEL_OUT.mkdir(parents=True, exist_ok=True)
     ITEM_OUT.mkdir(parents=True, exist_ok=True)
 
-    bb_files = sorted(BB_DIR.glob("trip_*.bbmodel"))
+    bb_files = sorted(BB_DIR.glob("*.bbmodel"))
     assert len(bb_files) == 22, f"Expected 22 .bbmodel files, found {len(bb_files)}"
 
     boss_parts_map: dict[str, list[ConsolidatedPart]] = {}

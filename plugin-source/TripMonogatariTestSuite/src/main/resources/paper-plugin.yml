@@ -11,14 +11,6 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: false
-    MythicMobs:
-      load: BEFORE
-      required: false
-      join-classpath: false
-    BetterModel:
-      load: BEFORE
-      required: false
-      join-classpath: false
     GravesX:
       load: BEFORE
       required: false
