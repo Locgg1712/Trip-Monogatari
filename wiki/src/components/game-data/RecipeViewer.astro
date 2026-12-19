@@ -1,0 +1,155 @@
+---
+import { articleUrl, withBase } from '@/lib/url';
+import type { CraftCell } from '@/lib/validation';
+
+interface Props {
+  grid?: (CraftCell | null)[];
+  resultLabel: string;
+  resultCount?: number;
+  resultIcon?: string;
+  station?: string;
+  isCustomStation?: boolean;
+  note?: string;
+}
+
+const {
+  grid,
+  resultLabel,
+  resultCount = 1,
+  resultIcon,
+  station = 'Bàn Chế Tạo 3×3 (Crafting Table)',
+  isCustomStation = false,
+  note,
+} = Astro.props;
+---
+{grid && grid.length === 9 && (
+  <div class="recipe-viewer">
+    <div class="rv-head">
+      <span class={`badge ${isCustomStation ? 'primary' : 'info'}`}>{station}</span>
+      {isCustomStation && <span class="rv-note-chip">Cơ chế Datapack Trip Monogatari</span>}
+    </div>
+    <div class="rv-board">
+      <div class="rv-grid" role="grid" aria-label={`Lưới chế tạo ${resultLabel}`}>
+        {grid.map((cell) => (
+          <div class={`rv-slot ${cell ? 'filled' : ''}`} title={cell?.name ?? 'Trống'}>
+            {cell ? (
+              cell.articleSlug ? (
+                <a href={articleUrl(cell.articleSlug)} class="rv-cell-inner">
+                  {cell.icon ? (
+                    <img src={withBase(cell.icon)} alt={cell.name} class="px-icon" loading="lazy" width="32" height="32" />
+                  ) : (
+                    <span class="rv-short" style={cell.color ? `color:${cell.color}` : ''}>{cell.short ?? cell.name.slice(0, 2)}</span>
+                  )}
+                </a>
+              ) : (
+                <span class="rv-cell-inner">
+                  {cell.icon ? (
+                    <img src={withBase(cell.icon)} alt={cell.name} class="px-icon" loading="lazy" width="32" height="32" />
+                  ) : (
+                    <span class="rv-short" style={cell.color ? `color:${cell.color}` : ''}>{cell.short ?? cell.name.slice(0, 2)}</span>
+                  )}
+                </span>
+              )
+            ) : null}
+          </div>
+        ))}
+      </div>
+      <div class="rv-arrow" aria-hidden="true">➜</div>
+      <div class="rv-slot result" title={`${resultLabel} ×${resultCount}`}>
+        {resultIcon ? (
+          <img src={withBase(resultIcon)} alt={resultLabel} loading="lazy" width="40" height="40" />
+        ) : (
+          <span class="rv-short">{resultLabel.slice(0, 2)}</span>
+        )}
+        {resultCount > 1 && <span class="rv-count">{resultCount}</span>}
+      </div>
+    </div>
+    {note && <p class="rv-caption">{note}</p>}
+  </div>
+)}
+
+<style>
+  .recipe-viewer {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
+    padding: var(--space-4);
+    margin: var(--space-4) 0;
+  }
+  .rv-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: var(--space-3);
+  }
+  .rv-note-chip {
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+  }
+  .rv-board {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .rv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    gap: 4px;
+  }
+  .rv-slot {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    background: var(--mc-slot-bg);
+    border-top: 2px solid var(--mc-slot-bevel-dark);
+    border-left: 2px solid var(--mc-slot-bevel-dark);
+    border-right: 2px solid var(--mc-slot-bevel-light);
+    border-bottom: 2px solid var(--mc-slot-bevel-light);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rv-slot.result {
+    width: 64px;
+    height: 64px;
+  }
+  .rv-cell-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+  }
+  .rv-slot img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .rv-short {
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .rv-arrow {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+  .rv-count {
+    position: absolute;
+    bottom: 2px;
+    right: 5px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 1px 2px #000;
+  }
+  .rv-caption {
+    margin: var(--space-3) 0 0;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+  }
+</style>

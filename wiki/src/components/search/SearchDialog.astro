@@ -1,0 +1,401 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import { POPULAR_SEARCHES } from '@/data/navigation';
+import { withBase } from '@/lib/url';
+
+const pagefindUrl = withBase('/pagefind/pagefind.js');
+const fallbackUrl = withBase('/search-fallback.json');
+---
+<dialog id="searchDialog" class="search-dialog" aria-label="Tìm kiếm trong Trip Monogatari Wiki">
+  <div class="sd-panel" data-pagefind-url={pagefindUrl} data-fallback-url={fallbackUrl}>
+    <div class="sd-input-row">
+      <Icon name="search" size={18} class="sd-ico" />
+      <input
+        id="sdInput"
+        type="search"
+        placeholder="Tìm boss, vật phẩm, ID Minecraft, cơ chế, công thức..."
+        autocomplete="off"
+        aria-label="Từ khóa tìm kiếm"
+      />
+      <button id="sdClear" type="button" class="icon-btn sd-mini-btn" aria-label="Xóa từ khóa" hidden>
+        <Icon name="x" size={14} />
+      </button>
+      <button id="sdClose" type="button" class="sd-esc-btn" aria-label="Đóng hộp tìm kiếm">Esc</button>
+    </div>
+
+    <div id="sdState" class="sd-state">
+      <div class="sd-suggest">
+        <div class="sd-suggest-label">Gợi ý tìm nhanh</div>
+        <div class="sd-chips">
+          {POPULAR_SEARCHES.map((term) => (
+            <button type="button" class="sd-chip" data-sd-chip={term}>{term}</button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <ul id="sdResults" class="sd-results" role="listbox" hidden></ul>
+
+    <div class="sd-footer">
+      <span>Dùng <kbd>↑</kbd> <kbd>↓</kbd> để chọn, <kbd>Enter</kbd> để mở bài</span>
+      <a href={withBase('/search/')}>Tìm kiếm nâng cao →</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('searchDialog') as HTMLDialogElement | null;
+  const trigger = document.getElementById('searchTrigger');
+  const panel = dialog?.querySelector('.sd-panel') as HTMLElement | null;
+  const input = document.getElementById('sdInput') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('sdClear') as HTMLButtonElement | null;
+  const closeBtn = document.getElementById('sdClose');
+  const stateBox = document.getElementById('sdState');
+  const resultsList = document.getElementById('sdResults');
+
+  const pagefindUrl = panel?.dataset.pagefindUrl || '/Trip-Monogatari/pagefind/pagefind.js';
+  const fallbackUrl = panel?.dataset.fallbackUrl || '/Trip-Monogatari/search-fallback.json';
+
+  interface FallbackEntry {
+    title: string;
+    url: string;
+    excerpt: string;
+    type: string;
+    origin?: string;
+    searchText: string;
+  }
+
+  let pf: any = null;
+  let pfTried = false;
+  let fallbackData: FallbackEntry[] | null = null;
+  let activeIdx = -1;
+  let timer: number | undefined;
+  const idleHtml = stateBox?.innerHTML ?? '';
+
+  async function ensureIndex() {
+    if (!pfTried) {
+      pfTried = true;
+      try {
+        pf = await import(/* @vite-ignore */ pagefindUrl);
+        if (typeof pf.init === 'function') await pf.init();
+      } catch {
+        pf = null;
+      }
+    }
+    if (!pf && !fallbackData) {
+      try {
+        const res = await fetch(fallbackUrl);
+        if (res.ok) fallbackData = await res.json();
+      } catch {
+        fallbackData = null;
+      }
+    }
+  }
+
+  function openSearch(prefill = '') {
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    void ensureIndex();
+    if (input) {
+      if (prefill) input.value = prefill;
+      input.focus();
+      input.select();
+      if (input.value.trim()) void runSearch(input.value);
+    }
+  }
+
+  function closeSearch() {
+    if (dialog?.open) dialog.close();
+  }
+
+  function setActive(index: number) {
+    if (!resultsList) return;
+    const items = Array.from(resultsList.querySelectorAll<HTMLLIElement>('li'));
+    if (!items.length) { activeIdx = -1; return; }
+    activeIdx = Math.max(0, Math.min(index, items.length - 1));
+    items.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
+    items[activeIdx]?.scrollIntoView({ block: 'nearest' });
+  }
+
+  function showMessage(html: string) {
+    if (resultsList) { resultsList.hidden = true; resultsList.innerHTML = ''; }
+    if (stateBox) { stateBox.hidden = false; stateBox.innerHTML = html; }
+    bindChips();
+  }
+
+  function escapeHtml(s: string) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  async function runSearch(raw: string) {
+    const q = raw.trim();
+    if (clearBtn) clearBtn.hidden = !q;
+    if (!q) { showMessage(idleHtml); return; }
+
+    showMessage('<div class="sd-msg">Đang tìm kiếm...</div>');
+    await ensureIndex();
+
+    try {
+      let rows: { title: string; url: string; excerpt: string; badge?: string }[] = [];
+      if (pf) {
+        const res = await pf.search(q);
+        const top = await Promise.all(res.results.slice(0, 12).map((r: any) => r.data()));
+        rows = top.map((d: any) => ({
+          title: d.meta?.title || d.url,
+          url: d.url,
+          excerpt: d.excerpt || '',
+          badge: d.filters?.type?.[0],
+        }));
+      } else if (fallbackData) {
+        const ql = q.toLowerCase();
+        rows = fallbackData
+          .filter((e) => e.searchText.includes(ql))
+          .slice(0, 12)
+          .map((e) => ({
+            title: e.title,
+            url: e.url,
+            excerpt: escapeHtml(e.excerpt),
+            badge: e.type,
+          }));
+      } else {
+        showMessage('<div class="sd-msg">Chưa nạp được chỉ mục tìm kiếm. Hãy chạy bản build Pagefind hoặc thử lại sau.</div>');
+        return;
+      }
+
+      if (!rows.length) {
+        showMessage(`<div class="sd-msg">Không tìm thấy kết quả cho <strong>"${escapeHtml(q)}"</strong>.</div>`);
+        return;
+      }
+
+      if (stateBox) stateBox.hidden = true;
+      if (resultsList) {
+        resultsList.hidden = false;
+        resultsList.innerHTML = rows
+          .map(
+            (r) => `
+          <li role="option">
+            <a href="${escapeHtml(r.url)}" class="sd-result-link">
+              <div class="sd-res-head">
+                <strong>${escapeHtml(r.title)}</strong>
+                ${r.badge ? `<span class="badge">${escapeHtml(r.badge)}</span>` : ''}
+              </div>
+              <div class="sd-res-excerpt">${r.excerpt}</div>
+            </a>
+          </li>`
+          )
+          .join('');
+        setActive(0);
+      }
+    } catch {
+      showMessage('<div class="sd-msg">Đã xảy ra lỗi khi tìm kiếm. Vui lòng thử lại.</div>');
+    }
+  }
+
+  function bindChips() {
+    dialog?.querySelectorAll<HTMLButtonElement>('[data-sd-chip]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!input) return;
+        input.value = btn.dataset.sdChip || '';
+        input.focus();
+        void runSearch(input.value);
+      });
+    });
+  }
+
+  bindChips();
+  trigger?.addEventListener('click', () => openSearch());
+  closeBtn?.addEventListener('click', closeSearch);
+  clearBtn?.addEventListener('click', () => {
+    if (!input) return;
+    input.value = '';
+    input.focus();
+    void runSearch('');
+  });
+
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) closeSearch();
+  });
+
+  input?.addEventListener('input', () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => void runSearch(input.value), 120);
+  });
+
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActive(activeIdx + 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActive(activeIdx - 1);
+    } else if (e.key === 'Enter' && activeIdx >= 0 && resultsList && !resultsList.hidden) {
+      const link = resultsList.querySelectorAll<HTMLAnchorElement>('a.sd-result-link')[activeIdx];
+      if (link) { e.preventDefault(); window.location.href = link.href; }
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === '/' && !dialog?.open) {
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+        e.preventDefault();
+        openSearch();
+      }
+    }
+  });
+
+  (window as any).__tmOpenSearch = openSearch;
+</script>
+
+<style>
+  .search-dialog {
+    padding: 0;
+    border: none;
+    background: transparent;
+    width: min(640px, 94vw);
+    max-width: 94vw;
+    margin: 9vh auto auto;
+    overflow: visible;
+  }
+  .search-dialog::backdrop {
+    background: rgba(12, 15, 24, 0.58);
+    backdrop-filter: blur(2px);
+  }
+  .sd-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    color: var(--color-text);
+  }
+  .sd-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .sd-ico {
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+  #sdInput {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    outline: none;
+    min-width: 0;
+  }
+  .sd-mini-btn {
+    height: 28px;
+    width: 28px;
+    padding: 0;
+    justify-content: center;
+  }
+  .sd-esc-btn {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .sd-state {
+    padding: var(--space-4);
+  }
+  .sd-suggest-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+  }
+  .sd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sd-chip {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-muted);
+    color: var(--color-text-secondary);
+    padding: 5px 11px;
+    border-radius: var(--radius-full);
+    font-size: 0.83rem;
+    cursor: pointer;
+  }
+  .sd-chip:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  .sd-msg {
+    padding: 16px 8px;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+  .sd-results {
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+  }
+  .sd-results :global(li) {
+    border-radius: var(--radius-sm);
+  }
+  .sd-results :global(li.active) {
+    background: var(--color-primary-soft);
+  }
+  .sd-results :global(.sd-result-link) {
+    display: block;
+    padding: 10px 12px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .sd-results :global(.sd-res-head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sd-results :global(.sd-res-excerpt) {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+  .sd-results :global(mark) {
+    background: var(--color-accent-soft);
+    color: var(--color-text);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .sd-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface-muted);
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+  }
+  .sd-footer kbd {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 3px;
+    background: var(--color-surface);
+  }
+</style>

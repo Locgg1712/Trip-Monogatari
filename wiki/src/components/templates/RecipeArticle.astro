@@ -1,0 +1,54 @@
+---
+import RecipeViewer from '@/components/game-data/RecipeViewer.astro';
+import { articleUrl } from '@/lib/url';
+import type { ArticleData } from '@/lib/validation';
+import type { WikiEntry } from '@/lib/content';
+
+interface Props {
+  article: Extract<ArticleData, { type: 'recipe' }>;
+  allArticles: WikiEntry[];
+}
+
+const { article, allArticles } = Astro.props;
+const byId = new Map(allArticles.map((a) => [a.data.id, a]));
+---
+<RecipeViewer
+  grid={article.grid}
+  resultLabel={article.result.label}
+  resultCount={article.result.count}
+  resultIcon={article.result.icon ?? article.icon}
+  station={article.station}
+  isCustomStation={article.isCustomStation}
+  note={article.conditions?.join(' · ')}
+/>
+
+<section>
+  <h2 class="section-heading">Danh Sách Nguyên Liệu</h2>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr><th>Nguyên liệu</th><th>ID</th><th>Số lượng</th></tr>
+      </thead>
+      <tbody>
+        {article.ingredients.map((ing) => {
+          const linked = ing.articleId ? byId.get(ing.articleId) : undefined;
+          return (
+            <tr>
+              <td>
+                {linked ? (
+                  <a href={articleUrl(linked.data.slug)}><strong>{ing.label}</strong></a>
+                ) : (
+                  <strong>{ing.label}</strong>
+                )}
+              </td>
+              <td><span class="mono-id">{ing.itemId}</span></td>
+              <td>×{ing.count}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="prose"><slot /></div>

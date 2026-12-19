@@ -1,0 +1,59 @@
+---
+id: "whq-warden-leggings"
+title: "Warden Quần"
+slug: "items/armor/whq-warden-leggings"
+type: "item"
+description: "Mảnh giáp thuộc bộ Warden V2 (nâng từ Netherite trên Bàn Tế Rèn 3D). Full bộ: 20 Armor / 12 Toughness / 40% KB."
+summary: "Giáp WHQ V2 · Nhánh Warden"
+category:
+  - "items"
+  - "armor"
+tags:
+  - "whq-v2"
+  - "warden"
+  - "armor"
+  - "native-equipment"
+origin: "trip-monogatari"
+icon: "/assets/icons/whq/warden_leggings.png"
+pixelArt: true
+itemId: "trip_monogatari:whq/warden_leggings"
+itemCategory: "Giáp Warden V2"
+rarity: "epic"
+stackSize: 1
+stats:
+  armor: 6
+  toughness: 3
+  knockbackResistance: 0.1
+ability:
+  name: "Set Bonus Warden (2/4 & 4/4)"
+  trigger: "Mặc đủ 2 hoặc 4 mảnh"
+  description: "2/4: Echo Awareness (9b/12s). 4/4: Resonant Sense (13.5b/8s) + Echo Disruption (15%)."
+obtaining:
+  - method: "Bàn Tế Rèn 3D"
+    description: "Nâng cấp từ giáp Netherite tương ứng + Echo Core + Echo Smithing Template (giữ 100% Phù Phép)."
+gameVersions:
+  - "26.3"
+projectVersions:
+  - "2.0.0"
+status: "published"
+verification: "implemented"
+related:
+  - "mechanic-whq-v2"
+  - "block-forge-altar"
+  - "whq-warden-core"
+sources:
+  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
+    type: "source-code"
+    accessedAt: "2026-12-19"
+  - title: "tools/build_whq_equipment.py"
+    type: "source-code"
+    accessedAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Ngoại Hình Zero-Shader
+Sử dụng cơ chế native MC 26.3 `equipment/warden.json` — không cần OptiFine, không cần shader.
+
+## Quy Tắc An Toàn
+- Toàn bộ 3 nhánh có chỉ số giáp đồng nhất **20 Armor / 12 Toughness / 40% KB Resistance**.
+- Khóa không cho nâng cấp chéo lên nhánh trang bị Stellarity.

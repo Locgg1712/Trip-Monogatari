@@ -1,0 +1,55 @@
+---
+import { formatVersionRange, getOriginMeta, verificationLabel } from '@/lib/versions';
+import type { OriginKey, ArticleData } from '@/lib/validation';
+
+interface Props {
+  gameVersions: string[];
+  projectVersions?: string[];
+  origin?: OriginKey;
+  verification?: ArticleData['verification'];
+  status?: ArticleData['status'];
+}
+
+const {
+  gameVersions,
+  projectVersions,
+  origin = 'trip-monogatari',
+  verification,
+  status = 'published',
+} = Astro.props;
+
+const gameText = formatVersionRange(gameVersions);
+const projText = formatVersionRange(projectVersions);
+const originMeta = getOriginMeta(origin);
+const verText = verificationLabel(verification);
+---
+<div class="version-badges">
+  <span class="badge info" title="Phiên bản Minecraft áp dụng">MC {gameText}</span>
+  {projText && <span class="badge primary" title="Phiên bản dự án Trip Monogatari">Trip v{projText}</span>}
+  <span class={`badge origin-${originMeta.tone}`} title={`Nguồn gốc: ${originMeta.label}`}>{originMeta.shortLabel}</span>
+  {verText && (
+    <span class={`badge ${verification === 'tested' ? 'success' : verification === 'proposed' ? 'warning' : 'primary'}`} title="Trạng thái xác minh dữ liệu">
+      {verText}
+    </span>
+  )}
+  {status === 'deprecated' && (
+    <span class="badge danger" title="Nội dung đã cũ hoặc đã được thay thế">Đã cũ (Deprecated)</span>
+  )}
+</div>
+
+<style>
+  .version-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .origin-violet { color: var(--origin-stellarity); border-color: color-mix(in srgb, var(--origin-stellarity) 32%, transparent); background: color-mix(in srgb, var(--origin-stellarity) 10%, transparent); }
+  .origin-orange { color: var(--origin-incendium); border-color: color-mix(in srgb, var(--origin-incendium) 32%, transparent); background: color-mix(in srgb, var(--origin-incendium) 10%, transparent); }
+  .origin-green { color: var(--origin-terralith); border-color: color-mix(in srgb, var(--origin-terralith) 32%, transparent); background: color-mix(in srgb, var(--origin-terralith) 10%, transparent); }
+  .origin-teal { color: var(--origin-dnt); border-color: color-mix(in srgb, var(--origin-dnt) 32%, transparent); background: color-mix(in srgb, var(--origin-dnt) 10%, transparent); }
+  .origin-sky { color: var(--origin-structory); border-color: color-mix(in srgb, var(--origin-structory) 32%, transparent); background: color-mix(in srgb, var(--origin-structory) 10%, transparent); }
+  .origin-rose { color: var(--origin-katter); border-color: color-mix(in srgb, var(--origin-katter) 32%, transparent); background: color-mix(in srgb, var(--origin-katter) 10%, transparent); }
+  .origin-slate { color: var(--origin-vanilla); border-color: color-mix(in srgb, var(--origin-vanilla) 32%, transparent); background: color-mix(in srgb, var(--origin-vanilla) 10%, transparent); }
+  .origin-purple { color: var(--origin-trip); border-color: color-mix(in srgb, var(--origin-trip) 32%, transparent); background: color-mix(in srgb, var(--origin-trip) 10%, transparent); }
+</style>

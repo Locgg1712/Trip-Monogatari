@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import WikiSidebar from '@/components/navigation/WikiSidebar.astro';
+import SearchDialog from '@/components/search/SearchDialog.astro';
+import { getCategoryCounts, getPublishedArticles } from '@/lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description, image } = Astro.props;
+const allArticles = await getPublishedArticles();
+const categoryCounts = getCategoryCounts(allArticles);
+const currentPath = Astro.url.pathname;
+---
+<BaseLayout title={title} description={description} image={image}>
+  <SiteHeader currentPath={currentPath} />
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <div class="wiki-shell">
+    <WikiSidebar currentPath={currentPath} categoryCounts={categoryCounts} />
+    <main class="wiki-main" id="main-content">
+      <slot />
+    </main>
+  </div>
+
+  <SiteFooter />
+  <SearchDialog />
+
+  <script>
+    const sidebar = document.getElementById('wikiSidebar');
+    const toggle = document.getElementById('sidebarToggle');
+    const closeBtn = document.getElementById('sidebarClose');
+    const scrim = document.getElementById('sidebarScrim');
+
+    function setDrawer(open: boolean) {
+      sidebar?.classList.toggle('open', open);
+      scrim?.classList.toggle('open', open);
+      toggle?.setAttribute('aria-expanded', String(open));
+    }
+
+    toggle?.addEventListener('click', () => setDrawer(!sidebar?.classList.contains('open')));
+    closeBtn?.addEventListener('click', () => setDrawer(false));
+    scrim?.addEventListener('click', () => setDrawer(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar?.classList.contains('open')) setDrawer(false);
+    });
+  </script>
+</BaseLayout>

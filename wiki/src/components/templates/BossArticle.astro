@@ -1,0 +1,103 @@
+---
+import BossScalingCalc from '@/components/game-data/BossScalingCalc.astro';
+import RecipeViewer from '@/components/game-data/RecipeViewer.astro';
+import LootTable from '@/components/game-data/LootTable.astro';
+import Gallery from '@/components/game-data/Gallery.astro';
+import type { ArticleData } from '@/lib/validation';
+import type { WikiEntry } from '@/lib/content';
+
+interface Props {
+  article: Extract<ArticleData, { type: 'boss' }>;
+  allArticles: WikiEntry[];
+}
+
+const { article, allArticles } = Astro.props;
+---
+{article.v3Signature && (
+  <div class="callout info">
+    <div class="callout-title">Cơ chế chữ ký V3 (Datapack Boss Engine)</div>
+    {article.v3Signature}
+  </div>
+)}
+
+<div class="prose"><slot /></div>
+
+<section>
+  <h2 class="section-heading">Scaling Máu &amp; Sát Thương Tổ Đội</h2>
+  <BossScalingCalc
+    bossName={article.title}
+    baseHp={article.health}
+    baseDmg={article.damage}
+    tierKey={article.bossTier}
+  />
+</section>
+
+{article.phases && article.phases.length > 0 && (
+  <section>
+    <h2 class="section-heading">Các Giai Đoạn (Phases)</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th>Phase</th><th>Điều kiện kích hoạt</th><th>Mô tả</th></tr>
+        </thead>
+        <tbody>
+          {article.phases.map((p) => (
+            <tr>
+              <td><strong>{p.name}</strong></td>
+              <td>{p.trigger ?? '—'}</td>
+              <td>{p.description}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+{article.attacks && article.attacks.length > 0 && (
+  <section>
+    <h2 class="section-heading">Bộ Kỹ Năng &amp; Telegraph</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th>Kỹ năng</th><th>Loại</th><th>DMG / Bán kính / CD</th><th>Dấu hiệu &amp; Cách né</th></tr>
+        </thead>
+        <tbody>
+          {article.attacks.map((atk) => (
+            <tr>
+              <td>
+                <strong>{atk.name}</strong>
+                {atk.id && <div class="mono-id" style="margin-top:4px;display:inline-block">{atk.id}</div>}
+              </td>
+              <td>{atk.type ?? '—'}</td>
+              <td style="white-space:nowrap">
+                {[
+                  atk.damage !== undefined ? `${atk.damage} DMG` : null,
+                  atk.radius !== undefined ? `${atk.radius}b` : null,
+                  atk.cooldown !== undefined ? `${atk.cooldown}s` : null,
+                ].filter(Boolean).join(' · ') || '—'}
+              </td>
+              <td>{atk.description}{atk.counter ? ` (${atk.counter})` : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+{article.summonGrid && (
+  <section>
+    <h2 class="section-heading">Công Thức Triệu Hồi</h2>
+    <RecipeViewer
+      grid={article.summonGrid}
+      resultLabel={article.summonRelic ?? `Triệu hồi ${article.title}`}
+      station="Bàn Chế Tạo 3×3 → Ném (Q) lên Bàn Tế Boss"
+      isCustomStation={true}
+      note={article.summonMethod}
+    />
+  </section>
+)}
+
+<LootTable title="Phần Thưởng & Loot Table" entries={article.lootTable} allArticles={allArticles} />
+<Gallery title="Địa Điểm & Hình Ảnh Đấu Trường" items={article.gallery} />

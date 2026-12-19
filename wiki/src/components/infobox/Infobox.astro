@@ -1,0 +1,226 @@
+---
+import { getTypeLabel, getRarityLabel } from '@/lib/content';
+import { getOriginMeta, formatVersionRange } from '@/lib/versions';
+import { withBase } from '@/lib/url';
+import type { ArticleData } from '@/lib/validation';
+
+interface Props {
+  article: ArticleData;
+}
+
+interface Row {
+  label: string;
+  value: string;
+  mono?: boolean;
+  hint?: string;
+}
+
+const { article } = Astro.props;
+const rows: Row[] = [];
+
+const push = (label: string, value: unknown, opts: { mono?: boolean; hint?: string; suffix?: string } = {}) => {
+  if (value === undefined || value === null || value === '') return;
+  const text = `${value}${opts.suffix ?? ''}`;
+  rows.push({ label, value: text, mono: opts.mono, hint: opts.hint });
+};
+
+push('Loại bài', getTypeLabel(article.type));
+push('Nguồn gốc', getOriginMeta(article.origin).shortLabel);
+
+if (article.type === 'item') {
+  push('Item ID', article.itemId, { mono: true });
+  push('Phân loại', article.itemCategory);
+  push('Độ hiếm', getRarityLabel(article.rarity));
+  push('Tier', article.tier);
+  push('Ô Curios', article.curioSlot);
+  push('Vật phẩm gốc', article.baseMaterial, { mono: true });
+  push('Stack tối đa', article.stackSize);
+  push('Độ bền tối đa', article.maxDurability);
+  push('Sát thương', article.stats?.damage, { suffix: ' HP' });
+  push('Tốc độ đánh', article.stats?.attackSpeed, { suffix: '/s' });
+  push('Tầm đánh', article.stats?.reach, { suffix: ' block' });
+  push('Giáp (Armor)', article.stats?.armor);
+  push('Độ cứng (Toughness)', article.stats?.toughness);
+  push('Kháng đẩy lùi', article.stats?.knockbackResistance !== undefined ? `${Math.round(article.stats.knockbackResistance * 100)}%` : undefined);
+  push('Tốc độ đào', article.stats?.miningSpeed);
+  push('May mắn (Luck)', article.stats?.luck);
+  push('Hồi chiêu', article.cooldown, { suffix: 's' });
+} else if (article.type === 'block') {
+  push('Block ID', article.blockId, { mono: true });
+  push('Độ cứng', article.hardness);
+  push('Kháng nổ', article.resistance);
+  push('Ánh sáng', article.luminance);
+  push('Công cụ', article.tool);
+  if (article.requiresTool !== undefined) {
+    push('Cần đúng công cụ', article.requiresTool ? 'Có' : 'Không');
+  }
+} else if (article.type === 'mob') {
+  push('Entity ID', article.entityId, { mono: true });
+  push('Tính cách', article.hostility === 'passive' ? 'Hiền lành (Passive)' : article.hostility === 'neutral' ? 'Trung lập (Neutral)' : article.hostility === 'hostile' ? 'Thù địch (Hostile)' : undefined);
+  push('Máu (HP)', article.health);
+  push('Giáp', article.armor);
+  push('Sát thương', article.damage);
+  push('Tốc chạy', article.movementSpeed);
+  push('Thuần hóa', article.taming);
+  push('Rig 3D', article.rigInfo);
+} else if (article.type === 'boss') {
+  push('Boss ID', article.entityId, { mono: true });
+  push('Model 3D', article.modelId, { mono: true });
+  push('Cấp bậc', article.bossTierLabel);
+  push('Máu cơ bản (1P)', article.health?.toLocaleString('vi-VN'), { suffix: ' HP', hint: 'Chưa nhân Scaling đa người chơi' });
+  push('Sát thương cơ bản', article.damage);
+  push('Giáp (Armor)', article.armor);
+  push('Tốc độ', article.movementSpeed);
+  push('Kháng đẩy lùi', article.knockbackResistance !== undefined ? `${Math.round(article.knockbackResistance * 100)}%` : undefined);
+  if (article.fireImmune !== undefined) {
+    push('Miễn lửa', article.fireImmune ? 'Có' : 'Không');
+  }
+  push('Cúp (Trophy)', article.trophy);
+  push('Đấu trường', article.arena);
+} else if (article.type === 'biome') {
+  push('Biome ID', article.biomeId, { mono: true });
+  push('Chiều không gian', article.dimension);
+  push('Quy mô', article.biomeCount);
+  push('Nhiệt độ', article.temperature);
+  push('Thời tiết', article.precipitation);
+} else if (article.type === 'structure') {
+  push('Structure ID', article.structureId, { mono: true });
+  push('Chiều không gian', article.dimensions ?? article.dimension);
+  push('Quần xã', article.biomes?.join(', '));
+} else if (article.type === 'recipe') {
+  push('Recipe ID', article.recipeId, { mono: true });
+  push('Loại công thức', article.recipeType);
+  push('Trạm chế tạo', article.station);
+  push('Thành phẩm', `${article.result.label} ×${article.result.count}`);
+} else if (article.type === 'mechanic') {
+  const ownerMap: Record<string, string> = {
+    datapack: '100% Datapack 26.3',
+    'plugin-kernel': 'TripMonogatariCore (Minimal Kernel)',
+    hybrid: 'Datapack + Minimal Kernel Hook',
+    external: 'External Plugin',
+  };
+  push('Tầng chạy', article.systemOwner ? ownerMap[article.systemOwner] : undefined);
+  for (const s of article.keyStats ?? []) push(s.label, s.value);
+} else if (article.type === 'guide') {
+  const diffMap: Record<string, string> = {
+    beginner: 'Cơ bản',
+    intermediate: 'Trung cấp',
+    advanced: 'Nâng cao',
+    admin: 'Quản trị / Server',
+  };
+  push('Mức độ', article.difficulty ? diffMap[article.difficulty] : undefined);
+  for (const s of article.keyStats ?? []) push(s.label, s.value);
+}
+
+push('Minecraft', formatVersionRange(article.gameVersions));
+push('Trip Monogatari', article.projectVersions?.length ? `v${formatVersionRange(article.projectVersions)}` : undefined);
+push('Cập nhật', article.updatedAt);
+
+const heroImg = article.image ?? article.icon;
+---
+<aside class="infobox" aria-label={`Thông tin tóm tắt về ${article.title}`}>
+  <div class="infobox-head">
+    <div class="infobox-title">{article.title}</div>
+    {article.summary && <div class="infobox-sub">{article.summary}</div>}
+  </div>
+
+  {heroImg && (
+    <div class="infobox-media">
+      <img
+        src={withBase(heroImg)}
+        alt={article.title}
+        class={article.pixelArt && !article.image ? 'px-icon infobox-img-px' : 'infobox-img'}
+        loading="lazy"
+      />
+    </div>
+  )}
+
+  <dl class="infobox-rows">
+    {rows.map((row) => (
+      <div class="infobox-row">
+        <dt title={row.hint}>{row.label}</dt>
+        <dd class={row.mono ? 'mono' : ''}>{row.value}</dd>
+      </div>
+    ))}
+  </dl>
+</aside>
+
+<style>
+  .infobox {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.85rem;
+  }
+  .infobox-head {
+    background: var(--color-primary);
+    color: #ffffff;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  :global([data-theme='dark']) .infobox-head {
+    background: #3d3166;
+  }
+  .infobox-title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .infobox-sub {
+    font-size: 0.78rem;
+    opacity: 0.88;
+    margin-top: 3px;
+  }
+  .infobox-media {
+    padding: 16px;
+    background: var(--color-surface-muted);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .infobox-img {
+    max-height: 200px;
+    width: auto;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+  }
+  .infobox-img-px {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+  }
+  .infobox-rows {
+    margin: 0;
+  }
+  .infobox-row {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--color-border);
+    align-items: start;
+  }
+  .infobox-row:last-child {
+    border-bottom: none;
+  }
+  .infobox-row dt {
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    line-height: 1.35;
+  }
+  .infobox-row dd {
+    margin: 0;
+    color: var(--color-text);
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  .infobox-row dd.mono {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+  }
+</style>

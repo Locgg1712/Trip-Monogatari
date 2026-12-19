@@ -1,0 +1,94 @@
+---
+import { withBase } from '@/lib/url';
+import type { GalleryItem } from '@/lib/validation';
+
+interface Props {
+  items?: GalleryItem[];
+  title?: string;
+}
+
+const { items = [], title = 'Bộ Sưu Tập Ảnh' } = Astro.props;
+const KIND_LABEL: Record<GalleryItem['kind'], string> = {
+  gameplay: 'Gameplay',
+  render: '3D Render',
+  concept: 'Concept (Minh họa)',
+  texture: 'Texture',
+  'model-preview': 'Model Preview',
+};
+---
+{items.length > 0 && (
+  <section class="gallery-section">
+    <h2 class="section-heading">{title}</h2>
+    <div class="gallery-grid">
+      {items.map((item) => (
+        <figure class="gallery-card">
+          <button
+            type="button"
+            class="gallery-thumb-btn"
+            data-lightbox-src={withBase(item.src)}
+            data-lightbox-caption={item.caption}
+            data-lightbox-alt={item.alt}
+            aria-label={`Phóng to: ${item.caption}`}
+          >
+            <img src={withBase(item.src)} alt={item.alt} loading="lazy" />
+            <span class="gallery-kind">{KIND_LABEL[item.kind]}</span>
+          </button>
+          <figcaption>
+            {item.caption}
+            {item.source && <span class="gallery-src"> — {item.source}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-4) 0;
+  }
+  .gallery-card {
+    margin: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-surface-muted);
+  }
+  .gallery-thumb-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  .gallery-thumb-btn img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+  }
+  .gallery-kind {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    font-size: 0.68rem;
+    font-weight: 650;
+    padding: 2px 7px;
+    border-radius: var(--radius-full);
+    background: rgba(16, 20, 28, 0.8);
+    color: #fff;
+  }
+  .gallery-card figcaption {
+    padding: 9px 11px;
+    font-size: 0.81rem;
+    color: var(--color-text-secondary);
+    line-height: 1.4;
+  }
+  .gallery-src {
+    color: var(--color-text-muted);
+  }
+</style>

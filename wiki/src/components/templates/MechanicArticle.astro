@@ -1,0 +1,35 @@
+---
+import Gallery from '@/components/game-data/Gallery.astro';
+import type { ArticleData } from '@/lib/validation';
+
+interface Props {
+  article: Extract<ArticleData, { type: 'mechanic' }>;
+}
+
+const { article } = Astro.props;
+---
+<div class="prose"><slot /></div>
+
+{article.commands && article.commands.length > 0 && (
+  <section>
+    <h2 class="section-heading">Lệnh &amp; Trigger Liên Quan</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th>Lệnh / Tương tác</th><th>Đối tượng</th><th>Mô tả</th></tr>
+        </thead>
+        <tbody>
+          {article.commands.map((c) => (
+            <tr>
+              <td><span class="mono-id">{c.command}</span></td>
+              <td>{c.role ?? 'Người chơi'}</td>
+              <td>{c.description}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+<Gallery items={article.gallery} />

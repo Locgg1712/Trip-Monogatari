@@ -1,0 +1,378 @@
+---
+import WikiLayout from '@/layouts/WikiLayout.astro';
+import Icon from '@/components/common/Icon.astro';
+import ItemCard from '@/components/cards/ItemCard.astro';
+import MobCard from '@/components/cards/MobCard.astro';
+import { getTopLevelCategories } from '@/data/categories';
+import { SITE } from '@/data/site';
+import { getCategoryCounts, getPublishedArticles, getTypeLabel } from '@/lib/content';
+import { articleUrl, categoryUrl, withBase } from '@/lib/url';
+
+const allArticles = await getPublishedArticles();
+const counts = getCategoryCounts(allArticles);
+const topCategories = getTopLevelCategories();
+
+const featuredBosses = allArticles
+  .filter((e) => e.data.type === 'boss')
+  .sort((a, b) => (b.data.type === 'boss' ? b.data.health : 0) - (a.data.type === 'boss' ? a.data.health : 0))
+  .slice(0, 4);
+
+const featuredItems = allArticles
+  .filter((e) => e.data.type === 'item' && ['item-lux-sunbreak-greatsword', 'item-forsaken-sculk-scythe', 'item-astral-void-blade', 'whq-warden-chestplate'].includes(e.data.id))
+  .slice(0, 4);
+
+const featuredMechanics = allArticles
+  .filter((e) => e.data.type === 'mechanic')
+  .slice(0, 6);
+
+const recentUpdates = [...allArticles]
+  .sort((a, b) => b.data.updatedAt.localeCompare(a.data.updatedAt))
+  .slice(0, 8);
+---
+<WikiLayout title={SITE.title} description={SITE.description}>
+  <section class="hero-card">
+    <div class="hero-copy">
+      <div class="hero-badges">
+        <span class="badge info">Minecraft {SITE.gameVersion}</span>
+        <span class="badge primary">Project v{SITE.projectVersion}</span>
+        <span class="badge success">Zero-Shader • Vanilla Client</span>
+      </div>
+      <h1>Bách Khoa Toàn Thư <span>Trip Monogatari</span></h1>
+      <p>
+        Hệ thống tra cứu dữ liệu chuẩn hóa cho máy chủ RPG <strong>Trip Monogatari</strong>
+        (PaperMC {SITE.gameVersion} · {SITE.javaVersion}). Toàn bộ chỉ số, công thức, bảng rơi đồ và
+        liên kết hai chiều đều được sinh từ dữ liệu nguồn xác thực của dự án.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" id="heroSearchBtn">
+          <Icon name="search" size={16} />
+          <span>Tìm kiếm nhanh (Ctrl+K)</span>
+        </button>
+        <a href={withBase('/wiki/guides/lo-trinh-tan-thu/')} class="btn-secondary">
+          Lộ trình tân thủ A–Z
+        </a>
+        <a href={categoryUrl('bosses')} class="btn-secondary">
+          Xem 20 Boss 3D
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-tile"><strong>{SITE.counts.bossEncounters}</strong><span>Boss 3D ({SITE.counts.bossModels} rig)</span></div>
+      <div class="stat-tile"><strong>{SITE.counts.bossRewards}</strong><span>Phần thưởng Boss V2</span></div>
+      <div class="stat-tile"><strong>{SITE.counts.enderEyes}</strong><span>Mắt Ender 3D</span></div>
+      <div class="stat-tile"><strong>{SITE.counts.datapacks}</strong><span>Datapacks 26.3</span></div>
+      <div class="stat-tile"><strong>{SITE.counts.fish}</strong><span>Loài cá 3 chiều</span></div>
+      <div class="stat-tile"><strong>{allArticles.length}</strong><span>Bài viết Wiki</span></div>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="hs-head">
+      <h2>Khám Phá Theo Danh Mục</h2>
+      <a href={withBase('/search/')}>Tìm kiếm toàn văn →</a>
+    </div>
+    <div class="portal-grid">
+      {topCategories.map((cat) => (
+        <a href={categoryUrl(cat.id)} class="portal-tile">
+          <div class="pt-ico"><Icon name={cat.icon} size={20} /></div>
+          <div class="pt-body">
+            <div class="pt-top">
+              <strong>{cat.shortLabel}</strong>
+              <span class="pt-count">{counts.get(cat.id) ?? 0}</span>
+            </div>
+            <p>{cat.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {featuredBosses.length > 0 && (
+    <section class="home-section">
+      <div class="hs-head">
+        <h2>Boss Thế Giới Nổi Bật</h2>
+        <a href={categoryUrl('bosses')}>Xem toàn bộ 20 Boss →</a>
+      </div>
+      <div class="card-grid">
+        {featuredBosses.map((b) => <MobCard entry={b} />)}
+      </div>
+    </section>
+  )}
+
+  {featuredItems.length > 0 && (
+    <section class="home-section">
+      <div class="hs-head">
+        <h2>Trang Bị &amp; Thần Binh Tiêu Biểu</h2>
+        <a href={categoryUrl('items')}>Xem tất cả vật phẩm →</a>
+      </div>
+      <div class="card-grid">
+        {featuredItems.map((item) => <ItemCard entry={item} />)}
+      </div>
+    </section>
+  )}
+
+  <section class="home-section two-col">
+    <div class="panel-box">
+      <div class="hs-head">
+        <h2>Hệ Thống &amp; Cơ Chế Cốt Lõi</h2>
+        <a href={categoryUrl('mechanics')}>Tất cả →</a>
+      </div>
+      <ul class="compact-list">
+        {featuredMechanics.map((m) => (
+          <li>
+            <a href={articleUrl(m.data.slug)}>
+              <strong>{m.data.title}</strong>
+              <span>{m.data.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="panel-box">
+      <div class="hs-head">
+        <h2>Cập Nhật Gần Đây</h2>
+        <a href={withBase('/wiki/technical/changelog/')}>Changelog →</a>
+      </div>
+      <ul class="compact-list">
+        {recentUpdates.map((u) => (
+          <li>
+            <a href={articleUrl(u.data.slug)} class="update-row">
+              <strong>{u.data.title}</strong>
+              <span class="badge">{getTypeLabel(u.data.type)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('heroSearchBtn')?.addEventListener('click', () => {
+      const fn = (window as any).__tmOpenSearch;
+      if (typeof fn === 'function') fn('');
+    });
+  </script>
+</WikiLayout>
+
+<style>
+  .hero-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-6);
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: var(--space-3);
+  }
+  .hero-copy h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    line-height: 1.15;
+    margin: 0 0 var(--space-3);
+  }
+  .hero-copy h1 span {
+    color: var(--color-primary);
+  }
+  .hero-copy p {
+    color: var(--color-text-secondary);
+    font-size: 0.98rem;
+    margin: 0 0 var(--space-5);
+    max-width: 58ch;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-primary-hover);
+    color: #fff;
+    text-decoration: none;
+  }
+  .btn-secondary {
+    background: var(--color-surface-muted);
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+  .btn-secondary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-content: center;
+  }
+  .stat-tile {
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-tile strong {
+    font-size: 1.4rem;
+    line-height: 1.15;
+    color: var(--color-primary);
+  }
+  .stat-tile span {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+  }
+  .home-section {
+    margin-bottom: var(--space-8);
+  }
+  .hs-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: var(--space-3);
+  }
+  .hs-head h2 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  .hs-head a {
+    font-size: 0.87rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .portal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: var(--space-3);
+  }
+  .portal-tile {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    transition: border-color 0.14s ease, transform 0.14s ease;
+  }
+  .portal-tile:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+  .pt-ico {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pt-body {
+    min-width: 0;
+    flex: 1;
+  }
+  .pt-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .pt-count {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    background: var(--color-surface-muted);
+    padding: 1px 7px;
+    border-radius: var(--radius-full);
+  }
+  .portal-tile p {
+    margin: 4px 0 0;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    line-height: 1.42;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+  .panel-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+  }
+  .compact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .compact-list a {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+  }
+  .compact-list a.update-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .compact-list a:hover {
+    background: var(--color-surface-muted);
+    text-decoration: none;
+  }
+  .compact-list a span {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+  @media (max-width: 960px) {
+    .hero-card {
+      grid-template-columns: 1fr;
+      padding: var(--space-6);
+    }
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

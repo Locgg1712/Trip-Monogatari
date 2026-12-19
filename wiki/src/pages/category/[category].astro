@@ -1,0 +1,39 @@
+---
+import CategoryLayout from '@/layouts/CategoryLayout.astro';
+import ItemCard from '@/components/cards/ItemCard.astro';
+import MobCard from '@/components/cards/MobCard.astro';
+import BiomeCard from '@/components/cards/BiomeCard.astro';
+import { CATEGORIES, type CategoryDef } from '@/data/categories';
+import { getArticlesForCategory, getPublishedArticles, type WikiEntry } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const allArticles = await getPublishedArticles();
+  return CATEGORIES.map((category) => ({
+    params: { category: category.id },
+    props: {
+      category,
+      entries: getArticlesForCategory(allArticles, category.id),
+    },
+  }));
+}
+
+interface Props {
+  category: CategoryDef;
+  entries: WikiEntry[];
+}
+
+const { category, entries } = Astro.props;
+---
+<CategoryLayout category={category} entries={entries}>
+  <div class="card-grid">
+    {entries.map((entry) => {
+      if (entry.data.type === 'boss' || entry.data.type === 'mob') {
+        return <MobCard entry={entry} />;
+      }
+      if (entry.data.type === 'biome' || entry.data.type === 'structure') {
+        return <BiomeCard entry={entry} />;
+      }
+      return <ItemCard entry={entry} />;
+    })}
+  </div>
+</CategoryLayout>

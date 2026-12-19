@@ -1,0 +1,53 @@
+[data-theme='dark'] {
+  --color-bg: #111319;
+  --color-surface: #181b24;
+  --color-surface-muted: #202431;
+  --color-surface-hover: #282d3d;
+  --color-text: #e9ecf2;
+  --color-text-secondary: #cfd5e2;
+  --color-text-muted: #98a2b8;
+  --color-border: #2c3244;
+  --color-border-strong: #3b435a;
+  --color-primary: #a58df0;
+  --color-primary-hover: #beaaff;
+  --color-primary-soft: rgba(165, 141, 240, 0.16);
+  --color-accent: #e5be67;
+  --color-accent-soft: rgba(229, 190, 103, 0.14);
+  --color-link: #b8a3f7;
+  --color-link-hover: #d3c5ff;
+  --color-code-bg: #222736;
+
+  --color-success: #4ade80;
+  --color-success-soft: rgba(74, 222, 128, 0.14);
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgba(251, 191, 36, 0.14);
+  --color-danger: #f87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.14);
+  --color-info: #60a5fa;
+  --color-info-soft: rgba(96, 165, 250, 0.14);
+
+  --tier-common: #94a3b8;
+  --tier-uncommon: #4ade80;
+  --tier-rare: #60a5fa;
+  --tier-epic: #c084fc;
+  --tier-legendary: #facc15;
+  --tier-world: #f87171;
+
+  --origin-trip: #b8a3f7;
+  --origin-stellarity: #c4b5fd;
+  --origin-incendium: #fb923c;
+  --origin-terralith: #4ade80;
+  --origin-dnt: #2dd4bf;
+  --origin-structory: #38bdf8;
+  --origin-katter: #fb7185;
+  --origin-vanilla: #94a3b8;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.56);
+
+  --mc-slot-bg: #2a2f3e;
+  --mc-slot-border: #171a22;
+  --mc-slot-bevel-light: #434a61;
+  --mc-slot-bevel-dark: #141720;
+}

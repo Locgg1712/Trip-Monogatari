@@ -1,0 +1,16 @@
+---
+import LootTable from '@/components/game-data/LootTable.astro';
+import Gallery from '@/components/game-data/Gallery.astro';
+import type { ArticleData } from '@/lib/validation';
+import type { WikiEntry } from '@/lib/content';
+
+interface Props {
+  article: Extract<ArticleData, { type: 'structure' }>;
+  allArticles: WikiEntry[];
+}
+
+const { article, allArticles } = Astro.props;
+---
+<div class="prose"><slot /></div>
+<LootTable title="Chiến Lợi Phẩm Đặc Trưng" entries={article.lootTable} allArticles={allArticles} />
+<Gallery items={article.gallery} />

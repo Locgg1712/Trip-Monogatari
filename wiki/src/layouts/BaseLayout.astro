@@ -1,0 +1,139 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/themes.css';
+import '@/styles/global.css';
+import '@/styles/typography.css';
+import '@/styles/layout.css';
+import { SITE } from '@/data/site';
+import { withBase } from '@/lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  image,
+  canonicalPath,
+} = Astro.props;
+
+const fullTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
+const canonicalUrl = canonicalPath
+  ? `${SITE.siteUrl}${withBase(canonicalPath)}`
+  : `${SITE.siteUrl}${Astro.url.pathname}`;
+const ogImage = image ? `${SITE.siteUrl}${withBase(image)}` : undefined;
+---
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try {
+        const stored = localStorage.getItem('tm_wiki_theme');
+        if (stored === 'dark' || stored === 'light') {
+          document.documentElement.setAttribute('data-theme', stored);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Chuyển tới nội dung chính</a>
+    <slot />
+
+    <dialog id="lightboxDialog" class="lightbox-dialog" aria-label="Xem ảnh phóng to">
+      <div class="lb-head">
+        <span id="lbCaption">Ảnh phóng to</span>
+        <button id="lbClose" type="button" class="icon-btn" aria-label="Đóng ảnh">✕</button>
+      </div>
+      <div class="lb-body">
+        <img id="lbImg" src="" alt="" />
+      </div>
+    </dialog>
+
+    <script>
+      const themeBtn = document.getElementById('themeToggle');
+      themeBtn?.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('tm_wiki_theme', next); } catch {}
+      });
+
+      const lb = document.getElementById('lightboxDialog') as HTMLDialogElement | null;
+      const lbImg = document.getElementById('lbImg') as HTMLImageElement | null;
+      const lbCap = document.getElementById('lbCaption');
+      const lbClose = document.getElementById('lbClose');
+      document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!lb || !lbImg) return;
+          lbImg.src = btn.dataset.lightboxSrc || '';
+          lbImg.alt = btn.dataset.lightboxAlt || '';
+          if (lbCap) lbCap.textContent = btn.dataset.lightboxCaption || '';
+          lb.showModal();
+        });
+      });
+      lbClose?.addEventListener('click', () => lb?.close());
+      lb?.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    </script>
+  </body>
+</html>
+
+<style>
+  .lightbox-dialog {
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+    max-width: min(960px, 94vw);
+    max-height: 92vh;
+    box-shadow: var(--shadow-lg);
+  }
+  .lightbox-dialog::backdrop {
+    background: rgba(10, 12, 20, 0.78);
+  }
+  .lb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .lb-body {
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    background: var(--color-surface-muted);
+  }
+  .lb-body img {
+    max-height: 76vh;
+    width: auto;
+    border-radius: var(--radius-sm);
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import WikiLayout from '@/layouts/WikiLayout.astro';
+import { withBase, categoryUrl } from '@/lib/url';
+---
+<WikiLayout title="404 — Không Tìm Thấy Trang" description="Trang bạn đang tìm không tồn tại hoặc đã đổi đường dẫn.">
+  <section class="not-found">
+    <div class="nf-code">404</div>
+    <h1>Không tìm thấy trang Wiki này</h1>
+    <p>Bài viết có thể đã đổi slug hoặc chưa được xuất bản. Hãy dùng tìm kiếm hoặc quay về danh mục chính.</p>
+    <div class="nf-actions">
+      <a href={withBase('/')} class="nf-btn primary">Về Trang Chủ</a>
+      <a href={withBase('/search/')} class="nf-btn">Tìm Kiếm Toàn Văn</a>
+      <a href={categoryUrl('bosses')} class="nf-btn">20 Boss 3D</a>
+    </div>
+  </section>
+</WikiLayout>
+
+<style>
+  .not-found {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-10) var(--space-6);
+    text-align: center;
+  }
+  .nf-code {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1;
+    margin-bottom: var(--space-2);
+  }
+  .not-found h1 {
+    font-family: var(--font-serif);
+    margin: 0 0 8px;
+  }
+  .not-found p {
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-5);
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .nf-btn {
+    padding: 9px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  .nf-btn.primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+  }
+  .nf-btn:hover {
+    text-decoration: none;
+    border-color: var(--color-primary);
+  }
+</style>

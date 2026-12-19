@@ -1,0 +1,140 @@
+---
+interface Props {
+  bossName: string;
+  baseHp: number;
+  baseDmg?: number;
+  tierKey: 'MINI_BOSS' | 'DUNGEON_BOSS' | 'RAID_BOSS' | 'WORLD_BOSS';
+}
+
+const { bossName, baseHp, baseDmg = 10, tierKey } = Astro.props;
+---
+<div
+  class="boss-calc"
+  data-boss-calc
+  data-base-hp={baseHp}
+  data-base-dmg={baseDmg}
+  data-tier-key={tierKey}
+>
+  <div class="bc-head">
+    <strong>Máy Tính Scaling Tổ Đội — {bossName}</strong>
+    <span class="badge info">Công thức V1 (STATUS.md B3)</span>
+  </div>
+  <div class="bc-controls">
+    <label for="partySizeRange">
+      Số người tham chiến (high-water mark, tối đa 10): <strong data-calc-n>1</strong>
+    </label>
+    <input id="partySizeRange" type="range" min="1" max="12" value="1" data-calc-range />
+  </div>
+  <div class="bc-outputs">
+    <div class="bc-stat">
+      <span class="bc-label">HP Thực Tế</span>
+      <strong data-calc-hp>{baseHp.toLocaleString('vi-VN')} HP</strong>
+    </div>
+    <div class="bc-stat">
+      <span class="bc-label">Hệ Số HP</span>
+      <strong data-calc-hpmult>1.00×</strong>
+    </div>
+    <div class="bc-stat">
+      <span class="bc-label">Hệ Số DMG Boss</span>
+      <strong data-calc-dmgmult>1.00×</strong>
+    </div>
+  </div>
+  <p class="bc-note">
+    {tierKey === 'WORLD_BOSS'
+      ? 'World Boss hỗ trợ Solo Factor: khi N = 1, HP ×0.75 và DMG ×0.85. Từ N ≥ 2 áp dụng đường cong giảm dần V1.'
+      : 'Đường cong giảm dần V1: HP = Base × (1 + a × (min(N, 10) − 1)^b). Sát thương giới hạn tối đa 6 người thêm.'}
+  </p>
+</div>
+
+<script>
+  const CURVES: Record<string, { a: number; b: number; kDmg: number; soloHp: number; soloDmg: number }> = {
+    MINI_BOSS: { a: 0.35, b: 0.70, kDmg: 0.06, soloHp: 1.0, soloDmg: 1.0 },
+    DUNGEON_BOSS: { a: 0.50, b: 0.72, kDmg: 0.08, soloHp: 1.0, soloDmg: 1.0 },
+    RAID_BOSS: { a: 0.55, b: 0.72, kDmg: 0.08, soloHp: 1.0, soloDmg: 1.0 },
+    WORLD_BOSS: { a: 0.65, b: 0.75, kDmg: 0.08, soloHp: 0.75, soloDmg: 0.85 },
+  };
+  document.querySelectorAll<HTMLElement>('[data-boss-calc]').forEach((box) => {
+    const baseHp = Number(box.dataset.baseHp || 100);
+    const tier = box.dataset.tierKey || 'RAID_BOSS';
+    const curve = CURVES[tier] || CURVES.RAID_BOSS;
+    const range = box.querySelector<HTMLInputElement>('[data-calc-range]');
+    const outN = box.querySelector('[data-calc-n]');
+    const outHp = box.querySelector('[data-calc-hp]');
+    const outHpMult = box.querySelector('[data-calc-hpmult]');
+    const outDmgMult = box.querySelector('[data-calc-dmgmult]');
+    if (!range) return;
+    const update = () => {
+      const n = Number(range.value);
+      const effN = Math.min(n, 10);
+      const hpMult = n === 1 ? curve.soloHp : 1 + curve.a * Math.pow(effN - 1, curve.b);
+      const dmgMult = n === 1 ? curve.soloDmg : 1 + curve.kDmg * Math.min(effN - 1, 6);
+      if (outN) outN.textContent = String(n);
+      if (outHp) outHp.textContent = `${Math.round(baseHp * hpMult).toLocaleString('vi-VN')} HP`;
+      if (outHpMult) outHpMult.textContent = `${hpMult.toFixed(2)}×`;
+      if (outDmgMult) outDmgMult.textContent = `${dmgMult.toFixed(2)}×`;
+    };
+    range.addEventListener('input', update);
+    update();
+  });
+</script>
+
+<style>
+  .boss-calc {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
+    padding: var(--space-4);
+    margin: var(--space-4) 0;
+  }
+  .bc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: var(--space-3);
+  }
+  .bc-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.9rem;
+    margin-bottom: var(--space-3);
+  }
+  .bc-controls input[type='range'] {
+    width: 100%;
+    accent-color: var(--color-primary);
+  }
+  .bc-outputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+  .bc-stat {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .bc-label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+  .bc-stat strong {
+    font-size: 1.05rem;
+    color: var(--color-primary);
+  }
+  .bc-note {
+    margin: var(--space-3) 0 0;
+    font-size: 0.81rem;
+    color: var(--color-text-muted);
+  }
+  @media (max-width: 600px) {
+    .bc-outputs {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

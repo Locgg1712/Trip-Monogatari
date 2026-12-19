@@ -1,0 +1,138 @@
+---
+import { getTypeLabel, type WikiEntry } from '@/lib/content';
+import { getOriginMeta } from '@/lib/versions';
+import { articleUrl, withBase } from '@/lib/url';
+
+interface Props {
+  entry: WikiEntry;
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const originMeta = getOriginMeta(d.origin);
+const sub = d.type === 'item'
+  ? (d.itemCategory ?? (d.tier ? `Tier ${d.tier}` : getTypeLabel(d.type)))
+  : getTypeLabel(d.type);
+---
+<a
+  href={articleUrl(d.slug)}
+  class="wiki-card item-card"
+  data-search={`${d.title} ${d.description} ${d.id} ${(d.aliases ?? []).join(' ')} ${d.tags.join(' ')}`.toLowerCase()}
+  data-category={d.category.join(',')}
+  data-tags={d.tags.join(',')}
+  data-type={d.type}
+  data-origin={d.origin}
+  data-tier={d.tier ?? ''}
+  data-rarity={d.type === 'item' ? (d.rarity ?? '') : ''}
+  data-version={d.gameVersions.join(',')}
+>
+  <div class="wc-media">
+    {d.icon ? (
+      <img
+        src={withBase(d.icon)}
+        alt={d.title}
+        class={d.pixelArt ? 'px-icon' : ''}
+        loading="lazy"
+        width="56"
+        height="56"
+      />
+    ) : (
+      <span class="wc-placeholder">{d.title.slice(0, 2).toUpperCase()}</span>
+    )}
+  </div>
+  <div class="wc-body">
+    <div class="wc-badges">
+      <span class="wc-tag">{sub}</span>
+      {d.origin !== 'trip-monogatari' && <span class="wc-origin">{originMeta.shortLabel}</span>}
+    </div>
+    <h3 class="wc-title">{d.title}</h3>
+    <p class="wc-desc">{d.description}</p>
+  </div>
+</a>
+
+<style>
+  .wiki-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    overflow: hidden;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .wiki-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+  }
+  .wc-media {
+    height: 112px;
+    background: var(--color-surface-muted);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .wc-media img {
+    max-height: 88px;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+  }
+  .wc-media img.px-icon {
+    width: 56px;
+    height: 56px;
+  }
+  .wc-placeholder {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    opacity: 0.55;
+  }
+  .wc-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+  }
+  .wc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .wc-tag,
+  .wc-origin {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+  .wc-origin {
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+  }
+  .wc-title {
+    margin: 2px 0 0;
+    font-size: 0.96rem;
+    font-weight: 650;
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+  .wc-desc {
+    margin: 0;
+    font-size: 0.81rem;
+    line-height: 1.45;
+    color: var(--color-text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

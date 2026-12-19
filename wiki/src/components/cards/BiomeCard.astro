@@ -1,0 +1,105 @@
+---
+import { type WikiEntry } from '@/lib/content';
+import { articleUrl, withBase } from '@/lib/url';
+
+interface Props {
+  entry: WikiEntry;
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const dim = d.type === 'biome' || d.type === 'structure' ? d.dimension : '';
+const cover = d.image ?? d.icon;
+---
+<a
+  href={articleUrl(d.slug)}
+  class="biome-card"
+  data-search={`${d.title} ${d.description} ${d.id} ${dim} ${d.tags.join(' ')}`.toLowerCase()}
+  data-category={d.category.join(',')}
+  data-tags={d.tags.join(',')}
+  data-type={d.type}
+  data-origin={d.origin}
+  data-version={d.gameVersions.join(',')}
+>
+  <div class="bc-media">
+    {cover ? (
+      <img src={withBase(cover)} alt={d.title} loading="lazy" />
+    ) : (
+      <span class="bc-fallback">{d.title.slice(0, 2).toUpperCase()}</span>
+    )}
+    {dim && <span class="bc-dim">{dim}</span>}
+  </div>
+  <div class="bc-body">
+    <h3>{d.title}</h3>
+    <p>{d.description}</p>
+  </div>
+</a>
+
+<style>
+  .biome-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    overflow: hidden;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .biome-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+  }
+  .bc-media {
+    position: relative;
+    height: 140px;
+    background: var(--color-surface-muted);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bc-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .bc-fallback {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    opacity: 0.5;
+  }
+  .bc-dim {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    font-size: 0.7rem;
+    font-weight: 650;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+    background: rgba(16, 20, 28, 0.82);
+    color: #fff;
+  }
+  .bc-body {
+    padding: 12px;
+  }
+  .bc-body h3 {
+    margin: 0 0 4px;
+    font-size: 0.96rem;
+    font-weight: 650;
+  }
+  .bc-body p {
+    margin: 0;
+    font-size: 0.81rem;
+    color: var(--color-text-muted);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

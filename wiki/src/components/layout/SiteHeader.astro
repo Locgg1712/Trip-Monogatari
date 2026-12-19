@@ -1,0 +1,78 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import MainNavigation from '@/components/navigation/MainNavigation.astro';
+import { SITE } from '@/data/site';
+import { withBase } from '@/lib/url';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+<header class="site-header">
+  <div class="header-inner">
+    <button
+      id="sidebarToggle"
+      class="icon-btn menu-toggle"
+      type="button"
+      aria-label="Mở menu danh mục"
+      aria-controls="wikiSidebar"
+      aria-expanded="false"
+    >
+      <Icon name="menu" size={18} />
+    </button>
+
+    <a href={withBase('/')} class="brand-link" aria-label={SITE.title}>
+      <img src={withBase('/favicon.svg')} alt="" class="brand-mark" width="32" height="32" />
+      <span>
+        {SITE.shortTitle}
+        <span class="brand-subtitle"> Wiki</span>
+      </span>
+    </a>
+
+    <MainNavigation currentPath={currentPath} />
+
+    <div class="header-spacer"></div>
+
+    <div class="header-actions">
+      <button
+        id="searchTrigger"
+        class="search-trigger"
+        type="button"
+        aria-label="Tìm kiếm trong Wiki (Ctrl+K)"
+      >
+        <Icon name="search" size={16} />
+        <span class="search-trigger-text">Tìm kiếm...</span>
+        <kbd class="search-kbd">Ctrl+K</kbd>
+      </button>
+
+      <button
+        id="themeToggle"
+        class="icon-btn"
+        type="button"
+        aria-label="Chuyển giao diện Sáng / Tối"
+        title="Chuyển giao diện Sáng / Tối"
+      >
+        <span class="theme-ico-light"><Icon name="moon" size={17} /></span>
+        <span class="theme-ico-dark"><Icon name="sun" size={17} /></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .brand-subtitle {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  .theme-ico-dark {
+    display: none;
+  }
+  :global([data-theme='dark']) .theme-ico-light {
+    display: none;
+  }
+  :global([data-theme='dark']) .theme-ico-dark {
+    display: inline-flex;
+  }
+</style>

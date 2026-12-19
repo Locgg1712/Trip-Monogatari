@@ -1,0 +1,32 @@
+export const SITE = {
+  title: 'Trip Monogatari Wiki',
+  shortTitle: 'Trip Monogatari',
+  description:
+    'Bách khoa toàn thư chính thức cho Trip Monogatari — Máy chủ RPG PaperMC 26.3, 100% Client Vanilla, Zero-Shader Resource Pack.',
+  lang: 'vi',
+  siteUrl: 'https://locgg1712.github.io',
+  basePath: '/Trip-Monogatari',
+  repoUrl: 'https://github.com/Locgg1712/Trip-Monogatari',
+  docsUrl: 'https://github.com/Locgg1712/Trip-Monogatari/tree/main/wiki',
+  gameVersion: '26.3',
+  projectVersion: '2.0.0',
+  javaVersion: 'Java 25 LTS',
+  rpVersion: '26.3-zero-shader',
+  rpStats: {
+    files: 5837,
+    sizeMb: '20.49',
+    sha1: 'bd986438d020da9b3037525fdb343c43787587bf',
+  },
+  counts: {
+    datapacks: 31,
+    bossEncounters: 20,
+    bossModels: 22,
+    bossRewards: 24,
+    enderEyes: 16,
+    enderEyesRequired: 12,
+    artifacts: 16,
+    fish: 40,
+    advancements: 92,
+  },
+  updatedAt: '2026-12-19',
+} as const;

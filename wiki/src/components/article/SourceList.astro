@@ -1,0 +1,74 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import type { Source } from '@/lib/validation';
+
+interface Props {
+  sources?: Source[];
+}
+
+const { sources = [] } = Astro.props;
+
+const TYPE_LABEL: Record<Source['type'], string> = {
+  official: 'Chính thức',
+  'in-game': 'Trong game',
+  'source-code': 'Mã nguồn',
+  community: 'Cộng đồng',
+  testing: 'Thử nghiệm',
+  other: 'Khác',
+};
+---
+{sources.length > 0 && (
+  <section class="source-list" aria-label="Nguồn tham khảo">
+    <h2 class="section-heading">Nguồn Tham Khảo &amp; Xác Minh</h2>
+    <ol>
+      {sources.map((src) => (
+        <li>
+          <span class="badge">{TYPE_LABEL[src.type]}</span>
+          {src.url ? (
+            <a href={src.url} target="_blank" rel="noopener noreferrer" class="src-link">
+              {src.title}
+              <Icon name="external" size={12} />
+            </a>
+          ) : (
+            <span class="src-title">{src.title}</span>
+          )}
+          {src.note && <span class="src-note"> — {src.note}</span>}
+          {src.accessedAt && <span class="src-date"> (đối chiếu {src.accessedAt})</span>}
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+
+<style>
+  .source-list ol {
+    margin: 0;
+    padding-left: 1.4rem;
+    font-size: 0.89rem;
+    color: var(--color-text-secondary);
+  }
+  .source-list li {
+    margin-bottom: 8px;
+    display: list-item;
+  }
+  .source-list .badge {
+    margin-right: 6px;
+    font-size: 0.7rem;
+    padding: 2px 7px;
+  }
+  .src-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 550;
+  }
+  .src-title {
+    font-weight: 550;
+    color: var(--color-text);
+  }
+  .src-note,
+  .src-date {
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+  }
+</style>

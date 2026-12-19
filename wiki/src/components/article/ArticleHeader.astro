@@ -1,0 +1,113 @@
+---
+import VersionBadge from '@/components/common/VersionBadge.astro';
+import { getTypeLabel } from '@/lib/content';
+import { withBase } from '@/lib/url';
+import type { ArticleData } from '@/lib/validation';
+
+interface Props {
+  article: ArticleData;
+}
+
+const { article } = Astro.props;
+const typeLabel = getTypeLabel(article.type);
+---
+<header class="article-header" data-pagefind-body>
+  <div class="article-header-top">
+    {article.icon && (
+      <div class="article-icon-box">
+        <img
+          src={withBase(article.icon)}
+          alt={article.title}
+          class={article.pixelArt ? 'px-icon' : ''}
+          width="56"
+          height="56"
+        />
+      </div>
+    )}
+    <div class="article-header-meta">
+      <div class="article-kicker">
+        <span class="badge accent">{typeLabel}</span>
+        {article.tier && <span class="badge warning">Tier {article.tier}</span>}
+        <VersionBadge
+          gameVersions={article.gameVersions}
+          projectVersions={article.projectVersions}
+          origin={article.origin}
+          verification={article.verification}
+          status={article.status}
+        />
+      </div>
+      <h1 class="article-title" data-pagefind-meta="title">{article.title}</h1>
+      <p class="article-description">{article.description}</p>
+    </div>
+  </div>
+  {article.status === 'deprecated' && (
+    <div class="callout warn" role="note">
+      <div class="callout-title">Nội dung đã cũ (Deprecated)</div>
+      Bài viết này mô tả cơ chế/vật phẩm đã được thay thế hoặc gỡ bỏ trong phiên bản hiện hành. Vui lòng kiểm tra các bài liên quan bên dưới.
+    </div>
+  )}
+</header>
+
+<style>
+  .article-header {
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .article-header-top {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+  .article-icon-box {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+  .article-icon-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .article-header-meta {
+    min-width: 0;
+    flex: 1;
+  }
+  .article-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+  .article-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 8px;
+    color: var(--color-text);
+  }
+  .article-description {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+  }
+  @media (max-width: 600px) {
+    .article-header-top {
+      flex-direction: column;
+    }
+    .article-icon-box {
+      width: 56px;
+      height: 56px;
+    }
+  }
+</style>

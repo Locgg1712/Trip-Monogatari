@@ -1,0 +1,59 @@
+---
+import { MAIN_NAV } from '@/data/navigation';
+import { withBase } from '@/lib/url';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const base = withBase('/');
+const rel = currentPath.startsWith(base)
+  ? '/' + currentPath.slice(base.length)
+  : currentPath;
+---
+<nav class="main-nav" aria-label="Menu chính">
+  {MAIN_NAV.map((item) => {
+    const isActive =
+      item.match === '/'
+        ? rel === '/' || rel === ''
+        : rel.startsWith(item.match ?? item.href);
+    return (
+      <a href={withBase(item.href)} class={`nav-pill ${isActive ? 'active' : ''}`} aria-current={isActive ? 'page' : undefined}>
+        {item.label}
+      </a>
+    );
+  })}
+</nav>
+
+<style>
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-pill {
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    font-size: 0.87rem;
+    font-weight: 550;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .nav-pill:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .nav-pill.active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 650;
+  }
+</style>

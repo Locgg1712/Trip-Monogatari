@@ -1,0 +1,24 @@
+---
+import LootTable from '@/components/game-data/LootTable.astro';
+import Gallery from '@/components/game-data/Gallery.astro';
+import type { ArticleData } from '@/lib/validation';
+import type { WikiEntry } from '@/lib/content';
+
+interface Props {
+  article: Extract<ArticleData, { type: 'mob' }>;
+  allArticles: WikiEntry[];
+}
+
+const { article, allArticles } = Astro.props;
+---
+<div class="prose"><slot /></div>
+{article.abilities && article.abilities.length > 0 && (
+  <section>
+    <h2 class="section-heading">Kỹ Năng &amp; Hành Vi Đặc Trưng</h2>
+    <div class="prose">
+      <ul>{article.abilities.map((a) => <li>{a}</li>)}</ul>
+    </div>
+  </section>
+)}
+<LootTable title="Vật Phẩm Rơi / Trao Đổi" entries={article.drops} allArticles={allArticles} />
+<Gallery items={article.gallery} />

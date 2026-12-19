@@ -1,0 +1,72 @@
+---
+import { articleUrl, withBase } from '@/lib/url';
+import type { LootEntry } from '@/lib/validation';
+import type { WikiEntry } from '@/lib/content';
+
+interface Props {
+  entries?: LootEntry[];
+  allArticles?: WikiEntry[];
+  title?: string;
+}
+
+const { entries = [], allArticles = [], title = 'Bảng Rơi Đồ (Loot Table)' } = Astro.props;
+const byId = new Map(allArticles.map((a) => [a.data.id, a]));
+---
+{entries.length > 0 && (
+  <section class="loot-section">
+    <h2 class="section-heading">{title}</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Vật phẩm</th>
+            <th>Số lượng</th>
+            <th>Tỉ lệ rơi</th>
+            <th>Điều kiện / Ghi chú</th>
+          </tr>
+        </thead>
+        <tbody>
+          {entries.map((row) => {
+            const linked = byId.get(row.itemId);
+            const icon = row.icon ?? linked?.data.icon;
+            const label = row.label ?? linked?.data.title ?? row.itemId;
+            return (
+              <tr>
+                <td>
+                  <div class="loot-item-cell">
+                    {icon && (
+                      <img src={withBase(icon)} alt="" class="px-icon" loading="lazy" width="24" height="24" />
+                    )}
+                    {linked ? (
+                      <a href={articleUrl(linked.data.slug)}><strong>{label}</strong></a>
+                    ) : (
+                      <strong>{label}</strong>
+                    )}
+                  </div>
+                </td>
+                <td>{row.count ?? '1'}</td>
+                <td>{row.chance ? <span class="badge primary">{row.chance}</span> : <span class="muted">—</span>}</td>
+                <td>{[row.condition, row.note].filter(Boolean).join(' · ') || '—'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+<style>
+  .loot-item-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .loot-item-cell img {
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .muted {
+    color: var(--color-text-muted);
+  }
+</style>

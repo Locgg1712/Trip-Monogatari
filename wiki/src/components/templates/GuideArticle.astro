@@ -1,0 +1,20 @@
+---
+import Gallery from '@/components/game-data/Gallery.astro';
+import type { ArticleData } from '@/lib/validation';
+
+interface Props {
+  article: Extract<ArticleData, { type: 'guide' }>;
+}
+
+const { article } = Astro.props;
+---
+{article.prerequisites && article.prerequisites.length > 0 && (
+  <div class="callout info">
+    <div class="callout-title">Điều kiện chuẩn bị trước</div>
+    <ul style="margin:6px 0 0;padding-left:1.25rem;">
+      {article.prerequisites.map((p) => <li>{p}</li>)}
+    </ul>
+  </div>
+)}
+<div class="prose"><slot /></div>
+<Gallery items={article.gallery} />

@@ -1,0 +1,254 @@
+---
+import WikiLayout from '@/layouts/WikiLayout.astro';
+import Breadcrumbs from '@/components/navigation/Breadcrumbs.astro';
+import { POPULAR_SEARCHES } from '@/data/navigation';
+import { withBase } from '@/lib/url';
+
+const pagefindUrl = withBase('/pagefind/pagefind.js');
+const fallbackUrl = withBase('/search-fallback.json');
+---
+<WikiLayout title="Tìm Kiếm Toàn Văn" description="Tìm kiếm toàn bộ boss, vật phẩm, công thức, cơ chế và hướng dẫn trong Trip Monogatari Wiki.">
+  <Breadcrumbs items={[{ label: 'Trang chủ', href: withBase('/') }, { label: 'Tìm kiếm' }]} />
+
+  <section class="search-page" data-pf-url={pagefindUrl} data-fb-url={fallbackUrl}>
+    <h1>Tìm Kiếm Toàn Văn</h1>
+    <p class="sp-sub">Tìm theo tên tiếng Việt/Anh, ID Minecraft (ví dụ <code>luxtructosaurus</code>, <code>warden</code>), từ khóa hoặc loại nội dung.</p>
+
+    <div class="sp-controls">
+      <input id="spInput" type="search" placeholder="Nhập từ khóa tìm kiếm..." aria-label="Từ khóa tìm kiếm" autofocus />
+      <select id="spType" aria-label="Lọc theo loại bài viết">
+        <option value="">Tất cả loại</option>
+        <option value="boss">Boss 3D</option>
+        <option value="item">Vật phẩm</option>
+        <option value="mob">Sinh vật</option>
+        <option value="block">Khối / Bàn tế</option>
+        <option value="biome">Quần xã</option>
+        <option value="structure">Công trình</option>
+        <option value="recipe">Công thức</option>
+        <option value="mechanic">Cơ chế</option>
+        <option value="guide">Hướng dẫn</option>
+      </select>
+    </div>
+
+    <div class="sp-chips">
+      {POPULAR_SEARCHES.map((t) => (
+        <button type="button" class="sp-chip" data-sp-chip={t}>{t}</button>
+      ))}
+    </div>
+
+    <div id="spStatus" class="sp-status">Nhập từ khóa để bắt đầu tra cứu.</div>
+    <div id="spResults" class="sp-results"></div>
+  </section>
+
+  <script>
+    const root = document.querySelector<HTMLElement>('.search-page');
+    const pfUrl = root?.dataset.pfUrl || '/Trip-Monogatari/pagefind/pagefind.js';
+    const fbUrl = root?.dataset.fbUrl || '/Trip-Monogatari/search-fallback.json';
+    const input = document.getElementById('spInput') as HTMLInputElement | null;
+    const typeSel = document.getElementById('spType') as HTMLSelectElement | null;
+    const statusEl = document.getElementById('spStatus');
+    const resultsEl = document.getElementById('spResults');
+
+    let pf: any = null;
+    let tried = false;
+    let fb: any[] | null = null;
+    let timer: number | undefined;
+
+    function esc(s: string) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    async function init() {
+      if (!tried) {
+        tried = true;
+        try {
+          pf = await import(/* @vite-ignore */ pfUrl);
+          if (typeof pf.init === 'function') await pf.init();
+        } catch {
+          pf = null;
+        }
+      }
+      if (!pf && !fb) {
+        try {
+          const r = await fetch(fbUrl);
+          if (r.ok) fb = await r.json();
+        } catch {
+          fb = null;
+        }
+      }
+    }
+
+    async function execute() {
+      const q = (input?.value || '').trim();
+      const ty = typeSel?.value || '';
+      if (!q && !ty) {
+        if (statusEl) statusEl.textContent = 'Nhập từ khóa để bắt đầu tra cứu.';
+        if (resultsEl) resultsEl.innerHTML = '';
+        return;
+      }
+      if (statusEl) statusEl.textContent = 'Đang tìm kiếm...';
+      await init();
+
+      let rows: { title: string; url: string; excerpt: string; badge?: string }[] = [];
+      if (pf && q) {
+        const filters = ty ? { type: [ty] } : undefined;
+        const res = await pf.search(q, filters ? { filters } : undefined);
+        const top = await Promise.all(res.results.slice(0, 40).map((r: any) => r.data()));
+        rows = top.map((d: any) => ({
+          title: d.meta?.title || d.url,
+          url: d.url,
+          excerpt: d.excerpt || '',
+          badge: d.filters?.type?.[0],
+        }));
+      } else if (fb) {
+        const ql = q.toLowerCase();
+        rows = fb
+          .filter((e) => (!ty || e.type === ty) && (!ql || e.searchText.includes(ql)))
+          .slice(0, 40)
+          .map((e) => ({
+            title: e.title,
+            url: e.url,
+            excerpt: esc(e.excerpt),
+            badge: e.type,
+          }));
+      }
+
+      if (statusEl) statusEl.textContent = `Tìm thấy ${rows.length} kết quả${q ? ` cho "${q}"` : ''}.`;
+      if (resultsEl) {
+        resultsEl.innerHTML = rows.length
+          ? rows
+              .map(
+                (r) => `
+          <a href="${esc(r.url)}" class="sp-row">
+            <div class="sp-row-head">
+              <strong>${esc(r.title)}</strong>
+              ${r.badge ? `<span class="badge">${esc(r.badge)}</span>` : ''}
+            </div>
+            <p>${r.excerpt}</p>
+          </a>`
+              )
+              .join('')
+          : '<div class="sp-empty">Không có bài viết phù hợp.</div>';
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (input && params.get('q')) input.value = params.get('q') || '';
+    if (typeSel && params.get('type')) typeSel.value = params.get('type') || '';
+
+    input?.addEventListener('input', () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => void execute(), 140);
+    });
+    typeSel?.addEventListener('change', () => void execute());
+    document.querySelectorAll<HTMLButtonElement>('[data-sp-chip]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (!input) return;
+        input.value = b.dataset.spChip || '';
+        void execute();
+      });
+    });
+
+    if (input?.value || typeSel?.value) void execute();
+  </script>
+</WikiLayout>
+
+<style>
+  .search-page {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+  .search-page h1 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    margin: 0 0 6px;
+  }
+  .sp-sub {
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-4);
+  }
+  .sp-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: var(--space-3);
+  }
+  .sp-controls input,
+  .sp-controls select {
+    height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    font-size: 0.96rem;
+  }
+  .sp-controls input {
+    flex: 1 1 260px;
+  }
+  .sp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: var(--space-4);
+  }
+  .sp-chip {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-muted);
+    padding: 5px 11px;
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .sp-chip:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  .sp-status {
+    font-size: 0.86rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+  .sp-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sp-results :global(.sp-row) {
+    display: block;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+  }
+  .sp-results :global(.sp-row:hover) {
+    border-color: var(--color-primary);
+    text-decoration: none;
+  }
+  .sp-results :global(.sp-row-head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sp-results :global(.sp-row p) {
+    margin: 5px 0 0;
+    font-size: 0.86rem;
+    color: var(--color-text-secondary);
+  }
+  .sp-results :global(mark) {
+    background: var(--color-accent-soft);
+    color: var(--color-text);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .sp-results :global(.sp-empty) {
+    padding: var(--space-6);
+    text-align: center;
+    color: var(--color-text-muted);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--radius-md);
+  }
+</style>

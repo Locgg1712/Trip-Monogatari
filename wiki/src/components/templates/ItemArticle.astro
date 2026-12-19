@@ -1,0 +1,108 @@
+---
+import RecipeViewer from '@/components/game-data/RecipeViewer.astro';
+import StatTable from '@/components/game-data/StatTable.astro';
+import Gallery from '@/components/game-data/Gallery.astro';
+import type { ArticleData } from '@/lib/validation';
+
+interface Props {
+  article: Extract<ArticleData, { type: 'item' }>;
+}
+
+const { article } = Astro.props;
+const statRows = [
+  article.stats?.damage !== undefined ? { label: 'Sát thương cơ bản', value: `${article.stats.damage} HP` } : null,
+  article.stats?.attackSpeed !== undefined ? { label: 'Tốc độ đánh', value: `${article.stats.attackSpeed}/s` } : null,
+  article.stats?.reach !== undefined ? { label: 'Tầm đánh', value: `${article.stats.reach} block` } : null,
+  article.stats?.armor !== undefined ? { label: 'Giáp (Armor)', value: `${article.stats.armor}` } : null,
+  article.stats?.toughness !== undefined ? { label: 'Độ cứng (Toughness)', value: `${article.stats.toughness}` } : null,
+  article.stats?.knockbackResistance !== undefined ? { label: 'Kháng đẩy lùi', value: `${Math.round(article.stats.knockbackResistance * 100)}%` } : null,
+  article.stats?.luck !== undefined ? { label: 'May mắn (Luck)', value: `+${article.stats.luck}` } : null,
+  article.cooldown !== undefined ? { label: 'Hồi chiêu', value: `${article.cooldown}s` } : null,
+].filter(Boolean) as { label: string; value: string }[];
+---
+{article.flavor && (
+  <blockquote class="item-flavor">{article.flavor}</blockquote>
+)}
+
+{article.ability && (
+  <section class="ability-box">
+    <div class="ab-head">
+      <strong>{article.ability.name}</strong>
+      {article.ability.trigger && <span class="badge primary">{article.ability.trigger}</span>}
+    </div>
+    <p>{article.ability.description}</p>
+  </section>
+)}
+
+{statRows.length > 0 && <StatTable title="Chỉ Số Trang Bị" rows={statRows} />}
+
+{article.craftGrid && (
+  <section>
+    <h2 class="section-heading">Công Thức Chế Tạo</h2>
+    <RecipeViewer
+      grid={article.craftGrid}
+      resultLabel={article.title}
+      resultIcon={article.icon}
+      station={article.craftStation ?? 'Bàn Chế Tạo 3×3 (Crafting Table)'}
+      isCustomStation={Boolean(article.craftStation && article.craftStation !== 'Bàn Chế Tạo 3×3 (Crafting Table)')}
+      note={article.craftNote}
+    />
+  </section>
+)}
+
+{article.obtaining && article.obtaining.length > 0 && (
+  <section>
+    <h2 class="section-heading">Cách Nhận</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th>Phương thức</th><th>Chi tiết</th><th>Tỉ lệ</th></tr>
+        </thead>
+        <tbody>
+          {article.obtaining.map((o) => (
+            <tr>
+              <td><strong>{o.method}</strong></td>
+              <td>{o.description ?? '—'}</td>
+              <td>{o.chance ?? '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+<div class="prose"><slot /></div>
+
+<Gallery items={article.gallery} />
+
+<style>
+  .item-flavor {
+    margin: 0 0 var(--space-4);
+    padding: 10px 14px;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-accent-soft);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--color-text-secondary);
+  }
+  .ability-box {
+    margin: var(--space-4) 0;
+    padding: 14px 16px;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 28%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+  }
+  .ab-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .ability-box p {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--color-text);
+  }
+</style>

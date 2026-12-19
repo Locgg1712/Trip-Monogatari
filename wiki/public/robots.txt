@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://locgg1712.github.io/Trip-Monogatari/sitemap-index.xml

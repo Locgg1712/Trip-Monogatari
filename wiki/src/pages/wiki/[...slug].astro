@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import ItemArticle from '@/components/templates/ItemArticle.astro';
+import BlockArticle from '@/components/templates/BlockArticle.astro';
+import MobArticle from '@/components/templates/MobArticle.astro';
+import BossArticle from '@/components/templates/BossArticle.astro';
+import BiomeArticle from '@/components/templates/BiomeArticle.astro';
+import StructureArticle from '@/components/templates/StructureArticle.astro';
+import MechanicArticle from '@/components/templates/MechanicArticle.astro';
+import GuideArticle from '@/components/templates/GuideArticle.astro';
+import RecipeArticle from '@/components/templates/RecipeArticle.astro';
+import { getPublishedArticles, type WikiEntry } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const allArticles = await getPublishedArticles();
+  return allArticles.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry, allArticles },
+  }));
+}
+
+interface Props {
+  entry: WikiEntry;
+  allArticles: WikiEntry[];
+}
+
+const { entry, allArticles } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+---
+<ArticleLayout entry={entry} allArticles={allArticles} headings={headings}>
+  {d.type === 'item' && <ItemArticle article={d}><Content /></ItemArticle>}
+  {d.type === 'block' && <BlockArticle article={d} allArticles={allArticles}><Content /></BlockArticle>}
+  {d.type === 'mob' && <MobArticle article={d} allArticles={allArticles}><Content /></MobArticle>}
+  {d.type === 'boss' && <BossArticle article={d} allArticles={allArticles}><Content /></BossArticle>}
+  {d.type === 'biome' && <BiomeArticle article={d}><Content /></BiomeArticle>}
+  {d.type === 'structure' && <StructureArticle article={d} allArticles={allArticles}><Content /></StructureArticle>}
+  {d.type === 'mechanic' && <MechanicArticle article={d}><Content /></MechanicArticle>}
+  {d.type === 'guide' && <GuideArticle article={d}><Content /></GuideArticle>}
+  {d.type === 'recipe' && <RecipeArticle article={d} allArticles={allArticles}><Content /></RecipeArticle>}
+</ArticleLayout>

@@ -1,0 +1,40 @@
+---
+interface StatRow {
+  label: string;
+  value: string;
+  note?: string;
+}
+
+interface Props {
+  title?: string;
+  rows: StatRow[];
+}
+
+const { title = 'Thông Số Chi Tiết', rows } = Astro.props;
+const visible = rows.filter((r) => r.value !== '' && r.value !== 'undefined');
+---
+{visible.length > 0 && (
+  <section>
+    <h2 class="section-heading">{title}</h2>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Chỉ số</th>
+            <th>Giá trị</th>
+            <th>Ghi chú</th>
+          </tr>
+        </thead>
+        <tbody>
+          {visible.map((r) => (
+            <tr>
+              <td><strong>{r.label}</strong></td>
+              <td>{r.value}</td>
+              <td>{r.note ?? '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}

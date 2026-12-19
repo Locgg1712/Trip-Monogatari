@@ -1,0 +1,12 @@
+---
+import Gallery from '@/components/game-data/Gallery.astro';
+import type { ArticleData } from '@/lib/validation';
+
+interface Props {
+  article: Extract<ArticleData, { type: 'biome' }>;
+}
+
+const { article } = Astro.props;
+---
+<div class="prose"><slot /></div>
+<Gallery items={article.gallery} />

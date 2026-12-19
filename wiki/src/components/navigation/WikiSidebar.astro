@@ -1,0 +1,169 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import { SIDEBAR_SECTIONS } from '@/data/navigation';
+import { withBase, categoryUrl } from '@/lib/url';
+
+interface Props {
+  currentPath: string;
+  categoryCounts?: Map<string, number>;
+}
+
+const { currentPath, categoryCounts } = Astro.props;
+const base = withBase('/');
+const rel = currentPath.startsWith(base) ? '/' + currentPath.slice(base.length) : currentPath;
+---
+<aside class="wiki-sidebar" id="wikiSidebar" aria-label="Điều hướng danh mục Wiki">
+  <div class="sidebar-top">
+    <span class="sidebar-heading">Mục Lục Bách Khoa</span>
+    <button id="sidebarClose" class="icon-btn sidebar-close-btn" type="button" aria-label="Đóng menu">
+      <Icon name="x" size={16} />
+    </button>
+  </div>
+
+  <div class="sidebar-groups">
+    {SIDEBAR_SECTIONS.map((section) => {
+      const count = categoryCounts?.get(section.categoryId);
+      return (
+        <details class="sidebar-group" open>
+          <summary class="sidebar-group-title">
+            <a href={categoryUrl(section.categoryId)} class="sidebar-cat-link">
+              {section.title}
+            </a>
+            {typeof count === 'number' && <span class="sidebar-count">{count}</span>}
+          </summary>
+          <ul class="sidebar-list">
+            {section.links.map((link) => {
+              const href = withBase(link.href);
+              const active = rel === link.href || rel === `${link.href}/` || rel.startsWith(link.href + '/');
+              return (
+                <li>
+                  <a href={href} class={`sidebar-link ${active ? 'active' : ''}`} aria-current={active ? 'page' : undefined}>
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      );
+    })}
+  </div>
+
+  <div class="sidebar-foot">
+    <a href={withBase('/search/')} class="sidebar-search-link">
+      <Icon name="search" size={14} />
+      <span>Mở trang tìm kiếm</span>
+    </a>
+  </div>
+</aside>
+
+<style>
+  .sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px 10px;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 10px;
+  }
+  .sidebar-heading {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+  }
+  .sidebar-close-btn {
+    display: none;
+    height: 30px;
+    width: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+  @media (max-width: 1180px) {
+    .sidebar-close-btn {
+      display: inline-flex;
+    }
+  }
+  .sidebar-group {
+    margin-bottom: 8px;
+  }
+  .sidebar-group-title {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--color-text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .sidebar-group-title::-webkit-details-marker {
+    display: none;
+  }
+  .sidebar-group-title:hover {
+    background: var(--color-surface-muted);
+  }
+  .sidebar-cat-link {
+    color: inherit;
+  }
+  .sidebar-cat-link:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  .sidebar-count {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    background: var(--color-surface-muted);
+    padding: 1px 7px;
+    border-radius: var(--radius-full);
+  }
+  .sidebar-list {
+    list-style: none;
+    margin: 2px 0 6px;
+    padding: 0 0 0 8px;
+    border-left: 1px solid var(--color-border);
+    margin-left: 10px;
+  }
+  .sidebar-link {
+    display: block;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .sidebar-link:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .sidebar-link.active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  .sidebar-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+  }
+  .sidebar-search-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    font-weight: 550;
+    color: var(--color-text-secondary);
+    background: var(--color-surface-muted);
+  }
+  .sidebar-search-link:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+</style>

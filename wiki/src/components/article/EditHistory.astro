@@ -1,0 +1,58 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import { SITE } from '@/data/site';
+
+interface Props {
+  updatedAt: string;
+  authors?: string[];
+  filePath?: string;
+}
+
+const { updatedAt, authors = [], filePath } = Astro.props;
+const editUrl = filePath
+  ? `${SITE.repoUrl}/edit/main/wiki/src/content/${filePath}`
+  : `${SITE.repoUrl}/tree/main/wiki/src/content`;
+const historyUrl = filePath
+  ? `${SITE.repoUrl}/commits/main/wiki/src/content/${filePath}`
+  : `${SITE.repoUrl}/commits/main/wiki`;
+---
+<div class="edit-history">
+  <div class="eh-meta">
+    <Icon name="clock" size={15} />
+    <span>Cập nhật gần nhất: <strong>{updatedAt}</strong></span>
+    {authors.length > 0 && <span>· Biên tập: {authors.join(', ')}</span>}
+  </div>
+  <div class="eh-actions">
+    <a href={editUrl} target="_blank" rel="noopener noreferrer">Sửa trên GitHub</a>
+    <span>·</span>
+    <a href={historyUrl} target="_blank" rel="noopener noreferrer">Lịch sử thay đổi</a>
+  </div>
+</div>
+
+<style>
+  .edit-history {
+    margin-top: var(--space-6);
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    font-size: 0.83rem;
+    color: var(--color-text-muted);
+  }
+  .eh-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .eh-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+</style>

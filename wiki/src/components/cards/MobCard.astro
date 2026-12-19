@@ -1,0 +1,127 @@
+---
+import { type WikiEntry } from '@/lib/content';
+import { articleUrl, withBase } from '@/lib/url';
+
+interface Props {
+  entry: WikiEntry;
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const isBoss = d.type === 'boss';
+const hp = (d.type === 'boss' || d.type === 'mob') ? d.health : undefined;
+const tierLabel = d.type === 'boss' ? d.bossTierLabel : (d.type === 'mob' ? (d.hostility ?? 'Mob') : '');
+---
+<a
+  href={articleUrl(d.slug)}
+  class={`mob-card ${isBoss ? 'is-boss' : ''}`}
+  data-search={`${d.title} ${d.description} ${d.id} ${d.tags.join(' ')}`.toLowerCase()}
+  data-category={d.category.join(',')}
+  data-tags={d.tags.join(',')}
+  data-type={d.type}
+  data-origin={d.origin}
+  data-tier={d.tier ?? ''}
+  data-version={d.gameVersions.join(',')}
+>
+  <div class="mc-media">
+    {d.icon ? (
+      <img
+        src={withBase(d.icon)}
+        alt={d.title}
+        class={d.pixelArt ? 'px-icon' : ''}
+        loading="lazy"
+      />
+    ) : (
+      <span class="mc-fallback">{d.title.slice(0, 2).toUpperCase()}</span>
+    )}
+    {tierLabel && <span class={`mc-tier-badge ${d.type === 'boss' ? d.bossTier.toLowerCase() : ''}`}>{tierLabel}</span>}
+  </div>
+  <div class="mc-body">
+    <h3>{d.title}</h3>
+    {hp && <div class="mc-stat">{hp.toLocaleString('vi-VN')} HP</div>}
+    <p>{d.description}</p>
+  </div>
+</a>
+
+<style>
+  .mob-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    overflow: hidden;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .mob-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+  }
+  .mc-media {
+    position: relative;
+    height: 150px;
+    background: var(--color-surface-muted);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+  .mc-media img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .mc-fallback {
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    opacity: 0.5;
+  }
+  .mc-tier-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+    background: rgba(24, 27, 36, 0.85);
+    color: #fff;
+  }
+  .mc-tier-badge.world_boss { background: #b42318; }
+  .mc-tier-badge.raid_boss { background: #a86a00; }
+  .mc-tier-badge.dungeon_boss { background: #6651a3; }
+  .mc-tier-badge.mini_boss { background: #475569; }
+  .mc-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mc-body h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 680;
+    line-height: 1.28;
+  }
+  .mc-stat {
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--color-danger);
+  }
+  .mc-body p {
+    margin: 2px 0 0;
+    font-size: 0.81rem;
+    color: var(--color-text-muted);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

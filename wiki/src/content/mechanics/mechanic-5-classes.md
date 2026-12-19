@@ -1,0 +1,44 @@
+---
+id: "mechanic-5-classes"
+title: "5 Chức Nghiệp Độc Lập"
+slug: "mechanics/5-classes"
+type: "mechanic"
+description: "5 hướng phát triển nhân vật độc lập (Warrior, Mage, Ranger, Paladin, Assassin) với 45 node kỹ năng khởi điểm trong class_codex."
+category:
+  - "mechanics"
+tags:
+  - "mechanic"
+  - "datapack"
+origin: "trip-monogatari"
+icon: "/assets/mc/iron_ingot.png"
+pixelArt: true
+systemOwner: "datapack"
+keyStats:
+  - label: "Chức nghiệp"
+    value: "5"
+  - label: "Node khởi điểm"
+    value: "45 node"
+gameVersions:
+  - "26.3"
+projectVersions:
+  - "2.0.0"
+status: "published"
+verification: "implemented"
+related:
+  - "mechanic-8-races-9-elements"
+sources:
+  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
+    type: "source-code"
+    accessedAt: "2026-12-19"
+  - title: "Trip Monogatari Datapack & Resource Pack (Paper 26.3)"
+    type: "source-code"
+    accessedAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Danh Sách 5 Chức Nghiệp
+- **Chiến Binh (Warrior):** Cận chiến, giáp trụ & sát thương ổn định.
+- **Pháp Sư (Mage):** Sát thương phép, hồi chiêu & nguyên tố.
+- **Xạ Thủ (Ranger):** Tầm xa, tốc độ di chuyển & chí mạng.
+- **Hiệp Sĩ (Paladin):** Chống chịu, hồi phục & bảo vệ đồng đội.
+- **Sát Thủ (Assassin):** Cơ động, tốc đánh & kết liễu mục tiêu.

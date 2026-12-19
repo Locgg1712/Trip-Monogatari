@@ -1,0 +1,108 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import { getCategory } from '@/data/categories';
+import { articleUrl, categoryUrl } from '@/lib/url';
+import type { WikiEntry } from '@/lib/content';
+
+interface Props {
+  prev: WikiEntry | null;
+  next: WikiEntry | null;
+  primaryCategory: string;
+}
+
+const { prev, next, primaryCategory } = Astro.props;
+const cat = getCategory(primaryCategory);
+---
+<nav class="article-pager" aria-label="Điều hướng bài trước và sau">
+  <div class="pager-slot">
+    {prev ? (
+      <a href={articleUrl(prev.data.slug)} class="pager-card">
+        <span class="pager-label"><Icon name="chevronLeft" size={14} /> Bài trước</span>
+        <strong class="pager-title">{prev.data.title}</strong>
+      </a>
+    ) : <div />}
+  </div>
+  <div class="pager-center">
+    {cat && (
+      <a href={categoryUrl(cat.id)} class="pager-cat-btn">
+        Về {cat.shortLabel}
+      </a>
+    )}
+  </div>
+  <div class="pager-slot right">
+    {next ? (
+      <a href={articleUrl(next.data.slug)} class="pager-card">
+        <span class="pager-label">Bài tiếp <Icon name="chevronRight" size={14} /></span>
+        <strong class="pager-title">{next.data.title}</strong>
+      </a>
+    ) : <div />}
+  </div>
+</nav>
+
+<style>
+  .article-pager {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  .pager-slot.right {
+    text-align: right;
+  }
+  .pager-card {
+    display: inline-flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    max-width: 100%;
+  }
+  .pager-card:hover {
+    border-color: var(--color-primary);
+    text-decoration: none;
+  }
+  .pager-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+  .pager-slot.right .pager-label {
+    justify-content: flex-end;
+  }
+  .pager-title {
+    font-size: 0.88rem;
+  }
+  .pager-cat-btn {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-muted);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+  .pager-cat-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  @media (max-width: 680px) {
+    .article-pager {
+      grid-template-columns: 1fr;
+    }
+    .pager-slot.right {
+      text-align: left;
+    }
+    .pager-card {
+      width: 100%;
+    }
+  }
+</style>

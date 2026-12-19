@@ -1,0 +1,108 @@
+---
+id: "item-freya-celestial-bow"
+title: "Thần Cung Hỗ Trợ Freya (3D)"
+slug: "items/weapons/freya-celestial-bow"
+type: "item"
+description: "Vũ Khí Tier 3 — Chế tạo 3×3 hoặc rơi 20% từ Farseer & Void Worm — không trùng vai trò sát thương với Sharanga."
+summary: "Vũ Khí · Tier 3"
+category:
+  - "items"
+  - "weapons"
+  - "combat"
+tags:
+  - "boss-reward-v2"
+  - "weapon"
+  - "tier-3"
+origin: "trip-monogatari"
+aliases:
+  - "freya_celestial_bow"
+  - "trip_monogatari:ranged/freya_bow"
+icon: "/assets/weapons/freya_celestial_bow.png"
+itemId: "trip_monogatari:item/weapon/freya_celestial_bow"
+itemCategory: "Vũ Khí"
+rarity: "rare"
+tier: "3"
+baseMaterial: "minecraft:bow"
+stackSize: 1
+ability:
+  name: "Dấu Ấn Thiên Giới"
+  trigger: "Cung Hỗ Trợ Party (4s CD)"
+  description: "Khác hoàn toàn Sharanga/Clockwork (4s CD): Tên trúng đích đánh dấu Glowing (6s) + Weakness I (4s) & tăng Tốc Độ I (4s) cho đồng đội 8b!"
+flavor: "❝ Ánh sao không hủy diệt một mình — nó thắp sáng mục tiêu cho cả tổ đội. ❞"
+obtaining:
+  - method: "Bàn Chế Tạo 3×3"
+    description: "Chế tạo trực tiếp theo công thức bên trên."
+    chance: "100%"
+craftGrid:
+  - id: "minecraft:amethyst_shard"
+    name: "Mảnh Thạch Anh Tím"
+    icon: "/assets/mc/amethyst_shard.png"
+    color: "#c084fc"
+    short: "MT"
+  - id: "minecraft:gold_ingot"
+    name: "Thỏi Vàng"
+    icon: "/assets/mc/gold_ingot.png"
+    color: "#facc15"
+    short: "TV"
+  - id: "minecraft:amethyst_shard"
+    name: "Mảnh Thạch Anh Tím"
+    icon: "/assets/mc/amethyst_shard.png"
+    color: "#c084fc"
+    short: "MT"
+  - id: "minecraft:ender_pearl"
+    name: "Ngọc Ender"
+    icon: "/assets/mc/ender_pearl.png"
+    color: "#10b981"
+    short: "NE"
+  - id: "minecraft:bow"
+    name: "Cung"
+    icon: "/assets/stellarity/sharanga.png"
+    color: "#d4b06a"
+    short: "C"
+  - id: "minecraft:ender_pearl"
+    name: "Ngọc Ender"
+    icon: "/assets/mc/ender_pearl.png"
+    color: "#10b981"
+    short: "NE"
+  - id: "minecraft:amethyst_shard"
+    name: "Mảnh Thạch Anh Tím"
+    icon: "/assets/mc/amethyst_shard.png"
+    color: "#c084fc"
+    short: "MT"
+  - id: "minecraft:gold_ingot"
+    name: "Thỏi Vàng"
+    icon: "/assets/mc/gold_ingot.png"
+    color: "#facc15"
+    short: "TV"
+  - id: "minecraft:amethyst_shard"
+    name: "Mảnh Thạch Anh Tím"
+    icon: "/assets/mc/amethyst_shard.png"
+    color: "#c084fc"
+    short: "MT"
+craftNote: "Có thể chế tạo trực tiếp hoặc rơi 20% từ Boss tương ứng."
+gameVersions:
+  - "26.3"
+projectVersions:
+  - "2.0.0"
+status: "published"
+verification: "implemented"
+related:
+  - "mechanic-boss-v3"
+  - "block-forge-altar"
+  - "guide-boss-combat-tier"
+sources:
+  - title: "tools/build_step5_weapons_artifacts.py"
+    type: "source-code"
+    accessedAt: "2026-12-19"
+  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
+    type: "source-code"
+    accessedAt: "2026-12-19"
+updatedAt: "2026-12-19"
+---
+
+## Tổng Quan
+**Thần Cung Hỗ Trợ Freya (3D)** thuộc bộ **24 Phần Thưởng Boss V2** của Trip Monogatari (Cung Hỗ Trợ Party (4s CD)). Trang bị có thể nâng tối đa **Rank III** tại Bàn Tế Rèn 3D (`+4% DMG`/cấp).
+
+## Lưu Ý Cân Bằng
+- Không xung đột ô Curios: **Bao Tay Thiết Kỵ** là Di Vật gắn ô `HANDS`, còn **Găng Tay Huyết Tương Mosco** là Vũ Khí cầm tay chính.
+- Xem bảng so sánh đầy đủ cùng trang bị Stellarity & Incendium tại [Hướng Dẫn Chiến Đấu & Tier List](/Trip-Monogatari/wiki/guides/boss-combat-va-tier-list/).

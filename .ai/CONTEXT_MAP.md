@@ -11,13 +11,14 @@ Prefer editing **generator scripts** (`tools/build_*.py`) instead of hand-readin
 | **WHQ Equipment V2** (3 armor sets, 11 weapons/tools, Codex) | `tools/build_whq_equipment.py`, `tools/build_migration_wave2_whq.py` | `plugin/TripMonogatariCore/src/.../EquipmentSetBonusListener.java` (only `-10%` Soul Decay heal hook) |
 | **Pure Datapack Boss Engine** (20 bosses, 22 rigs, 345 models) | `tools/build_datapack_boss_rigs.py`, `tools/build_phase5_boss_engine.py`, `tools/build_migration_wave3_bosses.py`, `tools/build_step4_20_bosses.py`, `tools/build_step4b_structures_and_altars.py`, `tools/build_boss_3d_vfx.py`, `tools/build_boss_drops_art.py` | `models/bosses/*.bbmodel`, `plugin/TripMonogatariCore/src/.../BossHitboxBridgeListener.java` |
 | **Four Elements Trials V3.0 & HUD** | `tools/build_four_elements_trials.py`, `tools/build_four_elements_entities.py`, `tools/build_element_skill_hud.py`, `tools/build_wave_d1_spirit_awakening.py` | Open only a specific `.mcfunction` in `spirit_realm/` when debugging |
-| **Mod Recreation Wave 1** (and upcoming Wave 2) | `tools/build_mod_wave1.py` | `datapack/trip_monogatari/data/trip_monogatari/function/mod_wave1/` |
+| **Mod Recreation Wave 1 & Wave 2** | `tools/build_mod_wave1.py`, `tools/build_mod_wave2.py` | `datapack/trip_monogatari/data/trip_monogatari/function/mod_wave1/`, `.../function/mod_wave2/` |
+| **Quirky Wildlife (Option B)** | `tools/build_quirky_wildlife_models.py` | `models/wildlife/`, `plugin-source/TripMonogatariCore/src/.../wildlife/` |
 | **Classes** | `tools/build_wave_d2_classes.py` | Generated into `datapack/trip_monogatari/` |
 | **Fishing V2** | `tools/build_wave_e_fishing_v2.py`, `tools/build_step6_sol_fishing.py` | Generated into `datapack/trip_monogatari/` |
 | **Character / Curios / Waystones / Thirst** | `tools/build_migration_wave1.py`, `tools/build_migration_wave2_character.py`, `tools/build_migration_wave2_curios.py` | Generated into `datapack/trip_monogatari/` |
 | **16 Eyes / Dragon & Enchants** | `tools/build_step3_12_eyes.py`, `tools/build_wave_c_dragon_and_enchants.py` | Generated into `datapack/trip_monogatari/` |
 | **Java Plugins** (`TripMonogatariCore`, `TripMonogatariTestSuite`) | Gradle 9.9.3 + JDK 25 (`--offline --no-daemon`) | `plugin/TripMonogatariCore/`, `plugin/TripMonogatariTestSuite/`, `.ai/PLUGIN_EXCEPTION_REGISTER.md` |
-| **Wiki** | `tools/build_wiki.py` | `wiki/app.js`, `wiki/index.html` (never edit generated `wiki/data.js`) |
+| **Wiki** | `tools/sync_wiki_content.py`, `tools/build_wiki.py` | `wiki/src/`, `wiki/scripts/`, `.github/workflows/deploy-wiki.yml` (Astro + MDX + Pagefind) |
 | **Release Packaging & Validation** | `tools/build_step8_quests_and_release.py` | `tests/validate.py`, `.agents/skills/minecraft-rpg-datapack-craft/scripts/dp_lint.py` |
 
 ## 2. DO NOT READ / SCAN BY DEFAULT (Context-Bloat Traps)

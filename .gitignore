@@ -17,6 +17,11 @@ external-packs/resourcepacks-26.3/*.zip
 # Generated release artifacts (re-build via tools/build_step8_quests_and_release.py)
 dist/
 
+# Astro Wiki build caches and output
+wiki/node_modules/
+wiki/dist/
+wiki/.astro/
+
 # Third-party tools & temp scratch
 tools/*.jar
 scratch/

@@ -23,12 +23,37 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "wiki/package-lock.json"
+
+      - name: Install Wiki dependencies
+        working-directory: wiki
+        run: npm ci
+
+      - name: Type check
+        working-directory: wiki
+        run: npm run typecheck
+
+      - name: Run unit tests
+        working-directory: wiki
+        run: npm test
+
+      - name: Validate, build Astro site, and index with Pagefind
+        working-directory: wiki
+        run: npm run build
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
+
       - name: Upload Trip Monogatari Wiki artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "wiki"
+          path: "wiki/dist"
 
   deploy:
     environment:

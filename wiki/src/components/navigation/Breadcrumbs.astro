@@ -1,0 +1,63 @@
+---
+import Icon from '@/components/common/Icon.astro';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label="Đường dẫn trang">
+  <ol>
+    {items.map((item, idx) => (
+      <li>
+        {idx > 0 && <Icon name="chevronRight" size={14} class="crumb-sep" />}
+        {item.href && idx < items.length - 1 ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current={idx === items.length - 1 ? 'page' : undefined}>{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs {
+    margin-bottom: var(--space-3);
+    font-size: 0.83rem;
+    color: var(--color-text-muted);
+  }
+  .breadcrumbs ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+  .breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .breadcrumbs a {
+    color: var(--color-text-muted);
+  }
+  .breadcrumbs a:hover {
+    color: var(--color-primary);
+  }
+  .breadcrumbs span[aria-current='page'] {
+    color: var(--color-text-secondary);
+    font-weight: 550;
+  }
+  .crumb-sep {
+    opacity: 0.55;
+  }
+</style>

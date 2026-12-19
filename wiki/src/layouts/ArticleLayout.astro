@@ -1,0 +1,91 @@
+---
+import WikiLayout from '@/layouts/WikiLayout.astro';
+import Breadcrumbs from '@/components/navigation/Breadcrumbs.astro';
+import ArticleHeader from '@/components/article/ArticleHeader.astro';
+import TableOfContents from '@/components/article/TableOfContents.astro';
+import Infobox from '@/components/infobox/Infobox.astro';
+import RelatedArticles from '@/components/article/RelatedArticles.astro';
+import SourceList from '@/components/article/SourceList.astro';
+import EditHistory from '@/components/article/EditHistory.astro';
+import ArticlePager from '@/components/article/ArticlePager.astro';
+import { getCategory } from '@/data/categories';
+import { resolveRelatedArticles } from '@/lib/relations';
+import { getAdjacentArticles, type WikiEntry } from '@/lib/content';
+import { withBase, categoryUrl } from '@/lib/url';
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  entry: WikiEntry;
+  allArticles: WikiEntry[];
+  headings: MarkdownHeading[];
+}
+
+const { entry, allArticles, headings } = Astro.props;
+const article = entry.data;
+const primaryCatId = article.category[0];
+const primaryCat = getCategory(primaryCatId);
+const parentCat = primaryCat?.parent ? getCategory(primaryCat.parent) : undefined;
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: withBase('/') },
+  ...(parentCat ? [{ label: parentCat.shortLabel, href: categoryUrl(parentCat.id) }] : []),
+  ...(primaryCat ? [{ label: primaryCat.shortLabel, href: categoryUrl(primaryCat.id) }] : []),
+  { label: article.title },
+];
+
+const { outgoing, backlinks } = resolveRelatedArticles(entry, allArticles);
+const { prev, next } = getAdjacentArticles(allArticles, entry);
+---
+<WikiLayout title={article.title} description={article.description} image={article.image ?? article.icon}>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <div class="article-grid">
+    <article
+      class="article-surface"
+      data-pagefind-body
+      data-pagefind-filter={`type:${article.type}`}
+    >
+      <ArticleHeader article={article} />
+      <TableOfContents headings={headings} />
+      <div class="article-content">
+        <slot />
+      </div>
+
+      {article.tags.length > 0 && (
+        <div class="tag-row" aria-label="Thẻ phân loại">
+          <span class="tag-label">Tags:</span>
+          {article.tags.map((tag) => (
+            <a href={withBase(`/search/?q=${encodeURIComponent(tag)}`)} class="badge">{tag}</a>
+          ))}
+        </div>
+      )}
+
+      <SourceList sources={article.sources} />
+      <RelatedArticles outgoing={outgoing} backlinks={backlinks} />
+      <EditHistory updatedAt={article.updatedAt} authors={article.authors} filePath={`${entry.id}.md`} />
+      <ArticlePager prev={prev} next={next} primaryCategory={primaryCatId} />
+    </article>
+
+    <div class="article-aside">
+      <Infobox article={article} />
+    </div>
+  </div>
+</WikiLayout>
+
+<style>
+  .tag-row {
+    margin-top: var(--space-6);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .tag-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-right: 4px;
+  }
+</style>
