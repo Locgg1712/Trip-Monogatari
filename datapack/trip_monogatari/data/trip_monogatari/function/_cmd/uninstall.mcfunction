@@ -101,6 +101,10 @@ scoreboard objectives remove tm.prism_cd
 scoreboard objectives remove tm.qmark
 scoreboard objectives remove tm.qmark_exp
 scoreboard objectives remove tm.qmark_cd
+scoreboard objectives remove tm.xptome_xp
+scoreboard objectives remove tm.w1_lit_cd
+scoreboard objectives remove tm.w1_bm_cd
+scoreboard objectives remove tm.w1_tmp
 scoreboard objectives remove tm.sol_count
 scoreboard objectives remove tm.lava_bite
 scoreboard objectives remove tm.vfx_ttl

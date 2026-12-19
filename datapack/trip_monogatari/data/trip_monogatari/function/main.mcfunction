@@ -25,6 +25,7 @@ execute as @a[scores={tm_class=1..}] at @s run function trip_monogatari:classes/
 execute as @a[scores={tm_fish=1..}] at @s run function trip_monogatari:fishing_v2/handle_trigger
 function trip_monogatari:fishing_v2/tick_2t
 execute if score #tick_4t tm.clock matches 0 run function trip_monogatari:whq/combat/tick_4t
+execute if score #dp_t2 tm.dp_t2 matches 0 run function trip_monogatari:mod_wave1/tick_2t
 execute if score #tick tm.clock matches 0 run execute as @a at @s run function trip_monogatari:loop/player/main_1s
 execute if score #tick tm.clock matches 0 run function trip_monogatari:whq/combat/tick_global_1s
 execute if score #tick tm.clock matches 0 run function trip_monogatari:boss_system/dummy/tick_1s
@@ -35,4 +36,5 @@ execute if score #tick tm.clock matches 0 run function trip_monogatari:enchants/
 execute if score #tick tm.clock matches 0 run function trip_monogatari:spirit_realm/tick_1s
 execute if score #tick tm.clock matches 0 run function trip_monogatari:classes/tick_1s
 execute if score #tick tm.clock matches 0 run function trip_monogatari:fishing_v2/tick_1s
+execute if score #tick tm.clock matches 0 run function trip_monogatari:mod_wave1/tick_1s
 execute if score #tick tm.clock matches 0 if score #tick_5s tm.clock matches 0 run function trip_monogatari:boss_system/scaling/tick_5s

@@ -29,6 +29,7 @@
         { id: "bosses", label: "20 Boss 3D & Scaling", badge: DATA.meta.counts.bosses },
         { id: "weapons", label: "24 Phần Thưởng Boss V2", badge: "V2 Balance" },
         { id: "whq", label: "3 Bộ Giáp WHQ V2", badge: "23 Món" },
+        { id: "wave1", label: "Mod Wave 1 & QoL", badge: "8 Món + 5 QoL" },
         { id: "tierlist", label: "Xếp Hạng Vũ Khí (Tier S+)", badge: `${DATA.meta.counts.tierTotal} Món` },
         { id: "artifacts", label: "Cổ Vật & Phụ Kiện", badge: `${DATA.meta.counts.artifacts} Món` },
         { id: "eyes", label: "16 Mắt Ender 3D", badge: "12/16 Mở" },
@@ -1492,6 +1493,57 @@
       ${renderNavboxAndFooter()}`;
   }
 
+  // ==================== PAGE: MOD RECREATION WAVE 1 & QOL ====================
+  function renderModWave1() {
+    const mw = DATA.modWave1 || { items: [], qol: [] };
+    return `
+      ${breadcrumbs("Mod Recreation Wave 1 & QoL")}
+      <div class="wiki-title-bar">
+        <div>
+          <h1>🧩 Mod Recreation Wave 1 — Tiện Ích &amp; Chiến Đấu 100% Datapack</h1>
+          <p class="wiki-subtitle">Archer's Paradox (4 mũi tên đặc biệt), More Totems (3 bùa hộ mệnh MC 26.3), XP Tome (cất/rút tối đa 1,395 XP), Better Tridents &amp; 4 QoL sinh tồn.</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge gold">8 Vật Phẩm Mới</span>
+          <span class="badge emerald">9 Công Thức 3×3</span>
+        </div>
+      </div>
+
+      <h2 class="wiki-h2">⚔️ 8 Vật Phẩm Chế Tạo Wave 1</h2>
+      <div class="grid-2" style="margin-bottom:18px">
+        ${(mw.items || [])
+          .map(
+            (it) => `
+          <div class="card" style="border-left:3px solid ${esc(it.color)}">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+              ${itemSlot(it.icon, it.name, "sm", true)}
+              <div style="flex:1">
+                <div style="font-weight:700;color:${esc(it.color)}">${esc(it.name)}</div>
+                <div class="sub-id">${esc(it.mod)} • <code>${esc(it.recipe)}</code></div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:0.83rem;color:var(--text-muted)">${esc(it.desc)}</p>
+          </div>`
+          )
+          .join("")}
+      </div>
+
+      <h2 class="wiki-h2">🛠️ 5 Tiện Ích Sinh Tồn (Zero-Lag Datapack)</h2>
+      <div class="grid-3">
+        ${(mw.qol || [])
+          .map(
+            (q) => `
+          <div class="card">
+            <h3 style="color:var(--gold-bright);margin:0 0 6px;font-size:0.96rem">${esc(q.name)}</h3>
+            <p style="margin:0;font-size:0.83rem;color:var(--text-muted);line-height:1.55">${esc(q.desc)}</p>
+          </div>`
+          )
+          .join("")}
+      </div>
+
+      ${renderNavboxAndFooter()}`;
+  }
+
   // ==================== PAGE 9: WORLDGEN & DATAPACKS ====================
   function renderWorldgen() {
     const dpTotal = DATA.meta.counts.datapacks || (DATA.datapacks.length + 2);
@@ -1789,6 +1841,13 @@
         items: elHits.slice(0, 4).map((e) => ({ icon: e.icon, px: true, title: `${e.name} — ${e.skill} (${e.baseCd}s)`, sub: e.desc, action: `data-nav="races"` })),
       });
     }
+    const mwHits = ((DATA.modWave1 && DATA.modWave1.items) || []).filter((it) => `${it.name} ${it.mod} ${it.desc} ${it.recipe}`.toLowerCase().includes(q)).slice(0, 6);
+    if (mwHits.length) {
+      groups.push({
+        label: "🧩 Mod Wave 1 & QoL",
+        items: mwHits.map((it) => ({ icon: it.icon, px: true, title: it.name, sub: `${it.mod} · ${it.desc}`, action: `data-nav="wave1"` })),
+      });
+    }
     const bossHits = DATA.bosses.filter((b) => b.title.toLowerCase().includes(q) || b.mmId.toLowerCase().includes(q) || b.spawnNote.toLowerCase().includes(q)).slice(0, 5);
     if (bossHits.length) {
       groups.push({
@@ -1869,6 +1928,7 @@
       case "bosses": appEl.innerHTML = renderBosses(); break;
       case "weapons": appEl.innerHTML = renderWeapons(); break;
       case "whq": appEl.innerHTML = renderWhq(); break;
+      case "wave1": appEl.innerHTML = renderModWave1(); break;
       case "tierlist": appEl.innerHTML = renderTierList(); break;
       case "artifacts": appEl.innerHTML = renderArtifacts(); break;
       case "eyes": appEl.innerHTML = renderEyes(); break;

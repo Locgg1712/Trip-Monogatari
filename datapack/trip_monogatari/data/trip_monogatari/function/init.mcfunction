@@ -24,6 +24,7 @@ function trip_monogatari:enchants/init
 function trip_monogatari:spirit_realm/init
 function trip_monogatari:classes/init
 function trip_monogatari:fishing_v2/init
+function trip_monogatari:mod_wave1/init
 scoreboard objectives add tm.plague dummy
 scoreboard objectives add tm.plague_exp dummy
 scoreboard objectives add tm.d_h1 dummy

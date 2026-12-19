@@ -529,7 +529,24 @@ def check_v4_waves_b_to_e() -> None:
         if not req_hud.exists():
             errors.append(f"[SKILL-HUD] Missing {req_hud.relative_to(ROOT)}")
 
-    print(f"[V4-WAVES-CHECK] Wave B ({len(boss_spawns)} DP bosses) | Wave C ({len(ench_jsons)} enchants) | Wave D1 ({len(sr_biomes)} Spirit biomes, 6 NBTs, 8 Heroic V3 rigs, 20 Trial stages, 4 Souls, 12 Gems) | Skill HUD ({len(hud_pngs)} glyphs) | Wave D2 (5 classes) | Wave E (Fishing V2 End-Safe) | {custom_items_checked} custom items verified.")
+    # Mod Recreation Wave 1 check (8 items, 9 recipes, 3 hook functions)
+    w1_items = ("frost_arrow", "lightning_arrow", "blaze_arrow", "piercing_arrow", "totem_of_void", "totem_of_inferno", "totem_of_gale", "xp_tome")
+    for wid in w1_items:
+        if not (dp_ns / "loot_table" / "item" / "mod_wave1" / f"{wid}.json").exists():
+            errors.append(f"[MOD-WAVE1-ITEM] Missing loot_table/item/mod_wave1/{wid}.json")
+        if not (dp_ns / "recipe" / f"mod_wave1_{wid}.json").exists():
+            errors.append(f"[MOD-WAVE1-RECIPE] Missing recipe/mod_wave1_{wid}.json")
+    if not (dp_ns / "recipe" / "mod_wave1_trident.json").exists():
+        errors.append("[MOD-WAVE1-RECIPE] Missing recipe/mod_wave1_trident.json")
+    for hook in ("mod_wave1/init", "mod_wave1/tick_2t", "mod_wave1/tick_1s"):
+        if not (dp_fn / f"{hook}.mcfunction").exists():
+            errors.append(f"[MOD-WAVE1-FN] Missing trip_monogatari:{hook}")
+    if "mod_wave1/init" not in init_txt:
+        errors.append("[MOD-WAVE1-HOOK] init.mcfunction missing mod_wave1/init")
+    if "mod_wave1/tick_2t" not in main_txt or "mod_wave1/tick_1s" not in main_txt:
+        errors.append("[MOD-WAVE1-HOOK] main.mcfunction missing mod_wave1 tick hooks")
+
+    print(f"[V4-WAVES-CHECK] Wave B ({len(boss_spawns)} DP bosses) | Wave C ({len(ench_jsons)} enchants) | Wave D1 ({len(sr_biomes)} Spirit biomes, 6 NBTs, 8 Heroic V3 rigs, 20 Trial stages, 4 Souls, 12 Gems) | Skill HUD ({len(hud_pngs)} glyphs) | Wave D2 (5 classes) | Wave E (Fishing V2 End-Safe) | Mod Wave 1 ({len(w1_items)} items, 9 recipes) | {custom_items_checked} custom items verified.")
 
 
 def main() -> int:

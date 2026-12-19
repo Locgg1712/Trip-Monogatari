@@ -1147,6 +1147,33 @@ def main() -> int:
         for png in sorted(spirit_tex_dir.glob("*.png")):
             copy_square_icon(png, spirit_out_dir / png.name)
 
+    # Export Mod Recreation Wave 1 icons
+    w1_tex_dir = RP / "mod_wave1"
+    w1_out_dir = ASSETS / "icons" / "mod_wave1"
+    if w1_tex_dir.exists():
+        for png in sorted(w1_tex_dir.glob("*.png")):
+            copy_square_icon(png, w1_out_dir / png.name)
+
+    mod_wave1 = {
+        "items": [
+            {"id": "frost_arrow", "name": "Mũi Tên Băng Giá", "mod": "Archer's Paradox", "color": "#38BDF8", "icon": "assets/icons/mod_wave1/frost_arrow.png", "recipe": "8 Mũi Tên + 1 Blue Ice → 8 tên", "desc": "Slowness II + Đóng băng 8s (Boss: Slowness I 1s)."},
+            {"id": "lightning_arrow", "name": "Mũi Tên Sấm Sét", "mod": "Archer's Paradox", "color": "#FACC15", "icon": "assets/icons/mod_wave1/lightning_arrow.png", "recipe": "8 Mũi Tên + 1 Lightning Rod → 8 tên", "desc": "CD 4s: sét lan 2.5b gây 3.0 sát thương kỹ năng (Boss 1.5), không cháy/phá block."},
+            {"id": "blaze_arrow", "name": "Mũi Tên Hỏa Ngục", "mod": "Archer's Paradox", "color": "#F97316", "icon": "assets/icons/mod_wave1/blaze_arrow.png", "recipe": "8 Mũi Tên + 1 Blaze Powder → 8 tên", "desc": "Thiêu Đốt 4s + 1.5 sát thương kỹ năng (Boss: 2s + 0.75)."},
+            {"id": "piercing_arrow", "name": "Mũi Tên Xuyên Thấu", "mod": "Archer's Paradox", "color": "#E879F9", "icon": "assets/icons/mod_wave1/piercing_arrow.png", "recipe": "8 Mũi Tên + 1 Phantom Membrane → 8 tên", "desc": "+2.0 sát thương xuyên & Glowing 5s (Boss: +1.0 & 3s)."},
+            {"id": "totem_of_void", "name": "Bùa Hộ Mệnh Hư Không", "mod": "More Totems", "color": "#C084FC", "icon": "assets/icons/mod_wave1/totem_of_void.png", "recipe": "4 Chorus Fruit + 4 Ender Pearl + 1 Totem", "desc": "Cứu mạng tại Vực The End (y < 0 → y=76 + Slow Falling 15s)."},
+            {"id": "totem_of_inferno", "name": "Bùa Hộ Mệnh Hỏa Diệm", "mod": "More Totems", "color": "#F97316", "icon": "assets/icons/mod_wave1/totem_of_inferno.png", "recipe": "4 Blaze Powder + 4 Magma Cream + 1 Totem", "desc": "Kháng Lửa 45s + sóng lửa 4b (3.0 DMG; Boss 1.5)."},
+            {"id": "totem_of_gale", "name": "Bùa Hộ Mệnh Cuồng Phong", "mod": "More Totems", "color": "#5EEAD4", "icon": "assets/icons/mod_wave1/totem_of_gale.png", "recipe": "4 Wind Charge + 4 Feather + 1 Totem", "desc": "Speed II + Jump Boost II (10s) + Slow Falling (8s)."},
+            {"id": "xp_tome", "name": "Kinh Nghiệm Thư (XP Tome)", "mod": "XP Tome", "color": "#4ADE80", "icon": "assets/icons/mod_wave1/xp_tome.png", "recipe": "4 Ender Pearl + 1 Sách", "desc": "Kho XP cầm tay (cap 1,395 XP = Lv 30): Chuột Phải cất 1 cấp, Shift+Chuột Phải rút 100 XP."},
+        ],
+        "qol": [
+            {"name": "Better Tridents", "desc": "Rèn Đinh Ba (3 Prismarine Shard + 1 Heart of the Sea + 1 Diamond) + cứu đinh ba Loyalty rơi vực The End."},
+            {"name": "EasierSleeping", "desc": "Chỉ cần 35% người chơi ngủ để qua đêm (gamerule players_sleeping_percentage 35)."},
+            {"name": "UniversalBoneMeal", "desc": "Bón bột xương được cho Mía, Xương Rồng, Nether Wart & Dây Leo (zero-tick)."},
+            {"name": "Clumps", "desc": "Gộp các quả cầu XP gần nhau trong 2.5b mỗi 1s (giảm lag, trần 32,000 XP/orb)."},
+            {"name": "MoreDragonEggs", "desc": "Hạ Ender Dragon từ lần 2 trở đi nhận thêm 1 Trứng Rồng (không đè loot Stellarity)."},
+        ],
+    }
+
     whq_branches = [
         {
             "id": "warden",
@@ -1271,6 +1298,7 @@ def main() -> int:
         "whqBranches": whq_branches,
         "fourElements": four_elements,
         "classes": classes_data,
+        "modWave1": mod_wave1,
         "gameplayBranches": gameplay_branches,
         "tierList": tier_list,
         "bosses": bosses_data,

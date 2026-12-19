@@ -1,0 +1,32 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "damage": {
+          "blocked": false,
+          "type": {
+            "tags": [
+              {
+                "id": "#minecraft:is_projectile",
+                "expected": true
+              },
+              {
+                "id": "#minecraft:bypasses_invulnerability",
+                "expected": false
+              }
+            ],
+            "direct_entity": {
+              "entity_type": "minecraft:arrow",
+              "nbt": "{item:{components:{\"minecraft:custom_data\":{\"trip_monogatari:arrow_type\":\"piercing\"}}}}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:mod_wave1/arrow_piercing"
+  }
+}

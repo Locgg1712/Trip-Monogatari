@@ -1,0 +1,1 @@
+execute in minecraft:the_end if entity @p[distance=0..] as @e[type=minecraft:trident,y=-200,dy=145,tag=!tm.w1_rescued] at @s if data entity @s item.components."minecraft:enchantments"."minecraft:loyalty" run function trip_monogatari:mod_wave1/rescue_trident

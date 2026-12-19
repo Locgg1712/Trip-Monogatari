@@ -1,0 +1,37 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "bm": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "minecraft:bone_meal"
+              }
+            },
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:sugar_cane",
+                    "minecraft:cactus",
+                    "minecraft:nether_wart",
+                    "minecraft:vine"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:mod_wave1/on_bone_meal"
+  }
+}

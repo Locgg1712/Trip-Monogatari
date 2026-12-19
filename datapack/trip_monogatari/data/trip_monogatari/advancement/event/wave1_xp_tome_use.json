@@ -1,0 +1,21 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:flint",
+          "predicates": {
+            "minecraft:custom_data": {
+              "trip_monogatari:item": "xp_tome"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:mod_wave1/xp_tome_use"
+  }
+}

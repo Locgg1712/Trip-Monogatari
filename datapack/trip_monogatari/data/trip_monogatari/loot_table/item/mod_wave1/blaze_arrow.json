@@ -1,0 +1,48 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_name": {
+                  "text": "Mũi Tên Hỏa Ngục",
+                  "color": "#F97316",
+                  "bold": true
+                },
+                "minecraft:item_model": "trip_monogatari:mod_wave1/blaze_arrow",
+                "minecraft:rarity": "rare",
+                "minecraft:custom_data": {
+                  "trip_monogatari:item": "blaze_arrow",
+                  "trip_monogatari:arrow_type": "blaze"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Archer's Paradox • Tên Đặc Biệt Wave 1",
+                    "color": "gold",
+                    "italic": false
+                  },
+                  {
+                    "text": "✦ Gây Thiêu Đốt 4s + 1.5 sát thương kỹ năng (Boss: 2s + 0.75).",
+                    "color": "#F97316",
+                    "italic": false
+                  },
+                  {
+                    "text": "Chế tạo: 8 Mũi Tên + 1 vật liệu lõi ở giữa.",
+                    "color": "gray",
+                    "italic": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

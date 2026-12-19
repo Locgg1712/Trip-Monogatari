@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "EBE",
+    " E "
+  ],
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "B": "minecraft:book"
+  },
+  "result": {
+    "id": "minecraft:flint",
+    "count": 1,
+    "components": {
+      "minecraft:item_name": {
+        "text": "Kinh Nghiệm Thư (XP Tome)",
+        "color": "#4ADE80",
+        "bold": true
+      },
+      "minecraft:item_model": "trip_monogatari:mod_wave1/xp_tome",
+      "minecraft:max_stack_size": 1,
+      "minecraft:rarity": "rare",
+      "minecraft:enchantment_glint_override": true,
+      "minecraft:damage_resistant": {
+        "types": "#minecraft:is_fire"
+      },
+      "minecraft:consumable": {
+        "consume_seconds": 3600.0,
+        "animation": "none",
+        "has_consume_particles": false
+      },
+      "minecraft:use_cooldown": {
+        "seconds": 0.3,
+        "cooldown_group": "trip_monogatari:xp_tome"
+      },
+      "minecraft:custom_data": {
+        "trip_monogatari:item": "xp_tome"
+      },
+      "minecraft:lore": [
+        {
+          "text": "Kho XP Cầm Tay (Tối đa 1,395 XP = Cấp 30)",
+          "color": "gold",
+          "italic": false
+        },
+        {
+          "text": "✦ Chuột Phải (đứng): cất 1 cấp (hoặc XP lẻ).",
+          "color": "#4ADE80",
+          "italic": false
+        },
+        {
+          "text": "✦ Shift + Chuột Phải: rút tối đa 100 XP.",
+          "color": "#BAE6FD",
+          "italic": false
+        },
+        {
+          "text": "Chế tạo: 4 Ngọc Ender + 1 Quyển Sách.",
+          "color": "gray",
+          "italic": true
+        }
+      ]
+    }
+  }
+}

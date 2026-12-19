@@ -1,0 +1,21 @@
+{
+  "parent": "trip_monogatari:event/root",
+  "criteria": {
+    "pop": {
+      "trigger": "minecraft:used_totem",
+      "conditions": {
+        "item": {
+          "items": "minecraft:totem_of_undying",
+          "predicates": {
+            "minecraft:custom_data": {
+              "trip_monogatari:item": "totem_of_inferno"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "trip_monogatari:mod_wave1/on_totem_inferno"
+  }
+}

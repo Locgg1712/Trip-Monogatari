@@ -1,0 +1,3 @@
+advancement revoke @s only trip_monogatari:event/wave1_xp_tome_use
+execute if predicate trip_monogatari:mod_wave1/is_sneaking run function trip_monogatari:mod_wave1/xp_tome_withdraw
+execute unless predicate trip_monogatari:mod_wave1/is_sneaking run function trip_monogatari:mod_wave1/xp_tome_deposit
