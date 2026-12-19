@@ -66,6 +66,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/fair_challenger.png"
   - itemId: "item-challenger-royal-greatsword"
     label: "Ấn Tín Đấu Trường Sa Ngã"
     count: "1"

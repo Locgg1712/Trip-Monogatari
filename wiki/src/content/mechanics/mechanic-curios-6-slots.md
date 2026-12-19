@@ -10,7 +10,7 @@ tags:
   - "mechanic"
   - "plugin-kernel"
 origin: "trip-monogatari"
-icon: "/assets/mc/leather.png"
+icon: "/assets/icons/curios_pouch.png"
 pixelArt: true
 systemOwner: "plugin-kernel"
 keyStats:

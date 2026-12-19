@@ -156,14 +156,20 @@ const fallbackUrl = withBase('/search-fallback.json');
 <style>
   .search-page {
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-burgundy);
+    border-top: 2px solid var(--color-border-gold);
+    border-radius: var(--radius-sm);
     padding: var(--space-6);
+    box-shadow: var(--shadow-md);
   }
   .search-page h1 {
     font-family: var(--font-serif);
-    font-size: 2rem;
+    font-size: 1.9rem;
+    color: var(--color-accent);
     margin: 0 0 6px;
+  }
+  :global([data-theme='light']) .search-page h1 {
+    color: var(--burgundy);
   }
   .sp-sub {
     color: var(--color-text-muted);

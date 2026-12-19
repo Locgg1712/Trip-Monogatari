@@ -76,6 +76,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/morbex_feared.png"
   - itemId: "item-morbex-magi-scythe"
     label: "Ấn Ký Gặt Hồn Morbex"
     count: "1"

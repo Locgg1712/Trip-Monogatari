@@ -47,7 +47,7 @@ updatedAt: "2026-12-19"
 Upload `dist/resourcepacks/trip_monogatari_unified_rp_26_3.zip` (20.49 MB · 5837 files) lên HTTPS tĩnh và điền vào `server.properties`:
 ```properties
 resource-pack=https://<url-cua-ban>/trip_monogatari_unified_rp_26_3.zip
-resource-pack-sha1=bd986438d020da9b3037525fdb343c43787587bf
+resource-pack-sha1=e8293a65df25a76cf0513e7913e28f4ff92a6a78
 ```
 
 ## Bảo Mật & Plugin Hạ Tầng

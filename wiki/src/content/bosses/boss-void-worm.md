@@ -35,6 +35,7 @@ arena: "Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End (The End
 spawnMode: "SANCTUARY_ALTAR"
 summonMethod: "Ném (Q) [Ấu Trùng Hư Không] lên Bàn Tế Triệu Hồi tại Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End (The End)."
 summonRelic: "Trùng Hư Vô Bí Ẩn (Triệu Hồi Void Worm)"
+summonRelicIcon: "/assets/icons/summon/mysterious_worm.png"
 summonGrid:
   - id: "minecraft:ender_pearl"
     name: "Ngọc Ender"
@@ -122,6 +123,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/void_worm.png"
   - itemId: "item-astral-void-blade"
     label: "Cầu Dẫn Khe Nứt Void"
     count: "1"

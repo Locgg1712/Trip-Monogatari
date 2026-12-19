@@ -76,6 +76,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/the_immortal.png"
   - itemId: "item-immortal-lichblade"
     label: "Lõi Linh Hồn Bất Tử"
     count: "1"

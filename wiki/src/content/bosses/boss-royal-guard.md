@@ -65,6 +65,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/royal_guard.png"
   - itemId: "item-royal-guard-tyr-shield"
     label: "Đại Khiên Hoàng Gia Tyr"
     count: "1"

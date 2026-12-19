@@ -11,7 +11,8 @@ tags:
   - "summon"
   - "boss"
 origin: "trip-monogatari"
-icon: "/assets/bosses/luxtructosaurus.png"
+icon: "/assets/icons/summon/amber_curiosity_summon.png"
+pixelArt: true
 recipeId: "trip_monogatari:amber_curiosity_summon"
 recipeType: "crafting"
 station: "Bàn Chế Tạo 3×3 → Ném (Q) lên Bàn Tế Boss"
@@ -30,6 +31,7 @@ result:
   itemId: "trip_monogatari:amber_curiosity_summon"
   label: "Hổ Phách Cổ Đại (Triệu Hồi Luxtructosaurus)"
   count: 1
+  icon: "/assets/icons/summon/amber_curiosity_summon.png"
 grid:
   - id: "minecraft:magma_block"
     name: "Khối Magma"

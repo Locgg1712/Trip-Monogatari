@@ -135,10 +135,11 @@ const breadcrumbs = [
 <style>
   .cat-panel {
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-burgundy);
+    border-top: 2px solid var(--color-border-gold);
+    border-radius: var(--radius-sm);
     padding: var(--space-6);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-md);
   }
   .cat-header {
     display: flex;
@@ -146,14 +147,15 @@ const breadcrumbs = [
     align-items: center;
     gap: var(--space-4);
     padding-bottom: var(--space-4);
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border-burgundy);
   }
   .cat-ico {
     width: 48px;
     height: 48px;
-    border-radius: var(--radius-md);
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
+    border-radius: var(--radius-sm);
+    background: var(--burgundy-soft);
+    border: 1px solid var(--color-border-gold);
+    color: var(--color-accent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -161,8 +163,12 @@ const breadcrumbs = [
   }
   .cat-header h1 {
     font-family: var(--font-serif);
-    font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+    font-size: clamp(1.6rem, 2.5vw, 2.05rem);
+    color: var(--color-accent);
     margin: 0 0 4px;
+  }
+  :global([data-theme='light']) .cat-header h1 {
+    color: var(--burgundy);
   }
   .cat-header p {
     margin: 0;

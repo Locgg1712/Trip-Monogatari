@@ -11,7 +11,7 @@ tags:
   - "utility"
   - "core"
 origin: "trip-monogatari"
-icon: "/assets/mc/leather.png"
+icon: "/assets/icons/curios_pouch.png"
 pixelArt: true
 itemId: "trip_monogatari:curios_pouch"
 rarity: "rare"

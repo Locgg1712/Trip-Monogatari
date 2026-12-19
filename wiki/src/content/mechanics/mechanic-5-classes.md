@@ -10,7 +10,7 @@ tags:
   - "mechanic"
   - "datapack"
 origin: "trip-monogatari"
-icon: "/assets/mc/iron_ingot.png"
+icon: "/assets/icons/class_codex.png"
 pixelArt: true
 systemOwner: "datapack"
 keyStats:
@@ -18,6 +18,9 @@ keyStats:
     value: "5"
   - label: "Node khởi điểm"
     value: "45 node"
+commands:
+  - command: "/char (hoặc /trigger tm_dialog set 92)"
+    description: "Mở bảng chọn 5 Chức Nghiệp Độc Lập."
 gameVersions:
   - "26.3"
 projectVersions:
@@ -25,7 +28,7 @@ projectVersions:
 status: "published"
 verification: "implemented"
 related:
-  - "mechanic-8-races-9-elements"
+  - "mechanic-four-elements"
 sources:
   - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
     type: "source-code"
@@ -42,3 +45,5 @@ updatedAt: "2026-12-19"
 - **Xạ Thủ (Ranger):** Tầm xa, tốc độ di chuyển & chí mạng.
 - **Hiệp Sĩ (Paladin):** Chống chịu, hồi phục & bảo vệ đồng đội.
 - **Sát Thủ (Assassin):** Cơ động, tốc đánh & kết liễu mục tiêu.
+
+> Hệ thống **8 Tộc & 9 Nguyên Tố** cũ đã được **gỡ bỏ hoàn toàn** và thay thế bằng **Tứ Nguyên Tố V3.0 (Linh Giới)** + **5 Chức Nghiệp**.

@@ -194,6 +194,7 @@ export const bossSchema = z.object({
   spawnMode: z.enum(['SANCTUARY_ALTAR', 'STRUCTURE_GUARDIAN', 'NATURAL']).optional(),
   summonMethod: z.string().optional(),
   summonRelic: z.string().optional(),
+  summonRelicIcon: z.string().optional(),
   summonGrid: z.array(craftCellSchema.nullable()).length(9).optional(),
   trophy: z.string().optional(),
   eyeDropId: z.string().optional(),

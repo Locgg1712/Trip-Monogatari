@@ -12,8 +12,9 @@ tags:
   - "neutral"
   - "vanilla-client"
 origin: "trip-monogatari"
-icon: "/assets/mc/feather.png"
-pixelArt: true
+icon: "/assets/wildlife/seagull.png"
+image: "/assets/wildlife/seagull.png"
+pixelArt: false
 entityId: "trip_monogatari:seagull"
 hostility: "neutral"
 spawnLocations:

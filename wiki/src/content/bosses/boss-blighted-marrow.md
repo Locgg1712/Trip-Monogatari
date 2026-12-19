@@ -76,6 +76,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/blighted_marrow.png"
   - itemId: "item-marrow-plague-longsword"
     label: "Chuông Ôn Dịch Blighted"
     count: "1"

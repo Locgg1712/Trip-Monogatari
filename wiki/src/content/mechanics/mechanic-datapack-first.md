@@ -11,7 +11,7 @@ tags:
   - "mechanic"
   - "datapack"
 origin: "trip-monogatari"
-icon: "/assets/mc/diamond.png"
+icon: "/assets/icons/whq_codex.png"
 pixelArt: true
 systemOwner: "datapack"
 keyStats:
@@ -42,7 +42,7 @@ updatedAt: "2026-12-19"
 
 ## Thứ Tự Ưu Tiên Công Nghệ
 1. **Vanilla Datapack (MC 26.3):** functions, macros, predicates, zero-tick advancements, loot tables, dialogs, worldgen.
-2. **Unified Zero-Shader Resource Pack:** SHA-1 `bd986438d020da9b3037525fdb343c43787587bf` — lọc sạch 100% file shader.
+2. **Unified Zero-Shader Resource Pack:** SHA-1 `e8293a65df25a76cf0513e7913e28f4ff92a6a78` — lọc sạch 100% file shader.
 3. **Display / Interaction Entities:** `marker`, `interaction`, `item_display`.
 4. **Minimal Kernel (`TripMonogatariCore`):** Chỉ giữ các ngoại lệ kỹ thuật đã đăng ký trong `.ai/PLUGIN_EXCEPTION_REGISTER.md` (`CustomItemCraftGuard`, `BackpackManager`, `CuriosGuiManager`, `SpiritProfileManager`, `BossHitboxBridgeListener`, synchronous Phase Gate / contribution / `-10%` Soul Decay heal hook, `QuirkyWildlifeManager`).
 

@@ -12,8 +12,9 @@ tags:
   - "neutral"
   - "vanilla-client"
 origin: "trip-monogatari"
-icon: "/assets/icons/wildlife/crow_feather.png"
-pixelArt: true
+icon: "/assets/wildlife/crow.png"
+image: "/assets/wildlife/crow.png"
+pixelArt: false
 entityId: "trip_monogatari:crow"
 hostility: "neutral"
 spawnLocations:
@@ -27,6 +28,7 @@ drops:
   - itemId: "item-crow-feather"
     label: "Lông Quạ Đen"
     chance: "65%"
+    icon: "/assets/icons/wildlife/crow_feather.png"
 gameVersions:
   - "26.3"
 projectVersions:

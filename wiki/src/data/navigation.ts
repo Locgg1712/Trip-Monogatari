@@ -71,8 +71,8 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
     categoryId: 'mechanics',
     links: [
       { label: 'Tứ Nguyên Tố V3.0', href: '/wiki/mechanics/four-elements/' },
-      { label: '8 Tộc & 9 Nguyên Tố', href: '/wiki/mechanics/8-races-9-elements/' },
-      { label: '5 Chức Nghiệp', href: '/wiki/mechanics/5-classes/' },
+      { label: '5 Chức Nghiệp Độc Lập', href: '/wiki/mechanics/5-classes/' },
+      { label: 'WHQ V2 & Bàn Tế Rèn 3D', href: '/wiki/mechanics/whq-v2/' },
       { label: 'Câu Cá V2 & SOL', href: '/wiki/mechanics/fishing-v2-sol/' },
       { label: 'Tất Cả Công Thức', href: '/category/crafting/' },
     ],

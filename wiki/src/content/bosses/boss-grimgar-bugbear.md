@@ -76,6 +76,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/grimgar_bugbear.png"
   - itemId: "item-grimgar-demonic-cleaver"
     label: "Chiến Phủ Cuồng Nộ Grimgar"
     count: "1"

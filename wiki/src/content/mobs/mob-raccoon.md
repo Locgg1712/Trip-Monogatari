@@ -12,8 +12,9 @@ tags:
   - "neutral"
   - "vanilla-client"
 origin: "trip-monogatari"
-icon: "/assets/icons/wildlife/raccoon_tail.png"
-pixelArt: true
+icon: "/assets/wildlife/raccoon.png"
+image: "/assets/wildlife/raccoon.png"
+pixelArt: false
 entityId: "trip_monogatari:raccoon"
 hostility: "neutral"
 spawnLocations:
@@ -28,6 +29,7 @@ drops:
   - itemId: "item-raccoon-tail"
     label: "Đuôi Gấu Mèo"
     chance: "65%"
+    icon: "/assets/icons/wildlife/raccoon_tail.png"
 gameVersions:
   - "26.3"
 projectVersions:

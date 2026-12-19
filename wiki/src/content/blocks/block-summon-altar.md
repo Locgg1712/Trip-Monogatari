@@ -10,7 +10,7 @@ tags:
   - "block"
   - "station"
 origin: "trip-monogatari"
-icon: "/assets/mc/crying_obsidian.png"
+icon: "/assets/icons/summon/amber_curiosity_summon.png"
 pixelArt: true
 blockId: "trip_monogatari:summon_altar"
 gameVersions:

@@ -13,6 +13,7 @@ tags:
   - "vanilla-client"
 origin: "stellarity"
 icon: "/assets/media/stellarity_dragon.jpg"
+image: "/assets/media/stellarity_dragon.jpg"
 pixelArt: false
 entityId: "minecraft:ender_dragon"
 hostility: "hostile"

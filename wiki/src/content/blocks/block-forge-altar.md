@@ -10,7 +10,7 @@ tags:
   - "block"
   - "station"
 origin: "trip-monogatari"
-icon: "/assets/mc/amethyst_shard.png"
+icon: "/assets/icons/forge_altar_core.png"
 pixelArt: true
 blockId: "trip_monogatari:forge_altar"
 gameVersions:

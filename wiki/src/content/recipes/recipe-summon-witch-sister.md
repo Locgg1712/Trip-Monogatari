@@ -11,7 +11,8 @@ tags:
   - "summon"
   - "boss"
 origin: "trip-monogatari"
-icon: "/assets/bosses/witch_sister.png"
+icon: "/assets/icons/summon/coven_chalice_summon.png"
+pixelArt: true
 recipeId: "trip_monogatari:coven_chalice_summon"
 recipeType: "crafting"
 station: "Bàn Chế Tạo 3×3 → Ném (Q) lên Bàn Tế Boss"
@@ -30,6 +31,7 @@ result:
   itemId: "trip_monogatari:coven_chalice_summon"
   label: "Chén Độc Tam Tỷ (Triệu Hồi Witch Sisters)"
   count: 1
+  icon: "/assets/icons/summon/coven_chalice_summon.png"
 grid:
   - id: "minecraft:amethyst_shard"
     name: "Mảnh Thạch Anh Tím"

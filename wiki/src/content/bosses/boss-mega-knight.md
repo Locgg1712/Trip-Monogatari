@@ -76,6 +76,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/mega_knight.png"
   - itemId: "item-ironclad-counter-gauntlets"
     label: "Bao Tay Thiết Kỵ"
     count: "1"

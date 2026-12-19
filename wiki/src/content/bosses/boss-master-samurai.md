@@ -76,6 +76,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/master_samurai.png"
   - itemId: "item-shogun-muramasa"
     label: "Yêu Đao Muramasa"
     count: "1"

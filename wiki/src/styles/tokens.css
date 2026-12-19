@@ -1,62 +1,75 @@
 :root {
-  /* Core Encyclopedia Palette (Light Default — Spec §8.5) */
-  --color-bg: #f7f8fa;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f0f2f5;
-  --color-surface-hover: #e8ecf1;
-  --color-text: #20242c;
-  --color-text-secondary: #3f4756;
-  --color-text-muted: #616b7d;
-  --color-border: #dfe3e8;
-  --color-border-strong: #c8cfd8;
-  --color-primary: #6651a3;
-  --color-primary-hover: #514080;
-  --color-primary-soft: rgba(102, 81, 163, 0.10);
-  --color-accent: #b48a2c;
-  --color-accent-soft: rgba(180, 138, 44, 0.12);
-  --color-link: #553f96;
-  --color-link-hover: #3f2d73;
-  --color-code-bg: #eef1f5;
+  /* Trip Monogatari Dark Fantasy Encyclopedia (Prismatic Shards Wiki.gg — Default Dark) */
+  --color-bg: #0d0c10;
+  --color-surface: rgba(21, 19, 25, 0.96);
+  --color-surface-solid: #1b1820;
+  --color-surface-muted: #1b1820;
+  --color-surface-hover: #2d2735;
+  --color-surface-slot: #131117;
+
+  --color-text: #eae4d9;
+  --color-text-secondary: #d5cdc0;
+  --color-text-muted: #aba297;
+  --color-text-dim: #7b736b;
+
+  --color-border: #342d37;
+  --color-border-strong: #4d3e49;
+  --color-border-burgundy: #632536;
+  --color-border-gold: #8c703c;
+
+  --color-primary: #cfa95e;
+  --color-primary-hover: #e4c583;
+  --color-primary-soft: rgba(120, 34, 55, 0.28);
+
+  --burgundy: #782237;
+  --burgundy-dark: #4f1726;
+  --burgundy-soft: rgba(120, 34, 55, 0.24);
+
+  --color-accent: #e4c583;
+  --color-accent-soft: rgba(207, 169, 94, 0.16);
+  --color-link: #d4b06a;
+  --color-link-hover: #edd49b;
+  --color-code-bg: #131117;
 
   /* Semantic Status */
-  --color-success: #16794f;
-  --color-success-soft: rgba(22, 121, 79, 0.11);
-  --color-warning: #9a6300;
-  --color-warning-soft: rgba(217, 145, 0, 0.13);
-  --color-danger: #b42318;
-  --color-danger-soft: rgba(180, 35, 24, 0.10);
-  --color-info: #1d64a8;
-  --color-info-soft: rgba(29, 100, 168, 0.11);
+  --color-success: #5ea67b;
+  --color-success-soft: rgba(94, 166, 123, 0.16);
+  --color-warning: #cc8b4c;
+  --color-warning-soft: rgba(204, 139, 76, 0.16);
+  --color-danger: #c75a66;
+  --color-danger-soft: rgba(199, 90, 102, 0.18);
+  --color-info: #7d9ab8;
+  --color-info-soft: rgba(125, 154, 184, 0.16);
 
   /* Rarity / Tier Badges */
-  --tier-common: #5c6678;
-  --tier-uncommon: #16794f;
-  --tier-rare: #1d64a8;
-  --tier-epic: #6651a3;
-  --tier-legendary: #a86a00;
-  --tier-world: #b42318;
+  --tier-common: #aba297;
+  --tier-uncommon: #5ea67b;
+  --tier-rare: #7d9ab8;
+  --tier-epic: #9d78b8;
+  --tier-legendary: #e4c583;
+  --tier-world: #c75a66;
 
   /* Origin Badges */
-  --origin-trip: #6651a3;
-  --origin-stellarity: #7c3aed;
-  --origin-incendium: #c2410c;
-  --origin-terralith: #15803d;
-  --origin-dnt: #0f766e;
-  --origin-structory: #0369a1;
-  --origin-katter: #be123c;
-  --origin-vanilla: #475569;
+  --origin-trip: #e4c583;
+  --origin-stellarity: #c4b5fd;
+  --origin-incendium: #d96c4a;
+  --origin-terralith: #5ea67b;
+  --origin-dnt: #5aa8b8;
+  --origin-structory: #7d9ab8;
+  --origin-katter: #c75a66;
+  --origin-vanilla: #aba297;
 
   /* Layout & Spacing */
-  --header-height: 62px;
-  --sidebar-width: 248px;
-  --infobox-width: 292px;
-  --content-max-width: 1440px;
+  --header-height: 50px;
+  --sidebar-width: 232px;
+  --infobox-width: 288px;
+  --content-max-width: 1400px;
   --reading-max-width: 78ch;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-full: 999px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 5px;
+  --radius-full: 3px;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -68,18 +81,18 @@
   --space-10: 40px;
 
   /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
-  --shadow-md: 0 4px 14px rgba(16, 24, 40, 0.08);
-  --shadow-lg: 0 18px 40px rgba(16, 24, 40, 0.16);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.72);
 
   /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', Consolas, ui-monospace, monospace;
 
   /* Minecraft Crafting Slot */
-  --mc-slot-bg: #d9dde3;
-  --mc-slot-border: #9da5b4;
-  --mc-slot-bevel-light: #ffffff;
-  --mc-slot-bevel-dark: #7d8696;
+  --mc-slot-bg: #131117;
+  --mc-slot-border: #4d3e49;
+  --mc-slot-bevel-light: #4d3e49;
+  --mc-slot-bevel-dark: #09080c;
 }

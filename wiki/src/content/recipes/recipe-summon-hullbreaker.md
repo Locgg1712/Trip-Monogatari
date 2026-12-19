@@ -11,7 +11,8 @@ tags:
   - "summon"
   - "boss"
 origin: "trip-monogatari"
-icon: "/assets/bosses/hullbreaker.png"
+icon: "/assets/icons/summon/abyssal_pearl_summon.png"
+pixelArt: true
 recipeId: "trip_monogatari:abyssal_pearl_summon"
 recipeType: "crafting"
 station: "Bàn Chế Tạo 3×3 → Ném (Q) lên Bàn Tế Boss"
@@ -30,6 +31,7 @@ result:
   itemId: "trip_monogatari:abyssal_pearl_summon"
   label: "Chuông Triệu Hồi Vực Thẳm (Triệu Hồi Hullbreaker)"
   count: 1
+  icon: "/assets/icons/summon/abyssal_pearl_summon.png"
 grid:
   - id: "minecraft:prismarine_shard"
     name: "Mảnh Prismarine"

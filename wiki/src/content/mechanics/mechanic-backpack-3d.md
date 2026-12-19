@@ -10,8 +10,8 @@ tags:
   - "mechanic"
   - "plugin-kernel"
 origin: "trip-monogatari"
-icon: "/assets/mc/chest.png"
-pixelArt: true
+icon: "/assets/backpacks/nomad_default.png"
+pixelArt: false
 systemOwner: "plugin-kernel"
 keyStats:
   - label: "Bậc tối đa"

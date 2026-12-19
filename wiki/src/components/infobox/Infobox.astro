@@ -148,36 +148,36 @@ const heroImg = article.image ?? article.icon;
 <style>
   .infobox {
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-burgundy);
+    border-top: 2px solid var(--color-border-gold);
+    border-radius: var(--radius-sm);
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    font-size: 0.85rem;
+    box-shadow: var(--shadow-md);
+    font-size: 0.84rem;
   }
   .infobox-head {
-    background: var(--color-primary);
-    color: #ffffff;
-    padding: 12px 14px;
+    background: linear-gradient(180deg, #632032, #3e1420);
+    border-bottom: 1px solid var(--color-border-gold);
+    color: #f3e4c3;
+    padding: 11px 13px;
     text-align: center;
-  }
-  :global([data-theme='dark']) .infobox-head {
-    background: #3d3166;
   }
   .infobox-title {
     font-family: var(--font-serif);
-    font-size: 1.15rem;
+    font-size: 1.18rem;
     font-weight: 700;
+    letter-spacing: 0.02em;
     line-height: 1.25;
   }
   .infobox-sub {
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     opacity: 0.88;
     margin-top: 3px;
   }
   .infobox-media {
     padding: 16px;
-    background: var(--color-surface-muted);
-    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface-slot);
+    border-bottom: 1px solid var(--color-border-burgundy);
     display: flex;
     align-items: center;
     justify-content: center;

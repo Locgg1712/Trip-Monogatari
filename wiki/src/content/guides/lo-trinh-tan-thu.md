@@ -28,7 +28,8 @@ status: "published"
 verification: "implemented"
 related:
   - "mechanic-16-ender-eyes"
-  - "mechanic-8-races-9-elements"
+  - "mechanic-four-elements"
+  - "mechanic-5-classes"
   - "mechanic-whq-v2"
   - "mechanic-boss-v3"
 sources:
@@ -38,8 +39,8 @@ sources:
 updatedAt: "2026-12-19"
 ---
 
-## 1. Khởi Đầu & Chọn Tộc Hệ
-- Gõ `/menu` để mở Sổ Tay Hub 26.3 và `/char` để chọn 1 trong **8 Tộc**.
+## 1. Khởi Đầu & Chọn Chức Nghiệp
+- Gõ `/menu` để mở Sổ Tay Hub 26.3 và `/char` để chọn 1 trong **5 Chức Nghiệp Độc Lập**.
 - Chế tạo **Ba Lô Cầm Tay** (`8 Da + 1 Rương`) và **Hộp Cổ Vật** (`curios_pouch`).
 
 ## 2. Sinh Tồn & Khám Phá Overworld

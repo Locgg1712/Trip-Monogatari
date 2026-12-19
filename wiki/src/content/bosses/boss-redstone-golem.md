@@ -76,6 +76,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/redstone_golem.png"
   - itemId: "item-redstone-fuse-hammer"
     label: "Chiến Búa Lõi Redstone"
     count: "1"

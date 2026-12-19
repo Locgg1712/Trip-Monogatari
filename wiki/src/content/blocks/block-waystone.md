@@ -10,7 +10,7 @@ tags:
   - "block"
   - "station"
 origin: "trip-monogatari"
-icon: "/assets/mc/lapis_block.png"
+icon: "/assets/icons/waystone_lodestone.png"
 pixelArt: true
 blockId: "minecraft:lodestone"
 gameVersions:

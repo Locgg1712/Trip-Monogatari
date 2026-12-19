@@ -11,7 +11,8 @@ tags:
   - "summon"
   - "boss"
 origin: "trip-monogatari"
-icon: "/assets/bosses/tremorzilla.png"
+icon: "/assets/icons/summon/nuclear_core_summon.png"
+pixelArt: true
 recipeId: "trip_monogatari:nuclear_core_summon"
 recipeType: "crafting"
 station: "Bàn Chế Tạo 3×3 → Ném (Q) lên Bàn Tế Boss"
@@ -30,6 +31,7 @@ result:
   itemId: "trip_monogatari:nuclear_core_summon"
   label: "Thanh Nhiên Liệu Uranium (Triệu Hồi Tremorzilla)"
   count: 1
+  icon: "/assets/icons/summon/nuclear_core_summon.png"
 grid:
   - id: "minecraft:emerald"
     name: "Ngọc Lục Bảo"

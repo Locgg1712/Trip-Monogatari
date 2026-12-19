@@ -92,6 +92,7 @@ const { article, allArticles } = Astro.props;
     <RecipeViewer
       grid={article.summonGrid}
       resultLabel={article.summonRelic ?? `Triệu hồi ${article.title}`}
+      resultIcon={article.summonRelicIcon}
       station="Bàn Chế Tạo 3×3 → Ném (Q) lên Bàn Tế Boss"
       isCustomStation={true}
       note={article.summonMethod}

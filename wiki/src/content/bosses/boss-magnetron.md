@@ -66,6 +66,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/magnetron.png"
   - itemId: "item-magnetron-mjolnir"
     label: "Lôi Búa Từ Trường Mjolnir"
     count: "1"

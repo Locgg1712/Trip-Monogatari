@@ -11,7 +11,8 @@ tags:
   - "summon"
   - "boss"
 origin: "trip-monogatari"
-icon: "/assets/bosses/void_worm.png"
+icon: "/assets/icons/summon/mysterious_worm.png"
+pixelArt: true
 recipeId: "trip_monogatari:mysterious_worm"
 recipeType: "crafting"
 station: "Bàn Chế Tạo 3×3 → Ném (Q) lên Bàn Tế Boss"
@@ -30,6 +31,7 @@ result:
   itemId: "trip_monogatari:mysterious_worm"
   label: "Trùng Hư Vô Bí Ẩn (Triệu Hồi Void Worm)"
   count: 1
+  icon: "/assets/icons/summon/mysterious_worm.png"
 grid:
   - id: "minecraft:ender_pearl"
     name: "Ngọc Ender"

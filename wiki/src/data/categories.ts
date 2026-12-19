@@ -167,7 +167,7 @@ export const CATEGORIES: CategoryDef[] = [
     id: 'mechanics',
     label: 'Cơ Chế Gameplay (Mechanics)',
     shortLabel: 'Cơ Chế',
-    description: 'Tứ Nguyên Tố V3.0, 8 Tộc × 9 Nguyên Tố, 5 Nghề, Curios, Câu Cá V2, SOL và Mod Wave 1–2.',
+    description: 'Tứ Nguyên Tố V3.0 (Linh Giới), 5 Chức Nghiệp, Curios, Câu Cá V2, SOL và Mod Wave 1–2.',
     icon: 'cog',
     order: 8,
     featured: true,

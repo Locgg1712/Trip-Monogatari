@@ -11,8 +11,8 @@ tags:
   - "structure"
   - "trip-monogatari"
 origin: "trip-monogatari"
-image: "/assets/icons/wildlife/ribbit_maraca.png"
-icon: "/assets/icons/wildlife/ribbit_maraca.png"
+image: "/assets/wildlife/ribbit_gardener.png"
+icon: "/assets/wildlife/ribbit_gardener.png"
 structureId: "trip_monogatari:ribbit_swamp_village"
 dimension: "Overworld (Swamp / Mangrove Swamp)"
 gameVersions:

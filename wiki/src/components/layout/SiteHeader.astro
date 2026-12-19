@@ -63,16 +63,19 @@ const { currentPath } = Astro.props;
 
 <style>
   .brand-subtitle {
-    color: var(--color-primary);
+    color: #cfa95e;
     font-weight: 600;
   }
+  .theme-ico-light {
+    display: none;
+  }
   .theme-ico-dark {
-    display: none;
-  }
-  :global([data-theme='dark']) .theme-ico-light {
-    display: none;
-  }
-  :global([data-theme='dark']) .theme-ico-dark {
     display: inline-flex;
+  }
+  :global([data-theme='light']) .theme-ico-light {
+    display: inline-flex;
+  }
+  :global([data-theme='light']) .theme-ico-dark {
+    display: none;
   }
 </style>

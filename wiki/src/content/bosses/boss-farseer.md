@@ -66,6 +66,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/farseer.png"
   - itemId: "item-farseer-watcher-claymore"
     label: "Nhãn Cầu Tiên Tri Farseer"
     count: "1"

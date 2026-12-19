@@ -11,7 +11,8 @@ tags:
   - "summon"
   - "boss"
 origin: "trip-monogatari"
-icon: "/assets/bosses/warped_mosco.png"
+icon: "/assets/icons/summon/hemolymph_sac.png"
+pixelArt: true
 recipeId: "trip_monogatari:hemolymph_sac"
 recipeType: "crafting"
 station: "Bàn Chế Tạo 3×3 → Ném (Q) lên Bàn Tế Boss"
@@ -30,6 +31,7 @@ result:
   itemId: "trip_monogatari:hemolymph_sac"
   label: "Bọc Huyết Tương Biến Dị (Triệu Hồi Warped Mosco)"
   count: 1
+  icon: "/assets/icons/summon/hemolymph_sac.png"
 grid:
   - id: "minecraft:warped_fungus"
     name: "Nấm Warped"

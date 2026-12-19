@@ -11,7 +11,7 @@ tags:
   - "utility"
   - "core"
 origin: "trip-monogatari"
-icon: "/assets/mc/amethyst_shard.png"
+icon: "/assets/icons/forge_altar_core.png"
 pixelArt: true
 itemId: "trip_monogatari:forge_altar_core"
 rarity: "rare"

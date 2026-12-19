@@ -12,7 +12,7 @@ tags:
   - "hostile"
   - "vanilla-client"
 origin: "trip-monogatari"
-icon: "/assets/mc/ender_pearl.png"
+icon: "/assets/icons/biome_variants.png"
 pixelArt: true
 entityId: "trip_monogatari:biome_variants"
 hostility: "hostile"

@@ -76,6 +76,7 @@ lootTable:
     count: "1"
     chance: "100%"
     note: "Cúp Boss (dùng rèn / trưng bày)."
+    icon: "/assets/icons/trophy/blazing_devil.png"
   - itemId: "item-blazing-demon-greataxe"
     label: "Đại Rìu Ác Quỷ Địa Ngục"
     count: "1"

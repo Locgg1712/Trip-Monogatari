@@ -31,7 +31,7 @@ updatedAt: "2026-12-19"
 | Lệnh / Tương tác | Chức năng |
 |---|---|
 | `/menu` (`/trip`, `/tm`) | Mở Sổ Tay Hub 26.3 & Bảng Điều Khiển RPG |
-| `/char` (`/nhanvat`) | Mở Hồ Sơ Nhân Vật (8 Tộc & Nguyên Tố) |
+| `/char` (`/nhanvat`) | Mở Hồ Sơ **5 Chức Nghiệp Độc Lập** & Linh Giới |
 | `/quest` (`/nhiemvu`) | Mở Sổ Nhiệm Vụ & tiến trình Thành Tựu (hoặc phím `L`) |
 | `/trigger tm_spirit` | Mở Nhật Ký Linh Giới (Spirit Realm) |
 | `/trigger tm_skill_cfg` | Bảng Chỉnh Kỹ Năng (3 chế độ Cast + 3 kiểu Skill HUD) |

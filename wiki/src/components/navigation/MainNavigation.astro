@@ -38,22 +38,25 @@ const rel = currentPath.startsWith(base)
     display: none;
   }
   .nav-pill {
-    padding: 6px 11px;
+    padding: 5px 10px;
     border-radius: var(--radius-sm);
-    font-size: 0.87rem;
+    font-size: 0.84rem;
     font-weight: 550;
-    color: var(--color-text-secondary);
+    color: #d5cdc0;
     white-space: nowrap;
-    transition: background 0.14s ease, color 0.14s ease;
+    border: 1px solid transparent;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
   }
   .nav-pill:hover {
-    background: var(--color-surface-muted);
-    color: var(--color-text);
+    background: rgba(120, 34, 55, 0.25);
+    color: #f3e4c3;
+    border-color: var(--color-border-burgundy);
     text-decoration: none;
   }
   .nav-pill.active {
-    background: var(--color-primary-soft);
-    color: var(--color-primary);
+    background: rgba(120, 34, 55, 0.42);
+    color: #e4c583;
+    border-color: var(--color-border-gold);
     font-weight: 650;
   }
 </style>

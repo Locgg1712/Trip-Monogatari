@@ -253,12 +253,8 @@ class WikiWriter:
 
 
 def mirror_all_icons() -> None:
-    for folder in ["mod_wave1", "mod_wave2", "wildlife", "whq", "spirit"]:
-        src_dir = RP_ITEM_TEX / folder
-        if not src_dir.exists():
-            continue
-        for png in sorted(src_dir.glob("*.png")):
-            ensure_icon_mirror(png, f"icons/{folder}/{png.name}")
+    from mirror_wiki_assets import mirror_icons  # noqa: E402
+    mirror_icons()
 
 
 def get_rp_stats() -> dict[str, Any]:
@@ -407,6 +403,7 @@ def main() -> int:
                 "count": "1",
                 "chance": "100%",
                 "note": "Cúp Boss (dùng rèn / trưng bày).",
+                "icon": f"/assets/icons/trophy/{bid}.png" if asset_exists(f"/assets/icons/trophy/{bid}.png") else None,
             }
         ]
         if sig_w:
@@ -431,8 +428,11 @@ def main() -> int:
 
         summon_grid = None
         summon_relic = None
+        summon_relic_icon = None
         if b.get("summon"):
             summon_relic = b["summon"]["name"]
+            summon_icon_candidate = f"/assets/icons/summon/{b['summon']['id']}.png"
+            summon_relic_icon = summon_icon_candidate if asset_exists(summon_icon_candidate) else None
             summon_grid = build_grid(b["summon"]["recipe"]["pattern"], b["summon"]["recipe"]["key"])
 
         hab_img, hab_cap = BOSS_HABITAT.get(bid, ("/assets/media/dnt_crypts.jpg", b["spawn_note"]))
@@ -486,6 +486,7 @@ def main() -> int:
                 "spawnMode": spawn_mode,
                 "summonMethod": summon_method,
                 "summonRelic": summon_relic,
+                "summonRelicIcon": summon_relic_icon,
                 "summonGrid": summon_grid,
                 "trophy": b["trophy_name"],
                 "eyeDropId": f"eye-{slug_id(eye_obj['id'])}" if eye_obj else None,
@@ -535,13 +536,14 @@ def main() -> int:
                     "category": ["crafting"],
                     "tags": ["recipe", "summon", "boss"],
                     "origin": "trip-monogatari",
-                    "icon": f"/assets/bosses/{bid}.png" if asset_exists(f"/assets/bosses/{bid}.png") else None,
+                    "icon": summon_relic_icon,
+                    "pixelArt": True,
                     "recipeId": f"trip_monogatari:{s['id']}",
                     "recipeType": "crafting",
                     "station": "Bàn Chế Tạo 3×3 → Ném (Q) lên Bàn Tế Boss",
                     "isCustomStation": True,
                     "ingredients": grid_to_ingredients(rec["pattern"], rec["key"]),
-                    "result": {"itemId": f"trip_monogatari:{s['id']}", "label": s["name"], "count": 1},
+                    "result": {"itemId": f"trip_monogatari:{s['id']}", "label": s["name"], "count": 1, "icon": summon_relic_icon},
                     "grid": build_grid(rec["pattern"], rec["key"]),
                     "conditions": [f"Ném (Q) lên Bàn Tế tại {sanctuary_txt}."],
                     "gameVersions": ["26.3"],
@@ -899,37 +901,55 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
 """,
         )
 
-    # Core Utility Items
-    for aid, title, subcat, desc, icon, grid, station, rels in [
+    # Core Utility Items (REAL 3D backpack render + custom 16x16 icons!)
+    backpack_gallery = [
+        {"src": f"/assets/backpacks/{skin}.png", "caption": label, "alt": label, "kind": "render", "version": "26.3"}
+        for skin, label in [
+            ("scavenger_default", "Scavenger Backpack (3D)"),
+            ("explorer_default", "Explorer Backpack (3D)"),
+            ("nomad_default", "Nomad Backpack (3D)"),
+            ("nomad_wanderers", "Nomad Wanderer's Skin (3D)"),
+            ("nomad_frost", "Nomad Frost Skin (3D)"),
+            ("nomad_flesh", "Nomad Flesh Skin (3D)"),
+        ]
+        if asset_exists(f"/assets/backpacks/{skin}.png")
+    ]
+    for aid, title, subcat, desc, icon, is_px, grid, station, rels, gal in [
         (
             "item-traveler-backpack",
             "Ba Lô Cầm Tay 3D",
             "tools",
             "Ba Lô cầm tay duy nhất nâng cấp 6 bậc: 9 → 18 → 27 → 45 → 90 (2 Trang) → 180 ô (4 Trang). Cho phép chứa Hộp Shulker, cấm lồng Ba Lô và cấm mặc lên giáp.",
-            "/assets/mc/chest.png",
+            "/assets/backpacks/nomad_default.png",
+            False,
             build_grid(["LLL", "LCL", "LLL"], {"L": "minecraft:leather", "C": "minecraft:chest"}),
             "Bàn Chế Tạo 3×3 (Crafting Table)",
             ["mechanic-backpack-3d"],
+            backpack_gallery,
         ),
         (
             "item-curios-pouch",
             "Hộp Cổ Vật (Curios Pouch)",
             "tools",
             "Vật phẩm vật lý mở giao diện kéo-thả 6 ô Curios (Head, Necklace, Ring, Belt, Hands, Boots) bằng Chuột Phải.",
-            "/assets/mc/leather.png",
+            "/assets/icons/curios_pouch.png",
+            True,
             None,
             "Công thức Datapack trip_monogatari:curios_pouch",
             ["mechanic-curios-6-slots"],
+            None,
         ),
         (
             "item-forge-altar-core",
             "Lõi Bàn Tế Thần Binh",
             "materials",
             "Ném (Q) lên Smithing Table / Lodestone / Chiseled Polished Blackstone để dựng Bàn Tế Rèn 3D cố định.",
-            "/assets/mc/amethyst_shard.png",
+            "/assets/icons/forge_altar_core.png",
+            True,
             build_grid(["GAG", "OSO", "OOO"], {"G": "minecraft:gold_ingot", "A": "minecraft:amethyst_shard", "O": "minecraft:obsidian", "S": "minecraft:smithing_table"}),
             "Bàn Chế Tạo 3×3 (Crafting Table)",
             ["block-forge-altar", "mechanic-whq-v2"],
+            None,
         ),
     ]:
         w.add(
@@ -944,12 +964,14 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
                 "tags": ["utility", "core"],
                 "origin": "trip-monogatari",
                 "icon": icon if asset_exists(icon) else None,
-                "pixelArt": True,
+                "image": icon if (not is_px and asset_exists(icon)) else None,
+                "pixelArt": is_px,
                 "itemId": f"trip_monogatari:{aid.removeprefix('item-').replace('-', '_')}",
                 "rarity": "rare",
                 "stackSize": 1,
                 "craftGrid": grid,
                 "craftStation": station if grid else None,
+                "gallery": gal if gal else None,
                 "gameVersions": ["26.3"],
                 "projectVersions": ["2.0.0"],
                 "status": "published",
@@ -1029,10 +1051,10 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
 
     # --- 7. BLOCKS ---
     blocks = [
-        ("block-forge-altar", "Bàn Tế Rèn 3D (Forge Altar)", "trip_monogatari:forge_altar", "Trạm rèn World-Space giữ 100% Phù Phép để nâng 23 trang bị WHQ V2, nhân bản Smithing Template (7 Kim Cương) và rèn 24 Phần Thưởng Boss V2.", "/assets/mc/amethyst_shard.png", ["mechanic-whq-v2", "item-forge-altar-core"]),
-        ("block-waystone", "Waystone (Lodestone Vật Lý)", "minecraft:lodestone", "Hệ thống dịch chuyển thuần Datapack 26.3: Chuột Phải trực tiếp lên Lodestone để lưu (tối đa 16 điểm) và mở GUI Dialog dịch chuyển (CD 45s, kiểm tra phá hủy & đáp an toàn 5 hướng).", "/assets/mc/lapis_block.png", ["mechanic-datapack-first"]),
-        ("block-summon-altar", "Bàn Tế Triệu Hồi Boss", "trip_monogatari:summon_altar", "Bệ tế cố định sinh kèm công trình của các Boss lớn (Tremorzilla, Luxtructosaurus...). Ném (Q) vật phẩm triệu hồi lên mặt bệ để khai chiến.", "/assets/mc/crying_obsidian.png", ["mechanic-boss-v3"]),
-        ("block-end-portal-frame", "Khung Cổng The End (12/16 Mắt)", "minecraft:end_portal_frame", "Khung cổng đã được End Portal Guard bảo vệ: chặn vanilla Ender Eye và chỉ mở khi lắp bất kỳ 12/16 Mắt Ender 3D.", "/assets/icons/eyes/end_eye.png" if asset_exists("/assets/icons/eyes/end_eye.png") else "/assets/icons/eyes/black_eye.png", ["mechanic-16-ender-eyes"]),
+        ("block-forge-altar", "Bàn Tế Rèn 3D (Forge Altar)", "trip_monogatari:forge_altar", "Trạm rèn World-Space giữ 100% Phù Phép để nâng 23 trang bị WHQ V2, nhân bản Smithing Template (7 Kim Cương) và rèn 24 Phần Thưởng Boss V2.", "/assets/icons/forge_altar_core.png", ["mechanic-whq-v2", "item-forge-altar-core"]),
+        ("block-waystone", "Waystone (Lodestone Vật Lý)", "minecraft:lodestone", "Hệ thống dịch chuyển thuần Datapack 26.3: Chuột Phải trực tiếp lên Lodestone để lưu (tối đa 16 điểm) và mở GUI Dialog dịch chuyển (CD 45s, kiểm tra phá hủy & đáp an toàn 5 hướng).", "/assets/icons/waystone_lodestone.png", ["mechanic-datapack-first"]),
+        ("block-summon-altar", "Bàn Tế Triệu Hồi Boss", "trip_monogatari:summon_altar", "Bệ tế cố định sinh kèm công trình của các Boss lớn (Tremorzilla, Luxtructosaurus...). Ném (Q) vật phẩm triệu hồi lên mặt bệ để khai chiến.", "/assets/icons/summon/amber_curiosity_summon.png", ["mechanic-boss-v3"]),
+        ("block-end-portal-frame", "Khung Cổng The End (12/16 Mắt)", "minecraft:end_portal_frame", "Khung cổng đã được End Portal Guard bảo vệ: chặn vanilla Ender Eye và chỉ mở khi lắp bất kỳ 12/16 Mắt Ender 3D.", "/assets/icons/eyes/black_eye.png", ["mechanic-16-ender-eyes"]),
     ]
     for aid, title, block_id, desc, icon, rels in blocks:
         w.add(
@@ -1060,17 +1082,28 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
             f"## Cách Tương Tác\n{desc}\n",
         )
 
-    # --- 8. MOBS & WILDLIFE ---
-    mobs = [
-        ("mob-raccoon", "Gấu Mèo (Raccoon)", "trip_monogatari:raccoon", "neutral", "/assets/icons/wildlife/raccoon_tail.png", "Forest / Plains / Taiga / Meadow", "Trứng / Quả Mọng / Thịt Gà (35%)", "Rig 5 khớp động (Base Fox, ngủ đông >28b)", ["Chôm tối đa 1 đồ ăn vanilla thường từ rương (CD 60s, bỏ qua đồ custom/đổi tên/đồ quý).", "Rửa đồ ăn cạnh nước với animation chà tay.", "Khi thuần hóa, cầm Mũ Da + Đuôi Gấu Mèo để dệt Mũ Lông Gấu Mèo."], [{"itemId": "item-raccoon-tail", "label": "Đuôi Gấu Mèo", "chance": "65%"}], ["item-raccoon-tail", "item-frontier-cap"]),
-        ("mob-seagull", "Mòng Biển (Seagull)", "trip_monogatari:seagull", "neutral", "/assets/mc/feather.png", "Beach / Ocean / Shore / River", "Hối lộ bằng Cá (miễn cướp 120s + quà biển)", "Rig 4 khớp động (2 cánh vỗ khi bay)", ["Sà xuống cướp 1 đồ ăn vanilla thường đang cầm (miễn 30s/người, né Boss 48b).", "Không bao giờ cướp vật phẩm custom hay Golden Apple."], [], []),
-        ("mob-crow", "Quạ Đen (Crow)", "trip_monogatari:crow", "neutral", "/assets/icons/wildlife/crow_feather.png", "Forest / Swamp / Taiga / Dark Forest", "Hạt Bí Ngô (35%)", "Rig 4 khớp động (2 cánh vỗ khi bay)", ["Hoang dã nhặt đồ sáng; thuần hóa gom đồ rơi an toàn cho chủ.", "Tặng Lông Quạ Đen nhận Night Vision + Speed I (60s)."], [{"itemId": "item-crow-feather", "label": "Lông Quạ Đen", "chance": "65%"}], ["item-crow-feather"]),
-        ("mob-ribbits", "Ếch Làng Đầm Lầy (Ribbits — 5 Nghề)", "trip_monogatari:ribbit", "passive", "/assets/icons/wildlife/ribbit_maraca.png", "Swamp / Mangrove Swamp (ribbit_swamp_village.nbt)", "Shift + Amethyst Shard (đổi nhà)", "8 .bbmodel / 33 khớp / 9 đạo cụ 128×128", ["Nitwit tụ Ban Nhạc 4 nhạc cụ (Guitar, Bongo, Sáo trúc, Cello).", "Merchant & Fisherman giao dịch Amethyst Shard (kèm Maraca).", "Gardener tưới cây; Sorcerer ban buff.", "Tự bung Ô Lá Sen hoặc Ô Hoa Cúc (Slow Falling) khi mưa/rơi."], [{"itemId": "item-ribbit-maraca", "label": "Xúc Xắc Nhạc Ếch (Maraca)", "note": "Mua từ Merchant: 3 Amethyst Shard"}], ["structure-ribbit-village", "item-ribbit-maraca"]),
-        ("mob-biome-variants", "Biến Thể Creeper & Enderman Theo Biome", "trip_monogatari:biome_variants", "hostile", "/assets/mc/ender_pearl.png", "Overworld / Nether / Hang động", None, "4 Creeper + 4 Enderman (Mod Wave 2)", ["4 Creeper (desert/snow/jungle/cave, ExplosionRadius 2b).", "4 Enderman (desert/snow/nether/cave, cầm block riêng, zero-tick hit effect).", "Chuyển đổi 45% một lần, không đụng Boss hay End Stellarity."], [], ["mechanic-mod-waves"]),
-        ("mob-spirits-and-sentinels", "4 Linh Thể & 4 Hộ Vệ Tứ Nguyên Tố", "trip_monogatari:spirit_entities", "passive", "/assets/icons/spirit/spirit_soul_flame.png", "Spirit Realm (5 biome)", None, "8 Heroic Multi-Part Rigs (87 khớp item_display + glow_ 15/15)", ["Linh Thể (0 combat): Eternal Flame, Nymara, Zephyra, Terrava — chỉ ban Spirit Soul.", "Hộ Vệ (không chết): Ignis Warden, Tideborn Warden, Gale Sentinel, Rootwarden — xác nhận Trial."], [{"itemId": "spirit-soul", "label": "Spirit Soul (Flame/Tide/Gale/Stone)", "condition": "Hoàn thành 5 giai đoạn A–E"}], ["mechanic-four-elements", "biome-spirit-realm"]),
-        ("mob-ender-dragon-addon", "Rồng Ender (Stellarity + True Ending Add-on)", "minecraft:ender_dragon", "hostile", "/assets/media/stellarity_dragon.jpg", "The End (Stellarity 6.0.1)", None, "Stellarity Dragon + 36 hàm dragon_addon/*", ["Giữ nguyên 100% HP, loot, Dragonblade và thành tựu của Stellarity 6.0.1.", "Bổ sung 5 chiêu True Ending: Laser, Ultra Fireball, Shockwave, Triple Dive, Guard Phantoms."], [], ["biome-stellarity-end", "mechanic-mod-waves"]),
+    # --- 8. MOBS, WILDLIFE & ALL 8 SPIRIT/GUARDIAN 3D RENDERS ---
+    ribbit_gallery = [
+        {"src": f"/assets/wildlife/{slug}.png", "caption": lbl, "alt": lbl, "kind": "render", "version": "26.3"}
+        for slug, lbl in [
+            ("ribbit_nitwit", "Nitwit — Nhạc Công 4 Nhạc Cụ"),
+            ("ribbit_merchant", "Merchant — Thương Nhân (Balo Chi Tiết)"),
+            ("ribbit_fisherman", "Fisherman — Ngư Dân"),
+            ("ribbit_gardener", "Gardener — Làm Vườn (Mũ Cói)"),
+            ("ribbit_sorcerer", "Sorcerer — Phù Thủy (Mũ Phù Thủy)"),
+        ]
+        if asset_exists(f"/assets/wildlife/{slug}.png")
     ]
-    for aid, title, eid, host, icon, loc, tame, rig, abilities, drops, rels in mobs:
+    mobs = [
+        ("mob-raccoon", "Gấu Mèo (Raccoon)", "trip_monogatari:raccoon", "neutral", "/assets/wildlife/raccoon.png", "Forest / Plains / Taiga / Meadow", "Trứng / Quả Mọng / Thịt Gà (35%)", "Rig 5 khớp động (Base Fox, ngủ đông >28b)", ["Chôm tối đa 1 đồ ăn vanilla thường từ rương (CD 60s, bỏ qua đồ custom/đổi tên/đồ quý).", "Rửa đồ ăn cạnh nước với animation chà tay.", "Khi thuần hóa, cầm Mũ Da + Đuôi Gấu Mèo để dệt Mũ Lông Gấu Mèo."], [{"itemId": "item-raccoon-tail", "label": "Đuôi Gấu Mèo", "chance": "65%", "icon": "/assets/icons/wildlife/raccoon_tail.png"}], ["item-raccoon-tail", "item-frontier-cap"], None),
+        ("mob-seagull", "Mòng Biển (Seagull)", "trip_monogatari:seagull", "neutral", "/assets/wildlife/seagull.png", "Beach / Ocean / Shore / River", "Hối lộ bằng Cá (miễn cướp 120s + quà biển)", "Rig 4 khớp động (2 cánh vỗ khi bay)", ["Sà xuống cướp 1 đồ ăn vanilla thường đang cầm (miễn 30s/người, né Boss 48b).", "Không bao giờ cướp vật phẩm custom hay Golden Apple."], [], [], None),
+        ("mob-crow", "Quạ Đen (Crow)", "trip_monogatari:crow", "neutral", "/assets/wildlife/crow.png", "Forest / Swamp / Taiga / Dark Forest", "Hạt Bí Ngô (35%)", "Rig 4 khớp động (2 cánh vỗ khi bay)", ["Hoang dã nhặt đồ sáng; thuần hóa gom đồ rơi an toàn cho chủ.", "Tặng Lông Quạ Đen nhận Night Vision + Speed I (60s)."], [{"itemId": "item-crow-feather", "label": "Lông Quạ Đen", "chance": "65%", "icon": "/assets/icons/wildlife/crow_feather.png"}], ["item-crow-feather"], None),
+        ("mob-ribbits", "Ếch Làng Đầm Lầy (Ribbits — 5 Nghề)", "trip_monogatari:ribbit", "passive", "/assets/wildlife/ribbit_merchant.png", "Swamp / Mangrove Swamp (ribbit_swamp_village.nbt)", "Shift + Amethyst Shard (đổi nhà)", "8 .bbmodel / 33 khớp / 9 đạo cụ 128×128", ["Nitwit tụ Ban Nhạc 4 nhạc cụ (Guitar, Bongo, Sáo trúc, Cello).", "Merchant & Fisherman giao dịch Amethyst Shard (kèm Maraca).", "Gardener tưới cây; Sorcerer ban buff.", "Tự bung Ô Lá Sen hoặc Ô Hoa Cúc (Slow Falling) khi mưa/rơi."], [{"itemId": "item-ribbit-maraca", "label": "Xúc Xắc Nhạc Ếch (Maraca)", "note": "Mua từ Merchant: 3 Amethyst Shard", "icon": "/assets/icons/wildlife/ribbit_maraca.png"}], ["structure-ribbit-village", "item-ribbit-maraca"], ribbit_gallery),
+        ("mob-biome-variants", "Biến Thể Creeper & Enderman Theo Biome", "trip_monogatari:biome_variants", "hostile", "/assets/icons/biome_variants.png", "Overworld / Nether / Hang động", None, "4 Creeper + 4 Enderman (Mod Wave 2)", ["4 Creeper (desert/snow/jungle/cave, ExplosionRadius 2b).", "4 Enderman (desert/snow/nether/cave, cầm block riêng, zero-tick hit effect).", "Chuyển đổi 45% một lần, không đụng Boss hay End Stellarity."], [], ["mechanic-mod-waves"], None),
+        ("mob-ender-dragon-addon", "Rồng Ender (Stellarity + True Ending Add-on)", "minecraft:ender_dragon", "hostile", "/assets/media/stellarity_dragon.jpg", "The End (Stellarity 6.0.1)", None, "Stellarity Dragon + 36 hàm dragon_addon/*", ["Giữ nguyên 100% HP, loot, Dragonblade và thành tựu của Stellarity 6.0.1.", "Bổ sung 5 chiêu True Ending: Laser, Ultra Fireball, Shockwave, Triple Dive, Guard Phantoms."], [], ["biome-stellarity-end", "mechanic-mod-waves"], None),
+    ]
+    for aid, title, eid, host, icon, loc, tame, rig, abilities, drops, rels, gal in mobs:
+        is_render = icon.startswith("/assets/wildlife/") or icon.startswith("/assets/spirits/") or icon.startswith("/assets/media/")
         w.add(
             f"mobs/{aid}",
             {
@@ -1083,7 +1116,8 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
                 "tags": ["mob", host, "vanilla-client"],
                 "origin": "stellarity" if "dragon" in aid else "trip-monogatari",
                 "icon": icon if asset_exists(icon) else None,
-                "pixelArt": icon.startswith("/assets/icons/") or icon.startswith("/assets/mc/"),
+                "image": icon if (is_render and asset_exists(icon)) else None,
+                "pixelArt": not is_render,
                 "entityId": eid,
                 "hostility": host,
                 "spawnLocations": [loc],
@@ -1091,6 +1125,7 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
                 "rigInfo": rig,
                 "abilities": abilities,
                 "drops": drops if drops else None,
+                "gallery": gal if gal else None,
                 "gameVersions": ["26.3"],
                 "projectVersions": ["2.0.0"],
                 "status": "published",
@@ -1102,9 +1137,55 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
             f"## Tổng Quan\nSinh vật xuất hiện tại **{loc}** với rig tối ưu cho server 6 GB RAM / 2–5 người chơi (ngủ đông animation ngoài 28 block, không dùng BetterModel/MythicMobs).\n",
         )
 
+    # Individual pages for ALL 8 Four Elements Spirits & Sentinels with REAL 3D renders!
+    spirit_entries = [
+        ("eternal_flame", "Eternal Flame (Linh Thể Hỏa)", "Linh Thể", "Verdant Ember Sanctum", "spirit_soul_flame", "Ban Spirit Soul: Flame sau khi hoàn thành 5 giai đoạn thử thách Hỏa (A–E)."),
+        ("ignis_warden", "Ignis Warden (Hộ Vệ Hỏa)", "Hộ Vệ", "Verdant Ember Sanctum", "spirit_soul_flame", "Xác nhận Trial Hỏa (không chết, tách bạch hoàn toàn với Linh Thể)."),
+        ("nymara", "Nymara (Linh Thể Thủy)", "Linh Thể", "Moonwell Sanctuary", "spirit_soul_tide", "Ban Spirit Soul: Tide sau khi hoàn thành 5 giai đoạn thử thách Thủy (A–E)."),
+        ("tideborn_warden", "Tideborn Warden (Hộ Vệ Thủy)", "Hộ Vệ", "Moonwell Sanctuary", "spirit_soul_tide", "Xác nhận Trial Thủy (không chết, tách bạch hoàn toàn với Linh Thể)."),
+        ("zephyra", "Zephyra (Linh Thể Phong)", "Linh Thể", "Skyborne Monastery", "spirit_soul_gale", "Ban Spirit Soul: Gale sau khi hoàn thành 5 giai đoạn thử thách Phong (A–E)."),
+        ("gale_sentinel", "Gale Sentinel (Hộ Vệ Phong)", "Hộ Vệ", "Skyborne Monastery", "spirit_soul_gale", "Xác nhận Trial Phong (không chết, tách bạch hoàn toàn với Linh Thể)."),
+        ("terrava", "Terrava (Linh Thể Thổ)", "Linh Thể", "Rootbound Citadel", "spirit_soul_stone", "Ban Spirit Soul: Stone sau khi hoàn thành 5 giai đoạn thử thách Thổ (A–E)."),
+        ("rootwarden", "Rootwarden (Hộ Vệ Thổ)", "Hộ Vệ", "Rootbound Citadel", "spirit_soul_stone", "Xác nhận Trial Thổ (không chết, tách bạch hoàn toàn với Linh Thể)."),
+    ]
+    for sp_id, sp_title, sp_role, sp_zone, soul_icon, sp_desc in spirit_entries:
+        img = f"/assets/spirits/{sp_id}.png"
+        soul_p = f"/assets/icons/spirit/{soul_icon}.png"
+        w.add(
+            f"mobs/mob-spirit-{slug_id(sp_id)}",
+            {
+                "id": f"mob-spirit-{slug_id(sp_id)}",
+                "title": sp_title,
+                "slug": f"mobs/{slug_id(sp_id)}",
+                "type": "mob",
+                "description": sp_desc,
+                "summary": f"{sp_role} · {sp_zone}",
+                "category": ["entities", "mobs"],
+                "tags": ["spirit-realm", "four-elements", sp_role.lower().replace(" ", "-")],
+                "origin": "trip-monogatari",
+                "icon": img if asset_exists(img) else None,
+                "image": img if asset_exists(img) else None,
+                "pixelArt": False,
+                "entityId": f"trip_monogatari:{sp_id}",
+                "hostility": "passive",
+                "spawnLocations": [f"Spirit Realm — {sp_zone}"],
+                "rigInfo": "Heroic Multi-Part item_display Rig (glow_ 15/15, 256×256 RGBA)",
+                "abilities": [sp_desc],
+                "drops": [{"itemId": soul_icon, "label": soul_icon.replace("_", " ").title(), "icon": soul_p if asset_exists(soul_p) else None, "condition": "Hoàn thành 5 giai đoạn A–E"}] if sp_role == "Linh Thể" else None,
+                "gameVersions": ["26.3"],
+                "projectVersions": ["2.0.0"],
+                "status": "published",
+                "verification": "implemented",
+                "related": ["mechanic-four-elements", "biome-spirit-realm"],
+                "sources": [src_status],
+                "updatedAt": TODAY,
+            },
+            f"## Vai Trò Trong Tứ Nguyên Tố V3.0\n**{sp_title}** ngự tại **{sp_zone}** thuộc chiều không gian `trip_monogatari:spirit_realm`.\n\n- **Vai trò:** {sp_role}\n- {sp_desc}\n",
+        )
+
     # --- 9. BIOMES & STRUCTURES ---
     biomes = [
-        ("biome-spirit-realm", "Linh Giới (Spirit Realm)", "trip_monogatari:spirit_realm", "Spirit Realm", "5 biome + 6 cấu trúc Jigsaw .nbt", "trip-monogatari", "/assets/icons/spirit/spirit_soul_tide.png", "Chiều không gian riêng chứa 4 Thánh Địa Tứ Nguyên Tố (Verdant Ember Sanctum, Moonwell Sanctuary, Skyborne Monastery, Rootbound Citadel).", ["mechanic-four-elements", "mob-spirits-and-sentinels"]),
+        ("biome-spirit-realm", "Linh Giới (Spirit Realm)", "trip_monogatari:spirit_realm", "Spirit Realm", "5 biome + 6 cấu trúc Jigsaw .nbt", "trip-monogatari", "/assets/spirits/nymara.png", "Chiều không gian riêng chứa 4 Thánh Địa Tứ Nguyên Tố (Verdant Ember Sanctum, Moonwell Sanctuary, Skyborne Monastery, Rootbound Citadel).", ["mechanic-four-elements", "mob-spirit-eternal-flame", "mob-spirit-nymara"]),
         ("biome-terralith-overworld", "Terralith (Overworld)", "terralith:*", "Overworld", "95+ quần xã", "terralith", "/assets/media/terralith_volcano.jpg", "Đại tu Overworld hoàn toàn bằng khối Vanilla: núi lửa, hồ khoáng nhiệt Yellowstone, ốc đảo sa mạc và hẻm núi cổ.", ["structure-tremorzilla-arena"]),
         ("biome-incendium-nether", "Incendium (The Nether)", "incendium:*", "The Nether", "8 quần xã 3D", "incendium", "/assets/media/incendium_2.jpg", "Đại tu Địa Ngục với Thành Cấm Địa, Pháo Đài Quỷ Lửa và hồ dung nham phục vụ Câu Cá Lửa.", ["boss-luxtructosaurus", "boss-blazing-devil"]),
         ("biome-stellarity-end", "Stellarity 6.0.1 × Nullscape (The End)", "stellarity:*", "The End", "28 quần xã", "stellarity", "/assets/media/stellarity_central.jpg", "Đại tu toàn diện The End kết hợp Nullscape, 12 loài Cá Hư Không và Rồng Ender Rework.", ["mob-ender-dragon-addon", "mechanic-16-ender-eyes"]),
@@ -1141,7 +1222,7 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
 
     structures = [
         ("structure-tremorzilla-arena", "Đấu Trường La Mã Tremorzilla", "trip_monogatari:tremorzilla_arena", "Overworld", "51×23×37 (Jigsaw 2 mảnh West+East)", "trip-monogatari", "/assets/media/tremorzilla_arena.jpg", "Đấu trường La Mã cổ bằng đá nhiều tầng treo cờ đỏ, chính giữa sân cát có bệ tế triệu hồi World Boss Tremorzilla.", ["boss-tremorzilla", "biome-terralith-overworld"]),
-        ("structure-ribbit-village", "Làng Ếch Đầm Lầy (Ribbit Swamp Village)", "trip_monogatari:ribbit_swamp_village", "Overworld (Swamp / Mangrove Swamp)", "29×14×29", "trip-monogatari", "/assets/icons/wildlife/ribbit_maraca.png", "Ngôi làng gỗ rêu tự sinh với 3 nhà sàn, hồ nhạc hoa sen, vườn rau, cầu câu và tự thả đủ 5 nghề Ếch Ribbits.", ["mob-ribbits"]),
+        ("structure-ribbit-village", "Làng Ếch Đầm Lầy (Ribbit Swamp Village)", "trip_monogatari:ribbit_swamp_village", "Overworld (Swamp / Mangrove Swamp)", "29×14×29", "trip-monogatari", "/assets/wildlife/ribbit_gardener.png", "Ngôi làng gỗ rêu tự sinh với 3 nhà sàn, hồ nhạc hoa sen, vườn rau, cầu câu và tự thả đủ 5 nghề Ếch Ribbits.", ["mob-ribbits"]),
         ("structure-dnt-overhauls", "Dungeons & Taverns + Overhauls", "nova_structures:*", "Overworld / Nether", "100+ công trình & hầm ngục", "dnt", "/assets/media/dnt_crypts.jpg", "Làm lại toàn bộ Đền Sa Mạc, Đền Rừng, Quán Rượu, Hầm Mộ Cổ (Crypts), Ancient City và Làng Mạc.", ["boss-the-immortal", "boss-blighted-marrow"]),
         ("structure-structory-hopo", "Structory: Towers & Hopo Ruins", "structory:*", "Overworld / Ocean / Nether", "21+ tháp & hầm mỏ", "structory", "/assets/media/structory_temple.jpg", "Các ngọn tháp bí ẩn, Hải đăng, Đền Tuyết, Hầm Mỏ Bỏ Hoang Hopo và Thành Phố Biển Tidal Towns.", ["boss-fair-challenger", "boss-master-samurai"]),
     ]
@@ -1197,50 +1278,26 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
 ## Bảo Vệ Spirit Soul (SQLite v5)
 `SpiritProfileManager` thực hiện gắn kết nguyên tử (DB transaction trước, trừ vật phẩm sau), giữ khi chết tương thích `GravesX`, chặn vứt/cháy/trade villager.
 """,
-            ["biome-spirit-realm", "mob-spirits-and-sentinels"],
-        ),
-        (
-            "mechanic-8-races-9-elements",
-            "8 Tộc & 9 Nguyên Tố (72 Kết Hợp)",
-            "hybrid",
-            "/assets/mc/amethyst_shard.png",
-            "Chọn 1 trong 8 Chủng Tộc ngay từ đầu qua /trip character và thức tỉnh 1 trong 9 Nguyên Tố (rút 3 chọn 1 khóa vĩnh viễn).",
-            [{"label": "Tổ hợp", "value": "8 × 9 = 72"}, {"label": "Boss multiplier", "value": "×0.50 DMG & CC"}, {"label": "Đổi Tộc/Hệ", "value": "Chỉ Admin"}],
-            [{"command": "/trip character (hoặc /char)", "description": "Mở Hồ Sơ Nhân Vật để chọn Tộc và rút ứng viên Nguyên Tố."}],
-            """## 8 Chủng Tộc (Đã Tách Trùng Lặp)
-| Tộc | Nội tại chính | Tiện ích |
-|---|---|---|
-| **Tiên Tộc (Elf)** | -20% sát thương rơi | +0.5 `STEP_HEIGHT` |
-| **Người Lùn (Dwarf)** | -15% sát thương nổ | +10% tốc đào |
-| **Nhân Tộc (Human)** | -15% hồi chiêu kỹ năng (sàn 8s) | +15% EXP nhiệm vụ Trip |
-| **Ác Quỷ (Demon)** | -25% thời gian cháy | Kháng kiệt sức nhiệt Nether |
-| **Thiên Tộc (Celestial)** | -15% Wither | -20% Darkness/Blindness/Poison |
-| **Hải Tộc (Merfolk)** | +20% tốc bơi | +15% oxy dưới nước (345 ticks) |
-| **Long Duệ (Dragonkin)** | -15% sát thương lửa | -10% sát thương dung nham |
-| **Thú Nhân (Beastkin)** | +12% sát thương mở màn (>80% HP quái thường) | +10% tốc chạy khi không mặc giáp Vanilla |
-
-## Lưu Ý Quan Trọng
-- Thức tỉnh rút **3 ứng viên ngẫu nhiên → chọn 1** (lưu bền vững trong `element_candidates`, thoát ra vào lại không bị reroll).
-- Không cho tự reroll — chỉ Admin mới đổi được qua `/trip admin <race|element> <player> <VAL>`.
-""",
-            ["mechanic-four-elements", "mechanic-5-classes"],
+            ["biome-spirit-realm", "mob-spirit-eternal-flame", "mob-spirit-ignis-warden", "mob-spirit-nymara", "mob-spirit-tideborn-warden", "mob-spirit-zephyra", "mob-spirit-gale-sentinel", "mob-spirit-terrava", "mob-spirit-rootwarden"],
         ),
         (
             "mechanic-5-classes",
             "5 Chức Nghiệp Độc Lập",
             "datapack",
-            "/assets/mc/iron_ingot.png",
+            "/assets/icons/class_codex.png",
             "5 hướng phát triển nhân vật độc lập (Warrior, Mage, Ranger, Paladin, Assassin) với 45 node kỹ năng khởi điểm trong class_codex.",
             [{"label": "Chức nghiệp", "value": "5"}, {"label": "Node khởi điểm", "value": "45 node"}],
-            [],
+            [{"command": "/char (hoặc /trigger tm_dialog set 92)", "description": "Mở bảng chọn 5 Chức Nghiệp Độc Lập."}],
             """## Danh Sách 5 Chức Nghiệp
 - **Chiến Binh (Warrior):** Cận chiến, giáp trụ & sát thương ổn định.
 - **Pháp Sư (Mage):** Sát thương phép, hồi chiêu & nguyên tố.
 - **Xạ Thủ (Ranger):** Tầm xa, tốc độ di chuyển & chí mạng.
 - **Hiệp Sĩ (Paladin):** Chống chịu, hồi phục & bảo vệ đồng đội.
 - **Sát Thủ (Assassin):** Cơ động, tốc đánh & kết liễu mục tiêu.
+
+> Hệ thống **8 Tộc & 9 Nguyên Tố** cũ đã được **gỡ bỏ hoàn toàn** và thay thế bằng **Tứ Nguyên Tố V3.0 (Linh Giới)** + **5 Chức Nghiệp**.
 """,
-            ["mechanic-8-races-9-elements"],
+            ["mechanic-four-elements"],
         ),
         (
             "mechanic-boss-v3",
@@ -1290,7 +1347,7 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
             "mechanic-curios-6-slots",
             "Hệ Thống Curios 6 Ô Kéo-Thả",
             "plugin-kernel",
-            "/assets/mc/leather.png",
+            "/assets/icons/curios_pouch.png",
             "6 ô phụ kiện (Head, Necklace, Ring, Belt, Hands, Boots) mở bằng Hộp Cổ Vật (curios_pouch) với trần chỉ số cân bằng B2.",
             [{"label": "Armor cap", "value": "6.0"}, {"label": "Speed cap", "value": "+20%"}, {"label": "HP / DMG cap", "value": "Mở trần (0.0)"}],
             [{"command": "Hộp Cổ Vật (Chuột Phải)", "description": "Mở giao diện kéo-thả 6 ô phụ kiện."}],
@@ -1338,7 +1395,7 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
             "mechanic-backpack-3d",
             "Ba Lô Cầm Tay 3D (9 → 180 Ô)",
             "plugin-kernel",
-            "/assets/mc/chest.png",
+            "/assets/backpacks/nomad_default.png",
             "1 Ba Lô cầm tay duy nhất nâng 6 bậc từ 9 → 180 ô (4 trang), cho phép chứa Hộp Shulker và mở khóa 11 skin 3D riêng ở Bậc VI.",
             [{"label": "Bậc tối đa", "value": "Bậc VI (180 ô / 4 trang)"}, {"label": "Skin 3D", "value": "16 (5 bậc + 11 riêng)"}],
             [{"command": "Chuột Phải (cầm Ba Lô)", "description": "Mở kho đồ Ba Lô."}, {"command": "Shift + Chuột Phải", "description": "Nâng bậc và đổi skin 3D."}],
@@ -1379,7 +1436,7 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
             "mechanic-datapack-first",
             "Kiến Trúc Datapack-First & Zero-Shader",
             "datapack",
-            "/assets/mc/diamond.png",
+            "/assets/icons/whq_codex.png",
             "Mọi gameplay chạy trên Datapack 26.3 + 1 Resource Pack Zero-Shader duy nhất. Đã gỡ vĩnh viễn BetterModel, MythicMobs và Oraxen.",
             [{"label": "Resource Pack", "value": f"{rp_stats['files']} files · {rp_stats['sizeMb']} MB"}, {"label": "File Shader", "value": "0 (tuyệt đối)"}, {"label": "JUnit 5 Tests", "value": "86/86 PASS (JDK 25)"}],
             [],
@@ -1442,12 +1499,12 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
             "projectVersions": ["2.0.0"],
             "status": "published",
             "verification": "implemented",
-            "related": ["mechanic-16-ender-eyes", "mechanic-8-races-9-elements", "mechanic-whq-v2", "mechanic-boss-v3"],
+            "related": ["mechanic-16-ender-eyes", "mechanic-four-elements", "mechanic-5-classes", "mechanic-whq-v2", "mechanic-boss-v3"],
             "sources": [src_status],
             "updatedAt": TODAY,
         },
-        """## 1. Khởi Đầu & Chọn Tộc Hệ
-- Gõ `/menu` để mở Sổ Tay Hub 26.3 và `/char` để chọn 1 trong **8 Tộc**.
+        """## 1. Khởi Đầu & Chọn Chức Nghiệp
+- Gõ `/menu` để mở Sổ Tay Hub 26.3 và `/char` để chọn 1 trong **5 Chức Nghiệp Độc Lập**.
 - Chế tạo **Ba Lô Cầm Tay** (`8 Da + 1 Rương`) và **Hộp Cổ Vật** (`curios_pouch`).
 
 ## 2. Sinh Tồn & Khám Phá Overworld
@@ -1603,6 +1660,9 @@ resource-pack-sha1={rp_stats['sha1']}
         },
         """## v2.0.0 — 2026-12-19
 - **Kiến trúc Wiki Mới:** Chuyển đổi hoàn toàn sang **Astro + TypeScript + Content Collections (Zod) + MDX + Pagefind** (static-first, light/dark mode, tìm kiếm toàn văn, liên kết hai chiều, kiểm tra link & asset tự động).
+- **Gỡ bỏ hoàn toàn** hệ thống **8 Tộc & 9 Nguyên Tố** cũ (`function/character/*`, `dialog/{character,race_select,element_awaken}.json`, `tm_char`/`tm_skill`/`tm.race_id`) — thay thế bằng **Tứ Nguyên Tố V3.0 (Linh Giới)** & **5 Chức Nghiệp**.
+- **Vẽ lại 13 icon 16×16 chuẩn Vanilla Minecraft Jappa-style bằng Nano Banana:** 3 Totem bảo hộ (`totem_of_void`, `totem_of_inferno`, `totem_of_gale`), 4 Mũi tên đặc biệt (`frost`, `lightning`, `blaze`, `piercing`), và 6 Vật phẩm triệu hồi Boss (`abyssal_pearl_summon`, `amber_curiosity_summon`, `coven_chalice_summon`, `hemolymph_sac`, `mysterious_worm`, `nuclear_core_summon`).
+- **Wiki Astro 5:** Khôi phục giao diện **Dark Fantasy Wiki.gg (viền đỏ rượu vang & vàng đồng cổ, chế độ tối mặc định + Light Parchment)** và đồng bộ ảnh render 3D thật cho 8 Linh Thể/Hộ Vệ, 8 Wildlife/Ribbits và 6 Ba Lô 3D.
 - **Gỡ bỏ vĩnh viễn** `BetterModel 3.8`, `MythicMobs 5.14`, `Oraxen` — 22 Boss rig chạy 100% Datapack Boss Engine (`dp_boss/*` + `BossHitboxBridgeListener`).
 - **Four Elements V3.0:** 8 heroic rigs, 20 giai đoạn thử thách A–E, 32 dialogs, Zero-Shader Bitmap Font Skill HUD.
 - **WHQ Equipment V2:** 3 bộ giáp đồng nhất `20/12/40% KB`, 11 vũ khí/công cụ V2, Bàn Tế Rèn 3D giữ 100% Phù Phép.
@@ -1634,7 +1694,7 @@ resource-pack-sha1={rp_stats['sha1']}
 | Lệnh / Tương tác | Chức năng |
 |---|---|
 | `/menu` (`/trip`, `/tm`) | Mở Sổ Tay Hub 26.3 & Bảng Điều Khiển RPG |
-| `/char` (`/nhanvat`) | Mở Hồ Sơ Nhân Vật (8 Tộc & Nguyên Tố) |
+| `/char` (`/nhanvat`) | Mở Hồ Sơ **5 Chức Nghiệp Độc Lập** & Linh Giới |
 | `/quest` (`/nhiemvu`) | Mở Sổ Nhiệm Vụ & tiến trình Thành Tựu (hoặc phím `L`) |
 | `/trigger tm_spirit` | Mở Nhật Ký Linh Giới (Spirit Realm) |
 | `/trigger tm_skill_cfg` | Bảng Chỉnh Kỹ Năng (3 chế độ Cast + 3 kiểu Skill HUD) |
