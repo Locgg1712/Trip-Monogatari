@@ -8,6 +8,7 @@ from remaster_v3 import DESIGNS
 from v4_rig import BossRig
 import v4_cast as fx
 from v4_patterns import pattern, aims
+from v4_clips import last_wave
 from v4_ai import slots, decisions, TIMERS, SUMMON
 
 CALL = trial.CALL + "arena/"
@@ -291,15 +292,22 @@ def motion(rig):
     n = rig.name
     tracks = [("idle", "idle", 48, 6, None), ("walk", "walk", 24, 4, None), ("rest", "hurt", 16, 4, None)]
     for move in slots(n).values():
-        length = move.warning + max(p.delay for p in pattern(move, aims(move)[0]))
-        tracks.append((move.key, "v4_signature", length, 2, move))
+        if move.id in rig.skill_names:
+            tracks.append((move.key, move.id, last_wave(move) + 14, 2, move))
+        else:
+            tracks.append((move.key, "v4_signature", last_wave(move), 2, move))
+    if n == "witch_kaidaia":
+        tracks.append((SUMMON.key, SUMMON.id, 36, 2, None))
     for state, clip, length, step, move in tracks:
         frames = []
+        settle = []
         last = {}
         for t in range(0, length + 1, step):
             fraction = t / length
             posture = (0, 0, 0, 0)
-            if move:
+            if clip in rig.skill_names:
+                fraction = min(1, (t + step) / length)
+            elif move:
                 # Interpolate into contact at the actual impact, then follow through.
                 tick = min(length, t + step)
                 contact = move.warning + (fx.FLIGHT[move.id][0] if move.id in fx.FLIGHT else 0)
@@ -318,8 +326,23 @@ def motion(rig):
             if lines:
                 key = f"{n}/pose/{state}/{t}"
                 fn(key, *lines)
-                frames.append(at(t, CALL + key))
+                if move and clip in rig.skill_names and t > last_wave(move) + 2:
+                    settle.append(at(t - last_wave(move) - 4, CALL + key))
+                else:
+                    frames.append(at(t, CALL + key))
         fn(f"{n}/pose/{state}", *frames)
+        if settle:
+            fn(f"{n}/pose/{state}/settle", *settle)
+    fn(
+        n + "/recover",
+        f"execute if entity @s[tag=tm.v4.interrupt] run return run {CALL}{n}/pose/rest",
+        *[
+            f"execute if score @s v4.prev matches {mode} run return run {CALL}{n}/pose/{m.key}/settle"
+            for mode, m in slots(n).items()
+            if m.id in rig.skill_names
+        ],
+        CALL + n + "/pose/rest",
+    )
 
 
 def sight(x, z):
@@ -541,6 +564,14 @@ def brain(n):
             f"execute unless entity @s[tag=tm.v4.bound] run scoreboard players set @s v4.cd {delay}",
             "tag @s add tm.v4.bound",
         ]
+    if n == "witch_kaidaia":
+        fn(n + "/intro", base + "pose/" + SUMMON.key, "scoreboard players add @s v4.time 2")
+        setup.extend(
+            [
+                f"execute if score @s v4.cd matches 66..100 run return run {base}intro",
+                "execute if score @s v4.cd matches 64 run scoreboard players set @s v4.time 0",
+            ]
+        )
     fn(
         n + "/brain",
         *setup,
@@ -588,7 +619,7 @@ def brain(n):
             f"execute if score #state v4.mode matches {mode} run {base}{m.key}/cast"
             for mode, m in menu.items()
         ],
-        f"execute if score #state v4.mode matches 3 run {base}pose/rest",
+        f"execute if score #state v4.mode matches 3 run {base}recover",
         f"execute if score #state v4.mode matches 3 run {CALL}rest_tick",
         "execute if score #state v4.mode = @s v4.mode run scoreboard players add @s v4.time 2",
     )
@@ -671,9 +702,13 @@ def build(out):
         "kill @e[type=minecraft:marker,tag=tm.dp_anchor]",
         "kill @e[type=interaction,tag=tm.v4.node]\nkill @e[type=minecraft:marker,tag=tm.dp_anchor]",
     )
+    (out / "models").mkdir(exist_ok=True)
     parts = 26
     for n in DESIGNS:
         rig = BossRig(n)
+        (out / "models" / f"{n}.bbmodel").write_text(
+            json.dumps(rig.model, ensure_ascii=False, separators=(",", ":"))
+        )
         parts += len(rig.parts)
         rig.export(out / "resources/assets/trip_monogatari")
         spawn(rig)
@@ -687,6 +722,9 @@ def package(dest):
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
         build(out)
+        import shutil
+
+        shutil.copytree(out / "models", dest / "models", dirs_exist_ok=True)
         release = trial.release
         release.RP = out / "resources"
         release.EXT_RP = trial.ROOT / "external-packs/resourcepacks-26.3"

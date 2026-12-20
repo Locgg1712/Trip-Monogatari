@@ -6,6 +6,7 @@ import numpy as np
 from build_datapack_boss_rigs import ConsolidatedPart, build_part_model_json
 from shogun_motion import rotation, sample, tracks
 from remaster_v3 import OUT, decode
+from v4_clips import attach
 
 
 def compile_tracks(clip):
@@ -22,13 +23,16 @@ class BossRig:
     def __init__(self, name):
         self.name = name
         model = json.loads((OUT / f"{name}.bbmodel").read_bytes())
+        original = len(model["animations"])
+        self.model = attach(model, name)
+        self.skill_names = {clip["name"] for clip in model["animations"][original:]}
         self.texture = decode(model["textures"][0])
         bones = {g["uuid"]: g for g in model["groups"]}
         cubes = {e["uuid"]: e for e in model["elements"] if e.get("type", "cube") == "cube"}
         self.clips = {
             a["name"]: (a["length"], compile_tracks(a))
             for a in model["animations"]
-            if a["name"] in ("idle", "walk", "v4_signature", "hurt")
+            if a["name"] in ("idle", "walk", "v4_signature", "hurt") or a["name"] in self.skill_names
         }
         self.nodes = {}
         direct = defaultdict(list)
@@ -48,6 +52,8 @@ class BossRig:
         # breathing, and moving limbs carrying the greatest volume.
         score = defaultdict(float)
         for clip, (_, data) in self.clips.items():
+            if clip in self.skill_names:
+                continue
             for uid, channel in data:
                 score[uid] += {"v4_signature": 1000, "walk": 10, "idle": 5, "hurt": 1}[clip]
         for uid in self.nodes:
