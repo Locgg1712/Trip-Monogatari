@@ -7,6 +7,7 @@ from build_datapack_boss_rigs import BOSS_SPECS
 from remaster_v3 import DESIGNS
 from v4_rig import BossRig
 import v4_cast as fx
+from v4_sanctuaries import Sanctuaries
 from v4_patterns import pattern, aims
 from v4_clips import last_wave
 from v4_ai import slots, decisions, TIMERS, SUMMON
@@ -678,6 +679,7 @@ def build(out):
     trial.build(out)
     dp = out / "core"
     common(dp)
+    Sanctuaries(dp / "data" / trial.NS, out / "resources/assets" / trial.NS).build()
     trial.patch(
         "tick_2t",
         "# Belt-and-suspenders",
@@ -703,7 +705,7 @@ def build(out):
     print(f'22 rigs, {parts} parts; {len(list(trial.base.rglob("*.mcfunction")))} boss functions')
 
 
-def package(dest):
+def package(dest, *, local=False):
     dest.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
@@ -713,6 +715,12 @@ def package(dest):
         shutil.copytree(out / "models", dest / "models", dirs_exist_ok=True)
         release = trial.release
         release.RP = out / "resources"
+        if local:
+            # Never replace a tested unified pack with a partial resource pack.
+            release.zip_dir(out / "core", dest / "zzzz_trip_monogatari_26_3.zip")
+            release.zip_dir(out / "resources", dest / "boss_v4_local.zip")
+            print("Local trial only (Trip assets, no Stellarity or Crop & Kettle):", dest)
+            return
         release.EXT_RP = trial.ROOT / "external-packs/resourcepacks-26.3"
         for dep in json.loads((trial.ROOT / "external-packs/MANIFEST_26_3.json").read_bytes())[
             "resourcepacks"
@@ -725,4 +733,9 @@ def package(dest):
 
 
 if __name__ == "__main__":
-    package(trial.ROOT / "out/boss_v4")
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local", action="store_true", help="Build a separate offline trial with only Trip resources")
+    args = parser.parse_args()
+    package(trial.ROOT / ("out/boss_v4_local" if args.local else "out/boss_v4"), local=args.local)

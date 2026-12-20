@@ -4,6 +4,24 @@ Xem [tiến độ 55 chiêu và việc tiếp theo](Tien-do-55-chieu-boss-V4.md)
 
 **Bản thử trên nhánh codex/boss-remaster-v4.** Mã và gói thử đã qua kiểm tra ngoại tuyến. Chưa có xác nhận chơi thật trên Paper 26.3 với Vanilla Client 26.3. Bản thử được dựng riêng để không thay bộ phát hành hiện hành.
 
+## Địa hình và bàn tế
+
+[Xem tiến độ, biome và cách thử từng công trình](Tien-do-ban-te-va-dia-hinh-V4.md) · [Sơ đồ 20 khu vực từ NBT](mat-bang-V4.png)
+
+Bản dựng V4 thêm công trình trong chunk mới và thay quy tắc khám phá tại công trình cũ. Luôn sao lưu thế giới trước khi thử. Khôi phục cả bản sao thế giới nếu cần hoàn tác vì các khối và thực thể đã sinh vẫn tồn tại khi gỡ gói.
+
+Từ thư mục gốc, dùng Python có Pillow và NumPy để kiểm tra ngoại tuyến khi chưa có RP ngoài.
+
+```bash
+python tools/build_boss_v4.py --local
+python tests/check_v4_sanctuaries.py --local
+python tests/check_boss_v4.py --local
+python tests/check_skill_clips.py --local
+python tests/check_v4_ai.py
+```
+
+Cờ `--local` tạo thư mục riêng `out/boss_v4_local` với datapack và RP chỉ chứa tài nguyên Trip. Để cập nhật [sơ đồ](mat-bang-V4.png), chạy `python tools/preview_v4_sites.py --local` trên máy có font DejaVu Sans Bold. Bản thử này không kèm JAR, tài nguyên Stellarity hoặc Crop & Kettle. Khi đã có đủ hai RP đúng checksum theo manifest, bỏ cờ `--local` ở các bước trên để dựng và kiểm tra cặp ZIP hợp nhất tại `out/boss_v4`. Plugin được build riêng bằng Gradle.
+
 ## Cài trên máy thử
 
 Dùng bản sao máy chủ Trip Monogatari có các datapack nền theo INSTALL_PAPER_26_3.md, Java 25 và thế giới thử mới. Gói tải là bản cập nhật. Nó không chứa bản sao thế giới, Paper hay các datapack bên thứ ba. Dừng máy thử và sao lưu trước khi thay đồng thời các tệp sau.

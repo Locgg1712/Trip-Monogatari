@@ -8,6 +8,8 @@ Nhánh `codex/boss-remaster-v4`. Mốc đối chiếu ban đầu là `4c0bf17`. 
 
 **0/20 trận có xác nhận chơi thử trực tiếp** trên Paper 26.3 với Vanilla Client 26.3. Kiểm tra ngoại tuyến chưa xác nhận độ khó, thời gian hạ boss hay mức tải máy chủ.
 
+Xem [tiến độ bàn tế và địa hình](Tien-do-ban-te-va-dia-hinh-V4.md) cho 20 khu vực thử.
+
 ## Điểm tiếp tục
 
 Thử trực tiếp trên Paper 26.3 với Vanilla Client 26.3. So sánh điểm tiếp xúc với vùng trúng, nhất là thân Void Worm và đuôi Tremorzilla.
@@ -37,7 +39,8 @@ Sau mỗi phần việc, sửa ngay dòng liên quan trong bảng, cập nhật 
 | 4 · Bỏ qua giai đoạn | Tuyệt kỹ chỉ mở dưới 45% máu. Cần thử dồn sát thương qua ngưỡng máu và kiểm tra nhiệm vụ chuyển giai đoạn. |
 | 5 · Máu mini-boss | Chưa đo thời gian hạ từng boss để chốt máu. |
 | 6–7 · Sát thương và thức tỉnh Nguyên Tố | Chưa cân bằng lại trong đợt này. Thiết kế thức tỉnh cũ đã thay đổi khi chuyển sang bốn nguyên tố. |
-| 8–12 · Bàn tế, chống farm, solo, thế giới sống và Curios | Không tính vào tiến độ mới của đợt làm boss. Một số mục đã có từ các phiên bản trước. |
+| 8 · Bàn tế | Đã có bản dựng V4 với sáu bệ và 14 sân thủ hộ. Chờ kiểm chứng trực tiếp theo [checklist](Tien-do-ban-te-va-dia-hinh-V4.md). |
+| 9–12 · Chống farm, solo, thế giới sống và Curios | Không tính vào tiến độ mới của đợt làm boss. Một số mục đã có từ các phiên bản trước. |
 
 ## Đối chiếu 55 chiêu
 

@@ -1,0 +1,178 @@
+"""Audit structures and dispatch logic from an actual V4 pair, without a server."""
+
+import gzip
+import json
+import re
+import sys
+from itertools import product
+from pathlib import Path
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from import_arena_schematic import read_typed_nbt
+from v4_terrain import COURTS, SITES, PEDESTAL
+
+DATA = "data/trip_monogatari/"
+ASSET = "assets/trip_monogatari/"
+
+
+def unpack(dp, key):
+    root = read_typed_nbt(gzip.decompress(dp.read(DATA + f"structure/{key}.nbt")))[1][1]
+    size = root["size"][1][1]
+    palette = [e["Name"][1].split(":")[1] for e in root["palette"][1][1]]
+    blocks = {}
+    for b in root["blocks"][1][1]:
+        p = tuple(b["pos"][1][1])
+        assert p not in blocks and all(0 <= i < s for i, s in zip(p, size)), (key, p)
+        blocks[p] = palette[b["state"][1]]
+    markers = []
+    for e in root["entities"][1][1]:
+        obj = e["nbt"][1]
+        if obj["id"][1] == "minecraft:marker":
+            p = tuple(e["blockPos"][1][1])
+            assert e["pos"][1][1] == [p[0] + 0.5, p[1], p[2] + 0.5]
+            markers.append((p, obj["Tags"][1][1]))
+    return size, blocks, markers
+
+
+def check_world(dp):
+    def load(key):
+        return json.loads(dp.read(DATA + key + ".json"))
+
+    salts = set()
+    for n in (*SITES, *COURTS):
+        key = ("court_" if n in COURTS else "sanctuary_") + n
+        ident = "trip_monogatari:" + key
+        placement = load("worldgen/structure_set/" + key)
+        assert placement["structures"][0]["structure"] == ident
+        salt = placement["placement"]["salt"]
+        assert salt not in salts
+        salts.add(salt)
+        cfg = load("worldgen/structure/" + key)
+        assert cfg["start_pool"] == ident and cfg["biomes"]
+        if n == "hullbreaker":
+            assert cfg["project_start_to_heightmap"] == "OCEAN_FLOOR_WG"
+        if "project_start_to_heightmap" not in cfg:
+            assert cfg["step"] == "underground_structures"
+        assert load("worldgen/template_pool/" + key)["elements"][0]["element"]["location"] == ident
+        size, blocks, markers = unpack(dp, key)
+        assert max(size) <= 48
+        (((x, y, z), tags),) = markers
+        assert x == z == 23 and "tm.marker" in tags
+        if n in COURTS:
+            assert "tm.v4.guard." + n in tags
+        else:
+            assert "tm.sa_" + n in tags and "tm.sa_needs_visual" in tags
+            assert blocks[x, y - 1, z] == PEDESTAL[n]
+        # All four entrances have a floor and two blocks of headroom.
+        radius = COURTS[n].radius if n in COURTS else 17
+        medium = "water" if n == "hullbreaker" else "air"
+        rim = radius + 4 if n in COURTS else 23
+        for a, b in product(range(-rim, rim + 1), repeat=2):
+            if a * a + b * b > radius**2 and min(abs(a), abs(b)) > 1:
+                continue
+            assert blocks[x + a, y - 1, z + b] not in ("air", "water", "lava"), (n, a, b)
+            clear = 10 if medium == "water" else 6
+            for dy in range(clear if a * a + b * b <= radius**2 else 2):
+                assert blocks[x + a, y + dy, z + b] == medium, (n, a, b, dy)
+    full = {}
+    for half, width, offset in (("west", 26, 0), ("east", 25, 26)):
+        size, blocks, markers = unpack(dp, "tremorzilla_arena_" + half)
+        assert size == [width, 24, 47]
+        assert [p for p, v in blocks.items() if v == "jigsaw"] == [
+            (25 - offset if half == "west" else 0, 0, 23)
+        ]
+        if half == "west":
+            assert len(markers) == 1 and markers[0][0] == (25, 2, 23) and "tm.sa_tremorzilla" in markers[0][1]
+        else:
+            assert not markers
+        full.update({(x + offset, y, z): v for (x, y, z), v in blocks.items()})
+    assert full[25, 1, 23] == "crying_obsidian"
+    for x, z in product(range(-15, 16), repeat=2):
+        if x * x + z * z <= 15**2:
+            for y in (2, 3):
+                assert full[25 + x, y, 23 + z] == "air", (x, z, y, full[25 + x, y, 23 + z])
+
+
+def check_logic(dp, rp):
+    def fn(key):
+        return dp.read(DATA + "function/" + key + ".mcfunction").decode()
+
+    paths = set(dp.namelist())
+    for path in paths:
+        if not path.startswith((DATA + "function/summon_altar/", DATA + "function/structure_boss/")):
+            continue
+        for target in re.findall(r"function trip_monogatari:([\w/]+)", dp.read(path).decode()):
+            assert DATA + "function/" + target + ".mcfunction" in paths, (path, target)
+    assert "structure_boss/approach" in fn("loop/marker/main")
+    for n in COURTS:
+        search = fn("structure_boss/spawn_" + n)
+        assert "^" not in search and "claimed" not in search and "probe_" + n in search
+        assert "room_guard" in fn("structure_boss/probe_" + n)
+        claim = fn("structure_boss/claim_" + n)
+        assert claim.index("exec_" + n) < claim.index("tm.bid." + n) < claim.index("tm.guard_claimed_" + n)
+        assert "fixed_" + n in fn("structure_boss/approach")
+    for n in PEDESTAL:
+        key = "tremorzilla_arena" if n == "tremorzilla" else "sanctuary_" + n
+        assert json.loads(dp.read(DATA + f"tags/worldgen/structure/v4_sanctuary/{n}.json"))["values"] == [
+            "trip_monogatari:" + key
+        ]
+        assert (
+            "#trip_monogatari:v4_sanctuary/" + n
+            in dp.read(DATA + f"loot_table/item/map_sanctuary/{n}.json").decode()
+        )
+        assert "^" not in fn("summon_altar/place_" + n)
+        place = fn("summon_altar/place_exec_" + n)
+        assert (
+            place.index("room_")
+            < place.index("run setblock")
+            < place.index("unless score #placed")
+            < place.index("summon minecraft:marker")
+        )
+        kind = "water" if n == "hullbreaker" else "land"
+        assert "spawn_" + kind in fn("summon_altar/valid_" + n)
+        start = fn("summon_altar/trigger_" + n)
+        end = fn("summon_altar/cast_" + n)
+        assert "add tm.sa_offering" in start and "tag=tm.sa_offering" in end
+        assert "v4_fixed/" + n in fn("summon_altar/place_" + n)
+        assert "debit" not in start and "consume_one" not in start
+        assert start.index("valid_" + n) < start.index("add tm.sa_cast")
+        assert (
+            end.index("matches ..59")
+            < end.index("valid_" + n)
+            < end.index("dp_boss/spawn/")
+            < end.index("tm.bid.")
+            < end.index("/debit")
+        )
+        assert end.count("/debit") == 1
+        assert "debit" not in fn("summon_altar/blocked")
+        model = json.loads(rp.read(ASSET + f"items/sanctuary/{n}.json"))["model"]["model"]
+        assert model in fn("summon_altar/init_baked_" + n)
+        asset = json.loads(rp.read(ASSET + "models/" + model.split(":")[1] + ".json"))
+        assert len(asset["elements"]) >= 8
+        for e in asset["elements"]:
+            assert all(lo < hi for lo, hi in zip(e["from"], e["to"]))
+            assert all(f["texture"][1:] in asset["textures"] for f in e["faces"].values())
+    for kind, height in (("guard", 4), ("land", 6), ("water", 10)):
+        volume = fn("summon_altar/" + ("room_guard" if kind == "guard" else "spawn_" + kind))
+        medium = "minecraft:water" if kind == "water" else "#trip_monogatari:v4_air"
+        r = 1 if kind == "guard" else 2
+        checks = set()
+        for line in volume.splitlines():
+            if medium in line:
+                checks.add(tuple(int(t[1:] or 0) for t in line.split()[3:6]))
+        assert checks == set(product(range(-r, r + 1), range(height), range(-r, r + 1)))
+
+
+if __name__ == "__main__":
+    local = "--local" in sys.argv
+    out = ROOT / ("out/boss_v4_local" if local else "out/boss_v4")
+    with ZipFile(out / "zzzz_trip_monogatari_26_3.zip") as dp, ZipFile(
+        out / ("boss_v4_local.zip" if local else "boss_v4_unified.zip")
+    ) as rp:
+        check_world(dp)
+        check_logic(dp, rp)
+    print(
+        "OK: 20 sites, 21 NBT pieces, entrances, anchors, 6 altar models, placement and ritual command order"
+    )

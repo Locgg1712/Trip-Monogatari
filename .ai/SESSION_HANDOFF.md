@@ -1,5 +1,7 @@
 # SESSION_HANDOFF.md — Trip Monogatari (Latest Snapshot)
 
+**Bàn tế và địa hình V4** · Đọc và cập nhật [checklist địa hình](../boss_studio/Tien-do-ban-te-va-dia-hinh-V4.md) sau mỗi đợt. Dùng builder V4 và [hướng dẫn kiểm tra](../boss_studio/BOSS_V4.md). Giữ các mục chưa chơi thử ở trạng thái mở. Theo yêu cầu của chủ repo, cuối lượt có thay đổi cho đợt này thì commit và đẩy lên `codex/boss-remaster-v4`, không gộp vào main.
+
 **Khi làm Boss V4**, đọc [tiến độ 55 chiêu](../boss_studio/Tien-do-55-chieu-boss-V4.md) trước khi tiếp tục. Sau mỗi phần việc, cập nhật ngay dòng tương ứng, kết quả kiểm tra và việc tiếp theo trong cùng file. Commit cùng thay đổi liên quan.
 
 **Nhánh codex/boss-remaster-v4** · Đọc [BOSS_V4.md](../boss_studio/BOSS_V4.md) trước khi tiếp tục. Bản thử 22 rig / 20 trận dùng tools/build_boss_v4.py và tests/check_boss_v4.py. Chưa xác minh Paper + Vanilla. Số liệu 345 part bên dưới mô tả bản phát hành cũ.

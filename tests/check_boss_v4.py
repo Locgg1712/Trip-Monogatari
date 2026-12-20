@@ -16,10 +16,10 @@ from v4_ai import slots, ROSTER, SUMMON, SHOGUN, TIMERS
 from build_datapack_boss_rigs import ALLOWED_ANGLES
 
 
-def test_pair():
-    folder = ROOT / "out/boss_v4"
+def test_pair(local=False):
+    folder = ROOT / ("out/boss_v4_local" if local else "out/boss_v4")
     with ZipFile(folder / "zzzz_trip_monogatari_26_3.zip") as dp, ZipFile(
-        folder / "boss_v4_unified.zip"
+        folder / ("boss_v4_local.zip" if local else "boss_v4_unified.zip")
     ) as rp:
         prefix = "data/trip_monogatari/function/dp_boss/"
 
@@ -150,4 +150,4 @@ def test_pair():
 
 
 if __name__ == "__main__":
-    test_pair()
+    test_pair(local="--local" in sys.argv)

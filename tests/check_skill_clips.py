@@ -14,7 +14,7 @@ from v4_rig import BossRig
 from v4_clips import last_wave
 from v4_world_clips import WORM_LINKS
 
-OUT = ROOT / "out/boss_v4"
+OUT = ROOT / ("out/boss_v4_local" if "--local" in sys.argv else "out/boss_v4")
 EXPECTED = {m.id for group in ROSTER.values() for m in group}
 
 
