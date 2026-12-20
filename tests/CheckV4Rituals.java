@@ -3,6 +3,7 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.GameType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -267,6 +268,11 @@ class CheckV4Rituals {
                 "tm.boss_ai_cd", "tm.boss_state", "tm.boss_anim", "tm.boss_cast"}) {
             command("scoreboard objectives add " + name + " dummy");
         }
+        // Forsaken must ignore crouching players but still hear standing ones.
+        player.setPose(Pose.CROUCHING);
+        check("if entity @a[predicate=trip_monogatari:v4_quiet]");
+        player.setPose(Pose.STANDING);
+        check("unless entity @a[predicate=trip_monogatari:v4_quiet]");
         // Vanilla place checks the unrotated extent from each rotated origin.
         command("forceload add ~-32 ~-32 ~56 ~76");
         for (var scene : Scenario.values()) {

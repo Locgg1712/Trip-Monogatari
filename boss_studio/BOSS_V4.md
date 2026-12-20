@@ -41,6 +41,10 @@ Paper 26.3 build 220 và Vanilla Server 26.3 được kiểm tra theo mã băm t
 
 Sau khi chuẩn bị bundle Vanilla và dựng gói, dùng JDK 25 chạy `python tests/check_v4_rituals.py` (thêm `--local` nếu dùng gói nội bộ). Lệnh này chạy riêng, khởi động GameTest trong thư mục tạm và tự dọn thế giới thử. Bộ thử đặt các mẫu bằng lệnh, dùng người chơi Survival giả lập, chạy hàm bàn tế và gọi hàm tiếp cận thủ hộ ở từng sân. Dùng mã sinh boss từ ZIP, thêm bộ đếm lần gọi và một nhánh chủ động báo thất bại cho ca thử trả lễ vật. Sau khi thử 20 khu vực, bộ thử ép từng chiêu chạy trên sàn phẳng, đếm các lệnh đổi tư thế thành công và các đợt đánh. Các bước chạy tăng tốc trong cùng tick, không đo thời gian thực, độ mượt, quyết định AI hay sinh công trình theo biome. Xem [kết quả và phần còn thiếu](Tien-do-ban-te-va-dia-hinh-V4.md).
 
+### Thử nạp toàn bộ lõi với datapack nền
+
+Sau khi chuẩn bị Vanilla bằng Java 25, chạy `python tests/check_v4_load.py <thư_mục_ZIP_nền>`. Thư mục chỉ gồm các ZIP đang dùng và gói tương thích End theo [thứ tự nạp](../external-packs/LOAD_ORDER_AND_AUDIT_26_3.md). Lệnh sao chép chúng vào thế giới tạm cùng ZIP lõi, chạy bài thử mặc định của Vanilla, kiểm tra từng gói đã được đưa vào và tìm lỗi trong log. Có thể thêm `--local` để dùng lõi thử nội bộ. Bài thử này chỉ xác nhận quá trình nạp. Xem [ghi chú Stellarity đợt 12](Tien-do-ban-te-va-dia-hinh-V4.md) trước khi so sánh.
+
 ## Cài trên máy thử
 
 Dùng bản sao máy chủ Trip Monogatari có các datapack nền theo INSTALL_PAPER_26_3.md, Java 25 và thế giới thử mới. Gói tải là bản cập nhật. Nó không chứa bản sao thế giới, Paper hay các datapack bên thứ ba. Dừng máy thử và sao lưu trước khi thay đồng thời các tệp sau.

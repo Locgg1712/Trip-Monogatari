@@ -105,7 +105,6 @@ def fixture(pack, folder):
         functions = base + "function/"
         for key in (
             "dp_boss/bar_create",
-            "dp_boss/v4/arena/witch_kaidaia/witchsummonsisters",
             "structure_boss/approach",
         ):
             path = functions + key + ".mcfunction"

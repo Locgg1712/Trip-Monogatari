@@ -34,6 +34,8 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [x] Đợt 2 · Mô phỏng điểm đặt trên 64 seed trước khi lọc biome, kiểm tra ba cặp sân và bàn tế.
 - [x] Đợt 2 · Đối chiếu lệnh kiểm tra nền với 20 mẫu ở bốn góc xoay, thử nền thủng, dung nham, vật cản và cột nước thiếu chiều sâu.
 - [x] Đợt 10 · Vanilla GameTest gọi đúng 22 boss tại 20 khu vực, kiểm tra liên kết của 375 phần mô hình và 32 vùng va chạm khi sinh.
+- [x] Đợt 11–12 · Chạy 55 mã chiêu tăng tốc, thử điều kiện đứng và cúi của Forsaken, nạp toàn bộ lõi với bộ ZIP nền thử nghiệm trên Vanilla 26.3.
+- [ ] Đối chiếu datapack Stellarity đúng mã trong manifest trước khi xác nhận cấu hình phát hành.
 - [ ] Sinh chunk thật trên nhiều seed với Paper 26.3, đối chiếu chunk cũ/mới, gói địa hình ngoài và tải lại thế giới.
 - [ ] Chơi thử đủ 20 trận, đối chiếu 55 chiêu, đo TPS khi solo và tổ đội.
 - [x] Đợt 3 · Kiểm tra 375 phần mô hình V4 trỏ đến 22 PNG trong thư mục texture vật phẩm của gói nội bộ.
@@ -118,6 +120,10 @@ Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh cò
 
 ## Nhật ký
 
+- Đợt 12 · [Sửa trong bản dựng V4](../tools/v4_compat.py) bốn advancement dùng nguyên tố, 32 khoảng số lượng và hai khoảng cấp phù phép của 12 bảng loot. Giữ nguyên giới hạn và trọng số. Sửa năm hàm không nạp được, gồm macro trình diễn boss, nhận lại Ấn Nguyên Tố, tia sét, giờ câu cá và chu kỳ trăng. Ấn dùng vật phẩm cần câu gắn cà rốt đúng với bộ nhận chuột phải và model có sẵn.
+- Đợt 12 · [Thử nạp cả lõi](../tests/check_v4_load.py) bằng Vanilla 26.3 với 30 ZIP gồm lõi, 28 datapack nền đang bật và cầu nối End. Đã loại DnT Stronghold theo cấu hình dự án. Vanilla nạp 3.499 advancement, không có lỗi trong log. Đây là kiểm tra nạp gói trên máy tạm. Chưa kiểm chứng từng vật phẩm và chu kỳ khi chơi.
+- Đợt 12 · 28/29 tệp datapack trong [manifest](../external-packs/MANIFEST_26_3.json) tải được đúng SHA-512, tính cả Stronghold đã tắt. Riêng Stellarity 6.0.1, tra cứu mã `3cabac89d7eb…` trả 404. Dùng [bản Modrinth oNpN3EJL](https://modrinth.com/datapack/stellarity/version/oNpN3EJL) đã xác minh theo SHA-512 của nhà phát hành `6795c8742db9…` để thử tạm. Không thay manifest hay phân phối datapack này. Hai resource pack ngoài vẫn khớp manifest.
+
 - Đợt 11 · Sửa điều kiện đi rón rén của Forsaken, đổi trường `condition` sang `type` để bộ nạp 26.3 đọc được. [GameTest riêng của boss](../tests/check_v4_rituals.py) chạy đủ 55 mã chiêu. Khi nạp cả lõi, phát hiện thêm 4 advancement nguyên tố và 12 loot table sai cấu trúc, cùng các tham chiếu cần datapack nền. Chưa xác nhận nạp trọn bộ.
 
 - Đợt 10 · Chuyển [bộ thử](../tests/check_v4_rituals.py) sang dùng hàm sinh boss từ ZIP. Ở sáu bàn tế, thử chín trường hợp gồm cả ba ca hủy, triệu hồi thành công sáu lần, đủ ba chị em phù thủy. Với 14 sân thủ hộ, gọi hàm tiếp cận khi đứng giữa sân và khi có vật cản đều không tạo boss. Khi dọn trống và lùi 5 block, mỗi sân gọi đúng một lần. Đã loại lõi và đặt lại marker, không gọi trùng khi còn dấu đã nhận sân.
@@ -149,6 +155,6 @@ Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh cò
 
 - Đợt 1 · Dựng mới 5 đền, 14 sân và mở rộng đấu trường Tremorzilla. Gói thử nội bộ qua kiểm tra 21 mảnh NBT, đường vào, marker, liên kết sáu model bàn tế và thứ tự lệnh kiểm tra lễ vật. Kiểm tra đầu tiên phát hiện một trụ chắn lối tây của Tam Tỷ. Đã xoay cụm trụ và kiểm tra lại. Sơ đồ lấy trực tiếp từ ZIP đã dựng.
 - Đợt 1 · Validator nguồn đạt 0 lỗi, 0 cảnh báo. Lint 26.3 trên gói thử đạt 0 lỗi, còn 13 cảnh báo ở cổng End và sách khởi đầu. Kiểm tra 22 rig, 55 chiêu, 55 clip, 84 mẫu vùng đánh đều đạt. JUnit đạt 62 Core và 25 TestSuite. Kiểm tra lệnh bàn tế ở mức tĩnh, chưa chạy game. Mạng trả 403 khi lấy metadata Mojang và Modrinth. Chưa có hai RP bên ngoài để thử gói hợp nhất.
-- Tiếp theo · Thử trên bản sao thế giới. Kiểm tra đầu tiên ở đền Hullbreaker, sân Tremorzilla và hai hang Nether. Đối chiếu kết quả GameTest với hai người thật, thử thoát vào lại và tải lại chunk trong 60 tick. So sánh vị trí ở nhiều seed, nhất là nền nổi, trần hang, độ sâu nước và va chạm công trình. Đo TPS trước khi chỉnh tần suất sinh.
+- Tiếp theo · Đối chiếu Stellarity và thử trên bản sao thế giới có Paper 26.3 cùng Vanilla Client 26.3. Kiểm tra đầu tiên ở đền Hullbreaker, sân Tremorzilla và hai hang Nether. Đối chiếu kết quả GameTest với hai người thật, thử thoát vào lại và tải lại chunk trong 60 tick. So sánh vị trí ở nhiều seed, nhất là nền nổi, trần hang, độ sâu nước và va chạm công trình. Đo TPS trước khi chỉnh tần suất sinh.
 
 - Mốc ban đầu `fcc2b9b`. Sáu điểm đặt động phụ thuộc hướng nhìn. Chỉ đấu trường Tremorzilla có bệ cố định trong NBT. Tường trục ngắn cách tâm khoảng 12 block trong khi vòng Meltdown ngoài cùng có bán kính 14 block.

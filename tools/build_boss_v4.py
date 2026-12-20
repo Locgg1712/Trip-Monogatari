@@ -8,6 +8,7 @@ from remaster_v3 import DESIGNS
 from v4_rig import BossRig
 import v4_cast as fx
 from v4_sanctuaries import Sanctuaries
+from v4_compat import upgrade_registry_entries
 from v4_patterns import pattern, aims
 from v4_clips import last_wave
 from v4_ai import slots, decisions, TIMERS, SUMMON
@@ -679,6 +680,7 @@ def build(out):
     trial.build(out)
     dp = out / "core"
     common(dp)
+    upgrade_registry_entries(dp / "data" / trial.NS)
     Sanctuaries(dp / "data" / trial.NS, out / "resources/assets" / trial.NS).build()
     trial.patch(
         "tick_2t",
