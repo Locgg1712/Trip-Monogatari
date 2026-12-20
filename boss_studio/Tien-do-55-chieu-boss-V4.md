@@ -20,6 +20,7 @@ Sau mỗi phần việc, sửa ngay dòng liên quan trong bảng, cập nhật 
 
 | Ngày | Phạm vi | Đã làm và kiểm tra | Còn lại |
 |---|---|---|---|
+| 20/12/2026 | Gói hợp nhất V4 | Dựng với hai RP ngoài. Năm bộ kiểm tra đạt, gồm 55 clip và 84 mẫu vùng đánh. Vanilla 26.3 biên dịch đủ 3.062 hàm thuộc bốn nhóm, 0 lỗi. | Xem texture trên client, đối chiếu vùng trúng của 55 chiêu trong 20 trận và đo TPS solo, tổ đội. |
 | 20/12/2026 | Video 20 trận | Dựng video 55 chiêu dài 63,9 giây có 20 chương. Đã giải mã đủ 639 khung hình, đối chiếu tư thế đầu của từng đòn đấu trường với gói thử và kiểm tra chiều dài đốt thân Void Worm. Lint có 13 cảnh báo cũ ngoài boss. | Thử trực tiếp trên Paper 26.3 với Vanilla Client 26.3. So sánh điểm tiếp xúc với vùng trúng, nhất là thân Void Worm và đuôi Tremorzilla. |
 | 20/12/2026 | Animation 55/55 | Đã xuất 55 clip theo mã chiêu trên 22 mô hình. Kiểm tra ngoại tuyến cả 55 clip, 84 mẫu vùng trúng và 2.915 hàm boss đạt. | Thử trực tiếp trên Paper 26.3 với Vanilla Client 26.3, đối chiếu chuyển động và vùng trúng, nhất là đuôi, vũ khí và thân Void Worm. |
 | 20/12/2026 | Animation 40/55 | Đã kiểm tra 40 clip riêng và ba đợt bay của sáu kiếm Shogun. Kiểm tra bản dựng rồi sửa góc mũi thương và trượng lúc đâm. | Hoàn thiện 15 clip của 5 boss thế giới và trận cuối. |

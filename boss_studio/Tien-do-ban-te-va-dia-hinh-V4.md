@@ -38,8 +38,9 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [x] Đợt 3 · Kiểm tra 375 phần mô hình V4 trỏ đến 22 PNG trong thư mục texture vật phẩm của gói nội bộ.
 - [x] Đợt 3 · Kiểm kê đầu vào cho bộ đọc lệnh, gồm cả bàn tế, thủ hộ và vòng lặp marker.
 - [x] Đợt 4 · Tự động hóa bước chuẩn bị hai RP, Paper và Vanilla. Kiểm tra công cụ bằng dữ liệu giả lập và dựng lại gói nội bộ.
-- [ ] Dựng RP hợp nhất với Stellarity và Crop & Kettle, kiểm tra texture boss và bàn tế trên Vanilla Client.
-- [ ] Chạy bộ đọc lệnh Vanilla 26.3 trên đủ bốn nhóm hàm của ZIP mới.
+- [x] Đợt 5 · Dựng RP hợp nhất với Stellarity và Crop & Kettle, đối chiếu PNG trong ZIP.
+- [ ] Kiểm tra texture boss và bàn tế trên Vanilla Client 26.3.
+- [x] Đợt 5 · Chạy bộ đọc lệnh Vanilla 26.3 trên đủ bốn nhóm hàm của ZIP mới.
 
 ## Cách hoạt động trong bản thử
 
@@ -94,6 +95,10 @@ Năm đền mới dùng mẫu 47×47 với vòng trong bán kính 17 block. Sân
 Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh còn phụ thuộc biome, độ cao và pack ngoài. Vì vùng loại trừ có thể giữ chỗ ngay cả khi bàn tế không sinh được, cần đo độ hiếm của ba sân trong game. Quy tắc chỉ ảnh hưởng tới lần sinh mới và không bảo đảm tránh công trình bên thứ ba hoặc hai biome giáp nhau.
 
 ## Nhật ký
+
+- Đợt 5 · 20/12/2026 · Đã tải được cả bốn nguồn. Xác minh hai RP bằng SHA-512, Paper 26.3 build 220 bằng SHA-256 và Vanilla Server 26.3 bằng SHA-1. Java 21 mặc định không biên dịch được bộ kiểm tra. Dùng Temurin 25.0.5.1 trong PATH để chạy `python tools/prepare_boss_v4.py`.
+- Đợt 5 · Cả năm bộ kiểm tra trên bản dựng hợp nhất đạt. ZIP RP qua kiểm tra CRC và giải mã được 2.027 PNG bằng Pillow. Đối chiếu từng byte toàn bộ PNG dưới `assets/` với bản gốc đạt 433/433 Stellarity 6.0.1 và 922/922 Crop & Kettle 1.4. Phép so sánh bỏ qua biểu tượng gói và overlay dành cho phiên bản cũ.
+- Đợt 5 · Vanilla 26.3 biên dịch 3.062 hàm, 0 lỗi, gồm 2.915 `dp_boss`, 61 `summon_altar`, 85 `structure_boss` và 1 `loop/marker`. Thử thêm macro V4 với UID 101. Chưa chạy thế giới Paper hoặc xem mô hình trên client. Mô phỏng 64 seed vẫn là kiểm tra trước lọc biome.
 
 - Đợt 4 · Thêm [hướng dẫn chạy công cụ chuẩn bị V4](BOSS_V4.md#chuẩn-bị-gói-hợp-nhất-và-kiểm-tra-lệnh). Bảy bài kiểm tra ngoại tuyến đạt, gồm đối chiếu mã băm, bảo toàn tệp cũ và bỏ qua ZIP cũ nếu dựng mới thất bại. Gói nội bộ dựng lại đạt cả năm bộ kiểm tra, gồm 20 khu vực ở bốn hướng xoay, 6 bàn tế, 55 chiêu và mô phỏng 64 seed trước khi lọc biome.
 - Đợt 4 · Cấu hình mạng mới đã được xuất bản nhưng máy chạy đợt này vẫn dùng cấu hình cũ. Cả hai RP, Paper và Vanilla đều bị chặn HTTP 403. Cần chạy lại `python tools/prepare_boss_v4.py` trên máy dùng cấu hình mới. Chưa xác nhận gói hợp nhất, cú pháp lệnh bằng Vanilla, sinh chunk thật hoặc chơi thử.
