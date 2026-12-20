@@ -11,13 +11,22 @@ FLIP = np.diag([-1.0, 1.0, -1.0])
 
 
 def posed(rig, fraction, yaw):
-    cubes = []
-    bounds = []
+    matrices = {}
     for part, pose in rig.pose("v4_signature", fraction):
         m = np.fromstring(pose.strip("[]").replace("f", ""), sep=",").reshape(4, 4)
+        matrices[part] = m
+    return project(rig.models, matrices, yaw)
+
+
+def project(models, matrices, yaw):
+    """Map exported Java item models and display transforms back into studio coordinates."""
+    cubes = []
+    bounds = []
+    for part, matrix in matrices.items():
+        m = matrix.copy()
         m[:3, :3] = FLIP @ m[:3, :3] @ FLIP
         m[:3, 3] = FLIP @ m[:3, 3] * 16
-        for raw in rig.models[part]["elements"]:
+        for raw in models[part]["elements"]:
             rotation = raw.get("rotation", {})
             origin = np.array(rotation.get("origin", [8] * 3)) - 8
             angles = [rotation["angle"] if rotation.get("axis") == axis else 0 for axis in "xyz"]

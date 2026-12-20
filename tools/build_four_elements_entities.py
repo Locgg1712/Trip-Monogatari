@@ -3,7 +3,7 @@
 Trip Monogatari (Paper 26.3 · Zero-Shader · Datapack-First)
 Four Elements V3.0 — 8 Heroic Entity Rig Compiler & 100% Datapack Animation Driver.
 
-Compiles all 8 approved Blockbench 5.0 .bbmodel rigs from out/<entity>/<entity>.bbmodel:
+Compiles all 8 approved Blockbench 5.0 .bbmodel rigs from models/spirits/<entity>.bbmodel:
   - Spirits (ZERO combat, ZERO damage, ZERO death):
       eternal_flame (Fire), nymara (Water), zephyra (Air), terrava (Earth)
   - Sentinels (Fair 5-stage trial guardians, immortal, never grant Spirit Soul):
@@ -32,6 +32,13 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image
+
+if __package__:
+    from .shape_spirits import shape
+    from .spirit_motion import write_motion
+else:
+    from shape_spirits import shape
+    from spirit_motion import write_motion
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "out"
@@ -107,39 +114,6 @@ def sanitize_name(raw: str) -> str:
     return s or "part"
 
 
-def classify_part(name: str, pivot: tuple[float, float, float]) -> tuple[str, bool]:
-    n = name.lower()
-    tokens = set(n.split("_"))
-    is_l = ("l" in tokens or "left" in tokens or n.endswith("_l"))
-    is_r = ("r" in tokens or "right" in tokens or n.endswith("_r"))
-
-    def sided(prefix: str) -> str:
-        if is_l and not is_r:
-            return f"{prefix}_l"
-        if is_r and not is_l:
-            return f"{prefix}_r"
-        return f"{prefix}_l" if pivot[0] < -1.0 else f"{prefix}_r"
-
-    is_glow = (
-        n.startswith("glow_")
-        or n.startswith("vfx_")
-        or any(k in n for k in ("halo", "core", "heart", "eyes", "orb", "crystal", "flame_tip"))
-    )
-    if "halo" in n:
-        return ("halo", True)
-    if is_glow:
-        return ("glow", True)
-    if any(k in n for k in ("wing", "fin", "plume", "ribbon", "veil", "feather")):
-        return (sided("wing"), False)
-    if any(k in n for k in ("head", "neck", "crown", "horn", "antler", "mane", "hair")):
-        return ("head", False)
-    if any(k in n for k in ("arm", "hand", "claw", "shoulder", "pauldron", "halberd", "trident", "spear", "staff")):
-        return (sided("arm"), False)
-    if any(k in n for k in ("skirt", "tail", "root", "trunk", "wave", "vortex", "lower")):
-        return ("skirt", False)
-    return ("torso", False)
-
-
 def build_bone_tree(bb: dict[str, Any]) -> BoneNode:
     groups = {g["uuid"]: g for g in bb.get("groups", [])}
     elems = {
@@ -178,83 +152,36 @@ def build_bone_tree(bb: dict[str, Any]) -> BoneNode:
     return BoneNode(name="root", origin=(0.0, 0.0, 0.0), direct_cubes=root_cubes, children=root_children)
 
 
-def _split_glow_descendants(node: BoneNode) -> tuple[list[dict[str, Any]], list[BoneNode]]:
-    """Separate glow_/vfx_ child bones so full-bright parts NEVER get merged into non-glow parts."""
-    normal_cubes = list(node.direct_cubes)
-    glow_bones: list[BoneNode] = []
-    for ch in node.children:
-        _, ch_glow = classify_part(ch.name, ch.origin)
-        if ch_glow:
-            glow_bones.append(ch)
-        else:
-            nc, gb = _split_glow_descendants(ch)
-            normal_cubes.extend(nc)
-            glow_bones.extend(gb)
-    return normal_cubes, glow_bones
-
-
 def consolidate_bones(root: BoneNode, max_parts: int = MAX_PARTS) -> list[PartSpec]:
-    """
-    Consolidate into <= max_parts articulated bone parts while keeping glow_/halo parts
-    100% separate so Zero-Shader brightness:{sky:15,block:15} lights up eyes, cores & halos!
-    """
-    # Collect leaf-ish semantic buckets directly from the tree
-    raw_parts: list[tuple[str, tuple[float, float, float], list[dict[str, Any]], str, bool]] = []
+    """Rigid motion is inherited down a limb. Brightness splits never change its joint."""
+    pivots = {"torso": (0, 36, 0)}
+    buckets = {}
 
-    def expand_node(bn: BoneNode, depth: int = 0) -> None:
-        role, is_glow = classify_part(bn.name, bn.origin)
-        if is_glow:
-            raw_parts.append((bn.name, bn.origin, bn.all_cubes(), role, True))
-            return
-        if depth >= 2 or not bn.children:
-            nc, gbs = _split_glow_descendants(bn)
-            if nc:
-                raw_parts.append((bn.name, bn.origin, nc, role, False))
-            for gb in gbs:
-                gr, _ = classify_part(gb.name, gb.origin)
-                raw_parts.append((gb.name, gb.origin, gb.all_cubes(), gr, True))
-            return
-        if bn.direct_cubes:
-            raw_parts.append((bn.name, bn.origin, list(bn.direct_cubes), role, False))
-        for ch in bn.children:
-            expand_node(ch, depth + 1)
+    def assign(node, role="torso"):
+        n = node.name
+        if n == "h_head":
+            role = "head"
+            # Separate world yaw for the head requires a pivot on the central vertical axis.
+            pivots[role] = (0, node.origin[1], 0)
+        elif n == "glow_halo":
+            role = "halo"
+            pivots[role] = node.origin
+        elif n.startswith(("wing_", "fin_", "arm_")):
+            # Bone naming conventions differ between the spirits and sentinels.
+            side = "_l" if node.origin[0] < 0 else "_r"
+            role = ("arm" if n.startswith("arm_") else "wing") + side
+            pivots.setdefault(role, node.origin)
+        if node.direct_cubes:
+            lit = n.startswith("glow_")
+            buckets.setdefault((role, lit), []).extend(node.direct_cubes)
+        for child in node.children:
+            assign(child, role)
 
-    expand_node(root, 0)
-
-    # Group by (role, is_glow) if count exceeds max_parts while preserving halo/head/wings/arms/glow
-    if len(raw_parts) > max_parts:
-        buckets: dict[tuple[str, bool], list[tuple[str, tuple[float, float, float], list[dict[str, Any]]]]] = {}
-        for nm, orig, cubes, role, is_g in raw_parts:
-            buckets.setdefault((role, is_g), []).append((nm, orig, cubes))
-        merged: list[PartSpec] = []
-        used: dict[str, int] = {}
-        for (role, is_g), items in buckets.items():
-            all_c: list[dict[str, Any]] = []
-            for _, _, cs in items:
-                all_c.extend(cs)
-            if not all_c:
-                continue
-            avg_o = (
-                sum(it[1][0] for it in items) / len(items),
-                sum(it[1][1] for it in items) / len(items),
-                sum(it[1][2] for it in items) / len(items),
-            )
-            base = f"glow_{role}" if (is_g and not role.startswith("glow")) else role
-            used[base] = used.get(base, 0) + 1
-            pname = base if used[base] == 1 else f"{base}_{used[base]}"
-            merged.append(PartSpec(pname, role, avg_o, all_c, is_glow=is_g))
-        return merged
-
-    used: dict[str, int] = {}
-    out: list[PartSpec] = []
-    for nm, orig, cubes, role, is_g in raw_parts:
-        if not cubes:
-            continue
-        base = sanitize_name(nm)
-        used[base] = used.get(base, 0) + 1
-        pname = base if used[base] == 1 else f"{base}_{used[base]}"
-        out.append(PartSpec(pname, role, orig, cubes, is_glow=is_g))
-    return out
+    assign(root)
+    if len(buckets) > max_parts:
+        raise ValueError(f"Rig needs {len(buckets)} displays, budget is {max_parts}")
+    return [PartSpec(("lit_" if lit else "") + role, role, pivots[role], cubes, is_glow=lit)
+            for (role, lit), cubes in buckets.items()]
 
 
 # ---------------------------------------------------------------------------
@@ -446,26 +373,17 @@ def write_fn(path: Path, lines: list[str]) -> None:
 def compile_all() -> None:
     ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
     for d in (TEX_OUT, MODEL_OUT, ITEM_OUT, ENT_FN_OUT):
-        if d.exists():
-            shutil.rmtree(d)
         d.mkdir(parents=True, exist_ok=True)
 
     parts_by_entity: dict[str, list[PartSpec]] = {}
 
     for meta in ENTITIES:
-        src_bb = OUT_DIR / meta.entity_id / f"{meta.entity_id}.bbmodel"
-        if not src_bb.exists():
-            # Fallback to archived copy if out/ is absent later
-            src_bb = ARCHIVE_DIR / f"{meta.entity_id}.bbmodel"
-        if not src_bb.exists():
-            raise FileNotFoundError(f"Missing .bbmodel for {meta.entity_id}")
-
-        # Track in Git at models/spirits/<entity>.bbmodel
         dst_bb = ARCHIVE_DIR / f"{meta.entity_id}.bbmodel"
-        if src_bb.resolve() != dst_bb.resolve():
-            shutil.copy2(src_bb, dst_bb)
-
-        bb = json.loads(src_bb.read_text(encoding="utf-8"))
+        if not dst_bb.exists():
+            shutil.copy2(OUT_DIR / meta.entity_id / dst_bb.name, dst_bb)
+        bb = json.loads(dst_bb.read_text(encoding="utf-8"))
+        if shape(bb, meta):
+            dst_bb.write_text(json.dumps(bb, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         tw, th = extract_texture(bb, TEX_OUT / f"{meta.entity_id}.png")
         root_bone = build_bone_tree(bb)
         parts = consolidate_bones(root_bone, MAX_PARTS)
@@ -475,6 +393,11 @@ def compile_all() -> None:
         i_dir = ITEM_OUT / meta.entity_id
         m_dir.mkdir(parents=True, exist_ok=True)
         i_dir.mkdir(parents=True, exist_ok=True)
+
+        for directory in (m_dir, i_dir):
+            for stale in directory.glob("*.json"):
+                if stale.stem not in {part.part_name for part in parts}:
+                    stale.unlink()
 
         for p in parts:
             m_json = build_part_model_json(p, meta.entity_id, tw, th)
@@ -489,73 +412,14 @@ def compile_all() -> None:
         print(f"[OK] Compiled {meta.entity_id:16s} | {len(parts):2d} parts ({glow_cnt} full-bright glow) | {tw}x{th} RGBA -> models/entity/spirits/{meta.entity_id}/")
 
     # -----------------------------------------------------------------------
-    # Generate 100% Datapack Multi-Part Rig Spawners & Pose Driver
-    # -----------------------------------------------------------------------
-    write_fn(ENT_FN_OUT / "init.mcfunction", [
-        "# Four Elements V3.0 — Multi-Part Spirit & Sentinel Rig Scoreboards",
-        "scoreboard objectives add tm.se_uid dummy",
-        "scoreboard objectives add tm.se_pose dummy",
-        "scoreboard objectives add tm.se_anim dummy",
-        "execute unless score #next_se_uid tm.se_uid matches 1.. run scoreboard players set #next_se_uid tm.se_uid 500",
-    ])
-
-    # Smooth SLERP Pose Driver (Zero combat for Spirits; fair guard/explain/activate/acknowledge poses for Sentinels!)
-    write_fn(ENT_FN_OUT / "anim_pose.mcfunction", [
-        "# Smooth SLERP Pose Animator for 8 Heroic Spirit/Sentinel Rigs (interpolation_duration=16)",
-        "data modify entity @s start_interpolation set value 0",
-        "# POSE 0 (Idle/Float/Guard): gentle breathing halo rotation + wing/arm hover",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 0 if entity @s[tag=tm.se_role.halo] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.087f,0.996f]",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 1 if entity @s[tag=tm.se_role.halo] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.087f,0.996f]",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 0 if entity @s[tag=tm.se_role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.070f,0.998f]",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 1 if entity @s[tag=tm.se_role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.052f,0.999f]",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 0 if entity @s[tag=tm.se_role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.070f,0.998f]",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 1 if entity @s[tag=tm.se_role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.052f,0.999f]",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 0 if entity @s[tag=tm.se_role.head] run data modify entity @s transformation.left_rotation set value [0.035f,0.0f,0.0f,0.999f]",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 1 if entity @s[tag=tm.se_role.head] run data modify entity @s transformation.left_rotation set value [-0.035f,0.0f,0.0f,0.999f]",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 0 if entity @s[tag=tm.se_role.arm_l] run data modify entity @s transformation.left_rotation set value [0.052f,0.0f,0.035f,0.998f]",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 1 if entity @s[tag=tm.se_role.arm_l] run data modify entity @s transformation.left_rotation set value [-0.052f,0.0f,-0.035f,0.998f]",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 0 if entity @s[tag=tm.se_role.arm_r] run data modify entity @s transformation.left_rotation set value [-0.052f,0.0f,-0.035f,0.998f]",
-        "execute if score #se_pose tm.se_pose matches 0 if score #se_anim tm.se_anim matches 1 if entity @s[tag=tm.se_role.arm_r] run data modify entity @s transformation.left_rotation set value [0.052f,0.0f,0.035f,0.998f]",
-        "# POSE 1 (Talk / Explain / Listen): welcoming head tilt & open arms",
-        "execute if score #se_pose tm.se_pose matches 1 if entity @s[tag=tm.se_role.head] run data modify entity @s transformation.left_rotation set value [0.087f,0.087f,0.0f,0.992f]",
-        "execute if score #se_pose tm.se_pose matches 1 if entity @s[tag=tm.se_role.arm_l] run data modify entity @s transformation.left_rotation set value [-0.174f,0.0f,0.174f,0.969f]",
-        "execute if score #se_pose tm.se_pose matches 1 if entity @s[tag=tm.se_role.arm_r] run data modify entity @s transformation.left_rotation set value [-0.174f,0.0f,-0.174f,0.969f]",
-        "execute if score #se_pose tm.se_pose matches 1 if entity @s[tag=tm.se_role.halo] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.259f,0.966f]",
-        "# POSE 2 (Recognize / Grant Spirit Soul / Acknowledge Success): uplifted blessing arms + radiant wing spread!",
-        "execute if score #se_pose tm.se_pose matches 2 if entity @s[tag=tm.se_role.arm_l] run data modify entity @s transformation.left_rotation set value [-0.342f,0.0f,0.259f,0.903f]",
-        "execute if score #se_pose tm.se_pose matches 2 if entity @s[tag=tm.se_role.arm_r] run data modify entity @s transformation.left_rotation set value [-0.342f,0.0f,-0.259f,0.903f]",
-        "execute if score #se_pose tm.se_pose matches 2 if entity @s[tag=tm.se_role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.259f,0.966f]",
-        "execute if score #se_pose tm.se_pose matches 2 if entity @s[tag=tm.se_role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.259f,0.966f]",
-        "execute if score #se_pose tm.se_pose matches 2 if entity @s[tag=tm.se_role.halo] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.500f,0.866f]",
-    ])
-
-    write_fn(ENT_FN_OUT / "tick_one.mcfunction", [
-        "# Proximity-gated 1s pose + subtle elemental aura tick for 1 Spirit/Sentinel rig",
-        "scoreboard players operation #se_uid tm.se_uid = @s tm.se_uid",
-        "scoreboard players add @s tm.se_anim 1",
-        "execute if score @s tm.se_anim matches 2.. run scoreboard players set @s tm.se_anim 0",
-        "scoreboard players operation #se_anim tm.se_anim = @s tm.se_anim",
-        "scoreboard players operation #se_pose tm.se_pose = @s tm.se_pose",
-        "# Decay temporary talk/recognize pose back to 0 (idle) after 3s",
-        "execute if score @s tm.se_pose matches 1.. if score @s tm.se_anim matches 0 run scoreboard players set @s tm.se_pose 0",
-        "execute as @e[type=minecraft:item_display,tag=tm.se_part,distance=..14] if score @s tm.se_uid = #se_uid tm.se_uid run function trip_monogatari:spirit_realm/entities/anim_pose",
-        *[
-            f"execute if entity @s[tag=tm.se_id.{m.entity_id}] run particle {m.aura_particle} ~ ~2.2 ~ 0.9 1.3 0.9 0.015 {m.aura_count}"
-            for m in ENTITIES
-        ],
-    ])
-
-    write_fn(ENT_FN_OUT / "tick_1s.mcfunction", [
-        "# Only tick Spirit/Sentinel rigs when a player is within 48 blocks (0 idle MSPT)",
-        "execute as @e[type=minecraft:marker,tag=tm.se_root] at @s if entity @p[distance=..48] run function trip_monogatari:spirit_realm/entities/tick_one",
-    ])
+    write_motion(DP_FN, ENT_FN_OUT, ENTITIES, write_fn)
 
     for meta in ENTITIES:
         parts = parts_by_entity[meta.entity_id]
         edir = ENT_FN_OUT / meta.entity_id
 
         # Spawn function: creates root marker + articulated parts + interaction hitbox + nameplate
-        npc_tags = [f"tm.spirit_interact", f"tm.se_interact.{meta.entity_id}", "smithed.entity"]
+        npc_tags = ["tm.se_new", "tm.spirit_interact", f"tm.se_interact.{meta.entity_id}", "smithed.entity"]
         if meta.role == "spirit":
             npc_tags.extend(["tm.spirit_npc", f"tm.spirit_npc.{meta.entity_id}", f"tm.spirit_npc.{meta.element}"])
             if meta.legacy_spawn_alias and meta.legacy_spawn_alias != meta.entity_id:
@@ -567,13 +431,10 @@ def compile_all() -> None:
 
         spawn_lines = [
             f"# Spawn 100% Datapack Multi-Part Heroic Rig: {meta.display_name} ({len(parts)} articulated parts)",
-            "scoreboard players add #next_se_uid tm.se_uid 1",
-            f'summon minecraft:marker ~ ~ ~ {{Tags:["tm.marker","tm.se_root","tm.se_id.{meta.entity_id}","tm.se_role_{meta.role}","tm.se_elem_{meta.element}","smithed.entity"]}}',
-            "scoreboard players operation @n[type=minecraft:marker,tag=tm.se_root,distance=..1] tm.se_uid = #next_se_uid tm.se_uid",
-            "scoreboard players set @n[type=minecraft:marker,tag=tm.se_root,distance=..1] tm.se_pose 0",
-            "scoreboard players set @n[type=minecraft:marker,tag=tm.se_root,distance=..1] tm.se_anim 0",
+            f'summon minecraft:marker ~ ~ ~ {{Tags:["tm.marker","tm.se_root","tm.se_new","tm.se_id.{meta.entity_id}","tm.se_role_{meta.role}","tm.se_elem_{meta.element}","smithed.entity"]}}',
         ]
 
+        part_lines = []
         for p in parts:
             tx = round(-p.pivot[0] / 16.0, 4)
             ty = round(p.pivot[1] / 16.0, 4)
@@ -581,21 +442,26 @@ def compile_all() -> None:
             sc = round(p.part_scale, 4)
             bright = ",brightness:{sky:15,block:15}" if p.is_glow else ""
             item_model = f"trip_monogatari:entity/spirits/{meta.entity_id}/{p.part_name}"
-            spawn_lines.append(
-                f'summon minecraft:item_display ~ ~ ~ {{Tags:["tm.spirit_vis","tm.se_part","tm.se_id.{meta.entity_id}","tm.se_role.{p.role}","smithed.entity"],'
+            part_lines.append(
+                f'summon minecraft:item_display ~ ~ ~ {{Tags:["tm.spirit_vis","tm.se_part","tm.se_new","tm.se_3d","tm.se_id.{meta.entity_id}","tm.se_role.{p.role}","smithed.entity"],'
                 f'item:{{id:"minecraft:flint",count:1,components:{{"minecraft:item_model":"{item_model}"}}}},'
-                f'item_display:"fixed",billboard:"fixed",interpolation_duration:16,teleport_duration:2,view_range:1.4f{bright},'
+                f'item_display:"fixed",billboard:"fixed",interpolation_duration:16,teleport_duration:4,view_range:1.4f{bright},'
                 f'transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[{tx}f,{ty}f,{tz}f],scale:[{sc}f,{sc}f,{sc}f]}}}}'
             )
-            spawn_lines.append(
-                f"scoreboard players operation @n[type=minecraft:item_display,tag=tm.se_part,distance=..1] tm.se_uid = #next_se_uid tm.se_uid"
-            )
+        write_fn(edir / "parts.mcfunction", part_lines)
+        base = "trip_monogatari:spirit_realm/entities"
+        write_fn(edir / "upgrade.mcfunction", [
+            "# Replace only pre-upgrade models at this anchor. Keep the NPC, name and trial state.",
+            f"kill @e[type=minecraft:item_display,tag=tm.se_part,tag=tm.se_id.{meta.entity_id},tag=!tm.se_3d,distance=..0.1]",
+            f"function {base}/{meta.entity_id}/parts",
+            f"function {base}/bind",
+        ])
 
         spawn_lines.extend([
             f'summon minecraft:interaction ~ ~ ~ {{Tags:[{npc_tags_snbt}],width:{meta.hit_w}f,height:{meta.hit_h}f,response:true}}',
-            "scoreboard players operation @n[type=minecraft:interaction,tag=tm.spirit_interact,distance=..1] tm.se_uid = #next_se_uid tm.se_uid",
-            f'summon minecraft:text_display ~ ~{meta.name_y} ~ {{Tags:["tm.spirit_vis","tm.se_label","tm.se_id.{meta.entity_id}","smithed.entity"],billboard:"center",background:1073741824,text:{{text:"{meta.display_name}",color:"{meta.title_color}",bold:true}}}}',
-            "scoreboard players operation @n[type=minecraft:text_display,tag=tm.se_label,distance=..1] tm.se_uid = #next_se_uid tm.se_uid",
+            f'summon minecraft:text_display ~ ~{meta.name_y} ~ {{Tags:["tm.spirit_vis","tm.se_label","tm.se_new","tm.se_id.{meta.entity_id}","smithed.entity"],billboard:"center",background:1073741824,text:{{text:"{meta.display_name}",color:"{meta.title_color}",bold:true}}}}',
+            f"function {base}/{meta.entity_id}/parts",
+            f"execute as @n[type=minecraft:marker,tag=tm.se_new,distance=..0.1] at @s run function {base}/bind",
         ])
         write_fn(edir / "spawn.mcfunction", spawn_lines)
 

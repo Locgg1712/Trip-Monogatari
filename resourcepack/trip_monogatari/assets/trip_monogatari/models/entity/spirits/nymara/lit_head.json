@@ -1,0 +1,81 @@
+{
+  "textures": {
+    "0": "trip_monogatari:entity/spirits/nymara",
+    "particle": "trip_monogatari:entity/spirits/nymara"
+  },
+  "elements": [
+    {
+      "from": [
+        8.3,
+        10.05,
+        4.128
+      ],
+      "to": [
+        10.15,
+        11.15,
+        4.128
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.25,
+            9.625,
+            7.75,
+            9.875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            7.75,
+            9.625,
+            8.25,
+            9.875
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "from": [
+        5.85,
+        10.05,
+        4.128
+      ],
+      "to": [
+        7.7,
+        11.15,
+        4.128
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.75,
+            9.625,
+            8.25,
+            9.875
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8.25,
+            9.625,
+            7.75,
+            9.875
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ],
+  "display": {
+    "fixed": {
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}
