@@ -23,6 +23,20 @@ python tests/check_v4_ai.py
 
 Cờ `--local` tạo thư mục riêng `out/boss_v4_local` với datapack và RP chỉ chứa tài nguyên Trip. Để cập nhật [sơ đồ](mat-bang-V4.png), chạy `python tools/preview_v4_sites.py --local` trên máy có font DejaVu Sans Bold. Bản thử này không kèm JAR, tài nguyên Stellarity hoặc Crop & Kettle. Khi đã có đủ hai RP đúng checksum theo manifest, bỏ cờ `--local` ở các bước trên để dựng và kiểm tra cặp ZIP hợp nhất tại `out/boss_v4`. Plugin được build riêng bằng Gradle.
 
+## Chuẩn bị gói hợp nhất và kiểm tra lệnh
+
+Từ thư mục gốc trên nhánh `codex/boss-remaster-v4`, dùng Python có Pillow và NumPy cùng JDK 25 có `java` trong PATH. Máy cần truy cập được Modrinth, PaperMC và Mojang.
+
+```bash
+python tools/prepare_boss_v4.py
+```
+
+Công cụ đối chiếu SHA-512 của hai RP với `external-packs/MANIFEST_26_3.json`. Với Stellarity, công cụ tra cứu trên Modrinth theo SHA-512. Nếu không tìm thấy bản khớp, đặt bản gốc đúng mã vào `external-packs/resourcepacks-26.3/Stellarity-6.0.1-RP.zip` rồi chạy lại. Tệp có sẵn sai mã sẽ được giữ nguyên và báo lỗi. Khi thiếu RP, công cụ vẫn dựng và kiểm tra gói nội bộ nhưng trả mã lỗi cho lần thử hợp nhất.
+
+Paper 26.3 build 220 và Vanilla Server 26.3 được kiểm tra theo mã băm từ nhà phát hành, lưu ở `out/v4_dependencies/`. Công cụ dùng thư viện Vanilla để chạy `tests/CheckBossCommands.java` trên bốn nhóm hàm trong ZIP vừa dựng. Mỗi lần chạy đều cần mạng để lấy thông tin phiên bản, kể cả khi dùng `--local` để bỏ qua hai RP ngoài. Công cụ không khởi động máy chủ, chấp thuận EULA hay sửa thế giới.
+
+Để kiểm tra riêng công cụ bằng dữ liệu giả lập khi ngoại tuyến, chạy `python tests/check_v4_dependencies.py`.
+
 ## Cài trên máy thử
 
 Dùng bản sao máy chủ Trip Monogatari có các datapack nền theo INSTALL_PAPER_26_3.md, Java 25 và thế giới thử mới. Gói tải là bản cập nhật. Nó không chứa bản sao thế giới, Paper hay các datapack bên thứ ba. Dừng máy thử và sao lưu trước khi thay đồng thời các tệp sau.

@@ -37,6 +37,7 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [ ] Chơi thử đủ 20 trận, đối chiếu 55 chiêu, đo TPS khi solo và tổ đội.
 - [x] Đợt 3 · Kiểm tra 375 phần mô hình V4 trỏ đến 22 PNG trong thư mục texture vật phẩm của gói nội bộ.
 - [x] Đợt 3 · Kiểm kê đầu vào cho bộ đọc lệnh, gồm cả bàn tế, thủ hộ và vòng lặp marker.
+- [x] Đợt 4 · Tự động hóa bước chuẩn bị hai RP, Paper và Vanilla. Kiểm tra công cụ bằng dữ liệu giả lập và dựng lại gói nội bộ.
 - [ ] Dựng RP hợp nhất với Stellarity và Crop & Kettle, kiểm tra texture boss và bàn tế trên Vanilla Client.
 - [ ] Chạy bộ đọc lệnh Vanilla 26.3 trên đủ bốn nhóm hàm của ZIP mới.
 
@@ -93,6 +94,9 @@ Năm đền mới dùng mẫu 47×47 với vòng trong bán kính 17 block. Sân
 Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh còn phụ thuộc biome, độ cao và pack ngoài. Vì vùng loại trừ có thể giữ chỗ ngay cả khi bàn tế không sinh được, cần đo độ hiếm của ba sân trong game. Quy tắc chỉ ảnh hưởng tới lần sinh mới và không bảo đảm tránh công trình bên thứ ba hoặc hai biome giáp nhau.
 
 ## Nhật ký
+
+- Đợt 4 · Thêm [hướng dẫn chạy công cụ chuẩn bị V4](BOSS_V4.md#chuẩn-bị-gói-hợp-nhất-và-kiểm-tra-lệnh). Bảy bài kiểm tra ngoại tuyến đạt, gồm đối chiếu mã băm, bảo toàn tệp cũ và bỏ qua ZIP cũ nếu dựng mới thất bại. Gói nội bộ dựng lại đạt cả năm bộ kiểm tra, gồm 20 khu vực ở bốn hướng xoay, 6 bàn tế, 55 chiêu và mô phỏng 64 seed trước khi lọc biome.
+- Đợt 4 · Cấu hình mạng mới đã được xuất bản nhưng máy chạy đợt này vẫn dùng cấu hình cũ. Cả hai RP, Paper và Vanilla đều bị chặn HTTP 403. Cần chạy lại `python tools/prepare_boss_v4.py` trên máy dùng cấu hình mới. Chưa xác nhận gói hợp nhất, cú pháp lệnh bằng Vanilla, sinh chunk thật hoặc chơi thử.
 
 - Đợt 3 · Gói thử cũ dùng ảnh trong `textures/entity/boss_dp` mà không khai báo atlas riêng. Chuyển bộ xuất V4 và Shogun sang `textures/item/boss_dp`. So sánh 22 PNG trước và sau cho kết quả giống hệt từng byte. Đọc được đủ 22 ảnh RGBA 256×256. Kiểm tra liên kết 375 phần mô hình, 6 bàn tế, 20 khu vực, 55 chiêu, 84 mẫu vùng đánh, 55 clip và mô phỏng 64 seed đều đạt. Validator nguồn đạt, lint ZIP nội bộ còn 13 cảnh báo cũ và 0 lỗi.
 - Đợt 3 · Dùng Java 25 chạy riêng phần chọn tệp trong ZIP nội bộ. Có 3.062 tệp khác nhau gồm 2.915 hàm boss, 61 hàm bàn tế, 85 hàm thủ hộ và 1 hàm điều phối marker. Chưa biên dịch lệnh bằng Vanilla hoặc thử hiển thị trên client. Khi kiểm tra lại, bốn nguồn tải Paper, Mojang và Modrinth vẫn trả HTTP 403 trên máy đang chạy.
