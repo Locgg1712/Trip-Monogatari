@@ -90,9 +90,9 @@ def motion(rig):
         ("idle", "idle", 64, 4),
         ("walk", "walk", 32, 4),
         ("slash", "slash", 22, 2),
-        ("dash", "skill_1", 24, 2),
-        ("guard", "divine_judgment", 40, 2),
-        ("storm", "blade_storm", 48, 1),
+        ("dash", SHOGUN["dash"].id, 24, 2),
+        ("guard", SHOGUN["guard"].id, 40, 2),
+        ("storm", SHOGUN["storm"].id, 48, 1),
         ("rest", "hurt", 16, 2),
         ("death", "death", 72, 2),
     ]:
@@ -400,6 +400,10 @@ def build(out):
     shutil.copytree(ROOT / "resourcepack" / NS, rp)
     base = dp / "data" / NS / "function/dp_boss"
     rig = Rig()
+    (out / "models").mkdir(exist_ok=True)
+    (out / "models/master_samurai.bbmodel").write_text(
+        json.dumps(rig.model, ensure_ascii=False, separators=(",", ":"))
+    )
     rig.export(rp / "assets" / NS)
     install(rig)
     motion(rig)

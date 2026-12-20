@@ -9,12 +9,12 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from v4_ai import ROSTER, ROTATIONS, SUMMON
+from v4_ai import ROSTER, ROTATIONS, SUMMON, SHOGUN
 from v4_rig import BossRig
 from v4_clips import last_wave
 
 OUT = ROOT / "out/boss_v4"
-EXPECTED = {m.id for group in list(ROSTER.values())[:6] for m in group}
+EXPECTED = {m.id for group in list(ROSTER.values())[:15] for m in group}
 
 
 def validate_clip(clip, model):
@@ -41,6 +41,12 @@ def test_clips():
         def read(key):
             return z.read("data/trip_monogatari/function/dp_boss/v4/" + key + ".mcfunction").decode()
 
+        model = json.loads((OUT / "models/master_samurai.bbmodel").read_bytes())
+        for action, m in SHOGUN.items():
+            clip = next(c for c in model["animations"] if c["name"] == m.id)
+            unique.add(validate_clip(clip, model))
+            seen.add(m.id)
+            assert read("pose/" + action)
         for name, moves in ROTATIONS.items():
             base = "arena/" + name + "/"
             rig = BossRig(name)
@@ -62,6 +68,13 @@ def test_clips():
                     assert round(clip["length"] * 20) == last_wave(move) + 14
                 # A key on a discarded part would be invisible. Check the
                 # exported geometry at several points, including contact.
+                if move.id in ("GuardSpearThrust", "ChallengerJudgmentThrust"):
+                    bone = "ri_executioner_sword" if name == "royal_guard" else "ri_dueling_scepter"
+                    uid = next(g["uuid"] for g in model["groups"] if g["name"] == bone)
+                    pose = dict(rig.pose(move.id, 0.8 / clip["length"]))[rig.parts[uid].part_name]
+                    matrix = np.fromstring(pose[1:-1].replace("f", ""), sep=",").reshape(4, 4)
+                    direction = matrix[:3, 1] / np.linalg.norm(matrix[:3, 1])
+                    assert direction[2] > 0.85 and abs(matrix[0, 3] + direction[0] * 3) < 0.45
                 samples = []
                 for fraction in (0, 0.32, 0.55, 0.72, 1):
                     sample = dict(rig.pose(move.id, fraction))

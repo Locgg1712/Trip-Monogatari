@@ -4,6 +4,7 @@ from uuid import NAMESPACE_URL, uuid5
 
 from v4_ai import ROTATIONS, SUMMON
 from v4_patterns import aims, pattern
+from v4_raid_clips import raid, dungeon
 
 
 def uuid(label):
@@ -110,12 +111,24 @@ def mini(c):
             p("leg_back_l", "leg_back_r", 10, 19, 16, -34, 22, 16, 26, -11, axis="x")
             p("tentacle_front_l", "tentacle_front_r", 14, 8, 22, -26, 26, 13)
         case "GuardSpearThrust":
-            a("body_torso", 10, (-4, 22, 0), 14, (-2, 24, 0), 16, (12, -17, 0), 20, (9, -12, 0))
-            a("arm_R", 10, (38, 12, 15), 14, (42, 8, 12), 16, (83, -7, 3), 20, (80, -5, 0))
+            a("body_torso", 10, (-4, -12, 0), 14, (-2, -9, 0), 16, (9, 23, 0), 20, (8, 21, 0))
+            a("arm_R", 10, (9, 10, 9), 14, (14, 8, 8), 16, (36, 5, 3), 20, (34, 5, 0))
             a("forearm_R", 12, 42, 16, 5, 22, 18)
-            a("ri_executioner_sword", 12, -75, 16, -86, 24, -68)
+            a(
+                "ri_executioner_sword",
+                10,
+                (-119, 0, -16),
+                14,
+                (-138, 0, -29),
+                16,
+                (-165, 0, 15),
+                20,
+                (-171, 0, 14),
+                24,
+                -102,
+            )
             a("arm_L", 10, (48, -18, -12), 16, (36, -12, -20))
-            a("h_helmet", 12, -18, 16, 12, axis="y")
+            a("h_helmet", 12, 10, 16, -21, axis="y")
             a("cape_mid", 14, -5, 20, -21, 24, 6)
         case "GuardPhalanxWall":
             a("arm_L", 8, (61, -18, -10), 14, (69, -8, -4), 22, (83, 6, -3), 26, 55)
@@ -159,9 +172,10 @@ def mini(c):
             a("floating_cards_group", 10, -38, 20, 89, 26, 25, axis="y")
             p("tail_L", "tail_R", 12, 12, 20, -19, 26, 5)
         case "ChallengerJudgmentThrust":
-            a("torso_harlequin", 12, (-9, 18, -5), 16, (22, -14, 2), 22, (12, -8, 0))
-            a("arm_R_scepter", 12, 38, 16, 97, 22, 86)
+            a("torso_harlequin", 12, (-9, 18, -5), 16, (11, 21, 2), 22, (10, 20, 0))
+            a("arm_R_scepter", 12, 15, 16, 43, 22, 39)
             a("forearm_R", 12, 47, 16, 4, 22, 11)
+            a("ri_dueling_scepter", 12, (-134, 0, 11), 16, (-169, 0, 12), 22, (-170, 0, 11))
             a("arm_L_challenge", 12, 57, 18, -31, 24, -8)
             p("hat_prong_L", "hat_prong_R", 14, 9, 20, -22, 24, 10)
             a("floating_card_ring", 12, 32, 20, -65, axis="z")
@@ -203,6 +217,6 @@ def attach(model, name):
     for move in moves:
         length = 36 if move == SUMMON else last_wave(move) + 14
         c = Clip(model, move.id, length)
-        if mini(c):
+        if mini(c) or raid(c) or dungeon(c):
             model["animations"].append(c.export())
     return model

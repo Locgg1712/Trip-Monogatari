@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+from v4_raid_clips import shogun
 from build_datapack_boss_rigs import ConsolidatedPart, build_part_model_json
 
 SOURCE = Path(__file__).resolve().parents[1] / "boss_studio/shogun_v3"
@@ -55,6 +56,8 @@ def sample(anim, name, channel, time):
 class Rig:
     def __init__(self):
         bb = json.loads((SOURCE / "shogun_muramasa_v3_1.bbmodel").read_bytes())
+        shogun(bb, LANES, FIRES, STEPS)
+        self.model = bb
         self.clips = {c["name"]: (c["length"], tracks(c)) for c in bb["animations"]}
         bones = {b["uuid"]: b for b in bb["groups"]}
         cubes = {e["uuid"]: e for e in bb["elements"]}
@@ -107,27 +110,6 @@ class Rig:
         for name, (parent, origin) in self.nodes.items():
             basis, shift = transforms[parent]
             angles = sample(anim, name, "rotation", time)
-            if clip == "divine_judgment":
-                # Raise the sword across the chest for the entire parry window.
-                guard = {
-                    "arm_right": (54, -22, 36),
-                    "forearm_right": (38, -26, 10),
-                    "holy_blade": (-25, 12, 48),
-                    "arm_left": (55, 20, -22),
-                }
-                if name in guard:
-                    angles = np.array(guard[name]) * min(frame / 16, 1)
-            elif clip == "skill_1":
-                # Draw from the hip, release at the first dash step.
-                draw = {
-                    "torso": ((12, -38, 0), (24, 32, 0)),
-                    "arm_right": ((10, -55, 14), (58, 64, -12)),
-                    "holy_blade": ((-12, -30, 60), (0, 48, 74)),
-                }
-                if name in draw:
-                    ready, strike = map(np.array, draw[name])
-                    mix = np.clip((frame - 14) / 2, 0, 1)
-                    angles = ((1 - mix) * ready + mix * strike) * min(frame / 12, 1)
             offset = sample(anim, name, "position", time)
             if clip == "blade_storm" and name in ("halo_group", "halo_ring"):
                 basis, shift = transforms[None]
