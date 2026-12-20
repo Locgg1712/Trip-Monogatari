@@ -6,7 +6,8 @@ import build_shogun_trial as trial
 from build_datapack_boss_rigs import BOSS_SPECS
 from remaster_v3 import DESIGNS
 from v4_rig import BossRig
-from v4_patterns import pattern
+from v4_patterns import pattern, aims
+from v4_ai import slots, decisions, TIMERS, SUMMON
 
 CALL = trial.CALL + "arena/"
 UID = trial.UID
@@ -22,7 +23,22 @@ NODES = {
     "blazing_devil": ("blaze_rod", 2),
     "magnetron": ("iron_block", 2),
 }
-LEAPS = {"royal_guard": 4, "mimic": 4, "mega_knight": 4, "warped_mosco": 7, "void_worm": 8}
+RUSH = {
+    "GuardPhalanxWall": 4,
+    "ChallengerJudgmentThrust": 5,
+    "MegaIronCharge": 5,
+    "GrimgarWarlordRampage": 6,
+    "ImmortalSoulBite": 2,
+    "HullbreakerAbyssalLunge": 10,
+}
+JUMP = {
+    "MimicLeapingChomp",
+    "MegaLeapSlam",
+    "ImmortalBurrowAmbush",
+    "DevilInfernoDive",
+    "ForsakenShadowPounce",
+    "MoscoPounceSlam",
+}
 
 
 def fn(key, *lines):
@@ -34,6 +50,8 @@ def at(t, cmd):
 
 
 def common(dp):
+    with (trial.base / "init.mcfunction").open("a") as out:
+        print("scoreboard objectives add v4.aim dummy", file=out)
     trial.write(
         dp / "data/trip_monogatari/tags/block/v4_clear.json",
         [
@@ -95,10 +113,10 @@ def common(dp):
         "tick",
         "scoreboard players operation #v4 tm.boss_uid = @s tm.boss_uid",
         f"execute store result storage {STORE} uid int 1 run scoreboard players get @s tm.boss_uid",
-        f"execute unless score @s v4.mode matches 0..3 run {CALL}init",
+        f"execute unless score @s v4.mode matches 0..4 run {CALL}init",
         *[
             f"execute if score @s v4.{timer} matches 1.. run scoreboard players remove @s v4.{timer} 2"
-            for timer in ("cd", "ult")
+            for timer in ("cd", *TIMERS.values())
         ],
         *[f"execute if entity @s[tag=tm.bid.{n}] run {CALL}{n}/brain" for n in DESIGNS],
         f"execute at @s rotated ~ 0 {DISPLAYS} run tp @s ~ ~ ~ ~ 0",
@@ -110,6 +128,8 @@ def common(dp):
         "scoreboard players set @s v4.time 0",
         "scoreboard players set @s v4.cd 100",
         "scoreboard players set @s v4.ult 200",
+        "scoreboard players set @s v4.first 0",
+        "scoreboard players set @s v4.second 0",
         "scoreboard players set @s v4.prev 0",
     )
     fn(
@@ -242,6 +262,16 @@ def spawn(rig):
         + "}"
         for part, matrix in rig.pose("idle", 0)
     ]
+    if name == "witch_kaidaia":
+        start = lines.index("# Summon Coven Sisters in triangle formation")
+        fn(
+            name + "/" + SUMMON.key,
+            "# " + SUMMON.id,
+            "particle minecraft:witch ~ ~1 ~ 1 0.4 1 0.12 32",
+            "playsound minecraft:entity.witch.celebrate hostile @a[distance=..32] ~ ~ ~ 1 0.8",
+            *lines[start + 1 :],
+        )
+        lines[start:] = [CALL + name + "/" + SUMMON.key]
     trial.write(path, lines)
     for suffix in ("exec", "telegraph"):
         trial.write(
@@ -285,13 +315,12 @@ def sight(x, z):
     return " ".join(f"if block ^{x*i/length:.3f} ^1 ^{z*i/length:.3f} {OPEN}" for i in range(1, length + 1))
 
 
-def attack(name, ultimate):
-    spec = BOSS_SPECS[name]
-    reach = spec.skill_r_out
-    state = "ultimate" if ultimate else "normal"
-    key = f"{name}/{state}"
-    start = 28 if ultimate else 16
-    points = pattern(name, reach, ultimate)
+def attack(name, move, aim):
+    reach = move.reach
+    state = "ultimate" if move.ultimate else "normal"
+    key = f"{name}/{move.key}/at_{aim}"
+    start = move.warning
+    points = pattern(move, aim)
     end = start + max(p.delay for p in points) + 2
     # Compile both passes from exactly the same occlusion and coordinates.
     marks = []
@@ -327,8 +356,8 @@ def attack(name, ultimate):
                 )
         for y in (2.35, 2.6, 2.85):
             marks.append(f"particle minecraft:end_rod ^ ^{y} ^1 0 0 0 0 1 force @a[distance=..38]")
-    if name == "void_worm":
-        for x, z in ([(0, 8), (-5, 3)] if ultimate else [(0, 8)]):
+    if move.id == "VoidWormRiftCollapse":
+        for x, z in [(0, 8), (-5, 3)]:
             for k in range(18):
                 angle = k * math.pi / 9
                 px = x + 1.6 * math.cos(angle)
@@ -336,9 +365,9 @@ def attack(name, ultimate):
                 marks.append(
                     f"particle minecraft:reverse_portal ^{px:.3f} ^{py:.3f} ^{z} 0 0 0 0 2 force @a[distance=..38]"
                 )
-    if name == "mega_knight":
+    if move.id == "MegaLeapSlam":
         marks.extend(
-            f"particle minecraft:electric_spark ^ ^{y} ^4 0.04 0.04 0.04 0 2 force @a[distance=..38]"
+            f"particle minecraft:electric_spark ^ ^{y} ^{aim} 0.04 0.04 0.04 0 2 force @a[distance=..38]"
             for y in range(1, 6)
         )
     if name == "blighted_marrow":
@@ -350,7 +379,7 @@ def attack(name, ultimate):
         fn(
             key + f"/wave_{delay}",
             *commands,
-            f"execute as @a[tag=tm.v4.pending,gamemode=survival,distance=..{reach}] at @s run {CALL}{name}/hit with storage {STORE}",
+            f"execute as @a[tag=tm.v4.pending,gamemode=survival,distance=..24] at @s run {CALL}{name}/{move.key}/hit with storage {STORE}",
             *(
                 [
                     "execute as @a[tag=tm.v4.exposed,distance=..24] at @s run function trip_monogatari:boss_system/plague/apply_stack",
@@ -362,18 +391,29 @@ def attack(name, ultimate):
             "tag @a[tag=tm.v4.pending,distance=..24] remove tm.v4.pending",
         )
     extra = []
-    if name in LEAPS:
-        for i in range(LEAPS[name]):
-            # Two substeps each update, never pass through a blocked cell.
-            extra.append(at(start + 2 * (i // 2), CALL + "step"))
-        end = max(end, start + 2 * math.ceil(LEAPS[name] / 2))
+    steps = aim if move.id in JUMP else RUSH.get(move.id, 0)
+    if steps:
+        offset = 6 if move.id == "GrimgarWarlordRampage" else 0
+        duration = (
+            min(p.delay for p in points)
+            if move.id in JUMP
+            else (steps if move.id != "GuardPhalanxWall" else 8)
+        )
+        for i in range(steps):
+            t = start + offset + 2 * (i * duration // (2 * steps))
+            extra.append(at(t, CALL + "step"))
+            end = max(end, t + 2)
+        extra.append("execute if entity @s[tag=tm.v4.stopped] run return run " + CALL + "rest")
     else:
         extra.append(CALL + "reset_position")
-    if name == "mega_knight":
+    if move.id == "MegaLeapSlam":
         extra.append(
-            at(start, "playsound minecraft:block.anvil.land hostile @a[distance=..32] ^ ^ ^4 1 0.65")
+            at(
+                start + 8,
+                f"playsound minecraft:block.anvil.land hostile @a[distance=..32] ^ ^ ^{aim} 1 0.65",
+            )
         )
-    if name == "the_immortal":
+    if move.id == "ImmortalUndyingSurge":
         extra.append(
             at(
                 start,
@@ -402,9 +442,14 @@ def attack(name, ultimate):
                 "particle minecraft:end_rod ~ ~2 ~ 0.3 0.3 0.3 0.02 4 normal @a[distance=..36]",
             )
         )
-    if name in ("magnetron", "hullbreaker"):
+    if move.id in (
+        "MagnetronMagneticPull",
+        "MagnetronPolarityBeam",
+        "HullbreakerMaelstrom",
+        "VoidWormRiftCollapse",
+    ):
         # Drag towards the caster (or repel on polarity reversal). Never cross a wall.
-        push = name == "magnetron" and ultimate
+        push = move.id == "MagnetronPolarityBeam"
         pull = key + "/current"
         step = -0.35 if push else 0.35
         terrain = "" if name == "hullbreaker" else f" unless block ^ ^-0.2 ^{step} minecraft:air"
@@ -423,14 +468,18 @@ def attack(name, ultimate):
                     f"execute unless entity @s[tag=tm.v4.nodes0] as @a[gamemode=survival,distance=2..{reach}] at @s facing entity @n[tag=tm.v4.casting,distance=..20] feet rotated ~ 0 run {CALL}{pull}",
                 )
             )
-        extra.append(at(0, "playsound minecraft:block.beacon.activate hostile @a[distance=..32] ~ ~ ~ 1 0.7"))
+        extra.append(
+            at(0, "playsound minecraft:block.beacon.activate hostile @a[distance=..32] ~ ~ ~ 1 0.7")
+        )
     fn(
         key,
         CALL + name + "/pose/" + state,
         *extra,
         *[at(t, CALL + key + "/warn") for t in range(0, start, 6)],
         at(start, "tag @s remove tm.v4.winding"),
-        at(start, "playsound minecraft:entity.player.attack.sweep hostile @a[distance=..36] ~ ~ ~ 1.2 0.65"),
+        at(
+            start, "playsound minecraft:entity.player.attack.sweep hostile @a[distance=..36] ~ ~ ~ 1.2 0.65"
+        ),
         *[at(delay, CALL + key + f"/wave_{delay}") for delay in sorted(waves)],
         at(end, CALL + "rest"),
     )
@@ -439,9 +488,10 @@ def attack(name, ultimate):
 def brain(n):
     spec = BOSS_SPECS[n]
     base = CALL + n + "/"
-    target_range = min(15, spec.skill_r_out)
+    menu = slots(n)
+    target_range = max(m.reach for m in menu.values())
     audible = ",predicate=!trip_monogatari:v4_quiet" if n == "forsaken" else ""
-    target = f"@p[gamemode=survival,distance=..{target_range}{audible}]"
+    targets = f"@a[gamemode=survival,distance=..{target_range}{audible},sort=nearest,limit=4]"
     stagger = {"mimic": 40, "mega_knight": 50, "grimgar_bugbear": 40, "royal_guard": 30, "farseer": 24}.get(
         n, 24
     )
@@ -477,53 +527,78 @@ def brain(n):
         f"execute if score @s tm.boss_moving matches 1 run {base}pose/walk",
         f"execute unless score @s tm.boss_moving matches 1 run {base}pose/idle",
         "scoreboard players add @s v4.time 2",
-        f"execute if entity {target} facing entity {target} feet rotated ~ 0 run {base}choose",
+        "execute if score @s v4.cd matches 1.. run return 0",
+        # Check at most four candidates, once per six ticks when idle.
+        "scoreboard players set @s v4.cd 6",
+        "tag @s add tm.v4.choosing",
+        f"execute as {targets} facing entity @s feet rotated ~ 0 run {base}candidate",
+        "tag @s remove tm.v4.choosing",
     )
+    # Keep the command position at the caster. @s here is one specific player,
+    # so another nearby player cannot accidentally shorten the occlusion ray.
+    owner = "@n[tag=tm.v4.choosing,distance=..1,scores={v4.mode=0}]"
     fn(
-        n + "/choose",
-        "execute if score @s v4.cd matches 1.. unless entity @s[tag=tm.p2_done] run return 0",
-        "execute if score @s v4.cd matches 1.. if score @s v4.ult matches 1.. run return 0",
+        n + "/candidate",
+        f"execute unless entity {owner} run return 0",
         *[
-            f"execute unless entity @a[gamemode=survival,distance=..{i}] unless block ^ ^1 ^{i} {OPEN} run return 0"
-            for i in range(1, math.ceil(target_range))
+            f"execute unless entity @s[distance=..{i/2}] unless block ^ ^1 ^{i/2} {OPEN} run return 0"
+            for i in range(1, 2 * target_range)
         ],
-        f"execute if entity @s[tag=tm.p2_done] if score @s v4.ult matches ..0 unless score @s v4.prev matches 2 run return run {base}charge",
-        f"execute if score @s v4.cd matches ..0 run {base}prepare",
+        "tag @s add tm.v4.target",
+        f"execute as {owner} {UID} run {base}choose",
+        "tag @s remove tm.v4.target",
     )
-    fn(
-        n + "/charge",
-        "scoreboard players set @s v4.mode 2",
-        "scoreboard players set @s v4.ult 480",
-        f"scoreboard players set @s v4.cd {spec.skill_cd_s*20}",
-        "scoreboard players set @s v4.wait 60",
-        "tag @s add tm.v4.winding",
-        CALL + "begin",
-    )
-    fn(
-        n + "/prepare",
-        "scoreboard players set @s v4.mode 1",
-        f"scoreboard players set @s v4.cd {spec.skill_cd_s*20}",
-        f"scoreboard players set @s v4.wait {stagger}",
-        "tag @s add tm.v4.winding",
-        CALL + "begin",
-    )
+    fn(n + "/choose", *decisions(n, base))
     fn(
         n + "/active",
         "scoreboard players operation #state v4.mode = @s v4.mode",
-        f"execute if score #state v4.mode matches 1 run {base}normal",
-        f"execute if score #state v4.mode matches 2 run {base}ultimate",
+        *[
+            f"execute if score #state v4.mode matches {mode} run {base}{m.key}/cast"
+            for mode, m in menu.items()
+        ],
         f"execute if score #state v4.mode matches 3 run {base}pose/rest",
         f"execute if score #state v4.mode matches 3 run {CALL}rest_tick",
         "execute if score #state v4.mode = @s v4.mode run scoreboard players add @s v4.time 2",
     )
-    caster = f"@n[type=minecraft:{spec.carrier},tag=tm.v4.casting,distance=..32]"
+    for mode, move in menu.items():
+        action(n, mode, move, stagger)
+
+
+def action(n, mode, move, stagger):
+    spec = BOSS_SPECS[n]
+    key = f"{n}/{move.key}"
+    bands = aims(move)
     fn(
-        n + "/hit",
+        key + "/begin",
+        f"# {move.id}",
+        f"scoreboard players set @s v4.mode {mode}",
+        f"scoreboard players set @s v4.{TIMERS[mode]} {move.cooldown}",
+        "scoreboard players set @s v4.cd 64",
+        f"scoreboard players set @s v4.wait {60 if move.ultimate else stagger}",
+        f"scoreboard players set @s v4.aim {bands[-1]}",
+        *[
+            f"execute if entity @a[tag=tm.v4.target,distance=..{z+1}] run scoreboard players set @s v4.aim {z}"
+            for z in reversed(bands[:-1])
+        ],
+        "tag @s add tm.v4.winding",
+        CALL + "begin",
+    )
+    fn(key + "/cast", *[f"execute if score @s v4.aim matches {z} run {CALL}{key}/at_{z}" for z in bands])
+    caster = f"@n[type=minecraft:{spec.carrier},tag=tm.v4.casting,distance=..32]"
+    effects = {
+        "ForsakenAbyssalDarkness": "minecraft:darkness 4 0",
+        "WitchHexPotion": "minecraft:poison 4 0",
+        "ImmortalBurrowAmbush": "minecraft:slowness 2 1",
+        "HullbreakerDepthCrush": "minecraft:weakness 4 1",
+    }
+    debuff = effects.get(move.id, spec.debuff)
+    fn(
+        key + "/hit",
         "$execute if entity @s[tag=tm.v4.hit.$(uid)] run return 0",
         "$tag @s add tm.v4.hit.$(uid)",
         f"scoreboard players add {caster} v4.hits 1",
-        f"damage @s {spec.skill_dmg} {spec.skill_dmg_type} by {caster}",
-        *([f"effect give @s {spec.debuff}"] if spec.debuff else []),
+        f"damage @s {move.damage} {spec.skill_dmg_type} by {caster}",
+        *([f"effect give @s {debuff}"] if debuff else []),
         *(
             [
                 "function trip_monogatari:boss_system/plague/apply_stack",
@@ -533,8 +608,8 @@ def brain(n):
             else []
         ),
     )
-    attack(n, False)
-    attack(n, True)
+    for z in bands:
+        attack(n, move, z)
 
 
 def build(out):

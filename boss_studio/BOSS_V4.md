@@ -19,19 +19,21 @@ Khởi động lại, kiểm tra console và `/datapack list`. Dùng sân trốn
 
 ## Nội dung và tiêu chí kiểm tra
 
-22 rig tạo nên 20 trận. Ba chị em cùng tham gia khi gọi Kaidaia. Trừ Shogun, mỗi rig dùng hai biến thể chiêu có thời gian báo 16 và 28 tick. Đòn dài mở sau khi qua ngưỡng phase 2, hồi 24 giây và có nhịp nghỉ 60 tick. Đòn ngắn dùng hồi chiêu cơ sở của từng boss. Hướng được giữ tại marker riêng cho đến hết đòn. Điểm nguy hiểm và mẫu trúng lấy từ cùng danh sách. Một UID chỉ tính một lần sát thương kỹ năng cho mỗi người trong một lượt, kể cả khi nhiều đường cắt nhau. Đòn thường của mob nền vẫn hoạt động ngoài thời gian khóa.
+22 mô hình tạo nên 20 trận. 51 đòn trong danh sách dùng AI đấu trường. Khi sẵn sàng, AI xét tối đa bốn người chơi Survival gần nhất, kiểm tra đường nhìn, ưu tiên đòn vừa tầm và tránh lặp nếu có lựa chọn khác. Từng boss giữ hồi chiêu riêng theo từng đòn. Trước khi đánh, hướng và khoảng cách mục tiêu được khóa. Kỹ năng thường báo 16 tick, tuyệt kỹ báo 28 tick, mở khi máu dưới 45% và nghỉ 60 tick. Mỗi người chỉ trúng sát thương trực tiếp một lần mỗi lượt tung chiêu của cùng boss, kể cả khi các vùng giao nhau.
+
+Kaidaia gọi hai chị em khi xuất hiện và giữ đòn ngôi sao hỗ trợ. Shogun có ba kỹ năng riêng và chuỗi chém cơ bản. Bản Shogun giữ thông số thử trước đây về sát thương và tầm kiếm. Đừng cộng đòn sao, đòn đánh thường và các biến thể khoảng cách vào 55 chiêu.
 
 | ID triệu hồi | Cần quan sát |
 |---|---|
 | master_samurai | Sáu kiếm theo ba cặp, hai hành lang né. Xem SHOGUN_TRIAL.md về cơ chế riêng. |
 | royal_guard | Né cú húc và vòng sườn. Kiểm tra khiên hạ khi hồi phục. |
 | mimic | Dụ cú vồ rồi né điểm cắn. Quan sát cửa sổ phản công. |
-| witch_kaidaia | Ba người lần lượt vẽ sao, dấu chéo, vòng thu. Đánh từ 6 sát thương khi niệm để ngắt và tạm bỏ giảm sát thương trên người bị ngắt. |
+| witch_kaidaia | Ba người lần lượt vẽ sao, ném độc và niệm vòng nổ. Đánh từ 6 sát thương khi niệm để ngắt và tạm bỏ giảm sát thương trên người bị ngắt. |
 | fair_challenger | Né ra sau hình quạt lệch. Đánh sau lưng hoặc đòn mạnh khi lên thế để phá phản đòn. |
-| farseer | Mắt giữa có đồng tử dọc. Tia giữa đi trước hai tia chéo. |
+| farseer | Mắt giữa có đồng tử dọc. Né tia thẳng rồi canh nhịp xung lan. |
 | magnetron | Đợt hút chuyển sang đẩy ở biến thể dài. Phá hai khối sắt để ngừng tác động. |
 | mega_knight | Cột tia lửa chỉ điểm đáp, sóng lan sau đó. |
-| redstone_golem | Vùng chữ thập chuyển thành tám tia. Phá ba trụ để giảm giáp. |
+| redstone_golem | Vết nứt chữ thập, bãi mìn nổ lần lượt và sóng quá tải. Phá ba trụ để giảm giáp. |
 | the_immortal | Phá hai đèn trước khi máu qua ngưỡng 20% để chặn hồi sinh. |
 | grimgar_bugbear | Né khe nứt phân nhánh và đường ngang trễ. |
 | morbex_feared | Phá cầu linh hồn, tránh lưỡi hái quét hai lớp. |
@@ -41,7 +43,7 @@ Khởi động lại, kiểm tra console và `/datapack list`. Dùng sân trốn
 | warped_mosco | Né đường bổ nhào và phá túi máu để chặn hồi phục khi trúng chiêu. |
 | hullbreaker | Tránh dòng hút sau vật chắn, đánh từ 6 sát thương lúc báo để ngắt. |
 | tremorzilla | Tránh chuỗi tia quét lần lượt từ bên này sang bên kia. |
-| void_worm | Theo các cổng hạt và né đường thân. Kiểm tra sát thương vùng đầu. |
+| void_worm | Né tia thẳng, tìm khe thoát khi vòng thân siết và tránh tâm nổ. Kiểm tra sát thương vùng đầu. |
 | luxtructosaurus | Tìm khe hở trước khi vành lửa khép vào, tránh đường cuối. |
 
 ## Tái tạo từ mã nguồn
@@ -54,6 +56,7 @@ python tests/check_boss_studio.py
 python tests/check_remaster_v3.py
 python tests/check_shogun_trial.py
 python tools/build_boss_v4.py
+python tests/check_v4_ai.py
 python tests/check_boss_v4.py
 python tools/preview_boss_v4.py
 python tests/validate.py

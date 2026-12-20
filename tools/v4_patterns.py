@@ -35,96 +35,180 @@ def burst(center, radius, t=0):
     return [Point(*center, radius, t)]
 
 
-def pattern(name, reach, ultimate):
-    # The first move is available at full health. P2 selects the longer pattern.
-    d = reach
-    u = ultimate
-    match name:
-        case "mimic":
+# Local landing distances, chosen once before wind-up. A stationary player
+# anywhere in the target band must be within the marked landing disk.
+AIMED = {
+    "MimicLeapingChomp",
+    "MegaLeapSlam",
+    "ImmortalBurrowAmbush",
+    "DevilInfernoDive",
+    "ForsakenShadowPounce",
+    "MoscoPounceSlam",
+    "WitchHexPotion",
+    "WitchCovenRitual",
+    "MorbexVoidRitual",
+    "LuxMeteorStomp",
+}
+
+
+def aims(move):
+    if move.id not in AIMED:
+        return (move.reach,)
+    return tuple(range(1, move.reach + 1, 2))
+
+
+def fan(reach, left, right, delay=0):
+    return sum((arc(r, left, right, 1.14, delay) for r in range(1, reach + 1, 2)), [])
+
+
+def pulse(radii, gap=0, delay=0, step=4):
+    # Leave a rear exit when the attack covers most of the arena.
+    return sum((arc(d, -180 + gap, 180 - gap, 1.17, delay + i * step) for i, d in enumerate(radii)), [])
+
+
+def travel(a, b, width, delay=0):
+    return [Point(p.x, p.z, p.radius, delay + 2 * (i // 2)) for i, p in enumerate(line(a, b, width))]
+
+
+def spots(radius, count, width, delay=0, step=2):
+    return [Point(*polar(radius, 360 * i / count), width, delay + i * step) for i in range(count)]
+
+
+def pattern(move, z):
+    d = move.reach
+    target = (0, z)
+    match move.id:
+        case "MimicTongueLash":
+            return travel((0, 1), (0, 5.6), 0.86) + arc(4.8, -46, 46, 1.1, 6)
+        case "MimicLeapingChomp":
+            return burst(target, 1.85, 8)
+        case "GuardSpearThrust":
+            return line((0, 0.8), (0, 4.8), 0.74)
+        case "GuardPhalanxWall":
+            return sum((line((-1.6, i), (1.6, i), 1.06, 2 * (i - 1)) for i in range(1, 5)), [])
+        case "CovenStar":
+            pts = [polar(9, 72 * i) for i in range(5)]
+            return sum((line(pts[i], pts[(i + 2) % 5], 0.9, 2 * i) for i in range(5)), [])
+        case "WitchHexPotion":
+            return burst(target, 1.6, 10) + burst(target, 2.3, 18) + burst(target, 2.55, 28)
+        case "WitchCovenRitual":
+            return arc(3, 0, 360, 1.05, 0, target) + burst(target, 2.1, 8)
+        case "ChallengerRoyalCleave":
+            return fan(5, -65, 38)
+        case "ChallengerJudgmentThrust":
+            return travel((0, 1), (0, 5.8), 0.82)
+        case "FarseerPsychicBeam":
+            return line((0, 0.8), (0, 13.6), 0.84)
+        case "FarseerMindShatter":
+            return pulse([1, 3, 5, 7, 8], step=2)
+        case "MagnetronMagneticPull":
+            return pulse([9, 7, 5, 3, 1], 35, step=2)
+        case "MagnetronPolarityBeam":
             return (
-                line((0, 1), (0, 4), 0.95) + burst((0, 4), 2.1) + (line((-3, 4), (3, 4), 1, 6) if u else [])
+                line((-1.6, 1), (0, 7), 0.85)
+                + line((1.6, 1), (0, 7), 0.85)
+                + line((0, 6), (0, 12), 1.12, 4)
             )
-        case "royal_guard":
-            return line((0, 1), (0, 5), 1.3) + (arc(2.4, -125, 125, 1.1, 6, (0, 4)) if u else [])
-        case "witch_kaidaia":
-            pts = [polar(d - 0.9, 72 * i) for i in range(5)]
-            return sum((line(pts[i], pts[(i + 2) % 5], 0.9, 2 * i if u else 0) for i in range(5)), [])
-        case "witch_malificaia":
+        case "MegaLeapSlam":
+            return burst(target, 2, 8) + arc(3, 0, 360, 1, 14, target)
+        case "MegaIronCharge":
+            return travel((0, 1), (0, 5), 1.25) + burst((0, 4), 1.55, 6)
+        case "MegaQuakeCombo":
+            return pulse([2, 4]) + fan(7, -90, 90, 10) + pulse([6, 8, 9], 32, 20)
+        case "RedstoneSlam":
+            return sum((travel((0, 2), polar(5, a), 0.96) for a in range(0, 360, 90)), [])
+        case "RedstoneMineField":
+            return spots(4, 4, 1.6, 6, 4) + spots(8, 6, 1.5, 10, 2)
+        case "RedstoneOverload":
+            return pulse([3, 5, 7, 9, 11], 30) + sum(
+                (line(polar(1, a), polar(10, a), 0.82, 12) for a in (-45, 45)), []
+            )
+        case "ImmortalBurrowAmbush":
+            return burst(target, 2.25, 10)
+        case "ImmortalSoulBite":
+            return fan(3, -36, 36) + burst((0, 4), 1.3, 4)
+        case "ImmortalUndyingSurge":
+            return pulse([3, 5, 7, 9], 25, step=2)
+        case "GrimgarEarthquakeSmash":
+            return travel((0, 1), (0, 7), 1.05) + sum(
+                (travel((0, 3), (s * 4, 5), 1, 6) for s in (-1, 1)), []
+            )
+        case "GrimgarFrenzyCleave":
+            return fan(6, -85, 8) + fan(6, -8, 85, 8)
+        case "GrimgarWarlordRampage":
+            return arc(2, 0, 360, 1.2) + travel((0, 1), (0, 6), 1.4, 6) + arc(3, -75, 75, 1.2, 16, (0, 6))
+        case "MorbexDreadBarrage":
+            return sum((travel((0, 1), polar(13, a), 0.84, abs(a) // 6) for a in (-24, -12, 0, 12, 24)), [])
+        case "MorbexVoidRitual":
+            return burst(target, 2.4, 6) + arc(3.5, -130, 130, 1, 12, target)
+        case "MorbexSoulHarvest":
+            return (
+                arc(4, -105, 105, 1.4)
+                + arc(6, -100, 100, 1.25, 4)
+                + arc(9, -85, 85, 1.15, 8)
+                + arc(12, -65, 65, 1, 12)
+            )
+        case "MarrowPlagueNova":
+            return pulse([1, 3, 5, 7], step=2)
+        case "MarrowBlightCleave":
+            return fan(6, -72, 24) + line((-3, 2), (3, 4), 0.96, 8)
+        case "MarrowPestilenceStorm":
+            return spots(4, 4, 1.8, 0, 0) + spots(7, 6, 1.9, 8, 0) + spots(10, 8, 1.9, 16, 0)
+        case "DevilHellfireTrident":
+            return travel((0, 1), (0, 12), 0.86)
+        case "DevilInfernoDive":
+            return burst(target, 2.45, 10) + arc(3.4, -110, 110, 1, 16, target)
+        case "DevilBrimstoneNova":
+            return pulse([4, 6, 8, 10, 12], 28, step=2)
+        case "ForsakenSonicScreech":
+            return sum((arc(i, -46, 46, 1.14, i - 2) for i in range(2, 15, 2)), [])
+        case "ForsakenShadowPounce":
+            return burst(target, 1.9, 6) + line((-2, z), (2, z), 1, 10)
+        case "ForsakenAbyssalDarkness":
+            return spots(6, 6, 2, 0, 0) + pulse([13, 11, 9, 7, 5], 36, 6, 2)
+        case "MoscoPounceSlam":
+            return burst(target, 2.3, 8) + arc(3.2, -150, 150, 1.1, 12, target)
+        case "MoscoHemolymphSpray":
+            return sum(
+                (travel((0, 1), polar(11, a), 0.98, i * 2) for i, a in enumerate((0, -14, 14, -28, 28))), []
+            )
+        case "MoscoBloodFrenzy":
+            return pulse([1, 3, 5, 7, 9, 10], 42, step=2)
+        case "HullbreakerAbyssalLunge":
+            return travel((0, 1), (0, 11), 1.28) + burst((0, 10), 2, 10)
+        case "HullbreakerMaelstrom":
             return sum(
                 (
-                    line((-3, z - 2), (3, z + 2), 0.95, t) + line((-3, z + 2), (3, z - 2), 0.95, t)
-                    for z, t in ([(4, 0), (2, 6)] if u else [(4, 0)])
+                    arc(r, a, a + 255, 1.22, i * 4)
+                    for i, (r, a) in enumerate([(9, -135), (7, -30), (5, 75), (3, 180)])
                 ),
                 [],
-            )
-        case "witch_sylvanaia":
-            return arc(5, 0, 360, 1.1) + (arc(2, 0, 360, 1.1, 8) if u else [])
-        case "fair_challenger":
-            return sum((arc(r, -65, 30, 0.98) for r in (1.2, 2.5, 3.8, 5.1, 6.3)), []) + (
-                arc(5, 35, 80, 1, 8) if u else []
-            )
-        case "farseer":
+            ) + burst((0, 0), 2.5, 16)
+        case "HullbreakerDepthCrush":
+            return burst((0, 0), 3.2) + pulse([13, 11, 9, 7], 25, 6, 4)
+        case "TremorAtomicBreath":
             return sum(
-                (
-                    line((0, 1), polar(d - 1, a), 0.9, t)
-                    for a, t in ([(0, 0), (-40, 6), (40, 6)] if u else [(0, 0)])
-                ),
-                [],
+                (line(polar(1, a), polar(17.3, a), 1.14, i * 4) for i, a in enumerate((-14, 0, 14))), []
             )
-        case "magnetron":
-            return sum(
-                (
-                    line((x, 1), (x, 7), 1, 2 * i)
-                    for i, x in enumerate((-4, 4, -2, 2, 0) if u else (0, -2, 2))
-                ),
-                [],
-            )
-        case "mega_knight":
+        case "TremorTailQuake":
+            return sum((arc(r, -130, 65, 1.2, (r - 2) * 2) for r in (2, 4, 6, 8, 9)), [])
+        case "TremorNuclearMeltdown":
+            return pulse([8.4, 10.5, 12.5, 14], step=2)
+        case "VoidWormBeam":
+            return line((0, 1), (0, 15.6), 1.05)
+        case "VoidWormCoilCrush":
+            return sum((arc(r, 36, 324, 1.06, i * 6, (0, 4)) for i, r in enumerate((4.5, 2.8, 1.2))), [])
+        case "VoidWormRiftCollapse":
+            return pulse([14, 12, 10, 8, 6], 38, step=4) + burst((0, 0), 3.25, 22)
+        case "LuxVolcanicEruption":
+            return spots(5, 5, 1.72) + spots(10, 8, 1.78, 8)
+        case "LuxMeteorStomp":
+            return burst(target, 2.5, 12) + arc(3.8, -115, 115, 1.1, 18, target)
+        case "LuxExtinctionCataclysm":
             return (
-                burst((0, 4), 2.3)
-                + arc(3.5, 0, 360, 1, 6, (0, 4))
-                + (arc(5, 65, 295, 1, 10, (0, 4)) if u else [])
-            )
-        case "redstone_golem":
-            return sum((line(polar(2, a), polar(d - 1, a), 1) for a in range(0, 360, 45 if u else 90)), [])
-        case "the_immortal":
-            return arc(7, 20, 340, 1.25) + (arc(4, 200, 520, 1.1, 8) if u else [])
-        case "grimgar_bugbear":
-            return (
-                line((0, 1), (0, 6), 1.05)
-                + sum((line((0, 3), (s * 4, 5), 1, 6) for s in (-1, 1)), [])
-                + (line((-5, 1), (5, 1), 1, 10) if u else [])
-            )
-        case "morbex_feared":
-            return arc(6, -105, 105, 1.25) + (arc(3, -90, 90, 1.15, 6) if u else [])
-        case "blighted_marrow":
-            return sum((burst(polar(6, a), 2.2) for a in range(0, 360, 60 if u else 90)), [])
-        case "blazing_devil":
-            return sum((line((0, 1), polar(d - 1, a), 1) for a in (-30, 0, 30)), []) + (
-                arc(7, -50, 50, 1, 6) if u else []
-            )
-        case "forsaken":
-            return sum((arc(i, -50, 50, 1, i - 2) for i in range(2, 13 if u else 10, 2)), [])
-        case "warped_mosco":
-            return (
-                line((0, 1), (0, 7), 1.25)
-                + burst((0, 7), 2.35, 4)
-                + (line((-4, 7), (4, 7), 1.2, 10) if u else [])
-            )
-        case "hullbreaker":
-            return sum((arc(r, -30, 30, 1.5, 12 - r) for r in range(12 if u else 8, 1, -2)), [])
-        case "tremorzilla":
-            angles = range(-54, 55, 18) if u else (-18, 0, 18)
-            return sum((line(polar(2, a), polar(d - 1.2, a), 1.15, 2 * i) for i, a in enumerate(angles)), [])
-        case "void_worm":
-            return (
-                burst((0, 8), 2, 0)
-                + line((0, 8), (0, 0), 1.35, 4)
-                + (burst((-5, 3), 2, 8) + line((-5, 3), (3, 3), 1.35, 12) if u else [])
-            )
-        case "luxtructosaurus":
-            return sum((arc(r, 32, 328, 1.3, 12 - r) for r in range(12 if u else 8, 3, -2)), []) + line(
-                (0, 1), (0, 4), 1, 10
+                spots(12, 8, 2, 0, 0)
+                + pulse([15, 13, 11, 9, 7, 5], 36, 6, 4)
+                + line((0, 1), (0, 6), 1.22, 30)
             )
         case _:
-            raise KeyError(name)
+            raise KeyError(move.id)

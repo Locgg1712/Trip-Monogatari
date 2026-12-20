@@ -10,7 +10,8 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from build_boss_v4 import DESIGNS, BOSS_SPECS, NODES, UID
-from v4_patterns import pattern
+from v4_patterns import aims, pattern
+from v4_ai import slots, ROSTER, SUMMON, SHOGUN, TIMERS
 from build_datapack_boss_rigs import ALLOWED_ANGLES
 
 
@@ -28,13 +29,16 @@ def test_pair():
             return json.loads(rp.read("assets/trip_monogatari/" + key + ".json"))
 
         count = 0
+        seen = set()
+        geometries = set()
+        entries = set(dp.namelist())
         assert set(BOSS_SPECS) == set(DESIGNS) | {"master_samurai"}
         for entry in dp.namelist():
             if not entry.startswith(prefix) or not entry.endswith(".mcfunction"):
                 continue
             data = dp.read(entry).decode()
             for ref in re.findall(r"function trip_monogatari:([\w/]+)", data):
-                assert "data/trip_monogatari/function/" + ref + ".mcfunction" in dp.namelist(), (entry, ref)
+                assert "data/trip_monogatari/function/" + ref + ".mcfunction" in entries, (entry, ref)
             if "/v4/arena/" in entry:
                 for line in data.splitlines():
                     assert "  " not in line, (entry, line)
@@ -62,33 +66,65 @@ def test_pair():
                     assert all(0 <= uv <= 16 for f in el["faces"].values() for uv in f["uv"]), key
             count += len(parts)
             if n == "master_samurai":
+                for action, m in SHOGUN.items():
+                    assert m.id in read("v4/begin/" + action)
+                    assert "/begin/" + action in read("v4/choose") + read("v4/space")
+                    seen.add(m.id)
                 continue
             base = "v4/arena/" + n + "/"
-            hit = read(base + "hit")
-            assert hit.index("run return 0") < hit.index("add tm.v4.hit.$(uid)") < hit.index("damage @s")
-            assert f"damage @s {s.skill_dmg} {s.skill_dmg_type} by " in hit
+            if n == "witch_kaidaia":
+                summon = read(base + SUMMON.key)
+                assert spawn.count(SUMMON.key) == 1 and "/spawn/witch_" not in spawn
+                assert summon.count("/spawn/witch_") == 2 and "damage " not in summon
+                seen.add(SUMMON.id)
             if n in NODES:
                 assert "count_nodes" in read(base + "brain")
-            for ult, state, start in [(False, "normal", 16), (True, "ultimate", 28)]:
-                p = pattern(n, s.skill_r_out, ult)
-                cast = read(base + state)
-                warn = read(base + state + "/warn")
-                for point in p:
-                    t = start + point.delay
-                    assert (
-                        t % 2 == 0
-                        and f"v4.time matches {t} run function trip_monogatari:dp_boss/{base}{state}/wave_{t}"
-                        in cast
-                    )
-                    wave = read(base + state + "/wave_" + str(t))
-                    pos = f"positioned ^{point.x} ^ ^{point.z} "
-                    assert pos + "run particle" in warn and pos + "as @a" in wave
-                    assert "tm.v4.pending" in wave and "with storage trip_monogatari:v4" in wave
-                if n == "fair_challenger":
-                    assert all(hypot(x - q.x, -2 - q.z) > q.radius for q in p for x in (-1, 0, 1))
+            assert "tm.v4.target" in read(base + "candidate") and UID in read(base + "candidate")
+            assert "limit=4" in read(base + "idle")
+            for mode, m in slots(n).items():
+                key = base + m.key + "/"
+                if m.id != "CovenStar":
+                    seen.add(m.id)
+                assert key + "begin" in read(base + "choose")
+                begin = read(key + "begin")
+                assert f"v4.mode {mode}" in begin and f"v4.{TIMERS[mode]} {m.cooldown}" in begin
+                assert f"matches {mode} run function trip_monogatari:dp_boss/{key}cast" in read(
+                    base + "active"
+                )
+                hit = read(key + "hit")
+                assert (
+                    hit.index("run return 0") < hit.index("add tm.v4.hit.$(uid)") < hit.index("damage @s")
+                )
+                assert f"damage @s {m.damage} {s.skill_dmg_type} by " in hit
+                for z in aims(m):
+                    variant = key + f"at_{z}"
+                    assert variant in read(key + "cast") and f"v4.aim {z}" in begin
+                    points = tuple(pattern(m, z))
+                    assert points and points not in geometries, m.id
+                    geometries.add(points)
+                    cast = read(variant)
+                    warn = read(variant + "/warn")
+                    assert "arena/rest" in cast
+                    for point in points:
+                        t = m.warning + point.delay
+                        assert (
+                            t % 2 == 0
+                            and f"v4.time matches {t} run function trip_monogatari:dp_boss/{variant}/wave_{t}"
+                            in cast
+                        )
+                        wave = read(variant + "/wave_" + str(t))
+                        pos = f"positioned ^{point.x} ^ ^{point.z} "
+                        assert pos + "run particle" in warn and pos + "as @a" in wave
+                        assert (
+                            "tm.v4.pending" in wave and key + "hit with storage trip_monogatari:v4" in wave
+                        )
+                        assert hypot(point.x, point.z) + point.radius < 24
+                    if n == "fair_challenger":
+                        assert all(hypot(x - q.x, -2 - q.z) > q.radius for q in points for x in (-1, 0, 1))
+        assert seen == {m.id for group in ROSTER.values() for m in group}
         assert not any("/shaders/" in name for name in rp.namelist())
         print(
-            f"OK: 22 rigs, {count} display models, 42 arena patterns, UID filters, links, geometry and hit timing"
+            f"OK: 22 rigs, {count} display models, {len(seen)} skill entries, {len(geometries)} patterns, UID filters, links, geometry and hit timing"
         )
 
 
