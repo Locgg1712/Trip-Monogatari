@@ -41,6 +41,9 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [x] Đợt 5 · Dựng RP hợp nhất với Stellarity và Crop & Kettle, đối chiếu PNG trong ZIP.
 - [ ] Kiểm tra texture boss và bàn tế trên Vanilla Client 26.3.
 - [x] Đợt 5 · Chạy bộ đọc lệnh Vanilla 26.3 trên đủ bốn nhóm hàm của ZIP mới.
+- [x] Đợt 6 · Kiểm tra lối vào, góc tường ngầm và hai nguồn bọt của Hullbreaker trực tiếp trên NBT trong ZIP nội bộ.
+- [ ] Dời hai nguồn bọt Hullbreaker ra khỏi chân trụ, kiểm tra cột nước liên tục và thử đẩy người chơi trong game.
+- [ ] Khép các góc vát của Magnetron, Blazing Devil và Forsaken. Giữ bốn lối vào và thử đặt sân sát mạch nước hoặc dung nham.
 
 ## Cách hoạt động trong bản thử
 
@@ -58,7 +61,7 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 |---|---|---|
 | `witch_sister` | Đầm lầy thường và ngập mặn, ba trụ trăng khuyết | Cây, nước và hai điểm triệu hồi phụ |
 | `warped_mosco` | Rừng Warped, hang ở Y 55 | Cửa hang, dòng dung nham và khoảng bay |
-| `hullbreaker` | Đáy biển sâu, tám cột và hai nguồn bọt | Mực nước tự nhiên, vật phẩm nổi, đường lao |
+| `hullbreaker` | Đáy biển sâu, tám cột, hai khối cát linh hồn đang bị che | Sửa nguồn bọt, thử mực nước tự nhiên, vật phẩm nổi và đường lao |
 | `tremorzilla` | Hai cánh La Mã nối bằng Jigsaw | Mối ghép, tường trục ngắn, vòng nổ và tia chéo |
 | `void_worm` | Đảo nâng trên End Highlands và Midlands | Khoảng cách tới mép vực và thân giun |
 | `luxtructosaurus` | Nether Wastes và Basalt Deltas, Y 55 | Trần vòm, đường thoát và dung nham |
@@ -94,7 +97,21 @@ Năm đền mới dùng mẫu 47×47 với vòng trong bán kính 17 block. Sân
 
 Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh còn phụ thuộc biome, độ cao và pack ngoài. Vì vùng loại trừ có thể giữ chỗ ngay cả khi bàn tế không sinh được, cần đo độ hiếm của ba sân trong game. Quy tắc chỉ ảnh hưởng tới lần sinh mới và không bảo đảm tránh công trình bên thứ ba hoặc hai biome giáp nhau.
 
+## Rà soát địa hình đợt 6
+
+Đọc các khối trong 21 mảnh NBT từ bản dựng `--local` của `df2a143`. Tọa độ dưới đây tính từ tâm sân, với mặt sàn ở Y tương đối bằng 0.
+
+| Khu vực | Kết quả và việc cần làm |
+|---|---|
+| Hullbreaker | Hai khối cát linh hồn tại (−7, −17) và (7, 17) đều có gạch prismarine ngay phía trên, chặn bọt. Còn một viên gạch nữa ở độ cao 8 và 7 tương ứng. Hai vị trí đề xuất (−7, −16) và (7, 16) nằm ngoài bán kính 17 và có đủ 12 khối nước liên tục. |
+| Ba sân ngầm | Đếm cột có không khí tiếp giáp ngang với vùng ngoài mẫu, bỏ qua dải cửa rộng 5 block. Magnetron, Blazing Devil và Forsaken đều hở 5 cột mỗi góc, tổng cộng 20 cột mỗi sân. Đoạn hở từ Y tương đối 3 đến 15 ở cả 20 cột. Chất lỏng chỉ có thể tràn vào nếu môi trường xung quanh cho phép. |
+| Warped Mosco và Luxtructosaurus | Không phát hiện khe bên ngoài cửa theo cùng phép đo. Độ cao đặt cố định, cần kiểm tra đường ra phía ngoài bốn cửa khi sinh trong đá hoặc cạnh dung nham. |
+| Void Worm và Farseer | Nền nâng trên End, đường đi dừng ở mép mẫu. Cần thử khả năng lên sân từ đảo tự nhiên và khoảng lùi trước vực. |
+| Lối vào | 19 mẫu đơn có bốn dải rộng 5 block thông từ tâm đến mép sân, cao ít nhất 2 block, có nền và đúng môi trường nước hoặc không khí. Với Tremorzilla, mô phỏng đi qua các ô kề cạnh tìm được đường tới cả bốn phía khi cho phép lên xuống 1 block và tính mặt trên của phiến đá. Chưa mô phỏng va chạm chi tiết của người chơi. |
+
 ## Nhật ký
+
+- Đợt 6 · Dựng lại gói nội bộ, chạy `check_v4_sanctuaries.py --local` và `check_v4_distribution.py --local` đạt. Mô phỏng 64 seed vẫn cho 152.034 điểm trước khi lọc biome. Kiểm tra bổ sung phát hiện hai nguồn bọt bị chặn và ba sân hở góc. Chưa sửa mẫu, chưa sinh chunk trên Paper.
 
 - Đợt 5 · 20/12/2026 · Đã tải được cả bốn nguồn. Xác minh hai RP bằng SHA-512, Paper 26.3 build 220 bằng SHA-256 và Vanilla Server 26.3 bằng SHA-1. Java 21 mặc định không biên dịch được bộ kiểm tra. Dùng Temurin 25.0.5.1 trong PATH để chạy `python tools/prepare_boss_v4.py`.
 - Đợt 5 · Cả năm bộ kiểm tra trên bản dựng hợp nhất đạt. ZIP RP qua kiểm tra CRC và giải mã được 2.027 PNG bằng Pillow. Đối chiếu từng byte toàn bộ PNG dưới `assets/` với bản gốc đạt 433/433 Stellarity 6.0.1 và 922/922 Crop & Kettle 1.4. Phép so sánh bỏ qua biểu tượng gói và overlay dành cho phiên bản cũ.
