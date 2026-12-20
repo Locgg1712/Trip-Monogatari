@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from build_boss_v4 import DESIGNS, BOSS_SPECS, NODES, UID
 from v4_patterns import aims, pattern
+import v4_cast as fx
 from v4_ai import slots, ROSTER, SUMMON, SHOGUN, TIMERS
 from build_datapack_boss_rigs import ALLOWED_ANGLES
 
@@ -48,6 +49,9 @@ def test_pair():
         assert "tm.v4.anchor" in read("handle_anchor_death")
         assert "tm.v4.lock" in read("sync_anchor")
         assert "tm.v4.arena" in read("core_1s") and "tm.v4.arena" in read("sync_core")
+        assert UID in read("v4/arena/clear_prop")
+        for path in ("rest", "release", "cleanup"):
+            assert "arena/clear_prop" in read("v4/arena/" + path)
         for n, s in BOSS_SPECS.items():
             spawn = read("spawn/" + n)
             parts = re.findall(r'item_model":"trip_monogatari:(boss/[^"]+)', spawn)
@@ -96,6 +100,7 @@ def test_pair():
                     hit.index("run return 0") < hit.index("add tm.v4.hit.$(uid)") < hit.index("damage @s")
                 )
                 assert f"damage @s {m.damage} {s.skill_dmg_type} by " in hit
+                assert hit.index("unless block") < hit.index("add tm.v4.hit.$(uid)")
                 for z in aims(m):
                     variant = key + f"at_{z}"
                     assert variant in read(key + "cast") and f"v4.aim {z}" in begin
@@ -105,6 +110,21 @@ def test_pair():
                     cast = read(variant)
                     warn = read(variant + "/warn")
                     assert "arena/rest" in cast
+                    assert base + "pose/" + m.key in cast
+                    if m.id in fx.FLIGHT:
+                        track = list(fx.trajectory(m, z))
+                        duration = min(p.delay for p in points)
+                        assert track[0] == (0, 0, 0) and track[-1] == (duration, 0, z)
+                        assert (
+                            "unless block" in cast
+                            and "run return run function trip_monogatari:dp_boss/v4/arena/rest" in cast
+                        )
+                        for t, y, dz in track[1:]:
+                            assert f"matches {m.warning+t} run tp @s ^ ^{y} ^{dz}" in cast
+                    if m.id in fx.PROPS:
+                        assert "tm.v4.prop" in read(variant + "/prop")
+                        assert cast.count("summon minecraft:item_display") == 1
+                        assert all(UID in line for line in cast.splitlines() if "tm.v4.prop" in line)
                     for point in points:
                         t = m.warning + point.delay
                         assert (
@@ -113,6 +133,7 @@ def test_pair():
                             in cast
                         )
                         wave = read(variant + "/wave_" + str(t))
+                        assert "facing entity @s feet" in wave
                         pos = f"positioned ^{point.x} ^ ^{point.z} "
                         assert pos + "run particle" in warn and pos + "as @a" in wave
                         assert (

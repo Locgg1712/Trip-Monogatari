@@ -6,6 +6,7 @@ import build_shogun_trial as trial
 from build_datapack_boss_rigs import BOSS_SPECS
 from remaster_v3 import DESIGNS
 from v4_rig import BossRig
+import v4_cast as fx
 from v4_patterns import pattern, aims
 from v4_ai import slots, decisions, TIMERS, SUMMON
 
@@ -31,14 +32,7 @@ RUSH = {
     "ImmortalSoulBite": 2,
     "HullbreakerAbyssalLunge": 10,
 }
-JUMP = {
-    "MimicLeapingChomp",
-    "MegaLeapSlam",
-    "ImmortalBurrowAmbush",
-    "DevilInfernoDive",
-    "ForsakenShadowPounce",
-    "MoscoPounceSlam",
-}
+PROP = f"as @e[type=item_display,tag=tm.v4.prop,distance=..32] {UID}"
 
 
 def fn(key, *lines):
@@ -107,6 +101,7 @@ def common(dp):
         "cleanup",
         f"{trial.CALL}clear with storage trip_monogatari:dp_boss",
         "scoreboard players operation #v4 tm.boss_uid = @s tm.boss_uid",
+        CALL + "clear_prop",
         f"execute as @e[tag=tm.v4.node,distance=..40] {UID} run kill @s",
     )
     fn(
@@ -144,8 +139,10 @@ def common(dp):
         f"{trial.CALL}clear with storage {STORE}",
         "playsound minecraft:block.note_block.bell hostile @a[distance=..36] ~ ~ ~ 1 0.75",
     )
+    fn("clear_prop", f"execute {PROP} run kill @s")
     fn(
         "rest",
+        CALL + "clear_prop",
         "scoreboard players set @s v4.mode 3",
         "scoreboard players set @s v4.time 0",
         "tag @s remove tm.v4.winding",
@@ -156,6 +153,7 @@ def common(dp):
     )
     fn(
         "release",
+        CALL + "clear_prop",
         "data merge entity @s {NoAI:0b}",
         "scoreboard players set @s v4.mode 0",
         "scoreboard players set @s v4.time 0",
@@ -163,6 +161,16 @@ def common(dp):
         *[f"tag @s remove tm.v4.{t}" for t in ("open", "lock", "winding", "interrupt", "stopped")],
     )
 
+    fn(
+        "repel",
+        *[
+            f"execute unless block ^{x} ^{y} ^{z} {OPEN} run return 0"
+            for x in (-0.31, 0.31)
+            for y in (0.1, 1, 1.8)
+            for z in (-0.5, -1)
+        ],
+        "execute unless block ^ ^-0.2 ^-1 minecraft:air run tp @s ^ ^ ^-1",
+    )
     fn("reset_position", "tp @s ~ ~ ~ ~ 0")
     fn(
         "guard_step",
@@ -281,21 +289,26 @@ def spawn(rig):
 
 def motion(rig):
     n = rig.name
-    for state, clip, length, step in [
-        ("idle", "idle", 48, 6),
-        ("walk", "walk", 24, 4),
-        ("normal", "v4_signature", 16, 2),
-        ("ultimate", "v4_signature", 28, 2),
-        ("rest", "hurt", 16, 4),
-    ]:
+    tracks = [("idle", "idle", 48, 6, None), ("walk", "walk", 24, 4, None), ("rest", "hurt", 16, 4, None)]
+    for move in slots(n).values():
+        length = move.warning + max(p.delay for p in pattern(move, aims(move)[0]))
+        tracks.append((move.key, "v4_signature", length, 2, move))
+    for state, clip, length, step, move in tracks:
         frames = []
         last = {}
         for t in range(0, length + 1, step):
             fraction = t / length
-            if clip == "v4_signature":
-                fraction = min(1, (t + step) / length) * 0.5
+            posture = (0, 0, 0, 0)
+            if move:
+                # Interpolate into contact at the actual impact, then follow through.
+                tick = min(length, t + step)
+                contact = move.warning + (fx.FLIGHT[move.id][0] if move.id in fx.FLIGHT else 0)
+                fraction = min(
+                    0.96, 0.5 * tick / contact if tick <= contact else 0.5 + (tick - contact) / 36
+                )
+                posture = fx.posture(move, tick)
             lines = []
-            for part, matrix in rig.pose(clip, fraction):
+            for part, matrix in rig.pose(clip, fraction, posture):
                 if matrix == last.get(part):
                     continue
                 last[part] = matrix
@@ -317,7 +330,7 @@ def sight(x, z):
 
 def attack(name, move, aim):
     reach = move.reach
-    state = "ultimate" if move.ultimate else "normal"
+    state = move.key
     key = f"{name}/{move.key}/at_{aim}"
     start = move.warning
     points = pattern(move, aim)
@@ -379,7 +392,7 @@ def attack(name, move, aim):
         fn(
             key + f"/wave_{delay}",
             *commands,
-            f"execute as @a[tag=tm.v4.pending,gamemode=survival,distance=..24] at @s run {CALL}{name}/{move.key}/hit with storage {STORE}",
+            f"execute as @a[tag=tm.v4.pending,gamemode=survival,distance=..24] facing entity @s feet rotated ~ 0 run {CALL}{name}/{move.key}/hit with storage {STORE}",
             *(
                 [
                     "execute as @a[tag=tm.v4.exposed,distance=..24] at @s run function trip_monogatari:boss_system/plague/apply_stack",
@@ -391,12 +404,14 @@ def attack(name, move, aim):
             "tag @a[tag=tm.v4.pending,distance=..24] remove tm.v4.pending",
         )
     extra = []
-    steps = aim if move.id in JUMP else RUSH.get(move.id, 0)
-    if steps:
+    steps = aim if move.id == "ImmortalBurrowAmbush" else RUSH.get(move.id, 0)
+    if move.id in fx.FLIGHT:
+        extra.extend(fx.leap_commands(move, aim, at, CALL, OPEN))
+    elif steps:
         offset = 6 if move.id == "GrimgarWarlordRampage" else 0
         duration = (
             min(p.delay for p in points)
-            if move.id in JUMP
+            if move.id == "ImmortalBurrowAmbush"
             else (steps if move.id != "GuardPhalanxWall" else 8)
         )
         for i in range(steps):
@@ -406,6 +421,26 @@ def attack(name, move, aim):
         extra.append("execute if entity @s[tag=tm.v4.stopped] run return run " + CALL + "rest")
     else:
         extra.append(CALL + "reset_position")
+    if move.id in fx.PROPS:
+        for tick, position, scale in fx.prop_path(move, aim):
+            if tick == 0:
+                fn(
+                    key + "/prop",
+                    "scoreboard players operation @s tm.boss_uid = #v4 tm.boss_uid",
+                    "tag @s add tm.dp_part",
+                    "tag @s add tm.v4.prop",
+                    fx.prop_init(move, scale),
+                )
+                extra.append(at(start, f"execute summon minecraft:item_display run {CALL}{key}/prop"))
+            elif move.id == "MimicTongueLash":
+                extra.append(
+                    at(
+                        start + tick,
+                        f"execute {PROP} run data modify entity @s transformation.scale[2] set value {scale[2]:.3f}f",
+                    )
+                )
+            extra.append(at(start + tick, f"execute {PROP} run tp @s {position}"))
+        extra.append(at(start + fx.PROPS[move.id][1] + 2, CALL + "clear_prop"))
     if move.id == "MegaLeapSlam":
         extra.append(
             at(
@@ -477,16 +512,13 @@ def attack(name, move, aim):
         *extra,
         *[at(t, CALL + key + "/warn") for t in range(0, start, 6)],
         at(start, "tag @s remove tm.v4.winding"),
-        at(
-            start, "playsound minecraft:entity.player.attack.sweep hostile @a[distance=..36] ~ ~ ~ 1.2 0.65"
-        ),
+        *fx.accents(move, aim, points, at),
         *[at(delay, CALL + key + f"/wave_{delay}") for delay in sorted(waves)],
         at(end, CALL + "rest"),
     )
 
 
 def brain(n):
-    spec = BOSS_SPECS[n]
     base = CALL + n + "/"
     menu = slots(n)
     target_range = max(m.reach for m in menu.values())
@@ -595,14 +627,27 @@ def action(n, mode, move, stagger):
     fn(
         key + "/hit",
         "$execute if entity @s[tag=tm.v4.hit.$(uid)] run return 0",
+        # A disk can overlap cover even if its centre is visible. Ray-test
+        # the actual victim from the locked origin before consuming their hit.
+        *[
+            f"execute unless entity @s[distance=..{i/2}] unless block ^ ^1 ^{i/2} {OPEN} run return 0"
+            for i in range(1, 2 * (move.reach + 5))
+        ],
         "$tag @s add tm.v4.hit.$(uid)",
         f"scoreboard players add {caster} v4.hits 1",
         f"damage @s {move.damage} {spec.skill_dmg_type} by {caster}",
         *([f"effect give @s {debuff}"] if debuff else []),
         *(
             [
-                "function trip_monogatari:boss_system/plague/apply_stack",
-                "execute as @a[gamemode=survival,distance=0.01..3,tag=!tm.v4.pending,tag=!tm.v4.exposed] run tag @s add tm.v4.exposed",
+                f"execute at @s facing entity @n[type=marker,tag=tm.v4.focus,distance=..24] feet rotated ~ 0 run {CALL}repel"
+            ]
+            if move.id in ("GuardPhalanxWall", "RedstoneOverload", "ImmortalUndyingSurge", "MegaIronCharge")
+            else []
+        ),
+        *(
+            [
+                "execute at @s run function trip_monogatari:boss_system/plague/apply_stack",
+                "execute at @s as @a[gamemode=survival,distance=0.01..3,tag=!tm.v4.pending,tag=!tm.v4.exposed] run tag @s add tm.v4.exposed",
             ]
             if n == "blighted_marrow"
             else []

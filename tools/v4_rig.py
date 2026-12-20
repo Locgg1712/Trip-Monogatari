@@ -78,10 +78,10 @@ class BossRig:
             for directory, data in [("items", item), ("models", model)]:
                 (assets / directory / (path + ".json")).write_text(json.dumps(data, separators=(",", ":")))
 
-    def pose(self, clip, fraction):
+    def pose(self, clip, fraction, posture=(0, 0, 0, 0)):
         length, anim = self.clips[clip]
         t = length * fraction
-        transforms = {None: (np.eye(3), np.zeros(3))}
+        transforms = {None: (rotation(posture[:3]), np.array([0.0, 16 * posture[3], 0.0]))}
         flip = np.diag([-1.0, 1.0, -1.0])
         for uid, (parent, origin) in self.nodes.items():
             basis, shift = transforms[parent]
