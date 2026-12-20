@@ -195,6 +195,10 @@ public final class BossMechanicsListener implements Listener {
 
         // Apply active Recovery / Stagger Window multiplier first
         double recMult = engine.getRecoveryMultiplier(boss.getUniqueId(), now);
+        // The V4 clock runs in server ticks. Never stack recovery multipliers.
+        if (boss.getScoreboardTags().contains("tm.v4.recovery")) {
+            recMult = Math.max(recMult, 1.25);
+        }
         if (recMult > 1.001) {
             incoming *= recMult;
             event.setDamage(incoming);
@@ -585,7 +589,8 @@ public final class BossMechanicsListener implements Listener {
 
         // 5. Shogun: Parry counter (front reflect 6 DMG, backstab breaks -> 2.0s x1.40 stagger)
         if (key.contains("shogun") || key.contains("tuong quan") || key.contains("kiem than") || key.contains("master samurai")) {
-            if (engine.isParryActive(bossUuid, nowMs)) {
+            boolean guarding = boss.getScoreboardTags().contains("tm.v4.guard");
+            if (guarding || engine.isParryActive(bossUuid, nowMs)) {
                 boolean frontal = BossMechanicsEngine.isFrontalAttack(look.getX(), look.getZ(), toAttackerX, toAttackerZ, 75.0);
                 if (frontal) {
                     event.setDamage(event.getDamage() * 0.15);
@@ -594,6 +599,10 @@ public final class BossMechanicsListener implements Listener {
                     attacker.damage(6.0, boss);
                     attacker.sendActionBar(Component.text("⚔ Shogun phản đòn chính diện! Hãy đánh sau lưng để phá thế!", NamedTextColor.RED));
                 } else {
+                    if (guarding) {
+                        boss.removeScoreboardTag("tm.v4.guard");
+                        boss.addScoreboardTag("tm.v4.broken");
+                    }
                     engine.clearParryWindow(bossUuid);
                     engine.openRecoveryWindow(bossUuid, 2000L, 1.40, nowMs);
                     boss.getWorld().playSound(bossLoc, Sound.BLOCK_ANVIL_BREAK, 1.1f, 0.9f);
