@@ -27,6 +27,40 @@ def load(name):
     return models, matrices
 
 
+def details(folder):
+    """Inspect the actual lateral surfaces in isolation at 0, 50 and 90 degrees."""
+    size = 200
+    canvas = Image.new("RGB", (6 * size, 6 * (size + 28)), "#151a27")
+    draw = ImageDraw.Draw(canvas)
+
+    def detail(meta, role, origin):
+        models, matrices = load(meta.entity_id)
+        texture = Image.open(TEX_OUT / f"{meta.entity_id}.png").convert("RGBA")
+        poses = [(a, *project(models, {role: matrices[role]}, a)) for a in [0, -50, -90]]
+        scale = max(np.ptp(v, axis=0)[:2].max() for _, _, v in poses)
+        for j, (a, model, coords) in enumerate(poses):
+            center = (coords.max(0) + coords.min(0)) / 2
+            box = np.array([center - scale / 2, center + scale / 2])
+            canvas.paste(render(model, texture, size, a, box), (origin[0] + j * size, origin[1]))
+        name = (
+            meta.entity_id.replace("_", " ").title() + "   /   " + ("Halo" if role == "lit_halo" else "Wing")
+        )
+        draw.text(
+            (origin[0] + 1.5 * size, origin[1] + size + 5),
+            name,
+            font=ImageFont.load_default(size=16),
+            anchor="mm",
+            fill=meta.title_color,
+        )
+
+    wings = [m for m in ENTITIES if (MODEL_OUT / m.entity_id / "wing_r.json").is_file()]
+    for i, m in enumerate(wings):
+        detail(m, "wing_r", (i % 2 * size * 3, i // 2 * (size + 28)))
+    for i, m in enumerate(ENTITIES):
+        detail(m, "lit_halo", (i % 2 * size * 3, (2 + i // 2) * (size + 28)))
+    canvas.save(folder / "details.png")
+
+
 def build():
     title = ImageFont.load_default(size=17)
     frames = [Image.new("RGB", (4 * SIZE, 2 * (SIZE + 32)), "#151a27") for _ in ANGLES]
@@ -61,6 +95,7 @@ def build():
     for i, angle in enumerate((0, 50, 90, 180)):
         sheet.paste(frames[ANGLES.index(angle)], (0, i * 2 * (SIZE + 32)))
     sheet.save(folder / "spirits-views.png")
+    details(folder)
 
 
 if __name__ == "__main__":

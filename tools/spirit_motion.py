@@ -103,7 +103,7 @@ def write_motion(dp, root, entities, write):
             "tag @e[tag=tm.se_new,distance=..8] remove tm.se_new",
             "scoreboard players add @s tm.se_pose 0",
             *[f"scoreboard players set @s tm.se_{k} 0" for k in ("anim", "yaw", "head")],
-            "tag @s add tm.se_3d",
+            "tag @s add tm.se_solid_v2",
         ],
     )
     emit("anim_pose", pose_lines())
@@ -119,7 +119,7 @@ def write_motion(dp, root, entities, write):
         "tick_one",
         [
             *[
-                f"execute unless entity @s[tag=tm.se_3d] if entity @s[tag=tm.se_id.{m.entity_id}] run function {BASE}/{m.entity_id}/upgrade"
+                f"execute unless entity @s[tag=tm.se_solid_v2] if entity @s[tag=tm.se_id.{m.entity_id}] run function {BASE}/{m.entity_id}/upgrade"
                 for m in entities
             ],
             "scoreboard players operation #se_uid tm.se_uid = @s tm.se_uid",
@@ -147,6 +147,6 @@ def write_motion(dp, root, entities, write):
         dispatch,
         lines
         + [
-            f"execute if score #tick_4t tm.clock matches 0 if entity @s[tag=tm.se_root,tag=tm.se_3d] run function {BASE}/track"
+            f"execute if score #tick_4t tm.clock matches 0 if entity @s[tag=tm.se_root,tag=tm.se_solid_v2] run function {BASE}/track"
         ],
     )

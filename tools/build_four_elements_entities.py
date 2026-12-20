@@ -443,7 +443,7 @@ def compile_all() -> None:
             bright = ",brightness:{sky:15,block:15}" if p.is_glow else ""
             item_model = f"trip_monogatari:entity/spirits/{meta.entity_id}/{p.part_name}"
             part_lines.append(
-                f'summon minecraft:item_display ~ ~ ~ {{Tags:["tm.spirit_vis","tm.se_part","tm.se_new","tm.se_3d","tm.se_id.{meta.entity_id}","tm.se_role.{p.role}","smithed.entity"],'
+                f'summon minecraft:item_display ~ ~ ~ {{Tags:["tm.spirit_vis","tm.se_part","tm.se_new","tm.se_solid_v2","tm.se_id.{meta.entity_id}","tm.se_role.{p.role}","smithed.entity"],'
                 f'item:{{id:"minecraft:flint",count:1,components:{{"minecraft:item_model":"{item_model}"}}}},'
                 f'item_display:"fixed",billboard:"fixed",interpolation_duration:16,teleport_duration:4,view_range:1.4f{bright},'
                 f'transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[{tx}f,{ty}f,{tz}f],scale:[{sc}f,{sc}f,{sc}f]}}}}'
@@ -452,7 +452,7 @@ def compile_all() -> None:
         base = "trip_monogatari:spirit_realm/entities"
         write_fn(edir / "upgrade.mcfunction", [
             "# Replace only pre-upgrade models at this anchor. Keep the NPC, name and trial state.",
-            f"kill @e[type=minecraft:item_display,tag=tm.se_part,tag=tm.se_id.{meta.entity_id},tag=!tm.se_3d,distance=..0.1]",
+            f"kill @e[type=minecraft:item_display,tag=tm.se_part,tag=tm.se_id.{meta.entity_id},tag=!tm.se_solid_v2,distance=..0.1]",
             f"function {base}/{meta.entity_id}/parts",
             f"function {base}/bind",
         ])

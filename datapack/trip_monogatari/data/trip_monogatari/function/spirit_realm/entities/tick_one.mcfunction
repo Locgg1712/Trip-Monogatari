@@ -1,11 +1,11 @@
-execute unless entity @s[tag=tm.se_3d] if entity @s[tag=tm.se_id.eternal_flame] run function trip_monogatari:spirit_realm/entities/eternal_flame/upgrade
-execute unless entity @s[tag=tm.se_3d] if entity @s[tag=tm.se_id.ignis_warden] run function trip_monogatari:spirit_realm/entities/ignis_warden/upgrade
-execute unless entity @s[tag=tm.se_3d] if entity @s[tag=tm.se_id.nymara] run function trip_monogatari:spirit_realm/entities/nymara/upgrade
-execute unless entity @s[tag=tm.se_3d] if entity @s[tag=tm.se_id.tideborn_warden] run function trip_monogatari:spirit_realm/entities/tideborn_warden/upgrade
-execute unless entity @s[tag=tm.se_3d] if entity @s[tag=tm.se_id.zephyra] run function trip_monogatari:spirit_realm/entities/zephyra/upgrade
-execute unless entity @s[tag=tm.se_3d] if entity @s[tag=tm.se_id.gale_sentinel] run function trip_monogatari:spirit_realm/entities/gale_sentinel/upgrade
-execute unless entity @s[tag=tm.se_3d] if entity @s[tag=tm.se_id.terrava] run function trip_monogatari:spirit_realm/entities/terrava/upgrade
-execute unless entity @s[tag=tm.se_3d] if entity @s[tag=tm.se_id.rootwarden] run function trip_monogatari:spirit_realm/entities/rootwarden/upgrade
+execute unless entity @s[tag=tm.se_solid_v2] if entity @s[tag=tm.se_id.eternal_flame] run function trip_monogatari:spirit_realm/entities/eternal_flame/upgrade
+execute unless entity @s[tag=tm.se_solid_v2] if entity @s[tag=tm.se_id.ignis_warden] run function trip_monogatari:spirit_realm/entities/ignis_warden/upgrade
+execute unless entity @s[tag=tm.se_solid_v2] if entity @s[tag=tm.se_id.nymara] run function trip_monogatari:spirit_realm/entities/nymara/upgrade
+execute unless entity @s[tag=tm.se_solid_v2] if entity @s[tag=tm.se_id.tideborn_warden] run function trip_monogatari:spirit_realm/entities/tideborn_warden/upgrade
+execute unless entity @s[tag=tm.se_solid_v2] if entity @s[tag=tm.se_id.zephyra] run function trip_monogatari:spirit_realm/entities/zephyra/upgrade
+execute unless entity @s[tag=tm.se_solid_v2] if entity @s[tag=tm.se_id.gale_sentinel] run function trip_monogatari:spirit_realm/entities/gale_sentinel/upgrade
+execute unless entity @s[tag=tm.se_solid_v2] if entity @s[tag=tm.se_id.terrava] run function trip_monogatari:spirit_realm/entities/terrava/upgrade
+execute unless entity @s[tag=tm.se_solid_v2] if entity @s[tag=tm.se_id.rootwarden] run function trip_monogatari:spirit_realm/entities/rootwarden/upgrade
 scoreboard players operation #se_uid tm.se_uid = @s tm.se_uid
 scoreboard players add @s tm.se_anim 1
 execute if score @s tm.se_anim matches 2.. run scoreboard players set @s tm.se_anim 0

@@ -7,6 +7,11 @@ import uuid
 
 from PIL import Image, ImageDraw
 
+if __package__:
+    from . import spirit_wings
+else:
+    import spirit_wings
+
 # Torso thickness, horizontal offset of the halo from the spine, and forward reach.
 PROFILES = {
     "eternal_flame": (1.45, 11, 0),
@@ -33,7 +38,7 @@ RUNES = {
 }
 
 
-def tiles(bb, element):
+def reserve(bb):
     """Reserve an unreferenced 32px square for stone, trim, light and a back crest."""
     texture = bb["textures"][0]
     im = Image.open(io.BytesIO(base64.b64decode(texture["source"].split(",")[1]))).convert("RGBA")
@@ -53,6 +58,17 @@ def tiles(bb, element):
         for x in range(224, -1, -4)
         if not used.crop((x, y, x + 32, y + 32)).getbbox()
     )
+    return im, x, y
+
+
+def save_tiles(bb, im):
+    buf = io.BytesIO()
+    im.save(buf, format="PNG")
+    bb["textures"][0]["source"] = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def tiles(bb, element):
+    im, x, y = reserve(bb)
     pen = ImageDraw.Draw(im)
     colors = ["#" + c for c in PALETTES[element]]
     uv = {}
@@ -74,18 +90,15 @@ def tiles(bb, element):
                     if 4 <= j < 12 and 4 <= k < 12 and RUNES[element][j - 4] & (1 << (11 - k)):
                         tone = 5 if j < 8 else 4
                 pen.point((u + k, v + j), fill=colors[tone + start])
-    buf = io.BytesIO()
-    im.save(buf, format="PNG")
-    texture["source"] = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    save_tiles(bb, im)
     return uv
 
 
 def shape(bb, meta):
-    if any(e["name"] == "relief_mantle" for e in bb["elements"]):
+    if any(e["name"].startswith("relief_ring_") for e in bb["elements"]):
         return False
     n = meta.entity_id
-    depth, halo, reach = PROFILES[n]
-    uv = tiles(bb, meta.element)
+    uv = {}
     bones = {g["uuid"]: g for g in bb["groups"]}
     nodes = {}
     owner = {}
@@ -127,6 +140,20 @@ def shape(bb, meta):
         bb["elements"].append(e)
         nodes[joint]["children"].append(key)
 
+    if not any(e["name"] == "relief_mantle" for e in bb["elements"]):
+        uv.update(tiles(bb, meta.element))
+        body_relief(bb, meta, bones, owner, add)
+    spirit_wings.prepare(bb, owner, nodes)
+    atlas, x, y = reserve(bb)
+    uv.update(spirit_wings.strips(atlas, x, y, meta.element))
+    save_tiles(bb, atlas)
+    spirit_wings.sculpt(bb, meta, add)
+    return True
+
+
+def body_relief(bb, meta, bones, owner, add):
+    n = meta.entity_id
+    depth, halo, reach = PROFILES[n]
     old_halo = next(g["origin"] for g in bones.values() if g["name"] == "glow_halo")
 
     # Deform connected pieces together. Angled planes are pivoted at the wing root,
@@ -277,4 +304,3 @@ def shape(bb, meta):
             pair("sprig", width / 2 + 1, 46, back + 6, 3, 8, 4, "trim", 45)
             pair("bud", width / 2 + 1, 49, back + 9, 2, 5, 2, "gem", 45)
             pair("buttress", 3, 29, back + 2, 4, 12, 4, "bark", -22.5)
-    return True

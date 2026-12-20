@@ -10,6 +10,30 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import build_four_elements_entities as compiler
 
 
+def check_solid(part, elements):
+    """Reject painted two-sided wings and halos even when the torso has depth."""
+    if part.role == "halo":
+        assert sum(c["name"].startswith("relief_ring_") for c in part.cubes) >= 11
+    assert len(elements) <= 100
+    for source, cube in zip(part.cubes, elements):
+        assert all(-16 <= v <= 32 for v in cube["from"] + cube["to"])
+        assert cube.get("rotation", {}).get("angle", 0) in compiler.ALLOWED_ANGLES
+        if part.role in ("wing_l", "wing_r", "halo") or source["name"].startswith(
+            (
+                "relief_epaulet",
+                "relief_swell",
+                "relief_breaker",
+                "relief_curl",
+                "relief_bracer",
+                "relief_fluke",
+                "relief_frond",
+                "relief_bough",
+            )
+        ):
+            assert all(a < b for a, b in zip(cube["from"], cube["to"])), source["name"]
+            assert set(cube["faces"]) == {"up", "down", "east", "west", "north", "south"}, source["name"]
+
+
 def check():
     folder = compiler.OUT_DIR / "boss_v4"
     with ZipFile(folder / "zzzz_trip_monogatari_26_3.zip") as dp, ZipFile(
@@ -36,6 +60,9 @@ def check():
             depth = max(c["to"][2] for c in bb["elements"]) - min(c["from"][2] for c in bb["elements"])
             assert depth > 25, name
             joints = {p.part_name: p.pivot for p in parts}
+            assert "lit_halo" in joints
+            if name in ("gale_sentinel", "zephyra", "eternal_flame", "nymara"):
+                assert "wing_l" in joints and "wing_r" in joints
             assert joints["head"] == joints["lit_head"]
             assert joints["head"][0] == joints["head"][2] == 0
             for p in parts:
@@ -44,7 +71,7 @@ def check():
             commands = fn(name + "/parts").splitlines()
             assert len(commands) == len(parts) <= compiler.MAX_PARTS
             assert f"/{name}/parts" in fn(name + "/spawn")
-            assert "tag=!tm.se_3d,distance=..0.1" in fn(name + "/upgrade")
+            assert "tag=!tm.se_solid_v2,distance=..0.1" in fn(name + "/upgrade")
             assert f"/{name}/upgrade" in fn("tick_one")
             for command, p in zip(commands, parts):
                 path = f"entity/spirits/{name}/{p.part_name}"
@@ -56,6 +83,9 @@ def check():
                 model = json.loads(rp.read(assets + f"models/{path}.json"))
                 assert model == compiler.build_part_model_json(p, name, 256, 256)
                 assert len(model["elements"]) == len(p.cubes)
+                check_solid(p, model["elements"])
+                assert '"tm.se_solid_v2"' in command
+                assert f"scale:[{round(p.part_scale,4)}f," in command
                 assert (
                     rp.read(assets + f"textures/entity/spirits/{name}.png")
                     == (compiler.TEX_OUT / f"{name}.png").read_bytes()
