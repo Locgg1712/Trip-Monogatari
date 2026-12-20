@@ -543,7 +543,9 @@ def _norm_deg(a: float) -> float:
     return a
 
 
-def build_part_model_json(part: ConsolidatedPart, boss_id: str, tex_w: int, tex_h: int) -> dict[str, Any]:
+def build_part_model_json(
+    part: ConsolidatedPart, boss_id: str, tex_w: int, tex_h: int, *, texture_dir: str = "entity/boss_dp"
+) -> dict[str, Any]:
     """
     Convert all cubes in `part` into a valid Minecraft 26.3 JSON model centered at [8, 8, 8],
     uniformly scaled by `part.part_scale` so every coordinate strictly fits inside [-15.5, 31.5].
@@ -668,7 +670,7 @@ def build_part_model_json(part: ConsolidatedPart, boss_id: str, tex_w: int, tex_
             }
         elements.append(elem)
 
-    tex_ref = f"trip_monogatari:entity/boss_dp/{boss_id}"
+    tex_ref = f"trip_monogatari:{texture_dir}/{boss_id}"
     return {
         "textures": {"0": tex_ref, "particle": tex_ref},
         "elements": elements,

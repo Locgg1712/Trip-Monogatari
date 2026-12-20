@@ -35,7 +35,10 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [x] Đợt 2 · Đối chiếu lệnh kiểm tra nền với 20 mẫu ở bốn góc xoay, thử nền thủng, dung nham, vật cản và cột nước thiếu chiều sâu.
 - [ ] Sinh chunk thật trên nhiều seed với Paper 26.3, đối chiếu chunk cũ/mới, gói địa hình ngoài và tải lại thế giới.
 - [ ] Chơi thử đủ 20 trận, đối chiếu 55 chiêu, đo TPS khi solo và tổ đội.
-- [ ] Dựng RP hợp nhất với hai pack ngoài, kiểm tra texture và soát lệnh với bộ đọc Vanilla 26.3.
+- [x] Đợt 3 · Kiểm tra 375 phần mô hình V4 trỏ đến 22 PNG trong thư mục texture vật phẩm của gói nội bộ.
+- [x] Đợt 3 · Kiểm kê đầu vào cho bộ đọc lệnh, gồm cả bàn tế, thủ hộ và vòng lặp marker.
+- [ ] Dựng RP hợp nhất với Stellarity và Crop & Kettle, kiểm tra texture boss và bàn tế trên Vanilla Client.
+- [ ] Chạy bộ đọc lệnh Vanilla 26.3 trên đủ bốn nhóm hàm của ZIP mới.
 
 ## Cách hoạt động trong bản thử
 
@@ -90,6 +93,9 @@ Năm đền mới dùng mẫu 47×47 với vòng trong bán kính 17 block. Sân
 Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh còn phụ thuộc biome, độ cao và pack ngoài. Vì vùng loại trừ có thể giữ chỗ ngay cả khi bàn tế không sinh được, cần đo độ hiếm của ba sân trong game. Quy tắc chỉ ảnh hưởng tới lần sinh mới và không bảo đảm tránh công trình bên thứ ba hoặc hai biome giáp nhau.
 
 ## Nhật ký
+
+- Đợt 3 · Gói thử cũ dùng ảnh trong `textures/entity/boss_dp` mà không khai báo atlas riêng. Chuyển bộ xuất V4 và Shogun sang `textures/item/boss_dp`. So sánh 22 PNG trước và sau cho kết quả giống hệt từng byte. Đọc được đủ 22 ảnh RGBA 256×256. Kiểm tra liên kết 375 phần mô hình, 6 bàn tế, 20 khu vực, 55 chiêu, 84 mẫu vùng đánh, 55 clip và mô phỏng 64 seed đều đạt. Validator nguồn đạt, lint ZIP nội bộ còn 13 cảnh báo cũ và 0 lỗi.
+- Đợt 3 · Dùng Java 25 chạy riêng phần chọn tệp trong ZIP nội bộ. Có 3.062 tệp khác nhau gồm 2.915 hàm boss, 61 hàm bàn tế, 85 hàm thủ hộ và 1 hàm điều phối marker. Chưa biên dịch lệnh bằng Vanilla hoặc thử hiển thị trên client. Khi kiểm tra lại, bốn nguồn tải Paper, Mojang và Modrinth vẫn trả HTTP 403 trên máy đang chạy.
 
 - Đợt 2 · Kiểm tra 20 mẫu × 4 hướng xoay đạt sau khi sửa điều kiện nền. Nền đá dưới dung nham từng làm phép kiểm tra chấp nhận vị trí nguy hiểm. Bây giờ khoảng hạ một block phải an toàn và có nền đỡ. Giữ bậc sa thạch tại Tremorzilla và bổ sung khối thạch anh tím cho hai vị trí phụ của Tam Tỷ.
 - Đợt 2 · Đối chiếu bộ sinh số của phép mô phỏng với 1.000 cặp kết quả từ Java 25. Mô phỏng 64 seed đạt cho ba cặp có vùng loại trừ. Validator đạt, lint gói V4 có 0 lỗi và 13 cảnh báo cũ. Kiểm tra 55 chiêu, 84 mẫu và 55 clip đạt. Chưa chạy Paper, chưa xác minh TPS hay pack hợp nhất. Đã đề xuất thêm miền tải Paper, Mojang và Modrinth trong cấu hình cloud sau lỗi HTTP 403.

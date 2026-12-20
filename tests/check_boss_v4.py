@@ -3,9 +3,12 @@
 import json
 import re
 import sys
+from io import BytesIO
 from math import hypot
 from pathlib import Path
 from zipfile import ZipFile
+
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -59,10 +62,22 @@ def test_pair(local=False):
             assert len(parts) == len(set(parts))
             assert spawn.count("summon minecraft:interaction") == len(s.hitboxes)
             assert "damage " not in read("skill/" + n + "_exec")
+            # item_display resolves the model through the item atlas. A valid
+            # PNG under textures/entity alone does not register an item sprite.
+            sprite = f"trip_monogatari:item/boss_dp/{n}"
+            png = rp.read(f"assets/trip_monogatari/textures/item/boss_dp/{n}.png")
+            with Image.open(BytesIO(png)) as texture:
+                texture.load()
+                assert texture.format == "PNG" and texture.mode == "RGBA", n
+                assert texture.size == (256, 256) and texture.getchannel("A").getbbox(), n
             for key in parts:
                 assert asset("items/" + key)["model"]["model"] == "trip_monogatari:" + key
                 model = asset("models/" + key)
                 assert model["elements"]
+                assert model["textures"] == {"0": sprite, "particle": sprite}, key
+                assert all(
+                    face["texture"] == "#0" for el in model["elements"] for face in el["faces"].values()
+                ), key
                 for el in model["elements"]:
                     for side in ("from", "to"):
                         assert all(-16 <= v <= 32 for v in el[side]), (n, key, el)
@@ -145,7 +160,7 @@ def test_pair(local=False):
         assert seen == {m.id for group in ROSTER.values() for m in group}
         assert not any("/shaders/" in name for name in rp.namelist())
         print(
-            f"OK: 22 rigs, {count} display models, {len(seen)} skill entries, {len(geometries)} patterns, UID filters, links, geometry and hit timing"
+            f"OK: 22 rigs, {len(BOSS_SPECS)} item sprites, {count} display models, {len(seen)} skill entries, {len(geometries)} patterns, UID filters, links, geometry and hit timing"
         )
 
 

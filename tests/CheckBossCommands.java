@@ -1,6 +1,9 @@
+import java.nio.file.FileSystem;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.SharedConstants;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.functions.CommandFunction;
@@ -11,6 +14,21 @@ import net.minecraft.server.permissions.PermissionSet;
 
 /** Run with the unbundled Vanilla 26.3 server and libraries on the Java 25 classpath. */
 class CheckBossCommands {
+    static List<Path> inputs(FileSystem pack) throws Exception {
+        var base = pack.getPath("/data/trip_monogatari/function");
+        var inputs = new ArrayList<Path>();
+        for (var section : List.of("dp_boss", "summon_altar", "structure_boss", "loop/marker")) {
+            try (var files = Files.walk(base.resolve(section))) {
+                var group = files.filter(Files::isRegularFile)
+                    .filter(p -> p.toString().endsWith(".mcfunction")).sorted().toList();
+                if (group.isEmpty()) throw new IllegalStateException("Missing functions in " + section);
+                inputs.addAll(group);
+                System.out.println(section + " inputs: " + group.size());
+            }
+        }
+        return inputs;
+    }
+
     public static void main(String[] args) throws Exception {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
@@ -18,9 +36,8 @@ class CheckBossCommands {
         var dispatcher = new Commands(Commands.CommandSelection.ALL, context).getDispatcher();
         var source = Commands.createCompilationContext(PermissionSet.ALL_PERMISSIONS);
         int failed = 0, total = 0;
-        try (var pack = FileSystems.newFileSystem(Path.of(args[0]));
-             var paths = Files.walk(pack.getPath("/data/trip_monogatari/function/dp_boss"))) {
-            for (Path path : paths.filter(p -> p.toString().endsWith(".mcfunction")).toList()) {
+        try (var pack = FileSystems.newFileSystem(Path.of(args[0]))) {
+            for (Path path : inputs(pack)) {
                 total++;
                 try {
                     var lines = Files.readAllLines(path);

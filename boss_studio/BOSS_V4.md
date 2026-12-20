@@ -91,6 +91,8 @@ python tests/validate.py
 (cd plugin-source/TripMonogatariCore && gradle test build --no-daemon)
 ```
 
+Bộ kiểm tra ZIP xác nhận liên kết ảnh trong `textures/item/boss_dp` của từng phần mô hình V4. Bộ đọc lệnh Java kiểm tra bốn nhóm `dp_boss`, `summon_altar`, `structure_boss` và `loop/marker`. Số tệp đầu vào chưa xác nhận cú pháp cho đến khi bộ đọc báo 0 lỗi.
+
 Hai ZIP và GIF nằm trong out/boss_v4. Quy trình phát hành cũ không tự chạy builder thử. Dùng dp_lint.py với hai ZIP đã giải nén. Chạy `java tests/CheckBossCommands.java out/boss_v4/zzzz_trip_monogatari_26_3.zip` với server Vanilla 26.3 đã giải nén và các thư viện trên CLASSPATH để kiểm tra cú pháp, có thay thử UID 101 trong macro V4.
 
 ## Giới hạn và việc còn lại

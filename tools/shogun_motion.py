@@ -9,6 +9,7 @@ from v4_raid_clips import shogun
 from build_datapack_boss_rigs import ConsolidatedPart, build_part_model_json
 
 SOURCE = Path(__file__).resolve().parents[1] / "boss_studio/shogun_v3"
+ITEM_SPRITES = "item/boss_dp"
 LANES = (0.75, 5.25, 6.75, -0.75, -5.25, -6.75)
 FIRES = (28, 31, 33) * 2
 STEPS = 7
@@ -89,11 +90,11 @@ class Rig:
         assert sum(len(p.cubes) for p in self.parts.values()) == len(cubes)
 
     def export(self, assets):
-        (assets / "textures/entity/boss_dp/master_samurai.png").write_bytes(
-            (SOURCE / "muramasa.png").read_bytes()
-        )
+        folder = assets / "textures" / ITEM_SPRITES
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "master_samurai.png").write_bytes((SOURCE / "muramasa.png").read_bytes())
         for name, part in self.parts.items():
-            model = build_part_model_json(part, "master_samurai", 256, 256)
+            model = build_part_model_json(part, "master_samurai", 256, 256, texture_dir=ITEM_SPRITES)
             assert model["elements"], name
             key = f"boss/master_samurai/v4_{name}"
             item = {"model": {"type": "minecraft:model", "model": "trip_monogatari:" + key}}

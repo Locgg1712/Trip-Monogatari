@@ -4,7 +4,7 @@ import json
 from collections import defaultdict
 import numpy as np
 from build_datapack_boss_rigs import ConsolidatedPart, build_part_model_json
-from shogun_motion import rotation, sample, tracks
+from shogun_motion import ITEM_SPRITES, rotation, sample, tracks
 from remaster_v3 import OUT, decode
 from v4_clips import attach
 from v4_world_clips import WORM_PARTS
@@ -78,10 +78,14 @@ class BossRig:
         assert sum(len(p.cubes) for p in self.parts.values()) == len(cubes)
         self.models = {}
         for p in self.parts.values():
-            self.models[p.part_name] = build_part_model_json(p, name, *self.texture.size)
+            self.models[p.part_name] = build_part_model_json(
+                p, name, *self.texture.size, texture_dir=ITEM_SPRITES
+            )
 
     def export(self, assets):
-        self.texture.save(assets / f"textures/entity/boss_dp/{self.name}.png")
+        folder = assets / "textures" / ITEM_SPRITES
+        folder.mkdir(parents=True, exist_ok=True)
+        self.texture.save(folder / f"{self.name}.png")
         for part, model in self.models.items():
             path = f"boss/{self.name}/{part}"
             item = {"model": {"type": "minecraft:model", "model": "trip_monogatari:" + path}}
