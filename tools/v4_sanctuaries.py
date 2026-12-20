@@ -184,13 +184,16 @@ class Sanctuaries:
         start = self.read(trigger)
         item = start[2].split(" as ")[1].split(" run ")[0]
         assert spec["mm_id"] in item
-        busy = "@e[type=marker,tag=tm.sa_cast,distance=0.01..48]"
+        busy = "@e[type=marker,tag=tm.sa_cast,distance=..48]"
         # Pin exactly one stack, including when two players offer the same relic.
         held = item.replace("type=item,", "type=item,tag=tm.sa_offering,")
         self.fn(
             SA + "valid_" + n,
             f"execute unless block ~ ~-1 ~ {block} run return 0",
-            f"execute if entity {busy} run return 0",
+            # At start also catch a duplicate marker at the exact same point.
+            # At completion keep the nearby check but exclude this altar.
+            f"execute unless entity @s[tag=tm.sa_cast] if entity {busy} run return 0",
+            "execute if entity @e[type=marker,tag=tm.sa_cast,distance=0.01..48] run return 0",
             "execute if entity @e[tag=tm.dp_boss_core,distance=..64] run return 0",
             "execute unless entity @a[gamemode=survival,distance=..32] run return 0",
             f"execute unless entity {item} run return 0",
@@ -228,10 +231,12 @@ class Sanctuaries:
                 if n == "witch_sister"
                 else []
             ),
-            "tag @s remove tm.sa_cast",
             f"execute positioned ~ ~{2 if water else 0} ~ run {CALL}dp_boss/spawn/{boss}",
             f"execute unless entity @e[tag=tm.dp_boss_core,tag=tm.bid.{boss},distance=..4] run return run {CALL}{SA}blocked",
             f"execute as {held} run {CALL}{SA}debit",
+            # Keep the lock until the spawn check, so blocked can release
+            # exactly the offering associated with this active ritual.
+            "tag @s remove tm.sa_cast",
             "scoreboard players set @s tm.sa_cd 300",
             "particle minecraft:explosion_emitter ~ ~1 ~ 0 0 0 0 1 force",
             "playsound minecraft:entity.ender_dragon.growl hostile @a[distance=..96] ~ ~ ~ 1.5 0.85",
@@ -271,15 +276,21 @@ class Sanctuaries:
                 "return 1",
             )
         self.fn(
+            SA + "release",
+            "tag @s remove tm.sa_offering",
+            "data merge entity @s {PickupDelay:0s}",
+        )
+        self.fn(
             SA + "blocked",
-            "execute if entity @s[tag=tm.sa_cast] run tag @e[type=item,tag=tm.sa_offering,distance=..1.8] remove tm.sa_offering",
+            "execute if entity @s[tag=tm.sa_cast] as @e[type=item,tag=tm.sa_offering,distance=..1.8] "
+            f"run {CALL}{SA}release",
             "tag @s remove tm.sa_cast",
             "scoreboard players set @s tm.sa_cd 100",
             'tellraw @a[distance=..16] {"text":"Nghi thức dừng. Kiểm tra nền, khoảng trống, nước và boss gần đây. Lùi khỏi bệ. Chưa trừ lễ vật.","color":"gold"}',
         )
         self.fn(
             SA + "debit",
-            "tag @s remove tm.sa_offering",
+            f"{CALL}{SA}release",
             "execute unless data entity @s Item.count run return run kill @s",
             "execute store result score #offering tm.misc run data get entity @s Item.count",
             "execute if score #offering tm.misc matches 1 run return run kill @s",

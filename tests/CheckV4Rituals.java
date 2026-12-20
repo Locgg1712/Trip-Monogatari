@@ -1,0 +1,157 @@
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.world.level.GameType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.TestFunctionLoader;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.phys.Vec3;
+
+class CheckV4Rituals {
+    final GameTestHelper helper;
+    final Vec3 origin;
+
+    CheckV4Rituals(GameTestHelper test) {
+        helper = test;
+        origin = Vec3.atBottomCenterOf(test.absolutePos(new BlockPos(0, 20, 0)));
+    }
+
+    boolean command(String line) {
+        var server = helper.getLevel().getServer();
+        var ok = new boolean[1];
+        var source = server.createCommandSourceStack().withPosition(origin)
+            .withSuppressedOutput().withCallback((success, result) -> ok[0] = success);
+        server.getCommands().performPrefixedCommand(source, line);
+        return ok[0];
+    }
+
+    void check(String condition) {
+        helper.assertTrue(command("execute " + condition), condition);
+    }
+
+    static final String ALTAR = "@n[type=marker,tag=tm.summon_altar,distance=..1]";
+    static final String TICK = "execute as " + ALTAR +
+        " at @s run function trip_monogatari:summon_altar/tick";
+
+    enum Scenario {
+        NO_SPAWN("witch_sister"), TWO_STACKS("warped_mosco"), WALL("void_worm"),
+        AWAY("luxtructosaurus"), SINGLE("tremorzilla"), WATER("hullbreaker");
+
+        final String site;
+        Scenario(String site) { this.site = site; }
+    }
+
+    void offer(String relic, int count, boolean second) {
+        String data = "{\"trip_monogatari:summon_boss\":\"TRIP_BOSS_" + relic + "\"" +
+            (second ? ",extra:1" : "") + "}";
+        String pos = second ? "~1 ~0.3 ~" : "~ ~0.3 ~";
+        String tag = second ? "extra" : "first";
+        command("summon item " + pos + " {Tags:[\"" + tag + "\"],Item:{id:\"minecraft:flint\",count:" +
+            count + ",components:{\"minecraft:custom_data\":" + data + "}}}");
+    }
+
+    void start(Scenario scene) {
+        // Reuse the loaded area. Replace the entire inner floor and headroom
+        // between placements even where a template omits blocks.
+        command("kill @e[type=!player,distance=..32]");
+        command("scoreboard players set #attempt tm.misc 0");
+        command("fill ~-9 ~-2 ~-9 ~9 ~12 ~9 air");
+        if (scene == Scenario.SINGLE) {
+            command("place template trip_monogatari:tremorzilla_arena_west ~-25 ~-2 ~-23");
+            command("place template trip_monogatari:tremorzilla_arena_east ~1 ~-2 ~-23");
+            command("setblock ~ ~-2 ~ sandstone");
+            command("setblock ~1 ~-2 ~ sandstone");
+        } else {
+            String depth = scene == Scenario.WALL ? "10" : "3";
+            command("place template trip_monogatari:sanctuary_" + scene.site + " ~-23 ~-" + depth + " ~-23");
+        }
+        command("tp @a ~5 ~ ~");
+        check("if entity @a[gamemode=survival,distance=..32]");
+        check("if entity " + ALTAR);
+        if (scene == Scenario.NO_SPAWN) command("tag " + ALTAR + " add no_spawn");
+        String relic = scene == Scenario.NO_SPAWN ? "WITCH_KAIDAIA" : scene.site.toUpperCase(java.util.Locale.ROOT);
+        offer(relic, scene == Scenario.SINGLE ? 1 : 3, false);
+        if (scene == Scenario.TWO_STACKS) offer(relic, 5, true);
+        command(TICK);
+        check("if entity @e[tag=tm.sa_cast]");
+        check("if entity @e[tag=first,tag=tm.sa_offering]");
+        check("unless entity @e[tag=extra,tag=tm.sa_offering]");
+        if (scene == Scenario.TWO_STACKS) {
+            command("summon marker ~ ~ ~ {Tags:[\"duplicate\",\"tm.sa_warped_mosco\"]}");
+            command("execute as @e[tag=duplicate] at @s run function trip_monogatari:summon_altar/tick");
+            check("unless entity @e[tag=duplicate,tag=tm.sa_cast]");
+            check("if entity @e[tag=first,tag=tm.sa_offering]");
+        }
+    }
+
+    void finish(Scenario scene) {
+        boolean success = scene == Scenario.SINGLE || scene == Scenario.WATER || scene == Scenario.TWO_STACKS;
+        boolean attempted = success || scene == Scenario.NO_SPAWN;
+        check("if score #attempt tm.misc matches " + (attempted ? 1 : 0));
+        check((success ? "if" : "unless") + " entity @e[tag=tm.dp_boss_core]");
+        check("unless entity @e[tag=tm.sa_cast]");
+        check("unless entity @e[tag=tm.sa_offering]");
+        if (scene == Scenario.SINGLE) {
+            check("unless entity @e[tag=first]");
+        } else {
+            check("if entity @e[tag=first,nbt={PickupDelay:0s,Item:{count:" + (success ? 2 : 3) + "}}]");
+        }
+        if (scene == Scenario.TWO_STACKS) check("if entity @e[tag=extra,nbt={Item:{count:5}}]");
+        if (scene == Scenario.WATER) {
+            for (int sign : new int[]{-1, 1}) {
+                for (int y = 0; y < 12; y++) {
+                    check("if block ~" + (7 * sign) + " ~" + y + " ~" + (16 * sign) +
+                        " minecraft:bubble_column[drag=false]");
+                }
+            }
+        }
+        System.out.println("OK " + scene.site + " / " + scene);
+    }
+
+    void run() {
+        // The stock in-level helper hardcodes creative mode in 26.3. Use the
+        // Survival mock with the same in-memory GameTest transport instead.
+        var player = (ServerPlayer)helper.makeMockServerPlayer(GameType.SURVIVAL);
+        var link = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(link);
+        helper.getLevel().getServer().getPlayerList().placeNewPlayer(link, player,
+            CommonListenerCookie.createInitial(player.getGameProfile(), false));
+        for (String name : new String[]{"tm.misc", "tm.clock", "tm.sa_cd"}) {
+            command("scoreboard objectives add " + name + " dummy");
+        }
+        for (var scene : Scenario.values()) {
+            int base = 1 + 64 * scene.ordinal();
+            helper.runAtTickTime(base, () -> start(scene));
+            for (int t = 1; t <= 60; t++) {
+                int tick = t;
+                helper.runAtTickTime(base + t, () -> {
+                    if (tick == 30 && scene == Scenario.WALL) command("setblock ~ ~1 ~ stone");
+                    if (tick == 30 && scene == Scenario.AWAY) command("tp @a ~40 ~ ~");
+                    command(TICK);
+                    if (tick == 59) {
+                        check("if score #attempt tm.misc matches 0");
+                        check("if entity @e[tag=tm.sa_cast]");
+                    }
+                });
+            }
+            helper.runAtTickTime(base + 61, () -> finish(scene));
+        }
+        helper.runAtTickTime(64 * Scenario.values().length, helper::succeed);
+    }
+
+    public static void main(String[] args) throws Exception {
+        TestFunctionLoader.registerLoader(register -> register.accept(
+            ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("v4:rituals")),
+            helper -> new CheckV4Rituals(helper).run()));
+        // GameTest replaces its universe on startup. Use a fresh directory
+        // even if the source is launched outside the Python wrapper.
+        var world = java.nio.file.Files.createTempDirectory(java.nio.file.Path.of("."), "ritual-");
+        net.minecraft.gametest.Main.main(new String[]{"--universe", world.toString(),
+            "--packs", "packs", "--tests", "v4:rituals", "--report", "report.xml"});
+    }
+}

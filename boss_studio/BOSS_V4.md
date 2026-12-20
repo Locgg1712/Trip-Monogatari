@@ -37,6 +37,10 @@ Paper 26.3 build 220 và Vanilla Server 26.3 được kiểm tra theo mã băm t
 
 Để kiểm tra riêng công cụ bằng dữ liệu giả lập khi ngoại tuyến, chạy `python tests/check_v4_dependencies.py`.
 
+### Thử nghi thức bằng Vanilla GameTest
+
+Sau khi chuẩn bị bundle Vanilla và dựng gói, dùng JDK 25 chạy `python tests/check_v4_rituals.py` (thêm `--local` nếu dùng gói nội bộ). Lệnh này chạy riêng, khởi động GameTest trong thư mục tạm và tự dọn thế giới thử. Nó lấy mẫu công trình, tag khối và các hàm bàn tế từ ZIP, dùng người chơi Survival giả lập và thay hàm sinh boss bằng marker có thể điều khiển để thử cả khi sinh thất bại. Không dùng thế giới đang chơi. Xem [sáu trường hợp](Tien-do-ban-te-va-dia-hinh-V4.md) trước khi thử trên Paper.
+
 ## Cài trên máy thử
 
 Dùng bản sao máy chủ Trip Monogatari có các datapack nền theo INSTALL_PAPER_26_3.md, Java 25 và thế giới thử mới. Gói tải là bản cập nhật. Nó không chứa bản sao thế giới, Paper hay các datapack bên thứ ba. Dừng máy thử và sao lưu trước khi thay đồng thời các tệp sau.

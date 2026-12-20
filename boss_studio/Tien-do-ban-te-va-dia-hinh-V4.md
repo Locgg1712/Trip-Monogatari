@@ -44,6 +44,9 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [x] Đợt 6 · Kiểm tra lối vào, góc tường ngầm và hai nguồn bọt của Hullbreaker trực tiếp trên NBT trong ZIP nội bộ.
 - [x] Đợt 7 · Dời cả hai nguồn bọt, kiểm tra cột nước và hướng bọt ở bốn góc xoay bằng thư viện Vanilla 26.3.
 - [x] Đợt 7 · Khép góc vát của Magnetron, Blazing Devil và Forsaken. Kiểm tra mái, cạnh tường và bốn dải cửa rộng 5 block trong ZIP.
+- [x] Đợt 8 · Chạy GameTest với người chơi Survival giả lập và sáu bàn tế. Kiểm tra số lễ vật, giữ và nhả chồng vật phẩm, thời điểm sinh và hai nguồn bọt sau khi đặt đền.
+- [ ] Sửa 20 lỗi vị trí khung vật phẩm khi đặt hai nửa sân Tremorzilla trên Vanilla 26.3.
+- [ ] Thử trên Paper với hai người ném lễ vật cùng lúc, thoát vào lại và tải lại chunk giữa nghi thức.
 - [ ] Thử lực đẩy lên người chơi, mực nước tự nhiên và vật phẩm nổi ở đền Hullbreaker.
 - [ ] Thử ba sân ngầm sát mạch nước hoặc dung nham, kiểm tra cả đường đi bên ngoài cửa.
 
@@ -113,6 +116,10 @@ Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh cò
 
 ## Nhật ký
 
+- Đợt 8 · [Vanilla GameTest](../tests/check_v4_rituals.py) đặt mẫu bằng lệnh, chạy hàm bàn tế mỗi tick và dùng marker thay boss. Xác nhận đủ [sáu kịch bản](../tests/CheckV4Rituals.java) dưới đây. Bộ đọc lệnh đạt 3.063 hàm. Khi đặt hai nửa đấu trường, log vẫn có 20 lỗi `Block-attached entity at invalid position: null` ứng với 20 khung vật phẩm.
+- Đợt 8 · Tam Tỷ sinh thất bại từng để lại dấu giữ vật phẩm tại tick 61. Sau sửa, nhả chồng đủ 3 món và cho nhặt ngay. Chặn điểm sinh Void Worm hoặc đưa người chơi ra xa Luxtructosaurus từ tick 30 cũng giữ đủ 3 món, không gọi hàm sinh boss.
+- Đợt 8 · Warped Mosco nhận hai chồng phân biệt 3 và 5 món, còn 2 và 5, marker trùng vị trí không chiếm lễ vật. Tremorzilla dùng đúng món cuối cùng. Hullbreaker còn 2/3 món, cả hai cột tự tạo bọt hướng lên đủ 12 block. Chưa kiểm tra gộp hai chồng giống hệt, kết nối lại hay chiến đấu.
+
 - Đợt 7 · Tái hiện lỗi trên ZIP trước sửa. Dời cát linh hồn về (−7, −16) và (7, 16). [Phép thử Vanilla](../tests/CheckV4Bubbles.java) đọc NBT đã chuyển phiên bản từ ZIP hợp nhất, cho hai cột bọt hướng lên cao 12 block ở cả bốn hướng. Khi đặt gạch ở tầng 6 chỉ còn 5 tầng bọt. Chưa kiểm tra lịch cập nhật block hay người chơi trên Paper.
 - Đợt 7 · Khép 20 cột mỗi sân ngầm. [Kiểm tra mẫu](../tests/check_v4_sanctuaries.py) không còn tìm thấy khe ngoài cửa ở ba sân và hai hang Nether. Đã cập nhật sơ đồ. Validator nguồn đạt 0 lỗi, 0 cảnh báo, bộ đọc Vanilla đạt 3.062 hàm. Thay đổi chỉ áp dụng khi đặt mẫu mới, không sửa công trình đã sinh.
 
@@ -133,6 +140,6 @@ Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh cò
 
 - Đợt 1 · Dựng mới 5 đền, 14 sân và mở rộng đấu trường Tremorzilla. Gói thử nội bộ qua kiểm tra 21 mảnh NBT, đường vào, marker, liên kết sáu model bàn tế và thứ tự lệnh kiểm tra lễ vật. Kiểm tra đầu tiên phát hiện một trụ chắn lối tây của Tam Tỷ. Đã xoay cụm trụ và kiểm tra lại. Sơ đồ lấy trực tiếp từ ZIP đã dựng.
 - Đợt 1 · Validator nguồn đạt 0 lỗi, 0 cảnh báo. Lint 26.3 trên gói thử đạt 0 lỗi, còn 13 cảnh báo ở cổng End và sách khởi đầu. Kiểm tra 22 rig, 55 chiêu, 55 clip, 84 mẫu vùng đánh đều đạt. JUnit đạt 62 Core và 25 TestSuite. Kiểm tra lệnh bàn tế ở mức tĩnh, chưa chạy game. Mạng trả 403 khi lấy metadata Mojang và Modrinth. Chưa có hai RP bên ngoài để thử gói hợp nhất.
-- Tiếp theo · Thử trên bản sao thế giới. Kiểm tra đầu tiên ở đền Hullbreaker, sân Tremorzilla và hai hang Nether. Thử chặn điểm sinh giữa nghi thức, ném hai lễ vật cùng lúc, thoát vào lại và xác minh số vật phẩm còn lại. So sánh vị trí ở nhiều seed, nhất là nền nổi, trần hang, độ sâu nước và va chạm công trình. Đo TPS trước khi chỉnh tần suất sinh.
+- Tiếp theo · Thử trên bản sao thế giới. Kiểm tra đầu tiên ở đền Hullbreaker, sân Tremorzilla và hai hang Nether. Đối chiếu kết quả GameTest với hai người thật, thử thoát vào lại và tải lại chunk trong 60 tick. So sánh vị trí ở nhiều seed, nhất là nền nổi, trần hang, độ sâu nước và va chạm công trình. Đo TPS trước khi chỉnh tần suất sinh.
 
 - Mốc ban đầu `fcc2b9b`. Sáu điểm đặt động phụ thuộc hướng nhìn. Chỉ đấu trường Tremorzilla có bệ cố định trong NBT. Tường trục ngắn cách tâm khoảng 12 block trong khi vòng Meltdown ngoài cùng có bán kính 14 block.

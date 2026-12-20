@@ -12,7 +12,7 @@ Xem [tiến độ bàn tế và địa hình](Tien-do-ban-te-va-dia-hinh-V4.md) 
 
 ## Điểm tiếp tục
 
-Kiểm tra lễ vật khi nghi thức bị ngắt. Thử lực đẩy, nước tràn và vùng trúng Void Worm, Tremorzilla trong game.
+Sửa khung trang trí Tremorzilla. Thử trên Paper với hai người, kiểm tra vùng trúng và các trường hợp tải lại chunk.
 
 ### Nhật ký tiến độ
 
@@ -20,6 +20,7 @@ Sau mỗi phần việc, sửa ngay dòng liên quan trong bảng, cập nhật 
 
 | Ngày | Phạm vi | Đã làm và kiểm tra | Còn lại |
 |---|---|---|---|
+| 20/12/2026 | Đợt 8 · Nghi thức | Sửa nhả lễ vật khi gọi boss thất bại, chặn marker trùng vị trí. Sáu trường hợp Vanilla GameTest đạt với boss giả lập. | Sửa khung trang trí Tremorzilla. Thử trên Paper với hai người, kiểm tra vùng trúng và các trường hợp tải lại chunk. |
 | 20/12/2026 | Đợt 7 · Địa hình | Sửa hai nguồn bọt Hullbreaker và góc tường ba sân ngầm. Đã kiểm tra NBT, mã tạo bọt Vanilla và bốn lối vào. [Chi tiết](Tien-do-ban-te-va-dia-hinh-V4.md). | Kiểm tra lễ vật khi nghi thức bị ngắt. Thử lực đẩy, nước tràn và vùng trúng Void Worm, Tremorzilla trong game. |
 | 20/12/2026 | Gói hợp nhất V4 | Dựng với hai RP ngoài. Năm bộ kiểm tra đạt, gồm 55 clip và 84 mẫu vùng đánh. Vanilla 26.3 biên dịch đủ 3.062 hàm thuộc bốn nhóm, 0 lỗi. | Xem texture trên client, đối chiếu vùng trúng của 55 chiêu trong 20 trận và đo TPS solo, tổ đội. |
 | 20/12/2026 | Video 20 trận | Dựng video 55 chiêu dài 63,9 giây có 20 chương. Đã giải mã đủ 639 khung hình, đối chiếu tư thế đầu của từng đòn đấu trường với gói thử và kiểm tra chiều dài đốt thân Void Worm. Lint có 13 cảnh báo cũ ngoài boss. | Thử trực tiếp trên Paper 26.3 với Vanilla Client 26.3. So sánh điểm tiếp xúc với vùng trúng, nhất là thân Void Worm và đuôi Tremorzilla. |
