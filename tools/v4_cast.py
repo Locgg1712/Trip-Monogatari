@@ -13,56 +13,6 @@ FLIGHT = {
     "ForsakenShadowPounce": (6, 1.1),
     "MoscoPounceSlam": (8, 2.4),
 }
-SWEEP = {
-    "MimicTongueLash",
-    "ChallengerRoyalCleave",
-    "GrimgarFrenzyCleave",
-    "MorbexSoulHarvest",
-    "MarrowBlightCleave",
-    "TremorTailQuake",
-    "TremorAtomicBreath",
-    "MoscoHemolymphSpray",
-    "VoidWormCoilCrush",
-    "HullbreakerMaelstrom",
-    "MegaQuakeCombo",
-}
-THRUST = {
-    "GuardSpearThrust",
-    "ChallengerJudgmentThrust",
-    "MegaIronCharge",
-    "GuardPhalanxWall",
-    "ImmortalSoulBite",
-    "HullbreakerAbyssalLunge",
-    "GrimgarWarlordRampage",
-    "DevilHellfireTrident",
-}
-
-
-def posture(move, tick):
-    """Add weight shift to the existing skeletal clip. Pitch, yaw, roll, height."""
-    t = tick - move.warning
-    load = math.sin(math.pi * min(1, tick / move.warning))
-    strike = max(0, 1 - abs(t) / 6)
-    if move.id in FLIGHT:
-        duration, _ = FLIGHT[move.id]
-        phase = min(1, max(0, t / duration))
-        return (-9 * load + 14 * math.sin(2 * math.pi * phase), 0, 0, -0.14 * load)
-    if move.id == "ImmortalBurrowAmbush":
-        return (5 * load, 0, 0, -3.5 * max(0, min(1, (t + 6) / 6, (10 - t) / 4)))
-    if move.id in SWEEP:
-        yaw = -26 * load + 31 * strike
-        if move.id in ("GrimgarFrenzyCleave", "MegaQuakeCombo"):
-            yaw -= 35 * max(0, 1 - abs(t - 8) / 5)
-        if move.id == "TremorAtomicBreath":
-            yaw = 14 * max(-1, min(1, (t - 4) / 4)) if t >= 0 else -14 * tick / move.warning
-        return (-4 * strike, yaw, 5 * load, 0)
-    if move.id in THRUST:
-        return (6 * load - 13 * strike, -12 * load, 0, -0.06 * load)
-    if move.ultimate:
-        return (11 * load - 9 * strike, 0, 0, 0.16 * load)
-    if "Beam" in move.id or "Barrage" in move.id or "Potion" in move.id:
-        return (8 * load - 5 * strike, 14 * load, 0, 0.06 * load)
-    return (-6 * load + 8 * strike, 0, -6 * load, 0.09 * load)
 
 
 def trajectory(move, aim):

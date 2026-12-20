@@ -7,6 +7,7 @@ from build_datapack_boss_rigs import ConsolidatedPart, build_part_model_json
 from shogun_motion import rotation, sample, tracks
 from remaster_v3 import OUT, decode
 from v4_clips import attach
+from v4_world_clips import WORM_PARTS
 
 
 def compile_tracks(clip):
@@ -57,9 +58,12 @@ class BossRig:
             for uid, channel in data:
                 score[uid] += {"v4_signature": 1000, "walk": 10, "idle": 5, "hurt": 1}[clip]
         for uid in self.nodes:
-            score[uid] += min(4, len(direct[uid]) * 0.5)
+            score[uid] += min(4, len(direct.get(uid, ())) * 0.5)
         score[root["uuid"]] = 2000
         chosen = set(sorted(self.nodes, key=score.get, reverse=True)[:18])
+        if name == "void_worm":
+            chosen = {uid for uid, b in bones.items() if b["name"] in WORM_PARTS}
+            assert len(chosen) == 18
         grouped = defaultdict(list)
         for uid, elements in direct.items():
             owner = uid
@@ -84,10 +88,10 @@ class BossRig:
             for directory, data in [("items", item), ("models", model)]:
                 (assets / directory / (path + ".json")).write_text(json.dumps(data, separators=(",", ":")))
 
-    def pose(self, clip, fraction, posture=(0, 0, 0, 0)):
+    def pose(self, clip, fraction):
         length, anim = self.clips[clip]
         t = length * fraction
-        transforms = {None: (rotation(posture[:3]), np.array([0.0, 16 * posture[3], 0.0]))}
+        transforms = {None: (np.eye(3), np.zeros(3))}
         flip = np.diag([-1.0, 1.0, -1.0])
         for uid, (parent, origin) in self.nodes.items():
             basis, shift = transforms[parent]

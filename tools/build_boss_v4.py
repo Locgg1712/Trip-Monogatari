@@ -292,10 +292,7 @@ def motion(rig):
     n = rig.name
     tracks = [("idle", "idle", 48, 6, None), ("walk", "walk", 24, 4, None), ("rest", "hurt", 16, 4, None)]
     for move in slots(n).values():
-        if move.id in rig.skill_names:
-            tracks.append((move.key, move.id, last_wave(move) + 14, 2, move))
-        else:
-            tracks.append((move.key, "v4_signature", last_wave(move), 2, move))
+        tracks.append((move.key, move.id, last_wave(move) + 14, 2, move))
     if n == "witch_kaidaia":
         tracks.append((SUMMON.key, SUMMON.id, 36, 2, None))
     for state, clip, length, step, move in tracks:
@@ -303,20 +300,10 @@ def motion(rig):
         settle = []
         last = {}
         for t in range(0, length + 1, step):
-            fraction = t / length
-            posture = (0, 0, 0, 0)
-            if clip in rig.skill_names:
-                fraction = min(1, (t + step) / length)
-            elif move:
-                # Interpolate into contact at the actual impact, then follow through.
-                tick = min(length, t + step)
-                contact = move.warning + (fx.FLIGHT[move.id][0] if move.id in fx.FLIGHT else 0)
-                fraction = min(
-                    0.96, 0.5 * tick / contact if tick <= contact else 0.5 + (tick - contact) / 36
-                )
-                posture = fx.posture(move, tick)
             lines = []
-            for part, matrix in rig.pose(clip, fraction, posture):
+            # Send each authored target one interpolation interval in advance.
+            fraction = min(1, (t + step) / length) if clip in rig.skill_names else t / length
+            for part, matrix in rig.pose(clip, fraction):
                 if matrix == last.get(part):
                     continue
                 last[part] = matrix
@@ -326,8 +313,8 @@ def motion(rig):
             if lines:
                 key = f"{n}/pose/{state}/{t}"
                 fn(key, *lines)
-                if move and clip in rig.skill_names and t > last_wave(move) + 2:
-                    settle.append(at(t - last_wave(move) - 4, CALL + key))
+                if move and t > length - 12:
+                    settle.append(at(t - length + 10, CALL + key))
                 else:
                     frames.append(at(t, CALL + key))
         fn(f"{n}/pose/{state}", *frames)
@@ -339,7 +326,6 @@ def motion(rig):
         *[
             f"execute if score @s v4.prev matches {mode} run return run {CALL}{n}/pose/{m.key}/settle"
             for mode, m in slots(n).items()
-            if m.id in rig.skill_names
         ],
         CALL + n + "/pose/rest",
     )

@@ -5,6 +5,7 @@ from uuid import NAMESPACE_URL, uuid5
 from v4_ai import ROTATIONS, SUMMON
 from v4_patterns import aims, pattern
 from v4_raid_clips import raid, dungeon
+from v4_world_clips import world, attach_crystals
 
 
 def uuid(label):
@@ -24,6 +25,21 @@ class Clip:
         self.groups = {}
         for g in model["groups"]:
             self.groups.setdefault(g["name"], []).append(g["uuid"])
+        # Mosco has a leg and wing with the same name on each side.
+        # Resolve the wing by its parent, and keep the actual track UUID.
+        if name.startswith("Mosco"):
+
+            def find_wings(node):
+                if node["uuid"] in self.groups["wings"]:
+                    children = {x["uuid"] for x in node["children"] if isinstance(x, dict)}
+                    for side in ("front_left", "front_right"):
+                        self.groups[side] = list(children.intersection(self.groups[side]))
+                    return
+                for child in node["children"]:
+                    if isinstance(child, dict):
+                        find_wings(child)
+
+            find_wings(model["outliner"][0])
         self.channels = {}
 
     def add(self, bone, *keys, axis="x", delay=0, channel="rotation"):
@@ -211,12 +227,15 @@ def mini(c):
 
 
 def attach(model, name):
+    if name == "void_worm":
+        attach_crystals(model)
     moves = list(ROTATIONS[name])
     if name == "witch_kaidaia":
         moves.append(SUMMON)
     for move in moves:
         length = 36 if move == SUMMON else last_wave(move) + 14
         c = Clip(model, move.id, length)
-        if mini(c) or raid(c) or dungeon(c):
-            model["animations"].append(c.export())
+        if not (mini(c) or raid(c) or dungeon(c)):
+            world(c, model)
+        model["animations"].append(c.export())
     return model

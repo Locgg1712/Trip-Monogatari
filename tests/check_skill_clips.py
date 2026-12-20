@@ -14,7 +14,7 @@ from v4_rig import BossRig
 from v4_clips import last_wave
 
 OUT = ROOT / "out/boss_v4"
-EXPECTED = {m.id for group in list(ROSTER.values())[:15] for m in group}
+EXPECTED = {m.id for group in ROSTER.values() for m in group}
 
 
 def validate_clip(clip, model):

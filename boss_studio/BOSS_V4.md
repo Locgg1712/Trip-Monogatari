@@ -13,7 +13,7 @@ Dùng bản sao máy chủ Trip Monogatari có các datapack nền theo INSTALL_
 | world/datapacks/zzzz_trip_monogatari_26_3.zip | Thay duy nhất gói lõi trong thư mục thế giới thử. |
 | plugins/TripMonogatariCore-1.0.0.jar | Thay JAR cũ và giữ boss-system.enabled bật. |
 | resourcepacks/boss_v4_unified.zip | Dùng làm resource pack hợp nhất duy nhất trên Vanilla Client. Nếu máy chủ cấp pack, cập nhật URL và SHA-1 trong SHA1.txt. |
-| models/ | Mở từng bbmodel bằng Blockbench. Chọn Animate rồi v4_signature, riêng Shogun chọn blade_storm. |
+| models/ | Mở tệp .bbmodel bằng Blockbench, chọn Animate rồi chọn mã chiêu như MegaLeapSlam hoặc ShogunCrimsonStorm. |
 
 Khởi động lại, kiểm tra console và `/datapack list`. Dùng sân trống 36 × 36, cao 16 block, riêng Hullbreaker thử dưới nước. Lệnh trực tiếp cho quản trị viên trên máy thử là `/function trip_monogatari:dp_boss/spawn/royal_guard`. Thay royal_guard bằng ID trong bảng. Người chơi tham gia cần ở Survival. Để hoàn tác, dừng máy, khôi phục bản sao thế giới và cả ba tệp cũ.
 
@@ -46,6 +46,12 @@ Kaidaia gọi hai chị em khi xuất hiện và giữ đòn ngôi sao hỗ tr�
 | void_worm | Né tia thẳng, tìm khe thoát khi vòng thân siết và tránh tâm nổ. Kiểm tra sát thương vùng đầu. |
 | luxtructosaurus | Tìm khe hở trước khi vành lửa khép vào, tránh đường cuối. |
 
+## Xem chuyển động
+
+Bộ dựng tạo 22 tệp trong `out/boss_v4/models/`, có sẵn texture và 55 clip mang tên trong [đặc tả chiêu thức](../specs/TRIP_MONOGATARI_CHI_TIET_CHIEU_THUC_BOSS.md). Chọn đúng tên kỹ năng trong Animate. Các clip cũ được giữ để tham khảo. Kaidaia dùng WitchSummonSisters, Malificaia dùng WitchHexPotion và Sylvanaia dùng WitchCovenRitual. CovenStar là đòn phụ.
+
+Các mốc trong `tools/v4_clips.py`, `tools/v4_raid_clips.py` và `tools/v4_world_clips.py` tính theo tick. Sửa các mốc này rồi dựng lại để bản Blockbench và datapack cùng dùng một bộ chuyển động. Khi dựng lại, công cụ ghi đè các tệp trong thư mục đầu ra. Hãy lưu riêng các thay đổi thủ công trong Blockbench.
+
 ## Tái tạo từ mã nguồn
 
 Chạy từ gốc repo bằng Python 3.12. Cài boss_studio/requirements.txt. Khôi phục hai ZIP tài nguyên theo external-packs/MANIFEST_26_3.json vào external-packs/resourcepacks-26.3. Builder kiểm SHA-512 trước khi ghép. Dùng JDK 25 và Gradle 9.9.3 cho plugin.
@@ -58,6 +64,7 @@ python tests/check_shogun_trial.py
 python tools/build_boss_v4.py
 python tests/check_v4_ai.py
 python tests/check_boss_v4.py
+python tests/check_skill_clips.py
 python tools/preview_boss_v4.py
 python tests/validate.py
 (cd plugin-source/TripMonogatariCore && gradle test build --no-daemon)
@@ -69,6 +76,6 @@ Hai ZIP và GIF nằm trong out/boss_v4. Quy trình phát hành cũ không tự 
 
 - Bản V3 chỉnh hình dáng, vẽ họa tiết và tạo track báo đòn trên bộ xương V2. Bản xuất giới hạn 18 display mỗi rig mới, riêng Shogun 26. Có 375 part tĩnh nếu cộng mọi rig, chưa tính vật thể phụ khi đánh. Đây không phải số thực thể luôn hoạt động.
 - Lint coi cả file Blockbench là một Java item sẽ báo vượt kích thước, góc và ngân sách khối. Tremorzilla có 235 khối, Void Worm có 184. Bộ dựng chia nhỏ và quy đổi góc. Bài kiểm tra ZIP xác nhận giới hạn tọa độ, UV và góc của từng part. Cần so sánh trong game với Blockbench vì các xương gộp và góc làm tròn có thể khác.
-- GIF mô phỏng toàn clip từ phần hình đã xuất. Gói thử thêm xoay và dịch chuyển theo chiêu trên clip gốc, tính thời điểm tiếp xúc theo đòn. Đây chưa phải 55 clip Blockbench riêng. Không dùng GIF làm bằng chứng chạy thật.
-- Mimic, Mega Knight, Blazing Devil, Forsaken và Mosco dùng đường parabol lấy mẫu hai tick, kiểm tra đoạn đường trước khi nhảy và khi di chuyển. Khoảng cách điểm đáp được làm tròn theo từng dải hai block. Immortal hạ mô hình khi độn thổ. Vòng siết và cổng Void Worm dùng hạt. Vật thể bay là item_display, vùng trúng do datapack tính. Cần kiểm tra trên địa hình dốc, dưới trần thấp và khi có vật cản mới xuất hiện.
+- GIF signature cũ chỉ minh họa tư thế chung. 55 clip riêng chứa chuyển động xương. Vị trí trong sân, quỹ đạo nhảy, vật thể phụ và phần lớn hiệu ứng do datapack xử lý. Sáu kiếm của Shogun dùng xương riêng.
+- Mimic, Mega Knight, Blazing Devil, Forsaken và Mosco dùng đường parabol lấy mẫu hai tick, kiểm tra đoạn đường trước khi nhảy và khi di chuyển. Khoảng cách điểm đáp được làm tròn theo từng dải hai block. Immortal hạ mô hình khi độn thổ. Thân Void Worm uốn theo chuỗi đốt. Cổng dùng hạt và vùng trúng vẫn theo mẫu báo trước. Vật thể bay là item_display, vùng trúng do datapack tính. Cần kiểm tra trên địa hình dốc, dưới trần thấp và khi có vật cản mới xuất hiện.
 - Chưa đo MSPT, chưa xác minh độ trễ nội suy, sát thương khi đổi độ cao, mục tiêu ra vào chunk, mất kết nối, chết giữa chiêu, đổi phase và hai boss cùng loại. Kiểm tra vật thể phụ sau khi boss rời xa 32 block. Thử solo và tổ đội 2–4 người, ghi hình, đo bằng spark và kiểm tra dọn hitbox, bossbar, tag, loot. Chỉ ghi TESTED sau khi xác minh trực tiếp.
