@@ -143,7 +143,8 @@ def commands(local):
         raise FileNotFoundError(pack)
     with tempfile.TemporaryDirectory() as tmp:
         cp = classpath(bundle, Path(tmp))
-        subprocess.run(["java", "-cp", cp, ROOT / "tests/CheckBossCommands.java", pack], cwd=tmp, check=True)
+        for check in ("CheckBossCommands.java", "CheckV4Bubbles.java"):
+            subprocess.run(["java", "-cp", cp, ROOT / "tests" / check, pack], cwd=tmp, check=True)
 
 
 def main():

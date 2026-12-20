@@ -42,8 +42,10 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [ ] Kiểm tra texture boss và bàn tế trên Vanilla Client 26.3.
 - [x] Đợt 5 · Chạy bộ đọc lệnh Vanilla 26.3 trên đủ bốn nhóm hàm của ZIP mới.
 - [x] Đợt 6 · Kiểm tra lối vào, góc tường ngầm và hai nguồn bọt của Hullbreaker trực tiếp trên NBT trong ZIP nội bộ.
-- [ ] Dời hai nguồn bọt Hullbreaker ra khỏi chân trụ, kiểm tra cột nước liên tục và thử đẩy người chơi trong game.
-- [ ] Khép các góc vát của Magnetron, Blazing Devil và Forsaken. Giữ bốn lối vào và thử đặt sân sát mạch nước hoặc dung nham.
+- [x] Đợt 7 · Dời cả hai nguồn bọt, kiểm tra cột nước và hướng bọt ở bốn góc xoay bằng thư viện Vanilla 26.3.
+- [x] Đợt 7 · Khép góc vát của Magnetron, Blazing Devil và Forsaken. Kiểm tra mái, cạnh tường và bốn dải cửa rộng 5 block trong ZIP.
+- [ ] Thử lực đẩy lên người chơi, mực nước tự nhiên và vật phẩm nổi ở đền Hullbreaker.
+- [ ] Thử ba sân ngầm sát mạch nước hoặc dung nham, kiểm tra cả đường đi bên ngoài cửa.
 
 ## Cách hoạt động trong bản thử
 
@@ -61,7 +63,7 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 |---|---|---|
 | `witch_sister` | Đầm lầy thường và ngập mặn, ba trụ trăng khuyết | Cây, nước và hai điểm triệu hồi phụ |
 | `warped_mosco` | Rừng Warped, hang ở Y 55 | Cửa hang, dòng dung nham và khoảng bay |
-| `hullbreaker` | Đáy biển sâu, tám cột, hai khối cát linh hồn đang bị che | Sửa nguồn bọt, thử mực nước tự nhiên, vật phẩm nổi và đường lao |
+| `hullbreaker` | Đáy biển sâu, tám cột, hai nguồn bọt ngoài vòng chiến đấu | Thử mực nước tự nhiên, vật phẩm nổi và đường lao |
 | `tremorzilla` | Hai cánh La Mã nối bằng Jigsaw | Mối ghép, tường trục ngắn, vòng nổ và tia chéo |
 | `void_worm` | Đảo nâng trên End Highlands và Midlands | Khoảng cách tới mép vực và thân giun |
 | `luxtructosaurus` | Nether Wastes và Basalt Deltas, Y 55 | Trần vòm, đường thoát và dung nham |
@@ -110,6 +112,9 @@ Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh cò
 | Lối vào | 19 mẫu đơn có bốn dải rộng 5 block thông từ tâm đến mép sân, cao ít nhất 2 block, có nền và đúng môi trường nước hoặc không khí. Với Tremorzilla, mô phỏng đi qua các ô kề cạnh tìm được đường tới cả bốn phía khi cho phép lên xuống 1 block và tính mặt trên của phiến đá. Chưa mô phỏng va chạm chi tiết của người chơi. |
 
 ## Nhật ký
+
+- Đợt 7 · Tái hiện lỗi trên ZIP trước sửa. Dời cát linh hồn về (−7, −16) và (7, 16). [Phép thử Vanilla](../tests/CheckV4Bubbles.java) đọc NBT đã chuyển phiên bản từ ZIP hợp nhất, cho hai cột bọt hướng lên cao 12 block ở cả bốn hướng. Khi đặt gạch ở tầng 6 chỉ còn 5 tầng bọt. Chưa kiểm tra lịch cập nhật block hay người chơi trên Paper.
+- Đợt 7 · Khép 20 cột mỗi sân ngầm. [Kiểm tra mẫu](../tests/check_v4_sanctuaries.py) không còn tìm thấy khe ngoài cửa ở ba sân và hai hang Nether. Đã cập nhật sơ đồ. Validator nguồn đạt 0 lỗi, 0 cảnh báo, bộ đọc Vanilla đạt 3.062 hàm. Thay đổi chỉ áp dụng khi đặt mẫu mới, không sửa công trình đã sinh.
 
 - Đợt 6 · Dựng lại gói nội bộ, chạy `check_v4_sanctuaries.py --local` và `check_v4_distribution.py --local` đạt. Mô phỏng 64 seed vẫn cho 152.034 điểm trước khi lọc biome. Kiểm tra bổ sung phát hiện hai nguồn bọt bị chặn và ba sân hở góc. Chưa sửa mẫu, chưa sinh chunk trên Paper.
 

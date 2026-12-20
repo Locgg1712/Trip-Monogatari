@@ -221,7 +221,8 @@ def terrain(name, site):
             blocks[x, h, z] = site.light
             blocks[x, h + 1, z] = "prismarine"
             if i in (1, 5):
-                blocks[x, 0, z // abs(z) * 17] = "soul_sand"
+                # One block inward from the pillar foot, outside the combat disc.
+                blocks[x, 0, z // abs(z) * 16] = "soul_sand"
         elif end:
             for y in range(h + 1, h + 5):
                 blocks[x, y, z] = "obsidian"

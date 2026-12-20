@@ -33,7 +33,7 @@ python tools/prepare_boss_v4.py
 
 Công cụ đối chiếu SHA-512 của hai RP với `external-packs/MANIFEST_26_3.json`. Với Stellarity, công cụ tra cứu trên Modrinth theo SHA-512. Nếu không tìm thấy bản khớp, đặt bản gốc đúng mã vào `external-packs/resourcepacks-26.3/Stellarity-6.0.1-RP.zip` rồi chạy lại. Tệp có sẵn sai mã sẽ được giữ nguyên và báo lỗi. Khi thiếu RP, công cụ vẫn dựng và kiểm tra gói nội bộ nhưng trả mã lỗi cho lần thử hợp nhất.
 
-Paper 26.3 build 220 và Vanilla Server 26.3 được kiểm tra theo mã băm từ nhà phát hành, lưu ở `out/v4_dependencies/`. Công cụ dùng thư viện Vanilla để chạy `tests/CheckBossCommands.java` trên bốn nhóm hàm trong ZIP vừa dựng. Mỗi lần chạy đều cần mạng để lấy thông tin phiên bản, kể cả khi dùng `--local` để bỏ qua hai RP ngoài. Công cụ không khởi động máy chủ, chấp thuận EULA hay sửa thế giới.
+Paper 26.3 build 220 và Vanilla Server 26.3 được kiểm tra theo mã băm từ nhà phát hành, lưu ở `out/v4_dependencies/`. Công cụ dùng thư viện Vanilla để chạy `tests/CheckBossCommands.java` trên bốn nhóm hàm trong ZIP vừa dựng. Sau đó `tests/CheckV4Bubbles.java` nạp mẫu đền bằng bộ chuyển đổi phiên bản NBT của Vanilla và gọi mã tạo bọt ở bốn hướng. Phép thử dùng vùng nước mô phỏng, chưa đo lực đẩy người chơi. Mỗi lần chạy đều cần mạng để lấy thông tin phiên bản, kể cả khi dùng `--local` để bỏ qua hai RP ngoài. Công cụ không khởi động máy chủ, chấp thuận EULA hay sửa thế giới.
 
 Để kiểm tra riêng công cụ bằng dữ liệu giả lập khi ngoại tuyến, chạy `python tests/check_v4_dependencies.py`.
 

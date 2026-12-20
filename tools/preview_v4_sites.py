@@ -106,6 +106,8 @@ def draw(dp):
                 u, v = cx + a * scale, cz + b * scale
                 if h:
                     color = "#e9af79" if h >= 3 else "#ac634c"
+                elif floor == "soul_sand":
+                    color = "#ff91e2"
                 elif name == "hullbreaker":
                     color = "#507eb0" if "dark" in floor else "#82b7e8"
                 else:
@@ -117,6 +119,7 @@ def draw(dp):
     label(755, 2338, "Viền cam gồm cả cột, đèn và bậc thấp.", 21)
     label(755, 2376, "Màu xanh đậm thể hiện họa tiết sàn.", 21)
     label(755, 2414, "Địa hình ngoài công trình tùy theo seed.", 21)
+    label(755, 2452, "Ô hồng là nguồn bọt ở đền Hullbreaker.", 21, "#ff91e2")
     return img
 
 

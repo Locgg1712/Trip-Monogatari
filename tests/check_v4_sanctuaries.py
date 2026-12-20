@@ -103,6 +103,38 @@ def check_clearance(dp, name, blocks, center):
                 assert accepts(rules("sister_room"), dx=x, dz=z), (case, x, z)
 
 
+def check_water_columns(blocks, center):
+    """Each soul sand source needs a continuous 12-block shaft above it."""
+    cx, cy, cz = center
+    sources = [(x, y, z) for (x, y, z), block in blocks.items() if block == "soul_sand"]
+    assert len(sources) == 2
+    assert {(x - cx, z - cz) for x, _, z in sources} == {(7, 16), (-7, -16)}
+    for x, y, z in sources:
+        assert y == cy - 1 and (x - cx) ** 2 + (z - cz) ** 2 > 17**2
+        for height in range(1, 13):
+            assert blocks.get((x, y + height, z)) == "water", ("hullbreaker", x, y + height, z)
+
+
+def check_shell(name, blocks, center):
+    """Only intentional five-wide gates may touch unplaced terrain.
+
+    A fluid above the roof or just outside any diagonal step must meet a
+    solid block first. Test from the interior to include omitted NBT cells.
+    """
+    cx, cy, cz = center
+    leaks = []
+    for (x, y, z), block in blocks.items():
+        if block != "air":
+            continue
+        if (x, y + 1, z) not in blocks:
+            leaks.append((x - cx, y - cy + 1, z - cz, "roof"))
+        if min(abs(x - cx), abs(z - cz)) <= 2:
+            continue
+        if any((x + dx, y, z + dz) not in blocks for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            leaks.append((x - cx, y - cy + 1, z - cz, "side"))
+    assert not leaks, (name, len(leaks), leaks[:3])
+
+
 def check_world(dp):
     def load(key):
         return json.loads(dp.read(DATA + key + ".json"))
@@ -127,6 +159,10 @@ def check_world(dp):
         assert max(size) <= 48
         (((x, y, z), tags),) = markers
         check_clearance(dp, n, blocks, (x, y, z))
+        if n == "hullbreaker":
+            check_water_columns(blocks, (x, y, z))
+        if cfg["step"] == "underground_structures":
+            check_shell(n, blocks, (x, y, z))
         assert x == z == 23 and "tm.marker" in tags
         if n in COURTS:
             assert "tm.v4.guard." + n in tags
@@ -138,7 +174,7 @@ def check_world(dp):
         medium = "water" if n == "hullbreaker" else "air"
         rim = radius + 4 if n in COURTS else 23
         for a, b in product(range(-rim, rim + 1), repeat=2):
-            if a * a + b * b > radius**2 and min(abs(a), abs(b)) > 1:
+            if a * a + b * b > radius**2 and min(abs(a), abs(b)) > 2:
                 continue
             assert blocks[x + a, y - 1, z + b] not in ("air", "water", "lava"), (n, a, b)
             clear = 10 if medium == "water" else 6
@@ -152,7 +188,9 @@ def check_world(dp):
             (25 - offset if half == "west" else 0, 0, 23)
         ]
         if half == "west":
-            assert len(markers) == 1 and markers[0][0] == (25, 2, 23) and "tm.sa_tremorzilla" in markers[0][1]
+            assert (
+                len(markers) == 1 and markers[0][0] == (25, 2, 23) and "tm.sa_tremorzilla" in markers[0][1]
+            )
         else:
             assert not markers
         full.update({(x + offset, y, z): v for (x, y, z), v in blocks.items()})

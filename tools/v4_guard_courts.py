@@ -88,9 +88,10 @@ def court_blocks(c):
     r = c.radius
     rim = r + 4
     buried = c.level is not None
+    bevel = 2 * rim - 6
     for x, z in product(range(-rim, rim + 1), repeat=2):
         edge, axis = sorted((abs(x), abs(z)), reverse=True)
-        if abs(x) + abs(z) > 2 * rim - 6:
+        if edge + axis > bevel:
             continue
         d = hypot(x, z)
         seam = inlay(c.motif, x, z, d, r)
@@ -107,7 +108,10 @@ def court_blocks(c):
         if edge > r and axis <= 2:
             blocks[x, 0, z] = c.stone
         if bank and axis > 2:
-            limit = 15 if buried and edge == rim else 1 + ((x * 3 + z * 7) % 5 == 0)
+            # At the bevel, an interior column can border unplaced terrain
+            # even when neither coordinate reaches the square rim.
+            exterior = edge == rim or edge + axis == bevel
+            limit = 15 if buried and exterior else 1 + ((x * 3 + z * 7) % 5 == 0)
         else:
             limit = 0
         for y in range(1, 17):
