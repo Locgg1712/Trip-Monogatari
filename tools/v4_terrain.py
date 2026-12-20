@@ -16,6 +16,7 @@ from import_arena_schematic import (
     TAG_STRING,
     TAG_LIST,
     TAG_DOUBLE,
+    TAG_FLOAT,
 )
 
 
@@ -104,6 +105,40 @@ def read(path):
     return read_typed_nbt(gzip.decompress(path.read_bytes()))[1][1]
 
 
+def torch_bracket(entity):
+    """Keep the decorative slab but avoid a hanging entity's absolute block_pos.
+
+    Place the display in the torch cell, against the supporting wall. Vanilla
+    rotates both the fractional position and the original yaw with the piece.
+    """
+    old = entity["nbt"][1]
+    if old["Item"][1]["id"][1] != "minecraft:cobblestone_slab":
+        raise ValueError("Unexpected functional item in Colosseum frame")
+    x, y, z = entity["blockPos"][1][1]
+    dx, dz = {2: (0, 1), 3: (0, -1), 4: (1, 0), 5: (-1, 0)}[old["Facing"][1]]
+    entity["pos"] = nbt_list(TAG_DOUBLE, [x + 0.5 + dx * 0.36, y + 0.41, z + 0.5 + dz * 0.36])
+    identity = nbt_list(TAG_FLOAT, [0, 0, 0, 1])
+    entity["nbt"] = (
+        TAG_COMPOUND,
+        {
+            "id": (TAG_STRING, "minecraft:item_display"),
+            "Tags": nbt_list(TAG_STRING, ["tm.v4.torch_bracket", "smithed.entity"]),
+            "Rotation": old["Rotation"],
+            "item": old["Item"],
+            "item_display": (TAG_STRING, "fixed"),
+            "transformation": (
+                TAG_COMPOUND,
+                {
+                    "translation": nbt_list(TAG_FLOAT, [0, 0, 0]),
+                    "scale": nbt_list(TAG_FLOAT, [0.55, 0.55, 0.26]),
+                    "left_rotation": identity,
+                    "right_rotation": identity,
+                },
+            ),
+        },
+    )
+
+
 def widen(data):
     """Insert five rows on each side of the central axis. Never duplicate the
     west/east jigsaw connector, stair ring, block entities or frame entities."""
@@ -133,6 +168,8 @@ def widen(data):
             z = e["blockPos"][1][1][2]
             for field in ("pos", "blockPos"):
                 e[field][1][1][2] += 0 if z < 14 else 5 if z <= 22 else 10
+            if e["nbt"][1]["id"][1] == "minecraft:item_frame":
+                torch_bracket(e)
         save(path, root)
     quest = data / "advancement/quests/ch6_tremorzilla_arena.json"
     content = json.loads(quest.read_bytes())

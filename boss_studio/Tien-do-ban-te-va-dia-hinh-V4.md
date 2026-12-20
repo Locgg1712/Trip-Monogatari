@@ -45,7 +45,8 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [x] Đợt 7 · Dời cả hai nguồn bọt, kiểm tra cột nước và hướng bọt ở bốn góc xoay bằng thư viện Vanilla 26.3.
 - [x] Đợt 7 · Khép góc vát của Magnetron, Blazing Devil và Forsaken. Kiểm tra mái, cạnh tường và bốn dải cửa rộng 5 block trong ZIP.
 - [x] Đợt 8 · Chạy GameTest với người chơi Survival giả lập và sáu bàn tế. Kiểm tra số lễ vật, giữ và nhả chồng vật phẩm, thời điểm sinh và hai nguồn bọt sau khi đặt đền.
-- [ ] Sửa 20 lỗi vị trí khung vật phẩm khi đặt hai nửa sân Tremorzilla trên Vanilla 26.3.
+- [x] Đợt 9 · Sửa 20 lỗi khung trang trí sân Tremorzilla. Kiểm tra vị trí và hướng ở bốn góc xoay bằng Vanilla GameTest.
+- [ ] Xem trực tiếp khoảng cách phiến đá với đuốc tường và mối ghép hai nửa khi sinh bằng Jigsaw.
 - [ ] Thử trên Paper với hai người ném lễ vật cùng lúc, thoát vào lại và tải lại chunk giữa nghi thức.
 - [ ] Thử lực đẩy lên người chơi, mực nước tự nhiên và vật phẩm nổi ở đền Hullbreaker.
 - [ ] Thử ba sân ngầm sát mạch nước hoặc dung nham, kiểm tra cả đường đi bên ngoài cửa.
@@ -115,6 +116,8 @@ Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh cò
 | Lối vào | 19 mẫu đơn có bốn dải rộng 5 block thông từ tâm đến mép sân, cao ít nhất 2 block, có nền và đúng môi trường nước hoặc không khí. Với Tremorzilla, mô phỏng đi qua các ô kề cạnh tìm được đường tới cả bốn phía khi cho phép lên xuống 1 block và tính mặt trên của phiến đá. Chưa mô phỏng va chạm chi tiết của người chơi. |
 
 ## Nhật ký
+
+- Đợt 9 · 20 khung cũ thiếu `block_pos` hợp lệ trên Vanilla 26.3. Trong mẫu V4 mới, đổi thành `item_display` chứa cùng phiến đá, không còn khung để xoay hoặc lấy vật phẩm. Đặt cả hai nửa ở bốn hướng, mỗi lần đủ 20 phiến đá trùng ô đuốc, quay lưng vào tường gạch nứt. Không còn lỗi trong log. Đây là phép đặt mẫu bằng lệnh, chưa kiểm tra sinh tự nhiên. Validator nguồn đạt, lint 26.3 có 0 lỗi và 13 cảnh báo cũ ở cổng End và sách khởi đầu.
 
 - Đợt 8 · [Vanilla GameTest](../tests/check_v4_rituals.py) đặt mẫu bằng lệnh, chạy hàm bàn tế mỗi tick và dùng marker thay boss. Xác nhận đủ [sáu kịch bản](../tests/CheckV4Rituals.java) dưới đây. Bộ đọc lệnh đạt 3.063 hàm. Khi đặt hai nửa đấu trường, log vẫn có 20 lỗi `Block-attached entity at invalid position: null` ứng với 20 khung vật phẩm.
 - Đợt 8 · Tam Tỷ sinh thất bại từng để lại dấu giữ vật phẩm tại tick 61. Sau sửa, nhả chồng đủ 3 món và cho nhặt ngay. Chặn điểm sinh Void Worm hoặc đưa người chơi ra xa Luxtructosaurus từ tick 30 cũng giữ đủ 3 món, không gọi hàm sinh boss.

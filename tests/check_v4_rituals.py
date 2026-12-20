@@ -77,6 +77,14 @@ def run(pack, bundle):
             check=True,
             timeout=150,
         )
+        # GameTest can report success even when Vanilla failed to load e.g.
+        # a decoration or command function. Treat those errors as failures.
+        errors = [
+            line
+            for line in (folder / "logs/latest.log").read_text(encoding="utf8").splitlines()
+            if "/ERROR]" in line
+        ]
+        assert not errors, errors[:3]
         cases = ET.parse(folder / "report.xml").findall(".//testcase")
         assert len(cases) == 1 and cases[0].get("name") == "v4:rituals" and not list(cases[0])
 

@@ -89,6 +89,26 @@ class CheckV4Rituals {
         }
     }
 
+    void checkBrackets() {
+        command("scoreboard players set #mounted tm.misc 0");
+        command("execute as @e[type=item_display,tag=tm.v4.torch_bracket," +
+            "nbt={item:{id:\"minecraft:cobblestone_slab\"},item_display:\"fixed\"}] at @s " +
+            "if block ~ ~ ~ minecraft:wall_torch if block ^ ^ ^-0.4 minecraft:cracked_stone_bricks " +
+            "run scoreboard players add #mounted tm.misc 1");
+        check("if score #mounted tm.misc matches 20");
+        check("unless entity @e[type=item_frame]");
+    }
+
+    void rotatedArena(String rotation, int x, int z, int dx, int dz) {
+        command("kill @e[type=!player,distance=..40]");
+        command("place template trip_monogatari:tremorzilla_arena_west ~" + x + " ~-2 ~" + z + " " + rotation);
+        command("place template trip_monogatari:tremorzilla_arena_east ~" + (x + dx) +
+            " ~-2 ~" + (z + dz) + " " + rotation);
+        check("if entity " + ALTAR);
+        checkBrackets();
+        System.out.println("OK Tremorzilla / " + rotation);
+    }
+
     void finish(Scenario scene) {
         boolean success = scene == Scenario.SINGLE || scene == Scenario.WATER || scene == Scenario.TWO_STACKS;
         boolean attempted = success || scene == Scenario.NO_SPAWN;
@@ -98,6 +118,7 @@ class CheckV4Rituals {
         check("unless entity @e[tag=tm.sa_offering]");
         if (scene == Scenario.SINGLE) {
             check("unless entity @e[tag=first]");
+            checkBrackets();
         } else {
             check("if entity @e[tag=first,nbt={PickupDelay:0s,Item:{count:" + (success ? 2 : 3) + "}}]");
         }
@@ -124,6 +145,8 @@ class CheckV4Rituals {
         for (String name : new String[]{"tm.misc", "tm.clock", "tm.sa_cd"}) {
             command("scoreboard objectives add " + name + " dummy");
         }
+        // Vanilla place checks the unrotated extent from each rotated origin.
+        command("forceload add ~-32 ~-32 ~56 ~76");
         for (var scene : Scenario.values()) {
             int base = 1 + 64 * scene.ordinal();
             helper.runAtTickTime(base, () -> start(scene));
@@ -141,7 +164,11 @@ class CheckV4Rituals {
             }
             helper.runAtTickTime(base + 61, () -> finish(scene));
         }
-        helper.runAtTickTime(64 * Scenario.values().length, helper::succeed);
+        int end = 64 * Scenario.values().length;
+        helper.runAtTickTime(end, () -> rotatedArena("clockwise_90", 23, -25, 0, 26));
+        helper.runAtTickTime(end + 2, () -> rotatedArena("180", 25, 23, -26, 0));
+        helper.runAtTickTime(end + 4, () -> rotatedArena("counterclockwise_90", -23, 25, 0, -26));
+        helper.runAtTickTime(end + 6, helper::succeed);
     }
 
     public static void main(String[] args) throws Exception {

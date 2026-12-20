@@ -12,7 +12,7 @@ Xem [tiến độ bàn tế và địa hình](Tien-do-ban-te-va-dia-hinh-V4.md) 
 
 ## Điểm tiếp tục
 
-Sửa khung trang trí Tremorzilla. Thử trên Paper với hai người, kiểm tra vùng trúng và các trường hợp tải lại chunk.
+Thử đường gọi boss thật trong thế giới tạm. Xem mối ghép, hiệu ứng và vùng trúng trên Paper với Vanilla Client.
 
 ### Nhật ký tiến độ
 
@@ -20,6 +20,7 @@ Sau mỗi phần việc, sửa ngay dòng liên quan trong bảng, cập nhật 
 
 | Ngày | Phạm vi | Đã làm và kiểm tra | Còn lại |
 |---|---|---|---|
+| 20/12/2026 | Đợt 9 · Tremorzilla | Đổi 20 khung ở đuốc tường sang phiến đá trang trí bằng item_display. GameTest kiểm tra 20 vị trí ở cả bốn hướng, log sạch lỗi. | Thử đường gọi boss thật trong thế giới tạm. Xem mối ghép, hiệu ứng và vùng trúng trên Paper với Vanilla Client. |
 | 20/12/2026 | Đợt 8 · Nghi thức | Sửa nhả lễ vật khi gọi boss thất bại, chặn marker trùng vị trí. Sáu trường hợp Vanilla GameTest đạt với boss giả lập. | Sửa khung trang trí Tremorzilla. Thử trên Paper với hai người, kiểm tra vùng trúng và các trường hợp tải lại chunk. |
 | 20/12/2026 | Đợt 7 · Địa hình | Sửa hai nguồn bọt Hullbreaker và góc tường ba sân ngầm. Đã kiểm tra NBT, mã tạo bọt Vanilla và bốn lối vào. [Chi tiết](Tien-do-ban-te-va-dia-hinh-V4.md). | Kiểm tra lễ vật khi nghi thức bị ngắt. Thử lực đẩy, nước tràn và vùng trúng Void Worm, Tremorzilla trong game. |
 | 20/12/2026 | Gói hợp nhất V4 | Dựng với hai RP ngoài. Năm bộ kiểm tra đạt, gồm 55 clip và 84 mẫu vùng đánh. Vanilla 26.3 biên dịch đủ 3.062 hàm thuộc bốn nhóm, 0 lỗi. | Xem texture trên client, đối chiếu vùng trúng của 55 chiêu trong 20 trận và đo TPS solo, tổ đội. |
