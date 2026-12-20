@@ -52,6 +52,8 @@ Bộ dựng tạo 22 tệp trong `out/boss_v4/models/`, có sẵn texture và 55
 
 Các mốc trong `tools/v4_clips.py`, `tools/v4_raid_clips.py` và `tools/v4_world_clips.py` tính theo tick. Sửa các mốc này rồi dựng lại để bản Blockbench và datapack cùng dùng một bộ chuyển động. Khi dựng lại, công cụ ghi đè các tệp trong thư mục đầu ra. Hãy lưu riêng các thay đổi thủ công trong Blockbench.
 
+Để dựng video so sánh 20 trận, cài FFmpeg, ffprobe và phông DejaVu Sans Bold. Sau khi dựng gói, chạy `python tools/preview_skill_clips.py` để tạo `out/boss_v4/Trip-55-Animations.mp4`. Có thể dựng lại từng trận, ví dụ `python tools/preview_skill_clips.py 7 9`, rồi ghép các đoạn bằng `python tools/preview_skill_clips.py --join`. Mỗi chương tương ứng một trận theo thứ tự trong đặc tả.
+
 ## Tái tạo từ mã nguồn
 
 Chạy từ gốc repo bằng Python 3.12. Cài boss_studio/requirements.txt. Khôi phục hai ZIP tài nguyên theo external-packs/MANIFEST_26_3.json vào external-packs/resourcepacks-26.3. Builder kiểm SHA-512 trước khi ghép. Dùng JDK 25 và Gradle 9.9.3 cho plugin.

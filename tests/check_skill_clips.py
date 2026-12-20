@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from v4_ai import ROSTER, ROTATIONS, SUMMON, SHOGUN
 from v4_rig import BossRig
 from v4_clips import last_wave
+from v4_world_clips import WORM_LINKS
 
 OUT = ROOT / "out/boss_v4"
 EXPECTED = {m.id for group in ROSTER.values() for m in group}
@@ -31,6 +32,21 @@ def validate_clip(clip, model):
             assert np.isfinite(values).all() and np.allclose(values[0], values[-1])
             fingerprint.append((track["name"], channel, values.tobytes()))
     return tuple(sorted(fingerprint))
+
+
+def check_spine(rig, clip):
+    ids = {g["name"]: g["uuid"] for g in rig.model["groups"]}
+    chain = [rig.parts[ids[name]].part_name for name in WORM_LINKS]
+    rest = None
+    for t in range(0, round(20 * clip["length"]) + 1, 2):
+        frame = dict(rig.pose(clip["name"], t / (20 * clip["length"])))
+        positions = np.array(
+            [np.fromstring(frame[b][1:-1].replace("f", ""), sep=",").reshape(4, 4)[:3, 3] for b in chain]
+        )
+        lengths = np.linalg.norm(np.diff(positions, axis=0), axis=1)
+        if rest is None:
+            rest = lengths
+        assert np.allclose(lengths, rest, atol=0.0001), (clip["name"], t)
 
 
 def test_clips():
@@ -61,6 +77,16 @@ def test_clips():
                 seen.add(move.id)
                 pose = base + "pose/" + move.key
                 assert read(pose)
+                if name == "void_worm":
+                    check_spine(rig, clip)
+                # First interpolated target must be the editor pose two ticks
+                # ahead for every display, even if it was static last cast.
+                first = read(pose + "/0")
+                for part, matrix in rig.pose(move.id, 0.1 / clip["length"]):
+                    assert any(
+                        f"tag=tm.p.{part}," in line and "transformation:" + matrix in line
+                        for line in first.splitlines()
+                    ), (move.id, part)
                 if move == SUMMON:
                     assert pose in read(base + "intro")
                 else:
