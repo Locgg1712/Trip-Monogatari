@@ -14,6 +14,58 @@ from v4_terrain import COURTS, PEDESTAL
 from prepare_boss_v4 import classpath, VERSION, CACHE
 
 
+def include_moves(dp, z, folder, base):
+    """Record successful transform writes and wave dispatches in the temporary pack."""
+    from v4_ai import ROTATIONS, SHOGUN, SUMMON, slots
+
+    functions = base + "function/"
+    root = functions + "dp_boss/v4/"
+    for key in (
+        "dp_boss/hitbox_sync_dispatch",
+        "boss_system/plague/apply_stack",
+        "vfx/shared/recovery/cue",
+    ):
+        path = functions + key + ".mcfunction"
+        z.writestr(path, dp.read(path))
+    quiet = base + "predicate/v4_quiet.json"
+    z.writestr(quiet, dp.read(quiet))
+    for path in dp.namelist():
+        if path.startswith(functions + "dp_boss/hitbox_sync/"):
+            z.writestr(path, dp.read(path))
+        if not path.startswith(root) or not path.endswith(".mcfunction"):
+            continue
+        source = dp.read(path).decode()
+        if "/pose/" in path and "transformation:" in source:
+            lines = []
+            for line in source.splitlines():
+                if "transformation:" in line:
+                    line = line.replace(
+                        "run data merge", "store success score #write tm.misc run data merge"
+                    )
+                    lines.extend(
+                        [
+                            "scoreboard players set #write tm.misc 0",
+                            line,
+                            "scoreboard players operation #writes tm.misc += #write tm.misc",
+                        ]
+                    )
+                else:
+                    lines.append(line)
+            source = "\n".join(lines) + "\n"
+        if "/wave_" in path:
+            source = "scoreboard players add #waves tm.misc 1\n" + source
+        z.writestr(path, source)
+    moves = [(SUMMON.id, "witch_kaidaia", 0, "intro")]
+    for name in ROTATIONS:
+        for mode, m in slots(name).items():
+            if m.id != "CovenStar":
+                moves.append((m.id, name, mode, f"arena/{name}/{m.key}/begin"))
+    for mode, key in enumerate(("dash", "guard", "storm"), 2):
+        moves.append((SHOGUN[key].id, "master_samurai", mode, "begin/" + key))
+    assert len({m[0] for m in moves}) == len(moves) == 55
+    (folder / "moves.txt").write_text("".join("%s %s %s %s\n" % m for m in moves))
+
+
 def fixture(pack, folder):
     # Keep unrelated tick and load functions out of this world.
     target = folder / "packs" / "trip.zip"
@@ -28,7 +80,7 @@ def fixture(pack, folder):
                     "type": "minecraft:function",
                     "environment": "minecraft:default",
                     "function": "v4:rituals",
-                    "max_ticks": 700,
+                    "max_ticks": 820,
                     "structure": "minecraft:empty",
                 }
             ),
@@ -62,6 +114,7 @@ def fixture(pack, folder):
             for stem in ("fixed_", "claim_", "exec_"):
                 path = functions + "structure_boss/" + stem + boss + ".mcfunction"
                 z.writestr(path, dp.read(path))
+        include_moves(dp, z, folder, base)
         expected = []
         for boss in (*COURTS, *PEDESTAL, "witch_malificaia", "witch_sylvanaia"):
             boss = "witch_kaidaia" if boss == "witch_sister" else boss

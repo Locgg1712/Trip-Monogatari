@@ -77,7 +77,7 @@ def common(dp):
         [
             json.dumps(
                 {
-                    "condition": "minecraft:entity_properties",
+                    "type": "minecraft:entity_properties",
                     "entity": "this",
                     "predicate": {"flags": {"is_sneaking": True}},
                 }

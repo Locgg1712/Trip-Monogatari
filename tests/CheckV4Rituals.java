@@ -193,6 +193,68 @@ class CheckV4Rituals {
         System.out.println("OK " + scene.site + " / " + scene);
     }
 
+    // Advance the actual cast functions without waiting for random AI selection.
+    // Logical updates run back to back, so this does not measure wall-clock timing.
+    static final String V4 = "function trip_monogatari:dp_boss/v4/";
+
+    void move(String row) {
+        var fields = row.split(" ");
+        String id = fields[0], boss = fields[1], begin = fields[3];
+        int mode = Integer.parseInt(fields[2]);
+        boolean intro = mode == 0, shogun = boss.equals("master_samurai");
+        String core = "@n[tag=tm.dp_boss_core,tag=tm.bid." + boss + "]";
+        String caster = "execute as " + core + " at @s run ";
+        String tick = caster + V4 + (shogun ? "tick" : "arena/tick");
+        command("kill @e[type=!player,distance=..48]");
+        command("tp @a ~ ~ ~4");
+        command("function trip_monogatari:dp_boss/spawn/" + boss);
+        command(caster + "scoreboard players operation #c_uid tm.boss_uid = @s tm.boss_uid");
+        command(caster + "tp @s ~ ~ ~ 0 0");
+        if (!intro) command(tick);
+        command("scoreboard players set #writes tm.misc 0");
+        command("scoreboard players set #waves tm.misc 0");
+        if (!intro) {
+            command("tag @a add tm.v4.target");
+            command(caster + V4 + begin);
+            command("tag @a remove tm.v4.target");
+            check("if score " + core + " v4.mode matches " + mode);
+            check("if entity @e[tag=tm.v4.lock]");
+        }
+        boolean recovered = false, guarded = false;
+        int steps = 0;
+        while (++steps <= 150) {
+            command(tick);
+            if (intro) {
+                if (steps == 18) break;
+                continue;
+            }
+            if (shogun && mode == 3 && command("execute if entity @e[tag=tm.v4.guard]")) guarded = true;
+            if (command("execute if score " + core + " v4.mode matches " + (shogun ? 5 : 3))) recovered = true;
+            if (command("execute if score " + core + " v4.mode matches 0")) break;
+        }
+        helper.assertTrue(intro || recovered, id + " skipped recovery");
+        helper.assertTrue(steps <= 150, id + " did not release");
+        if (shogun && mode == 3) helper.assertTrue(guarded, id + " missing parry window");
+        if (!intro && !shogun) check("if score #waves tm.misc matches 1..");
+        check("if score #writes tm.misc matches 2..");
+        check("unless entity @e[tag=tm.v4.lock]");
+        check("unless entity @e[tag=tm.v4.winding]");
+        check("unless entity @e[tag=tm.v4.focus]");
+        check("if score " + core + " v4.mode matches 0");
+        System.out.println("OK move " + id + " / " + steps);
+    }
+
+    void setupMoves() {
+        command("kill @e[type=!player,distance=..48]");
+        command("fill ~-16 ~-1 ~-16 ~16 ~-1 ~16 stone");
+        command("fill ~-16 ~ ~-16 ~16 ~14 ~16 air");
+        command("effect give @a minecraft:resistance infinite 10 true");
+        for (String name : new String[]{"v4.mode", "v4.time", "v4.cd", "v4.ult", "v4.prev", "v4.wait",
+                "v4.hits", "v4.first", "v4.second", "v4.aim", "tm.boss_moving", "tm.plague", "tm.plague_exp"}) {
+            command("scoreboard objectives add " + name + " dummy");
+        }
+    }
+
     void run() {
         // The stock in-level helper hardcodes creative mode in 26.3. Use the
         // Survival mock with the same in-memory GameTest transport instead.
@@ -234,13 +296,21 @@ class CheckV4Rituals {
             helper.runAtTickTime(t, () -> court(rig.name()));
             t += 3;
         }
+        helper.runAtTickTime(t++, this::setupMoves);
+        for (var row : moves) {
+            helper.runAtTickTime(t, () -> move(row));
+            t += 2;
+        }
         helper.runAtTickTime(t, () -> {
             helper.assertTrue(checked.equals(rigs.keySet()), "Not all 22 rigs were verified");
             helper.succeed();
         });
     }
 
+    static java.util.List<String> moves;
+
     public static void main(String[] args) throws Exception {
+        moves = java.nio.file.Files.readAllLines(java.nio.file.Path.of("moves.txt"));
         for (var row : java.nio.file.Files.readAllLines(java.nio.file.Path.of("rigs.txt"))) {
             String[] fields = row.split(" ");
             rigs.put(fields[0], new Rig(fields[0], Integer.parseInt(fields[1]),

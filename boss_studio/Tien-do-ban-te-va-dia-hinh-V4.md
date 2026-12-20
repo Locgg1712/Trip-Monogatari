@@ -118,6 +118,8 @@ Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh cò
 
 ## Nhật ký
 
+- Đợt 11 · Sửa điều kiện đi rón rén của Forsaken, đổi trường `condition` sang `type` để bộ nạp 26.3 đọc được. [GameTest riêng của boss](../tests/check_v4_rituals.py) chạy đủ 55 mã chiêu. Khi nạp cả lõi, phát hiện thêm 4 advancement nguyên tố và 12 loot table sai cấu trúc, cùng các tham chiếu cần datapack nền. Chưa xác nhận nạp trọn bộ.
+
 - Đợt 10 · Chuyển [bộ thử](../tests/check_v4_rituals.py) sang dùng hàm sinh boss từ ZIP. Ở sáu bàn tế, thử chín trường hợp gồm cả ba ca hủy, triệu hồi thành công sáu lần, đủ ba chị em phù thủy. Với 14 sân thủ hộ, gọi hàm tiếp cận khi đứng giữa sân và khi có vật cản đều không tạo boss. Khi dọn trống và lùi 5 block, mỗi sân gọi đúng một lần. Đã loại lõi và đặt lại marker, không gọi trùng khi còn dấu đã nhận sân.
 - Đợt 10 · [GameTest 26.3](../tests/CheckV4Rituals.java) xác nhận 22 lõi và điểm neo, 375 phần mô hình và 32 vùng va chạm có cùng mã với boss tương ứng. Log sạch lỗi. Thử trên thế giới tạm với mẫu đặt bằng lệnh và người chơi giả lập. Chưa đánh giá tầm đánh thực tế, hình ảnh trên client, AI cả trận hay TPS.
 
