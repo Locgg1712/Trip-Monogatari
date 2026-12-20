@@ -703,6 +703,66 @@ def write_fn(rel_path: str, lines: list[str]) -> None:
     p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
+def write_animation_functions() -> None:
+    if __package__:
+        from .boss_gaze import GAZE, write_gaze
+    else:
+        from boss_gaze import GAZE, write_gaze
+    assert set(BOSS_SPECS) == set(GAZE)
+    write_gaze(write_fn)
+    write_fn("anim_pose", [
+        "# Procedural Skeletal Animation Keyframes (SLERP via interpolation_duration=4)",
+        "data modify entity @s start_interpolation set value 0",
+        "execute if entity @s[tag=tm.role.head] if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 run return run function trip_monogatari:dp_boss/gaze/idle",
+        "# STATE 1: Telegraph / Windup (arms raised overhead, head back, wings flared)",
+        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [-0.574f,0.0f,0.0f,0.819f]",
+        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [-0.469f,0.0f,0.0f,0.883f]",
+        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.head] run data modify entity @s transformation.left_rotation set value [-0.131f,0.0f,0.0f,0.991f]",
+        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.301f,0.954f]",
+        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.301f,0.954f]",
+        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,0.191f,0.0f,0.982f]",
+        "# STATE 2: Strike / Cleave Impact (arms slam forward, head lunges, tail whips)",
+        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [0.500f,0.0f,0.0f,0.866f]",
+        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [0.342f,0.0f,0.0f,0.940f]",
+        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.head] run data modify entity @s transformation.left_rotation set value [0.131f,0.0f,0.0f,0.991f]",
+        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.216f,0.976f]",
+        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.216f,0.976f]",
+        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,-0.242f,0.0f,0.970f]",
+        "# STATE 0 + WALKING (4-step counter-phase stride)",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.leg_l] run data modify entity @s transformation.left_rotation set value [0.208f,0.0f,0.0f,0.978f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.leg_r] run data modify entity @s transformation.left_rotation set value [-0.208f,0.0f,0.0f,0.978f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [0.191f,0.0f,0.0f,0.982f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [-0.191f,0.0f,0.0f,0.982f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,0.122f,0.0f,0.993f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.191f,0.982f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.191f,0.982f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.leg_l] run data modify entity @s transformation.left_rotation set value [-0.208f,0.0f,0.0f,0.978f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.leg_r] run data modify entity @s transformation.left_rotation set value [0.208f,0.0f,0.0f,0.978f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [-0.191f,0.0f,0.0f,0.982f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [0.191f,0.0f,0.0f,0.982f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,-0.122f,0.0f,0.993f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.191f,0.982f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.191f,0.982f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_anim tm.boss_anim matches 2 run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.0f,1.0f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_anim tm.boss_anim matches 6 run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.0f,1.0f]",
+        "# STATE 0 + IDLE BREATHING (gentle head/arm/tail/wing/glow motion)",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [0.052f,0.0f,0.0f,0.999f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [-0.052f,0.0f,0.0f,0.999f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [-0.052f,0.0f,0.0f,0.999f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [0.052f,0.0f,0.0f,0.999f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,0.070f,0.0f,0.998f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,-0.070f,0.0f,0.998f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.131f,0.991f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.087f,0.996f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.131f,0.991f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.087f,0.996f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.glow] run data modify entity @s transformation.left_rotation set value [0.0f,0.087f,0.0f,0.996f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.glow] run data modify entity @s transformation.left_rotation set value [0.0f,-0.087f,0.0f,0.996f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if entity @s[tag=tm.role.leg_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.0f,1.0f]",
+        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if entity @s[tag=tm.role.leg_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.0f,1.0f]",
+    ])
+
+
 def generate_dp_boss_system(boss_parts_map: dict[str, list[ConsolidatedPart]]) -> dict[str, int]:
     if DP_BOSS_OUT.exists():
         shutil.rmtree(DP_BOSS_OUT)
@@ -843,58 +903,7 @@ def generate_dp_boss_system(boss_parts_map: dict[str, list[ConsolidatedPart]]) -
     ])
 
     # Procedural skeletal pose function (operates on each item_display rig part; preserves translation & scale!)
-    write_fn("anim_pose", [
-        "# Procedural Skeletal Animation Keyframes (SLERP via interpolation_duration=4)",
-        "data modify entity @s start_interpolation set value 0",
-        "# STATE 1: Telegraph / Windup (arms raised overhead, head back, wings flared)",
-        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [-0.574f,0.0f,0.0f,0.819f]",
-        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [-0.469f,0.0f,0.0f,0.883f]",
-        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.head] run data modify entity @s transformation.left_rotation set value [-0.131f,0.0f,0.0f,0.991f]",
-        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.301f,0.954f]",
-        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.301f,0.954f]",
-        "execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,0.191f,0.0f,0.982f]",
-        "# STATE 2: Strike / Cleave Impact (arms slam forward, head lunges, tail whips)",
-        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [0.500f,0.0f,0.0f,0.866f]",
-        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [0.342f,0.0f,0.0f,0.940f]",
-        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.head] run data modify entity @s transformation.left_rotation set value [0.131f,0.0f,0.0f,0.991f]",
-        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.216f,0.976f]",
-        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.216f,0.976f]",
-        "execute if score #c_state tm.boss_state matches 2 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,-0.242f,0.0f,0.970f]",
-        "# STATE 0 + WALKING (4-step counter-phase stride)",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.leg_l] run data modify entity @s transformation.left_rotation set value [0.208f,0.0f,0.0f,0.978f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.leg_r] run data modify entity @s transformation.left_rotation set value [-0.208f,0.0f,0.0f,0.978f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [0.191f,0.0f,0.0f,0.982f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [-0.191f,0.0f,0.0f,0.982f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,0.122f,0.0f,0.993f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.191f,0.982f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.191f,0.982f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.leg_l] run data modify entity @s transformation.left_rotation set value [-0.208f,0.0f,0.0f,0.978f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.leg_r] run data modify entity @s transformation.left_rotation set value [0.208f,0.0f,0.0f,0.978f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [-0.191f,0.0f,0.0f,0.982f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [0.191f,0.0f,0.0f,0.982f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,-0.122f,0.0f,0.993f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.191f,0.982f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 1 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.191f,0.982f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_anim tm.boss_anim matches 2 run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.0f,1.0f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_anim tm.boss_anim matches 6 run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.0f,1.0f]",
-        "# STATE 0 + IDLE BREATHING (gentle head/arm/tail/wing/glow motion)",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.head] run data modify entity @s transformation.left_rotation set value [0.044f,0.0f,0.0f,0.999f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.head] run data modify entity @s transformation.left_rotation set value [-0.044f,0.0f,0.0f,0.999f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [0.052f,0.0f,0.0f,0.999f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [-0.052f,0.0f,0.0f,0.999f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [-0.052f,0.0f,0.0f,0.999f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [0.052f,0.0f,0.0f,0.999f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,0.070f,0.0f,0.998f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.tail] run data modify entity @s transformation.left_rotation set value [0.0f,-0.070f,0.0f,0.998f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.131f,0.991f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.wing_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.087f,0.996f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,-0.131f,0.991f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.wing_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.087f,0.996f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.glow] run data modify entity @s transformation.left_rotation set value [0.0f,0.087f,0.0f,0.996f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.glow] run data modify entity @s transformation.left_rotation set value [0.0f,-0.087f,0.0f,0.996f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if entity @s[tag=tm.role.leg_l] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.0f,1.0f]",
-        "execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if entity @s[tag=tm.role.leg_r] run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.0f,1.0f]",
-    ])
+    write_animation_functions()
 
     # 7. Hitbox sync dispatcher & per-boss multi-part syncs
     multi_hb_bosses = [bid for bid, sp in sorted(BOSS_SPECS.items()) if len(sp.hitboxes) > 1]

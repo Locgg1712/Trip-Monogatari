@@ -1,5 +1,6 @@
 # Procedural Skeletal Animation Keyframes (SLERP via interpolation_duration=4)
 data modify entity @s start_interpolation set value 0
+execute if entity @s[tag=tm.role.head] if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 run return run function trip_monogatari:dp_boss/gaze/idle
 # STATE 1: Telegraph / Windup (arms raised overhead, head back, wings flared)
 execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [-0.574f,0.0f,0.0f,0.819f]
 execute if score #c_state tm.boss_state matches 1 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [-0.469f,0.0f,0.0f,0.883f]
@@ -32,8 +33,6 @@ execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_movin
 execute if score #c_state tm.boss_state matches 0 if score #c_anim tm.boss_anim matches 2 run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.0f,1.0f]
 execute if score #c_state tm.boss_state matches 0 if score #c_anim tm.boss_anim matches 6 run data modify entity @s transformation.left_rotation set value [0.0f,0.0f,0.0f,1.0f]
 # STATE 0 + IDLE BREATHING (gentle head/arm/tail/wing/glow motion)
-execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.head] run data modify entity @s transformation.left_rotation set value [0.044f,0.0f,0.0f,0.999f]
-execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.head] run data modify entity @s transformation.left_rotation set value [-0.044f,0.0f,0.0f,0.999f]
 execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [0.052f,0.0f,0.0f,0.999f]
 execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 4 if entity @s[tag=tm.role.arm_r] run data modify entity @s transformation.left_rotation set value [-0.052f,0.0f,0.0f,0.999f]
 execute if score #c_state tm.boss_state matches 0 if score #c_move tm.boss_moving matches 0 if score #c_anim tm.boss_anim matches 0 if entity @s[tag=tm.role.arm_l] run data modify entity @s transformation.left_rotation set value [-0.052f,0.0f,0.0f,0.999f]
