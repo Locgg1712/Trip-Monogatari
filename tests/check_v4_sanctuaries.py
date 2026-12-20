@@ -26,6 +26,8 @@ def unpack(dp, key):
         p = tuple(b["pos"][1][1])
         assert p not in blocks and all(0 <= i < s for i, s in zip(p, size)), (key, p)
         blocks[p] = palette[b["state"][1]]
+        if blocks[p] == "jigsaw":
+            assert b["nbt"][1]["final_state"][1] == "minecraft:sandstone"
     markers = []
     for e in root["entities"][1][1]:
         obj = e["nbt"][1]
@@ -34,6 +36,71 @@ def unpack(dp, key):
             assert e["pos"][1][1] == [p[0] + 0.5, p[1], p[2] + 0.5]
             markers.append((p, obj["Tags"][1][1]))
     return size, blocks, markers
+
+
+def check_clearance(dp, name, blocks, center):
+    """Evaluate the emitted block checks at four yaw angles, including damaged floors."""
+    # Only the members used by these templates are needed from vanilla tags.
+    types = {
+        "#minecraft:base_stone_overworld": {"stone"},
+        "#minecraft:sand": {"sand"},
+        "#minecraft:logs": {"warped_stem"},
+        "#minecraft:planks": {"dark_oak_planks", "warped_planks"},
+    }
+    for key in ("floor", "air"):
+        values = json.loads(dp.read(DATA + f"tags/block/v4_{key}.json"))["values"]
+        types[f"#trip_monogatari:v4_{key}"] = {
+            block for value in values for block in types.get(value, {value.removeprefix("minecraft:")})
+        }
+
+    def rules(key):
+        content = dp.read(DATA + f"function/summon_altar/{key}.mcfunction").decode().splitlines()
+        assert content[-1] == "return 1"
+        checks = []
+        for line in content[:-1]:
+            assert line.startswith("execute unless block ") and line.endswith(" run return 0")
+            clauses = []
+            for piece in line.removesuffix(" run return 0").split(" unless block ")[1:]:
+                x, y, z, tag = piece.split()
+                clauses.append(
+                    (
+                        tuple(int(s[1:] or 0) for s in (x, y, z)),
+                        types.get(tag, {tag.removeprefix("minecraft:")}),
+                    )
+                )
+            checks.append(clauses)
+        return checks
+
+    water = name == "hullbreaker"
+    guard = name in COURTS
+    base = rules("room_guard" if guard else "spawn_water" if water else "spawn_land")
+    cx, cy, cz = center
+    for angle in range(4):
+
+        def accepts(checks, damaged=None, dx=0, dz=0):
+            def at(point):
+                if damaged and point in damaged:
+                    return damaged[point]
+                x, y, z = point
+                x, z = x + dx, z + dz
+                for _ in range(angle):
+                    x, z = -z, x
+                return blocks.get((cx + x, cy + y, cz + z), "void")
+
+            return all(
+                any(at(point) in allowed for point, allowed in alternatives) for alternatives in checks
+            )
+
+        case = name, angle * 90
+        assert accepts(base), case
+        assert not accepts(base, {(1, 2, 1): "stone"}), case
+        assert not accepts(base, {(1, -1, 1): "air", (1, -2, 1): "air"}), case
+        assert not accepts(base, {(1, -1, 1): "lava", (1, -2, 1): "stone"}), case
+        if water:
+            assert not accepts(base, {(0, 9, 0): "air"}), case
+        if name == "witch_sister":
+            for x, z in product((-3, 3), (2, 3)):
+                assert accepts(rules("sister_room"), dx=x, dz=z), (case, x, z)
 
 
 def check_world(dp):
@@ -59,6 +126,7 @@ def check_world(dp):
         size, blocks, markers = unpack(dp, key)
         assert max(size) <= 48
         (((x, y, z), tags),) = markers
+        check_clearance(dp, n, blocks, (x, y, z))
         assert x == z == 23 and "tm.marker" in tags
         if n in COURTS:
             assert "tm.v4.guard." + n in tags
@@ -88,6 +156,9 @@ def check_world(dp):
         else:
             assert not markers
         full.update({(x + offset, y, z): v for (x, y, z), v in blocks.items()})
+    # The two connectors become sandstone when the Jigsaw pieces join.
+    full[25, 0, 23] = full[26, 0, 23] = "sandstone"
+    check_clearance(dp, "tremorzilla", full, (25, 2, 23))
     assert full[25, 1, 23] == "crying_obsidian"
     for x, z in product(range(-15, 16), repeat=2):
         if x * x + z * z <= 15**2:
@@ -160,7 +231,7 @@ def check_logic(dp, rp):
         r = 1 if kind == "guard" else 2
         checks = set()
         for line in volume.splitlines():
-            if medium in line:
+            if line.endswith(medium + " run return 0") and line.count("unless block") == 1:
                 checks.add(tuple(int(t[1:] or 0) for t in line.split()[3:6]))
         assert checks == set(product(range(-r, r + 1), range(height), range(-r, r + 1)))
 
@@ -174,5 +245,5 @@ if __name__ == "__main__":
         check_world(dp)
         check_logic(dp, rp)
     print(
-        "OK: 20 sites, 21 NBT pieces, entrances, anchors, 6 altar models, placement and ritual command order"
+        "OK: 20 sites, 21 NBT pieces, four rotations, floor hazards, entrances, anchors, 6 altar models, placement and ritual command order"
     )

@@ -15,6 +15,7 @@ Từ thư mục gốc, dùng Python có Pillow và NumPy để kiểm tra ngoạ
 ```bash
 python tools/build_boss_v4.py --local
 python tests/check_v4_sanctuaries.py --local
+python tests/check_v4_distribution.py --local
 python tests/check_boss_v4.py --local
 python tests/check_skill_clips.py --local
 python tests/check_v4_ai.py

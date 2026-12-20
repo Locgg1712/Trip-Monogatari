@@ -269,6 +269,17 @@ def template(name, blocks, version):
     }, base
 
 
+# When two landmarks target the same biome, give the fixed relic altar
+# priority. Only the court references the sanctuary (no recursive exclusions).
+# Jigsaw can rotate both structures around their starting corners. Even in
+# that case, 50 + 46 blocks fit inside a six-chunk exclusion radius.
+COURT_EXCLUSION = {
+    "court_blighted_marrow": "sanctuary_witch_sister",
+    "court_farseer": "sanctuary_void_worm",
+    "court_redstone_golem": "tremorzilla_arena",
+}
+
+
 def register(data, version, key, name, site, blocks, level=None):
     ident = NS + ":" + key
     nbt, depth = template(name, blocks, version)
@@ -307,17 +318,20 @@ def register(data, version, key, name, site, blocks, level=None):
         elif name in ("witch_sister", "blighted_marrow"):
             cfg["start_height"] = {"absolute": -depth}
     write_json(data / f"worldgen/structure/{key}.json", cfg)
+    placement = {
+        "type": "minecraft:random_spread",
+        "spacing": site.spacing,
+        "separation": 15,
+        "salt": site.salt,
+    }
+    if key in COURT_EXCLUSION:
+        placement["exclusion_zone"] = {
+            "other_set": f"{NS}:{COURT_EXCLUSION[key]}",
+            "chunk_count": 6,
+        }
     write_json(
         data / f"worldgen/structure_set/{key}.json",
-        {
-            "structures": [{"structure": ident, "weight": 1}],
-            "placement": {
-                "type": "minecraft:random_spread",
-                "spacing": site.spacing,
-                "separation": 15,
-                "salt": site.salt,
-            },
-        },
+        {"structures": [{"structure": ident, "weight": 1}], "placement": placement},
     )
 
 

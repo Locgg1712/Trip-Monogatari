@@ -14,7 +14,7 @@ CALL = "function trip_monogatari:"
 # particular, NOT replaceable does not mean solid (fences, lava, doors...).
 FLOOR = """
 #planks #logs #base_stone_overworld #base_stone_nether #dirt #sand #terracotta
-andesite coarse_dirt stone_bricks cracked_stone_bricks mossy_stone_bricks chiseled_stone_bricks
+amethyst_block andesite coarse_dirt stone_bricks cracked_stone_bricks mossy_stone_bricks chiseled_stone_bricks
 cobblestone mossy_cobblestone smooth_stone bricks sandstone red_sandstone
 cut_sandstone smooth_sandstone gravel mud_bricks packed_mud clay mud
 deepslate_bricks deepslate_tiles polished_deepslate cobbled_deepslate
@@ -34,6 +34,19 @@ def write_json(path, data):
 
 def pos(x, y, z):
     return " ".join(f"~{i or ''}" for i in (x, y, z))
+
+
+def footing(radius, medium):
+    """Allow a one-block step only across safe space with real support below."""
+    for x, z in product(range(-radius, radius + 1), repeat=2):
+        top = pos(x, -1, z)
+        allowed = f"unless block {top} {medium}"
+        if medium != "minecraft:water":
+            # The Roman dais has stairs resting on a sandstone foundation.
+            allowed += f" unless block {top} minecraft:sandstone_stairs"
+        check = f"execute unless block {top} #{NS}:v4_floor"
+        yield f"{check} {allowed} run return 0"
+        yield f"{check} unless block {pos(x,-2,z)} #{NS}:v4_floor run return 0"
 
 
 def volume(radius, height, medium, floor=-1):
@@ -239,10 +252,7 @@ class Sanctuaries:
         self.fn(
             SA + "sister_room",
             *volume(1, 4, air, floor=None),
-            *(
-                f"execute unless block {pos(x,-1,z)} #{NS}:v4_floor unless block {pos(x,-2,z)} #{NS}:v4_floor run return 0"
-                for x, z in product(range(-1, 2), repeat=2)
-            ),
+            *footing(1, air),
             "return 1",
         )
         self.fn(SA + "room_guard", *volume(1, 4, air), "return 1")
@@ -257,10 +267,7 @@ class Sanctuaries:
             self.fn(
                 SA + "spawn_" + kind,
                 *volume(2, height, medium, floor=None),
-                *(
-                    f"execute unless block {pos(x,-1,z)} #{NS}:v4_floor unless block {pos(x,-2,z)} #{NS}:v4_floor run return 0"
-                    for x, z in product(range(-2, 3), repeat=2)
-                ),
+                *footing(2, medium),
                 "return 1",
             )
         self.fn(

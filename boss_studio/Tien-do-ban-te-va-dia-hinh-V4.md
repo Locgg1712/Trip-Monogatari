@@ -31,9 +31,10 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 
 - [x] Kiểm tra tự động vị trí, marker, vật phẩm và đường gọi boss.
 - [x] Chạy validator, lint 26.3 và kiểm tra bản dựng V4.
-- [ ] Kiểm tra nhiều seed, chunk cũ/mới, các gói địa hình ngoài và tải lại thế giới.
+- [x] Đợt 2 · Mô phỏng điểm đặt trên 64 seed trước khi lọc biome, kiểm tra ba cặp sân và bàn tế.
+- [x] Đợt 2 · Đối chiếu lệnh kiểm tra nền với 20 mẫu ở bốn góc xoay, thử nền thủng, dung nham, vật cản và cột nước thiếu chiều sâu.
+- [ ] Sinh chunk thật trên nhiều seed với Paper 26.3, đối chiếu chunk cũ/mới, gói địa hình ngoài và tải lại thế giới.
 - [ ] Chơi thử đủ 20 trận, đối chiếu 55 chiêu, đo TPS khi solo và tổ đội.
-
 - [ ] Dựng RP hợp nhất với hai pack ngoài, kiểm tra texture và soát lệnh với bộ đọc Vanilla 26.3.
 
 ## Cách hoạt động trong bản thử
@@ -76,7 +77,22 @@ Năm đền mới dùng mẫu 47×47 với vòng trong bán kính 17 block. Sân
 | `blazing_devil` | Soul Sand Valley | 18 | Cổng sừng và rãnh lửa |
 | `forsaken` | Deep Dark | 18 | Khung cổng và sóng âm |
 
+## Phân bố trước khi lọc biome
+
+[Kiểm tra phân bố](../tests/check_v4_distribution.py) đọc trực tiếp các tệp `structure_set` trong ZIP. Mô phỏng 64 seed, mỗi trục từ −256 đến +256 chunk quanh gốc tọa độ, với 152.034 điểm dự kiến từ 20 nhóm. Giữ nguyên salt, spacing và separation. Ba sân dưới đây nhường vị trí cho bàn tế cùng biome khi hai điểm khởi tạo cách nhau tối đa 6 chunk trên cả hai trục.
+
+| Sân thủ hộ | Bàn tế ưu tiên | Biome chung | Điểm sân trong mẫu | Trong vùng 6 chunk trước → sau |
+|---|---|---|---:|---:|
+| Blighted Marrow | Tam Tỷ | Swamp | 6.262 | 912 → 0 |
+| Farseer | Void Worm | End Highlands | 6.267 | 582 → 0 |
+| Redstone Golem | Tremorzilla | Stony Peaks | 6.247 | 540 → 0 |
+
+Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh còn phụ thuộc biome, độ cao và pack ngoài. Vì vùng loại trừ có thể giữ chỗ ngay cả khi bàn tế không sinh được, cần đo độ hiếm của ba sân trong game. Quy tắc chỉ ảnh hưởng tới lần sinh mới và không bảo đảm tránh công trình bên thứ ba hoặc hai biome giáp nhau.
+
 ## Nhật ký
+
+- Đợt 2 · Kiểm tra 20 mẫu × 4 hướng xoay đạt sau khi sửa điều kiện nền. Nền đá dưới dung nham từng làm phép kiểm tra chấp nhận vị trí nguy hiểm. Bây giờ khoảng hạ một block phải an toàn và có nền đỡ. Giữ bậc sa thạch tại Tremorzilla và bổ sung khối thạch anh tím cho hai vị trí phụ của Tam Tỷ.
+- Đợt 2 · Đối chiếu bộ sinh số của phép mô phỏng với 1.000 cặp kết quả từ Java 25. Mô phỏng 64 seed đạt cho ba cặp có vùng loại trừ. Validator đạt, lint gói V4 có 0 lỗi và 13 cảnh báo cũ. Kiểm tra 55 chiêu, 84 mẫu và 55 clip đạt. Chưa chạy Paper, chưa xác minh TPS hay pack hợp nhất. Đã đề xuất thêm miền tải Paper, Mojang và Modrinth trong cấu hình cloud sau lỗi HTTP 403.
 
 - Đợt 1 · Dựng mới 5 đền, 14 sân và mở rộng đấu trường Tremorzilla. Gói thử nội bộ qua kiểm tra 21 mảnh NBT, đường vào, marker, liên kết sáu model bàn tế và thứ tự lệnh kiểm tra lễ vật. Kiểm tra đầu tiên phát hiện một trụ chắn lối tây của Tam Tỷ. Đã xoay cụm trụ và kiểm tra lại. Sơ đồ lấy trực tiếp từ ZIP đã dựng.
 - Đợt 1 · Validator nguồn đạt 0 lỗi, 0 cảnh báo. Lint 26.3 trên gói thử đạt 0 lỗi, còn 13 cảnh báo ở cổng End và sách khởi đầu. Kiểm tra 22 rig, 55 chiêu, 55 clip, 84 mẫu vùng đánh đều đạt. JUnit đạt 62 Core và 25 TestSuite. Kiểm tra lệnh bàn tế ở mức tĩnh, chưa chạy game. Mạng trả 403 khi lấy metadata Mojang và Modrinth. Chưa có hai RP bên ngoài để thử gói hợp nhất.
