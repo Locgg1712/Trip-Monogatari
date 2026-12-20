@@ -36,7 +36,10 @@ def details(folder):
     def detail(meta, role, origin):
         models, matrices = load(meta.entity_id)
         texture = Image.open(TEX_OUT / f"{meta.entity_id}.png").convert("RGBA")
-        poses = [(a, *project(models, {role: matrices[role]}, a)) for a in [0, -50, -90]]
+        pieces = {role: matrices[role]}
+        if role == "wing_r":
+            pieces["tip_r"] = matrices["tip_r"]
+        poses = [(a, *project(models, pieces, a)) for a in [0, -50, -90]]
         scale = max(np.ptp(v, axis=0)[:2].max() for _, _, v in poses)
         for j, (a, model, coords) in enumerate(poses):
             center = (coords.max(0) + coords.min(0)) / 2
@@ -53,7 +56,7 @@ def details(folder):
             fill=meta.title_color,
         )
 
-    wings = [m for m in ENTITIES if (MODEL_OUT / m.entity_id / "wing_r.json").is_file()]
+    wings = [m for m in ENTITIES if (MODEL_OUT / m.entity_id / "tip_r.json").is_file()]
     for i, m in enumerate(wings):
         detail(m, "wing_r", (i % 2 * size * 3, i // 2 * (size + 28)))
     for i, m in enumerate(ENTITIES):

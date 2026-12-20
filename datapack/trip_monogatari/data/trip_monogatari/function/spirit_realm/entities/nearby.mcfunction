@@ -1,0 +1,2 @@
+function trip_monogatari:spirit_realm/entities/track
+function trip_monogatari:spirit_realm/entities/drift

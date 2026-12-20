@@ -8,4 +8,5 @@ scoreboard players add @s tm.se_pose 0
 scoreboard players set @s tm.se_anim 0
 scoreboard players set @s tm.se_yaw 0
 scoreboard players set @s tm.se_head 0
-tag @s add tm.se_solid_v2
+scoreboard players set @s tm.se_frame 0
+tag @s add tm.se_flight_v3

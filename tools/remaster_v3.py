@@ -8,6 +8,7 @@ import uuid
 from pathlib import Path
 import numpy as np
 from boss_studio import ART, decode, render
+from boss_shapes import Sculpt, SHAPES
 from PIL import Image, ImageDraw, ImageFont
 
 STUDIO = Path(__file__).resolve().parents[1] / "boss_studio"
@@ -28,6 +29,7 @@ DESIGNS = {
             "body_torso": [(8, 28, 0), (20, -22, 0)],
             "arm_L": [(58, -28, -15), (82, 18, -5)],
             "li_royal_shield": [(0, 62, 0), (0, 87, 0)],
+            "ri_executioner_sword": [(-15, 0, -10), (-52, 0, -14)],
             "cape_root": [(-8, 0, 0), (-35, 0, 0)],
         },
     ),
@@ -137,8 +139,9 @@ DESIGNS = {
             ("shield_body_tip", 1.35, 1.48, 1.25),
         ],
         {
-            "arm_R": [(140, -15, 25), (40, 20, -6)],
-            "torso": [(-16, 0, 0), (33, 0, 0)],
+            "arm_R": [(107, -15, 25), (10, 10, -6)],
+            "forearm_R": [(17, 0, 0), (-44, 0, 0)],
+            "torso": [(-16, 0, 0), (18, 0, 0)],
             "leg_R": [(32, 0, 0), (-15, 0, 0)],
             "cape_upper": [(-54, 0, 0), (-8, 0, 0)],
         },
@@ -213,6 +216,8 @@ DESIGNS = {
         ],
         {
             "torso_colossus": [(-12, 0, 0), (17, 0, 0)],
+            "tail_1": [(12, -25, 0), (-5, 22, 0)],
+            "tail_2": [(9, -16, 0), (-8, 10, 0)],
             "back_appendages_L": [(0, 10, -32), (0, -32, 10)],
             "back_appendages_R": [(0, -10, 32), (0, 32, -10)],
             "jaw_lower": [(10, 0, 0), (32, 0, 0)],
@@ -242,8 +247,10 @@ DESIGNS = {
             ("claw_mid_", 1.3, 1.4, 1),
         ],
         {
-            "wing_right_in": [(0, 48, 10), (0, -26, 24)],
-            "wing_left_in": [(0, -48, -10), (0, 26, -24)],
+            "wing_right_in": [(0, 26, -12), (0, -20, 20)],
+            "wing_left_in": [(0, -26, 12), (0, 20, -20)],
+            "arm_left": [(22, -15, 26), (76, 12, 5)],
+            "h_head": [(-10, 18, 5), (-20, -14, 0)],
             "jaw": [(10, 0, 0), (41, 0, 0)],
             "torso": [(-14, 0, 0), (24, 0, 0)],
         },
@@ -386,6 +393,9 @@ def make(name):
     dx = (x + r - 7 * size) // 2
     dy = (y + b - 7 * size) // 2
     ink, gold = ART[name][:2]
+    if name in SHAPES:
+        rig = Sculpt(model, uid)
+        SHAPES[name](rig)
     for idx, texture in enumerate(model["textures"]):
         im = decode(texture)
         pen = ImageDraw.Draw(im)
@@ -396,6 +406,15 @@ def make(name):
                 lit = bits & (64 >> i)
                 color = "#" + gold if lit else ("#" + ink if idx == 0 else (0, 0, 0, 0))
                 pen.rectangle((a, c, a + size - 1, c + size - 1), fill=color)
+        if name=="royal_guard":
+            # Dye the existing crimson cloth and banner pixels in house blue.
+            for u in range(im.width):
+                for v in range(im.height):
+                    red,green,blue,alpha=im.getpixel((u,v))
+                    if red>green*1.6 and blue>green*.85 and red>blue*1.35:
+                        im.putpixel((u,v),(green//2,int(red*.59),min(255,red+46),alpha))
+        if name in SHAPES:
+            rig.surface(im, idx>0)
         stream = io.BytesIO()
         im.save(stream, "PNG")
         texture["source"] = "data:image/png;base64," + base64.b64encode(stream.getvalue()).decode()

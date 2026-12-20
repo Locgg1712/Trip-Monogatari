@@ -2,6 +2,11 @@
 
 from math import sin, cos, radians
 
+if __package__:
+    from .spirit_flight import bake
+else:
+    from spirit_flight import bake
+
 BASE = "trip_monogatari:spirit_realm/entities"
 MEMORY = "trip_monogatari:spirit_motion"
 TARGET = "@p[gamemode=!spectator,distance=0.8..6]"
@@ -27,12 +32,8 @@ def pose_lines():
             sign = 1 if phase else -1
             rotations = {
                 "head": quaternion(x=(6, 12, 3)[pose] + sign * 2),
-                "halo": quaternion(z=(0, 8, 24)[pose] + sign * 5),
             }
             for side, direction in (("l", 1), ("r", -1)):
-                rotations["wing_" + side] = quaternion(
-                    y=direction * sign * 5, z=direction * ((0, 4, 15)[pose] + sign * 3)
-                )
                 rotations["arm_" + side] = quaternion(
                     x=(-2, -10, -24)[pose] + sign * 2, z=direction * ((0, 8, 17)[pose] + sign * 1.5)
                 )
@@ -78,7 +79,7 @@ def turn_lines():
     ]
 
 
-def write_motion(dp, root, entities, write):
+def write_motion(dp, root, entities, write, parts):
     def emit(name, lines):
         write(root / (name + ".mcfunction"), lines)
 
@@ -87,7 +88,7 @@ def write_motion(dp, root, entities, write):
         [
             *[
                 f"scoreboard objectives add tm.se_{name} dummy"
-                for name in ("uid", "pose", "anim", "yaw", "head")
+                for name in ("uid", "pose", "frame", "anim", "yaw", "head")
             ],
             "execute unless score #next_se_uid tm.se_uid matches 1.. run scoreboard players set #next_se_uid tm.se_uid 500",
         ],
@@ -102,10 +103,11 @@ def write_motion(dp, root, entities, write):
             "execute as @e[tag=tm.se_new,distance=..8] run scoreboard players operation @s tm.se_uid = #se_uid tm.se_uid",
             "tag @e[tag=tm.se_new,distance=..8] remove tm.se_new",
             "scoreboard players add @s tm.se_pose 0",
-            *[f"scoreboard players set @s tm.se_{k} 0" for k in ("anim", "yaw", "head")],
-            "tag @s add tm.se_solid_v2",
+            *[f"scoreboard players set @s tm.se_{k} 0" for k in ("anim", "yaw", "head", "frame")],
+            "tag @s add tm.se_flight_v3",
         ],
     )
+    bake(entities, parts, emit, BASE, OWNER)
     emit("anim_pose", pose_lines())
     emit("track", turn_lines())
     emit(
@@ -119,7 +121,7 @@ def write_motion(dp, root, entities, write):
         "tick_one",
         [
             *[
-                f"execute unless entity @s[tag=tm.se_solid_v2] if entity @s[tag=tm.se_id.{m.entity_id}] run function {BASE}/{m.entity_id}/upgrade"
+                f"execute unless entity @s[tag=tm.se_flight_v3] if entity @s[tag=tm.se_id.{m.entity_id}] run function {BASE}/{m.entity_id}/upgrade"
                 for m in entities
             ],
             "scoreboard players operation #se_uid tm.se_uid = @s tm.se_uid",
@@ -128,7 +130,7 @@ def write_motion(dp, root, entities, write):
             "scoreboard players operation #se_anim tm.se_anim = @s tm.se_anim",
             "scoreboard players operation #se_pose tm.se_pose = @s tm.se_pose",
             "execute if score @s tm.se_pose matches 1.. if score @s tm.se_anim matches 0 run scoreboard players set @s tm.se_pose 0",
-            f"execute as @e[type=minecraft:item_display,tag=tm.se_part,tag=!tm.se_role.torso,distance=..0.1] {OWNER} run function {BASE}/anim_pose",
+            f"execute as @e[type=minecraft:item_display,tag=tm.se_part,tag=!tm.se_role.torso,tag=!tm.se_drift,distance=..0.1] {OWNER} run function {BASE}/anim_pose",
             *[
                 f"execute if entity @s[tag=tm.se_id.{m.entity_id}] run particle {m.aura_particle} ~ ~2.2 ~ 0.9 1.3 0.9 0.015 {m.aura_count}"
                 for m in entities
@@ -141,12 +143,15 @@ def write_motion(dp, root, entities, write):
             f"execute as @e[type=minecraft:marker,tag=tm.se_root] at @s if entity @p[distance=..48] run function {BASE}/tick_one"
         ],
     )
+    emit("nearby", [f"function {BASE}/track", f"function {BASE}/drift"])
     dispatch = dp / "loop/marker/main.mcfunction"
-    lines = [l for l in dispatch.read_text().splitlines() if f"function {BASE}/track" not in l]
+    lines = [
+        l for l in dispatch.read_text().splitlines() if not l.endswith((f"{BASE}/track", f"{BASE}/nearby"))
+    ]
     write(
         dispatch,
         lines
         + [
-            f"execute if score #tick_4t tm.clock matches 0 if entity @s[tag=tm.se_root,tag=tm.se_solid_v2] run function {BASE}/track"
+            f"execute if score #tick_4t tm.clock matches 0 if entity @s[tag=tm.se_root,tag=tm.se_flight_v3] if entity @p[distance=..48] run function {BASE}/nearby"
         ],
     )

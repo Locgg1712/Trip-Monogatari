@@ -34,9 +34,11 @@ from typing import Any
 from PIL import Image
 
 if __package__:
+    from . import spirit_flight as flight
     from .shape_spirits import shape
     from .spirit_motion import write_motion
 else:
+    import spirit_flight as flight
     from shape_spirits import shape
     from spirit_motion import write_motion
 
@@ -163,13 +165,8 @@ def consolidate_bones(root: BoneNode, max_parts: int = MAX_PARTS) -> list[PartSp
             role = "head"
             # Separate world yaw for the head requires a pivot on the central vertical axis.
             pivots[role] = (0, node.origin[1], 0)
-        elif n == "glow_halo":
-            role = "halo"
-            pivots[role] = node.origin
-        elif n.startswith(("wing_", "fin_", "arm_")):
-            # Bone naming conventions differ between the spirits and sentinels.
-            side = "_l" if node.origin[0] < 0 else "_r"
-            role = ("arm" if n.startswith("arm_") else "wing") + side
+        elif joint := flight.role_for(n, node.origin[0]):
+            role = joint
             pivots.setdefault(role, node.origin)
         if node.direct_cubes:
             lit = n.startswith("glow_")
@@ -382,7 +379,8 @@ def compile_all() -> None:
         if not dst_bb.exists():
             shutil.copy2(OUT_DIR / meta.entity_id / dst_bb.name, dst_bb)
         bb = json.loads(dst_bb.read_text(encoding="utf-8"))
-        if shape(bb, meta):
+        shaped = shape(bb, meta)
+        if flight.prepare(bb, meta) or shaped:
             dst_bb.write_text(json.dumps(bb, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         tw, th = extract_texture(bb, TEX_OUT / f"{meta.entity_id}.png")
         root_bone = build_bone_tree(bb)
@@ -412,7 +410,7 @@ def compile_all() -> None:
         print(f"[OK] Compiled {meta.entity_id:16s} | {len(parts):2d} parts ({glow_cnt} full-bright glow) | {tw}x{th} RGBA -> models/entity/spirits/{meta.entity_id}/")
 
     # -----------------------------------------------------------------------
-    write_motion(DP_FN, ENT_FN_OUT, ENTITIES, write_fn)
+    write_motion(DP_FN, ENT_FN_OUT, ENTITIES, write_fn, parts_by_entity)
 
     for meta in ENTITIES:
         parts = parts_by_entity[meta.entity_id]
@@ -440,19 +438,21 @@ def compile_all() -> None:
             ty = round(p.pivot[1] / 16.0, 4)
             tz = round(-p.pivot[2] / 16.0, 4)
             sc = round(p.part_scale, 4)
+            drift = '"tm.se_drift",' if flight.moving(p.role) else ""
+            duration = 4 if drift else 16
             bright = ",brightness:{sky:15,block:15}" if p.is_glow else ""
             item_model = f"trip_monogatari:entity/spirits/{meta.entity_id}/{p.part_name}"
             part_lines.append(
-                f'summon minecraft:item_display ~ ~ ~ {{Tags:["tm.spirit_vis","tm.se_part","tm.se_new","tm.se_solid_v2","tm.se_id.{meta.entity_id}","tm.se_role.{p.role}","smithed.entity"],'
+                f'summon minecraft:item_display ~ ~ ~ {{Tags:["tm.spirit_vis","tm.se_part",{drift}"tm.se_new","tm.se_flight_v3","tm.se_id.{meta.entity_id}","tm.se_role.{p.role}","smithed.entity"],'
                 f'item:{{id:"minecraft:flint",count:1,components:{{"minecraft:item_model":"{item_model}"}}}},'
-                f'item_display:"fixed",billboard:"fixed",interpolation_duration:16,teleport_duration:4,view_range:1.4f{bright},'
+                f'item_display:"fixed",billboard:"fixed",interpolation_duration:{duration},teleport_duration:4,view_range:1.4f{bright},'
                 f'transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[{tx}f,{ty}f,{tz}f],scale:[{sc}f,{sc}f,{sc}f]}}}}'
             )
         write_fn(edir / "parts.mcfunction", part_lines)
         base = "trip_monogatari:spirit_realm/entities"
         write_fn(edir / "upgrade.mcfunction", [
             "# Replace only pre-upgrade models at this anchor. Keep the NPC, name and trial state.",
-            f"kill @e[type=minecraft:item_display,tag=tm.se_part,tag=tm.se_id.{meta.entity_id},tag=!tm.se_solid_v2,distance=..0.1]",
+            f"kill @e[type=minecraft:item_display,tag=tm.se_part,tag=tm.se_id.{meta.entity_id},tag=!tm.se_flight_v3,distance=..0.1]",
             f"function {base}/{meta.entity_id}/parts",
             f"function {base}/bind",
         ])
