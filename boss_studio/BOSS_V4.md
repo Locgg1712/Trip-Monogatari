@@ -1,5 +1,7 @@
 # Trip Monogatari · Boss V4 trên Paper 26.3
 
+Xem [tiến độ 55 chiêu và việc tiếp theo](Tien-do-55-chieu-boss-V4.md) để biết từng boss còn thiếu gì.
+
 **Bản thử trên nhánh codex/boss-remaster-v4.** Mã và gói thử đã qua kiểm tra ngoại tuyến. Chưa có xác nhận chơi thật trên Paper 26.3 với Vanilla Client 26.3. Bản thử được dựng riêng để không thay bộ phát hành hiện hành.
 
 ## Cài trên máy thử

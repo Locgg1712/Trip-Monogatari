@@ -1,5 +1,7 @@
 # SESSION_HANDOFF.md — Trip Monogatari (Latest Snapshot)
 
+**Khi làm Boss V4**, đọc [tiến độ 55 chiêu](../boss_studio/Tien-do-55-chieu-boss-V4.md) trước khi tiếp tục. Sau mỗi phần việc, cập nhật ngay dòng tương ứng, kết quả kiểm tra và việc tiếp theo trong cùng file. Commit cùng thay đổi liên quan.
+
 **Nhánh codex/boss-remaster-v4** · Đọc [BOSS_V4.md](../boss_studio/BOSS_V4.md) trước khi tiếp tục. Bản thử 22 rig / 20 trận dùng tools/build_boss_v4.py và tests/check_boss_v4.py. Chưa xác minh Paper + Vanilla. Số liệu 345 part bên dưới mô tả bản phát hành cũ.
 
 > Use this file to start a fresh chat session with zero wasted context.
