@@ -12,7 +12,7 @@ Xem [tiến độ bàn tế và địa hình](Tien-do-ban-te-va-dia-hinh-V4.md) 
 
 ## Điểm tiếp tục
 
-Thử đường gọi boss thật trong thế giới tạm. Xem mối ghép, hiệu ứng và vùng trúng trên Paper với Vanilla Client.
+Đối chiếu 55 kỹ năng khi chiến đấu, đặc biệt thời điểm va chạm của Void Worm và đuôi Tremorzilla. Trên Paper cần thử sinh tự nhiên, tải lại chunk và đo TPS solo/tổ đội.
 
 ### Nhật ký tiến độ
 
@@ -20,6 +20,7 @@ Sau mỗi phần việc, sửa ngay dòng liên quan trong bảng, cập nhật 
 
 | Ngày | Phạm vi | Đã làm và kiểm tra | Còn lại |
 |---|---|---|---|
+| 20/12/2026 | Đợt 10 · Triệu hồi 20/20 khu vực | Vanilla GameTest đã chạy mã sinh đủ 22 boss, đối chiếu 375 bộ phận và 32 vùng va chạm theo mã boss. Chưa xác nhận 20 trận chơi thật. | Đối chiếu 55 kỹ năng khi chiến đấu, đặc biệt thời điểm va chạm của Void Worm và đuôi Tremorzilla. Trên Paper cần thử sinh tự nhiên, tải lại chunk và đo TPS solo/tổ đội. |
 | 20/12/2026 | Đợt 9 · Tremorzilla | Đổi 20 khung ở đuốc tường sang phiến đá trang trí bằng item_display. GameTest kiểm tra 20 vị trí ở cả bốn hướng, log sạch lỗi. | Thử đường gọi boss thật trong thế giới tạm. Xem mối ghép, hiệu ứng và vùng trúng trên Paper với Vanilla Client. |
 | 20/12/2026 | Đợt 8 · Nghi thức | Sửa nhả lễ vật khi gọi boss thất bại, chặn marker trùng vị trí. Sáu trường hợp Vanilla GameTest đạt với boss giả lập. | Sửa khung trang trí Tremorzilla. Thử trên Paper với hai người, kiểm tra vùng trúng và các trường hợp tải lại chunk. |
 | 20/12/2026 | Đợt 7 · Địa hình | Sửa hai nguồn bọt Hullbreaker và góc tường ba sân ngầm. Đã kiểm tra NBT, mã tạo bọt Vanilla và bốn lối vào. [Chi tiết](Tien-do-ban-te-va-dia-hinh-V4.md). | Kiểm tra lễ vật khi nghi thức bị ngắt. Thử lực đẩy, nước tràn và vùng trúng Void Worm, Tremorzilla trong game. |

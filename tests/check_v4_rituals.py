@@ -1,4 +1,4 @@
-"""Run the V4 altar functions in an isolated Vanilla 26.3 GameTest world (JDK 25)."""
+"""Run V4 altars, guardian courts and boss spawns in an isolated Vanilla 26.3 GameTest world (JDK 25)."""
 
 import json
 import subprocess
@@ -10,12 +10,12 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from v4_terrain import COURTS, PEDESTAL
 from prepare_boss_v4 import classpath, VERSION, CACHE
 
 
 def fixture(pack, folder):
-    # Keep unrelated tick/load functions out of this world. Only the spawn
-    # boundary is stubbed, so success and failure can both be forced.
+    # Keep unrelated tick and load functions out of this world.
     target = folder / "packs" / "trip.zip"
     target.parent.mkdir()
     base = "data/trip_monogatari/"
@@ -28,42 +28,66 @@ def fixture(pack, folder):
                     "type": "minecraft:function",
                     "environment": "minecraft:default",
                     "function": "v4:rituals",
-                    "max_ticks": 600,
+                    "max_ticks": 700,
                     "structure": "minecraft:empty",
                 }
             ),
+        )
+        include = tuple(
+            base + prefix
+            for prefix in (
+                "function/summon_altar/",
+                "tags/block/v4_",
+                "structure/sanctuary_",
+                "structure/court_",
+                "structure/tremorzilla_arena_",
+            )
         )
         for name in dp.namelist():
             if name.startswith(
                 (base + "function/summon_altar/place_", base + "function/summon_altar/probe_")
             ):
                 continue
-            if name.startswith(
-                tuple(
-                    base + part
-                    for part in (
-                        "function/summon_altar/",
-                        "tags/block/v4_",
-                        "structure/sanctuary_",
-                        "structure/tremorzilla_arena_",
-                    )
-                )
-            ):
+            if name.startswith(include):
                 z.writestr(name, dp.read(name))
-        for boss in (
-            "witch_kaidaia",
-            "hullbreaker",
-            "luxtructosaurus",
-            "tremorzilla",
-            "void_worm",
-            "warped_mosco",
+        functions = base + "function/"
+        for key in (
+            "dp_boss/bar_create",
+            "dp_boss/v4/arena/witch_kaidaia/witchsummonsisters",
+            "structure_boss/approach",
         ):
+            path = functions + key + ".mcfunction"
+            z.writestr(path, dp.read(path))
+        for boss in COURTS:
+            for stem in ("fixed_", "claim_", "exec_"):
+                path = functions + "structure_boss/" + stem + boss + ".mcfunction"
+                z.writestr(path, dp.read(path))
+        expected = []
+        for boss in (*COURTS, *PEDESTAL, "witch_malificaia", "witch_sylvanaia"):
+            boss = "witch_kaidaia" if boss == "witch_sister" else boss
+            vfx = functions + f"vfx/{boss}/phase_2.mcfunction"
+            z.writestr(vfx, dp.read(vfx))
+            path = functions + f"dp_boss/spawn/{boss}.mcfunction"
+            spawn = dp.read(path).decode()
+            # Count attempts and force just the negative-control failure.
             z.writestr(
-                base + f"function/dp_boss/spawn/{boss}.mcfunction",
+                path,
                 "scoreboard players add #attempt tm.misc 1\n"
-                "execute unless entity @s[tag=no_spawn] run summon marker ~ ~ ~ "
-                f'{{Tags:["tm.dp_boss_core","tm.bid.{boss}"]}}\n',
+                "execute if entity @s[tag=no_spawn] run return 0\n" + spawn,
             )
+            expected.append(
+                (
+                    boss,
+                    spawn.count("summon minecraft:item_display "),
+                    spawn.count("summon minecraft:interaction "),
+                )
+            )
+        assert len(expected) == 22 and sum(parts for _, parts, _ in expected) == 375
+        assert all(parts and boxes for _, parts, boxes in expected)
+        assert sum(boxes for _, _, boxes in expected) == 32
+        (folder / "rigs.txt").write_text(
+            "".join(f"{boss} {parts} {boxes} {int(boss in COURTS)}\n" for boss, parts, boxes in expected)
+        )
 
 
 def run(pack, bundle):

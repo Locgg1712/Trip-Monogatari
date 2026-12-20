@@ -33,6 +33,7 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [x] Chạy validator, lint 26.3 và kiểm tra bản dựng V4.
 - [x] Đợt 2 · Mô phỏng điểm đặt trên 64 seed trước khi lọc biome, kiểm tra ba cặp sân và bàn tế.
 - [x] Đợt 2 · Đối chiếu lệnh kiểm tra nền với 20 mẫu ở bốn góc xoay, thử nền thủng, dung nham, vật cản và cột nước thiếu chiều sâu.
+- [x] Đợt 10 · Vanilla GameTest gọi đúng 22 boss tại 20 khu vực, kiểm tra liên kết của 375 phần mô hình và 32 vùng va chạm khi sinh.
 - [ ] Sinh chunk thật trên nhiều seed với Paper 26.3, đối chiếu chunk cũ/mới, gói địa hình ngoài và tải lại thế giới.
 - [ ] Chơi thử đủ 20 trận, đối chiếu 55 chiêu, đo TPS khi solo và tổ đội.
 - [x] Đợt 3 · Kiểm tra 375 phần mô hình V4 trỏ đến 22 PNG trong thư mục texture vật phẩm của gói nội bộ.
@@ -116,6 +117,9 @@ Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh cò
 | Lối vào | 19 mẫu đơn có bốn dải rộng 5 block thông từ tâm đến mép sân, cao ít nhất 2 block, có nền và đúng môi trường nước hoặc không khí. Với Tremorzilla, mô phỏng đi qua các ô kề cạnh tìm được đường tới cả bốn phía khi cho phép lên xuống 1 block và tính mặt trên của phiến đá. Chưa mô phỏng va chạm chi tiết của người chơi. |
 
 ## Nhật ký
+
+- Đợt 10 · Chuyển [bộ thử](../tests/check_v4_rituals.py) sang dùng hàm sinh boss từ ZIP. Ở sáu bàn tế, thử chín trường hợp gồm cả ba ca hủy, triệu hồi thành công sáu lần, đủ ba chị em phù thủy. Với 14 sân thủ hộ, gọi hàm tiếp cận khi đứng giữa sân và khi có vật cản đều không tạo boss. Khi dọn trống và lùi 5 block, mỗi sân gọi đúng một lần. Đã loại lõi và đặt lại marker, không gọi trùng khi còn dấu đã nhận sân.
+- Đợt 10 · [GameTest 26.3](../tests/CheckV4Rituals.java) xác nhận 22 lõi và điểm neo, 375 phần mô hình và 32 vùng va chạm có cùng mã với boss tương ứng. Log sạch lỗi. Thử trên thế giới tạm với mẫu đặt bằng lệnh và người chơi giả lập. Chưa đánh giá tầm đánh thực tế, hình ảnh trên client, AI cả trận hay TPS.
 
 - Đợt 9 · 20 khung cũ thiếu `block_pos` hợp lệ trên Vanilla 26.3. Trong mẫu V4 mới, đổi thành `item_display` chứa cùng phiến đá, không còn khung để xoay hoặc lấy vật phẩm. Đặt cả hai nửa ở bốn hướng, mỗi lần đủ 20 phiến đá trùng ô đuốc, quay lưng vào tường gạch nứt. Không còn lỗi trong log. Đây là phép đặt mẫu bằng lệnh, chưa kiểm tra sinh tự nhiên. Validator nguồn đạt, lint 26.3 có 0 lỗi và 13 cảnh báo cũ ở cổng End và sách khởi đầu.
 

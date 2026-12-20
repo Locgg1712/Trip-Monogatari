@@ -40,7 +40,8 @@ class CheckV4Rituals {
 
     enum Scenario {
         NO_SPAWN("witch_sister"), TWO_STACKS("warped_mosco"), WALL("void_worm"),
-        AWAY("luxtructosaurus"), SINGLE("tremorzilla"), WATER("hullbreaker");
+        AWAY("luxtructosaurus"), SINGLE("tremorzilla"), WATER("hullbreaker"),
+        SISTERS("witch_sister"), VOID("void_worm"), LUX("luxtructosaurus");
 
         final String site;
         Scenario(String site) { this.site = site; }
@@ -67,14 +68,14 @@ class CheckV4Rituals {
             command("setblock ~ ~-2 ~ sandstone");
             command("setblock ~1 ~-2 ~ sandstone");
         } else {
-            String depth = scene == Scenario.WALL ? "10" : "3";
+            String depth = scene.site.equals("void_worm") ? "10" : "3";
             command("place template trip_monogatari:sanctuary_" + scene.site + " ~-23 ~-" + depth + " ~-23");
         }
         command("tp @a ~5 ~ ~");
         check("if entity @a[gamemode=survival,distance=..32]");
         check("if entity " + ALTAR);
         if (scene == Scenario.NO_SPAWN) command("tag " + ALTAR + " add no_spawn");
-        String relic = scene == Scenario.NO_SPAWN ? "WITCH_KAIDAIA" : scene.site.toUpperCase(java.util.Locale.ROOT);
+        String relic = scene.site.equals("witch_sister") ? "WITCH_KAIDAIA" : scene.site.toUpperCase(java.util.Locale.ROOT);
         offer(relic, scene == Scenario.SINGLE ? 1 : 3, false);
         if (scene == Scenario.TWO_STACKS) offer(relic, 5, true);
         command(TICK);
@@ -109,10 +110,68 @@ class CheckV4Rituals {
         System.out.println("OK Tremorzilla / " + rotation);
     }
 
+    record Rig(String name, int displays, int boxes, boolean guardian) {}
+    static final java.util.Map<String, Rig> rigs = new java.util.LinkedHashMap<>();
+
+    void countLinked(String boss, String selector, int expected) {
+        String core = "@n[tag=tm.dp_boss_core,tag=tm.bid." + boss + "]";
+        command("scoreboard players set #linked tm.misc 0");
+        command("execute as @e[tag=tm.bid." + boss + "," + selector + "] if score @s tm.boss_uid = " +
+            core + " tm.boss_uid run scoreboard players add #linked tm.misc 1");
+        helper.assertTrue(command("execute if score #linked tm.misc matches " + expected),
+            boss + " missing or incorrectly linked " + selector + ", expected " + expected);
+    }
+
+    final java.util.Set<String> checked = new java.util.HashSet<>();
+
+    void checkRig(String boss) {
+        var rig = rigs.get(boss);
+        check("if entity @e[tag=tm.dp_boss_core,tag=tm.bid." + boss + ",scores={tm.boss_uid=1..}]");
+        countLinked(boss, "tag=tm.dp_boss_core", 1);
+        countLinked(boss, "type=marker,tag=tm.dp_anchor", 1);
+        countLinked(boss, "type=item_display,tag=tm.dp_part", rig.displays());
+        countLinked(boss, "type=interaction,tag=tm.dp_hitbox", rig.boxes());
+        checked.add(boss);
+        System.out.println("OK " + rig);
+    }
+
+    void court(String boss) {
+        command("kill @e[type=!player,distance=..40]");
+        command("place template trip_monogatari:court_" + boss + " ~-23 ~-2 ~-23");
+        String guard = "@n[type=marker,tag=tm.v4.guard." + boss + ",distance=..1]";
+        String approach = "execute as " + guard + " at @s run function trip_monogatari:structure_boss/approach";
+        check("if entity " + guard);
+        command("scoreboard players set #attempt tm.misc 0");
+        command("tp @a ~ ~ ~");
+        command(approach);
+        command("tp @a ~5 ~ ~");
+        command("setblock ~ ~1 ~ stone");
+        command(approach);
+        check("if score #attempt tm.misc matches 0");
+        command("setblock ~ ~1 ~ air");
+        command(approach);
+        check("if score #attempt tm.misc matches 1");
+        check("unless entity " + guard);
+        check("if entity @e[type=marker,tag=tm.guard_claimed_" + boss + "]");
+        checkRig(boss);
+        // Re-enter after the core is gone. The permanent claim must prevent a repeat.
+        command("kill @e[tag=tm.dp_boss_core]");
+        check("unless entity @e[tag=tm.dp_boss_core,distance=..32]");
+        command("summon marker ~ ~ ~ {Tags:[\"tm.v4.guard\",\"tm.v4.guard." + boss + "\"]}");
+        command(approach);
+        check("if score #attempt tm.misc matches 1");
+    }
+
     void finish(Scenario scene) {
-        boolean success = scene == Scenario.SINGLE || scene == Scenario.WATER || scene == Scenario.TWO_STACKS;
+        boolean success = scene != Scenario.NO_SPAWN && scene != Scenario.WALL && scene != Scenario.AWAY;
         boolean attempted = success || scene == Scenario.NO_SPAWN;
-        check("if score #attempt tm.misc matches " + (attempted ? 1 : 0));
+        int attempts = scene == Scenario.SISTERS ? 3 : attempted ? 1 : 0;
+        check("if score #attempt tm.misc matches " + attempts);
+        if (scene == Scenario.SISTERS) {
+            checkRig("witch_kaidaia");
+            checkRig("witch_malificaia");
+            checkRig("witch_sylvanaia");
+        } else if (success) checkRig(scene.site);
         check((success ? "if" : "unless") + " entity @e[tag=tm.dp_boss_core]");
         check("unless entity @e[tag=tm.sa_cast]");
         check("unless entity @e[tag=tm.sa_offering]");
@@ -142,7 +201,8 @@ class CheckV4Rituals {
         new EmbeddedChannel(link);
         helper.getLevel().getServer().getPlayerList().placeNewPlayer(link, player,
             CommonListenerCookie.createInitial(player.getGameProfile(), false));
-        for (String name : new String[]{"tm.misc", "tm.clock", "tm.sa_cd"}) {
+        for (String name : new String[]{"tm.misc", "tm.clock", "tm.sa_cd", "tm.boss_uid",
+                "tm.boss_ai_cd", "tm.boss_state", "tm.boss_anim", "tm.boss_cast"}) {
             command("scoreboard objectives add " + name + " dummy");
         }
         // Vanilla place checks the unrotated extent from each rotated origin.
@@ -168,10 +228,24 @@ class CheckV4Rituals {
         helper.runAtTickTime(end, () -> rotatedArena("clockwise_90", 23, -25, 0, 26));
         helper.runAtTickTime(end + 2, () -> rotatedArena("180", 25, 23, -26, 0));
         helper.runAtTickTime(end + 4, () -> rotatedArena("counterclockwise_90", -23, 25, 0, -26));
-        helper.runAtTickTime(end + 6, helper::succeed);
+        int t = end + 6;
+        for (var rig : rigs.values()) {
+            if (!rig.guardian()) continue;
+            helper.runAtTickTime(t, () -> court(rig.name()));
+            t += 3;
+        }
+        helper.runAtTickTime(t, () -> {
+            helper.assertTrue(checked.equals(rigs.keySet()), "Not all 22 rigs were verified");
+            helper.succeed();
+        });
     }
 
     public static void main(String[] args) throws Exception {
+        for (var row : java.nio.file.Files.readAllLines(java.nio.file.Path.of("rigs.txt"))) {
+            String[] fields = row.split(" ");
+            rigs.put(fields[0], new Rig(fields[0], Integer.parseInt(fields[1]),
+                Integer.parseInt(fields[2]), fields[3].equals("1")));
+        }
         TestFunctionLoader.registerLoader(register -> register.accept(
             ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("v4:rituals")),
             helper -> new CheckV4Rituals(helper).run()));

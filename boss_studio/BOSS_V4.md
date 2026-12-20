@@ -37,9 +37,9 @@ Paper 26.3 build 220 và Vanilla Server 26.3 được kiểm tra theo mã băm t
 
 Để kiểm tra riêng công cụ bằng dữ liệu giả lập khi ngoại tuyến, chạy `python tests/check_v4_dependencies.py`.
 
-### Thử nghi thức bằng Vanilla GameTest
+### Thử triệu hồi ở 20 khu vực bằng Vanilla GameTest
 
-Sau khi chuẩn bị bundle Vanilla và dựng gói, dùng JDK 25 chạy `python tests/check_v4_rituals.py` (thêm `--local` nếu dùng gói nội bộ). Lệnh này chạy riêng, khởi động GameTest trong thư mục tạm và tự dọn thế giới thử. Nó lấy mẫu công trình, tag khối và các hàm bàn tế từ ZIP, dùng người chơi Survival giả lập và thay hàm sinh boss bằng marker có thể điều khiển để thử cả khi sinh thất bại. Không dùng thế giới đang chơi. Xem [sáu trường hợp](Tien-do-ban-te-va-dia-hinh-V4.md) trước khi thử trên Paper.
+Sau khi chuẩn bị bundle Vanilla và dựng gói, dùng JDK 25 chạy `python tests/check_v4_rituals.py` (thêm `--local` nếu dùng gói nội bộ). Lệnh này chạy riêng, khởi động GameTest trong thư mục tạm và tự dọn thế giới thử. Bộ thử đặt các mẫu bằng lệnh, dùng người chơi Survival giả lập, chạy hàm bàn tế và gọi hàm tiếp cận thủ hộ ở từng sân. Dùng mã sinh boss từ ZIP, thêm bộ đếm lần gọi và một nhánh chủ động báo thất bại cho ca thử trả lễ vật. Không chạy vòng lặp chiến đấu hay sinh công trình theo biome. Xem [kết quả và phần còn thiếu](Tien-do-ban-te-va-dia-hinh-V4.md).
 
 ## Cài trên máy thử
 
