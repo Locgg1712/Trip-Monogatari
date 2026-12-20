@@ -36,6 +36,7 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [x] Đợt 10 · Vanilla GameTest gọi đúng 22 boss tại 20 khu vực, kiểm tra liên kết của 375 phần mô hình và 32 vùng va chạm khi sinh.
 - [x] Đợt 11–12 · Chạy 55 mã chiêu tăng tốc, thử điều kiện đứng và cúi của Forsaken, nạp toàn bộ lõi với bộ ZIP nền thử nghiệm trên Vanilla 26.3.
 - [ ] Đối chiếu datapack Stellarity đúng mã trong manifest trước khi xác nhận cấu hình phát hành.
+- [x] Đợt 13 · Chạy bộ chọn điểm sinh, lọc biome và ghép Jigsaw của Vanilla 26.3. Đủ 20 khu vực trên cả hai seed với hai cấu hình địa hình.
 - [ ] Sinh chunk thật trên nhiều seed với Paper 26.3, đối chiếu chunk cũ/mới, gói địa hình ngoài và tải lại thế giới.
 - [ ] Chơi thử đủ 20 trận, đối chiếu 55 chiêu, đo TPS khi solo và tổ đội.
 - [x] Đợt 3 · Kiểm tra 375 phần mô hình V4 trỏ đến 22 PNG trong thư mục texture vật phẩm của gói nội bộ.
@@ -118,7 +119,17 @@ Số liệu mô tả điểm dự kiến. Số công trình thực sự sinh cò
 | Void Worm và Farseer | Nền nâng trên End, đường đi dừng ở mép mẫu. Cần thử khả năng lên sân từ đảo tự nhiên và khoảng lùi trước vực. |
 | Lối vào | 19 mẫu đơn có bốn dải rộng 5 block thông từ tâm đến mép sân, cao ít nhất 2 block, có nền và đúng môi trường nước hoặc không khí. Với Tremorzilla, mô phỏng đi qua các ô kề cạnh tìm được đường tới cả bốn phía khi cho phép lên xuống 1 block và tính mặt trên của phiến đá. Chưa mô phỏng va chạm chi tiết của người chơi. |
 
+## Sinh tự nhiên và ghép Jigsaw đợt 13
+
+Tại `ebb793e`, cả 19 mẫu đơn có `size: 0`. Jigsaw 26.3 dừng trước khi đưa mảnh đầu tiên vào cấu trúc, dù đặt trực tiếp bằng lệnh vẫn thành công. Trên seed 0 và 263 chỉ Tremorzilla có điểm sinh hợp lệ. Đã đổi sang `size: 1` cho 19 mẫu không có đầu nối. Giữ nguyên biome, độ cao, khoảng cách và salt. Chỉ áp dụng khi sinh chunk mới.
+
+[Kiểm tra Jigsaw](../tests/CheckV4Worldgen.java) dùng bộ tạo địa hình theo seed. Cả hai cấu hình đều đạt 40/40 trường hợp, gồm 38 mẫu đơn 47×47 và hai sân Tremorzilla 51×47 có hai mảnh ngang nền, không chồng nhau. Cấu hình `foundation` dùng bộ ZIP đợt 12, gồm Terralith, Incendium và cầu nối End. Stellarity vẫn khác mã manifest. GameTest dùng thế giới phẳng để khởi động, vì vậy bộ kiểm tra đọc riêng cấu hình sinh của ba chiều không gian.
+
+[Bảng 80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv) ghi chunk khởi tạo, hướng xoay và biên khối theo từng chiều không gian. Cột `candidates` đếm các vị trí thử theo vòng vuông, không phải số chunk đã tạo hay khoảng cách gần nhất. Trên seed 0 với gói nền, Redstone Golem cần xét tới 3.892 ứng viên. Chưa tự chỉnh tần suất từ hai mẫu seed. Cần đối chiếu vị trí với chunk thật, lối ra, chất lỏng, tải lại thế giới và công trình lân cận.
+
 ## Nhật ký
+
+- Đợt 13 · Tái hiện lỗi 19 mẫu đơn trên cả hai seed và sửa độ sâu Jigsaw. Vanilla nguyên bản tăng từ 2/40 lên 40/40, cấu hình có gói ngoài đạt 40/40. Validator nguồn đạt 0 lỗi, 0 cảnh báo. Chưa xác nhận bằng Paper hoặc client.
 
 - Đợt 12 · [Sửa trong bản dựng V4](../tools/v4_compat.py) bốn advancement dùng nguyên tố, 32 khoảng số lượng và hai khoảng cấp phù phép của 12 bảng loot. Giữ nguyên giới hạn và trọng số. Sửa năm hàm không nạp được, gồm macro trình diễn boss, nhận lại Ấn Nguyên Tố, tia sét, giờ câu cá và chu kỳ trăng. Ấn dùng vật phẩm cần câu gắn cà rốt đúng với bộ nhận chuột phải và model có sẵn.
 - Đợt 12 · [Thử nạp cả lõi](../tests/check_v4_load.py) bằng Vanilla 26.3 với 30 ZIP gồm lõi, 28 datapack nền đang bật và cầu nối End. Đã loại DnT Stronghold theo cấu hình dự án. Vanilla nạp 3.499 advancement, không có lỗi trong log. Đây là kiểm tra nạp gói trên máy tạm. Chưa kiểm chứng từng vật phẩm và chu kỳ khi chơi.

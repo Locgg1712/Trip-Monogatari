@@ -12,7 +12,7 @@ Xem [tiến độ bàn tế và địa hình](Tien-do-ban-te-va-dia-hinh-V4.md) 
 
 ## Điểm tiếp tục
 
-Đối chiếu bản Stellarity của máy chủ. Thử trên Paper 26.3 với Vanilla Client 26.3, ưu tiên chunk mới, nghi thức tổ đội, thời điểm trúng của 55 chiêu và TPS.
+Đối chiếu mối ghép, cửa sân ngầm và lực đẩy của đền ngập nước. Cần thử chunk mới, nghi thức tổ đội và 55 chiêu trên Paper 26.3 với Vanilla Client 26.3.
 
 ### Nhật ký tiến độ
 
@@ -20,6 +20,7 @@ Sau mỗi phần việc, sửa ngay dòng liên quan trong bảng, cập nhật 
 
 | Ngày | Phạm vi | Đã làm và kiểm tra | Còn lại |
 |---|---|---|---|
+| 20/12/2026 | Đợt 13 · Sinh công trình | Sửa lỗi Jigsaw khiến 19/20 khu vực không có điểm sinh hợp lệ. Hai seed, hai bộ địa hình đạt 80/80 điểm sinh dự kiến. [Bảng tọa độ](vi-tri-Jigsaw-V4.csv). | Đối chiếu mối ghép, cửa sân ngầm và lực đẩy của đền ngập nước. Cần thử chunk mới, nghi thức tổ đội và 55 chiêu trên Paper 26.3 với Vanilla Client 26.3. |
 | 20/12/2026 | Đợt 12 · Nạp toàn bộ lõi | Sửa 4 advancement, 12 bảng loot và 5 hàm bị Vanilla bỏ qua. GameTest nạp 30 ZIP, có một datapack Stellarity khác mã manifest. [Chi tiết](Tien-do-ban-te-va-dia-hinh-V4.md). | Đối chiếu bản Stellarity của máy chủ. Thử trên Paper 26.3 với Vanilla Client 26.3, ưu tiên chunk mới, nghi thức tổ đội, thời điểm trúng của 55 chiêu và TPS. |
 | 20/12/2026 | Đợt 11 · 55/55 mã chiêu | Vanilla GameTest tăng tốc xác nhận lệnh đổi tư thế cho 55 chiêu, đợt đánh của 51 chiêu đấu trường, trạng thái hồi phục và mở khóa của 54 chiêu. Gọi chị em dùng phần mở đầu riêng. Sửa predicate Forsaken khiến Vanilla từ chối nạp. | Sửa lỗi JSON của gói lõi. Trên Paper và Vanilla Client cần kiểm tra nhịp thực, trúng đòn, che khuất và độ mượt của 55 chiêu. |
 | 20/12/2026 | Đợt 10 · Triệu hồi 20/20 khu vực | Vanilla GameTest đã chạy mã sinh đủ 22 boss, đối chiếu 375 bộ phận và 32 vùng va chạm theo mã boss. Chưa xác nhận 20 trận chơi thật. | Đối chiếu 55 kỹ năng khi chiến đấu, đặc biệt thời điểm va chạm của Void Worm và đuôi Tremorzilla. Trên Paper cần thử sinh tự nhiên, tải lại chunk và đo TPS solo/tổ đội. |

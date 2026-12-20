@@ -150,6 +150,7 @@ def check_world(dp):
         salts.add(salt)
         cfg = load("worldgen/structure/" + key)
         assert cfg["start_pool"] == ident and cfg["biomes"]
+        assert cfg["size"] == 1, (key, "Vanilla 26.3 omits the starting piece at size 0")
         if n == "hullbreaker":
             assert cfg["project_start_to_heightmap"] == "OCEAN_FLOOR_WG"
         if "project_start_to_heightmap" not in cfg:

@@ -45,6 +45,10 @@ Sau khi chuẩn bị bundle Vanilla và dựng gói, dùng JDK 25 chạy `python
 
 Sau khi chuẩn bị Vanilla bằng Java 25, chạy `python tests/check_v4_load.py <thư_mục_ZIP_nền>`. Thư mục chỉ gồm các ZIP đang dùng và gói tương thích End theo [thứ tự nạp](../external-packs/LOAD_ORDER_AND_AUDIT_26_3.md). Lệnh sao chép chúng vào thế giới tạm cùng ZIP lõi, chạy bài thử mặc định của Vanilla, kiểm tra từng gói đã được đưa vào và tìm lỗi trong log. Có thể thêm `--local` để dùng lõi thử nội bộ. Bài thử này chỉ xác nhận quá trình nạp. Xem [ghi chú Stellarity đợt 12](Tien-do-ban-te-va-dia-hinh-V4.md) trước khi so sánh.
 
+### Điểm sinh Jigsaw
+
+Dùng `python tests/check_v4_load.py --worldgen` cho địa hình Vanilla. Thêm đường dẫn thư mục ZIP nền ở cuối để nạp cả lõi và ba cấu hình địa hình ngoài. Bộ thử lấy seed 0 và 263, xét các ô theo vòng vuông từ gốc, tối đa 64 vòng. Với mỗi công trình, dừng ở điểm đầu tiên qua điều kiện đặt, biome và ghép mảnh. [Bảng tọa độ dự kiến](vi-tri-Jigsaw-V4.csv) giúp đối chiếu trên bản sao thế giới. Không dùng các tọa độ này làm điểm dịch chuyển an toàn.
+
 ## Cài trên máy thử
 
 Dùng bản sao máy chủ Trip Monogatari có các datapack nền theo INSTALL_PAPER_26_3.md, Java 25 và thế giới thử mới. Gói tải là bản cập nhật. Nó không chứa bản sao thế giới, Paper hay các datapack bên thứ ba. Dừng máy thử và sao lưu trước khi thay đồng thời các tệp sau.

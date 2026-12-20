@@ -337,7 +337,8 @@ def register(data, version, key, name, site, blocks, level=None):
         "biomes": ["minecraft:" + b for b in site.biomes],
         "spawn_overrides": {},
         "start_pool": ident,
-        "size": 0,
+        # Vanilla 26.3 returns before emitting even the starting piece at depth zero.
+        "size": 1,
         "max_distance_from_center": 48,
         "step": "surface_structures",
         "terrain_adaptation": "beard_thin",
