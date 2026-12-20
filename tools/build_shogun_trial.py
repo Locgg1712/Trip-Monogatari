@@ -7,6 +7,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
+from v4_ai import SHOGUN
 from shogun_motion import Rig, LANES, FIRES, STEPS, flight
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,7 +58,7 @@ def install(rig):
     lines[0] = f"# V4 trial: {len(displays)} parts, one interaction"
     lines[index:index] = displays
     write(spawn, lines)
-    for obj in ("mode", "time", "cd", "ult", "prev", "wait", "hits"):
+    for obj in ("mode", "time", "cd", "ult", "prev", "wait", "hits", "first", "second"):
         with (base / "init.mcfunction").open("a") as out:
             print(f"scoreboard objectives add v4.{obj} dummy", file=out)
     patch(
@@ -72,7 +73,9 @@ def install(rig):
     )
     patch("sync_anchor", "at @s run tp @n", "unless entity @s[tag=tm.v4.lock] at @s run tp @n")
     with (base / "tick.mcfunction").open("a") as out:
-        print(f"execute as @e[type=vindicator,tag={BOSS},tag=tm.dp_boss_core] at @s run {CALL}tick", file=out)
+        print(
+            f"execute as @e[type=vindicator,tag={BOSS},tag=tm.dp_boss_core] at @s run {CALL}tick", file=out
+        )
     for suffix in ("exec", "telegraph"):
         write(base / f"skill/master_samurai_{suffix}.mcfunction", ["# Replaced by V4 clock", "return 0"])
     patch(
@@ -153,6 +156,8 @@ def clock():
         "scoreboard players set @s v4.time 0",
         "scoreboard players set @s v4.cd 140",
         "scoreboard players set @s v4.ult 0",
+        "scoreboard players set @s v4.first 0",
+        "scoreboard players set @s v4.second 0",
         "scoreboard players set @s v4.prev 0",
     )
     fn(
@@ -162,7 +167,7 @@ def clock():
         f"execute store result storage {STORE} uid int 1 run scoreboard players get @s tm.boss_uid",
         *[
             f"execute if score @s v4.{o} matches 1.. run scoreboard players remove @s v4.{o} 1"
-            for o in ("cd", "ult")
+            for o in ("cd", "ult", "first", "second")
         ],
         f"execute if score @s v4.mode matches 0 run return run {CALL}idle",
         f"execute {ANCHOR} run tag @s add tm.v4.origin",
@@ -191,10 +196,10 @@ def clock():
         f"execute if score @s tm.boss_pct matches ..44 if score @s v4.ult matches 0 if entity @a[gamemode=survival,distance=..8] run {CALL}space",
         "execute if score @s v4.mode matches 4 run return 1",
         "execute if score @s v4.cd matches 1.. run return 0",
-        f"execute if score @s tm.boss_pct matches ..35 if score @s v4.prev matches 2 if entity @a[gamemode=survival,distance=..5] run return run {CALL}begin/guard",
-        f"execute if entity @a[gamemode=survival,distance=..3.5] if score @s v4.prev matches 1 run return run {CALL}begin/guard",
+        f"execute if score @s v4.second matches ..0 if score @s tm.boss_pct matches ..35 if score @s v4.prev matches 2 if entity @a[gamemode=survival,distance=..5] run return run {CALL}begin/guard",
+        f"execute if score @s v4.second matches ..0 if entity @a[gamemode=survival,distance=..3.5] if score @s v4.prev matches 1 run return run {CALL}begin/guard",
         f"execute if entity @a[gamemode=survival,distance=..3.5] run return run {CALL}begin/slash",
-        f"execute if entity @a[gamemode=survival,distance=..8] if block ^ ^1 ^1 minecraft:air run {CALL}begin/dash",
+        f"execute if score @s v4.first matches ..0 if entity @a[gamemode=survival,distance=..8] if block ^ ^1 ^1 minecraft:air run {CALL}begin/dash",
     )
     fn(
         "space",
@@ -215,13 +220,19 @@ def clock():
     for mode, name in MODES.items():
         if name == "rest":
             continue
+        timer = {"dash": "first", "guard": "second", "storm": "ult"}.get(name)
         fn(
             "begin/" + name,
+            *(
+                [f"# {SHOGUN[name].id}", f"scoreboard players set @s v4.{timer} {SHOGUN[name].cooldown}"]
+                if timer
+                else []
+            ),
             f"scoreboard players set @s v4.mode {mode}",
             f"scoreboard players set @s v4.prev {mode}",
             "scoreboard players set @s v4.time 0",
             "scoreboard players set @s v4.hits 0",
-            "scoreboard players set @s v4.ult 480" if mode == 4 else "scoreboard players set @s v4.cd 160",
+            "scoreboard players set @s v4.cd 80",
             "tag @s add tm.v4.lock",
             "data merge entity @s {NoAI:1b,Motion:[0d,0d,0d]}",
             "tp @s ~ ~ ~ ~ 0",
@@ -346,7 +357,7 @@ def combat():
         *[at(t, CALL + "warn/slash") for t in (0, 5, 10, 15, 22, 27, 32, 37)],
         at(16, CALL + "cut"),
         at(38, CALL + "cut"),
-        f"execute if score @s v4.time matches 44 if score @s v4.hits matches 0 if score @s tm.boss_pct matches ..65 if entity {PLAY} facing entity @p[gamemode=survival,distance=..12] feet rotated ~ 0 run return run {CALL}begin/dash",
+        f"execute if score @s v4.time matches 44 if score @s v4.first matches ..0 if score @s v4.hits matches 0 if score @s tm.boss_pct matches ..65 if entity {PLAY} facing entity @p[gamemode=survival,distance=..12] feet rotated ~ 0 run return run {CALL}begin/dash",
         at(44, CALL + "rest_20"),
     )
     for start in (0, 22):
