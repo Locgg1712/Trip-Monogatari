@@ -17,7 +17,7 @@ def rotate(points, angles):
         points[:,[j,k]]=points[:,[j,k]]@np.array([[c,s],[-s,c]])
     return points
 
-def render(m,tex,size=320,yaw=-25):
+def render(m,tex,size=320,yaw=-25,framing=None):
     polys=[]
     for e in m["elements"]:
         if "faces" not in e or not e.get("visibility",True): continue
@@ -25,6 +25,9 @@ def render(m,tex,size=320,yaw=-25):
         pts=np.array([np.where([i&1,i&2,i&4],hi,lo) for i in range(8)],float)
         o=e.get("origin",[0]*3)
         pts=rotate(pts-o,e.get("rotation",[0]*3))+o
+        if "pose_matrix" in e:
+            matrix=e["pose_matrix"]
+            pts=pts@matrix[:3,:3].T+matrix[:3,3]
         pts=rotate(rotate(pts,[0,yaw,0]),[10,0,0])
         pts[:,1]*=-1
         for face,ids in zip(("north","east","south","west","up","down"),((2,3,0),(3,7,1),(7,6,5),(6,2,4),(6,7,2),(0,1,4))):
@@ -36,6 +39,8 @@ def render(m,tex,size=320,yaw=-25):
             shade=.64+.42*max(0,n@np.array([.42,.55,.72])/np.linalg.norm(n))
             polys.append((np.array([a,b,c,b+c-a]),f["uv"],shade))
     allp=np.vstack([p for p,u,s in polys])
+    if framing is not None:
+        allp=framing
     center=(allp.max(0)+allp.min(0))/2
     scale=size*.92/np.ptp(allp,axis=0)[:2].max()
     canvas=np.full((size,size,3),[21,26,39],np.uint8)

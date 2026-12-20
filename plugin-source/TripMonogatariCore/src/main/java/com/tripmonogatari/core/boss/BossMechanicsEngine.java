@@ -21,6 +21,16 @@ public final class BossMechanicsEngine {
     public static final double[] DEFAULT_BOSS_THRESHOLDS = {0.65, 0.45, 0.35};
     public static final double[] DEFAULT_MINI_THRESHOLDS = {0.50};
 
+    /** The trial counts linked objects in the datapack using the owner's UID.
+     * Only the original pack uses the radius-based fallback. */
+    public static int linkedObjects(Set<String> tags, java.util.function.IntSupplier legacyCount) {
+        if (!tags.contains("tm.v4.arena")) return legacyCount.getAsInt();
+        for (int i = 0; i <= 3; i++) {
+            if (tags.contains("tm.v4.nodes" + i)) return i;
+        }
+        return 0;
+    }
+
     public record PhaseGateResult(
         boolean cancelled,
         double clampedDamage,

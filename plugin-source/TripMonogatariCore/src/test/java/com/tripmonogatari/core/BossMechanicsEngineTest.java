@@ -14,6 +14,15 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BossMechanicsEngineTest {
+    @Test
+    void arenaIgnoresObjectsBelongingToNearbyBosses() {
+        assertEquals(2, BossMechanicsEngine.linkedObjects(java.util.Set.of("tm.v4.arena", "tm.v4.nodes2"),
+                () -> { throw new AssertionError("Unexpected proximity lookup"); }));
+        assertEquals(0, BossMechanicsEngine.linkedObjects(java.util.Set.of("tm.v4.arena"), () -> 3));
+        assertEquals(0, BossMechanicsEngine.linkedObjects(java.util.Set.of("tm.v4.arena", "tm.v4.nodes0"), () -> 3));
+        assertEquals(3, BossMechanicsEngine.linkedObjects(java.util.Set.of(), () -> 3));
+    }
+
 
     @Test
     void phaseGateClampsBurstDamageAndBlocksDuringTransition() {

@@ -150,6 +150,11 @@ public final class BossMechanicsListener implements Listener {
 
         // 2. World Boss Solo Damage Factor (0.85x when N=1 on WORLD_BOSS) + Blighted Marrow Plague Stacks
         if (event.getEntity() instanceof Player victim && event.getDamager() instanceof LivingEntity attackerMob) {
+            var tags = attackerMob.getScoreboardTags();
+            if (tags.contains("tm.v4.casting") && (tags.contains("tm.bid.luxtructosaurus")
+                    || (tags.contains("tm.bid.blazing_devil") && !tags.contains("tm.v4.nodes0")))) {
+                victim.setFireTicks(Math.max(80, victim.getFireTicks()));
+            }
             BossTier tier = BossCombatListener.detectTripBossTier(attackerMob);
             if (tier == BossTier.WORLD_BOSS
                 && plugin.getConfig().getBoolean("boss-system.solo-factor.enabled", true)
@@ -211,7 +216,8 @@ public final class BossMechanicsListener implements Listener {
         if (normalizedBossName(boss).contains("the immortal") && maxHp > 0.0) {
             double postRatio = Math.max(0.0, (boss.getHealth() - incoming) / maxHp);
             if (postRatio <= 0.20) {
-                int lanterns = countNearbyTagged(boss.getLocation(), "trip_soul_lantern", "den linh hon", 32.0, null);
+                int lanterns = BossMechanicsEngine.linkedObjects(boss.getScoreboardTags(),
+                        () -> countNearbyTagged(boss.getLocation(), "trip_soul_lantern", "den linh hon", 32.0, null));
                 if (engine.tryTriggerPhylacteryRevive(boss.getUniqueId(), postRatio, lanterns)) {
                     event.setCancelled(true);
                     boss.setHealth(Math.min(maxHp, boss.getHealth() + maxHp * 0.35));
@@ -513,7 +519,8 @@ public final class BossMechanicsListener implements Listener {
 
         // 1. Royal Guard: frontal 120° shield blocks 80% damage when not staggered/recovering
         if (key.contains("royal guard") || key.contains("can ve hoang gia")) {
-            if (engine.getRecoveryMultiplier(bossUuid, nowMs) <= 1.001
+            if (!boss.getScoreboardTags().contains("tm.v4.open")
+                && engine.getRecoveryMultiplier(bossUuid, nowMs) <= 1.001
                 && BossMechanicsEngine.isFrontalAttack(look.getX(), look.getZ(), toAttackerX, toAttackerZ, 60.0)) {
                 event.setDamage(event.getDamage() * 0.20);
                 boss.getWorld().playSound(bossLoc, Sound.ITEM_SHIELD_BLOCK, 0.9f, 0.85f);
@@ -534,7 +541,11 @@ public final class BossMechanicsListener implements Listener {
                     }
                 }
             }
-            double linkMult = BossMechanicsEngine.witchLinkMultiplier(sisters);
+            if (boss.getScoreboardTags().contains("tm.v4.winding") && event.getDamage() >= 6.0) {
+                boss.addScoreboardTag("tm.v4.interrupt");
+            }
+            double linkMult = boss.getScoreboardTags().contains("tm.v4.open") ? 1.0
+                    : BossMechanicsEngine.witchLinkMultiplier(sisters);
             if (linkMult < 0.99) {
                 event.setDamage(event.getDamage() * linkMult);
                 boss.getWorld().spawnParticle(Particle.WITCH, bossLoc.clone().add(0, 1.4, 0), 8, 0.4, 0.4, 0.4, 0.03);
@@ -559,10 +570,11 @@ public final class BossMechanicsListener implements Listener {
                 event.setDamage(event.getDamage() * duelistMult);
                 attacker.sendActionBar(Component.text("⚔ Không có Mark Đấu Tay Đôi (-60% DMG)!", NamedTextColor.RED));
             }
-            if (engine.isParryActive(bossUuid, nowMs)) {
+            if (boss.getScoreboardTags().contains("tm.v4.winding") || engine.isParryActive(bossUuid, nowMs)) {
                 boolean frontal = BossMechanicsEngine.isFrontalAttack(look.getX(), look.getZ(), toAttackerX, toAttackerZ, 70.0);
                 if (!frontal || event.getDamage() >= 14.0) {
                     engine.clearParryWindow(bossUuid);
+                    if (boss.getScoreboardTags().contains("tm.v4.winding")) boss.addScoreboardTag("tm.v4.interrupt");
                     engine.openRecoveryWindow(bossUuid, 1500L, 1.35, nowMs);
                     boss.getWorld().playSound(bossLoc, Sound.BLOCK_ANVIL_BREAK, 1.0f, 1.15f);
                     boss.getWorld().spawnParticle(Particle.CRIT, bossLoc.clone().add(0, 1.2, 0), 18, 0.5, 0.5, 0.5, 0.1);
@@ -578,7 +590,8 @@ public final class BossMechanicsListener implements Listener {
 
         // 4. Redstone Golem: -12% incoming DMG per alive pylon within 32 blocks
         if (key.contains("redstone golem")) {
-            int alivePylons = countNearbyAlivePylons(bossLoc, null);
+            int alivePylons = BossMechanicsEngine.linkedObjects(boss.getScoreboardTags(),
+                        () -> countNearbyAlivePylons(bossLoc, null));
             double pylonMult = BossMechanicsEngine.redstonePylonMultiplier(alivePylons);
             if (pylonMult < 0.99) {
                 event.setDamage(event.getDamage() * pylonMult);
@@ -615,7 +628,8 @@ public final class BossMechanicsListener implements Listener {
 
         // 6. Morbex: -18% DMG per alive Soul Orb within 28b
         if (key.contains("morbex")) {
-            int orbs = countNearbyTagged(bossLoc, "trip_morbex_orb", "cau linh hon", 28.0, null);
+            int orbs = BossMechanicsEngine.linkedObjects(boss.getScoreboardTags(),
+                        () -> countNearbyTagged(bossLoc, "trip_morbex_orb", "cau linh hon", 28.0, null));
             double orbMult = BossMechanicsEngine.morbexOrbMultiplier(orbs);
             if (orbMult < 0.99) {
                 event.setDamage(event.getDamage() * orbMult);
@@ -626,7 +640,8 @@ public final class BossMechanicsListener implements Listener {
 
         // 7. Warped Mosco: -10% DMG per alive Blood Sac within 32b
         if (key.contains("warped mosco") || key.contains("mosco")) {
-            int sacs = countNearbyTagged(bossLoc, "trip_blood_sac", "tui huyet", 32.0, null);
+            int sacs = BossMechanicsEngine.linkedObjects(boss.getScoreboardTags(),
+                        () -> countNearbyTagged(bossLoc, "trip_blood_sac", "tui huyet", 32.0, null));
             double sacMult = BossMechanicsEngine.bloodSacMultiplier(sacs);
             if (sacMult < 0.99) {
                 event.setDamage(event.getDamage() * sacMult);
@@ -646,7 +661,9 @@ public final class BossMechanicsListener implements Listener {
 
         // 9. Hullbreaker: Interrupt Lure during Abyssal Lunge glow (>=6 DMG -> 2.5s x1.35 stagger)
         if (key.contains("hullbreaker")) {
-            if (engine.isInterruptActive(bossUuid, nowMs) && event.getDamage() >= 6.0) {
+            boolean winding = boss.getScoreboardTags().contains("tm.v4.winding");
+            if ((winding || engine.isInterruptActive(bossUuid, nowMs)) && event.getDamage() >= 6.0) {
+                if (winding) boss.addScoreboardTag("tm.v4.interrupt");
                 engine.clearInterruptWindow(bossUuid);
                 engine.openRecoveryWindow(bossUuid, 2500L, 1.35, nowMs);
                 boss.getWorld().playSound(bossLoc, Sound.BLOCK_ANVIL_BREAK, 1.1f, 1.0f);

@@ -1,5 +1,7 @@
 # Trip Monogatari · Bàn giao bản thử boss
 
+**Bản thử mới trên nhánh V4** · [22 rig và gameplay 20 trận](BOSS_V4.md) · [Ảnh 21 model tiếp theo](remaster_v3/lineup.png). Các ghi chú bên dưới mô tả đợt Shogun trước đó.
+
 Nhánh cục bộ `codex/boss-remaster-v4`. [Đề xuất V4](../specs/DE_XUAT_BOSS_DATAPACK_V4.md) đang ở trạng thái PROPOSED. Mở [Shogun V3.1](shogun_v3/shogun_muramasa_v3_1.bbmodel) trong Blockbench, chọn Animate rồi chọn blade_storm. Bản V3 dùng để đối chiếu. Hai clip đã đổi là blade_storm và skill_2. Bản thử chưa được đưa vào resource pack.
 
 ## Trên máy Windows

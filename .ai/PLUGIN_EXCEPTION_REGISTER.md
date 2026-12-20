@@ -113,6 +113,8 @@
 
 ## 3. Synchronous Boss Phase Gate Clamping, Pre-Damage Multipliers & 24h UTC Fatigue
 
+**V4 trial · IMPLEMENTING.** The datapack owns the cast clock, pattern geometry, object UID and interrupt state. The existing synchronous damage listener reads the active guard, recovery and linked object tags, signals breaks to the clock and applies ignition on fire skill damage. The original proximity fallback runs only for legacy entities. Verify damage cancellation, phase transitions and interrupts on Paper before promotion.
+
 - **Status:** `NEEDS_TECHNICAL_VALIDATION` *(partial proven limitations, partial to be benchmarked on Paper 26.3)*
 - **Plugin:** `TripMonogatariCore`
 - **Module:** `core/boss/BossMechanicsListener.java`, `core/boss/BossMechanicsEngine.java`, SQLite `boss_fatigue`

@@ -1,0 +1,69 @@
+# Trip Monogatari · Boss V4 trên Paper 26.3
+
+**Bản thử trên nhánh codex/boss-remaster-v4.** Mã và gói thử đã qua kiểm tra ngoại tuyến. Chưa có xác nhận chơi thật trên Paper 26.3 với Vanilla Client 26.3. Bản thử được dựng riêng để không thay bộ phát hành hiện hành.
+
+## Cài trên máy thử
+
+Dùng bản sao máy chủ Trip Monogatari có các datapack nền theo INSTALL_PAPER_26_3.md, Java 25 và thế giới thử mới. Gói tải là bản cập nhật. Nó không chứa bản sao thế giới, Paper hay các datapack bên thứ ba. Dừng máy thử và sao lưu trước khi thay đồng thời các tệp sau.
+
+| Đường dẫn trong gói | Cách dùng |
+|---|---|
+| world/datapacks/zzzz_trip_monogatari_26_3.zip | Thay duy nhất gói lõi trong thư mục thế giới thử. |
+| plugins/TripMonogatariCore-1.0.0.jar | Thay JAR cũ và giữ boss-system.enabled bật. |
+| resourcepacks/boss_v4_unified.zip | Dùng làm resource pack hợp nhất duy nhất trên Vanilla Client. Nếu máy chủ cấp pack, cập nhật URL và SHA-1 trong SHA1.txt. |
+| models/ | Mở từng bbmodel bằng Blockbench. Chọn Animate rồi v4_signature, riêng Shogun chọn blade_storm. |
+
+Khởi động lại, kiểm tra console và `/datapack list`. Dùng sân trống 36 × 36, cao 16 block, riêng Hullbreaker thử dưới nước. Lệnh trực tiếp cho quản trị viên trên máy thử là `/function trip_monogatari:dp_boss/spawn/royal_guard`. Thay royal_guard bằng ID trong bảng. Người chơi tham gia cần ở Survival. Để hoàn tác, dừng máy, khôi phục bản sao thế giới và cả ba tệp cũ.
+
+## Nội dung và tiêu chí kiểm tra
+
+22 rig tạo nên 20 trận. Ba chị em cùng tham gia khi gọi Kaidaia. Trừ Shogun, mỗi rig dùng hai biến thể chiêu có thời gian báo 16 và 28 tick. Đòn dài mở sau khi qua ngưỡng phase 2, hồi 24 giây và có nhịp nghỉ 60 tick. Đòn ngắn dùng hồi chiêu cơ sở của từng boss. Hướng được giữ tại marker riêng cho đến hết đòn. Điểm nguy hiểm và mẫu trúng lấy từ cùng danh sách. Một UID chỉ tính một lần sát thương kỹ năng cho mỗi người trong một lượt, kể cả khi nhiều đường cắt nhau. Đòn thường của mob nền vẫn hoạt động ngoài thời gian khóa.
+
+| ID triệu hồi | Cần quan sát |
+|---|---|
+| master_samurai | Sáu kiếm theo ba cặp, hai hành lang né. Xem SHOGUN_TRIAL.md về cơ chế riêng. |
+| royal_guard | Né cú húc và vòng sườn. Kiểm tra khiên hạ khi hồi phục. |
+| mimic | Dụ cú vồ rồi né điểm cắn. Quan sát cửa sổ phản công. |
+| witch_kaidaia | Ba người lần lượt vẽ sao, dấu chéo, vòng thu. Đánh từ 6 sát thương khi niệm để ngắt và tạm bỏ giảm sát thương trên người bị ngắt. |
+| fair_challenger | Né ra sau hình quạt lệch. Đánh sau lưng hoặc đòn mạnh khi lên thế để phá phản đòn. |
+| farseer | Mắt giữa có đồng tử dọc. Tia giữa đi trước hai tia chéo. |
+| magnetron | Đợt hút chuyển sang đẩy ở biến thể dài. Phá hai khối sắt để ngừng tác động. |
+| mega_knight | Cột tia lửa chỉ điểm đáp, sóng lan sau đó. |
+| redstone_golem | Vùng chữ thập chuyển thành tám tia. Phá ba trụ để giảm giáp. |
+| the_immortal | Phá hai đèn trước khi máu qua ngưỡng 20% để chặn hồi sinh. |
+| grimgar_bugbear | Né khe nứt phân nhánh và đường ngang trễ. |
+| morbex_feared | Phá cầu linh hồn, tránh lưỡi hái quét hai lớp. |
+| blighted_marrow | Tách người chơi trên 3 block. Kiểm tra lan một tầng dịch cho người bên cạnh. |
+| blazing_devil | Né ba nhánh lửa. Phá hai vật liên kết để tránh bị đốt. |
+| forsaken | Đi khom để tránh bị chọn làm mục tiêu của chiêu âm thanh, vẫn có thể trúng nếu đứng trong vùng. |
+| warped_mosco | Né đường bổ nhào và phá túi máu để chặn hồi phục khi trúng chiêu. |
+| hullbreaker | Tránh dòng hút sau vật chắn, đánh từ 6 sát thương lúc báo để ngắt. |
+| tremorzilla | Tránh chuỗi tia quét lần lượt từ bên này sang bên kia. |
+| void_worm | Theo các cổng hạt và né đường thân. Kiểm tra sát thương vùng đầu. |
+| luxtructosaurus | Tìm khe hở trước khi vành lửa khép vào, tránh đường cuối. |
+
+## Tái tạo từ mã nguồn
+
+Chạy từ gốc repo bằng Python 3.12. Cài boss_studio/requirements.txt. Khôi phục hai ZIP tài nguyên theo external-packs/MANIFEST_26_3.json vào external-packs/resourcepacks-26.3. Builder kiểm SHA-512 trước khi ghép. Dùng JDK 25 và Gradle 9.9.3 cho plugin.
+
+```sh
+python tools/remaster_v3.py
+python tests/check_boss_studio.py
+python tests/check_remaster_v3.py
+python tests/check_shogun_trial.py
+python tools/build_boss_v4.py
+python tests/check_boss_v4.py
+python tools/preview_boss_v4.py
+python tests/validate.py
+(cd plugin-source/TripMonogatariCore && gradle test build --no-daemon)
+```
+
+Hai ZIP và GIF nằm trong out/boss_v4. Quy trình phát hành cũ không tự chạy builder thử. Dùng dp_lint.py với hai ZIP đã giải nén. Chạy `java tests/CheckBossCommands.java out/boss_v4/zzzz_trip_monogatari_26_3.zip` với server Vanilla 26.3 đã giải nén và các thư viện trên CLASSPATH để kiểm tra cú pháp, có thay thử UID 101 trong macro V4.
+
+## Giới hạn và việc còn lại
+
+- Bản V3 chỉnh hình dáng, vẽ họa tiết và tạo track báo đòn trên bộ xương V2. Bản xuất giới hạn 18 display mỗi rig mới, riêng Shogun 26. Có 375 part tĩnh nếu cộng mọi rig, chưa tính vật thể phụ khi đánh. Đây không phải số thực thể luôn hoạt động.
+- Lint coi cả file Blockbench là một Java item sẽ báo vượt kích thước, góc và ngân sách khối. Tremorzilla có 235 khối, Void Worm có 184. Bộ dựng chia nhỏ và quy đổi góc. Bài kiểm tra ZIP xác nhận giới hạn tọa độ, UV và góc của từng part. Cần so sánh trong game với Blockbench vì các xương gộp và góc làm tròn có thể khác.
+- GIF mô phỏng toàn clip từ phần hình đã xuất. Trong game dùng nửa đầu cho báo đòn và tiếp xúc, sau đó chuyển clip hồi phục. Không dùng GIF làm bằng chứng chạy thật.
+- V4 là cách triển khai thử các ý tưởng. Ví dụ cổng Void Worm dùng hạt và chuyển động theo bước, Mega Knight dùng di chuyển ngang và sóng điểm đáp. Chưa có chuyển động xuyên cổng hay quỹ đạo nhảy vật lý đầy đủ.
+- Chưa đo MSPT, chưa xác minh độ trễ nội suy, sát thương khi đổi độ cao, mục tiêu ra vào chunk, mất kết nối, chết giữa chiêu, đổi phase và hai boss cùng loại. Kiểm tra vật thể phụ sau khi boss rời xa 32 block. Thử solo và tổ đội 2–4 người, ghi hình, đo bằng spark và kiểm tra dọn hitbox, bossbar, tag, loot. Chỉ ghi TESTED sau khi xác minh trực tiếp.
