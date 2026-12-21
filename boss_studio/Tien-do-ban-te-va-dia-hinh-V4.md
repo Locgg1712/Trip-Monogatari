@@ -133,6 +133,8 @@ Tại `ebb793e`, cả 19 mẫu đơn có `size: 0`. Jigsaw 26.3 dừng trước 
 
 ## Nhật ký
 
+- Rà soát sau đợt 20 · [Kế hoạch cải tiến chung cho 20 khu vực](Ke-hoach-cai-tien-dia-hinh-V4.md) ở trạng thái `PROPOSED`. Dựng lại bản nội bộ từ `f388b6c` và chạy năm bộ kiểm tra Python đạt. Đã đo độ trùng mặt bằng và liệt kê 30 tổ hợp công trình và góc xoay chưa có trong CSV. Chưa thay mẫu hoặc thử chơi trên Paper.
+
 - Đợt 16 · 21/12/2026 · [Shogun](../tools/build_shogun_trial.py) từng gây 18 sát thương ở tick 32 dù tường đá chắn giữa kiếm và mục tiêu. Sau sửa, tường cách 3 block chặn hai kiếm giữa, mục tiêu cách 5 block mất 0 máu. Kiếm đầu dừng ở mốc 2 block tại tick 32 và 40 cả khi gỡ tường sau va chạm. Làn bên vẫn gây 18. Sáu làn trống đều trúng đúng khung, hai lối né không trúng. Lướt gây 16 khi trống, 0 khi bị chặn.
 - Đợt 16 · Đỡ từ tick 16 đến hết 39. Phục hồi 20 tick khi đỡ bình thường, 40 tick khi nhận tín hiệu phá thế giả lập ở tick 22. Tổng 15 ca Shogun đạt trên Vanilla GameTest. Nạp lại lõi cùng 29 gói nền đợt 12 thành công. Chưa chạy sự kiện đòn đánh của plugin Paper, chưa xem độ mượt trên client.
 
