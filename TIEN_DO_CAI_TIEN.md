@@ -91,10 +91,11 @@ Bảng theo thứ tự người chơi gặp hệ thống. Mỗi mã nối với 
 
 ### Đợt 6 · Nguyên tố và nghề · TESTING
 
-- [x] 03–04 · [GameTest Vanilla 26.3](tests/CheckV4Rituals.java) dùng một người chơi mô phỏng vượt 20/20 chặng của bốn hệ. Đã tách điểm lưu theo hệ và chủ tương tác, sửa thứ tự Gió, trụ Đất, nhịp Nước và lỗ thoát nhiệt Lửa. Đổi hệ rồi quay lại vẫn giữ chặng.
-- [x] 03 · Thử túi đầy rồi dọn chỗ và nhận lại. Gọi đường nhận cũ hai lần mỗi hệ vẫn chỉ có tổng cộng bốn linh hồn. Đây là bước trao vật phẩm, chưa chứng minh liên kết tại bệ.
+- [x] 04–05 · [GameTest Vanilla 26.3](tests/CheckV4Rituals.java) dùng một người chơi mô phỏng vượt 20/20 chặng của bốn hệ. Đã tách điểm lưu theo hệ và chủ tương tác, sửa thứ tự Gió, trụ Đất, nhịp Nước và lỗ thoát nhiệt Lửa. Đổi hệ rồi quay lại vẫn giữ chặng.
+- [x] 05 · Thử túi đầy rồi dọn chỗ và nhận lại. Gọi đường nhận cũ hai lần mỗi hệ vẫn chỉ có tổng cộng bốn linh hồn. Đã thử thêm liên kết tại bệ trong Vanilla.
 - [x] 04 · [Cây nghề](wiki/src/content/mechanics/mechanic-5-classes.md) từ 45 lên 60 nút. Cả 15 nhánh đã thử điều kiện mở, mua lặp, khóa chuyên tinh thứ hai và hoàn điểm. Mỗi nhánh tối đa 9/15 điểm. Wiki dựng được 200 trang.
-- [ ] 03–04 · Thử hai người cùng sân, nhịp thật, liên kết, 12 chiêu và cân bằng chiến đấu. GameTest dịch chuyển tới từng điểm và chủ động chạy nhịp.
+- [x] 05 · Vanilla 26.3 chạy đủ bốn nghi thức, gồm đổi vật phẩm giữa chừng, túi đầy, thử lại, cấp lại khi giữ ấn tay phụ và gọi đủ 12 chiêu. Xác nhận từng thời gian hồi và chặn dùng lại ngay. Plugin Paper kiểm tra chỗ trống trước khi liên kết và kiểm đếm ấn thực nhận. Core build và JUnit đạt.
+- [ ] 04–05 · Thử hai người cùng sân, nhịp thật, liên kết SQLite khi vào lại và cân bằng sát thương trên Paper. GameTest dịch chuyển tới từng điểm và chủ động chạy nhịp.
 - [x] 16 · Đối chiếu SHA-512 và đọc ZIP của 29 datapack, 2 RP ngoài. Ghim datapack Stellarity 6.0.1 theo bản Modrinth oNpN3EJL. RP có mã riêng. Kiểm tra tệp không đồng nghĩa bật đồng thời được mọi gói.
 
 ### Đối chiếu trong game trước khi phát hành

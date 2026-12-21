@@ -445,6 +445,70 @@ class CheckV4Rituals {
         }
     }
 
+    void checkElements(ServerPlayer player, String as) {
+        String ritual = as + "spirit_realm/ritual/";
+        command("scoreboard objectives add tm.elem_id dummy");
+        command(as + "ability/init");
+        String[] names = {"fire", "water", "air", "earth"};
+        String[] souls = {"flame", "tide", "gale", "stone"};
+        int[][] cooldowns = {{120, 280, 440}, {200, 400, 360}, {360, 240, 280}, {400, 320, 200}};
+        for (int i = 0; i < names.length; i++) {
+            // Isolate each binding like a fresh character with the matching trial complete.
+            command("scoreboard players set @p tm.elem_id 0");
+            command("tp @a ~ ~ ~ 0 0");
+            command("setblock ~ ~-1 ~ stone");
+            command(ritual + "spawn_pedestal_" + names[i]);
+            String soul = "loot replace entity @p weapon.mainhand loot trip_monogatari:item/spirit/spirit_soul_" + souls[i];
+            command(soul);
+            command(ritual + "on_interact_pedestal");
+            check("if score @p tm.sr_ritual_t matches 6");
+            command("item replace entity @p weapon.mainhand with air");
+            for (int t = 0; t < 6; t++) command(ritual + "tick_1s");
+            check("if score @p tm.elem_id matches 0");
+            command(soul);
+            command("give @p stone 2240");
+            command(ritual + "on_interact_pedestal");
+            for (int t = 0; t < 6; t++) command(ritual + "tick_1s");
+            check("if score @p tm.elem_id matches 0");
+            check("if items entity @p weapon.mainhand flint");
+            command("clear @p stone");
+            command(ritual + "on_interact_pedestal");
+            for (int t = 0; t < 6; t++) command(ritual + "tick_1s");
+            check("if score @p tm.elem_id matches " + (i+1));
+            check("unless items entity @p container.* flint");
+            command("item replace entity @p weapon.offhand from entity @p weapon.mainhand");
+            command("item replace entity @p weapon.mainhand with air");
+            command(ritual + "reissue_bending_gems");
+            command("execute store result score #gems tm.misc run clear @p carrot_on_a_stick 0");
+            check("if score #gems tm.misc matches 3");
+            for (int slot = 1; slot <= 3; slot++) {
+                String cd = "tm.cd_b" + slot;
+                command("scoreboard players set @p " + cd + " 0");
+                command("scoreboard players set #cast_s tm.misc " + slot);
+                boolean breath = i == 0 && slot == 3;
+                if (i == 1) command("setblock ~ ~ ~ water");
+                player.setPose(Pose.CROUCHING);
+                command(as + "ability/cast_slot");
+                if (breath) {
+                    check("if score @p tm.b_charge matches 20");
+                    for (int t = 0; t < 20; t++) command(as + "ability/fire/dragons_breath_tick");
+                }
+                player.setPose(Pose.STANDING);
+                check("if score @p " + cd + " matches " + cooldowns[i][slot-1]);
+                command(as + "ability/cast_slot");
+                check("if score #cd_ok tm.b_ok matches 0");
+            }
+            if (i == 1) command("setblock ~ ~ ~ air");
+            command("clear @p carrot_on_a_stick");
+            command("kill @e[tag=tm.spirit_pedestal]");
+            command("kill @e[tag=tm.spirit_vis]");
+            command("kill @e[tag=tm.bending_proj]");
+            command("effect clear @a");
+        }
+        command("tp @a ~ ~ ~");
+        System.out.println("OK 4 interrupted and completed bindings, 12 casts and cooldowns");
+    }
+
     void progression(ServerPlayer player) {
         command("tp @a ~ ~ ~");
         command("scoreboard objectives add tm.pid dummy");
@@ -539,6 +603,7 @@ class CheckV4Rituals {
             check("if score #count tm.misc matches " + (++souls));
         }
         command("clear @a flint");
+        checkElements(player, as);
         String cls = as + "classes/";
         for (int branch = 0; branch < 15; branch++) {
             command("scoreboard players set @a tm.skill_pts_earned 15");

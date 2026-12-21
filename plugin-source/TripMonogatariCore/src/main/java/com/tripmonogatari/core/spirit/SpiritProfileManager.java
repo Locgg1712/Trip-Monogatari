@@ -833,27 +833,10 @@ public final class SpiritProfileManager {
     }
 
     public void grantBendingSkillGems(Player player, SpiritElement element) {
-        if (player == null || !player.isOnline() || element == null) {
-            return;
-        }
-        if (!SAFE_PLAYER_NAME.matcher(player.getName()).matches()) {
-            return;
-        }
-        for (int slot = 1; slot <= 3; slot++) {
-            Bukkit.dispatchCommand(
-                Bukkit.getConsoleSender(),
-                "loot give " + player.getName() + " loot trip_monogatari:item/bending/" + element.key + "_" + slot
-            );
-        }
+        recoverMissingBendingSkillGems(player, element);
     }
 
-    public int recoverMissingBendingSkillGems(Player player, SpiritElement element) {
-        if (player == null || !player.isOnline() || element == null) {
-            return 0;
-        }
-        if (!SAFE_PLAYER_NAME.matcher(player.getName()).matches()) {
-            return 0;
-        }
+    private static boolean[] gemSlots(Player player, SpiritElement element) {
         boolean[] present = new boolean[4];
         for (ItemStack item : player.getInventory().getContents()) {
             if (item == null || item.getType().isAir() || !item.hasItemMeta()) {
@@ -864,17 +847,31 @@ public final class SpiritProfileManager {
                 present[slot.getAsInt()] = true;
             }
         }
+        return present;
+    }
+
+    static int missingGems(Player player, SpiritElement element) {
+        boolean[] present = gemSlots(player, element);
+        int missing = 0;
+        for (int slot = 1; slot <= 3; slot++) {
+            if (!present[slot]) missing++;
+        }
+        return missing;
+    }
+
+    public int recoverMissingBendingSkillGems(Player player, SpiritElement element) {
+        if (player == null || !player.isOnline() || element == null
+                || !SAFE_PLAYER_NAME.matcher(player.getName()).matches()) {
+            return 0;
+        }
+        boolean[] present = gemSlots(player, element);
         int recovered = 0;
         for (int slot = 1; slot <= 3; slot++) {
-            if (!present[slot]) {
-                boolean ok = Bukkit.dispatchCommand(
-                    Bukkit.getConsoleSender(),
-                    "loot give " + player.getName() + " loot trip_monogatari:item/bending/" + element.key + "_" + slot
-                );
-                if (ok) {
-                    recovered++;
-                }
-            }
+            if (present[slot] || player.getInventory().firstEmpty() < 0) continue;
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
+                "loot give " + player.getName() + " loot trip_monogatari:item/bending/" + element.key + "_" + slot);
+            // A recognized command does not guarantee a stack entered the inventory.
+            if (gemSlots(player, element)[slot]) recovered++;
         }
         return recovered;
     }

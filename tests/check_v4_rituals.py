@@ -125,7 +125,14 @@ def fixture(pack, folder, fluids=False):
             base + prefix
             for prefix in (
                 "function/classes/",
-                "predicate/ability/is_sneaking.json",
+                "predicate/ability/",
+                "dialog/element_skill_config.json",
+                "tags/block/water_sources.json",
+                "function/ability/",
+                "tags/block/bending_",
+                "function/spirit_realm/ritual/",
+                "loot_table/item/bending/",
+                "loot_table/item/element_focus.json",
                 "function/spirit_realm/trials/",
                 "function/spirit_realm/init.mcfunction",
                 "function/spirit_realm/on_interact_dispatch.mcfunction",

@@ -205,7 +205,9 @@ public final class SpiritSoulListener implements Listener {
         if (profile.element() == pedestalElement) {
             spiritManager.syncElementScoreboard(player, pedestalElement);
             int recovered = spiritManager.recoverMissingBendingSkillGems(player, pedestalElement);
-            if (recovered > 0) {
+            if (SpiritProfileManager.missingGems(player, pedestalElement) > 0) {
+                player.sendMessage(Component.text("Chưa nhận đủ ấn. Hãy dọn chỗ và chạm lại bệ.", NamedTextColor.YELLOW));
+            } else if (recovered > 0) {
                 player.sendMessage(Component.text(
                     "✦ [Điện Tâm Linh] Đã khôi phục " + recovered + " Ấn Kỹ Năng " + pedestalElement.displayName + " bị thiếu!",
                     pedestalElement.color
@@ -236,12 +238,29 @@ public final class SpiritSoulListener implements Listener {
             ? mainHand
             : (SpiritProfileManager.isSpiritSoul(offHand, pedestalElement) ? offHand : mainHand);
 
+        // Off-hand consumption does not free a storage slot.
+        if (SpiritProfileManager.isSpiritSoul(heldSoul, pedestalElement)) {
+            int free = 0;
+            for (ItemStack stack : player.getInventory().getStorageContents()) {
+                if (stack == null || stack.getType().isAir()) free++;
+            }
+            if (heldSoul == mainHand && mainHand.getAmount() == 1) free++;
+            int needed = SpiritProfileManager.missingGems(player, pedestalElement) - free;
+            if (needed > 0) {
+                player.sendMessage(Component.text("Cần trống thêm " + needed
+                    + " ô để nhận đủ ấn. Bạn vẫn giữ linh hồn.", NamedTextColor.YELLOW));
+                return;
+            }
+        }
+
         SpiritProfileManager.BindResult result = spiritManager.bindElementAtomically(player, pedestalElement, heldSoul);
         switch (result.outcome()) {
             case SUCCESS -> {
                 player.sendMessage(Component.text(
                     "✦ [ĐIỆN TÂM LINH] Thức tỉnh thành công nguyên tố " + pedestalElement.displayName
-                        + "! Ba Ấn Kỹ Năng Điều Khiển Nguyên Tố đã được trao vào hành trang.",
+                        + (SpiritProfileManager.missingGems(player, pedestalElement) == 0
+                            ? "! Bạn đã có đủ ba ấn kỹ năng."
+                            : "! Chưa nhận đủ ấn. Hãy dọn chỗ và chạm lại bệ."),
                     pedestalElement.color,
                     TextDecoration.BOLD
                 ));
