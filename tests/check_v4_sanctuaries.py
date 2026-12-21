@@ -265,18 +265,69 @@ WOODLANDS = {
 }
 
 
-def check_woodland(name, blocks, center, radius, rim):
+HIGHLANDS = {
+    "redstone_golem": {"chiseled_tuff", "polished_tuff", "waxed_cut_copper", "dark_oak_wood"},
+    "fair_challenger": {"snow_block", "blue_ice", "packed_ice", "sea_lantern"},
+    "mega_knight": {"spruce_leaves", "spruce_log", "red_wool", "stone_bricks", "coarse_dirt"},
+    "the_immortal": {"sand", "smooth_sandstone", "chiseled_sandstone", "blue_terracotta"},
+}
+
+LANDSCAPES = WOODLANDS | HIGHLANDS
+
+
+def check_highland(name, blocks, center, radius):
+    cx, cy, cz = center
+
+    def at(x, y, z):
+        return blocks.get((cx + x, cy - 1 + y, cz + z))
+
+    # Check the full open sky of the combat disc, including the tower roof
+    # and leaf tips, then the path outside the ring for the two flanking routes.
+    for x, z in product(range(-radius - 2, radius + 3), repeat=2):
+        d2 = x * x + z * z
+        if d2 <= radius**2:
+            assert all(at(x, y, z) == "air" for y in range(1, 17)), (name, x, z)
+        elif d2 <= (radius + 2) ** 2 and name in ("redstone_golem", "fair_challenger"):
+            path = ("polished_tuff", "andesite") if name == "redstone_golem" else ("snow_block", "andesite")
+            assert at(x, 0, z) in path, (name, "path", x, z)
+            assert all(at(x, y, z) == "air" for y in (1, 2, 3)), (name, "headroom", x, z)
+
+    if name == "the_immortal":
+        for (x, y, z), tile in blocks.items():
+            if tile == "sand":
+                assert blocks.get((x, y - 1, z)) == "sandstone", (name, "unstable sand", x, y, z)
+        for side in (-1, 1):
+            for x, z in product((3, 4, 5), range(17, 21)):
+                h = z - 16
+                assert at(side * x, h, z) in ("red_sandstone", "cut_sandstone")
+                assert at(side * x, h + 1, z) == at(side * x, h + 2, z) == "air"
+        assert "soul_lantern" not in blocks.values()
+    elif name == "redstone_golem":
+        assert all(at(-6, h, -19) == "dark_oak_wood" for h in range(6, 12))
+        assert not {"redstone_block", "redstone_ore", "tnt"}.intersection(blocks.values())
+    elif name == "fair_challenger":
+        assert not {"powder_snow", "ice"}.intersection(blocks.values())
+        assert at(-8, 12, -18) == "snow_block"
+    elif name == "mega_knight":
+        assert at(-16, 16, -15) == "red_wool"
+        assert sum(tile == "spruce_log" and y == cy for (x, y, z), tile in blocks.items()) == 4
+
+
+def check_landscape(name, blocks, center, radius, rim):
     """Check the shipped blocks, including all sides of shallow pools and overhangs."""
     cx, cy, cz = center
-    assert WOODLANDS[name] <= set(blocks.values()), name
+    assert LANDSCAPES[name] <= set(blocks.values()), name
+    if name in HIGHLANDS:
+        check_highland(name, blocks, center, radius)
     floor = cy - 1
     directions = ((1, 0), (-1, 0), (0, 1), (0, -1))
     solid = {p for p, block in blocks.items() if p[1] >= floor and block not in ("air", "water")}
+    clearance = 6 if name in HIGHLANDS else 4
     for u, v in directions:
         for i, lane in product(range(radius, rim + 1), range(-2, 3)):
             x, z = cx + u * i - v * lane, cz + v * i + u * lane
             assert (x, floor, z) in solid, (name, x, z)
-            assert all(blocks.get((x, cy + h, z)) == "air" for h in range(4)), (name, x, z)
+            assert all(blocks.get((x, cy + h, z)) == "air" for h in range(clearance)), (name, x, z)
 
     for (x, y, z), block in blocks.items():
         if block != "water":
@@ -302,8 +353,8 @@ def check_world(dp):
         return json.loads(dp.read(DATA + key + ".json"))
 
     salts = set()
-    woodland_floors = set()
-    woodland_paths = set()
+    landscape_floors = set()
+    landscape_paths = set()
     for n in (*SITES, *COURTS):
         key = ("court_" if n in COURTS else "sanctuary_") + n
         ident = "trip_monogatari:" + key
@@ -341,17 +392,17 @@ def check_world(dp):
         radius = COURTS[n].radius if n in COURTS else 17
         medium = "water" if n == "hullbreaker" else "air"
         rim = radius + 4 if n in COURTS else 23
-        if n in WOODLANDS:
-            check_woodland(n, blocks, (x, y, z), radius, rim)
+        if n in LANDSCAPES:
+            check_landscape(n, blocks, (x, y, z), radius, rim)
             surface = frozenset((u, v) for u, h, v in blocks if h == y - 1)
             paths = frozenset(
                 (u, v)
                 for u, v in surface
                 if blocks[u, y - 1, v] != "water" and blocks[u, y, v] == blocks[u, y + 1, v] == "air"
             )
-            assert surface not in woodland_floors and paths not in woodland_paths, (n, "duplicate layout")
-            woodland_floors.add(surface)
-            woodland_paths.add(paths)
+            assert surface not in landscape_floors and paths not in landscape_paths, (n, "duplicate layout")
+            landscape_floors.add(surface)
+            landscape_paths.add(paths)
         for a, b in product(range(-rim, rim + 1), repeat=2):
             if a * a + b * b > radius**2 and min(abs(a), abs(b)) > 2:
                 continue
@@ -367,7 +418,7 @@ def check_world(dp):
                 height = 6
             for dy in range(rise, rise + height):
                 assert blocks[x + a, y + dy, z + b] == medium, (n, a, b, dy)
-    assert len(woodland_floors) == len(WOODLANDS)
+    assert len(landscape_floors) == len(LANDSCAPES)
     full = {}
     for half, width, offset in (("west", 26, 0), ("east", 25, 26)):
         size, blocks, markers = unpack(dp, "tremorzilla_arena_" + half)
@@ -469,5 +520,5 @@ if __name__ == "__main__":
         check_world(dp)
         check_logic(dp, rp)
     print(
-        "OK: 20 sites, 21 NBT pieces, four rotations, floor hazards, entrances, vent lights, sills, End descent, six woodland layouts, four cavern layouts, anchors, 6 altar models, placement and ritual command order"
+        "OK: 20 sites, 21 NBT pieces, four rotations, floor hazards, entrances, vent lights, sills, End descent, six woodland layouts, four highland layouts, four cavern layouts, anchors, 6 altar models, placement and ritual command order"
     )

@@ -1,7 +1,9 @@
-"""Hand-built perimeter landmarks for the V4 marsh and woodland arenas."""
+"""Shared V4 perimeter terrain and hand-built woodland landmarks."""
 
 from itertools import product
 from math import hypot
+
+from v4_highlands import OPEN_COURTS
 
 
 class Border:
@@ -265,6 +267,7 @@ def spire(b):
 
 # Perimeter reach varies by quadrant. Keep every axis five blocks wide.
 LANDMARKS = {
+    **OPEN_COURTS,
     "coven": (coven, "moss_block", "mangrove_planks", (5, 3, 5, 4)),
     "ribs": (marrow, "packed_mud", "dark_oak_planks", (3, 6, 4, 5)),
     "vault": (vault, "mossy_cobblestone", "stone_bricks", (5, 3, 4, 5)),

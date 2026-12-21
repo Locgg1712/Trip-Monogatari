@@ -29,6 +29,9 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 
 ## 3. Kiểm tra
 
+- [x] Đợt 24 · [Sườn núi và đồng trống](suon-nui-va-dong-trong-V4.png). Đối chiếu 4 NBT, 16 lối vào, khoảng trống trên sân, kết nối khối, đường vòng, cát và tán cây.
+- [ ] Đợt 24 · Thử trong chunk mới ở các hướng xoay. Kiểm tra tiếp giáp sườn dốc, tuyết tích tụ, độ trượt, quỹ đạo nhảy, cát sau cập nhật khối và khả năng thấy mục tiêu trong giao chiến.
+
 - [x] Đợt 23 · [Bốn hang động và Nether](hang-va-nether-V4.png). Kiểm tra 16 ngưỡng, mặt trong vách và trần, khoảng bay, kết nối khối, đường ray và lối khom trên NBT.
 - [ ] Đợt 23 · Chạy lại GameTest chất lỏng, nghi thức và Jigsaw. Trong chunk mới trên Paper, thử lối ra cả bốn hướng, nguồn lava cao hơn ngưỡng, ray sau tải lại, lực hút, đi khom, bổ nhào và né vành lửa.
 
@@ -141,6 +144,13 @@ Tại `ebb793e`, cả 19 mẫu đơn có `size: 0`. Jigsaw 26.3 dừng trước 
 [Bảng 80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv) ghi chunk khởi tạo, hướng xoay và biên khối theo từng chiều không gian. Cột `candidates` đếm các vị trí thử theo vòng vuông, không phải số chunk đã tạo hay khoảng cách gần nhất. Trên seed 0 với gói nền, Redstone Golem cần xét tới 3.892 ứng viên. Chưa tự chỉnh tần suất từ hai mẫu seed. Cần đối chiếu vị trí với chunk thật, lối ra, chất lỏng, tải lại thế giới và công trình lân cận.
 
 ## Nhật ký
+
+- Đợt 24 · So với `ac77c06`, chỉ bốn mẫu sân đổi trong ZIP datapack. Giữ kích thước 47 × 18 × 47, marker, cấu hình sinh và toàn bộ các ô trong bán kính chiến đấu. Mỗi sân có bốn cửa rộng 5 khối, cao trống ít nhất 6 khối. Trên vòng chiến đấu, cả 16 lớp từ sàn lên đến đỉnh mẫu đều trống. Các khối trang trí nối với nền qua mặt khối.
+- Redstone Golem · Mỏ bậc thang, giàn nâng bằng gỗ bọc đồng, kiện đá treo và tường chống có trụ đỡ. Lối men sườn rộng hai khối theo bán kính, không thêm mìn hoặc khối redstone. Chưa xác nhận chân tường tiếp đất ở sườn dốc sau khi Jigsaw xoay.
+- Fair Challenger · Khán đài cong, bảy chóp băng phủ tuyết và bờ tuyết phía đối diện. Trên vành ngoài rộng hai khối chỉ dùng tuyết đặc và andesite làm sàn, giữ nguyên hoa văn băng của sân cũ. Cả đường vòng ở đây và ở mỏ đều trống đầu ít nhất 3 khối.
+- Mega Knight · Tháp cờ đỏ lệch một góc, tường răng cưa, bốn cây thông có lá bền và bốn hình nhân tập luyện. Dịch tháp một khối ra ngoài sau khi phát hiện góc tường lấn vào bán kính 17.
+- The Immortal · Cổng lăng có dải gốm lam, tượng gãy, hai dãy bậc bên đường rước và cồn cát lệch một bên. Cả 139 khối cát đều đặt trực tiếp trên sa thạch. Chưa kiểm tra độ ổn định khi người chơi phá nền.
+- Năm bộ kiểm tra V4 và validator đạt. Lint ZIP 26.3 có 0 lỗi và 13 cảnh báo cũ. Chưa chạy Vanilla GameTest, Paper hoặc client cho đợt này. Thiếu máy chủ, yêu cầu tải danh sách phiên bản từ Mojang trả HTTP 403.
 
 - Đợt 23 · So với `3925089`, chỉ bốn NBT đổi trong datapack nội bộ. Kích thước mẫu, marker, sàn trong vòng chiến đấu và quy tắc sinh giữ nguyên. Hai hang Nether bổ sung mỗi nơi 204 khối nối phía trên trần trong phạm vi vòng chiến đấu. Không hạ trần. Kiểm tra kết nối theo mặt khối không tìm thấy cụm tách rời.
 - Magnetron · Hai nhánh ray dài 10 khối dọc trục bắc–nam, giàn chống gỗ và mạch đồng sát vách. Bỏ khối sắt trang trí để dễ nhận ra mục tiêu phá trong trận.

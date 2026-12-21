@@ -90,7 +90,7 @@ def court_blocks(c):
     blocks = {}
     r = c.radius
     rim = r + 4
-    woodland = c.motif in LANDMARKS
+    landscaped = c.motif in LANDMARKS
     buried = c.level is not None
     bevel = 2 * rim - 6
     for x, z in product(range(-rim, rim + 1), repeat=2):
@@ -98,14 +98,14 @@ def court_blocks(c):
         if edge + axis > bevel:
             continue
         d = hypot(x, z)
-        if woodland and d > r:
+        if landscaped and d > r:
             continue
         seam = inlay(c.motif, x, z, d, r)
         # Leave the archways on straight sections. Curve the low parapet at
         # the corners, with broken stone on the far side rather than a sheer wall.
-        if c.motif in ("lens", "duel", "torii"):
+        if c.motif in ("lens", "torii"):
             bank = d > r + 0.75
-        elif c.motif in ("portal", "horns", "tomb", "coil"):
+        elif c.motif in ("portal", "horns"):
             bank = edge + 0.42 * axis > r * 1.1
         else:
             bank = edge > r
@@ -128,7 +128,7 @@ def court_blocks(c):
             else:
                 blocks[x, y, z] = c.stone if y <= limit or (buried and y == 16) else "air"
 
-    if woodland:
+    if landscaped:
         return landscape(blocks, c.motif, r, rim)
 
     if c.motif == "magnet":
@@ -153,28 +153,9 @@ def court_blocks(c):
             for y in range(1, 7):
                 put(u, y, r + 2, c.accent)
             put(u, 7, r + 2, c.lantern)
-            if c.motif == "tomb":
-                for tier in range(4):
-                    for offset in range(4 - tier):
-                        put(u + offset * sign, 8 + tier, r + 2, c.stone)
-                put(u, 6, r + 1, "chiseled_sandstone")
-            elif c.motif == "coil":
-                for y in (3, 5, 7):
-                    put(u, y, r + 2, "cut_copper")
-                    put(u, y, r + 1, c.lantern)
-                    put(u + sign, y, r + 2, "cut_copper")
-            elif c.motif == "horns":
+            if c.motif == "horns":
                 for j in range(6):
                     put(u + sign * ((j + 1) // 2), 8 + j, r + 2, c.accent)
-            elif c.motif == "fort":
-                for j in range(6):
-                    for y in range(2, 7 + (j % 2)):
-                        put(u + sign * j, y, r + 2, c.stone if j else c.accent)
-                for y in range(3, 6):
-                    put(u + sign, y, r + 1, "red_wool")
-            elif c.motif == "duel":
-                for i in range(4):
-                    put(u + sign * i, 5 - i, r + 2, "blue_ice")
         if c.motif == "horns":
             # Raised sill one block behind the arch. Tie it into both jambs
             # so a shallow flow cannot skirt around the end of the sill.
@@ -192,10 +173,9 @@ def court_blocks(c):
             beam(9, 7, "blackstone")
             for u in (-7, 7):
                 put(u, 10, r + 2, "blackstone")
-        if c.motif in ("tomb", "lens"):
+        if c.motif == "lens":
             beam(8, 4, c.stone)
             beam(9, 5, c.accent)
-        if c.motif == "lens":
             for u in range(-3, 4):
                 y = 3 - abs(u)
                 for j in (-1, 1):

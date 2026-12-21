@@ -1,6 +1,6 @@
-"""Isometric comparison of woodland and cave NBTs. Colors are illustrative."""
+"""Isometric comparison of regional NBTs. Colors are illustrative."""
 
-import sys
+import argparse
 from zipfile import ZipFile
 
 from PIL import Image, ImageDraw, ImageFont
@@ -24,8 +24,30 @@ CAVERNS = (
     ("luxtructosaurus", "Luxtructosaurus", "Sáu xương sườn • cột bazan và bờ magma"),
 )
 
+HIGHLANDS = (
+    ("redstone_golem", "Redstone Golem", "Mỏ bậc thang • giàn nâng và tường chống"),
+    ("fair_challenger", "Fair Challenger", "Khán đài băng • đường vòng trên tuyết"),
+    ("mega_knight", "Mega Knight", "Tháp canh • bãi tập và hàng thông"),
+    ("the_immortal", "The Immortal", "Lăng bán vùi • tượng gãy và đường rước"),
+)
+
 # Flat swatches keep the comparison independent of RP textures and server lighting.
 COLORS = {
+    "blue_terracotta": "404782",
+    "tuff_bricks": "81887f",
+    "polished_tuff": "95a097",
+    "chiseled_tuff": "606962",
+    "andesite": "959898",
+    "polished_andesite": "acb1b4",
+    "packed_ice": "85b4ec",
+    "blue_ice": "5489de",
+    "snow_block": "eaf6fd",
+    "chiseled_sandstone": "cc9e59",
+    "cut_sandstone": "eac689",
+    "smooth_sandstone": "f6db9c",
+    "sandstone": "d8ba7a",
+    "sand": "f2da9a",
+    "red_sandstone": "be6034",
     "exposed_copper": "bc8668",
     "polished_deepslate": "595965",
     "cobbled_deepslate": "51515b",
@@ -159,9 +181,9 @@ def cutaway(blocks, name):
     return {p: tile for p, tile in blocks.items() if visible(*p)}
 
 
-def render(pack, caves=False):
-    sites = CAVERNS if caves else SITES
-    row = 610 if caves else 545
+def render(pack, sites, title):
+    caves = sites is CAVERNS
+    row = 545 if sites is SITES else 610
     height = 225 + row * (len(sites) // 2)
     image = Image.new("RGB", (1520 * SCALE, height * SCALE), "#0c181d")
     draw = ImageDraw.Draw(image)
@@ -177,7 +199,7 @@ def render(pack, caves=False):
         19,
         "#90dfbf",
     )
-    label(48, 79, "Hang động và Nether" if caves else "Đầm lầy và rừng", 44)
+    label(48, 79, title, 44)
     label(
         48,
         146,
@@ -208,8 +230,18 @@ def render(pack, caves=False):
 
 
 if __name__ == "__main__":
-    folder = "boss_v4_local" if "--local" in sys.argv else "boss_v4"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--caves", action="store_true")
+    group.add_argument("--highlands", action="store_true")
+    args = parser.parse_args()
+    folder = "boss_v4_local" if args.local else "boss_v4"
+    if args.caves:
+        sites, title, output = CAVERNS, "Hang động và Nether", "hang-va-nether-V4.png"
+    elif args.highlands:
+        sites, title, output = HIGHLANDS, "Sườn núi và đồng trống", "suon-nui-va-dong-trong-V4.png"
+    else:
+        sites, title, output = SITES, "Đầm lầy và rừng", "dam-lay-va-rung-V4.png"
     with ZipFile(ROOT / "out" / folder / "zzzz_trip_monogatari_26_3.zip") as dp:
-        caves = "--caves" in sys.argv
-        output = "hang-va-nether-V4.png" if caves else "dam-lay-va-rung-V4.png"
-        render(dp, caves).save(ROOT / "boss_studio" / output, optimize=True)
+        render(dp, sites, title).save(ROOT / "boss_studio" / output, optimize=True)
