@@ -118,10 +118,32 @@ def common(dp):
         f"{trial.CALL}clear with storage {STORE}",
         "playsound minecraft:block.note_block.bell hostile @a[distance=..36] ~ ~ ~ 1 0.75",
     )
+    trial.patch(
+        "hitbox_sync_dispatch",
+        "# Sync interaction",
+        "execute if entity @s[tag=tm.bid.void_worm] if score @s v4.mode matches 1..4 run return 0\n# Sync interaction",
+    )
+    body = f"as @e[type=interaction,tag=tm.hitbox_body,distance=..32] {UID}"
+    fn(
+        "bury",
+        "tag @s add tm.v4.buried",
+        "data merge entity @s {Invulnerable:1b}",
+        f"execute {DISPLAYS} run data merge entity @s {{view_range:0f}}",
+        f"execute {body} run data merge entity @s {{width:0f,height:0f}}",
+    )
+    fn(
+        "surface",
+        "tag @s remove tm.v4.buried",
+        "data merge entity @s {Invulnerable:0b}",
+        f"execute {DISPLAYS} run data merge entity @s {{view_range:1f}}",
+        f"execute {body} run data merge entity @s {{width:3.2f,height:6.2f}}",
+        "execute at @s run particle minecraft:soul ~ ~0.5 ~ 0.7 0.35 0.7 0.12 18",
+    )
     fn("clear_prop", f"execute {PROP} run kill @s")
     fn(
         "rest",
         CALL + "clear_prop",
+        f"execute if entity @s[tag=tm.v4.buried] run {CALL}surface",
         "scoreboard players set @s v4.mode 3",
         "scoreboard players set @s v4.time 0",
         "tag @s remove tm.v4.winding",
@@ -133,6 +155,7 @@ def common(dp):
     fn(
         "release",
         CALL + "clear_prop",
+        f"execute if entity @s[tag=tm.v4.buried] run {CALL}surface",
         "data merge entity @s {NoAI:0b}",
         "scoreboard players set @s v4.mode 0",
         "scoreboard players set @s v4.time 0",
@@ -288,6 +311,17 @@ def motion(rig):
                 lines.append(
                     f"execute as @e[type=item_display,tag=tm.v4.rig,tag=tm.p.{part},distance=..32] {UID} run data merge entity @s {{start_interpolation:0,interpolation_duration:{step},transformation:{matrix}}}"
                 )
+            if n == "void_worm" and move:
+                # Hitboxes follow the current pose. The client interpolates the
+                # display target sent above over the following two ticks.
+                parts = {g["name"]: g["uuid"] for g in rig.model["groups"]}
+                current = dict(rig.pose(clip, t / length))
+                for zone, bone in (("head", "head"), ("body", "segment_07"), ("tail", "segment_11")):
+                    matrix = current[rig.parts[parts[bone]].part_name]
+                    x, y, z = [float(v[:-1]) for v in matrix[1:-1].split(",")[3:12:4]]
+                    lines.append(
+                        f"execute positioned ^{x} ^{y-1.15:.3f} ^{z} as @e[type=interaction,tag=tm.hitbox_{zone},distance=..32] {UID} run tp @s ~ ~ ~"
+                    )
             if lines:
                 key = f"{n}/pose/{state}/{t}"
                 fn(key, *lines)
@@ -390,17 +424,37 @@ def attack(name, move, aim):
             ),
             "tag @a[tag=tm.v4.pending,distance=..24] remove tm.v4.pending",
         )
-    extra = []
-    steps = aim if move.id == "ImmortalBurrowAmbush" else RUSH.get(move.id, 0)
-    if move.id in fx.FLIGHT:
+    extra = list(fx.fragments(move, key, at, CALL, fn, UID))
+    steps = RUSH.get(move.id, 0)
+    if move.id == "ImmortalBurrowAmbush":
+        # No terrain edits. Move only the soul trail, then teleport the hidden
+        # carrier once at eruption. Recheck the exit before reappearing.
+        for t in (start, start + 10):
+            for i in range(1, 2 * aim + 1):
+                z = i / 2
+                extra.append(
+                    f"execute if score @s v4.time matches {t} if block ^ ^-0.2 ^{z} {OPEN} run return run {CALL}rest"
+                )
+                for x in (-0.36, 0.36):
+                    for y in (0.2, 1.2, 2.35):
+                        extra.append(
+                            f"execute if score @s v4.time matches {t} unless block ^{x} ^{y} ^{z} {OPEN} run return run {CALL}rest"
+                        )
+        extra.append(at(start, CALL + "bury"))
+        for t in range(0, 10, 2):
+            extra.append(
+                at(
+                    start + t,
+                    f"particle minecraft:soul_fire_flame ^ ^0.15 ^{aim*t/10} 0.24 0.1 0.24 0.03 8",
+                )
+            )
+            extra.append(at(start + t, f"particle minecraft:soul ^ ^0.35 ^{aim} 0.35 0 0.35 0 2"))
+        extra.extend([at(start + 10, f"tp @s ^ ^ ^{aim} ~ 0"), at(start + 10, CALL + "surface")])
+    elif move.id in fx.FLIGHT:
         extra.extend(fx.leap_commands(move, aim, at, CALL, OPEN))
     elif steps:
         offset = 6 if move.id == "GrimgarWarlordRampage" else 0
-        duration = (
-            min(p.delay for p in points)
-            if move.id == "ImmortalBurrowAmbush"
-            else (steps if move.id != "GuardPhalanxWall" else 8)
-        )
+        duration = steps if move.id != "GuardPhalanxWall" else 8
         for i in range(steps):
             t = start + offset + 2 * (i * duration // (2 * steps))
             extra.append(at(t, CALL + "step"))
@@ -714,6 +768,8 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--local", action="store_true", help="Build a separate offline trial with only Trip resources")
+    parser.add_argument(
+        "--local", action="store_true", help="Build a separate offline trial with only Trip resources"
+    )
     args = parser.parse_args()
     package(trial.ROOT / ("out/boss_v4_local" if args.local else "out/boss_v4"), local=args.local)

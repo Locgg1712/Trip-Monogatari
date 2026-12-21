@@ -5,7 +5,7 @@ import math
 from v4_patterns import polar
 
 # Hang time (ticks), apex (blocks). The carrier and its interaction boxes move
-# together. Burrowing instead lowers the visible rig while the carrier walks.
+# together. Burrowing instead only moves the carrier at emergence.
 FLIGHT = {
     "MimicLeapingChomp": (8, 1.25),
     "MegaLeapSlam": (8, 2.15),
@@ -147,3 +147,45 @@ def accents(move, aim, points, at):
                 start + t,
                 "execute at @s run particle minecraft:smoke ~ ~0.6 ~ 0.48 0.36 0.48 0.06 12 normal @a[distance=..36]",
             )
+
+
+def fragments(move, key, at, call, fn, uid):
+    """Temporary 3D debris converges on the locked point. Never touch the world blocks."""
+    if move.id not in ("VoidWormRiftCollapse", "MagnetronMagneticPull"):
+        return
+    rift = move.id == "VoidWormRiftCollapse"
+    count, duration = (8, 50) if rift else (5, 16)
+    for i in range(count):
+        tag = f"tm.v4.shard{i}"
+        item = ("crying_obsidian" if i % 2 else "amethyst_block") if rift else "iron_block"
+        scale = "0.44f,0.26f,1.65f" if rift else "0.35f,0.3f,0.44f"
+        fn(
+            key + f"/shard_{i}",
+            "scoreboard players operation @s tm.boss_uid = #v4 tm.boss_uid",
+            "tag @s add tm.dp_part",
+            "tag @s add tm.v4.prop",
+            f"tag @s add {tag}",
+            'data merge entity @s {teleport_duration:2,item_display:"fixed",item:{id:"minecraft:'
+            + item
+            + '",count:1},transformation:{translation:[0f,0f,0f],scale:['
+            + scale
+            + "],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}",
+        )
+    for t in range(0, duration, 2):
+        u = t / duration
+        radius = 2.1 * (1 - max(0, (t - 28) / 22) ** 2) if rift else 5.6 - 5.2 * u * u
+        lines = []
+        for i in range(count):
+            angle = 360 * i / count + (100 * u + 130 * u * u if rift else 45 * u)
+            x, z = polar(radius, angle)
+            y = (0.32 + 0.22 * math.sin(i * 2 + t * 0.35)) if rift else 0.27 + 1.8 * u * u
+            if t == 0:
+                lines.append(
+                    f"execute positioned ^{x} ^{y:.3f} ^{z} summon minecraft:item_display run {call}{key}/shard_{i}"
+                )
+            lines.append(
+                f"execute as @e[type=item_display,tag=tm.v4.shard{i},distance=..32] {uid} run tp @s ^{x} ^{y:.3f} ^{z} ~{90-angle:.2f} {u*(55 if rift else 270):.2f}"
+            )
+        fn(key + f"/orbit_{t}", *lines)
+        yield at(t, call + key + f"/orbit_{t}")
+    yield at(duration, call + "clear_prop")

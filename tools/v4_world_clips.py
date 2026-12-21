@@ -17,6 +17,27 @@ def attach_crystals(model):
     head["children"].append(fx)
 
 
+# Rest pivots in Blockbench pixels, shared with the contact sampler.
+SPINE = (-108, -87, -66, -45, -24, -4, 16, 36, 56, 75, 94, 113, 132, 148, 162)
+
+
+def coil(t):
+    # The middle link stays over the carrier. Bend around the marked space
+    # in front, tightening over three pulses without stretching a single link.
+    u = max(0, min(1, t / 16, (42 - t) / 14))
+    strength = sin(pi / 2 * u) ** 2
+    bend = 15 + 9 * max(0, min(1, (t - 16) / 12))
+    yaw = [(90 + (i - 5.5) * bend) * strength for i in range(len(SPINE))]
+    x, z = 0, 0
+    path = [(x, z)]
+    for i, (a, b) in enumerate(zip(SPINE, SPINE[1:])):
+        x -= (b - a) * sin(radians(yaw[i])) / 16
+        z -= (b - a) * cos(radians(yaw[i])) / 16
+        path.append((x, z))
+    dx, dz = path[6]
+    return [(x - dx, z - dz, y) for (x, z), y in zip(path, yaw)]
+
+
 def worm(c, model):
     # The source segments are siblings. Integrate each yaw along the spine,
     # preserving rest lengths, then translate the midpoint back onto the core.
@@ -25,9 +46,13 @@ def worm(c, model):
     poses = {k: [] for k in ["head", *WORM_LINKS]}
     for t in range(2, c.length, 2):
         if c.name == "VoidWormCoilCrush":
-            # Open curve, tighten through three pulses, unwind without a wrap.
-            strength = sin(pi / 2 * min(t / 26, (c.length - t) / 16)) ** 2
-            yaw = [(i - 6) * 17 * strength for i in range(len(joints))]
+            assert tuple(joints) == SPINE and c.length == 42
+            for i, (x, z, yaw) in enumerate(coil(t)):
+                offset = (-16 * x, 0, -16 * z - joints[i])
+                poses[WORM_LINKS[i]].append((t, offset, yaw))
+                if i == 0:
+                    poses["head"].append((t, offset, yaw))
+            continue
         elif c.name == "VoidWormBeam":
             strength = sin(pi * t / c.length) ** 2
             yaw = [strength * (3 + i * 0.54) * sin(i * 0.72 - t * 0.34) for i in range(len(joints))]

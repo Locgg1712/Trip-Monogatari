@@ -13,6 +13,7 @@ from v4_ai import ROSTER, ROTATIONS, SUMMON, SHOGUN
 from v4_rig import BossRig
 from v4_clips import last_wave
 from v4_world_clips import WORM_LINKS
+from v4_patterns import pattern
 
 OUT = ROOT / ("out/boss_v4_local" if "--local" in sys.argv else "out/boss_v4")
 EXPECTED = {m.id for group in ROSTER.values() for m in group}
@@ -43,6 +44,10 @@ def check_spine(rig, clip):
         positions = np.array(
             [np.fromstring(frame[b][1:-1].replace("f", ""), sep=",").reshape(4, 4)[:3, 3] for b in chain]
         )
+        if clip["name"] == "VoidWormCoilCrush" and t in (16, 22, 28):
+            move = next(m for m in ROTATIONS["void_worm"] if m.id == clip["name"])
+            points = [(p.x, p.z) for p in pattern(move, move.reach) if p.delay == t - move.warning]
+            assert np.allclose(positions[:, [0, 2]], points, atol=0.00051)
         lengths = np.linalg.norm(np.diff(positions, axis=0), axis=1)
         if rest is None:
             rest = lengths

@@ -197,7 +197,13 @@ def pattern(move, z):
         case "VoidWormBeam":
             return line((0, 1), (0, 15.6), 1.05)
         case "VoidWormCoilCrush":
-            return sum((arc(r, 36, 324, 1.06, i * 6, (0, 4)) for i, r in enumerate((4.5, 2.8, 1.2))), [])
+            from v4_world_clips import coil
+
+            return [
+                Point(round(x, 3), round(z, 3), 1.06, delay)
+                for delay in (0, 6, 12)
+                for x, z, _ in coil(move.warning + delay)
+            ]
         case "VoidWormRiftCollapse":
             return pulse([14, 12, 10, 8, 6], 38, step=4) + burst((0, 0), 3.25, 22)
         case "LuxVolcanicEruption":

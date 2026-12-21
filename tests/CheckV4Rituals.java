@@ -225,6 +225,18 @@ class CheckV4Rituals {
         int steps = 0;
         while (++steps <= 150) {
             command(tick);
+            if (id.equals("ImmortalBurrowAmbush")) {
+                if (steps == 10) {
+                    check("if entity @n[tag=tm.v4.buried,nbt={Invulnerable:1b}]");
+                    check("if entity @n[tag=tm.hitbox_body,nbt={width:0.0f}]");
+                }
+                if (steps == 14) {
+                    check("unless entity @e[tag=tm.v4.buried]");
+                    check("if entity @n[tag=tm.hitbox_body,nbt={width:3.2f}]");
+                }
+            }
+            if (id.equals("VoidWormRiftCollapse") && steps == 5)
+                check("if entity @n[tag=tm.v4.shard7]");
             if (intro) {
                 if (steps == 18) break;
                 continue;
@@ -233,6 +245,7 @@ class CheckV4Rituals {
             if (command("execute if score " + core + " v4.mode matches " + (shogun ? 5 : 3))) recovered = true;
             if (command("execute if score " + core + " v4.mode matches 0")) break;
         }
+        check("unless entity @e[tag=tm.v4.prop]");
         helper.assertTrue(intro || recovered, id + " skipped recovery");
         helper.assertTrue(steps <= 150, id + " did not release");
         if (shogun && mode == 3) helper.assertTrue(guarded, id + " missing parry window");
