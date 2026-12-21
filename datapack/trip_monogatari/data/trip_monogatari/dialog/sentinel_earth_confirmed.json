@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Ngươi đã hoàn thành cả 5/5 giai đoạn của The Trial of Endurance (Thử Thách Kiên Định) một cách trọn vẹn!\n\nTa đã đóng ấn xác nhận (SENTINEL_CONFIRMED) vào hành trình của ngươi. Ta không giữ Spirit Soul: Stone — hãy quay trở về The Deep Foundation gặp Terrava để tiến hành Nghi Thức Công Nhận!",
+        "text": "Ngươi đã vượt qua cả 5 chặng.\n\nHãy trở về The Deep Foundation gặp Terrava để nhận Spirit Soul: Stone.",
         "color": "white"
       }
     }

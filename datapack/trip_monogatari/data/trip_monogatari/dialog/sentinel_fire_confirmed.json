@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Ngươi đã hoàn thành cả 5/5 giai đoạn của The Trial of Resolve (Thử Thách Ý Chí) một cách trọn vẹn!\n\nTa đã đóng ấn xác nhận (SENTINEL_CONFIRMED) vào hành trình của ngươi. Ta không giữ Spirit Soul: Flame — hãy quay trở về Ember Altar gặp Eternal Flame để tiến hành Nghi Thức Công Nhận!",
+        "text": "Ngươi đã vượt qua cả 5 chặng.\n\nHãy trở về Ember Altar gặp Eternal Flame để nhận Spirit Soul: Flame.",
         "color": "white"
       }
     }

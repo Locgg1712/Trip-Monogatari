@@ -234,7 +234,7 @@ def build_dialogs_for_elem(s: ElemSpec) -> None:
         }],
         "columns": 1,
         "actions": [
-            {"label": {"text": f"✨ Tiếp Nhận {s.soul_name} (Cử Hành Nghi Thức Công Nhận)", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 8)}"}},
+            {"label": {"text": f"Nhận {s.soul_name}", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 8)}"}},
         ],
     })
 
@@ -284,7 +284,7 @@ def build_dialogs_for_elem(s: ElemSpec) -> None:
         "body": [{
             "type": "minecraft:plain_message",
             "contents": {
-                "text": f"Ngươi đã hoàn thành cả 5/5 giai đoạn của {s.trial_title} một cách trọn vẹn!\n\nTa đã đóng ấn xác nhận (SENTINEL_CONFIRMED) vào hành trình của ngươi. Ta không giữ {s.soul_name} — hãy quay trở về {s.spirit_point} gặp {s.spirit_name} để tiến hành Nghi Thức Công Nhận!",
+                "text": f"Ngươi đã vượt qua cả 5 chặng.\n\nHãy trở về {s.spirit_point} gặp {s.spirit_name} để nhận {s.soul_name}.",
                 "color": "white",
             },
         }],
@@ -481,7 +481,7 @@ def build_element_trial_functions(s: ElemSpec) -> None:
             f"scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.tr_el {s.idx}",
             f"scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.tr_st {stage_num}",
             f"scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.sr_node_id {idx_num}",
-            f'summon minecraft:text_display ~{dx} ~{dy+1.7} ~{dz} {{Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_lbl_{stage_num}_{idx_num}"{et},"smithed.entity"],billboard:"center",background:1073741824,text:{{text:"{label}",color:"{col}",bold:true}}}}',
+            f'summon minecraft:text_display ~{dx} ~{dy+1.7} ~{dz} {{Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_lbl_{stage_num}_{idx_num}"{et},"smithed.entity"],billboard:"center",line_width:135,transformation:{{translation:[0f,0f,0f],scale:[0.55f,0.55f,0.55f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}},background:1073741824,text:{{text:"{label}",color:"{col}",bold:true}}}}',
             f"scoreboard players operation @e[type=minecraft:text_display,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid",
         ]
         if item_id:
@@ -631,8 +631,8 @@ def build_element_trial_functions(s: ElemSpec) -> None:
             "execute unless score @s tm.trial_bal matches 40..60 run scoreboard players set @s tm.trial_hold 0",
             'title @s actionbar [{"text":"🔥 Áp Suất Lò: ","color":"gold","bold":true},{"score":{"name":"@s","objective":"tm.trial_bal"},"color":"yellow"},{"text":"/100 (An Toàn 40-60) | Ổn Định: ","color":"gray"},{"score":{"name":"@s","objective":"tm.trial_hold"},"color":"green","bold":true},{"text":"/12s","color":"green"}]',
             # Overload safety vent
-            "execute if score @s tm.trial_bal matches 95.. run scoreboard players set @s tm.trial_bal 70",
             *["execute if score @s tm.trial_bal matches 95.. run " + ln for ln in fail_snippet("Lò quá tải đã tự xả an toàn! Dùng Van Xả (-12) để giữ nhiệt trong 40–60.")],
+            "execute if score @s tm.trial_bal matches 95.. run scoreboard players set @s tm.trial_bal 70",
             "execute if score @s tm.trial_bal matches ..5 run scoreboard players set @s tm.trial_bal 35",
             "execute if score @s tm.trial_hold matches 12.. run function trip_monogatari:spirit_realm/fire/ignis_warden/stage_d_done",
         ])

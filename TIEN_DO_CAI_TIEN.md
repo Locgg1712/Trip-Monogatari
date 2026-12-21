@@ -260,3 +260,11 @@ Paper 26.3, seed `1100994573130129320`, thế giới thử riêng sinh tự nhi�
 - [x] Sau khi build V4, `python tests/check_spirit_courts.py` kiểm tra cầu, bệ, tâm và 66 mục tiêu × 4 hướng xoay trong ZIP. Đã dời gốc chặng để các mục tiêu cách tâm ít nhất 2 khối.
 - [x] `python tests/check_v4_rituals.py` qua 20 chặng, checkpoint, 4 linh hồn và 15 chuyên môn. `python tests/validate.py` không lỗi hoặc cảnh báo.
 - [ ] Chơi tay trên client với đủ plugin, kiểm tra tầm nhìn, di chuyển và giao chiến ở cả bốn sân mới.
+
+## Kiểm tra tiếp trên Paper 26.3 · TESTING
+
+- [x] 05 · Trên bản a16ab09, một người chơi Survival đã chạm đủ năm chặng Gió bằng chuột phải. Đã thấy bảng xác nhận của Gale Sentinel, kiểm tra tm.cp_air = 5 và dùng nút về gặp Zephyra. Có hỗ trợ dịch chuyển tới mục tiêu, sàn thử, bậc kính, kháng sát thương và chống đói. Lượt này chưa kiểm tra đường đi tự nhiên.
+- [x] 05, 16 · Khi bật gói mặc định, hai sách bị tím đen. Chọn RP hợp nhất khôi phục biểu tượng. Zephyra trên bản cũ vẫn mất texture. Sau đồng bộ 526e1cf, giữ bản sửa atlas item/spirits của nhánh chung. Kiểm tra ZIP đạt 8 mô hình, 76 bộ phận.
+- [x] 05 · Thu nhỏ nhãn trên điểm tương tác, rút gọn phần nhận linh hồn và bỏ tên trạng thái nội bộ khỏi lời thoại. Lò Hỏa nay tính lỗi và gợi ý trước khi tự giảm áp về 70. Trước đó điều kiện quá tải không còn đúng sau khi giảm áp.
+- [x] 16 · Validator, bốn sân ở bốn hướng xoay và GameTest 26.3 đạt. Paper 220 đã nạp lại gói mới và trả lời truy vấn trạng thái Minecraft. Dịch vụ kiểm tra phiên bản Paper báo lỗi kết nối.
+- [ ] 04–05 · Chơi lại trên bốn sân tự nhiên của bản mới, đối chiếu hiển thị Zephyra, nhận và liên kết linh hồn tại bệ, kiểm tra chuyên tinh và hoàn điểm qua đăng nhập lại. Chưa xác nhận từ máy khách Windows.
