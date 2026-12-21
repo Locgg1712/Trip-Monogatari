@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "trip_monogatari:entity/spirits/nymara",
-    "particle": "trip_monogatari:entity/spirits/nymara"
+    "0": "trip_monogatari:item/spirits/nymara",
+    "particle": "trip_monogatari:item/spirits/nymara"
   },
   "elements": [
     {

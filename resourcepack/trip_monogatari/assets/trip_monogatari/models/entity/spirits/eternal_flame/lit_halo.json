@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "trip_monogatari:entity/spirits/eternal_flame",
-    "particle": "trip_monogatari:entity/spirits/eternal_flame"
+    "0": "trip_monogatari:item/spirits/eternal_flame",
+    "particle": "trip_monogatari:item/spirits/eternal_flame"
   },
   "elements": [
     {

@@ -11,7 +11,7 @@ Compiles all 8 approved Blockbench 5.0 .bbmodel rigs from models/spirits/<entity
 
 Outputs:
   1. Tracked archive copy -> models/spirits/<entity>.bbmodel
-  2. Validated 256x256 RGBA textures -> resourcepack/.../textures/entity/spirits/<entity>.png
+  2. Validated 256x256 RGBA textures -> resourcepack/.../textures/item/spirits/<entity>.png
   3. Articulated MC 26.3 part models (<= 14 parts, glow_ bones separated for brightness 15/15) ->
      resourcepack/.../models/entity/spirits/<entity>/<part>.json
      resourcepack/.../items/entity/spirits/<entity>/<part>.json
@@ -48,7 +48,7 @@ ARCHIVE_DIR = ROOT / "models" / "spirits"
 RP_NS = ROOT / "resourcepack" / "trip_monogatari" / "assets" / "trip_monogatari"
 DP_FN = ROOT / "datapack" / "trip_monogatari" / "data" / "trip_monogatari" / "function"
 
-TEX_OUT = RP_NS / "textures" / "entity" / "spirits"
+TEX_OUT = RP_NS / "textures" / "item" / "spirits"
 MODEL_OUT = RP_NS / "models" / "entity" / "spirits"
 ITEM_OUT = RP_NS / "items" / "entity" / "spirits"
 ENT_FN_OUT = DP_FN / "spirit_realm" / "entities"
@@ -340,7 +340,7 @@ def build_part_model_json(part: PartSpec, entity_id: str, tex_w: int, tex_h: int
             }
         elements.append(elem)
 
-    tex_ref = f"trip_monogatari:entity/spirits/{entity_id}"
+    tex_ref = f"trip_monogatari:item/spirits/{entity_id}"
     return {
         "textures": {"0": tex_ref, "particle": tex_ref},
         "elements": elements,

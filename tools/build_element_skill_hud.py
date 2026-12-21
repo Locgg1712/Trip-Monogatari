@@ -352,7 +352,7 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "# Right-click dispatch for Torn Spirit Map + 12 Bending Gems + Element Focus",
         "execute as @a[scores={tm.used_bending=1..}] at @s run function trip_monogatari:ability/dispatch",
         "# Smooth 10-tick (2 Hz) Skill HUD refresh for players with an Element (skips if alert/trial active!)",
-        "execute if score #tick tm.clock matches 10 as @a[scores={tm.elem_id=1..4}] at @s unless score @s tm.hud_alert_cd matches 1.. unless score @s tm.sr_trial_id matches 1..4 run function trip_monogatari:survival/hud/render_actionbar",
+        "execute if score #tick tm.clock matches 10 as @a[tag=!tm.hud_off,scores={tm.elem_id=1..4}] at @s unless score @s tm.hud_alert_cd matches 1.. unless score @s tm.sr_trial_id matches 1..4 run function trip_monogatari:survival/hud/render_actionbar",
         "# Tick active channeled / stance abilities",
         "execute as @a[scores={tm.b_charge=1..}] at @s run function trip_monogatari:ability/fire/dragons_breath_tick",
         "execute as @a[scores={tm.b_shield_t=1..}] at @s run function trip_monogatari:ability/air/air_shield_tick",
@@ -442,10 +442,10 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
     sp_gap = "\uE440"  # 2px gap in skill_hud font
     write_fn(DP_FN / "ability" / "hud_draw_cd.mcfunction", [
         # Displays: [Element Badge] [Slot1] [Slot2] [Slot3]  0:XX  |  ☀ Temp°C  💧 Thirst/20
-        '$title @s actionbar [{"text":"$(eb)' + sp_gap + '$(s1)' + sp_gap + '$(s2)' + sp_gap + '$(s3)' + sp_gap + '$(cel)","font":"trip_monogatari:skill_hud","color":"white"},{"text":" $(m):$(s_pad)","color":"white","bold":true},{"text":"  |  ☀ ","color":"dark_gray"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"}]',
+        '$title @s actionbar [{"text":""},{"text":"$(eb)' + sp_gap + '$(s1)' + sp_gap + '$(s2)' + sp_gap + '$(s3)' + sp_gap + '$(cel)","font":"trip_monogatari:skill_hud","color":"white"},{"text":" $(m):$(s_pad)","color":"white","bold":true},{"text":"  |  ☀ ","color":"dark_gray"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"}]',
     ])
     write_fn(DP_FN / "ability" / "hud_draw_ready.mcfunction", [
-        '$title @s actionbar [{"text":"$(eb)' + sp_gap + '$(s1)' + sp_gap + '$(s2)' + sp_gap + '$(s3)' + sp_gap + '$(cel)","font":"trip_monogatari:skill_hud","color":"white"},{"text":" ✦","color":"green","bold":true},{"text":"  |  ☀ ","color":"dark_gray"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"}]',
+        '$title @s actionbar [{"text":""},{"text":"$(eb)' + sp_gap + '$(s1)' + sp_gap + '$(s2)' + sp_gap + '$(s3)' + sp_gap + '$(cel)","font":"trip_monogatari:skill_hud","color":"white"},{"text":" ✦","color":"green","bold":true},{"text":"  |  ☀ ","color":"dark_gray"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"}]',
     ])
 
     # Build storage-population script for all 4 elements x 3 slots (ready / active / cd!)
@@ -514,6 +514,25 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
     ])
     write_fn(DP_FN / "ability" / "hud_render.mcfunction", hud_lines)
 
+    # Preview the locked slots without granting skills before soul binding.
+    locked = sp_gap.join([glyphs["slot_empty"]] * 3)
+    pending = []
+    show_locked = (
+        "execute unless score @s tm.elem_id matches 1..4 unless score @s tm.hud_mode matches 1..2 "
+        "unless score @s tm.sr_trial_id matches 1..4"
+    )
+    for state, hint in (("5..6", "5/5 · Gặp linh thể nhận hồn"), ("7", "Liên kết tại Tâm Linh Giới")):
+        message = json.dumps([
+            {"text": ""},  # Siblings must not inherit the icon font.
+            {"text": locked, "font": "trip_monogatari:skill_hud", "color": "white"},
+            {"text": " " + hint, "color": "gold"},
+            {"text": " | ☀ ", "color": "gray"},
+            {"score": {"name": "@s", "objective": "tm.temp"}, "color": "yellow"},
+            {"text": "°C 💧 ", "color": "gray"},
+            {"score": {"name": "@s", "objective": "tm.thirst"}, "color": "aqua"},
+        ], ensure_ascii=False, separators=(",", ":"))
+        for element in ("air", "fire", "water", "earth"):
+            pending.append(f"{show_locked} if score @s tm.elem_{element}_state matches {state} run return run title @s actionbar {message}")
     # G. Update Unified ActionBar Bus (`survival/hud/render_actionbar.mcfunction`) — single owner, zero conflict!
     write_fn(DP_FN / "survival" / "hud" / "render_actionbar.mcfunction", [
         "# Unified ActionBar HUD Bus (Temperature, Thirst + Zero-Shader Elemental Skill Slot HUD!)",
@@ -524,6 +543,7 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "execute if score @s tm.elem_id matches 1..4 if score @s tm.hud_mode matches 1 run function trip_monogatari:survival/hud/calc_elem_cd",
         'execute if score @s tm.elem_id matches 1..4 if score @s tm.hud_mode matches 1 if score @s tm.elem_cd_sec matches 1.. run return run title @s actionbar [{"text":"☀ ","color":"gold"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C | 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"},{"text":"/20 | Ô ","color":"gray"},{"score":{"name":"@s","objective":"tm.skill_slot"},"color":"gold"},{"text":" CD: ","color":"red"},{"score":{"name":"@s","objective":"tm.elem_cd_sec"},"color":"red"},{"text":"s","color":"red"}]',
         'execute if score @s tm.elem_id matches 1..4 if score @s tm.hud_mode matches 1 run return run title @s actionbar [{"text":"☀ ","color":"gold"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C | 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"},{"text":"/20 | ","color":"gray"},{"text":"✦ Kỹ Năng Sẵn Sàng","color":"green"}]',
+        *pending,
         # Default / Unbound / HUD Mode 2 (Hidden Skill Bar): clean Temp + Thirst
         'title @s actionbar [{"text":"☀ ","color":"gold"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C  |  💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"},{"text":"/20","color":"dark_aqua"}]',
     ])

@@ -507,8 +507,8 @@ def check_v4_waves_b_to_e() -> None:
     for ent in v3_entities:
         if not (ROOT / "models" / "spirits" / f"{ent}.bbmodel").exists():
             errors.append(f"[FOUR-ELEMENTS-V3] Missing tracked .bbmodel: models/spirits/{ent}.bbmodel")
-        if not (RP / "assets" / "trip_monogatari" / "textures" / "entity" / "spirits" / f"{ent}.png").exists():
-            errors.append(f"[FOUR-ELEMENTS-V3] Missing RP texture: textures/entity/spirits/{ent}.png")
+        if not (RP / "assets" / "trip_monogatari" / "textures" / "item" / "spirits" / f"{ent}.png").exists():
+            errors.append(f"[FOUR-ELEMENTS-V3] Missing RP texture: textures/item/spirits/{ent}.png")
         mdir = RP / "assets" / "trip_monogatari" / "models" / "entity" / "spirits" / ent
         if not mdir.exists() or len(list(mdir.glob("*.json"))) < 5:
             errors.append(f"[FOUR-ELEMENTS-V3] Missing compiled RP part models in {mdir.relative_to(ROOT)}")

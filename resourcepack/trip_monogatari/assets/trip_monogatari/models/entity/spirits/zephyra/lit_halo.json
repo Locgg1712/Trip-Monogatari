@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "trip_monogatari:entity/spirits/zephyra",
-    "particle": "trip_monogatari:entity/spirits/zephyra"
+    "0": "trip_monogatari:item/spirits/zephyra",
+    "particle": "trip_monogatari:item/spirits/zephyra"
   },
   "elements": [
     {

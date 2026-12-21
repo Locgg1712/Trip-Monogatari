@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "trip_monogatari:entity/spirits/terrava",
-    "particle": "trip_monogatari:entity/spirits/terrava"
+    "0": "trip_monogatari:item/spirits/terrava",
+    "particle": "trip_monogatari:item/spirits/terrava"
   },
   "elements": [
     {

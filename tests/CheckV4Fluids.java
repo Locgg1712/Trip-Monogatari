@@ -105,7 +105,7 @@ class CheckV4Fluids {
     }
 
     void shallowFlow(int stage) {
-        probeSill(stage, origin, 21, Blocks.WAXED_CUT_COPPER);
+        probeSill(stage, origin, 21, Blocks.CUT_COPPER.waxed().unaffected());
         probeSill(stage, origin.above(25), 22, Blocks.POLISHED_DEEPSLATE);
         probeSill(stage, origin.above(50), 22, Blocks.POLISHED_BLACKSTONE_BRICKS);
         probeSill(stage, origin.above(100), 23, Blocks.WARPED_PLANKS);
@@ -123,6 +123,10 @@ class CheckV4Fluids {
                 test.assertTrue(level.getBlockState(sill).is(material),
                     "Missing sill " + sill);
                 set(source.relative(dir), Blocks.STONE);
+                // Keep the breach as the only outlet for the control source.
+                set(source.below(), Blocks.STONE);
+                set(source.relative(dir.getClockWise()), Blocks.STONE);
+                set(source.relative(dir.getCounterClockWise()), Blocks.STONE);
                 set(source, fluid);
                 continue;
             }

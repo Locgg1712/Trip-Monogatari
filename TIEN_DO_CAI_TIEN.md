@@ -187,3 +187,14 @@ Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phầ
 - [x] So sánh toàn bộ nội dung hai gói thử, kiểm tra 22 model và 55 chiêu, đóng gói bản tải xuống.
 
 Đã gộp V4 vào main ở `c3e1b5e`. Giữ [22 model V4](models/bosses) có texture và clip, bỏ 67 bản trung gian, giảm 19,04 MiB dữ liệu model trong thư mục làm việc. Không đổi model linh thú và động vật. Hai ZIP nội bộ có 5.394 và 3.221 mục, nội dung từng mục khớp trước và sau khi dọn. Tám bộ kiểm tra và validator đạt. Chưa chơi thử lại trên Paper.
+
+## Thử lại HUD và linh thể sau a16ab09
+
+- [x] Đưa texture tám linh thể và hộ vệ vào atlas item, đối chiếu gói xuất.
+- [x] Phân biệt hoàn thành 5 chặng với liên kết thành công. Kiểm tra ba ô trước và sau nghi thức cho cả bốn hệ.
+- [x] Chạy GameTest và xác minh hiển thị trên client riêng.
+
+- [x] Minecraft 26.3 trên Paper 220 localhost, hồ sơ offline test, có dùng lệnh đặt mốc 5/5 và gọi finish_air với hồn Phong. Zephyra đúng màu, ba ô chờ và chữ Việt đọc được sau khi tách phông. Sau liên kết có ba biểu tượng. Chuột phải Phong Ấn III hiện đếm ngược 0:14, 0:07 rồi sáng lại. Máy thử dùng bảng loot trống cho các phụ thuộc thế giới còn thiếu.
+- [x] GameTest 26.3 kiểm tra bốn thử thách, nghi thức, ba ô mỗi hệ và 12 chiêu. Kiểm tra gói đạt 8 model, 76 bộ phận. validate.py đạt 0 lỗi, 0 cảnh báo.
+- [x] GameTest dòng chảy đạt sau khi cập nhật API đồng phủ sáp và chặn các ngả thoát phụ của nguồn đối chứng.
+- [ ] Chơi thủ công trọn tuyến từng hệ trên bộ máy chủ đầy đủ.

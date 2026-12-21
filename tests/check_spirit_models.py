@@ -35,9 +35,10 @@ def check_solid(part, elements):
 
 
 def check():
-    folder = compiler.OUT_DIR / "boss_v4"
+    local = "--local" in sys.argv
+    folder = compiler.OUT_DIR / ("boss_v4_local" if local else "boss_v4")
     with ZipFile(folder / "zzzz_trip_monogatari_26_3.zip") as dp, ZipFile(
-        folder / "boss_v4_unified.zip"
+        folder / ("boss_v4_local.zip" if local else "boss_v4_unified.zip")
     ) as rp:
         base = "data/trip_monogatari/function/"
         assets = "assets/trip_monogatari/"
@@ -107,13 +108,14 @@ def check():
                 item = json.loads(rp.read(assets + f"items/{path}.json"))
                 assert item["model"]["model"] == "trip_monogatari:" + path
                 model = json.loads(rp.read(assets + f"models/{path}.json"))
+                assert model["textures"]["0"] == f"trip_monogatari:item/spirits/{name}"
                 assert model == compiler.build_part_model_json(p, name, 256, 256)
                 assert len(model["elements"]) == len(p.cubes)
                 check_solid(p, model["elements"])
                 assert '"tm.se_flight_v3"' in command
                 assert f"scale:[{round(p.part_scale,4)}f," in command
                 assert (
-                    rp.read(assets + f"textures/entity/spirits/{name}.png")
+                    rp.read(assets + f"textures/item/spirits/{name}.png")
                     == (compiler.TEX_OUT / f"{name}.png").read_bytes()
                 )
                 count += 1

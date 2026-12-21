@@ -117,6 +117,13 @@ def fixture(pack, folder, fluids=False):
     target.parent.mkdir()
     base = "data/trip_monogatari/"
     with ZipFile(pack) as dp, ZipFile(target, "w") as z:
+        if not fluids:
+            # The first component supplies the default font to all siblings.
+            for hud in ("ability/hud_draw_ready", "ability/hud_draw_cd", "survival/hud/render_actionbar"):
+                for line in dp.read(base + "function/" + hud + ".mcfunction").decode().splitlines():
+                    if "trip_monogatari:skill_hud" in line:
+                        parts = json.loads(line.split(" actionbar ", 1)[1])
+                        assert parts[0].get("font", "minecraft:default") == "minecraft:default", hud
         z.writestr("pack.mcmeta", dp.read("pack.mcmeta"))
         if fluids:
             z.writestr(
@@ -171,6 +178,8 @@ def fixture(pack, folder, fluids=False):
                 "dialog/element_skill_config.json",
                 "tags/block/water_sources.json",
                 "function/ability/",
+                "function/survival/hud/render_actionbar.mcfunction",
+                "function/survival/hud/calc_elem_cd.mcfunction",
                 "tags/block/bending_",
                 "function/spirit_realm/ritual/",
                 "loot_table/item/bending/",
@@ -198,7 +207,19 @@ def fixture(pack, folder, fluids=False):
                 (base + "function/summon_altar/place_", base + "function/summon_altar/probe_")
             ):
                 continue
-            if name.startswith(include):
+            if name == base + "function/survival/hud/render_actionbar.mcfunction":
+                # A mock player has no screen. Trace the real conditions selecting
+                # the preview while leaving the original title commands intact.
+                lines = []
+                for line in dp.read(name).decode().splitlines():
+                    if "\ue400" in line:
+                        assert line.count("\ue400") == 3
+                        prefix, _ = line.split(" run return run title @s actionbar ")
+                        state = 5 if prefix.endswith("matches 5..6") else 7
+                        lines.append(f"{prefix} run scoreboard players set #hud tm.misc {state}")
+                    lines.append(line)
+                z.writestr(name, "\n".join(lines) + "\n")
+            elif name.startswith(include):
                 z.writestr(name, dp.read(name))
         functions = base + "function/"
         for key in (

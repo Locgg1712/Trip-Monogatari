@@ -6,6 +6,7 @@ scoreboard players set @s tm.sr_ritual_el 0
 tag @s add tm.spirit_bound.WATER
 tag @s add tm.spirit_bind_request.WATER
 function trip_monogatari:spirit_realm/ritual/reissue_bending_gems
+execute unless entity @s[tag=tm.hud_off] unless score @s tm.hud_alert_cd matches 1.. run function trip_monogatari:survival/hud/render_actionbar
 particle minecraft:totem_of_undying ~ ~1.4 ~ 0.8 1.0 0.8 0.2 56
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 0.9
 title @s title {"text":"✦ THỨC TỈNH THỦY (WATER) ✦","color":"#70DCEB","bold":true}

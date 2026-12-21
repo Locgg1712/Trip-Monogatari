@@ -492,12 +492,36 @@ class CheckV4Rituals {
         String ritual = as + "spirit_realm/ritual/";
         command("scoreboard objectives add tm.elem_id dummy");
         command(as + "ability/init");
+        command("scoreboard objectives add tm.temp dummy");
+        command("scoreboard objectives add tm.thirst dummy");
+        command("scoreboard objectives add tm.hud_alert_cd dummy");
         String[] names = {"fire", "water", "air", "earth"};
         String[] souls = {"flame", "tide", "gale", "stone"};
         int[][] cooldowns = {{120, 280, 440}, {200, 400, 360}, {360, 240, 280}, {400, 320, 200}};
         for (int i = 0; i < names.length; i++) {
             // Isolate each binding like a fresh character with the matching trial complete.
             command("scoreboard players set @p tm.elem_id 0");
+            for (int slot = 1; slot <= 3; slot++) {
+                command("data remove storage trip_monogatari:skill_hud s" + slot);
+                command("scoreboard players set @p tm.cd_b" + slot + " 0");
+            }
+            for (String element : names) command("scoreboard players set @p tm.elem_" + element + "_state 0");
+            command("scoreboard players set @p tm.elem_" + names[i] + "_state 5");
+            command("scoreboard players set #hud tm.misc 0");
+            command(as + "survival/hud/render_actionbar");
+            check("if score #hud tm.misc matches 5");
+            command("scoreboard players set @p tm.elem_" + names[i] + "_state 7");
+            command("scoreboard players reset @p tm.skill_slot");
+            command("scoreboard players set @p tm.hud_alert_cd 0");
+            System.out.println("Testing HUD for " + names[i]);
+            command(as + "survival/hud/render_actionbar");
+            check("if score #hud tm.misc matches 7");
+            check("unless data storage trip_monogatari:skill_hud s1");
+            command("scoreboard players set @p tm.hud_mode 2");
+            command("scoreboard players set #hud tm.misc 0");
+            command(as + "survival/hud/render_actionbar");
+            check("if score #hud tm.misc matches 0");
+            command("scoreboard players set @p tm.hud_mode 0");
             command("tp @a ~ ~ ~ 0 0");
             command("setblock ~ ~-1 ~ stone");
             command(ritual + "spawn_pedestal_" + names[i]);
@@ -518,6 +542,11 @@ class CheckV4Rituals {
             command(ritual + "on_interact_pedestal");
             for (int t = 0; t < 6; t++) command(ritual + "tick_1s");
             check("if score @p tm.elem_id matches " + (i+1));
+            check("if score @p tm.skill_slot matches 1");
+            for (int slot = 1; slot <= 3; slot++) {
+                char glyph = (char)((slot == 1 ? 0xE420 : 0xE410) + 3*i + slot-1);
+                check("if data storage trip_monogatari:skill_hud {s" + slot + ":\"" + glyph + "\"}");
+            }
             check("unless items entity @p container.* flint");
             command("item replace entity @p weapon.offhand from entity @p weapon.mainhand");
             command("item replace entity @p weapon.mainhand with air");
@@ -557,7 +586,7 @@ class CheckV4Rituals {
             command("effect clear @a");
         }
         command("tp @a ~ ~ ~");
-        System.out.println("OK 4 interrupted and completed bindings, 12 casts and cooldowns");
+        System.out.println("OK HUD preview, hidden mode, 12 glyphs, 4 interrupted and completed bindings, 12 casts and cooldowns");
     }
 
     void progression(ServerPlayer player) {

@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "trip_monogatari:entity/spirits/tideborn_warden",
-    "particle": "trip_monogatari:entity/spirits/tideborn_warden"
+    "0": "trip_monogatari:item/spirits/tideborn_warden",
+    "particle": "trip_monogatari:item/spirits/tideborn_warden"
   },
   "elements": [
     {
