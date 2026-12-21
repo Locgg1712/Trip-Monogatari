@@ -209,3 +209,13 @@ Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phầ
 - Nghi thức không cần hai ô trống. Người đã liên kết được dọn một lần 12 loại ấn và Focus cũ trong hành trang theo mã vật phẩm. Vật phẩm thường được giữ nguyên.
 - GameTest 26.3 đã kiểm tra thao tác nhấn, giữ, nhả và nhấn lại cho 12 chiêu, chặn dùng lại khi hồi, cả 20 chặng, liên kết khi đầy túi và 15 chuyên môn.
 - Paper 220 và client 26.3 trên sân thử nội bộ. Dùng lệnh chuyển hệ và hoàn tất liên kết, sau đó dùng phím thật với tay trống cho Hỏa 1, Thủy 2, Thổ 3 và Phong 3. Bấm “Dùng ô 2” trong bảng để lướt Phong. Chưa chơi thủ công toàn bộ 20 chặng trong thế giới đầy đủ.
+
+## Kiểm tra nhanh sau f5e45bc
+- [x] Kiểm tra gói, boss, địa hình, tiến trình, kỹ năng và dòng chảy.
+- [x] Đối chiếu bốn hộ vệ trên Paper và đường dẫn thử thách.
+
+- Cả 8 lượt đạt trên bản V4 hợp nhất. Đã chạy validate, check_spirit_models, check_v4_dependencies, check_v4_ai, check_boss_v4, check_v4_sanctuaries và check_v4_rituals ở hai chế độ mặc định và --fluids. GameTest kiểm tra 20 chặng, 4 hồn, 12 chiêu, 15 chuyên môn, nhật ký và chia EXP nhóm.
+- Paper 220 và client 26.3 trên sân phẳng riêng. Gọi goto_sentinel hai lần mỗi hệ bằng lệnh, đếm đúng một tương tác mỗi hệ và bốn gốc model. Chuột phải mở đúng bảng năm chặng của Ignis Warden, Tideborn Warden, Gale Sentinel và Rootwarden. Đã dọn sân phụ và trả nhân vật về vị trí ban đầu.
+- [ ] Rút gọn nhãn nút bắt đầu, gợi ý và làm lại bị cắt ở cửa sổ 1180×812, GUI 2.
+- [ ] Kiểm tra 49 cảnh báo thiếu tham chiếu particle ở 32 model mắt, 11 model vật phẩm khác và 6 model bàn tế trong log client.
+- [ ] Thử trên địa hình tự nhiên với đủ plugin. Bốn hàm goto_sentinel đặt hộ vệ mới cách 16 khối theo trục X, cùng độ cao, không kiểm tra nền hoặc khoảng trống. Chưa xác nhận lỗi kẹt thực tế.
