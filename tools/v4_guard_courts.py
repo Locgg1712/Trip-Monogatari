@@ -169,6 +169,17 @@ def court_blocks(c):
             elif c.motif == "duel":
                 for i in range(4):
                     put(u + sign * i, 5 - i, r + 2, "blue_ice")
+        if c.motif == "horns":
+            # Raised sill one block behind the arch. Tie it into both jambs
+            # so a shallow flow cannot skirt around the end of the sill.
+            for u in range(-3, 4):
+                put(u, 1, rim - 1, "polished_blackstone_bricks" if abs(u) < 3 else "basalt")
+            for sign in (-1, 1):
+                # Ribbed buttress with a pale inlay toward the dry side.
+                for y in range(1, 7):
+                    put(sign * 3, y, rim - 1, "bone_block" if y in (2, 5) else "polished_basalt")
+                put(sign * 3, 7, rim - 1, c.lantern)
+                put(sign * 2, 8, rim - 1, c.accent)
         if c.motif == "torii":
             beam(6, 5, c.accent)
             beam(8, 7, c.accent)

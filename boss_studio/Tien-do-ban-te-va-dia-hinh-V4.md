@@ -29,6 +29,9 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 
 ## 3. Kiểm tra
 
+- [x] Đợt 21 · Mẫu nội bộ cho ba lối tiếp cận, so sánh vùng chiến đấu và xuất [mặt cắt](mat-cat-loi-vao-V4.png).
+- [ ] Đợt 21 · Chạy lại GameTest chất lỏng, nghi thức và Jigsaw cho bản mới. Ghi lại biên khối Void Worm khi sinh tự nhiên.
+
 - [x] Kiểm tra tự động vị trí, marker, vật phẩm và đường gọi boss.
 - [x] Chạy validator, lint 26.3 và kiểm tra bản dựng V4.
 - [x] Đợt 2 · Mô phỏng điểm đặt trên 64 seed trước khi lọc biome, kiểm tra ba cặp sân và bàn tế.
@@ -132,6 +135,11 @@ Tại `ebb793e`, cả 19 mẫu đơn có `size: 0`. Jigsaw 26.3 dừng trước 
 [Bảng 80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv) ghi chunk khởi tạo, hướng xoay và biên khối theo từng chiều không gian. Cột `candidates` đếm các vị trí thử theo vòng vuông, không phải số chunk đã tạo hay khoảng cách gần nhất. Trên seed 0 với gói nền, Redstone Golem cần xét tới 3.892 ứng viên. Chưa tự chỉnh tần suất từ hai mẫu seed. Cần đối chiếu vị trí với chunk thật, lối ra, chất lỏng, tải lại thế giới và công trình lân cận.
 
 ## Nhật ký
+
+- Đợt 21 · [Bảng tiến độ chung](../TIEN_DO_CAI_TIEN.md). So với ZIP trước khi chỉnh, Hullbreaker thay 328 vị trí, Blazing Devil 84 và Void Worm 1.161, kể cả ô không khí mới ghi trong mẫu. So theo gốc marker, cả ba đều có 0 thay đổi trong vòng chiến đấu. Năm bộ kiểm tra V4 đạt, lint ZIP nội bộ 0 lỗi và 13 cảnh báo cũ.
+- Hullbreaker · Hai dải đèn hai bên đường bơi rộng 5 block, bậc prismarine, bốn trụ thấp lệch và hai cột cũ gãy ngắn. Giữ hai cột nước 12 block trên cát linh hồn. Chưa đo đường lấy khí từ độ sâu tự nhiên.
+- Blazing Devil · Bốn ngưỡng cao 1 block rộng 5 block, phía trên trống tối thiểu 6 block. Mô phỏng tìm đường ngang ở lớp chất lỏng thứ nhất không thông vào sân. Bỏ một viên giữa ngưỡng ở từng cửa thì đường thông. Đã bổ sung ca thử nguồn nước và lava trong GameTest. Chưa thử động lực dòng chảy hoặc nguồn cao hơn ngưỡng trên bản mới.
+- Void Worm · Bậc rộng 3 block, hạ 13 block về chiếu nghỉ. Móng sâu hơn 4 block, giảm độ lệch đặt mẫu từ +4 xuống 0 để giữ tổng cao độ sàn theo phép chiếu cũ. Marker chuyển từ Y nội bộ 10 tới 14. CSV đợt 13 vẫn là bản đối chứng. Chưa xác nhận chiếu nghỉ chạm nền thật trên đảo dốc hoặc cạnh vực.
 
 - Rà soát sau đợt 20 · [Kế hoạch cải tiến chung cho 20 khu vực](Ke-hoach-cai-tien-dia-hinh-V4.md) ở trạng thái `PROPOSED`. Dựng lại bản nội bộ từ `f388b6c` và chạy năm bộ kiểm tra Python đạt. Đã đo độ trùng mặt bằng và liệt kê 30 tổ hợp công trình và góc xoay chưa có trong CSV. Chưa thay mẫu hoặc thử chơi trên Paper.
 

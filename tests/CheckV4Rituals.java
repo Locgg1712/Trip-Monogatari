@@ -69,7 +69,7 @@ class CheckV4Rituals {
             command("setblock ~ ~-2 ~ sandstone");
             command("setblock ~1 ~-2 ~ sandstone");
         } else {
-            String depth = scene.site.equals("void_worm") ? "10" : "3";
+            String depth = scene.site.equals("void_worm") ? "14" : "3";
             command("place template trip_monogatari:sanctuary_" + scene.site + " ~-23 ~-" + depth + " ~-23");
         }
         command("tp @a ~5 ~ ~");

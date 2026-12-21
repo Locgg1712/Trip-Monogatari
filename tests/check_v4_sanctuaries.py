@@ -136,6 +136,52 @@ def check_shell(name, blocks, center):
     assert not leaks, (name, len(leaks), leaks[:3])
 
 
+def check_approach(name, blocks, center, cfg):
+    cx, cy, cz = center
+
+    def at(x, y, z):
+        return blocks.get((cx + x, cy - 1 + y, cz + z))
+
+    if name == "hullbreaker":
+        for side in (-1, 1):
+            for z in range(18, 24):
+                y = (23 - z) // 2
+                assert at(3 * side, y, z) == ("sea_lantern" if z % 2 == 0 else "prismarine_bricks")
+                assert all(at(3 * side, h, z) == "water" for h in range(y + 1, 13))
+            for z in (20, 22):
+                assert sum(at(5 * side, h, z) == "sea_lantern" for h in range(1, 12)) == 1
+    elif name == "void_worm":
+        # Previous projection was +4 with nine blocks of foundation.
+        assert cfg["start_height"]["absolute"] + cy - 1 == 13 and cy == 14
+        for x in range(3, 20):
+            floor = max(-13, 3 - x)
+            for z in range(19, 24 if x >= 17 else 22):
+                assert at(x, floor, z) in ("end_stone_bricks", "purpur_block"), (name, x, floor, z)
+                assert all(at(x, floor + h, z) == "air" for h in (1, 2, 3)), (name, x, z)
+            if x < 17:
+                assert at(x, floor + 1, 22) in ("obsidian", "pearlescent_froglight")
+                assert at(x, 1, 18) in ("obsidian", "pearlescent_froglight")
+    elif name == "blazing_devil":
+        # Conservative reachability at one block of liquid, without flow distance limits.
+        # Breaking the center of each sill in turn must expose a route into the arena.
+        for u, v in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+
+            def crosses(breach):
+                todo = [(u * 22, v * 22)]
+                seen = set()
+                while todo:
+                    x, z = todo.pop()
+                    if (x, z) in seen or ((x, z) != breach and at(x, 1, z) != "air"):
+                        continue
+                    if x * x + z * z <= 18**2:
+                        return True
+                    seen.add((x, z))
+                    todo.extend(((x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)))
+                return False
+
+            assert not crosses(None) and crosses((u * 21, v * 21)), (name, u, v)
+
+
 def check_world(dp):
     def load(key):
         return json.loads(dp.read(DATA + key + ".json"))
@@ -161,6 +207,7 @@ def check_world(dp):
         assert max(size) <= 48
         (((x, y, z), tags),) = markers
         check_clearance(dp, n, blocks, (x, y, z))
+        check_approach(n, blocks, (x, y, z), cfg)
         if n == "hullbreaker":
             check_water_columns(blocks, (x, y, z))
         if cfg["step"] == "underground_structures":
@@ -183,7 +230,12 @@ def check_world(dp):
             height = clear if a * a + b * b <= radius**2 else 2
             if n in COURTS and COURTS[n].level is not None and max(abs(a), abs(b)) == rim:
                 height = 8 - min(abs(a), abs(b))
-            for dy in range(height):
+            # The threshold occupies exactly one block and retains six clear blocks above.
+            rise = int(n == "blazing_devil" and max(abs(a), abs(b)) == rim - 1)
+            if rise:
+                assert blocks[x + a, y, z + b] == "polished_blackstone_bricks"
+                height = 6
+            for dy in range(rise, rise + height):
                 assert blocks[x + a, y + dy, z + b] == medium, (n, a, b, dy)
     full = {}
     for half, width, offset in (("west", 26, 0), ("east", 25, 26)):
@@ -193,9 +245,7 @@ def check_world(dp):
             (25 - offset if half == "west" else 0, 0, 23)
         ]
         if half == "west":
-            assert (
-                len(markers) == 1 and markers[0][0] == (25, 2, 23) and "tm.sa_tremorzilla" in markers[0][1]
-            )
+            assert len(markers) == 1 and markers[0][0] == (25, 2, 23) and "tm.sa_tremorzilla" in markers[0][1]
         else:
             assert not markers
         full.update({(x + offset, y, z): v for (x, y, z), v in blocks.items()})
@@ -288,5 +338,5 @@ if __name__ == "__main__":
         check_world(dp)
         check_logic(dp, rp)
     print(
-        "OK: 20 sites, 21 NBT pieces, four rotations, floor hazards, entrances, anchors, 6 altar models, placement and ritual command order"
+        "OK: 20 sites, 21 NBT pieces, four rotations, floor hazards, entrances, vent lights, sills, End descent, anchors, 6 altar models, placement and ritual command order"
     )

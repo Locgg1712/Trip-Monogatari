@@ -1,10 +1,12 @@
 # Boss V4 · Kế hoạch chung cho địa hình, bàn tế và sân thủ hộ
 
-**Đề xuất · `PROPOSED`** · Nhánh `codex/boss-remaster-v4` · Mốc đánh giá [`f388b6c`](https://github.com/Locgg1712/Trip-Monogatari/commit/f388b6c3431fe02f4ca3ee8145bf2b3ea6fec853)
+**Đang thực hiện · `IMPLEMENTING`** · Nhánh `codex/boss-remaster-v4` · Mốc đánh giá [`f388b6c`](https://github.com/Locgg1712/Trip-Monogatari/commit/f388b6c3431fe02f4ca3ee8145bf2b3ea6fec853)
 
 **Mục tiêu** là để người chơi nhận ra nơi sắp đến từ địa hình, tìm được lối vào tự nhiên, đọc được đòn của boss và có đường rút. Chỉ thay phần ảnh hưởng tới đánh nhau sau khi đã đo ở sân cũ. Đề xuất làm mẫu **Hullbreaker, Blazing Devil và Void Worm** trước để thử ba vấn đề khác nhau là độ sâu nước, cửa hang và mép vực.
 
-Dùng file này để quyết định thứ tự và tích các cải tiến mới. [Nhật ký kỹ thuật](Tien-do-ban-te-va-dia-hinh-V4.md) và [bảng 55 chiêu](Tien-do-55-chieu-boss-V4.md) lưu kết quả từng lần chạy. [Hướng dẫn dựng gói](BOSS_V4.md) · [Mặt bằng gốc](mat-bang-V4.png) · [80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv)
+Dùng file này để quyết định thứ tự và tích các cải tiến mới. [Nhật ký kỹ thuật](Tien-do-ban-te-va-dia-hinh-V4.md) và [bảng 55 chiêu](Tien-do-55-chieu-boss-V4.md) lưu kết quả từng lần chạy. [Hướng dẫn dựng gói](BOSS_V4.md) · [Mặt bằng hiện tại](mat-bang-V4.png) · [80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv)
+
+**Đợt mẫu đang thực hiện.** [Bảng tiến độ toàn dự án](../TIEN_DO_CAI_TIEN.md) · [Mặt cắt ba lối vào](mat-cat-loi-vao-V4.png). Số liệu mặt bằng và CSV trong mục 1 mô tả mốc trước khi sửa. Chưa có máy chủ để hoàn thành phần A. Đã dựng ba mẫu riêng ở bước B và so sánh ZIP với bản đối chứng `e1152cd`. Giữ nguyên các ô cần đo thực tế.
 
 ## 1. Kết quả rà soát
 
@@ -133,6 +135,9 @@ Mỗi ô dưới đây là việc chưa hoàn thành. Tích sau khi có kết qu
 
 ### B · Làm mẫu và so sánh
 
+- [x] Dựng ba mẫu trong ZIP nội bộ, kiểm tra lối vào và so sánh khối trong vùng chiến đấu với bản gốc.
+- [x] Cập nhật sơ đồ và tạo mặt cắt từ mẫu xuất ra. Ghi các giới hạn ở [nhật ký](Tien-do-ban-te-va-dia-hinh-V4.md).
+
 - [ ] Hullbreaker · bậc chìm, cột gãy và lối lấy khí. So sánh cả hai độ sâu trên cùng thiết lập nhìn dưới nước.
 - [ ] Blazing Devil · thử ngưỡng cửa chống dòng chảy, giữ đủ bốn cửa và thử lại cả ba sân ngầm.
 - [ ] Void Worm · thử phần đuôi đảo nối nền tự nhiên. Kiểm tra đẩy lùi, ngã vực và đường quay về.
@@ -200,4 +205,4 @@ Chiêu đã thử / solo hoặc tổ đội / TPS và MSPT / liên kết ảnh, 
 Kết quả đạt, lỗi hay chưa thử / cách tái hiện / việc tiếp theo
 ```
 
-**Phạm vi lượt lập kế hoạch.** Đã kiểm tra ZIP nội bộ và dữ liệu CSV. Kết quả Vanilla GameTest được kế thừa từ nhật ký trước. Chưa có lần chạy mới trên Paper hoặc client. Chưa thay gameplay, mô hình, quy tắc sinh hay plugin.
+**Phạm vi lượt lập kế hoạch ban đầu tại `e1152cd`.** Đã kiểm tra ZIP nội bộ và dữ liệu CSV. Kết quả Vanilla GameTest được kế thừa từ nhật ký trước. Chưa có lần chạy mới trên Paper hoặc client. Chưa thay gameplay, mô hình, quy tắc sinh hay plugin.

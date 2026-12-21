@@ -178,6 +178,70 @@ def widen(data):
     return root["DataVersion"]
 
 
+def sunken_approach(blocks):
+    """Two terraced aisles around an unobstructed five-wide swimming lane."""
+    for sign in (-1, 1):
+        for z in range(18, 24):
+            width = 8 - (z - 18) // 2
+            for offset in range(3, width + 1):
+                x = sign * offset
+                top = (23 - z) // 2
+                # Blend into the old column bases without filling over the vents.
+                if z <= 19 and offset >= 6:
+                    continue
+                for y in range(-2, top + 1):
+                    blocks[x, y, z] = "dark_prismarine" if y < top else "prismarine_bricks"
+                for y in range(top + 1, 13):
+                    blocks[x, y, z] = "water"
+                if offset == 3 and z % 2 == 0:
+                    blocks[x, top, z] = "sea_lantern"
+        # Paired, staggered ruins framing the approach, with broken crowns.
+        for z, height in ((20, 6 + sign), (22, 3 - sign)):
+            for y in range(1, height + 1):
+                blocks[5 * sign, y, z] = "dark_prismarine"
+            blocks[5 * sign, height, z] = "sea_lantern"
+            blocks[6 * sign, height, z] = "prismarine"
+        # A dark backing helps distinguish a vent from the lit pillars.
+        for dx, dz in ((-1, 0), (1, 0), (0, 1)):
+            blocks[(7 + dx) * sign, 0, (16 + dz) * sign] = "dark_prismarine"
+
+
+def end_descent(blocks):
+    """Wrap a three-wide stair around the outside of the combat disc.
+
+    The first landing joins the south path. The lower landing opens south at
+    the projected surface of a flat island. Natural cliffs still need testing.
+    """
+    for x in range(3, 21):
+        step = min(13, x - 3)
+        for z in range(18, 24):
+            if z == 23 and x < 17:
+                continue
+            inner = z == 18
+            outer = z == 22 and x < 17
+            rail = inner or outer or x == 20
+            top = 1 if inner else -step + int(rail)
+            # Leave the stone core intact and cut through any old apron.
+            for y in range(max(-13, -step - 2), top + 1):
+                blocks[x, y, z] = "end_stone"
+            for y in range(top + 1, 4):
+                blocks[x, y, z] = "air"
+            tile = "end_stone_bricks"
+            if rail:
+                tile = "pearlescent_froglight" if x % 4 == 0 else "obsidian"
+            elif z == 20 and step % 3 == 0:
+                tile = "purpur_block"
+            blocks[x, top, z] = tile
+    # A broken arch at the head of the stair, clear of both original exits.
+    for sign, height in ((-1, 6), (1, 9)):
+        x = sign * 3
+        for y in range(1, height + 1):
+            blocks[x, y, 18] = "obsidian"
+        for i in (1, 2):
+            blocks[x - sign * i, height, 18] = "purpur_block"
+        blocks[x - sign * 2, height - 1, 18] = "pearlescent_froglight"
+
+
 def terrain(name, site):
     """Local (0,0,0) is the solid pedestal. Keep r<=17 free of scenery."""
     blocks = {}
@@ -234,6 +298,8 @@ def terrain(name, site):
         )
         x, z = round(19.5 * math.cos(angle)), round(19.5 * math.sin(angle))
         h = 7 + i % 3
+        if wet and i in (3, 7):
+            h = 3 if i == 3 else 5
         for y in range(1, h + 1):
             blocks[x, y, z] = site.trim
         if name == "witch_sister":
@@ -274,6 +340,10 @@ def terrain(name, site):
             # Curved fossil ribs above the perimeter.
             for j in range(6):
                 blocks[x - (1 if x > 0 else -1) * j, 14 + j // 2, z] = "bone_block"
+    if wet:
+        sunken_approach(blocks)
+    elif end:
+        end_descent(blocks)
     return blocks
 
 
@@ -353,7 +423,8 @@ def register(data, version, key, name, site, blocks, level=None):
         cfg["project_start_to_heightmap"] = site.layer
         if name in ("void_worm", "farseer"):
             cfg["terrain_adaptation"] = "none"
-            cfg["start_height"] = {"absolute": 4}
+            # Preserve the old projected floor when the lower landing deepens the NBT.
+            cfg["start_height"] = {"absolute": 13 - depth if name == "void_worm" else 4}
         elif name in ("witch_sister", "blighted_marrow"):
             cfg["start_height"] = {"absolute": -depth}
     write_json(data / f"worldgen/structure/{key}.json", cfg)

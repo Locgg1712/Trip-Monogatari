@@ -1,0 +1,93 @@
+# Trip Monogatari · Tiến độ cải tiến toàn dự án
+
+**Nhánh** `codex/boss-remaster-v4` · **Mốc đối chiếu ban đầu** `e1152cd` · **Toàn dự án** `IMPLEMENTING`
+
+Đọc bảng này để chọn việc tiếp theo và xem bằng chứng đã có. [STATUS.md](STATUS.md) giữ số liệu và quyết định cân bằng đã khóa. [Kiến trúc](.ai/DATAPACK_FIRST_ARCHITECTURE.md) và [ngoại lệ plugin](.ai/PLUGIN_EXCEPTION_REGISTER.md) quy định phần việc của datapack, RP và Java. Bản thử V4 dựng riêng, có khác biệt với các mốc V2/V3 còn ghi trong STATUS.
+
+**Đang ở đâu?** Đợt 1 đã đạt 6/6 mục nội bộ. Đã làm mẫu 3/20 khu vực. Chưa nghiệm thu ba mẫu trên Paper. Bước kế tiếp là chạy lại GameTest và thử đường ra trong chunk mới, ưu tiên nguồn lava ở cửa Blazing Devil, tiếp đất của Void Worm và lối bơi lên của Hullbreaker.
+
+[Tiến độ theo khu vực](boss_studio/Ke-hoach-cai-tien-dia-hinh-V4.md) · [Sơ đồ 20 khu vực](boss_studio/mat-bang-V4.png) · [Nhật ký kiểm tra](boss_studio/Tien-do-ban-te-va-dia-hinh-V4.md)
+
+![Mặt cắt từ ba mẫu NBT của đợt 1](boss_studio/mat-cat-loi-vao-V4.png)
+
+## Tổng quan
+
+| Mốc | Bằng chứng hiện có | Việc còn thiếu |
+|---|---|---|
+| Nội dung boss | 20 trận, 22 mô hình, 375 phần hiển thị, 32 vùng va chạm. Nhật ký Vanilla GameTest ghi nhận 55/55 mã chiêu và 84 mẫu đánh ở bản trước. | 0/20 trận có biên bản chơi trọn trận trên Paper 26.3 và Vanilla Client 26.3. |
+| Địa hình | 6 bàn tế, 14 sân thủ hộ. 80 điểm Jigsaw hợp lệ từ 2 seed × 2 bộ địa hình × 20 khu vực ở bản trước. | 50/80 cặp công trình và hướng xoay có trong CSV. Vẫn cần sinh chunk thật và kiểm tra lại khi đổi mẫu. |
+| Cải tiến cảnh quan | Đã dựng mẫu Hullbreaker, Blazing Devil và Void Worm cho biển, hang và đảo End. Vùng chiến đấu giữ nguyên theo so sánh NBT. | 17 nơi còn lại chờ đối chiếu mẫu. |
+| Chất lượng toàn dự án | Các hệ thống bên dưới đã có mã hoặc tài liệu triển khai. Cột đầu ghi rõ nguồn. | Chưa có lần nghiệm thu toàn hành trình từ thế giới mới đến End trên bộ V4 đồng bộ. |
+
+**Cách đọc.** `[x]` xác nhận đúng việc được mô tả. `[ ]` là việc chưa có đủ bằng chứng. Các mục ghi “theo hồ sơ” kế thừa kết quả của bản trước. Không quy đổi số dòng đã tích thành phần trăm hoàn thành game. Chỉ ghi `TESTED` sau khi thử trực tiếp trên Paper và Vanilla Client đúng phiên bản.
+
+## Các hệ thống và tiêu chí cải tiến
+
+Bảng theo thứ tự người chơi gặp hệ thống. Mỗi mã nối với một việc nghiệm thu ở phần lộ trình. Số liệu ngoài V4 dẫn theo [STATUS](STATUS.md), [bản đồ mã nguồn](.ai/CONTEXT_MAP.md) và [hồ sơ bàn giao](.ai/SESSION_HANDOFF.md). Cần chạy lại trên bộ phát hành dự kiến trước khi xác nhận.
+
+| Mã · hệ thống | Phần đã có, nên giữ | Cải tiến tiếp theo và cách xác nhận |
+|---|---|---|
+| 01 · Nhập môn, nhiệm vụ | 4 tab, 92 mốc hiển thị, 10 chương theo A4. | Chơi bằng hồ sơ mới, ghi chỗ mất hướng từ lúc vào đến boss đầu. Kiểm tra thưởng, mở chương và vào lại không nhận trùng. |
+| 02 · Sinh tồn và HUD | Khát, nhiệt độ và kỹ năng dùng chung ActionBar. | Thử thay biome, dưới nước, hồi chiêu và nguy hiểm cùng lúc. Cảnh báo quan trọng phải đọc được, không ghi đè liên tục. |
+| 03 · Waystone, khám phá | 16 điểm, tương tác vật lý và hộp thoại theo G. | Kiểm tra điểm chưa mở, dịch chuyển khác chiều, điểm đáp bị chặn và hồi chiêu sau đăng nhập. |
+| 04 · Nghề và kỹ năng | 5 nghề, cây kỹ năng có dữ liệu riêng. | So sánh hai người khác nghề cùng cấp. Xác nhận điều kiện mở, lưu điểm, trang bị và hồi chiêu sau chết hoặc khởi động lại. |
+| 05 · Bốn nguyên tố | Spirit Realm, bốn thử thách, 12 kỹ năng, liên kết linh hồn. | So sánh nhân vật mới và bản sao hồ sơ cũ. Kiểm tra chuyển đổi dữ liệu, quyền sở hữu, mở kỹ năng, dọn thực thể và thoát thử thách. |
+| 06 · Hành trang và Curios | Ba lô 9–180 ô, 6 vị trí Curios, cầu nối Java cho giao diện. | Chuyển trang, kéo nhanh, thoát khi đang cầm đồ, chết và lấy lại mộ. Đối chiếu mã vật phẩm, số lượng, chỉ số trước và sau. |
+| 07 · Rèn, trang bị, phù phép | Ba bộ Warden, Hell, Quartz, bàn rèn WHQ, 26 phù phép theo G. | Kiểm tra nâng cấp, nhánh loại trừ, nguyên liệu sai, đe và sửa đồ. Không mất dữ liệu tùy chỉnh hoặc nhân đôi vật phẩm. |
+| 08 · Câu cá, nấu ăn, thu thập | Tide V2, các gói nông nghiệp, vật phẩm và công thức tùy chỉnh. | Rà nguồn nguyên liệu qua biome, thời điểm và công thức. Kiểm tra mô hình, mô tả, đầu ra và khả năng hoàn thành nhiệm vụ. |
+| 09 · Sinh vật và môi trường | Biến thể mob, Quirky Wildlife, Ribbits, cơ chế ngủ ngoài phạm vi. | Đi qua ranh giới chunk nhiều lần. Kiểm tra mật độ, nhịp thức ngủ và số mô hình còn sót khi người chơi rời vùng. |
+| 10 · Bàn tế, sân và thế giới | Mẫu NBT, bản đồ và marker, xử lý bệ cũ, thử dòng chảy và nghi thức ở bản trước. | Theo [kế hoạch 20 khu vực](boss_studio/Ke-hoach-cai-tien-dia-hinh-V4.md). Kiểm tra cửa ra, đường về, tải lại, ném đồng thời và bảo toàn lễ vật. |
+| 11 · Boss, AI và kỹ năng | 55 clip, đổi mục tiêu trong nhóm, vật cản, cảnh báo nhiều nhịp, hitbox động. | Chơi từng trận theo [bảng chiêu](boss_studio/Tien-do-55-chieu-boss-V4.md). Đo lúc cảnh báo, trúng, né và ngắt chiêu ở góc nhìn người chơi. |
+| 12 · Phần thưởng và tổ đội | 24 phần thưởng theo A5, hệ đóng góp, điều chỉnh solo, giảm thưởng lặp và nâng hạng. | Đối chiếu sát thương, chữa trị, chống đỡ, quyền nhận đồ và giới hạn 24 giờ qua lần khởi động lại. Xác nhận không phát thưởng hai lần. |
+| 13 · Cổng End và Rồng | 16 loại mắt, yêu cầu 12 loại theo A1, mở rộng Rồng Stellarity. | Thử mắt trùng, kích hoạt cổng, vào End, giết và gọi lại Rồng. Kiểm tra chiến lợi phẩm và tương thích bản Stellarity đúng mã. |
+| 14 · Hình ảnh, âm thanh, RP | Một RP không shader, mô hình 3D và âm thanh báo đòn. | Xem ở góc nhìn thứ nhất, thứ ba, GUI và dưới nước. Thử ít hạt, âm lượng thấp, chất lượng hiển thị và lỗi texture sau khi tải lại. |
+| 15 · Wiki và hướng dẫn | Wiki Astro, tìm kiếm, ảnh dựng, kiểm tra nội dung và liên kết. | Đối chiếu thông số game với trang hướng dẫn, tách thông tin bản cũ. Chạy kiểm tra kiểu, kiểm thử, dựng trang và xác nhận bản đã triển khai. |
+| 16 · Gói cài và dữ liệu | Có manifest, bộ dựng V4, kiểm tra ZIP và hai mô-đun Java. | Khóa mã băm, thứ tự nạp và phiên bản. Thử cài sạch, nâng cấp từ bản sao và phục hồi cả thế giới, SQLite, plugin, datapack và RP. |
+| 17 · Hiệu năng và vận hành | Có bộ kiểm tra tự động và hướng dẫn máy chủ. | So cùng cấu hình khi chờ, sinh chunk và giao chiến. Đo TPS, MSPT p50/p95, bộ nhớ, thực thể và lỗi log lúc solo, 2–5 người và sau trận. |
+
+## Lộ trình và tiến độ
+
+### Đợt 1 · Mẫu và kiểm tra nội bộ · 6/6
+
+- [x] Đối chiếu mốc Git, phạm vi 17 hệ thống và các kết quả trước đó. So với ZIP đối chứng trước khi chỉnh. Có thể dựng lại từ mốc Git ở đầu trang.
+- [x] 10 · Hullbreaker — làm lối bơi có mốc sáng, bậc chìm và cột gãy. Giữ hai trục bọt.
+- [x] 10 · Blazing Devil — nâng ngưỡng ngăn dòng chảy nông, giữ bốn lối vào.
+- [x] 10 · Void Worm — tạo lối xuống từ đảo với chiếu nghỉ và viền báo vực.
+- [x] 10, 11, 14 · Dựng lại, kiểm tra NBT, cập nhật sơ đồ và chạy hồi quy.
+- [x] 16 · Chạy validator, lint 26.3 và hai bộ JUnit, ghi riêng lỗi và cảnh báo.
+
+### Đợt 2 · Các việc cần giải quyết trước khi mở rộng
+
+- [ ] 16 · Xác minh đúng mã datapack Stellarity, đồng bộ JAR và ZIP. Bộ thử trước dùng một bản Stellarity khác mã manifest. Hai RP ngoài đã được đối chiếu riêng.
+- [ ] 10 · Chạy lại Vanilla GameTest cho ba mẫu, cả bộ Jigsaw và các góc xoay thiếu. Sinh chunk Paper với seed 0, 263 và seed bổ sung, đối chiếu đường đi thực tế.
+- [ ] 10, 14 · So ảnh cùng góc, ghi lỗi ở ba mẫu rồi mới áp dụng cho 17 nơi còn lại.
+- [ ] 06, 10, 12 · Kiểm tra rủi ro mất hoặc nhân đồ, nghi thức bị ngắt, tải lại chunk và nhận thưởng tổ đội.
+
+### Đợt 3 · Chơi xuyên suốt và phát hành
+
+- [ ] 01–05 · Tạo nhân vật, đi qua các chương, thử nghề, nguyên tố, sinh tồn và di chuyển.
+- [ ] 07–09 · Chế tạo, rèn, phù phép, kiếm nguyên liệu, câu cá và gặp sinh vật.
+- [ ] 11–14 · Chơi 20 trận, đối chiếu 55 chiêu, thu thập mắt, mở End và thử Rồng.
+- [ ] 15 · Đồng bộ wiki, hướng dẫn cài đặt, ảnh minh họa và ghi chú thay đổi.
+- [ ] 16–17 · Kiểm tra tải, phục hồi bản sao và quyết định phát hành dựa trên kết quả thực tế.
+
+## Kết quả kiểm tra đợt 1
+
+| Bằng chứng tại bản thử | Kết quả | Cần lưu ý |
+|---|---|---|
+| [Validator nguồn](tests/validate.py) | Đạt, 187 vật phẩm, 20 bảng rơi đồ boss, 5 nghề, 12 kỹ năng nguyên tố, HUD và tài nguyên. | Kiểm tra cấu trúc và cấu hình. Còn phải thử luồng trên máy chủ. |
+| Lint ZIP nội bộ 26.3 | 0 lỗi, 13 cảnh báo cũ. | 12 cảnh báo về armor stand ở cổng End, 1 về sách hướng dẫn chỉ nhận một lần. Xác nhận chủ đích trước khi sửa. |
+| JUnit với Java 25 và Gradle 9.9.3 | Core 62/62, TestSuite 25/25. Không bỏ qua ca nào. | Không bao gồm hai chương trình GameTest độc lập của Minecraft. |
+| [Địa hình](tests/check_v4_sanctuaries.py), [phân bố](tests/check_v4_distribution.py), [boss](tests/check_boss_v4.py), [clip](tests/check_skill_clips.py), [AI](tests/check_v4_ai.py) | 5/5 bộ đạt trên ZIP nội bộ và mã V4, 64 seed mô phỏng trước lọc biome. Thêm 7/7 ca kiểm tra công cụ tải bằng dữ liệu giả lập. | So với ZIP cũ chỉ khác ba NBT và cấu hình Jigsaw Void Worm. Không có thay đổi khối trong ba vòng chiến đấu. |
+| [GameTest chất lỏng](tests/CheckV4Fluids.java) và [nghi thức](tests/CheckV4Rituals.java) | Đã kiểm tra cú pháp Java và dựng được hai ZIP thử. | Chưa biên dịch với thư viện Minecraft hoặc chạy thử bản mới. Máy của đợt này thiếu JAR. Hai nguồn Mojang và Paper trả HTTP 403. |
+
+Xem [lệnh tái kiểm tra và hướng dẫn cài](boss_studio/BOSS_V4.md). Lần tiếp theo cần ghi rõ mã gói, seed, vị trí và log. Đối chiếu lại bộ gói ngoài trước khi so sánh hai kết quả.
+
+## Nhật ký và quy tắc cập nhật
+
+Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phần chưa thử và việc tiếp theo. Mục lỗi phải có cách tái hiện. Khi đẩy Git, lưu cả thay đổi lẫn tiến độ trên cùng nhánh. Không lưu dữ liệu người chơi hoặc khóa truy cập vào repo.
+
+| Mốc | Phạm vi | Kết quả | Việc tiếp theo |
+|---|---|---|---|
+| Đợt 1 sau `e1152cd` | 10, 11, 14, 16 | Lập bảng tổng và hoàn thành ba mẫu cùng kiểm tra nội bộ. | Chạy thử chất lỏng, Jigsaw, nghi thức và khảo sát Paper trước khi nhân rộng. |
+| `e1152cd` | 10, 11 | Đã lập kế hoạch chi tiết 20 khu vực dựa trên mẫu và bảng Jigsaw. | Dựng ba mẫu thử, giữ nguyên cơ chế sát thương. |

@@ -9,7 +9,7 @@
 [![Bosses](https://img.shields.io/badge/Boss%20Encounters-20%20Boss%20%E2%80%A2%2022%20Models-a855f7?style=for-the-badge)](inventory/HE_THONG_20_BOSS_STEP4.md)
 [![Wiki](https://img.shields.io/badge/B%C3%A1ch%20Khoa%20Wiki-GitHub%20Pages-f59e0b?style=for-the-badge)](https://locgg1712.github.io/Trip-Monogatari/)
 
-**[📊 STATUS & Số Liệu Chuẩn](STATUS.md)** · **[📖 Mở Trang Wiki](https://locgg1712.github.io/Trip-Monogatari/)** · **[🧭 Lộ Trình Người Chơi A–Z](inventory/LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md)** · **[📐 Đặc Tả (`specs/`)](specs/README.md)** · **[🐉 20 Boss 3D](inventory/HE_THONG_20_BOSS_STEP4.md)** · **[⚔️ 24 Thần Binh 3D](inventory/VU_KHI_VA_CO_VAT_STEP5.md)** · **[🚀 Cài Server 4 Bước](INSTALL_PAPER_26_3.md)**
+**[Tiến độ cải tiến toàn dự án](TIEN_DO_CAI_TIEN.md)** · **[📊 STATUS & Số Liệu Chuẩn](STATUS.md)** · **[📖 Mở Trang Wiki](https://locgg1712.github.io/Trip-Monogatari/)** · **[🧭 Lộ Trình Người Chơi A–Z](inventory/LO_TRINH_NGUOI_CHOI_TU_A_DEN_Z.md)** · **[📐 Đặc Tả (`specs/`)](specs/README.md)** · **[🐉 20 Boss 3D](inventory/HE_THONG_20_BOSS_STEP4.md)** · **[⚔️ 24 Thần Binh 3D](inventory/VU_KHI_VA_CO_VAT_STEP5.md)** · **[🚀 Cài Server 4 Bước](INSTALL_PAPER_26_3.md)**
 
 </div>
 

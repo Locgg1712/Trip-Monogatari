@@ -102,6 +102,33 @@ class CheckV4Fluids {
         verifyGates(origin.above(50), 22);
     }
 
+    void shallowFlow(int stage) {
+        // One source beside each sill, with a dry control behind it. Remove a
+        // single sill block after the first check to verify active fluid ticks.
+        for (var dir : Direction.Plane.HORIZONTAL) {
+            Block fluid = dir.getAxisDirection() == Direction.AxisDirection.POSITIVE ? Blocks.WATER : Blocks.LAVA;
+            var source = origin.above(51).relative(dir, 22);
+            var sill = source.relative(dir.getOpposite());
+            if (stage == 0) {
+                test.assertTrue(level.getBlockState(sill).is(Blocks.POLISHED_BLACKSTONE_BRICKS),
+                    "Missing sill " + sill);
+                set(source.relative(dir), Blocks.STONE);
+                set(source, fluid);
+                continue;
+            }
+            test.assertTrue(level.getBlockState(source).is(fluid), "Missing source " + source);
+            if (stage == 1) {
+                for (int lane = -2; lane <= 2; lane++) {
+                    var inside = sill.relative(dir.getOpposite()).relative(dir.getClockWise(), lane);
+                    test.assertTrue(level.getBlockState(inside).isAir(), "Wet or obstructed landing " + inside);
+                }
+                set(sill, Blocks.AIR);
+            } else {
+                test.assertTrue(level.getBlockState(sill).is(fluid), "No flow through breach " + sill);
+            }
+        }
+    }
+
     final List<ItemEntity> relics = new ArrayList<>();
     BlockPos temple() {
         return origin.above(75);
@@ -153,6 +180,11 @@ class CheckV4Fluids {
         test.runAtTickTime(110, () -> {
             verify();
             checkRelics();
+            shallowFlow(0);
+        });
+        test.runAtTickTime(190, () -> shallowFlow(1));
+        test.runAtTickTime(270, () -> {
+            shallowFlow(2);
             test.succeed();
         });
     }
