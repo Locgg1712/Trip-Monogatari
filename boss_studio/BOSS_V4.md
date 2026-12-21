@@ -43,7 +43,7 @@ Sau khi chuẩn bị bundle Vanilla và dựng gói, dùng JDK 25 chạy `python
 
 Bộ thử còn đo sát thương ở một điểm trong đợt đầu của từng mẫu đấu trường. Mỗi lượt độc lập cách nhau 22 tick. Với mục tiêu xa hơn 2,5 block, bộ thử gọi riêng hàm xét trúng khi có tường đá rồi dỡ tường để đo đòn thật. Kết quả 84 mẫu gồm 51 đòn AI và CovenStar ở các cự ly khác nhau.
 
-Riêng Shogun có 16 ca gồm cú chém tâm, sáu làn kiếm, hai lối né, ba trường hợp vật cản khi phóng kiếm, hai lần lướt và hai lần đỡ. Từng kiếm xét vật cản theo nửa block ở độ cao 1,1 block. Khi va chạm, mô hình dừng ở vị trí thông thoáng cuối cùng và làn đó ngừng gây sát thương. Thử phá thế bằng cách đặt cờ do plugin gửi. Cần thử đòn trước mặt và sau lưng với plugin trên Paper.
+Riêng Shogun có 16 ca gồm cú chém tâm, sáu làn kiếm, hai lối né, ba trường hợp vật cản khi phóng kiếm, hai lần lướt và hai lần đỡ. Từng kiếm xét vật cản theo nửa block ở độ cao 1,1 block. Khi va chạm, mô hình dừng ở vị trí thông thoáng cuối cùng và làn đó ngừng gây sát thương. Thử phá thế bằng cách đặt cờ do plugin gửi. Trường hợp dỡ tường sau va chạm vẫn chặn kiếm bay nhưng cú lao sau đó có thể đi qua đường vừa mở. Cần thử đòn trước mặt và sau lưng với plugin trên Paper.
 
 Bộ thử còn đặt hai người Survival giả lập để kiểm tra chọn đối thủ khi bị che tầm nhìn, đi khom và ở dưới trần thấp. Việc chọn mục tiêu được thử riêng với Mimic, Shogun, Forsaken và Mega Knight.
 
@@ -102,6 +102,8 @@ Kaidaia gọi hai chị em khi xuất hiện và giữ đòn ngôi sao hỗ tr�
 ## Xem chuyển động
 
 Bộ dựng tạo 22 tệp trong `out/boss_v4/models/`, có sẵn texture và 55 clip mang tên trong [đặc tả chiêu thức](../specs/TRIP_MONOGATARI_CHI_TIET_CHIEU_THUC_BOSS.md). Chọn đúng tên kỹ năng trong Animate. Các clip cũ được giữ để tham khảo. Kaidaia dùng WitchSummonSisters, Malificaia dùng WitchHexPotion và Sylvanaia dùng WitchCovenRitual. CovenStar là đòn phụ.
+
+Các chuyển động dồn lực và hồi thế nằm trong [v4_weight.py](../tools/v4_weight.py). [v4_impact.py](../tools/v4_impact.py) gắn âm thanh và hạt vào thời điểm trúng. Với đợt trễ từ 4 tick trở lên, tối đa 12 điểm sáng nhắc trước 4 tick dọc vùng sắp phát đòn. Hướng đã khóa được giữ nguyên. Mỗi mục tiêu chỉ chịu sát thương trực tiếp một lần trong một lượt triển khai kỹ năng.
 
 Các mốc trong `tools/v4_clips.py`, `tools/v4_raid_clips.py` và `tools/v4_world_clips.py` tính theo tick. Sửa các mốc này rồi dựng lại để bản Blockbench và datapack cùng dùng một bộ chuyển động. Khi dựng lại, công cụ ghi đè các tệp trong thư mục đầu ra. Hãy lưu riêng các thay đổi thủ công trong Blockbench.
 

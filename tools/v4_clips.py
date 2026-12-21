@@ -6,6 +6,7 @@ from v4_ai import ROTATIONS, SUMMON
 from v4_patterns import aims, pattern
 from v4_raid_clips import raid, dungeon
 from v4_world_clips import world, attach_crystals
+from v4_weight import SHIFTS
 
 
 def uuid(label):
@@ -237,5 +238,7 @@ def attach(model, name):
         c = Clip(model, move.id, length)
         if not (mini(c) or raid(c) or dungeon(c)):
             world(c, model)
+        if move.id in SHIFTS:
+            c.shift(*SHIFTS[move.id])
         model["animations"].append(c.export())
     return model

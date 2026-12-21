@@ -155,7 +155,8 @@ def pattern(move, z):
         case "MarrowPestilenceStorm":
             return spots(4, 4, 1.8, 0, 0) + spots(7, 6, 1.9, 8, 0) + spots(10, 8, 1.9, 16, 0)
         case "DevilHellfireTrident":
-            return travel((0, 1), (0, 12), 0.86)
+            # Keep the thrown trident and its swept hit region on the same clock.
+            return sum((line((0, 2.4 * i), (0, 2.4 * (i + 1)), 0.86, 2 * (i + 1)) for i in range(5)), [])
         case "DevilInfernoDive":
             return burst(target, 2.45, 10) + arc(3.4, -110, 110, 1, 16, target)
         case "DevilBrimstoneNova":
@@ -175,7 +176,10 @@ def pattern(move, z):
         case "MoscoBloodFrenzy":
             return pulse([1, 3, 5, 7, 9, 10], 42, step=2)
         case "HullbreakerAbyssalLunge":
-            return travel((0, 1), (0, 11), 1.28) + burst((0, 10), 2, 10)
+            # Two blocks per step of the carrier, then the pressure impact.
+            return sum((line((0, 1 + 2 * i), (0, 2 + 2 * i), 1.28, 2 * i) for i in range(5)), []) + burst(
+                (0, 10), 2, 10
+            )
         case "HullbreakerMaelstrom":
             return sum(
                 (

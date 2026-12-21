@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from build_boss_v4 import DESIGNS, BOSS_SPECS, NODES, UID
 from v4_patterns import aims, pattern
+from v4_impact import IMPACTS
 import v4_cast as fx
 from v4_ai import slots, ROSTER, SUMMON, SHOGUN, TIMERS
 from build_datapack_boss_rigs import ALLOWED_ANGLES
@@ -146,6 +147,12 @@ def test_pair(local=False):
                         assert "tm.v4.prop" in read(variant + "/prop")
                         assert cast.count("summon minecraft:item_display") == 1
                         assert all(UID in line for line in cast.splitlines() if "tm.v4.prop" in line)
+                    for t in {m.warning + p.delay for p in points if p.delay >= 4}:
+                        assert (
+                            f"matches {t-4} run function trip_monogatari:dp_boss/{variant}/next_{t}" in cast
+                        )
+                        assert 1 <= len(read(variant + f"/next_{t}").splitlines()) <= 12
+                    assert IMPACTS[m.id][0] in cast
                     for point in points:
                         t = m.warning + point.delay
                         assert (

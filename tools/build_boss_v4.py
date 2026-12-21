@@ -7,6 +7,7 @@ from build_datapack_boss_rigs import BOSS_SPECS
 from remaster_v3 import DESIGNS
 from v4_rig import BossRig
 import v4_cast as fx
+from v4_impact import strike, rhythm
 from v4_sanctuaries import Sanctuaries
 from v4_compat import upgrade_registry_entries
 from v4_patterns import pattern, aims
@@ -359,6 +360,7 @@ def attack(name, move, aim):
     # Compile both passes from exactly the same occlusion and coordinates.
     marks = []
     waves = {}
+    reminders = {}
     for p in points:
         origin = f"execute {sight(p.x,p.z)} positioned ^{p.x} ^ ^{p.z}"
         particle = "minecraft:soul_fire_flame" if p.delay else "minecraft:flame"
@@ -371,9 +373,15 @@ def attack(name, move, aim):
                 marks.append(
                     f"{origin} run particle {particle} ~{dx:.2f} ~0.22 ~{dz:.2f} 0 0 0 0 1 force @a[distance=..38]"
                 )
+        # Flash the imminent front separately from the complete forecast.
+        # Avoid repeating the opening tell for instantaneous attacks.
+        if p.delay >= 4:
+            reminders.setdefault(start + p.delay, []).append(
+                f"{origin} run particle minecraft:end_rod ~ ~0.34 ~ 0 0 0 0 1 normal @a[distance=..32]"
+            )
         waves.setdefault(start + p.delay, []).extend(
             [
-                f"{origin} run particle minecraft:crit ~ ~0.5 ~ 0.18 0.3 0.18 0.12 3 normal @a[distance=..36]",
+                strike(move, p, origin),
                 f"{origin} as @a[gamemode=survival,distance=..{p.radius}] run tag @s add tm.v4.pending",
             ]
         )
@@ -409,6 +417,8 @@ def attack(name, move, aim):
             "execute as @a[gamemode=survival,distance=..12] at @s if entity @a[gamemode=survival,distance=0.01..3] run particle minecraft:witch ~ ~2 ~ 0.2 0.1 0.2 0 5"
         )
     fn(key + "/warn", *marks)
+    for tick, cues in reminders.items():
+        fn(key + f"/next_{tick}", *cues[:: math.ceil(len(cues) / 12)])
     for delay, commands in waves.items():
         fn(
             key + f"/wave_{delay}",
@@ -482,13 +492,6 @@ def attack(name, move, aim):
                 )
             extra.append(at(start + tick, f"execute {PROP} run tp @s {position}"))
         extra.append(at(start + fx.PROPS[move.id][1] + 2, CALL + "clear_prop"))
-    if move.id == "MegaLeapSlam":
-        extra.append(
-            at(
-                start + 8,
-                f"playsound minecraft:block.anvil.land hostile @a[distance=..32] ^ ^ ^{aim} 1 0.65",
-            )
-        )
     if move.id == "ImmortalUndyingSurge":
         extra.append(
             at(
@@ -553,6 +556,8 @@ def attack(name, move, aim):
         *extra,
         *[at(t, CALL + key + "/warn") for t in range(0, start, 6)],
         at(start, "tag @s remove tm.v4.winding"),
+        *[at(t - 4, CALL + key + f"/next_{t}") for t in sorted(reminders)],
+        *rhythm(move, aim, points, at),
         *fx.accents(move, aim, points, at),
         *[at(delay, CALL + key + f"/wave_{delay}") for delay in sorted(waves)],
         at(end, CALL + "rest"),
