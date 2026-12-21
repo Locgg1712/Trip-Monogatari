@@ -121,6 +121,33 @@ COLORS = {
     "pearlescent_froglight": "ffe7fa",
     "verdant_froglight": "afffca",
 }
+MONUMENTS = (
+    ("master_samurai", "Shogun", "Cổng torii và sân kiếm giữa hai tán anh đào"),
+    ("farseer", "Farseer", "Mắt thạch anh tím trên đài quan sát hai tầng"),
+    ("tremorzilla", "Tremorzilla · Cổng Tây", "Khải hoàn môn ba vòm nhìn từ ngoài sân"),
+    ("tremorzilla", "Tremorzilla · Khán đài Đông", "Mặt cắt qua phần khán đài sập và đường dốc"),
+)
+for color, tiles in {
+    "ddd9d3": "diorite polished_diorite white_banner calcite",
+    "fff1d9": "quartz_pillar quartz_bricks smooth_quartz",
+    "e3be69": "sandstone_stairs gold_block",
+    "ae4231": "red_banner red_terracotta red_concrete",
+    "bd6739": "red_sandstone_slab resin_brick_slab",
+    "342e40": "polished_blackstone black_concrete cherry_log",
+    "f097b2": "cherry_leaves cherry_planks",
+    "785133": "spruce_wall_sign spruce_trapdoor spruce_slab spruce_stairs spruce_fence",
+    "543c2b": "dark_oak_wall_sign dark_oak_trapdoor",
+    "929298": "stone stone_stairs stone_button cobblestone_wall andesite_stairs",
+    "b5b4b3": "smooth_stone smooth_stone_slab stone_brick_stairs stone_brick_slab",
+    "829848": "grass_block",
+    "ffbc54": "wall_torch",
+    "211737": "obsidian",
+    "943fd9": "purple_stained_glass",
+    "ad77ad": "purpur_pillar purpur_block",
+    "e6e6b3": "end_stone_bricks",
+}.items():
+    for tile in tiles.split():
+        COLORS.setdefault(tile, color)
 SCALE = 2
 
 
@@ -184,6 +211,8 @@ def cutaway(blocks, name):
 def render(pack, sites, title):
     caves = sites is CAVERNS
     row = 545 if sites is SITES else 610
+    if sites is MONUMENTS:
+        row = 675
     height = 225 + row * (len(sites) // 2)
     image = Image.new("RGB", (1520 * SCALE, height * SCALE), "#0c181d")
     draw = ImageDraw.Draw(image)
@@ -195,7 +224,7 @@ def render(pack, sites, title):
     label(
         48,
         36,
-        f"TRIP MONOGATARI     /     BOSS V4                                     {len(sites):02d}  KHU VỰC",
+        f"TRIP MONOGATARI     /     BOSS V4                                     {len(sites):02d}  {'GÓC NHÌN' if sites is MONUMENTS else 'KHU VỰC'}",
         19,
         "#90dfbf",
     )
@@ -225,7 +254,14 @@ def render(pack, sites, title):
         blocks = coordinates(pack, name in COURTS, name)
         if caves:
             blocks = cutaway(blocks, name)
-        model(draw, blocks, (x + 355, y + row - (208 if caves else 190)))
+        if sites is MONUMENTS and name == "tremorzilla":
+            if index == 2:
+                blocks = {(-x, y, -z): v for (x, y, z), v in blocks.items() if v != "jigsaw"}
+            else:
+                blocks = {p: v for p, v in blocks.items()
+                          if v != "jigsaw" and not (p[0] >= 11 and p[2] >= 4 and p[1] > 7)}
+        bottom = 242 if sites is MONUMENTS else (208 if caves else 190)
+        model(draw, blocks, (x + 355, y + row - bottom))
     return image.resize((1520, height), Image.Resampling.LANCZOS)
 
 
@@ -235,10 +271,13 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--caves", action="store_true")
     group.add_argument("--highlands", action="store_true")
+    group.add_argument("--monuments", action="store_true")
     args = parser.parse_args()
     folder = "boss_v4_local" if args.local else "boss_v4"
     if args.caves:
         sites, title, output = CAVERNS, "Hang động và Nether", "hang-va-nether-V4.png"
+    elif args.monuments:
+        sites, title, output = MONUMENTS, "Ba đấu trường đặc biệt", "dau-truong-dac-biet-V4.png"
     elif args.highlands:
         sites, title, output = HIGHLANDS, "Sườn núi và đồng trống", "suon-nui-va-dong-trong-V4.png"
     else:

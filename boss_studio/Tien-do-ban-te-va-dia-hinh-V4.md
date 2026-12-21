@@ -219,3 +219,9 @@ Tại `ebb793e`, cả 19 mẫu đơn có `size: 0`. Jigsaw 26.3 dừng trước 
 - Tiếp theo · Đối chiếu Stellarity và thử trên bản sao thế giới có Paper 26.3 cùng Vanilla Client 26.3. Kiểm tra đầu tiên ở đền Hullbreaker, sân Tremorzilla và hai hang Nether. Đối chiếu kết quả GameTest với hai người thật, thử thoát vào lại và tải lại chunk trong 60 tick. So sánh vị trí ở nhiều seed, nhất là nền nổi, trần hang, độ sâu nước và va chạm công trình. Đo TPS trước khi chỉnh tần suất sinh.
 
 - Mốc ban đầu `fcc2b9b`. Sáu điểm đặt động phụ thuộc hướng nhìn. Chỉ đấu trường Tremorzilla có bệ cố định trong NBT. Tường trục ngắn cách tâm khoảng 12 block trong khi vòng Meltdown ngoài cùng có bán kính 14 block.
+
+## Đợt 5 · Hoàn thành 20/20 mẫu nội bộ
+
+[Bốn góc nhìn từ NBT](dau-truong-dac-biet-V4.png) · Torii của Shogun, đài quan sát Farseer, cổng Tây và khán đài Đông của Tremorzilla. Dựng lại bằng `python tools/preview_v4_woodlands.py --monuments` sau khi build.
+
+Đã kiểm tra 21 mảnh NBT theo bốn hướng và chạy đạt GameTest nghi lễ trên Vanilla 26.3. Còn phải kiểm tra ghép địa hình trong chunk mới và đánh thử trên Paper 26.3 với Vanilla Client. Công trình đã sinh giữ nguyên.

@@ -6,7 +6,7 @@
 
 Dùng file này để quyết định thứ tự và tích các cải tiến mới. [Nhật ký kỹ thuật](Tien-do-ban-te-va-dia-hinh-V4.md) và [bảng 55 chiêu](Tien-do-55-chieu-boss-V4.md) lưu kết quả từng lần chạy. [Hướng dẫn dựng gói](BOSS_V4.md) · [Mặt bằng hiện tại](mat-bang-V4.png) · [80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv)
 
-**Đã có 19/20 mẫu cải tiến nội bộ.** [Phối cảnh sườn núi và đồng trống](suon-nui-va-dong-trong-V4.png) · [Mặt cắt bốn hang](hang-va-nether-V4.png) · [Phối cảnh sáu sân đầm lầy và rừng](dam-lay-va-rung-V4.png) · [Bảng tiến độ toàn dự án](../TIEN_DO_CAI_TIEN.md) · [Mặt cắt ba lối vào](mat-cat-loi-vao-V4.png). Số liệu mặt bằng và CSV trong mục 1 mô tả mốc trước khi sửa. Chưa có máy chủ để hoàn thành phần A. Đã dựng ba mẫu riêng ở bước B và so sánh ZIP với bản đối chứng `e1152cd`. Giữ nguyên các ô cần đo thực tế.
+**Đã có 20/20 mẫu cải tiến nội bộ.** [Phối cảnh sườn núi và đồng trống](suon-nui-va-dong-trong-V4.png) · [Mặt cắt bốn hang](hang-va-nether-V4.png) · [Phối cảnh sáu sân đầm lầy và rừng](dam-lay-va-rung-V4.png) · [Bảng tiến độ toàn dự án](../TIEN_DO_CAI_TIEN.md) · [Mặt cắt ba lối vào](mat-cat-loi-vao-V4.png). Số liệu mặt bằng và CSV trong mục 1 mô tả mốc trước khi sửa. Chưa có máy chủ để hoàn thành phần A. Đã dựng ba mẫu riêng ở bước B và so sánh ZIP với bản đối chứng `e1152cd`. Giữ nguyên các ô cần đo thực tế.
 
 ## 1. Kết quả rà soát
 
@@ -151,7 +151,7 @@ Mỗi ô dưới đây là việc chưa hoàn thành. Tích sau khi có kết qu
 - [ ] Thử 16 cửa trên nền tự nhiên, đặc biệt khi có đá hoặc dung nham cao hơn ngưỡng. Kiểm tra lực hút ở ray, lối khom, đường bổ nhào và đường lui khi vành lửa khép.
 - [x] Sườn núi và đồng trống · Đã dựng Redstone Golem, Fair Challenger, Mega Knight và The Immortal. Kiểm tra nội bộ ở đợt 24.
 - [ ] Thử chân tường mỏ trên sườn dốc, đường vòng trên tuyết ở các hướng xoay còn thiếu, điểm đáp khi đứng sát tháp và cát sau tải lại. Đối chiếu khả năng nhìn thấy mìn, trụ và đèn hồi sinh khi giao chiến.
-- [ ] Công trình có trục chiến đấu đặc biệt · Shogun, Tremorzilla, Farseer.
+- [x] Công trình có trục chiến đấu đặc biệt · Shogun, Tremorzilla, Farseer.
 - [ ] Cập nhật sơ đồ mặt bằng và danh sách vị trí cho bản mới. So sánh trước và sau trên cùng các seed. Nếu đổi quy tắc sinh, tìm lại vị trí thay vì áp tọa độ cũ.
 
 ### D · Thử chơi và quyết định phát hành
@@ -213,3 +213,11 @@ Kết quả đạt, lỗi hay chưa thử / cách tái hiện / việc tiếp th
 - Đợt 5 · Shogun · Cổng torii mái cong cao 15 block, tường gỗ lệch, hai cây anh đào và vườn đá. Đã kiểm tra nội bộ. Chờ thử trực tiếp.
 
 - Đợt 5 · Tremorzilla · Khải hoàn môn ba vòm, khán đài đổ thành dốc và hành lang bên. Đã kiểm tra nội bộ. Chờ thử trực tiếp.
+
+- Đợt 5 · Farseer · Đài quan sát hai tầng, thấu kính tím, con ngươi sáng và bờ chắn đảo End. Đã kiểm tra nội bộ. Chờ thử trực tiếp.
+
+## Đợt 5 · Hoàn thành 20/20 mẫu nội bộ
+
+[Bốn góc nhìn từ NBT](dau-truong-dac-biet-V4.png) · Torii của Shogun, đài quan sát Farseer, cổng Tây và khán đài Đông của Tremorzilla. Dựng lại bằng `python tools/preview_v4_woodlands.py --monuments` sau khi build.
+
+Đã kiểm tra 21 mảnh NBT theo bốn hướng và chạy đạt GameTest nghi lễ trên Vanilla 26.3. Còn phải kiểm tra ghép địa hình trong chunk mới và đánh thử trên Paper 26.3 với Vanilla Client. Công trình đã sinh giữ nguyên.

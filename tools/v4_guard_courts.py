@@ -5,6 +5,7 @@ from itertools import product
 from math import hypot, atan2, cos
 
 from v4_woodlands import LANDMARKS, landscape
+from v4_monuments import shogun, farseer
 from v4_caverns import mine, echo_chamber
 
 
@@ -85,7 +86,6 @@ def inlay(motif, x, z, d, r):
             raise ValueError(motif)
 
 
-from v4_monuments import shogun
 
 def court_blocks(c):
     """Keep four approaches and a clear inner disc for each guardian."""
@@ -130,6 +130,8 @@ def court_blocks(c):
             else:
                 blocks[x, y, z] = c.stone if y <= limit or (buried and y == 16) else "air"
 
+    if c.motif == "lens":
+        return farseer(blocks)
     if c.motif == "torii":
         return shogun(blocks)
     if landscaped:
@@ -147,10 +149,6 @@ def court_blocks(c):
         def put(u, y, v, material):
             x, z = ((u, v), (-v, u), (-u, -v), (v, -u))[direction]
             blocks[x, y, z] = material
-
-        def beam(y, width, material):
-            for u in range(-width, width + 1):
-                put(u, y, r + 2, material)
 
         for sign in (-1, 1):
             u = 4 * sign
@@ -171,18 +169,4 @@ def court_blocks(c):
                     put(sign * 3, y, rim - 1, "bone_block" if y in (2, 5) else "polished_basalt")
                 put(sign * 3, 7, rim - 1, c.lantern)
                 put(sign * 2, 8, rim - 1, c.accent)
-        if c.motif == "torii":
-            beam(6, 5, c.accent)
-            beam(8, 7, c.accent)
-            beam(9, 7, "blackstone")
-            for u in (-7, 7):
-                put(u, 10, r + 2, "blackstone")
-        if c.motif == "lens":
-            beam(8, 4, c.stone)
-            beam(9, 5, c.accent)
-            for u in range(-3, 4):
-                y = 3 - abs(u)
-                for j in (-1, 1):
-                    put(u, 11 + j * y, r + 2, c.accent)
-            put(0, 11, r + 2, "sea_lantern")
     return blocks

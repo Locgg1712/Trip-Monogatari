@@ -114,3 +114,47 @@ def colosseum():
             for y in range(1,8):
                 b[x,y,z]="quartz_pillar"
     return b
+
+
+def farseer(b):
+    # Recessed circular lens behind an almond-shaped iris. A clear underpass
+    # runs through the instrument at the north edge of the battlefield.
+    light = "pearlescent_froglight"
+    for (x,y,z) in list(b):
+        if y in (1,2) and hypot(x,z)>18:
+            edge=max(abs(x),abs(z))==22 or abs(x)+abs(z)==38
+            b[x,y,z]="end_stone_bricks" if edge and min(abs(x),abs(z))>2 else "air"
+    for s in (-1,1):
+        for x in range(3,16):
+            for z in (-22,-21,-20,-19):
+                h=min(4,1+(x-3)//2,(16-x))
+                for y in range(1,h+1):
+                    b[x*s,y,z]="purpur_block" if y==h else "end_stone_bricks"
+        for x in (5,6,7):
+            for y in range(1,11):
+                b[s*x,y,-20]="obsidian" if x!=6 else "purpur_pillar"
+        # Graduated meridian stones mark the two side exits.
+        for i,z in enumerate((-13,-9,-5,5,9,13)):
+            h=4+(5-i if s==1 else i)
+            x=s*20
+            for y in range(1,h):
+                b[x,y,z]="purpur_pillar" if y%4 else "obsidian"
+            b[x,h,z]=light
+            b[x,h+1,z]="amethyst_block"
+    for x in range(-11,12):
+        for dy in range(-8,9):
+            d=hypot(x,dy)
+            y=13+dy
+            if 6.6<=d<=8:
+                b[x,y,-21]="purpur_block"
+                b[x,y,-20]="gold_block" if x*dy==0 else "obsidian"
+            if d<6.6:
+                b[x,y,-21]="purple_stained_glass"
+            if abs(dy)==round(4*(1-(x/11)**2)):
+                b[x,y,-19]=light
+            if d<=3.4:
+                b[x,y,-20]="amethyst_block" if d>2.5 else light
+                if abs(x)<=1 and abs(dy)<=2:
+                    b[x,y,-19]="black_concrete"
+    b[0,14,-19]="sea_lantern"
+    return b

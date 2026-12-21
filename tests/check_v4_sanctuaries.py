@@ -392,6 +392,10 @@ def check_world(dp):
         radius = COURTS[n].radius if n in COURTS else 17
         medium = "water" if n == "hullbreaker" else "air"
         rim = radius + 4 if n in COURTS else 23
+        if n == "farseer":
+            assert blocks[x,y+13,z-19]=="sea_lantern"
+            assert all(blocks[x+i,y+j,z-20]=="air" for i in range(-2,3) for j in range(4))
+            assert all(blocks[x+22*s,y,z+i]=="end_stone_bricks" for s in (-1,1) for i in range(3,17))
         if n == "master_samurai":
             assert blocks[x, y+11, z+20] == "polished_blackstone_bricks"
             assert all(blocks[x+i,y+j,z+20]=="air" for i in range(-2,3) for j in range(8))
