@@ -226,3 +226,17 @@ Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phầ
 
 - Bản dựng V4 dùng phông notice với chữ Latin 8 → 6 px và chữ có dấu 12 → 9 px, dùng lại atlas Minecraft 26.3. Gói xuất áp dụng cho 895 lệnh tellraw, 84 actionbar tạm thời, 62 tiêu đề và 62 phụ đề. Giữ nguyên HUD thường trực và phông biểu tượng.
 - Client 26.3 đã hiển thị bản thử “Hoàn tất 5/5” và “Về gặp Zephyra nhận hồn”. Kiểm tra hộp thoại Phong trực tiếp từ JSON trong ZIP vì phiên đang kết nối vẫn dùng nhãn cũ sau reload. Khi cập nhật cần thay cả hai gói, khởi động lại máy chủ và kết nối lại.
+
+## Đo điểm sinh tinh linh và hộ vệ
+- [x] Kiểm tra điểm neo, địa hình và vị trí dịch chuyển hai chiều trong Linh Giới.
+
+Paper 26.3 build 220, seed `1100994573130129320`, dimension `trip_monogatari:spirit_realm`, generate-structures=true. Dùng máy thử riêng có bảng loot trống cho phụ thuộc ngoại vi. Tìm công trình bằng locate, tải chunk và gọi init_anchor trên marker tự sinh. Đo bằng marker thay người chơi, không đo sát thương. Mỗi lượt bắt đầu ở sàn cách tâm 3 khối theo một trong bốn hướng, gọi goto_sentinel khi không còn interaction hộ vệ cũ. Đọc khối từ region đã lưu.
+
+| Hệ | Tâm tinh linh XYZ | Hộ vệ XYZ khi đi từ phía tây | Kết quả bốn hướng |
+|---|---|---|---|
+| Hỏa | -486.5 82 471.5 | -473.5 81 471.5 | 4/4 điểm đáp có nền basalt |
+| Thủy | 471.5 78 713.5 | 484.5 77 713.5 | 4/4 điểm đáp có nền. Đi từ đông thì chân hộ vệ nằm trong moss_block |
+| Phong | 1481.5 108 1207.5 | 1494.5 107 1207.5 | 4/4 điểm đáp ngoài đảo. Tây, đông, bắc, nam lần lượt cao hơn bề mặt 13, 16, 17, 17 khối |
+| Thổ | 761.5 82 -630.5 | 774.5 81 -630.5 | 4/4 thiếu nền ngay dưới chân, cách đất 1 khối. Từ đông có lá vân sam ở tầm đầu tại 777 82 -631 |
+
+Bốn tâm có bệ và khoảng trống 3×3×5. Chiều về thử từ vị trí hộ vệ của lượt tiếp cận phía tây theo kịch bản trên, cả bốn về đúng đền, cao hơn sàn một khối. Hộ vệ được đặt theo người chơi +16 X và điểm đáp -3 X so với hộ vệ. Nên neo cả hai vào công trình, kiểm tra nền và khoảng trống trước khi dịch chuyển. Riêng Phong cần bệ trên đảo. Chưa sửa logic sinh.
