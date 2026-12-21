@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from boss_studio import render
+from boss_studio import decode, render
 from preview_boss_v4 import project
 from v4_rig import BossRig
 from v4_ai import ROSTER, SUMMON, POTION, RITUAL
@@ -36,7 +36,7 @@ def sprites(boss, move):
     shogun = boss == "master_samurai"
     rig = shogun_motion.Rig() if shogun else BossRig(boss)
     if shogun:
-        texture = Image.open(shogun_motion.SOURCE / "muramasa.png").convert("RGBA")
+        texture = decode(rig.model["textures"][0])
         with ZipFile(OUT / "boss_v4_unified.zip") as pack:
             models = {
                 n: json.loads(pack.read(f"assets/trip_monogatari/models/boss/master_samurai/v4_{n}.json"))

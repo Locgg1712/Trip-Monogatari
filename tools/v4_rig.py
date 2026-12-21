@@ -5,7 +5,9 @@ from collections import defaultdict
 import numpy as np
 from build_datapack_boss_rigs import ConsolidatedPart, build_part_model_json
 from shogun_motion import ITEM_SPRITES, rotation, sample, tracks
-from remaster_v3 import OUT, decode
+from pathlib import Path
+from boss_studio import decode
+from v4_ai import ROTATIONS, SUMMON
 from v4_clips import attach
 from v4_world_clips import WORM_PARTS
 
@@ -23,7 +25,14 @@ def compile_tracks(clip):
 class BossRig:
     def __init__(self, name):
         self.name = name
-        model = json.loads((OUT / f"{name}.bbmodel").read_bytes())
+        source = Path(__file__).resolve().parents[1] / "models/bosses"
+        model = json.loads((source / f"{name}.bbmodel").read_bytes())
+        # The checked-in Blockbench files include the playable clips. Refresh
+        # those from the timing tables without accumulating duplicate tracks.
+        generated = {move.id for move in ROTATIONS[name]}
+        if name == "witch_kaidaia":
+            generated.add(SUMMON.id)
+        model["animations"] = [a for a in model["animations"] if a["name"] not in generated]
         original = len(model["animations"])
         self.model = attach(model, name)
         self.skill_names = {clip["name"] for clip in model["animations"][original:]}

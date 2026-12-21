@@ -12,6 +12,8 @@ def attach_crystals(model):
     ids = {b["name"]: b["uuid"] for b in model["groups"]}
     base = model["outliner"][0]["children"][0]["children"]
     head = next(n for n in base if n["uuid"] == ids["head"])
+    if any(isinstance(n, dict) and n["uuid"] == ids["void_effects"] for n in head["children"]):
+        return
     fx = next(n for n in base if n["uuid"] == ids["void_effects"])
     base.remove(fx)
     head["children"].append(fx)

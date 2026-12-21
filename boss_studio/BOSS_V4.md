@@ -2,7 +2,7 @@
 
 Xem [tiến độ 55 chiêu và việc tiếp theo](Tien-do-55-chieu-boss-V4.md) để biết từng boss còn thiếu gì.
 
-**Bản thử trên nhánh codex/boss-remaster-v4.** Mã và gói thử đã qua kiểm tra ngoại tuyến. Chưa có xác nhận chơi thật trên Paper 26.3 với Vanilla Client 26.3. Bản thử được dựng riêng để không thay bộ phát hành hiện hành.
+**Bản thử V4 đã gộp vào main.** Mã và gói thử đã qua kiểm tra ngoại tuyến. Chưa có xác nhận chơi thật trên Paper 26.3 với Vanilla Client 26.3. Bản thử được dựng riêng để không thay bộ phát hành hiện hành.
 
 ## Địa hình và bàn tế
 
@@ -107,7 +107,7 @@ Kaidaia gọi hai chị em khi xuất hiện và giữ đòn ngôi sao hỗ tr�
 
 ## Xem chuyển động
 
-Bộ dựng tạo 22 tệp trong `out/boss_v4/models/`, có sẵn texture và 55 clip mang tên trong [đặc tả chiêu thức](../specs/TRIP_MONOGATARI_CHI_TIET_CHIEU_THUC_BOSS.md). Chọn đúng tên kỹ năng trong Animate. Các clip cũ được giữ để tham khảo. Kaidaia dùng WitchSummonSisters, Malificaia dùng WitchHexPotion và Sylvanaia dùng WitchCovenRitual. CovenStar là đòn phụ.
+Nguồn duy nhất là 22 tệp V4 trong [models/bosses](../models/bosses). Bộ dựng xuất bản sao trong `out/boss_v4/models/`, có sẵn texture và 55 clip mang tên trong [đặc tả chiêu thức](../specs/TRIP_MONOGATARI_CHI_TIET_CHIEU_THUC_BOSS.md). Chọn đúng tên kỹ năng trong Animate. Các clip cũ được giữ để tham khảo. Kaidaia dùng WitchSummonSisters, Malificaia dùng WitchHexPotion và Sylvanaia dùng WitchCovenRitual. CovenStar là đòn phụ.
 
 Các chuyển động dồn lực và hồi thế nằm trong [v4_weight.py](../tools/v4_weight.py). [v4_impact.py](../tools/v4_impact.py) gắn âm thanh và hạt vào thời điểm trúng. Với đợt trễ từ 4 tick trở lên, tối đa 12 điểm sáng nhắc trước 4 tick dọc vùng sắp phát đòn. Hướng đã khóa được giữ nguyên. Mỗi mục tiêu chỉ chịu sát thương trực tiếp một lần trong một lượt triển khai kỹ năng.
 
@@ -120,7 +120,6 @@ Các mốc trong `tools/v4_clips.py`, `tools/v4_raid_clips.py` và `tools/v4_wor
 Chạy từ gốc repo bằng Python 3.12. Cài boss_studio/requirements.txt. Khôi phục hai ZIP tài nguyên theo external-packs/MANIFEST_26_3.json vào external-packs/resourcepacks-26.3. Builder kiểm SHA-512 trước khi ghép. Dùng JDK 25 và Gradle 9.9.3 cho plugin.
 
 ```sh
-python tools/remaster_v3.py
 python tests/check_boss_studio.py
 python tests/check_remaster_v3.py
 python tests/check_shogun_trial.py

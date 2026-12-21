@@ -1,5 +1,6 @@
 """Bake linear Blockbench tracks and hierarchy into display transforms."""
 
+import base64
 import json
 from pathlib import Path
 
@@ -9,7 +10,7 @@ from v4_raid_clips import shogun
 from v4_ai import SHOGUN
 from build_datapack_boss_rigs import ConsolidatedPart, build_part_model_json
 
-SOURCE = Path(__file__).resolve().parents[1] / "boss_studio/shogun_v3"
+SOURCE = Path(__file__).resolve().parents[1] / "models/bosses/master_samurai.bbmodel"
 ITEM_SPRITES = "item/boss_dp"
 LANES = (0.75, 5.25, 6.75, -0.75, -5.25, -6.75)
 FIRES = (28, 31, 33) * 2
@@ -57,7 +58,9 @@ def sample(anim, name, channel, time):
 
 class Rig:
     def __init__(self):
-        bb = json.loads((SOURCE / "shogun_muramasa_v3_1.bbmodel").read_bytes())
+        bb = json.loads(SOURCE.read_bytes())
+        generated = {move.id for move in SHOGUN.values()}
+        bb["animations"] = [a for a in bb["animations"] if a["name"] not in generated]
         shogun(bb, LANES, FIRES, STEPS)
         self.model = bb
         self.clips = {c["name"]: (c["length"], tracks(c)) for c in bb["animations"]}
@@ -93,7 +96,7 @@ class Rig:
     def export(self, assets):
         folder = assets / "textures" / ITEM_SPRITES
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "master_samurai.png").write_bytes((SOURCE / "muramasa.png").read_bytes())
+        (folder / "master_samurai.png").write_bytes(base64.b64decode(self.model["textures"][0]["source"].split(",", 1)[1]))
         for name, part in self.parts.items():
             model = build_part_model_json(part, "master_samurai", 256, 256, texture_dir=ITEM_SPRITES)
             assert model["elements"], name

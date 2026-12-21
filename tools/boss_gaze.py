@@ -58,30 +58,3 @@ def write_gaze(write_fn):
             lines.append(f"execute if score @s tm.boss_anim matches {frame} run data modify entity @s transformation.left_rotation set value [{value}]")
         write_fn("gaze/"+name,lines)
     write_fn("gaze/idle",commands)
-
-def build_models():
-    """Use the V1 texture variants. Replace only the idle head rotation track."""
-    import json, re, uuid
-    from pathlib import Path
-    root = Path(__file__).resolve().parents[1]/"boss_studio"
-    dest = root/"gaze"
-    dest.mkdir(exist_ok=True)
-    for name in GAZE:
-        source = root/"models"/(name+".bbmodel")
-        m = json.loads(source.read_bytes())
-        idle = next(a for a in m["animations"] if a["name"]=="idle")
-        bone = next(g for g in idle["animators"].values()
-                    if re.search("head|helmet|eye_central",g["name"]))
-        keep = [k for k in bone["keyframes"] if k["channel"]!="rotation"]
-        frames = round(idle["length"]*5)
-        for i in range(frames+1):
-            xyz = pose(name,i/frames)
-            keep.append(dict(channel="rotation",time=round(idle["length"]*i/frames,5),
-                interpolation="linear",color=-1,
-                uuid=str(uuid.uuid5(uuid.NAMESPACE_URL,f"trip/{name}/idle/gaze/{i}")),
-                data_points=[{k:str(round(v,4)) for k,v in zip("xyz",xyz)}]))
-        bone["keyframes"] = sorted(keep,key=lambda k:k["time"])
-        (dest/source.name).write_text(json.dumps(m,ensure_ascii=False),encoding="utf8")
-
-if __name__=="__main__":
-    build_models()

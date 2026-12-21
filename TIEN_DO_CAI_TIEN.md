@@ -156,3 +156,10 @@ Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phầ
 | Đợt 2 sau `a46bef0` | 10, 14, 16 | Dựng 6 mẫu rừng và đầm lầy, kiểm tra bờ nước, khối rời và đường đi. | Thử địa hình thật, chuẩn bị nhóm hang và Nether. |
 | Đợt 1 sau `e1152cd` | 10, 11, 14, 16 | Lập bảng tổng và hoàn thành ba mẫu cùng kiểm tra nội bộ. | Chạy thử chất lỏng, Jigsaw, nghi thức và khảo sát Paper trước khi nhân rộng. |
 | `e1152cd` | 10, 11 | Đã lập kế hoạch chi tiết 20 khu vực dựa trên mẫu và bảng Jigsaw. | Dựng ba mẫu thử, giữ nguyên cơ chế sát thương. |
+
+## Hợp nhất model boss trên main sau c3e1b5e
+
+- [x] Thay 22 nguồn cũ bằng bản V4, bỏ 67 bản trung gian và sửa các đường dẫn dựng model.
+- [x] So sánh toàn bộ nội dung hai gói thử, kiểm tra 22 model và 55 chiêu, đóng gói bản tải xuống.
+
+Đã gộp V4 vào main ở `c3e1b5e`. Giữ [22 model V4](models/bosses) có texture và clip, bỏ 67 bản trung gian, giảm 19,04 MiB dữ liệu model trong thư mục làm việc. Không đổi model linh thú và động vật. Hai ZIP nội bộ có 5.394 và 3.221 mục, nội dung từng mục khớp trước và sau khi dọn. Tám bộ kiểm tra và validator đạt. Chưa chơi thử lại trên Paper.

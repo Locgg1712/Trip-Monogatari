@@ -22,7 +22,7 @@ Phạm vi duyệt lần này gồm kiểm tra bản hiện hành, làm thử Sho
 
 ## 2. Trận mẫu Shogun · Raid Tier 3 · 1.150 HP
 
-Giữ mũ Kabuto, mặt nạ, khăn đỏ, giáp nhiều lớp và sáu kiếm của [bản V3.1](../boss_studio/shogun_v3/shogun_muramasa_v3_1.bbmodel). Vòng sau lưng đứng yên trong tuyệt kỹ. Phần thể hiện dưới đây là ý đồ chiến đấu, chưa phải kết quả đã chạy trong server.
+Giữ mũ Kabuto, mặt nạ, khăn đỏ, giáp nhiều lớp và sáu kiếm của [Shogun](../models/bosses/master_samurai.bbmodel). Vòng sau lưng đứng yên trong tuyệt kỹ. Phần thể hiện dưới đây là ý đồ chiến đấu, chưa phải kết quả đã chạy trong server.
 
 ![Khung hình phóng kiếm từ Blockbench](../boss_studio/shogun_v3/volley.png)
 

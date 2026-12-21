@@ -1,8 +1,8 @@
-# Trip Monogatari · Bàn giao bản thử boss
+# Trip Monogatari · Model boss V4
 
-**Bản thử mới trên nhánh V4** · [22 rig và gameplay 20 trận](BOSS_V4.md) · [Ảnh 21 model tiếp theo](remaster_v3/lineup.png). Các ghi chú bên dưới mô tả đợt Shogun trước đó.
+Mở [models/bosses](../models/bosses) để chỉnh 22 model trong Blockbench. [Shogun](../models/bosses/master_samurai.bbmodel) có sẵn texture và các clip V4 trong Animate. Xem [hướng dẫn dựng và kiểm tra](BOSS_V4.md).
 
-Nhánh cục bộ `codex/boss-remaster-v4`. [Đề xuất V4](../specs/DE_XUAT_BOSS_DATAPACK_V4.md) đang ở trạng thái PROPOSED. Mở [Shogun V3.1](shogun_v3/shogun_muramasa_v3_1.bbmodel) trong Blockbench, chọn Animate rồi chọn blade_storm. Bản V3 dùng để đối chiếu. Hai clip đã đổi là blade_storm và skill_2. Bản thử chưa được đưa vào resource pack.
+Các bản màu, chuyển động nghỉ và bản dựng trung gian V1–V3 được lưu trong [lịch sử trước khi dọn](https://github.com/Locgg1712/Trip-Monogatari/tree/c3e1b5e/boss_studio). Các ảnh cũ chỉ dùng để đối chiếu.
 
 ## Trên máy Windows
 
@@ -26,10 +26,6 @@ python .agents/skills/minecraft-rpg-datapack-craft/scripts/dp_lint.py --dp datap
 
 Các phép thử này không mở Blockbench và không thay thế kiểm thử trong game. Không đưa thông tin đăng nhập, thư mục thế giới hay cấu hình MCP cá nhân vào Git. Khi có kết quả trên GitHub, kiểm tra nhánh và thay đổi chưa lưu trong Antigravity trước khi đồng bộ. Không ghi đè thay đổi cục bộ nếu hai nơi cùng sửa một tệp.
 
-## Tái tạo tài sản khi cần
+## Cập nhật chuyển động
 
-Các lệnh bên dưới ghi đè bản thử tương ứng. Giữ bản chỉnh tay riêng trước khi chạy. Model gốc nằm trong models/bosses.
-
-1. `python tools/boss_studio.py` dựng màu V1 và ảnh so sánh.
-2. `python tools/boss_gaze.py` lấy V1 để tạo chuyển động nghỉ V2.
-3. `python tools/build_shogun_v3.py` lấy model gốc để tạo Shogun V3.1. Giữ lại V3 làm mẫu so sánh.
+Sau khi sửa mốc thời gian trong mã, chạy `python tools/build_boss_v4.py --local`. Đối chiếu các tệp tương ứng trong `out/boss_v4_local/models/` và `models/bosses/`, cập nhật những clip vừa đổi rồi chạy `python tests/check_boss_studio.py`. Chỉ thư mục `models/bosses/` chứa nguồn được theo dõi trong Git.

@@ -50,4 +50,4 @@ Trên bãi trống của thế giới thử, dùng `/function trip_monogatari:sp
 
 Chạy `python tools/build_four_elements_entities.py` để xuất mô hình và lệnh từ nguồn Blockbench, sau đó chạy `python tools/preview_flight.py` và `python tools/preview_spirits.py` để tạo ảnh trong `out/spirits/`. Sau khi dựng gói bằng `python tools/build_boss_v4.py`, chạy `python tests/check_spirit_models.py` để đối chiếu các tệp trong hai ZIP.
 
-Dùng `python tools/remaster_v3.py` để tạo lại các boss trước khi đóng gói và `python tools/preview_quartet.py` để dựng hình bốn boss. Các tệp cập nhật của boss được đóng vào gói thử V4 riêng.
+Dùng `python tools/preview_quartet.py` để dựng hình bốn boss. Các tệp cập nhật của boss được đóng vào gói thử V4 riêng.

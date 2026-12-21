@@ -1,11 +1,8 @@
 """Local Blockbench rest-pose proofs. Requires Pillow and numpy."""
-import base64, io, json, re
-from pathlib import Path
+import base64, io, re
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
-OUT=Path("boss_studio")
-OUT.mkdir(exist_ok=True)
 
 def decode(t):
     return Image.open(io.BytesIO(base64.b64decode(t["source"].split(",")[-1]))).convert("RGBA")
@@ -160,36 +157,3 @@ def paint(m,name):
     palette=pixels.quantize(colors=max(12,38-reserved),method=Image.Quantize.MAXCOVERAGE)
     src[mask,:3]=np.asarray(palette.convert("RGB"))[0]
     return Image.fromarray(src)
-
-def build():
-    folder=OUT/"models"
-    folder.mkdir(exist_ok=True)
-    for page in range(3):
-        names=list(ART)[page*8:page*8+8]
-        sheet=Image.new("RGB",(1280,350*((len(names)+1)//2)),(14,17,27))
-        draw=ImageDraw.Draw(sheet)
-        for i,name in enumerate(names):
-            m=json.loads((Path("models/bosses")/(name+".bbmodel")).read_bytes())
-            old=decode(m["textures"][0])
-            new=paint(m,name)
-            buf=io.BytesIO()
-            new.save(buf,"PNG")
-            t=m["textures"][0]
-            original=t["source"]
-            t["source"]="data:image/png;base64,"+base64.b64encode(buf.getvalue()).decode()
-            path=folder/(name+".bbmodel")
-            path.write_text(json.dumps(m,ensure_ascii=False),encoding="utf8")
-            check=json.loads(path.read_bytes())
-            assert np.array_equal(decode(check["textures"][0]),new)
-            check["textures"][0]["source"]=original
-            assert check==json.loads((Path("models/bosses")/(name+".bbmodel")).read_bytes())
-            assert np.array_equal(np.array(old)[:,:,3],np.array(new)[:,:,3]) and old.tobytes()!=new.tobytes()
-            x,y=i%2*640,i//2*350
-            draw.text((x+12,y+6),name.replace("_"," ").title()+"   /   Original",fill="#b5bdd1",font_size=16)
-            draw.text((x+332,y+6),"Remaster",fill="#ffd18b",font_size=16)
-            sheet.paste(render(m,old),(x,y+28))
-            sheet.paste(render(m,new),(x+320,y+28))
-        sheet.save(OUT/f"compare_{page+1}.png")
-
-if __name__=="__main__":
-    build()

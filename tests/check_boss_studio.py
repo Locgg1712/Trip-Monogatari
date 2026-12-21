@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.boss_gaze import GAZE, write_gaze
 
-STUDIO = ROOT / "boss_studio"
+MODELS = ROOT / "models/bosses"
 DP = ROOT / "datapack/trip_monogatari/data/trip_monogatari/function/dp_boss"
 
 
@@ -25,31 +25,27 @@ def read(path):
     return model
 
 
-def check_variants():
-    names = {name + ".bbmodel" for name in GAZE}
-    assert len(names) == 22
-    for folder in ("models", "gaze"):
-        assert {p.name for p in (STUDIO / folder).glob("*.bbmodel")} == names
-    for name in names:
-        src = read(ROOT / "models/bosses" / name)
-        paint = read(STUDIO / "models" / name)
-        idle = read(STUDIO / "gaze" / name)
-        src["textures"][0]["source"] = paint["textures"][0]["source"]
-        assert src == paint, name
-        for variant in (paint, idle):
-            assert sum(a["name"] == "idle" for a in variant["animations"]) == 1
-            variant["animations"] = [a for a in variant["animations"] if a["name"] != "idle"]
-        assert paint == idle, name
+def check_models():
+    sys.path.insert(0, str(ROOT / "tools"))
+    from v4_rig import BossRig
+    from shogun_motion import Rig
+
+    assert len(GAZE) == 22
+    assert {p.stem for p in MODELS.glob("*.bbmodel")} == set(GAZE)
+    assert not list((ROOT / "boss_studio").rglob("*.bbmodel"))
+    for name in GAZE:
+        model = read(MODELS / f"{name}.bbmodel")
+        assert model["name"] == name + "_v4"
+        clips = [a["name"] for a in model["animations"]]
+        assert clips.count("idle") == 1
+        rig = Rig() if name == "master_samurai" else BossRig(name)
+        assert model == rig.model, (name, "refresh generated clips with the V4 builder")
 
 
 def check_shogun():
-    def version(suffix):
-        return read(STUDIO / "shogun_v3" / f"shogun_muramasa_v3{suffix}.bbmodel")
-    old, new = version(""), version("_1")
-    assert old["elements"] == new["elements"] and old["textures"] == new["textures"]
-    before, after = [{a["name"]: a for a in m["animations"]} for m in (old, new)]
-    assert before.keys() == after.keys() and len(after) == 15
-    assert {k for k in after if before[k] != after[k]} == {"blade_storm", "skill_2"}
+    model = read(MODELS / "master_samurai.bbmodel")
+    after = {a["name"]: a for a in model["animations"]}
+    assert {"ShogunIaidoDash", "ShogunParryCounter", "ShogunCrimsonStorm"} <= after.keys()
     for key in ("blade_storm", "skill_2"):
         clip = after[key]
         assert clip["length"] == 2.4
@@ -76,7 +72,7 @@ def check_gaze():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are active")
-    check_variants()
+    check_models()
     check_shogun()
     check_gaze()
-    print("OK: 22 texture variants, 22 idle variants, Shogun V3/V3.1, gaze functions")
+    print("OK: 22 canonical V4 models, embedded textures, Shogun, gaze functions")

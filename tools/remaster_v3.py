@@ -1,18 +1,10 @@
-"""Build V3 Blockbench sources from the V2 gaze studies. Keep UUIDs of inherited bones."""
+"""Inherited boss designs and signature keyframes used by the V4 roster."""
 
-import base64
-import io
-import json
-import re
 import uuid
-from pathlib import Path
 import numpy as np
-from boss_studio import ART, decode, render
-from boss_shapes import Sculpt, SHAPES
-from PIL import Image, ImageDraw, ImageFont
+from pathlib import Path
 
 STUDIO = Path(__file__).resolve().parents[1] / "boss_studio"
-OUT = STUDIO / "remaster_v3"
 
 # Surface for the inlay, seven rows of pixel art, silhouette edits about each
 # element's centre, then the armed and contact rotations of the signature clip.
@@ -371,86 +363,3 @@ def clip(name, bones, poses):
         snapping=20,
         animators=tracks,
     )
-
-
-def make(name):
-    key, sigil, edits, poses = DESIGNS[name]
-    model = json.loads((STUDIO / "gaze" / f"{name}.bbmodel").read_bytes())
-    model["name"] = name + "_v3"
-    for pattern, *scale in edits:
-        targets = [e for e in model["elements"] if re.match(pattern, e["name"]) and "faces" in e]
-        assert targets, (name, pattern)
-        for el in targets:
-            lo, hi = map(np.array, (el["from"], el["to"]))
-            change = (hi - lo) * (np.array(scale) - 1) / 2
-            el["from"] = (lo - change).round(4).tolist()
-            el["to"] = (hi + change).round(4).tolist()
-    panel, side = (key + ":north").split(":")[:2]
-    e = next(e for e in model["elements"] if e["name"] == panel)
-    x, y, r, b = map(int, e["faces"][side]["uv"])
-    size = min(abs(x - r), abs(b - y)) // 8
-    assert size
-    dx = (x + r - 7 * size) // 2
-    dy = (y + b - 7 * size) // 2
-    ink, gold = ART[name][:2]
-    if name in SHAPES:
-        rig = Sculpt(model, uid)
-        SHAPES[name](rig)
-    for idx, texture in enumerate(model["textures"]):
-        im = decode(texture)
-        pen = ImageDraw.Draw(im)
-        for j, bits in enumerate(bytes.fromhex(sigil)):
-            for i in range(7):
-                a = dx + i * size
-                c = dy + j * size
-                lit = bits & (64 >> i)
-                color = "#" + gold if lit else ("#" + ink if idx == 0 else (0, 0, 0, 0))
-                pen.rectangle((a, c, a + size - 1, c + size - 1), fill=color)
-        if name=="royal_guard":
-            # Dye the existing crimson cloth and banner pixels in house blue.
-            for u in range(im.width):
-                for v in range(im.height):
-                    red,green,blue,alpha=im.getpixel((u,v))
-                    if red>green*1.6 and blue>green*.85 and red>blue*1.35:
-                        im.putpixel((u,v),(green//2,int(red*.59),min(255,red+46),alpha))
-        if name in SHAPES:
-            rig.surface(im, idx>0)
-        stream = io.BytesIO()
-        im.save(stream, "PNG")
-        texture["source"] = "data:image/png;base64," + base64.b64encode(stream.getvalue()).decode()
-    bones = {g["name"]: g["uuid"] for g in model["groups"]}
-    model["animations"].append(clip(name, bones, poses))
-    return model
-
-
-def sheet():
-    OUT.mkdir(exist_ok=True)
-    grid = Image.new("RGB", (7 * 256, 3 * 290), "#151a27")
-    pen = ImageDraw.Draw(grid)
-    for i, name in enumerate(DESIGNS):
-        model = make(name)
-        (OUT / f"{name}.bbmodel").write_text(
-            json.dumps(model, ensure_ascii=False, separators=(",", ":")) + "\n"
-        )
-        x, y = i % 7 * 256, i // 7 * 290
-        grid.paste(
-            render(
-                model,
-                decode(model["textures"][0]),
-                256,
-                -34 if name in ("hullbreaker", "void_worm") else -24,
-            ),
-            (x, y),
-        )
-        pen.text(
-            (x + 128, y + 267),
-            name.replace("_", " ").title(),
-            fill="#f1cf8b",
-            anchor="mm",
-            font=ImageFont.load_default(size=17),
-        )
-    grid.save(OUT / "lineup.png")
-
-
-if __name__ == "__main__":
-    sheet()

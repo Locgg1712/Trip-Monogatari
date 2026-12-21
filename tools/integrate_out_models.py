@@ -265,6 +265,8 @@ def sync_mythicmobs_anim_aliases() -> int:
 
 
 def main() -> int:
+    if (MODELS_SRC / "master_samurai.bbmodel").exists():
+        raise SystemExit("Legacy importer disabled for populated models/bosses. Use build_boss_v4.py.")
     # 1. Remove old merged witch_sister model completely!
     for old_p in [BM_OUT / "trip_witch_sister.bbmodel", MODELS_SRC / "witch_sister.bbmodel"]:
         if old_p.exists():
