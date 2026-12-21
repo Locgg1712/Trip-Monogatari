@@ -4,7 +4,7 @@
 
 Đọc bảng này để chọn việc tiếp theo và xem bằng chứng đã có. [STATUS.md](STATUS.md) giữ số liệu và quyết định cân bằng đã khóa. [Kiến trúc](.ai/DATAPACK_FIRST_ARCHITECTURE.md) và [ngoại lệ plugin](.ai/PLUGIN_EXCEPTION_REGISTER.md) quy định phần việc của datapack, RP và Java. Bản thử V4 dựng riêng, có khác biệt với các mốc V2/V3 còn ghi trong STATUS.
 
-**Đang ở đâu?** Đã dựng và kiểm tra nội bộ **17/20 khu vực**. Đợt 4 hoàn thành 4/4 việc cho sườn núi và đồng trống. Còn ba sân có trục chiến đấu riêng của Shogun, Tremorzilla và Farseer. Cả 17 mẫu chờ đối chiếu trên Paper với Vanilla Client.
+**Đang ở đâu?** Đã dựng và kiểm tra nội bộ **18/20 khu vực**. Còn Tremorzilla và Farseer. Chưa nghiệm thu trên Paper với Vanilla Client.
 
 [Tiến độ theo khu vực](boss_studio/Ke-hoach-cai-tien-dia-hinh-V4.md) · [Sơ đồ 20 khu vực](boss_studio/mat-bang-V4.png) · [Nhật ký kiểm tra](boss_studio/Tien-do-ban-te-va-dia-hinh-V4.md)
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | Nội dung boss | 20 trận, 22 mô hình, 375 phần hiển thị, 32 vùng va chạm. Nhật ký Vanilla GameTest ghi nhận 55/55 mã chiêu và 84 mẫu đánh ở bản trước. | 0/20 trận có biên bản chơi trọn trận trên Paper 26.3 và Vanilla Client 26.3. |
 | Địa hình | 6 bàn tế, 14 sân thủ hộ. 80 điểm Jigsaw hợp lệ từ 2 seed × 2 bộ địa hình × 20 khu vực ở bản trước. | 50/80 cặp công trình và hướng xoay có trong CSV. Vẫn cần sinh chunk thật và kiểm tra lại khi đổi mẫu. |
-| Cải tiến cảnh quan | Ba mẫu đầu, sáu mẫu rừng và đầm lầy, bốn mẫu hang và Nether, bốn mẫu sườn núi và đồng trống. Sàn trong vòng chiến đấu giữ nguyên, khoảng bay trong hai hang Nether đã mở rộng. | Còn 3 sân có trục chiến đấu đặc biệt. |
+| Cải tiến cảnh quan | 17 mẫu đợt 1–4, thêm 1/3 mẫu đợt 5. | Còn Tremorzilla và Farseer. Cần đo trong chunk mới. |
 | Chất lượng toàn dự án | Các hệ thống bên dưới đã có mã hoặc tài liệu triển khai. Cột đầu ghi rõ nguồn. | Chưa có lần nghiệm thu toàn hành trình từ thế giới mới đến End trên bộ V4 đồng bộ. |
 
 **Cách đọc.** `[x]` xác nhận đúng việc được mô tả. `[ ]` là việc chưa có đủ bằng chứng. Các mục ghi “theo hồ sơ” kế thừa kết quả của bản trước. Không quy đổi số dòng đã tích thành phần trăm hoàn thành game. Chỉ ghi `TESTED` sau khi thử trực tiếp trên Paper và Vanilla Client đúng phiên bản.
@@ -78,15 +78,15 @@ Bảng theo thứ tự người chơi gặp hệ thống. Mỗi mã nối với 
 - [x] 10 · Mega Knight và The Immortal. Dựng thành có tháp lệch, bãi tập, hàng thông và lăng bán vùi có đường rước.
 - [x] 10, 14, 16 · So với `ac77c06`, kiểm tra vòng chiến đấu, đường đi, độ ổn định của khối, dựng ảnh và chạy hồi quy.
 
-### Nhóm môi trường tiếp theo · 3 khu vực
+### Đợt 5 · Ba sân đặc biệt
 
-- [ ] 10 · Sân có trục chiến đấu riêng · Shogun, Tremorzilla, Farseer.
+- [ ] 10 · Sân có trục chiến đấu riêng · 1/3 nội bộ. Còn Tremorzilla và Farseer.
 
 ### Đối chiếu trong game trước khi phát hành
 
 - [ ] 16 · Xác minh đúng mã datapack Stellarity, đồng bộ JAR và ZIP. Bộ thử trước dùng một bản Stellarity khác mã manifest. Hai RP ngoài đã được đối chiếu riêng.
-- [ ] 10 · Chạy lại Vanilla GameTest cho 17 mẫu, cả bộ Jigsaw và các góc xoay thiếu. Sinh chunk Paper với seed 0, 263 và seed bổ sung, đối chiếu đường đi thực tế.
-- [ ] 10, 14 · So ảnh cùng góc cho 17 mẫu trên nền tự nhiên. Kiểm tra cửa, độ dốc, chất lỏng, tán lá và tín hiệu báo chiêu.
+- [ ] 10 · Chạy lại Vanilla GameTest cho 18 mẫu, cả bộ Jigsaw và các góc xoay thiếu. Sinh chunk Paper với seed 0, 263 và seed bổ sung, đối chiếu đường đi thực tế.
+- [ ] 10, 14 · So ảnh cùng góc cho 18 mẫu trên nền tự nhiên. Kiểm tra cửa, độ dốc, chất lỏng, tán lá và tín hiệu báo chiêu.
 - [ ] 06, 10, 12 · Kiểm tra rủi ro mất hoặc nhân đồ, nghi thức bị ngắt, tải lại chunk và nhận thưởng tổ đội.
 
 ### Chơi xuyên suốt và phát hành
@@ -139,6 +139,7 @@ Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phầ
 
 | Mốc | Phạm vi | Kết quả | Việc tiếp theo |
 |---|---|---|---|
+| Đợt 5 · Shogun | 10, 14 | Cổng torii mái cong cao 15 block, tường gỗ lệch, hai cây anh đào và vườn đá. Đạt kiểm tra NBT và validator nguồn. | Thử đường né trên Paper. |
 | Đợt 4 sau `ac77c06` | 10, 14, 16 | Dựng bốn sân ngoài trời, kiểm tra lối vào, đường vòng, cát, tán cây và khoảng trống. | Thử ghép nền thật, tiếp tục Shogun, Tremorzilla và Farseer. |
 | Đợt 3 sau `3925089` | 10, 14, 16 | Dựng 4 hang, kiểm tra 16 cửa, trần và khoảng bay. Thêm ca GameTest chất lỏng. | Thử trong game và chuyển sang nhóm núi, đồng trống. |
 | Đợt 2 sau `a46bef0` | 10, 14, 16 | Dựng 6 mẫu rừng và đầm lầy, kiểm tra bờ nước, khối rời và đường đi. | Thử địa hình thật, chuẩn bị nhóm hang và Nether. |

@@ -85,6 +85,8 @@ def inlay(motif, x, z, d, r):
             raise ValueError(motif)
 
 
+from v4_monuments import shogun
+
 def court_blocks(c):
     """Keep four approaches and a clear inner disc for each guardian."""
     blocks = {}
@@ -128,6 +130,8 @@ def court_blocks(c):
             else:
                 blocks[x, y, z] = c.stone if y <= limit or (buried and y == 16) else "air"
 
+    if c.motif == "torii":
+        return shogun(blocks)
     if landscaped:
         return landscape(blocks, c.motif, r, rim)
 

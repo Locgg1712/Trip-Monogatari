@@ -392,6 +392,9 @@ def check_world(dp):
         radius = COURTS[n].radius if n in COURTS else 17
         medium = "water" if n == "hullbreaker" else "air"
         rim = radius + 4 if n in COURTS else 23
+        if n == "master_samurai":
+            assert blocks[x, y+11, z+20] == "polished_blackstone_bricks"
+            assert all(blocks[x+i,y+j,z+20]=="air" for i in range(-2,3) for j in range(8))
         if n in LANDSCAPES:
             check_landscape(n, blocks, (x, y, z), radius, rim)
             surface = frozenset((u, v) for u, h, v in blocks if h == y - 1)
