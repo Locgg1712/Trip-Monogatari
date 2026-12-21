@@ -58,3 +58,59 @@ def shogun(b):
             for y in range(1,h+1):
                 b[x*sign,y,z]="andesite"
     return b
+
+
+def colosseum():
+    """Global coordinates after the two halves have been widened."""
+    b = {}
+    # Open the axial vault. Preserve the torch bays at z=19 and 27.
+    for x in range(10):
+        for u in range(-3,4):
+            z = 23+u
+            b[x,1,z] = "smooth_sandstone" if abs(u)<3 else "polished_blackstone"
+            for y in range(2,14-abs(u)//2):
+                b[x,y,z] = "air"
+    for u in range(-12,13):
+        z=23+u
+        a=abs(u)
+        crown = 14 if a<=2 else 13 if a==3 else 12 if a==4 else 10-abs(a-8)
+        for x in (1,2,3):
+            for y in range(2,19):
+                if a in (5,6,10,11,12):
+                    tile = "quartz_pillar" if y not in (2,3,12,15,16,18) else "chiseled_sandstone"
+                elif y < crown:
+                    if a>6 and x>1:
+                        b[x,y,z]="air"
+                    continue
+                else:
+                    tile = "smooth_sandstone" if y>crown else "gold_block" if a in (0,8) else "quartz_bricks"
+                b[x,y,z]=tile
+            for y in range(19,21+(a<=6)+(a<=3)):
+                b[x,y,z]="cut_sandstone" if y!=20 else "polished_blackstone"
+        if a in (5,6,10,11):
+            for y in range(1,17):
+                b[0,y,z]="red_concrete" if 6<=y<=14 else "gold_block" if y in (5,15) else "sandstone"
+        if a<=3:
+            for y in range(15,21):
+                b[0,y,z]="gold_block" if abs(y-17)+a==2 else "red_terracotta"
+            b[0,17,23]="glowstone"
+    # A fallen section rises one block per tread to an eastern lookout.
+    for x in range(41,51):
+        for z in range(20,27):
+            h=1+min(7,x-41)
+            if abs(z-23)==3:
+                h+=(x+z)%3
+            for y in range(1,24):
+                b[x,y,z]="air" if y>h else ("cracked_stone_bricks" if (x+z+y)%7==0 else "sandstone")
+    # Side gallery runs under the broken stand, opening south of the ramp.
+    for x in range(39,51):
+        for z in range(29,32):
+            b[x,1,z]="cut_sandstone"
+            for y in range(2,7):
+                b[x,y,z]="air"
+            b[x,7,z]="glowstone" if z==30 and x%4==0 else "sandstone"
+    for x in (40,44,48):
+        for z in (28,32):
+            for y in range(1,8):
+                b[x,y,z]="quartz_pillar"
+    return b

@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from itertools import product
 
 from build_step4b_structures_and_altars import NS, SUMMON_ALTARS, write_json
+from v4_monuments import colosseum
 from v4_guard_courts import COURTS, court_blocks
 from v4_woodlands import landscape
 from v4_caverns import warped_nest, caldera
@@ -172,6 +173,23 @@ def widen(data):
                 e[field][1][1][2] += 0 if z < 14 else 5 if z <= 22 else 10
             if e["nbt"][1]["id"][1] == "minecraft:item_frame":
                 torch_bracket(e)
+        cells = {tuple(b["pos"][1][1]): b for b in blocks}
+        states = root["palette"][1][1]
+        plain = {v["Name"][1]: i for i,v in enumerate(states) if "Properties" not in v}
+        for (x,y,z),tile in colosseum().items():
+            pos = (x - (26 if side=="east" else 0),y,z)
+            if not 0<=pos[0]<size[0]:
+                continue
+            name = "minecraft:"+tile
+            if name not in plain:
+                plain[name]=len(states)
+                states.append({"Name":(TAG_STRING,name)})
+            entry = cells.get(pos)
+            if entry is None:
+                entry = {"pos":nbt_list(TAG_INT,list(pos))}
+                blocks.append(entry)
+            entry.pop("nbt",None)
+            entry["state"]=(TAG_INT,plain[name])
         save(path, root)
     quest = data / "advancement/quests/ch6_tremorzilla_arena.json"
     content = json.loads(quest.read_bytes())

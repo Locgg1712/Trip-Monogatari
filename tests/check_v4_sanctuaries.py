@@ -436,6 +436,10 @@ def check_world(dp):
         full.update({(x + offset, y, z): v for (x, y, z), v in blocks.items()})
     # The two connectors become sandstone when the Jigsaw pieces join.
     full[25, 0, 23] = full[26, 0, 23] = "sandstone"
+    assert all(full[x,y,z]=="air" for x in range(10) for y in range(2,12) for z in range(20,27))
+    assert all(full[x,y,z]=="air" for x in range(39,51) for y in range(2,7) for z in range(29,32))
+    for x in range(41,51):
+        assert max(y for y in range(1,24) if full[x,y,23]!="air")==1+min(7,x-41)
     check_clearance(dp, "tremorzilla", full, (25, 2, 23))
     assert full[25, 1, 23] == "crying_obsidian"
     for x, z in product(range(-15, 16), repeat=2):

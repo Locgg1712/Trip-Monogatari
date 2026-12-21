@@ -6,7 +6,7 @@
 
 Dùng file này để quyết định thứ tự và tích các cải tiến mới. [Nhật ký kỹ thuật](Tien-do-ban-te-va-dia-hinh-V4.md) và [bảng 55 chiêu](Tien-do-55-chieu-boss-V4.md) lưu kết quả từng lần chạy. [Hướng dẫn dựng gói](BOSS_V4.md) · [Mặt bằng hiện tại](mat-bang-V4.png) · [80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv)
 
-**Đã có 18/20 mẫu cải tiến nội bộ.** [Phối cảnh sườn núi và đồng trống](suon-nui-va-dong-trong-V4.png) · [Mặt cắt bốn hang](hang-va-nether-V4.png) · [Phối cảnh sáu sân đầm lầy và rừng](dam-lay-va-rung-V4.png) · [Bảng tiến độ toàn dự án](../TIEN_DO_CAI_TIEN.md) · [Mặt cắt ba lối vào](mat-cat-loi-vao-V4.png). Số liệu mặt bằng và CSV trong mục 1 mô tả mốc trước khi sửa. Chưa có máy chủ để hoàn thành phần A. Đã dựng ba mẫu riêng ở bước B và so sánh ZIP với bản đối chứng `e1152cd`. Giữ nguyên các ô cần đo thực tế.
+**Đã có 19/20 mẫu cải tiến nội bộ.** [Phối cảnh sườn núi và đồng trống](suon-nui-va-dong-trong-V4.png) · [Mặt cắt bốn hang](hang-va-nether-V4.png) · [Phối cảnh sáu sân đầm lầy và rừng](dam-lay-va-rung-V4.png) · [Bảng tiến độ toàn dự án](../TIEN_DO_CAI_TIEN.md) · [Mặt cắt ba lối vào](mat-cat-loi-vao-V4.png). Số liệu mặt bằng và CSV trong mục 1 mô tả mốc trước khi sửa. Chưa có máy chủ để hoàn thành phần A. Đã dựng ba mẫu riêng ở bước B và so sánh ZIP với bản đối chứng `e1152cd`. Giữ nguyên các ô cần đo thực tế.
 
 ## 1. Kết quả rà soát
 
@@ -211,3 +211,5 @@ Kết quả đạt, lỗi hay chưa thử / cách tái hiện / việc tiếp th
 **Phạm vi lượt lập kế hoạch ban đầu tại `e1152cd`.** Đã kiểm tra ZIP nội bộ và dữ liệu CSV. Kết quả Vanilla GameTest được kế thừa từ nhật ký trước. Chưa có lần chạy mới trên Paper hoặc client. Chưa thay gameplay, mô hình, quy tắc sinh hay plugin.
 
 - Đợt 5 · Shogun · Cổng torii mái cong cao 15 block, tường gỗ lệch, hai cây anh đào và vườn đá. Đã kiểm tra nội bộ. Chờ thử trực tiếp.
+
+- Đợt 5 · Tremorzilla · Khải hoàn môn ba vòm, khán đài đổ thành dốc và hành lang bên. Đã kiểm tra nội bộ. Chờ thử trực tiếp.
