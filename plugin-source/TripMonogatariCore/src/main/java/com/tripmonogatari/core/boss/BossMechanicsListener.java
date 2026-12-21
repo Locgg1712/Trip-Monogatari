@@ -1,10 +1,8 @@
 package com.tripmonogatari.core.boss;
 
 import com.tripmonogatari.core.TripMonogatariPlugin;
-import com.tripmonogatari.core.boss.BossMechanicsEngine.FatigueRewardScale;
 import com.tripmonogatari.core.boss.BossMechanicsEngine.PhaseGateResult;
 import com.tripmonogatari.core.boss.BossScalingCalculator.BossTier;
-import com.tripmonogatari.core.db.DatabaseManager;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -42,8 +40,6 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.io.File;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -59,7 +55,6 @@ import java.util.concurrent.ConcurrentLinkedDeque;
  * - Phase Gate HP floor + transition invulnerability (EntityDamageEvent)
  * - Recovery / Stagger Window bonus damage (MythicMobs trigger -> /trip admin recover)
  * - World Boss Solo Damage Factor (0.85x when N=1)
- * - Boss Fatigue 24h SQLite tracking & feedback
  * - Altar Rank I-III upgrades via Boss Trophies (/trip rank)
  * - TRIP_DUMMY live 5s DPS & TTK meter (/trip dummy)
  */
@@ -73,7 +68,6 @@ public final class BossMechanicsListener implements Listener {
     private static final long DUELIST_MARK_DURATION_MS = 20_000L;
 
     private final TripMonogatariPlugin plugin;
-    private final DatabaseManager db;
     private final BossCombatListener bossCombat;
     private final BossMechanicsEngine engine = new BossMechanicsEngine();
     private final NamespacedKey altarRankKey;
@@ -88,9 +82,8 @@ public final class BossMechanicsListener implements Listener {
     private volatile double[] bossThresholds = BossMechanicsEngine.DEFAULT_BOSS_THRESHOLDS;
     private volatile double[] miniThresholds = BossMechanicsEngine.DEFAULT_MINI_THRESHOLDS;
 
-    public BossMechanicsListener(TripMonogatariPlugin plugin, DatabaseManager db, BossCombatListener bossCombat) {
+    public BossMechanicsListener(TripMonogatariPlugin plugin, BossCombatListener bossCombat) {
         this.plugin = plugin;
-        this.db = db;
         this.bossCombat = bossCombat;
         this.altarRankKey = new NamespacedKey(plugin, "altar_rank");
         this.altarSourcesKey = new NamespacedKey(plugin, "altar_rank_sources");
@@ -272,8 +265,8 @@ public final class BossMechanicsListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
-    public void onBossDeathFatigue(EntityDeathEvent event) {
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBossDeathCleanup(EntityDeathEvent event) {
         LivingEntity boss = event.getEntity();
         if (isRedstonePylon(boss)) {
             handleRedstonePylonDeath(boss);
@@ -289,93 +282,7 @@ public final class BossMechanicsListener implements Listener {
         }
         UUID bossUuid = boss.getUniqueId();
         markedDuelists.remove(bossUuid);
-        BossTier tier = BossCombatListener.detectTripBossTier(boss);
-        if (tier == null || !plugin.getConfig().getBoolean("boss-system.fatigue.enabled", true)) {
-            engine.clearBoss(bossUuid);
-            return;
-        }
-
-        String bossKey = extractBossKey(boss);
-        long windowMs = Math.max(1L, plugin.getConfig().getLong("boss-system.fatigue.window-hours", 24L)) * 3_600_000L;
-        long now = System.currentTimeMillis();
-
-        List<Player> creditPlayers = new ArrayList<>();
-        Player killer = boss.getKiller();
-        if (killer != null) {
-            creditPlayers.add(killer);
-        }
-        for (Player nearby : boss.getWorld().getNearbyPlayers(boss.getLocation(), 40.0)) {
-            if (!creditPlayers.contains(nearby) && !nearby.isDead()) {
-                creditPlayers.add(nearby);
-            }
-        }
-
-        for (Player p : creditPlayers) {
-            UUID pid = p.getUniqueId();
-            db.queryAsync(conn -> incrementFatigueSync(conn, pid, bossKey, now, windowMs)).thenAccept(kills -> {
-                if (kills == null || kills <= 2) {
-                    return;
-                }
-                FatigueRewardScale scale = BossMechanicsEngine.recordFatigueTier(kills);
-                Bukkit.getScheduler().runTask(plugin, () -> {
-                    if (!p.isOnline()) return;
-                    p.sendMessage(
-                        Component.text("⏳ [Boss Fatigue] ", NamedTextColor.YELLOW, TextDecoration.BOLD)
-                            .append(Component.text(
-                                String.format("Bạn đã hạ boss này %d lần trong 24h → EXP ×%.2f, Tỉ lệ Trophy ×%.2f.",
-                                    kills, scale.expMultiplier(), scale.trophyChanceMultiplier()),
-                                NamedTextColor.GRAY
-                            ))
-                    );
-                });
-            });
-        }
         engine.clearBoss(bossUuid);
-    }
-
-    private static Integer incrementFatigueSync(
-        java.sql.Connection conn,
-        UUID playerUuid,
-        String bossKey,
-        long nowMs,
-        long windowMs
-    ) {
-        try {
-            int kills = 0;
-            long windowStart = nowMs;
-            try (PreparedStatement sel = conn.prepareStatement(
-                "SELECT kills, window_start FROM boss_fatigue WHERE player_uuid = ? AND boss_id = ?"
-            )) {
-                sel.setString(1, playerUuid.toString());
-                sel.setString(2, bossKey);
-                try (ResultSet rs = sel.executeQuery()) {
-                    if (rs.next()) {
-                        long prevStart = rs.getLong("window_start");
-                        if (nowMs - prevStart < windowMs) {
-                            kills = rs.getInt("kills");
-                            windowStart = prevStart;
-                        }
-                    }
-                }
-            }
-            int nextKills = kills + 1;
-            try (PreparedStatement up = conn.prepareStatement("""
-                INSERT INTO boss_fatigue(player_uuid, boss_id, kills, window_start)
-                VALUES(?, ?, ?, ?)
-                ON CONFLICT(player_uuid, boss_id) DO UPDATE SET
-                    kills = excluded.kills,
-                    window_start = excluded.window_start
-                """)) {
-                up.setString(1, playerUuid.toString());
-                up.setString(2, bossKey);
-                up.setInt(3, nextKills);
-                up.setLong(4, windowStart);
-                up.executeUpdate();
-            }
-            return nextKills;
-        } catch (Exception e) {
-            return null;
-        }
     }
 
     private void handleDummyHit(Player attacker, LivingEntity dummy, EntityDamageByEntityEvent event) {
@@ -990,15 +897,6 @@ public final class BossMechanicsListener implements Listener {
             return raw.substring(q1 + 1, q2);
         }
         return raw.replaceAll("[^a-zA-Z0-9_]", "_");
-    }
-
-    private static String extractBossKey(LivingEntity boss) {
-        Component custom = boss.customName();
-        if (custom == null) return boss.getType().name();
-        String plain = PlainTextComponentSerializer.plainText().serialize(custom);
-        int dash = plain.indexOf("—");
-        String head = dash > 0 ? plain.substring(0, dash).trim() : plain.trim();
-        return head.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_");
     }
 
     private static String romanRank(int rank) {

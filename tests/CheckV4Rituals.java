@@ -656,6 +656,25 @@ class CheckV4Rituals {
         command("clear @a flint");
         checkElements(player, as);
         checkJournal(as);
+        String award = "execute as " + player.getUUID() + " run function trip_monogatari:boss_system/party/";
+        int before = player.totalExperience;
+        command(award + "full");
+        helper.assertTrue(player.totalExperience == before + 300, "Full party EXP");
+        command(award + "half");
+        helper.assertTrue(player.totalExperience == before + 450, "Half party EXP");
+        command(award + "quarter");
+        helper.assertTrue(player.totalExperience == before + 525, "Quarter party EXP");
+        // GameTest mocks retain their constructor mode even after /gamemode.
+        var spectator = (ServerPlayer)helper.makeMockServerPlayer(GameType.SPECTATOR);
+        var server = helper.getLevel().getServer();
+        var source = server.createCommandSourceStack().withEntity(spectator).withSuppressedOutput();
+        var seen = new boolean[1];
+        server.getCommands().performPrefixedCommand(source.withCallback((ok, result) -> seen[0] = ok),
+            "execute if entity @s[gamemode=spectator]");
+        helper.assertTrue(seen[0], "Spectator fixture");
+        server.getCommands().performPrefixedCommand(source, "function trip_monogatari:boss_system/party/full");
+        helper.assertTrue(spectator.totalExperience == 0, "Spectator received party EXP");
+        System.out.println("OK party EXP 300/150/75 and spectator exclusion");
         String cls = as + "classes/";
         for (int branch = 0; branch < 15; branch++) {
             command("scoreboard players set @a tm.skill_pts_earned 15");

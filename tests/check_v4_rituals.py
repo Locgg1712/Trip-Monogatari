@@ -158,6 +158,7 @@ def fixture(pack, folder, fluids=False):
             base + prefix
             for prefix in (
                 "function/classes/",
+                "function/boss_system/party/",
                 "tags/worldgen/biome/has_structure/tremorzilla_arena.json",
                 "tags/worldgen/structure/boss_loc/tremorzilla.json",
                 "worldgen/structure/tremorzilla_arena.json",

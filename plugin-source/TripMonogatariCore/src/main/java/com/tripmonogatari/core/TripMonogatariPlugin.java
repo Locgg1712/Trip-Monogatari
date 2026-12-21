@@ -99,7 +99,7 @@ public final class TripMonogatariPlugin extends JavaPlugin {
         // 2. Boss Minimal Kernel (Phase Gate clamp, Phylactery, pre-damage mults, 24h UTC Fatigue, multi-role meter, Hitbox Bridge)
         if (cfg.getBoolean("boss-system.enabled", true)) {
             this.bossCombat = new BossCombatListener(this);
-            this.bossMechanics = new BossMechanicsListener(this, database, bossCombat);
+            this.bossMechanics = new BossMechanicsListener(this, bossCombat);
             this.bossHitboxBridge = new BossHitboxBridgeListener(this);
             pm.registerEvents(bossCombat, this);
             pm.registerEvents(bossMechanics, this);

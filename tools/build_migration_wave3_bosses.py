@@ -15,7 +15,7 @@ import json
 import math
 from pathlib import Path
 
-ROOT = Path(r"c:\Users\Admin\Downloads\Trip Monogatari")
+ROOT = Path(__file__).resolve().parents[1]
 DP = ROOT / "datapack" / "trip_monogatari" / "data" / "trip_monogatari"
 MM_DROPS = ROOT / "plugin-config" / "MythicMobs" / "DropTables" / "trip_boss_drops.yml"
 NS = "trip_monogatari"
@@ -585,7 +585,18 @@ def tag_boss_mobs_in_mm() -> None:
         yml_path.write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
 
 
+def build_party_rewards() -> None:
+    """Paper selects the contributor and UTC tier. The datapack owns payment."""
+    for tier, xp in (("full", 300), ("half", 150), ("quarter", 75)):
+        write_fn(f"boss_system/party/{tier}.mcfunction", [
+            "execute unless entity @s[gamemode=!spectator,gamemode=!creative] run return 0",
+            f"experience add @s {xp} points",
+            f'tellraw @s {{"text":"✦ [Thưởng tổ đội] Bạn nhận {xp} EXP từ đóng góp cá nhân.","color":"aqua"}}',
+        ])
+
+
 def main() -> int:
+    build_party_rewards()
     build_20_boss_drops()
     build_boss_hp_scaling()
     build_altar_rank()

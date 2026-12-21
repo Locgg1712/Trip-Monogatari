@@ -105,9 +105,17 @@ Bảng theo thứ tự người chơi gặp hệ thống. Mỗi mã nối với 
 - [x] 05 · Sửa lỗi đọc block_state của hiệu ứng đá 26.3. Kiểm tra thực thể hiển thị và dọn tường tạm khi hết hạn. GameTest sẽ dừng nếu nhật ký còn lỗi giải mã dữ liệu.
 - [ ] 01 · Chơi đủ 10 chương bằng hành động thật, đối chiếu bản đồ với Stronghold và xác nhận nhận thưởng sau khi đăng nhập lại. Cấp bằng lệnh chưa kiểm tra điều kiện chơi tự nhiên.
 
+### Đợt 8 · Thưởng tổ đội và máy chủ thử · TESTING
+
+- [x] 12 · Bộ đếm xét người kết liễu và người đạt ngưỡng đóng góp, loại Creative và Spectator. SQLite ghi cả nhóm trong một câu lệnh. Datapack trả EXP cho người đủ điều kiện ngoài người kết liễu. GameTest xác nhận ba hàm trả 300, 150 và 75 EXP và loại Spectator.
+- [x] 12 · Core JUnit 65/65. Ba ca SQLite kiểm tra phân bậc lượt 1–2, 3–4 và 5 trở đi, ngay trước và đúng 24 giờ từ lần đầu, mở lại tệp, tách người và boss, ghi đồng thời và hoàn tác cả nhóm khi ghi lỗi. Đồng hồ được mô phỏng.
+- [x] 16 · Paper 26.3 build 220, Java 25, seed 0. Nạp Core 1.0.0 cùng 30 ZIP (28 gói ngoài, cầu nối End, lõi Trip), 3.499 thành tựu. DnT Stronghold tắt để dùng Stellarity 6.0.1. Sau khởi động lại, điểm lưu thử tm.cp_water vẫn bằng 3. Đã xóa điểm thử.
+- [x] 16 · Vanilla Client 26.3 đã kết nối vào Paper ở chế độ offline nội bộ sau khi đưa tài khoản thử vào whitelist. Xác nhận vào Overworld và được cấp tm.pid. Cloud báo lỗi kết nối dịch vụ Mojang và kiểm tra phiên bản Paper. Không đưa cấu hình offline lên máy chủ công khai.
+- [ ] 12 · Thử trận nhiều người trên Paper, chi phí chờ SQLite khi hạ boss, rớt mạng, quyền nhặt đồ và tỉ lệ Trophy. Mức giảm EXP trên chỉ áp dụng cho thưởng đóng góp.
+
 ### Đối chiếu trong game trước khi phát hành
 
-- [ ] 16 · Thử cài sạch trên Paper với JAR và ZIP mới, kiểm tra thứ tự nạp, địa hình và khả năng tương thích Stellarity.
+- [ ] 16 · Kiểm tra thực địa End và địa hình tự nhiên trên Paper sau khi nạp các gói. Thử nâng cấp từ bản sao thế giới cũ.
 - [ ] 10 · Chạy lại bộ sinh địa hình Jigsaw với mẫu mới và bổ sung các hướng xoay thiếu. Sinh chunk Paper với seed 0, 263 và seed bổ sung, đối chiếu đường đi thực tế.
 - [ ] 10, 14 · So ảnh cùng góc cho 20 mẫu trên nền tự nhiên. Kiểm tra cửa, độ dốc, chất lỏng, tán lá và tín hiệu báo chiêu.
 - [ ] 06, 10, 12 · Kiểm tra rủi ro mất hoặc nhân đồ, nghi thức bị ngắt, tải lại chunk và nhận thưởng tổ đội.

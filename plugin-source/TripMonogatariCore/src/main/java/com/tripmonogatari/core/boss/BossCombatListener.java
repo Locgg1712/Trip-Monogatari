@@ -26,6 +26,8 @@ import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityRegainHealthEvent;
 
+import java.util.LinkedHashSet;
+import java.util.Locale;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -168,7 +170,7 @@ public final class BossCombatListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBossDeath(EntityDeathEvent event) {
         LivingEntity boss = event.getEntity();
         UUID bossId = boss.getUniqueId();
@@ -177,13 +179,15 @@ public final class BossCombatListener implements Listener {
         peakParticipants.remove(bossId);
         lastScaleTime.remove(bossId);
 
-        if (tracker == null || tracker.isEmpty()) {
+        if (tracker == null && detectTripBossTier(boss) == null) {
             return;
         }
 
         double minShare = plugin.getConfig().getDouble("boss-system.contribution.min-contribution-percent", 0.10);
         double minScore = plugin.getConfig().getDouble("boss-system.contribution.min-effective-score", 25.0);
-        List<ContributionSummary> contributors = tracker.eligibleContributors(minShare, minScore);
+        List<ContributionSummary> contributors = tracker == null ? List.of()
+            : tracker.eligibleContributors(minShare, minScore);
+        settleEncounter(boss, contributors);
         if (contributors.isEmpty()) {
             return;
         }
@@ -222,21 +226,49 @@ public final class BossCombatListener implements Listener {
             }
         }
 
-        // Fair Instanced Loot bonus for all eligible non-killer co-op contributors (>= 10% share & min score)
+    }
+
+    private static String extractBossKey(LivingEntity boss) {
+        Component custom = boss.customName();
+        if (custom == null) return boss.getType().name();
+        String plain = PlainTextComponentSerializer.plainText().serialize(custom);
+        int dash = plain.indexOf("—");
+        String head = dash > 0 ? plain.substring(0, dash).trim() : plain.trim();
+        return head.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_");
+    }
+
+    private void settleEncounter(LivingEntity boss, List<ContributionSummary> contributors) {
         Player killer = boss.getKiller();
-        for (var entry : contributors) {
-            Player p = Bukkit.getPlayer(entry.playerId());
-            if (p == null || !p.isOnline()) {
-                continue;
+        UUID primary = killer == null ? null : killer.getUniqueId();
+        var participants = new LinkedHashSet<UUID>();
+        if (primary != null) participants.add(primary);
+        for (var entry : contributors) participants.add(entry.playerId());
+        participants.removeIf(id -> {
+            Player p = Bukkit.getPlayer(id);
+            return p == null || !p.isOnline() || p.getGameMode() == GameMode.SPECTATOR
+                || p.getGameMode() == GameMode.CREATIVE;
+        });
+        if (participants.isEmpty()) return;
+
+        Map<UUID, Integer> counts = Map.of();
+        if (plugin.getConfig().getBoolean("boss-system.fatigue.enabled", true)) {
+            long hours = Math.max(1L, plugin.getConfig().getLong("boss-system.fatigue.window-hours", 24L));
+            long now = System.currentTimeMillis();
+            String key = extractBossKey(boss);
+            try {
+                // One serialized DB task for the party. Deliver before players can log out.
+                counts = plugin.getDatabase().callSync(conn ->
+                    BossFatigueStore.record(conn, participants, key, now, hours * 3_600_000L));
+            } catch (IllegalStateException ex) {
+                plugin.getLogger().warning("Could not record fatigue for " + key
+                    + ", using full party rewards: " + ex.getMessage());
             }
-            if (killer != null && killer.getUniqueId().equals(p.getUniqueId())) {
-                continue; // Killer already receives primary MythicMobs drop table
-            }
-            p.giveExp(300);
-            p.sendMessage(
-                Component.text("✦ [Thưởng Tổ Đội] ", NamedTextColor.AQUA, TextDecoration.BOLD)
-                    .append(Component.text("Bạn nhận phần thưởng đóng góp cá nhân (+300 EXP)!", NamedTextColor.GRAY))
-            );
+        }
+        for (UUID id : participants) {
+            if (id.equals(primary)) continue; // Primary loot belongs to the boss datapack.
+            String tier = BossFatigueStore.partyTier(counts.getOrDefault(id, 1));
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
+                "minecraft:execute as " + id + " run function trip_monogatari:boss_system/party/" + tier);
         }
     }
 

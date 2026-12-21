@@ -117,7 +117,7 @@
 
 - **Status:** `NEEDS_TECHNICAL_VALIDATION` *(partial proven limitations, partial to be benchmarked on Paper 26.3)*
 - **Plugin:** `TripMonogatariCore`
-- **Module:** `core/boss/BossMechanicsListener.java`, `core/boss/BossMechanicsEngine.java`, SQLite `boss_fatigue`
+- **Module:** `core/boss/BossMechanicsListener.java`, `core/boss/BossMechanicsEngine.java`, `core/boss/BossCombatListener.java`, `core/boss/BossFatigueStore.java`, SQLite `boss_fatigue`
 - **Exact capability required:**
   1. Synchronously clamp a single burst hit on `EntityDamageEvent` so Boss HP cannot bypass `65%/45%/35%` (Mini `50%`) Phase Gates or kill The Immortal before Phylactery triggers at `<=20%` HP.
   2. Apply exact pre-damage directional/state multipliers (Royal Guard frontal `-80%`, Witch link `-35%`, Fair Challenger mark `-60%` & parry, Shogun parry reflect/backstab, Void Worm head `×1.25`/body `×0.75`, Recovery `×1.15–1.50`, World Boss solo outgoing `×0.85`).
