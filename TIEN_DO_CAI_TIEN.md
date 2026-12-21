@@ -98,6 +98,13 @@ Bảng theo thứ tự người chơi gặp hệ thống. Mỗi mã nối với 
 - [ ] 04–05 · Thử hai người cùng sân, nhịp thật, liên kết SQLite khi vào lại và cân bằng sát thương trên Paper. GameTest dịch chuyển tới từng điểm và chủ động chạy nhịp.
 - [x] 16 · Đối chiếu SHA-512 và đọc ZIP của 29 datapack, 2 RP ngoài. Ghim datapack Stellarity 6.0.1 theo bản Modrinth oNpN3EJL. RP có mã riêng. Kiểm tra tệp không đồng nghĩa bật đồng thời được mọi gói.
 
+### Đợt 7 · Nhật ký và hiệu ứng · TESTING
+
+- [x] 01 · Kiểm tra cây cha của 92 mốc theo 4 tab (26 hành trình, 25 săn boss, 23 trang bị, 18 Mắt Ender). GameTest Vanilla 26.3 cấp từng mốc bằng lệnh rồi thử cấp lặp. Đạt giới hạn 15 điểm nghề khi kiểm tra tiến trình boss.
+- [x] 01, 12 · 16 Mắt Ender tăng bộ đếm từng mắt. Mốc 6 không đánh dấu đã nhận bản đồ khi túi đầy, dọn túi rồi xin hai lần chỉ nhận một bản. Mốc 12 mở đúng ngưỡng. Thế giới phẳng bỏ bước tìm tọa độ Stronghold trong bảng loot thử.
+- [x] 05 · Sửa lỗi đọc block_state của hiệu ứng đá 26.3. Kiểm tra thực thể hiển thị và dọn tường tạm khi hết hạn. GameTest sẽ dừng nếu nhật ký còn lỗi giải mã dữ liệu.
+- [ ] 01 · Chơi đủ 10 chương bằng hành động thật, đối chiếu bản đồ với Stronghold và xác nhận nhận thưởng sau khi đăng nhập lại. Cấp bằng lệnh chưa kiểm tra điều kiện chơi tự nhiên.
+
 ### Đối chiếu trong game trước khi phát hành
 
 - [ ] 16 · Thử cài sạch trên Paper với JAR và ZIP mới, kiểm tra thứ tự nạp, địa hình và khả năng tương thích Stellarity.

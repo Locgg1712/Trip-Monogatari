@@ -445,6 +445,49 @@ class CheckV4Rituals {
         }
     }
 
+    void checkJournal(String as) {
+        command("scoreboard objectives add tm.eyes_count dummy");
+        command("scoreboard objectives add tm.got_sh_map dummy");
+        command("scoreboard players set @p tm.skill_pts_earned 1");
+        command("scoreboard players set @p tm.skill_pts 1");
+        String map = as + "end_remastered/claim_map_cmd";
+        String twelve = "entity @p[advancements={trip_monogatari:end_remastered/all_12_eyes=true}]";
+        int eyes = 0;
+        for (String key : journal) {
+            if (!key.startsWith("end_remastered/") || !key.endsWith("_eye")) continue;
+            command("scoreboard objectives add tm.eye_" + key.substring(key.indexOf('/')+1) + " dummy");
+            if (++eyes == 6) command("give @p stone 2304");
+            command("advancement grant @p only trip_monogatari:" + key);
+            check("if score @p tm.eyes_count matches " + eyes);
+            if (eyes == 6) {
+                check("unless score @p tm.got_sh_map matches 1");
+                command("clear @p stone");
+                command(map);
+                command(map);
+                check("if score @p tm.got_sh_map matches 1");
+                command("execute store result score #maps tm.misc run clear @p map 0");
+                check("if score #maps tm.misc matches 1");
+            }
+            check((eyes < 12 ? "unless " : "if ") + twelve);
+        }
+        helper.assertTrue(eyes == 16, "Missing eye criteria");
+        for (String key : journal) {
+            String grant = "advancement grant @p only trip_monogatari:" + key;
+            command(grant);
+            check("if entity @p[advancements={trip_monogatari:" + key + "=true}]");
+            helper.assertTrue(!command(grant), "Duplicate advancement " + key);
+            if (key.startsWith("boss_hunter/")) {
+                command(as + "classes/check_milestones");
+                command(as + "classes/check_milestones");
+                check("unless score @p tm.skill_pts_earned matches 16..");
+            }
+        }
+        check("if score @p tm.skill_pts_earned matches 15");
+        check("if score @p tm.skill_pts matches 15");
+        command("clear @p map");
+        System.out.println("OK journal: 92 grants and repeats, 16 eyes, map retry, 15 SP");
+    }
+
     void checkElements(ServerPlayer player, String as) {
         String ritual = as + "spirit_realm/ritual/";
         command("scoreboard objectives add tm.elem_id dummy");
@@ -497,6 +540,14 @@ class CheckV4Rituals {
                 check("if score @p " + cd + " matches " + cooldowns[i][slot-1]);
                 command(as + "ability/cast_slot");
                 check("if score #cd_ok tm.b_ok matches 0");
+            }
+            if (i == 3) {
+                check("if entity @e[type=block_display,tag=tm.temp_vfx,distance=..12]");
+                command("scoreboard players set @e[tag=tm.temp_vfx] tm.temp_ttl 1");
+                command("scoreboard players set @e[tag=tm.temp_block] tm.temp_ttl 1");
+                command("function trip_monogatari:ability/tick_1t");
+                check("unless entity @e[tag=tm.temp_vfx]");
+                check("unless entity @e[tag=tm.temp_block]");
             }
             if (i == 1) command("setblock ~ ~ ~ air");
             command("clear @p carrot_on_a_stick");
@@ -604,6 +655,7 @@ class CheckV4Rituals {
         }
         command("clear @a flint");
         checkElements(player, as);
+        checkJournal(as);
         String cls = as + "classes/";
         for (int branch = 0; branch < 15; branch++) {
             command("scoreboard players set @a tm.skill_pts_earned 15");
@@ -717,9 +769,10 @@ class CheckV4Rituals {
         });
     }
 
-    static java.util.List<String> moves, contacts;
+    static java.util.List<String> moves, contacts, journal;
 
     public static void main(String[] args) throws Exception {
+        journal = java.nio.file.Files.readAllLines(java.nio.file.Path.of("journal.txt"));
         contacts = java.nio.file.Files.readAllLines(java.nio.file.Path.of("contacts.txt"));
         moves = java.nio.file.Files.readAllLines(java.nio.file.Path.of("moves.txt"));
         for (var row : java.nio.file.Files.readAllLines(java.nio.file.Path.of("rigs.txt"))) {

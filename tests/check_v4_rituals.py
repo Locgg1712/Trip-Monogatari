@@ -78,6 +78,39 @@ def include_moves(dp, z, folder, base):
     (folder / "moves.txt").write_text("".join("%s %s %s %s\n" % m for m in moves))
 
 
+def include_journal(dp, z, folder, base):
+    """Keep advancement parents and actual reward hooks, skipping only the world search."""
+    remaining = {}
+    for tab, expected in (("quests", 26), ("boss_hunter", 25), ("arsenal", 23), ("end_remastered", 18)):
+        prefix = base + "advancement/" + tab + "/"
+        names = [path for path in dp.namelist() if path.startswith(prefix) and path.endswith(".json")]
+        assert len(names) == expected, tab
+        for name in names:
+            node = json.loads(dp.read(name))
+            key = tab + "/" + Path(name).stem
+            assert node.get("display") and node["criteria"], key
+            assert (key == tab + "/root") == ("parent" not in node), key
+            remaining[key] = node.get("parent", "").removeprefix("trip_monogatari:")
+            z.writestr(name, dp.read(name))
+    ordered = []
+    while remaining:
+        ready = [k for k, parent in remaining.items() if not parent or parent in ordered]
+        assert ready, f"Missing parent or cycle: {remaining}"
+        for key in ready:
+            ordered.append(key)
+            del remaining[key]
+    assert {key.split("_")[0] for key in ordered if key.startswith("quests/ch")} == {
+        "quests/ch1", "quests/ch2", "quests/ch6", "quests/ch7", "quests/ch10"}
+    assert {"boss_hunter/b_" + name for name in ("mimic", "shogun", "blazing_devil", "void_worm")} <= set(ordered)
+    (folder / "journal.txt").write_text("\n".join(ordered))
+    # A flat GameTest world has no Stronghold. Preserve the real item components.
+    name = base + "loot_table/item/eye/stronghold_map.json"
+    loot = json.loads(dp.read(name))
+    entry = loot["pools"][0]["entries"][0]
+    entry["modifier"] = [m for m in entry["modifier"] if m["type"] != "minecraft:exploration_map"]
+    z.writestr(name, json.dumps(loot))
+
+
 def fixture(pack, folder, fluids=False):
     # Keep unrelated tick and load functions out of this world.
     target = folder / "packs" / "trip.zip"
@@ -125,6 +158,14 @@ def fixture(pack, folder, fluids=False):
             base + prefix
             for prefix in (
                 "function/classes/",
+                "tags/worldgen/biome/has_structure/tremorzilla_arena.json",
+                "tags/worldgen/structure/boss_loc/tremorzilla.json",
+                "worldgen/structure/tremorzilla_arena.json",
+                "worldgen/template_pool/tremorzilla_arena",
+                "function/end_remastered/on_collect/",
+                "function/end_remastered/recount_eyes.mcfunction",
+                "function/end_remastered/grant_stronghold_map.mcfunction",
+                "function/end_remastered/claim_map_cmd.mcfunction",
                 "predicate/ability/",
                 "dialog/element_skill_config.json",
                 "tags/block/water_sources.json",
@@ -169,6 +210,7 @@ def fixture(pack, folder, fluids=False):
             for stem in ("fixed_", "claim_", "exec_"):
                 path = functions + "structure_boss/" + stem + boss + ".mcfunction"
                 z.writestr(path, dp.read(path))
+        include_journal(dp, z, folder, base)
         include_moves(dp, z, folder, base)
         expected = []
         for boss in (*COURTS, *PEDESTAL, "witch_malificaia", "witch_sylvanaia"):
@@ -215,7 +257,7 @@ def run(pack, bundle, *, fluids=False):
         errors = [
             line
             for line in (folder / "logs/latest.log").read_text(encoding="utf8").splitlines()
-            if "/ERROR]" in line
+            if "/ERROR]" in line or "Failed to decode value" in line
         ]
         assert not errors, errors[:3]
         cases = ET.parse(folder / "report.xml").findall(".//testcase")

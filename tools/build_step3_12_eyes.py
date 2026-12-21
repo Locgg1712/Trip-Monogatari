@@ -25,7 +25,7 @@ import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(r"c:\Users\Admin\Downloads\Trip Monogatari")
+ROOT = Path(__file__).resolve().parents[1]
 DP = ROOT / "datapack" / "trip_monogatari"
 RP = ROOT / "resourcepack" / "trip_monogatari"
 PREV_DIR = ROOT / "models" / "previews"
@@ -455,6 +455,21 @@ def build_preview_board(eye_imgs: list[tuple[dict, Image.Image, Image.Image]]) -
         print(f"[OK] Saved {out}")
 
 
+def build_map_rewards() -> None:
+    directory = DP / f"data/{NS}/function/end_remastered"
+    write_text(directory / "grant_stronghold_map.mcfunction", """
+execute unless score @s tm.eyes_count matches 6.. run return run tellraw @s {"text":"Cần thu thập ít nhất 6 mắt khác nhau.","color":"yellow"}
+execute if items entity @s container.* *[minecraft:custom_data~{"trip_monogatari:item":"stronghold_map"}] run return run scoreboard players set @s tm.got_sh_map 1
+execute if items entity @s weapon.offhand *[minecraft:custom_data~{"trip_monogatari:item":"stronghold_map"}] run return run scoreboard players set @s tm.got_sh_map 1
+execute store result score #map tm.misc run loot give @s loot trip_monogatari:item/eye/stronghold_map
+execute unless score #map tm.misc matches 1 run return run tellraw @s {"text":"Chưa nhận được bản đồ. Hãy dọn túi rồi nhận lại trong nhật ký.","color":"yellow"}
+scoreboard players set @s tm.got_sh_map 1
+playsound minecraft:item.book.page_turn master @s ~ ~ ~ 1 1
+tellraw @s {"text":"Đã nhận bản đồ dẫn đường tới Stronghold.","color":"aqua"}
+""")
+    write_text(directory / "claim_map_cmd.mcfunction", f"function {NS}:end_remastered/grant_stronghold_map")
+
+
 def main() -> int:
     eye_imgs: list[tuple[dict, Image.Image, Image.Image]] = []
 
@@ -817,6 +832,7 @@ function {NS}:end_remastered/recount_eyes
         },
     )
 
+    build_map_rewards()
     recount_lines = ["scoreboard players set @s tm.eyes_count 0"]
     for eye in EYES:
         recount_lines.append(f"execute if score @s tm.eye_{eye['id']} matches 1 run scoreboard players add @s tm.eyes_count 1")
