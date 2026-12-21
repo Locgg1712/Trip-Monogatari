@@ -43,7 +43,7 @@ Sau khi chuẩn bị bundle Vanilla và dựng gói, dùng JDK 25 chạy `python
 
 Bộ thử còn đo sát thương ở một điểm trong đợt đầu của từng mẫu đấu trường. Mỗi lượt độc lập cách nhau 22 tick. Với mục tiêu xa hơn 2,5 block, bộ thử gọi riêng hàm xét trúng khi có tường đá rồi dỡ tường để đo đòn thật. Kết quả 84 mẫu gồm 51 đòn AI và CovenStar ở các cự ly khác nhau.
 
-Riêng Shogun có 15 ca gồm sáu làn kiếm, hai lối né, ba trường hợp vật cản khi phóng kiếm, hai lần lướt và hai lần đỡ. Từng kiếm xét vật cản theo nửa block ở độ cao 1,1 block. Khi va chạm, mô hình dừng ở vị trí thông thoáng cuối cùng và làn đó ngừng gây sát thương. Thử phá thế bằng cách đặt cờ do plugin gửi. Cần thử đòn trước mặt và sau lưng với plugin trên Paper.
+Riêng Shogun có 16 ca gồm cú chém tâm, sáu làn kiếm, hai lối né, ba trường hợp vật cản khi phóng kiếm, hai lần lướt và hai lần đỡ. Từng kiếm xét vật cản theo nửa block ở độ cao 1,1 block. Khi va chạm, mô hình dừng ở vị trí thông thoáng cuối cùng và làn đó ngừng gây sát thương. Thử phá thế bằng cách đặt cờ do plugin gửi. Cần thử đòn trước mặt và sau lưng với plugin trên Paper.
 
 ### Thử nạp toàn bộ lõi với datapack nền
 
@@ -72,7 +72,7 @@ Khởi động lại, kiểm tra console và `/datapack list`. Dùng sân trốn
 
 22 mô hình tạo nên 20 trận. 51 đòn trong danh sách dùng AI đấu trường. Khi sẵn sàng, AI xét tối đa bốn người chơi Survival gần nhất, kiểm tra đường nhìn, ưu tiên đòn vừa tầm và tránh lặp nếu có lựa chọn khác. Từng boss giữ hồi chiêu riêng theo từng đòn. Trước khi đánh, hướng và khoảng cách mục tiêu được khóa. Kỹ năng thường báo 16 tick, tuyệt kỹ báo 28 tick, mở khi máu dưới 45% và nghỉ 60 tick. Mỗi người chỉ trúng sát thương trực tiếp một lần mỗi lượt tung chiêu của cùng boss, kể cả khi các vùng giao nhau.
 
-Kaidaia gọi hai chị em khi xuất hiện và giữ đòn ngôi sao hỗ trợ. Shogun có ba kỹ năng riêng và chuỗi chém cơ bản. Bản Shogun giữ thông số thử trước đây về sát thương và tầm kiếm. Đừng cộng đòn sao, đòn đánh thường và các biến thể khoảng cách vào 55 chiêu.
+Kaidaia gọi hai chị em khi xuất hiện và giữ đòn ngôi sao hỗ trợ. Shogun có ba kỹ năng riêng và chuỗi chém cơ bản. Shogun dùng sát thương 20, 18, 28 cho ba chiêu. Cài cả JAR mới để nhận phản đòn V4. Đừng cộng đòn sao, đòn đánh thường và các biến thể khoảng cách vào 55 chiêu.
 
 | ID triệu hồi | Cần quan sát |
 |---|---|

@@ -28,8 +28,8 @@ def test_trial():
         assert "tm.v4.lock" in read("sync_anchor")
         assert "tm.v4.falling" in read("watchdog_part")
         assert "tm.v4.hit.$(uid)" in read("v4/hit/storm")
-        assert "damage @s 18" in read("v4/hit/storm")
-        assert "if score @s v4.time matches 48 run function trip_monogatari:dp_boss/v4/rest_60" in read(
+        assert "damage @s 28" in read("v4/hit/storm")
+        assert "if score @s v4.time matches 62 run function trip_monogatari:dp_boss/v4/storm_end" in read(
             "v4/storm"
         )
         assets = out / "resources/assets/trip_monogatari"

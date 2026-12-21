@@ -237,14 +237,16 @@ def shogun(model, lanes, fires, steps):
     a("cape_mid", 12, -14, 20, 6, 28, -4)
     model["animations"].append(c.export())
 
-    c = Clip(model, SHOGUN["storm"].id, 48)
+    c = Clip(model, SHOGUN["storm"].id, 62)
     a = c.add
-    c.pair("arm_left", "arm_right", 12, (45, 0, -38), 22, (88, 17, -58), 28, (78, 9, -11), 34, 65, 40, 34)
-    a("holy_blade", 22, -84, 28, -102, 38, -71)
-    a("torso", 20, -11, 28, 9, 32, 6, 36, 11, 42, 4)
+    c.pair("arm_left", "arm_right", 12, (45, 0, -38), 22, (88, 17, -58), 28, (78, 9, -11), 34, 65, 40, 34, 46, (20, 32, -18), 49, (66, -46, 9), 56, (51, -62, 8))
+    a("holy_blade", 22, -84, 28, -102, 38, -71, 46, (-32, -41, 45), 49, (-89, 38, 9), 57, (-62, 51, 22))
+    a("torso", 20, -11, 28, 9, 32, 6, 36, 11, 42, 4, 46, (13,-38,7), 49, (21,34,-6), 57, (11,40,-4))
     a("head", 22, 16, 28, -9, 38, -4)
-    a("cape", 14, -13, 26, -27, 36, -9, 42, 5)
-    a("cape_lower", 18, 8, 30, -19, 40, 9)
+    a("cape", 14, -13, 26, -27, 36, -9, 42, 5, 49, -48, 57, -39)
+    a("cape_lower", 18, 8, 30, -19, 40, 9, 51, -32, 59, -16)
+    a("leg_left", 44, -17, 49, 25, 58, 16)
+    a("leg_right", 44, 21, 49, -26, 58, -15)
     origins = {b["name"]: b["origin"] for b in model["groups"]}
     for i, (lane, fire) in enumerate(zip(lanes, fires)):
         bone = f"sword_{i+1:02}"
@@ -257,6 +259,6 @@ def shogun(model, lanes, fires, steps):
             return (-16 * lane - x, 17.6 - y, -16 * distance - z)
 
         flight = [value for j in range(steps) for value in (fire + j, pos(j + 1))]
-        c.shift(bone, 10, (sign * 8, 6, 0), 20, pos(0), fire - 1, pos(0), *flight, 41, pos(steps))
-        a(bone, 10, (0, sign * 30, sign * 18), 20, (0, sign * 90, 0), 41, (0, sign * 90, 0))
+        c.shift(bone, 10, (sign * 8, 6, 0), 20, pos(0), fire - 1, pos(0), *flight, 44, pos(steps), 48, (0,0,0))
+        a(bone, 10, (0, sign * 30, sign * 18), 20, (0, sign * 90, 0), 44, (0, sign * 90, 0), 48, (0,0,0))
     model["animations"].append(c.export())

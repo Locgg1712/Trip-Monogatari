@@ -315,7 +315,7 @@ class CheckV4Rituals {
         if (wall) command("fill ~-1 ~ ~3 ~1 ~2 ~3 stone");
         player.setHealth(player.getMaxHealth());
         float before = player.getHealth();
-        for (int frame = 0; frame <= 48; frame++) {
+        for (int frame = 0; frame <= 62; frame++) {
             if (broken && frame == 22) {
                 // Simulate only the notification from the Paper listener.
                 command(caster + "tag @s remove tm.v4.guard");
@@ -419,20 +419,22 @@ class CheckV4Rituals {
         });
         t += 22;
         for (int side : new int[]{-1, 1}) {
-            helper.runAtTickTime(t, () -> shogun("storm", side * 0.75, 32, 18, false));
-            helper.runAtTickTime(t + 22, () -> shogun("storm", side * 5.25, 35, 18, false));
-            helper.runAtTickTime(t + 44, () -> shogun("storm", side * 6.75, 37, 18, false));
+            helper.runAtTickTime(t, () -> shogun("storm", side * 0.75, 32, 28, false));
+            helper.runAtTickTime(t + 22, () -> shogun("storm", side * 5.25, 35, 28, false));
+            helper.runAtTickTime(t + 44, () -> shogun("storm", side * 6.75, 37, 28, false));
             helper.runAtTickTime(t + 66, () -> shogun("storm", side * 3, 0, 0, false));
             t += 88;
         }
         helper.runAtTickTime(t, () -> shogun("guard", 0, 0, 0, false));
-        helper.runAtTickTime(t + 22, () -> shogun("dash", 0, 20, 16, false));
+        helper.runAtTickTime(t + 22, () -> shogun("dash", 0, 20, 20, false));
         helper.runAtTickTime(t + 44, () -> shogun("dash", 0, 0, 0, true));
-        helper.runAtTickTime(t + 66, () -> shogun("storm", 5.25, 35, 18, true));
+        helper.runAtTickTime(t + 66, () -> shogun("storm", 5.25, 35, 28, true));
         helper.runAtTickTime(t + 88, () -> shogun("storm", 0.75, 0, 0, true));
-        helper.runAtTickTime(t + 110, () -> shogun("storm", -0.75, 0, 0, true));
+        helper.runAtTickTime(t + 110, () -> shogun("storm", -0.75, 52, 28, true));
         helper.runAtTickTime(t + 132, () -> shogun("break", 0, 0, 0, false));
-        t += 154;
+        // The center lies between both sword lanes. The finishing cut sweeps it.
+        helper.runAtTickTime(t + 154, () -> shogun("storm", 0, 52, 28, false));
+        t += 176;
         for (var row : contacts) {
             helper.runAtTickTime(t, () -> contact(row));
             // Leave a full damage cooldown between independent contacts.

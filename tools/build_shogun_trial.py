@@ -93,7 +93,7 @@ def motion(rig):
         ("slash", "slash", 22, 2),
         ("dash", SHOGUN["dash"].id, 24, 2),
         ("guard", SHOGUN["guard"].id, 40, 2),
-        ("storm", SHOGUN["storm"].id, 48, 1),
+        ("storm", SHOGUN["storm"].id, 62, 1),
         ("rest", "hurt", 16, 2),
         ("death", "death", 72, 2),
     ]:
@@ -105,7 +105,7 @@ def motion(rig):
                 if previous.get(name) != matrix:
                     # Leave blocked blades at the last clear pose until recovery.
                     gate = ""
-                    if move == "storm" and name.startswith("sword_"):
+                    if move == "storm" and tick < 45 and name.startswith("sword_"):
                         gate = f"unless entity @s[tag=tm.v4.stuck.{name}] "
                     lines.append(
                         f"execute {gate}as @e[type=item_display,tag=tm.v4.{name},distance=..24] {UID} run data merge entity @s "
@@ -200,15 +200,15 @@ def clock():
         "execute if score @s v4.cd matches 1.. if score @s v4.ult matches 1.. run return 0",
         *[
             f"execute unless entity @a[gamemode=survival,distance=..{d}] unless block ^ ^1 ^{d} minecraft:air run return 0"
-            for d in (i / 2 for i in range(1, 16))
+            for d in (i / 2 for i in range(1, 23))
         ],
-        f"execute if score @s tm.boss_pct matches ..44 if score @s v4.ult matches 0 if entity @a[gamemode=survival,distance=..8] run {CALL}space",
+        f"execute if score @s tm.boss_pct matches ..44 if score @s v4.ult matches 0 if entity @a[gamemode=survival,distance=..11] unless score @s v4.prev matches 4 run {CALL}space",
         "execute if score @s v4.mode matches 4 run return 1",
         "execute if score @s v4.cd matches 1.. run return 0",
         f"execute if score @s v4.second matches ..0 if score @s tm.boss_pct matches ..35 if score @s v4.prev matches 2 if entity @a[gamemode=survival,distance=..5] run return run {CALL}begin/guard",
         f"execute if score @s v4.second matches ..0 if entity @a[gamemode=survival,distance=..3.5] if score @s v4.prev matches 1 run return run {CALL}begin/guard",
         f"execute if entity @a[gamemode=survival,distance=..3.5] run return run {CALL}begin/slash",
-        f"execute if score @s v4.first matches ..0 if entity @a[gamemode=survival,distance=..8] if block ^ ^1 ^1 minecraft:air run {CALL}begin/dash",
+        f"execute if score @s v4.first matches ..0 if entity @a[gamemode=survival,distance=..6] if block ^ ^1 ^1 minecraft:air run {CALL}begin/dash",
     )
     fn(
         "space",
@@ -253,7 +253,7 @@ def clock():
     fn(
         "active",
         "tag @s add tm.v4.sender",
-        "execute unless score @s v4.mode matches 2 run tp @s ~ ~ ~ ~ 0",
+        "execute unless score @s v4.mode matches 2 unless score @s v4.mode matches 4 run tp @s ~ ~ ~ ~ 0",
         "scoreboard players operation #move v4.mode = @s v4.mode",
         *[f"execute if score #move v4.mode matches {i} run {CALL}{name}" for i, name in MODES.items()],
         f"execute at @s rotated ~ 0 {RIG} run tp @s ~ ~ ~ ~ 0",
@@ -268,7 +268,7 @@ def clock():
         "scoreboard players set @s v4.time 0",
         f"{CALL}clear with storage {STORE}",
         *reset_blades(),
-        *[f"tag @s remove tm.v4.{tag}" for tag in ("lock", "guard", "broken", "recovery")],
+        *[f"tag @s remove tm.v4.{tag}" for tag in ("lock", "guard", "broken", "counter", "recovery")],
     )
     fn(
         "rest",
@@ -300,7 +300,7 @@ def warn(x, z, safe=False):
 
 
 def combat():
-    for attack, amount in [("storm", 18), ("normal", 16)]:
+    for attack, amount in [("storm", SHOGUN["storm"].damage), ("dash", SHOGUN["dash"].damage), ("normal", 16)]:
         fn(
             "hit/" + attack,
             "$execute if entity @s[tag=tm.v4.hit.$(uid)] run return 0",
@@ -342,7 +342,7 @@ def combat():
                 )
             for z in points:
                 lines.append(
-                    f"execute positioned ^{x} ^ ^{z} {clear} as @a[gamemode=survival,distance=..0.75] run {CALL}hit/storm with storage {STORE}"
+                    f"execute positioned ^{x} ^ ^{z} {clear} as @a[gamemode=survival,distance=..0.72] run {CALL}hit/storm with storage {STORE}"
                 )
     # Dispatch just the moving blades instead of checking all samples every tick.
     for tick, lines in sweeps.items():
@@ -351,12 +351,24 @@ def combat():
         "storm",
         *[at(tick, CALL + f"sweep/{tick}") for tick in sorted(sweeps)],
         *storm,
-        at(48, "scoreboard players set @s v4.cd 140"),
-        at(48, "tag @s add tm.v4.recovery"),
-        at(48, CALL + "rest_60"),
+        *[at(t, CALL + "warn/finish") for t in (36, 40, 44, 47)],
+        at(48, "playsound minecraft:entity.player.attack.sweep hostile @a[distance=..36] ~ ~ ~ 1 0.65"),
+        *[at(47 + z, CALL + f"finish/{z}") for z in range(1, STEPS + 1)],
+        at(62, CALL + "storm_end"),
+    )
+    fn("warn/finish", *[warn(0, z) for z in range(1, STEPS + 1)])
+    fn("storm_end", "scoreboard players set @s v4.cd 140", "tag @s add tm.v4.recovery", CALL + "rest_60")
+    fn(
+        "counter",
+        "tag @s remove tm.v4.counter",
+        CALL + "pose/slash/16",
+        "particle minecraft:sweep_attack ^ ^1.25 ^1.3 0.3 0.1 0.3 0 3",
+        "playsound minecraft:entity.player.attack.sweep hostile @a[distance=..32] ~ ~ ~ 1 1.4",
+        CALL + "rest_20",
     )
     fn(
         "guard",
+        f"execute if entity @s[tag=tm.v4.counter] run return run {CALL}counter",
         CALL + "pose/guard",
         at("0..15", "particle minecraft:crit ^ ^1.5 ^1 0.3 0.4 0.3 0 4"),
         at(16, "tag @s add tm.v4.guard"),
@@ -385,7 +397,7 @@ def combat():
         *[at(t, CALL + "warn/slash") for t in (0, 5, 10, 15, 22, 27, 32, 37)],
         at(16, CALL + "cut"),
         at(38, CALL + "cut"),
-        f"execute if score @s v4.time matches 44 if score @s v4.first matches ..0 if score @s v4.hits matches 0 if score @s tm.boss_pct matches ..65 if entity {PLAY} facing entity @p[gamemode=survival,distance=..12] feet rotated ~ 0 run return run {CALL}begin/dash",
+        f"execute if score @s v4.time matches 44 if score @s v4.first matches ..0 if score @s v4.hits matches 0 if score @s tm.boss_pct matches ..65 if entity @a[gamemode=survival,distance=..6] facing entity @p[gamemode=survival,distance=..6] feet rotated ~ 0 run return run {CALL}begin/dash",
         at(44, CALL + "rest_20"),
     )
     for start in (0, 22):
@@ -395,30 +407,34 @@ def combat():
             CALL + "pose/slash",
             f"scoreboard players add @s v4.time {start}",
         )
-    fn("warn/dash", *[warn(0, z) for z in range(1, 9)])
+    reach = SHOGUN["dash"].reach
+    fn("warn/dash", *[warn(0, z) for z in range(1, reach + 1)])
     fn(
         "dash",
         CALL + "pose/dash",
         *[at(t, CALL + "warn/dash") for t in range(0, 16, 3)],
-        *[at(15 + z, CALL + f"step/{z}") for z in range(1, 9)],
+        at(16, "playsound minecraft:entity.player.attack.sweep hostile @a[distance=..32] ~ ~ ~ 1 1.7"),
+        *[at(15 + z, CALL + f"step/{z}") for z in range(1, reach + 1)],
         at(24, CALL + "rest_20"),
     )
-    for z in range(1, 9):
-        fn(
-            f"step/{z}",
-            *[
-                f"execute unless block ^{x} ^{y} ^{d} minecraft:air run return run {CALL}rest_20"
-                for x in (-0.31, 0.31)
-                for d in (z - 0.5, z, z + 0.3)
-                for y in (0.1, 1, 1.95)
-            ],
-            f"execute if block ^ ^-0.1 ^{z} minecraft:air run return run {CALL}rest_20",
-            f"tp @s ^ ^ ^{z} ~ 0",
-            *[
-                f"execute positioned ^ ^ ^{d} as @a[gamemode=survival,distance=..0.95] run {CALL}hit/normal with storage {STORE}"
-                for d in (z - 0.5, z)
-            ],
-        )
+    for path, length, hit, stop in (("step", reach, "dash", "rest_20"), ("finish", STEPS, "storm", "storm_end")):
+        for z in range(1, length + 1):
+            fn(
+                f"{path}/{z}",
+                *[
+                    f"execute unless block ^{x} ^{y} ^{d} {OPEN} run return run {CALL}{stop}"
+                    for x in (-0.31, 0.31)
+                    for d in (z - 0.5, z, z + 0.3)
+                    for y in (0.1, 1, 1.95)
+                ],
+                f"execute if block ^ ^-0.1 ^{z} {OPEN} run return run {CALL}{stop}",
+                f"tp @s ^ ^ ^{z} ~ 0",
+                f"particle minecraft:sweep_attack ^ ^1.2 ^{z} 0.2 0.1 0.2 0 1",
+                *[
+                    f"execute positioned ^ ^ ^{d} as @a[gamemode=survival,distance=..0.95] run {CALL}hit/{hit} with storage {STORE}"
+                    for d in (z - 0.5, z)
+                ],
+            )
 
 
 def build(out):

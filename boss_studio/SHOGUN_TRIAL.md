@@ -17,13 +17,13 @@ Bản gốc dùng 16 display, một hitbox, báo 20 tick rồi gọi skill/maste
 | Thử | Kết quả kỳ vọng |
 |---|---|
 | Áp sát rồi né ngang | Hai nhát chém tại tick 16 và 38. Từ phase 2, nếu cả hai hụt có thể nối Cư Hợp sau cảnh báo mới. |
-| Đứng cách 4–8 block | Cư Hợp báo 16 tick, đi từng block tới 8 block, dừng trước tường hoặc hố. Thử thêm bậc thang, cửa, hàng rào. |
-| Đánh khi kiếm sáng | Thế thủ kéo dài 24 tick sau báo đòn. Đòn chính diện phản 6, đánh sau lưng phá thế và mở 40 tick choáng. Plugin dùng 2 giây thực cho hệ số ×1,40 nên cần đo khi server lag. |
-| Dưới 45% HP, sân trống | Hai lối rộng 3 block có hạt xanh ở hai bên. Ba cặp kiếm phóng ở tick 28, 31, 33. Chỉ trúng tối đa một lần 18 sát thương gốc kèm Weakness 3 giây mỗi người. Kiếm trở về vô hại. Từ tick 48 có 60 tick phản công ×1,25. |
+| Đứng cách 4–6 block | Cư Hợp báo 16 tick, đi từng block tới 6 block, dừng trước tường hoặc hố. Thử thêm bậc thang, cửa, hàng rào. |
+| Đánh khi kiếm sáng | Thế thủ kéo dài 24 tick sau báo đòn. Đòn chính diện trong 5 block phản 18 một lần, đánh sau lưng phá thế và mở 40 tick choáng. Plugin dùng 2 giây thực cho hệ số ×1,40 nên cần đo khi server lag. |
+| Dưới 45% HP, sân trống | Hai lối rộng 3 block có hạt xanh ở hai bên. Ba cặp kiếm phóng ở tick 28, 31, 33. Chỉ trúng tối đa một lần 28 sát thương gốc kèm Weakness 3 giây mỗi người. Kiếm trở về vô hại. Từ tick 48 Shogun chém xuyên tâm tới 11 block, sau đó hồi 60 tick. |
 | Hai Shogun gần nhau | Mỗi bộ kiếm đi theo đúng chủ. Kiểm tra hai người lần lượt đổi làn, rời trận, đăng nhập lại, chuyển chunk, reload và giết boss giữa chiêu. Theo dõi tag khi đăng nhập lại. |
 | Kết thúc | Hitbox và bossbar biến mất, loot một lần, clip chết 72 tick rồi dọn display và marker. So sánh MSPT trên cùng sân bằng spark khi có 1 và 2 boss, solo và tổ đội. |
 
-Thông số thử do người triển khai chọn gồm hồi thường 8 giây, hồi tuyệt kỹ 24 giây, tầm bay 7 block, lấy sát thương cơ sở 16 cho chém và lướt. Hành lang được kiểm tra theo các mẫu block trên sân phẳng. Phép trúng lấy mẫu mỗi nửa block, bán kính 0,75 quanh chân người chơi. Chưa chứng minh va chạm đủ chính xác trên dốc, khi nhảy, lag hoặc khi địa hình thay đổi sau cảnh báo. AI di chuyển và đánh thường của Vindicator vẫn hoạt động ngoài thời gian ra chiêu và hồi phục.
+Lướt hồi 7,5 giây, đỡ 11 giây, bão 24 giây. Đòn thường gây 16 và lướt gây 20. Hành lang được kiểm tra theo các mẫu block trên sân phẳng. Phép trúng lấy mẫu mỗi nửa block, bán kính 0,72 quanh chân người chơi. Chưa chứng minh va chạm đủ chính xác trên dốc, khi nhảy, lag hoặc khi địa hình thay đổi sau cảnh báo. AI di chuyển và đánh thường của Vindicator vẫn hoạt động ngoài thời gian ra chiêu và hồi phục.
 
 ## Tái tạo
 

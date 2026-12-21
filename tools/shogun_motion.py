@@ -6,13 +6,14 @@ from pathlib import Path
 import numpy as np
 
 from v4_raid_clips import shogun
+from v4_ai import SHOGUN
 from build_datapack_boss_rigs import ConsolidatedPart, build_part_model_json
 
 SOURCE = Path(__file__).resolve().parents[1] / "boss_studio/shogun_v3"
 ITEM_SPRITES = "item/boss_dp"
 LANES = (0.75, 5.25, 6.75, -0.75, -5.25, -6.75)
 FIRES = (28, 31, 33) * 2
-STEPS = 7
+STEPS = SHOGUN["storm"].reach
 
 
 def flight(index, tick):
@@ -112,7 +113,7 @@ class Rig:
             basis, shift = transforms[parent]
             angles = sample(anim, name, "rotation", time)
             offset = sample(anim, name, "position", time)
-            if clip == "blade_storm" and name in ("halo_group", "halo_ring"):
+            if clip in ("blade_storm", SHOGUN["storm"].id) and name in ("halo_group", "halo_ring"):
                 basis, shift = transforms[None]
             pivot = basis @ (origin + offset) + shift
             rot = basis @ rotation(angles)
@@ -122,9 +123,9 @@ class Rig:
             # Blockbench faces -Z, local Minecraft forward is +Z at yaw 0.
             flip = np.diag([-1.0, 1.0, -1.0])
             pos = flip @ pivot / 16
-            if clip == "blade_storm" and name.startswith("sword_"):
+            if clip in ("blade_storm", SHOGUN["storm"].id) and name.startswith("sword_"):
                 index = int(name[-2:]) - 1
-                weight = min(1, frame / 20, (48 - frame) / 7)
+                weight = max(0, min(1, frame / 20, (48 - frame) / 4))
                 target = np.array([LANES[index], 1.1, flight(index, frame)])
                 pos = (1 - weight) * pos + weight * target
             matrix = np.eye(4)

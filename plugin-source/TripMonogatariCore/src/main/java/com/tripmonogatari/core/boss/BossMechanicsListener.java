@@ -600,7 +600,7 @@ public final class BossMechanicsListener implements Listener {
             return;
         }
 
-        // 5. Shogun: Parry counter (front reflect 6 DMG, backstab breaks -> 2.0s x1.40 stagger)
+        // V4 consumes one frontal parry. The legacy timer retains its original damage.
         if (key.contains("shogun") || key.contains("tuong quan") || key.contains("kiem than") || key.contains("master samurai")) {
             boolean guarding = boss.getScoreboardTags().contains("tm.v4.guard");
             if (guarding || engine.isParryActive(bossUuid, nowMs)) {
@@ -609,7 +609,15 @@ public final class BossMechanicsListener implements Listener {
                     event.setDamage(event.getDamage() * 0.15);
                     boss.getWorld().playSound(bossLoc, Sound.ITEM_SHIELD_BLOCK, 1.1f, 1.3f);
                     boss.getWorld().spawnParticle(Particle.SWEEP_ATTACK, bossLoc.clone().add(0, 1.4, 0), 4, 0.4, 0.2, 0.4, 0.0);
-                    attacker.damage(6.0, boss);
+                    if (guarding) {
+                        if (bossLoc.distanceSquared(attacker.getLocation()) > 25 || !boss.hasLineOfSight(attacker)) return;
+                        boss.removeScoreboardTag("tm.v4.guard");
+                        boss.addScoreboardTag("tm.v4.counter");
+                        engine.clearParryWindow(bossUuid);
+                        attacker.damage(18.0, boss);
+                    } else {
+                        attacker.damage(6.0, boss);
+                    }
                     attacker.sendActionBar(Component.text("⚔ Shogun phản đòn chính diện! Hãy đánh sau lưng để phá thế!", NamedTextColor.RED));
                 } else {
                     if (guarding) {
