@@ -1,4 +1,4 @@
-"""Isometric comparison of the six woodland NBTs. Colors are illustrative."""
+"""Isometric comparison of woodland and cave NBTs. Colors are illustrative."""
 
 import sys
 from zipfile import ZipFile
@@ -6,6 +6,7 @@ from zipfile import ZipFile
 from PIL import Image, ImageDraw, ImageFont
 
 from preview_v4_sites import ROOT, coordinates
+from v4_terrain import COURTS, SITES as ALTARS
 
 SITES = (
     ("witch_sister", "Tam Tỷ Phù Thủy", "Ba am trăng • cầu gỗ và rễ ngập mặn"),
@@ -16,8 +17,40 @@ SITES = (
     ("morbex_feared", "Morbex", "Tháp đá đen • cây sồi nhợt"),
 )
 
+CAVERNS = (
+    ("magnetron", "Magnetron", "Hai đường ray • giàn chống gỗ và mạch đồng"),
+    ("forsaken", "Forsaken", "Vòm gãy • lối đi khom dọc vách đông"),
+    ("warped_mosco", "Warped Mosco", "Cửa thân nấm • tán phát sáng ven vách"),
+    ("luxtructosaurus", "Luxtructosaurus", "Sáu xương sườn • cột bazan và bờ magma"),
+)
+
 # Flat swatches keep the comparison independent of RP textures and server lighting.
 COLORS = {
+    "exposed_copper": "bc8668",
+    "polished_deepslate": "595965",
+    "cobbled_deepslate": "51515b",
+    "stripped_spruce_wood": "865e41",
+    "deepslate_copper_ore": "9d6b53",
+    "waxed_exposed_copper": "b78065",
+    "dripstone_block": "9b7866",
+    "rail": "e6dcc2",
+    "tuff": "70746d",
+    "waxed_cut_copper": "d67a51",
+    "reinforced_deepslate": "737767",
+    "sea_lantern": "b5fff6",
+    "sculk": "0c3940",
+    "cyan_terracotta": "577877",
+    "deepslate_tile_slab": "525364",
+    "warped_planks": "26847e",
+    "warped_hyphae": "53364d",
+    "warped_wart_block": "1cada1",
+    "warped_stem": "24666b",
+    "magma_block": "f26522",
+    "blackstone": "39333d",
+    "gilded_blackstone": "b58744",
+    "basalt": "54505a",
+    "smooth_basalt": "727179",
+    "polished_basalt": "646475",
     "dark_oak_leaves": "4f793f",
     "spruce_leaves": "426e58",
     "pale_moss_block": "9faaa0",
@@ -91,17 +124,46 @@ def model(draw, blocks, center):
         left, right = (u - size, v), (u + size, v)
         bottom = (u, v + height // 2)
         base = (u, bottom[1] + height)
+        if tile == "rail":
+            for a, b in ((left, top), (bottom, right)):
+                draw.line([(px, py + height - SCALE) for px, py in (a, b)], fill=shade(1), width=SCALE)
+            continue
+        if tile == "deepslate_tile_slab":
+            height_side = height // 2
+            base = (u, bottom[1] + height_side)
+        else:
+            height_side = height
         if (x, y, z + 1) not in occupied:
-            draw.polygon((left, bottom, base, (left[0], v + height)), shade(0.78))
+            draw.polygon((left, bottom, base, (left[0], v + height_side)), shade(0.78))
         if (x + 1, y, z) not in occupied:
-            draw.polygon((right, bottom, base, (right[0], v + height)), shade(0.56))
-        if (x, y + 1, z) not in occupied:
+            draw.polygon((right, bottom, base, (right[0], v + height_side)), shade(0.56))
+        if occupied.get((x, y + 1, z)) in (None, "rail"):
             shadow = any((x - i, y + i, z) in occupied for i in range(1, 7))
             draw.polygon((top, right, bottom, left), shade(0.80 if shadow else 1.09))
 
 
-def render(pack):
-    image = Image.new("RGB", (1520 * SCALE, 1860 * SCALE), "#0c181d")
+def cutaway(blocks, name):
+    # Hide the ceiling, the near wall and the upper part of the rear shell.
+    def visible(x, y, z):
+        if y <= 2 or blocks[x, y, z] == "bone_block":
+            return True
+        if x + z > 5:
+            return y <= 4 and max(abs(x), abs(z)) <= 20 and abs(x) + abs(z) < 36
+        if name in COURTS:
+            return y < 16 and (y <= 10 or (max(abs(x), abs(z)) < 22 and min(abs(x), abs(z)) <= 14))
+        r = (x * x + z * z) ** 0.5
+        return y <= ALTARS[name].height - max(0, int(r - 14)) and (
+            y <= 12 or r < 20 or blocks[x, y, z] in ("polished_basalt", "smooth_basalt", "warped_wart_block")
+        )
+
+    return {p: tile for p, tile in blocks.items() if visible(*p)}
+
+
+def render(pack, caves=False):
+    sites = CAVERNS if caves else SITES
+    row = 610 if caves else 545
+    height = 225 + row * (len(sites) // 2)
+    image = Image.new("RGB", (1520 * SCALE, height * SCALE), "#0c181d")
     draw = ImageDraw.Draw(image)
 
     def label(x, y, text, size, color="#f2f8ee", bold=True):
@@ -111,32 +173,43 @@ def render(pack):
     label(
         48,
         36,
-        "TRIP MONOGATARI     /     BOSS V4                                     06  KHU VỰC",
+        f"TRIP MONOGATARI     /     BOSS V4                                     {len(sites):02d}  KHU VỰC",
         19,
         "#90dfbf",
     )
-    label(48, 79, "Đầm lầy và rừng", 44)
+    label(48, 79, "Hang động và Nether" if caves else "Đầm lầy và rừng", 44)
     label(
         48,
         146,
-        "Phối cảnh từ mẫu NBT  •  Màu minh họa  •  Chưa ghép địa hình ngoài công trình",
+        (
+            "Mặt cắt từ mẫu NBT  •  Ẩn trần và một phần vách hang  •  Màu minh họa"
+            if caves
+            else "Phối cảnh từ mẫu NBT  •  Màu minh họa  •  Chưa ghép địa hình ngoài công trình"
+        ),
         22,
         "#abc6c8",
         False,
     )
-    for index, (name, title, caption) in enumerate(SITES):
-        x, y = 36 + index % 2 * 737, 202 + index // 2 * 545
+    for index, (name, title, caption) in enumerate(sites):
+        x, y = 36 + index % 2 * 737, 202 + index // 2 * row
         draw.rounded_rectangle(
-            (x * SCALE, y * SCALE, (x + 711) * SCALE, (y + 519) * SCALE), radius=18 * SCALE, fill="#14282e"
+            (x * SCALE, y * SCALE, (x + 711) * SCALE, (y + row - 26) * SCALE),
+            radius=18 * SCALE,
+            fill="#14282e",
         )
         label(x + 27, y + 24, f"0{index+1}", 22, "#90dfbf")
         label(x + 83, y + 19, title, 29)
         label(x + 83, y + 65, caption, 20, "#acc9ca", False)
-        model(draw, coordinates(pack, name != "witch_sister", name), (x + 355, y + 355))
-    return image.resize((1520, 1860), Image.Resampling.LANCZOS)
+        blocks = coordinates(pack, name in COURTS, name)
+        if caves:
+            blocks = cutaway(blocks, name)
+        model(draw, blocks, (x + 355, y + row - (208 if caves else 190)))
+    return image.resize((1520, height), Image.Resampling.LANCZOS)
 
 
 if __name__ == "__main__":
     folder = "boss_v4_local" if "--local" in sys.argv else "boss_v4"
     with ZipFile(ROOT / "out" / folder / "zzzz_trip_monogatari_26_3.zip") as dp:
-        render(dp).save(ROOT / "boss_studio/dam-lay-va-rung-V4.png", optimize=True)
+        caves = "--caves" in sys.argv
+        output = "hang-va-nether-V4.png" if caves else "dam-lay-va-rung-V4.png"
+        render(dp, caves).save(ROOT / "boss_studio" / output, optimize=True)

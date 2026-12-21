@@ -100,17 +100,27 @@ class CheckV4Fluids {
         verifyGates(origin, 21);
         verifyGates(origin.above(25), 22);
         verifyGates(origin.above(50), 22);
+        verifyGates(origin.above(100), 23);
+        verifyGates(origin.above(140), 23);
     }
 
     void shallowFlow(int stage) {
+        probeSill(stage, origin, 21, Blocks.WAXED_CUT_COPPER);
+        probeSill(stage, origin.above(25), 22, Blocks.POLISHED_DEEPSLATE);
+        probeSill(stage, origin.above(50), 22, Blocks.POLISHED_BLACKSTONE_BRICKS);
+        probeSill(stage, origin.above(100), 23, Blocks.WARPED_PLANKS);
+        probeSill(stage, origin.above(140), 23, Blocks.POLISHED_BLACKSTONE_BRICKS);
+    }
+
+    void probeSill(int stage, BlockPos floor, int rim, Block material) {
         // One source beside each sill, with a dry control behind it. Remove a
         // single sill block after the first check to verify active fluid ticks.
         for (var dir : Direction.Plane.HORIZONTAL) {
             Block fluid = dir.getAxisDirection() == Direction.AxisDirection.POSITIVE ? Blocks.WATER : Blocks.LAVA;
-            var source = origin.above(51).relative(dir, 22);
+            var source = floor.above().relative(dir, rim);
             var sill = source.relative(dir.getOpposite());
             if (stage == 0) {
-                test.assertTrue(level.getBlockState(sill).is(Blocks.POLISHED_BLACKSTONE_BRICKS),
+                test.assertTrue(level.getBlockState(sill).is(material),
                     "Missing sill " + sill);
                 set(source.relative(dir), Blocks.STONE);
                 set(source, fluid);
@@ -172,6 +182,10 @@ class CheckV4Fluids {
         });
         test.runAtTickTime(15, () -> command(temple(),
             "place template trip_monogatari:sanctuary_hullbreaker ~-23 ~-2 ~-23"));
+        test.runAtTickTime(20, () -> command(origin.above(100),
+            "place template trip_monogatari:sanctuary_warped_mosco ~-23 ~-2 ~-23"));
+        test.runAtTickTime(30, () -> command(origin.above(140),
+            "place template trip_monogatari:sanctuary_luxtructosaurus ~-23 ~-2 ~-23"));
         test.runAtTickTime(70, () -> {
             dropRelic(0);
             dropRelic(-1);

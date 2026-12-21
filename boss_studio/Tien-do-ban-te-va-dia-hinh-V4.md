@@ -29,6 +29,9 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 
 ## 3. Kiểm tra
 
+- [x] Đợt 23 · [Bốn hang động và Nether](hang-va-nether-V4.png). Kiểm tra 16 ngưỡng, mặt trong vách và trần, khoảng bay, kết nối khối, đường ray và lối khom trên NBT.
+- [ ] Đợt 23 · Chạy lại GameTest chất lỏng, nghi thức và Jigsaw. Trong chunk mới trên Paper, thử lối ra cả bốn hướng, nguồn lava cao hơn ngưỡng, ray sau tải lại, lực hút, đi khom, bổ nhào và né vành lửa.
+
 - [x] Đợt 22 · [Sáu mẫu đầm lầy và rừng](dam-lay-va-rung-V4.png). Kiểm tra kết nối khối, bờ ao, lá bền, 24 lối vào và độ khác nhau của mặt bằng.
 - [ ] Đợt 22 · Thử tiếp giáp rừng, ngập nước, góc nhìn người chơi, thay đổi sau khi tải lại và đường né ở sáu nơi trên Paper.
 
@@ -138,6 +141,13 @@ Tại `ebb793e`, cả 19 mẫu đơn có `size: 0`. Jigsaw 26.3 dừng trước 
 [Bảng 80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv) ghi chunk khởi tạo, hướng xoay và biên khối theo từng chiều không gian. Cột `candidates` đếm các vị trí thử theo vòng vuông, không phải số chunk đã tạo hay khoảng cách gần nhất. Trên seed 0 với gói nền, Redstone Golem cần xét tới 3.892 ứng viên. Chưa tự chỉnh tần suất từ hai mẫu seed. Cần đối chiếu vị trí với chunk thật, lối ra, chất lỏng, tải lại thế giới và công trình lân cận.
 
 ## Nhật ký
+
+- Đợt 23 · So với `3925089`, chỉ bốn NBT đổi trong datapack nội bộ. Kích thước mẫu, marker, sàn trong vòng chiến đấu và quy tắc sinh giữ nguyên. Hai hang Nether bổ sung mỗi nơi 204 khối nối phía trên trần trong phạm vi vòng chiến đấu. Không hạ trần. Kiểm tra kết nối theo mặt khối không tìm thấy cụm tách rời.
+- Magnetron · Hai nhánh ray dài 10 khối dọc trục bắc–nam, giàn chống gỗ và mạch đồng sát vách. Bỏ khối sắt trang trí để dễ nhận ra mục tiêu phá trong trận.
+- Forsaken · Hai vòm lệch, đèn thấp và nhánh đi khom dài 7 khối, rộng 2 khối, cao 1,5 khối dưới phiến đá đặt nửa trên. Có chỗ đứng ở hai đầu và đường ngang trở về sân.
+- Warped Mosco · Thân nấm rỗng, tán nấm và rễ sát vách. Giải phóng 15 ô trong khoảng bay ở bán kính 17. Luxtructosaurus có sáu xương sườn, hai bờ bazan cao thấp khác nhau và đường rút có đèn. Giải phóng 4 ô trên sân, giảm magma từ 100 còn 64 khối, tránh các trục ra cửa.
+- Mỗi cửa có ngưỡng rộng 5 khối, cao 1 khối, phía trên còn trống ít nhất 6 khối. Tìm đường ngang ở lớp chất lỏng đầu tiên bị chặn tại cả 16 cửa. Mở một khối giữa từng ngưỡng thì đường thông. Mở rộng GameTest từ 4 lên 20 ngưỡng gồm cả Blazing Devil. Đây là phép thử trong Overworld, cần thử thêm tốc độ lan của lava trong Nether.
+- Năm bộ kiểm tra V4 và validator đạt, lint 26.3 có 0 lỗi và 13 cảnh báo cũ. Đã kiểm tra cú pháp hai tệp Java và đọc lại hai ZIP thử nghiệm. Thiếu bộ máy chủ nên chưa chạy GameTest, sinh chunk hay kiểm tra trên client.
 
 - Đợt 22 · Đối chiếu với `a46bef0`. ZIP nội bộ chỉ thay 6 NBT, không đổi kích thước, tọa độ marker, khối bên trong vòng chiến đấu hoặc cấu hình sinh. Có đủ 24 dải tiếp cận rộng 5 block và cao trống ít nhất 4 block trong mẫu. Mỗi nơi có đường viền sàn và tập ô khô trống đầu riêng.
 - Tam Tỷ có ba am trăng, hai cây ngập mặn, ba ao và đường gỗ. Blighted Marrow có ba cặp xương sườn, xương đuôi và hai nhánh bờ qua đầm. Đã kiểm tra 56 và 60 ô nước tương ứng, đều có đáy và bờ bao trong mẫu.

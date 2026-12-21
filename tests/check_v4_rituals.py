@@ -103,6 +103,8 @@ def fixture(pack, folder, fluids=False):
                 "court_forsaken",
                 "court_blazing_devil",
                 "sanctuary_hullbreaker",
+                "sanctuary_warped_mosco",
+                "sanctuary_luxtructosaurus",
             ):
                 path = base + f"structure/{name}.nbt"
                 z.writestr(path, dp.read(path))

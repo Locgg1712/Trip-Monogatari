@@ -5,6 +5,7 @@ from itertools import product
 from math import hypot, atan2, cos
 
 from v4_woodlands import LANDMARKS, landscape
+from v4_caverns import mine, echo_chamber
 
 
 @dataclass(frozen=True)
@@ -130,6 +131,13 @@ def court_blocks(c):
     if woodland:
         return landscape(blocks, c.motif, r, rim)
 
+    if c.motif == "magnet":
+        mine(blocks)
+        return blocks
+    if c.motif == "portal":
+        echo_chamber(blocks)
+        return blocks
+
     for direction in range(4):
 
         def put(u, y, v, material):
@@ -150,14 +158,11 @@ def court_blocks(c):
                     for offset in range(4 - tier):
                         put(u + offset * sign, 8 + tier, r + 2, c.stone)
                 put(u, 6, r + 1, "chiseled_sandstone")
-            elif c.motif in ("magnet", "coil"):
+            elif c.motif == "coil":
                 for y in (3, 5, 7):
                     put(u, y, r + 2, "cut_copper")
                     put(u, y, r + 1, c.lantern)
                     put(u + sign, y, r + 2, "cut_copper")
-                if c.motif == "magnet":
-                    for i in range(3):
-                        put(u - sign * i, 8, r + 2, "iron_block")
             elif c.motif == "horns":
                 for j in range(6):
                     put(u + sign * ((j + 1) // 2), 8 + j, r + 2, c.accent)
@@ -187,13 +192,13 @@ def court_blocks(c):
             beam(9, 7, "blackstone")
             for u in (-7, 7):
                 put(u, 10, r + 2, "blackstone")
-        if c.motif in ("portal", "tomb", "lens"):
+        if c.motif in ("tomb", "lens"):
             beam(8, 4, c.stone)
             beam(9, 5, c.accent)
-        if c.motif in ("portal", "lens"):
+        if c.motif == "lens":
             for u in range(-3, 4):
                 y = 3 - abs(u)
                 for j in (-1, 1):
-                    put(u, 11 + j * y, r + 2, c.accent if c.motif == "lens" else "chiseled_deepslate")
+                    put(u, 11 + j * y, r + 2, c.accent)
             put(0, 11, r + 2, "sea_lantern")
     return blocks

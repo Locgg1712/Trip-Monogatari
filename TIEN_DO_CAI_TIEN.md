@@ -4,11 +4,11 @@
 
 Đọc bảng này để chọn việc tiếp theo và xem bằng chứng đã có. [STATUS.md](STATUS.md) giữ số liệu và quyết định cân bằng đã khóa. [Kiến trúc](.ai/DATAPACK_FIRST_ARCHITECTURE.md) và [ngoại lệ plugin](.ai/PLUGIN_EXCEPTION_REGISTER.md) quy định phần việc của datapack, RP và Java. Bản thử V4 dựng riêng, có khác biệt với các mốc V2/V3 còn ghi trong STATUS.
 
-**Đang ở đâu?** Đã dựng mẫu cải tiến cho **9/20 khu vực**. Đợt 2 hoàn thành 5/5 việc nội bộ cho đầm lầy và rừng. Còn 11 nơi theo kế hoạch, tiếp theo là Magnetron, Forsaken, Warped Mosco và Luxtructosaurus. Cả 9 mẫu chờ đối chiếu trên Paper với Vanilla Client.
+**Đang ở đâu?** Đã dựng và kiểm tra nội bộ **13/20 khu vực**. Đợt 3 hoàn thành 4/4 việc cho hang động và Nether. Cả 13 mẫu chờ đối chiếu trên Paper với Vanilla Client. Còn 7 nơi, tiếp theo là Redstone Golem, Fair Challenger, Mega Knight và The Immortal.
 
 [Tiến độ theo khu vực](boss_studio/Ke-hoach-cai-tien-dia-hinh-V4.md) · [Sơ đồ 20 khu vực](boss_studio/mat-bang-V4.png) · [Nhật ký kiểm tra](boss_studio/Tien-do-ban-te-va-dia-hinh-V4.md)
 
-[Mặt cắt đợt 1](boss_studio/mat-cat-loi-vao-V4.png) · [Phối cảnh đợt 2](boss_studio/dam-lay-va-rung-V4.png)
+[Mặt cắt đợt 1](boss_studio/mat-cat-loi-vao-V4.png) · [Phối cảnh đợt 2](boss_studio/dam-lay-va-rung-V4.png) · [Mặt cắt đợt 3](boss_studio/hang-va-nether-V4.png)
 
 ## Tổng quan
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | Nội dung boss | 20 trận, 22 mô hình, 375 phần hiển thị, 32 vùng va chạm. Nhật ký Vanilla GameTest ghi nhận 55/55 mã chiêu và 84 mẫu đánh ở bản trước. | 0/20 trận có biên bản chơi trọn trận trên Paper 26.3 và Vanilla Client 26.3. |
 | Địa hình | 6 bàn tế, 14 sân thủ hộ. 80 điểm Jigsaw hợp lệ từ 2 seed × 2 bộ địa hình × 20 khu vực ở bản trước. | 50/80 cặp công trình và hướng xoay có trong CSV. Vẫn cần sinh chunk thật và kiểm tra lại khi đổi mẫu. |
-| Cải tiến cảnh quan | Mẫu biển, hang, đảo End và sáu nơi thuộc nhóm đầm lầy và rừng đã được dựng trong ZIP nội bộ. Vòng chiến đấu giữ nguyên theo so sánh NBT. | Còn 4 sân hang và Nether, 4 sân núi và đồng trống, 3 sân có trục chiến đấu đặc biệt. |
+| Cải tiến cảnh quan | Ba mẫu đầu, sáu mẫu rừng và đầm lầy, bốn mẫu hang và Nether. Sàn trong vòng chiến đấu giữ nguyên, khoảng bay trong hai hang Nether đã mở rộng. | Còn 4 sân núi và đồng trống, 3 sân có trục chiến đấu đặc biệt. |
 | Chất lượng toàn dự án | Các hệ thống bên dưới đã có mã hoặc tài liệu triển khai. Cột đầu ghi rõ nguồn. | Chưa có lần nghiệm thu toàn hành trình từ thế giới mới đến End trên bộ V4 đồng bộ. |
 
 **Cách đọc.** `[x]` xác nhận đúng việc được mô tả. `[ ]` là việc chưa có đủ bằng chứng. Các mục ghi “theo hồ sơ” kế thừa kết quả của bản trước. Không quy đổi số dòng đã tích thành phần trăm hoàn thành game. Chỉ ghi `TESTED` sau khi thử trực tiếp trên Paper và Vanilla Client đúng phiên bản.
@@ -64,17 +64,23 @@ Bảng theo thứ tự người chơi gặp hệ thống. Mỗi mã nối với 
 - [x] 10, 14 · So với bản `a46bef0`, kiểm tra vùng chiến đấu, lối ra, mẫu và hình minh họa.
 - [x] 16 · Dựng gói nội bộ và kiểm tra hồi quy.
 
-### Các nhóm môi trường tiếp theo · 11 khu vực
+### Đợt 3 · Hang động và Nether · 4/4 nội bộ
 
-- [ ] 10 · Hang và Nether · Magnetron, Forsaken, Warped Mosco, Luxtructosaurus.
+- [x] 10 · Magnetron và Forsaken. Dựng đường ray hầm mỏ, vòm cộng hưởng và lối đi khom riêng.
+- [x] 10 · Warped Mosco và Luxtructosaurus. Dời tán nấm, xương ra ngoài vòng chiến đấu, phân biệt cửa và đường rút.
+- [x] 10 · Soát 16 ngưỡng cửa, chiều cao, tường, trần và khoảng trống trong ZIP.
+- [x] 14, 16 · Dựng hình cắt, chạy kiểm tra hồi quy và ghi lại các mục cần thử trong game.
+
+### Các nhóm môi trường tiếp theo · 7 khu vực
+
 - [ ] 10 · Sườn núi và đồng trống · Redstone Golem, Fair Challenger, Mega Knight, The Immortal.
 - [ ] 10 · Sân có trục chiến đấu riêng · Shogun, Tremorzilla, Farseer.
 
 ### Đối chiếu trong game trước khi phát hành
 
 - [ ] 16 · Xác minh đúng mã datapack Stellarity, đồng bộ JAR và ZIP. Bộ thử trước dùng một bản Stellarity khác mã manifest. Hai RP ngoài đã được đối chiếu riêng.
-- [ ] 10 · Chạy lại Vanilla GameTest cho chín mẫu, cả bộ Jigsaw và các góc xoay thiếu. Sinh chunk Paper với seed 0, 263 và seed bổ sung, đối chiếu đường đi thực tế.
-- [ ] 10, 14 · So ảnh cùng góc cho chín mẫu trên nền tự nhiên. Kiểm tra cửa, độ dốc, chất lỏng, tán lá và tín hiệu báo chiêu.
+- [ ] 10 · Chạy lại Vanilla GameTest cho 13 mẫu, cả bộ Jigsaw và các góc xoay thiếu. Sinh chunk Paper với seed 0, 263 và seed bổ sung, đối chiếu đường đi thực tế.
+- [ ] 10, 14 · So ảnh cùng góc cho 13 mẫu trên nền tự nhiên. Kiểm tra cửa, độ dốc, chất lỏng, tán lá và tín hiệu báo chiêu.
 - [ ] 06, 10, 12 · Kiểm tra rủi ro mất hoặc nhân đồ, nghi thức bị ngắt, tải lại chunk và nhận thưởng tổ đội.
 
 ### Chơi xuyên suốt và phát hành
@@ -84,6 +90,14 @@ Bảng theo thứ tự người chơi gặp hệ thống. Mỗi mã nối với 
 - [ ] 11–14 · Chơi 20 trận, đối chiếu 55 chiêu, thu thập mắt, mở End và thử Rồng.
 - [ ] 15 · Đồng bộ wiki, hướng dẫn cài đặt, ảnh minh họa và ghi chú thay đổi.
 - [ ] 16–17 · Kiểm tra tải, phục hồi bản sao và quyết định phát hành dựa trên kết quả thực tế.
+
+## Kết quả kiểm tra đợt 3
+
+![Mặt cắt bốn hang, đã ẩn trần và một phần vách](boss_studio/hang-va-nether-V4.png)
+
+So với `3925089`, datapack nội bộ chỉ đổi bốn NBT. Cả 16 cửa có ngưỡng rộng 5 khối, cao 1 khối, phía trên còn trống ít nhất 6 khối. Giữ nguyên kích thước, marker, sàn trong vòng chiến đấu và cấu hình sinh. Dời 15 khối tán nấm và 4 khối xương khỏi khoảng bay, nối các bậc trần từ mặt trên. Ảnh dùng màu minh họa, chưa ghép vào thế giới.
+
+Năm bộ kiểm tra V4 và validator đạt. Lint 26.3 có 0 lỗi, 13 cảnh báo cũ. Đã kiểm tra cú pháp Java và dựng hai gói GameTest. Chưa chạy GameTest hoặc chơi thử do thiếu bộ máy chủ 26.3. Cần thử dòng chảy, đường rút và góc nhìn trong chunk thật theo [nhật ký đợt 23](boss_studio/Tien-do-ban-te-va-dia-hinh-V4.md).
 
 ## Kết quả kiểm tra đợt 2
 
@@ -111,6 +125,7 @@ Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phầ
 
 | Mốc | Phạm vi | Kết quả | Việc tiếp theo |
 |---|---|---|---|
+| Đợt 3 sau `3925089` | 10, 14, 16 | Dựng 4 hang, kiểm tra 16 cửa, trần và khoảng bay. Thêm ca GameTest chất lỏng. | Thử trong game và chuyển sang nhóm núi, đồng trống. |
 | Đợt 2 sau `a46bef0` | 10, 14, 16 | Dựng 6 mẫu rừng và đầm lầy, kiểm tra bờ nước, khối rời và đường đi. | Thử địa hình thật, chuẩn bị nhóm hang và Nether. |
 | Đợt 1 sau `e1152cd` | 10, 11, 14, 16 | Lập bảng tổng và hoàn thành ba mẫu cùng kiểm tra nội bộ. | Chạy thử chất lỏng, Jigsaw, nghi thức và khảo sát Paper trước khi nhân rộng. |
 | `e1152cd` | 10, 11 | Đã lập kế hoạch chi tiết 20 khu vực dựa trên mẫu và bảng Jigsaw. | Dựng ba mẫu thử, giữ nguyên cơ chế sát thương. |

@@ -22,6 +22,10 @@ def unpack(dp, key):
     size = root["size"][1][1]
     palette = [e["Name"][1].split(":")[1] for e in root["palette"][1][1]]
     for state in root["palette"][1][1]:
+        if key == "court_magnetron" and state["Name"][1] == "minecraft:rail":
+            assert state["Properties"][1]["shape"][1] == "north_south"
+        if key == "court_forsaken" and state["Name"][1] == "minecraft:deepslate_tile_slab":
+            assert state["Properties"][1]["type"][1] == "top"
         if state["Name"][1].endswith("_leaves") and key.startswith(("court_", "sanctuary_")):
             assert state["Properties"][1]["persistent"][1] == "true", key
     blocks = {}
@@ -118,6 +122,71 @@ def check_water_columns(blocks, center):
             assert blocks.get((x, y + height, z)) == "water", ("hullbreaker", x, y + height, z)
 
 
+# Combat radius, rim distance and sill block for each enclosed encounter.
+SILLS = {
+    "magnetron": (17, 21, "waxed_cut_copper"),
+    "forsaken": (18, 22, "polished_deepslate"),
+    "blazing_devil": (18, 22, "polished_blackstone_bricks"),
+    "warped_mosco": (17, 23, "warped_planks"),
+    "luxtructosaurus": (17, 23, "polished_blackstone_bricks"),
+}
+
+
+def check_cavern(name, blocks, center):
+    cx, cy, cz = center
+    radius, _, _ = SILLS[name]
+
+    def at(x, y, z):
+        return blocks.get((cx + x, cy - 1 + y, cz + z))
+
+    # The floor and the entire old volume under the roof must remain clear.
+    for x, z in product(range(-radius, radius + 1), repeat=2):
+        if x * x + z * z > radius**2:
+            continue
+        height = 15
+        if name not in COURTS:
+            height = SITES[name].height - max(0, int((x * x + z * z) ** 0.5 - 14))
+        assert all(at(x, h, z) == "air" for h in range(1, height + 1)), (name, x, z)
+        assert at(x, height + 1, z) not in (None, "air"), (name, "missing ceiling", x, z)
+
+    if name == "magnetron":
+        assert "iron_block" not in blocks.values()
+        assert list(blocks.values()).count("rail") == 20
+        for x in (-19, 19):
+            for z in range(-13, -3):
+                assert at(x, 1, z) == "rail"
+                assert at(x, 0, z) in ("spruce_planks", "cobbled_deepslate")
+                assert at(x, 2, z) == at(x, 3, z) == "air"
+    elif name == "forsaken":
+        for x, z in product((19, 20), range(4, 15)):
+            assert at(x, 1, z) == "air"
+            assert at(x, 2, z) == ("deepslate_tile_slab" if 6 <= z <= 12 else "air")
+        for x, z in product(range(13, 20), (13, 14)):
+            assert at(x, 1, z) == at(x, 2, z) == "air"
+    elif name == "warped_mosco":
+        assert at(0, 11, -18) == "warped_hyphae"
+        assert "warped_wart_block" in blocks.values() and "nether_wart_block" not in blocks.values()
+    elif name == "luxtructosaurus":
+        assert "bone_block" in blocks.values() and "magma_block" in blocks.values()
+        for (x, y, z), tile in blocks.items():
+            if tile == "magma_block":
+                assert min(abs(x - cx), abs(z - cz)) >= 5 and blocks[x, y + 1, z] == "air"
+
+    # Reject a disconnected roof ring or decoration. All solids connect to the
+    # floor through face neighbours, even when the vault drops by one block.
+    solid = {p for p, tile in blocks.items() if tile != "air"}
+    stack = [(cx, cy - 1, cz)]
+    while stack:
+        x, y, z = stack.pop()
+        if (x, y, z) not in solid:
+            continue
+        solid.remove((x, y, z))
+        stack.extend(
+            ((x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y - 1, z), (x, y, z + 1), (x, y, z - 1))
+        )
+    assert not solid, (name, "disconnected", len(solid), min(solid))
+
+
 def check_shell(name, blocks, center):
     """Only intentional five-wide gates may touch unplaced terrain.
 
@@ -132,7 +201,7 @@ def check_shell(name, blocks, center):
         if (x, y + 1, z) not in blocks:
             leaks.append((x - cx, y - cy + 1, z - cz, "roof"))
         lane = min(abs(x - cx), abs(z - cz))
-        if lane <= 2 and (name not in COURTS or y - cy + 1 <= 8 - lane):
+        if lane <= 2 and max(abs(x - cx), abs(z - cz)) == SILLS[name][1] and y - cy + 1 <= 8 - lane:
             continue
         if any((x + dx, y, z + dz) not in blocks for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
             leaks.append((x - cx, y - cy + 1, z - cz, "side"))
@@ -164,25 +233,26 @@ def check_approach(name, blocks, center, cfg):
             if x < 17:
                 assert at(x, floor + 1, 22) in ("obsidian", "pearlescent_froglight")
                 assert at(x, 1, 18) in ("obsidian", "pearlescent_froglight")
-    elif name == "blazing_devil":
+    elif name in SILLS:
+        radius, rim, _ = SILLS[name]
         # Conservative reachability at one block of liquid, without flow distance limits.
         # Breaking the center of each sill in turn must expose a route into the arena.
         for u, v in ((1, 0), (0, 1), (-1, 0), (0, -1)):
 
             def crosses(breach):
-                todo = [(u * 22, v * 22)]
+                todo = [(u * rim, v * rim)]
                 seen = set()
                 while todo:
                     x, z = todo.pop()
                     if (x, z) in seen or ((x, z) != breach and at(x, 1, z) != "air"):
                         continue
-                    if x * x + z * z <= 18**2:
+                    if x * x + z * z <= radius**2:
                         return True
                     seen.add((x, z))
                     todo.extend(((x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)))
                 return False
 
-            assert not crosses(None) and crosses((u * 21, v * 21)), (name, u, v)
+            assert not crosses(None) and crosses((u * (rim - 1), v * (rim - 1))), (name, u, v)
 
 
 WOODLANDS = {
@@ -259,6 +329,8 @@ def check_world(dp):
             check_water_columns(blocks, (x, y, z))
         if cfg["step"] == "underground_structures":
             check_shell(n, blocks, (x, y, z))
+            if n != "blazing_devil":
+                check_cavern(n, blocks, (x, y, z))
         assert x == z == 23 and "tm.marker" in tags
         if n in COURTS:
             assert "tm.v4.guard." + n in tags
@@ -286,12 +358,12 @@ def check_world(dp):
             assert blocks[x + a, y - 1, z + b] not in ("air", "water", "lava"), (n, a, b)
             clear = 10 if medium == "water" else 6
             height = clear if a * a + b * b <= radius**2 else 2
-            if n in COURTS and COURTS[n].level is not None and max(abs(a), abs(b)) == rim:
+            if n in SILLS and max(abs(a), abs(b)) == rim:
                 height = 8 - min(abs(a), abs(b))
             # The threshold occupies exactly one block and retains six clear blocks above.
-            rise = int(n == "blazing_devil" and max(abs(a), abs(b)) == rim - 1)
+            rise = int(n in SILLS and max(abs(a), abs(b)) == rim - 1)
             if rise:
-                assert blocks[x + a, y, z + b] == "polished_blackstone_bricks"
+                assert blocks[x + a, y, z + b] == SILLS[n][2]
                 height = 6
             for dy in range(rise, rise + height):
                 assert blocks[x + a, y + dy, z + b] == medium, (n, a, b, dy)
@@ -397,5 +469,5 @@ if __name__ == "__main__":
         check_world(dp)
         check_logic(dp, rp)
     print(
-        "OK: 20 sites, 21 NBT pieces, four rotations, floor hazards, entrances, vent lights, sills, End descent, six woodland layouts, anchors, 6 altar models, placement and ritual command order"
+        "OK: 20 sites, 21 NBT pieces, four rotations, floor hazards, entrances, vent lights, sills, End descent, six woodland layouts, four cavern layouts, anchors, 6 altar models, placement and ritual command order"
     )

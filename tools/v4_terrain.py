@@ -9,6 +9,7 @@ from itertools import product
 from build_step4b_structures_and_altars import NS, SUMMON_ALTARS, write_json
 from v4_guard_courts import COURTS, court_blocks
 from v4_woodlands import landscape
+from v4_caverns import warped_nest, caldera
 from import_arena_schematic import (
     read_typed_nbt,
     _wpayload,
@@ -257,7 +258,7 @@ def terrain(name, site):
             continue
         noise = (31 * x + 17 * z + x * z) % 13
         axis = min(abs(x), abs(z))
-        if r > 22 + noise / 10 and axis > 2:
+        if r > 22 + noise / 10 and axis > 2 and not (nether and axis == 3 and r < 23):
             continue
         depth = 2 if not end else max(2, 9 - int(r / 3))
         for y in range(-depth, 0):
@@ -281,6 +282,10 @@ def terrain(name, site):
             blocks[x, y, z] = "water" if wet else "air"
         if nether:
             blocks[x, top + 1, z] = site.light if noise == 0 else site.trim
+            # Tie stepped roof rings together on their upper face. This keeps
+            # the flying clearance and the topmost layer at the original height.
+            if top < site.height:
+                blocks[x, top + 2, z] = site.trim
             if r >= 20 and axis > 2:
                 for y in range(1, top + 1):
                     blocks[x, y, z] = site.trim if noise < 9 else site.base
@@ -291,24 +296,23 @@ def terrain(name, site):
     blocks[0, 0, 0] = PEDESTAL[name]
     if name == "witch_sister":
         return landscape(blocks, "coven", 17, 23)
+    if nether:
+        if name == "warped_mosco":
+            warped_nest(blocks)
+        else:
+            caldera(blocks)
+        return blocks
     # Different silhouettes, counts and landmarks for navigation.
-    count = {"warped_mosco": 5, "hullbreaker": 8, "void_worm": 4, "luxtructosaurus": 4}[name]
+    count = 8 if wet else 4
     for i in range(count):
-        angle = (i + 0.5) * math.tau / count + (math.pi / 20 if count == 5 else 0)
+        angle = (i + 0.5) * math.tau / count
         x, z = round(19.5 * math.cos(angle)), round(19.5 * math.sin(angle))
         h = 7 + i % 3
         if wet and i in (3, 7):
             h = 3 if i == 3 else 5
         for y in range(1, h + 1):
             blocks[x, y, z] = site.trim
-        if name == "warped_mosco":
-            for dx, dz in product(range(-3, 4), repeat=2):
-                if dx * dx + dz * dz <= 10:
-                    blocks[x + dx, h + 1 - int(dx * dx + dz * dz > 5), z + dz] = "warped_wart_block"
-                if abs(dx) + abs(dz) == 2:
-                    blocks[x + dx, h - 1, z + dz] = site.light
-                    blocks[x + dx, h - 2, z + dz] = "nether_wart_block"
-        elif wet:
+        if wet:
             for y in (1, h - 1):
                 for dx, dz in ((1, 0), (-1, 0), (0, -1), (0, 1)):
                     blocks[x + dx, y, z + dz] = site.base
@@ -323,14 +327,6 @@ def terrain(name, site):
             for dx, dy in ((0, 0), (-1, 1), (1, 1), (-2, 2), (2, 2), (-1, 3), (1, 3), (0, 4)):
                 blocks[x + dx, h + 6 + dy, z] = site.light
             blocks[x, h + 8, z] = "pearlescent_froglight"
-        else:
-            for y in range(1, 14):
-                for dx in (-1, 1):
-                    blocks[x + dx, y, z] = "polished_basalt"
-                blocks[x, y, z] = site.light if y % 3 else "gilded_blackstone"
-            # Curved fossil ribs above the perimeter.
-            for j in range(6):
-                blocks[x - (1 if x > 0 else -1) * j, 14 + j // 2, z] = "bone_block"
     if wet:
         sunken_approach(blocks)
     elif end:
@@ -364,6 +360,10 @@ def template(name, blocks, version):
         state = {"Name": (TAG_STRING, "minecraft:" + block)}
         if block.endswith("_leaves"):
             state["Properties"] = (TAG_COMPOUND, {"persistent": (TAG_STRING, "true")})
+        elif block == "deepslate_tile_slab":
+            state["Properties"] = (TAG_COMPOUND, {"type": (TAG_STRING, "top")})
+        elif block == "rail":
+            state["Properties"] = (TAG_COMPOUND, {"shape": (TAG_STRING, "north_south")})
         return state
 
     return {

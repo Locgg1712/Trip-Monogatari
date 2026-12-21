@@ -6,7 +6,7 @@ Xem [tiến độ 55 chiêu và việc tiếp theo](Tien-do-55-chieu-boss-V4.md)
 
 ## Địa hình và bàn tế
 
-[Xem tiến độ, biome và cách thử từng công trình](Tien-do-ban-te-va-dia-hinh-V4.md) · [Sơ đồ 20 khu vực từ NBT](mat-bang-V4.png) · [Phối cảnh đầm lầy và rừng](dam-lay-va-rung-V4.png)
+[Xem tiến độ, biome và cách thử từng công trình](Tien-do-ban-te-va-dia-hinh-V4.md) · [Sơ đồ 20 khu vực từ NBT](mat-bang-V4.png) · [Phối cảnh đầm lầy và rừng](dam-lay-va-rung-V4.png) · [Mặt cắt hang và Nether](hang-va-nether-V4.png)
 
 Bản dựng V4 thêm công trình trong chunk mới và thay quy tắc khám phá tại công trình cũ. Luôn sao lưu thế giới trước khi thử. Khôi phục cả bản sao thế giới nếu cần hoàn tác vì các khối và thực thể đã sinh vẫn tồn tại khi gỡ gói.
 
@@ -23,7 +23,7 @@ python tests/check_v4_ai.py
 
 Cờ `--local` tạo thư mục riêng `out/boss_v4_local` với datapack và RP chỉ chứa tài nguyên Trip. Để cập nhật [sơ đồ](mat-bang-V4.png), chạy `python tools/preview_v4_sites.py --local` trên máy có font DejaVu Sans Bold. Bản thử này không kèm JAR, tài nguyên Stellarity hoặc Crop & Kettle. Khi đã có đủ hai RP đúng checksum theo manifest, bỏ cờ `--local` ở các bước trên để dựng và kiểm tra cặp ZIP hợp nhất tại `out/boss_v4`. Plugin được build riêng bằng Gradle.
 
-Dùng `python tools/preview_v4_woodlands.py --local` sau khi dựng để tạo lại ảnh phối cảnh của sáu mẫu. Cần font DejaVu Sans và DejaVu Sans Bold. Công cụ đọc vị trí khối từ ZIP, tô màu minh họa, chưa ghép địa hình ngoài công trình.
+Dùng `python tools/preview_v4_woodlands.py --local` sau khi dựng để tạo lại ảnh phối cảnh của sáu mẫu. Thêm `--caves` để dựng mặt cắt bốn hang, ẩn trần và một phần vách. Cần font DejaVu Sans và DejaVu Sans Bold. Công cụ đọc vị trí khối từ ZIP, tô màu minh họa, chưa ghép địa hình ngoài công trình.
 
 ## Chuẩn bị gói hợp nhất và kiểm tra lệnh
 
@@ -53,7 +53,7 @@ Bộ thử còn đặt hai người Survival giả lập để kiểm tra chọn
 
 Sau khi chuẩn bị Vanilla bằng Java 25, chạy `python tests/check_v4_load.py <thư_mục_ZIP_nền>`. Thư mục chỉ gồm các ZIP đang dùng và gói tương thích End theo [thứ tự nạp](../external-packs/LOAD_ORDER_AND_AUDIT_26_3.md). Lệnh sao chép chúng vào thế giới tạm cùng ZIP lõi, chạy bài thử mặc định của Vanilla, kiểm tra từng gói đã được đưa vào và tìm lỗi trong log. Có thể thêm `--local` để dùng lõi thử nội bộ. Bài thử này chỉ xác nhận quá trình nạp. Xem [ghi chú Stellarity đợt 12](Tien-do-ban-te-va-dia-hinh-V4.md) trước khi so sánh.
 
-Chạy `python tests/check_v4_rituals.py --fluids` để thử nước và dung nham trên ba sân ngầm, lực đẩy của cột bọt và vật phẩm ở Hullbreaker. Có thể thêm `--local`. Thế giới GameTest tạm chỉ nạp bốn mẫu NBT cần thiết.
+Chạy `python tests/check_v4_rituals.py --fluids` để thử nước và dung nham trên vỏ ba sân ngầm và 20 ngưỡng của năm hang, cùng lực đẩy của cột bọt và vật phẩm ở Hullbreaker. Có thể thêm `--local`. Thế giới GameTest tạm nạp sáu mẫu NBT trong Overworld. Vẫn cần kiểm tra dòng lava trực tiếp trong Nether.
 
 ### Điểm sinh Jigsaw
 
