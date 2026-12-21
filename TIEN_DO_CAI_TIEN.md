@@ -4,7 +4,7 @@
 
 Đọc bảng này để chọn việc tiếp theo và xem bằng chứng đã có. [STATUS.md](STATUS.md) giữ số liệu và quyết định cân bằng đã khóa. [Kiến trúc](.ai/DATAPACK_FIRST_ARCHITECTURE.md) và [ngoại lệ plugin](.ai/PLUGIN_EXCEPTION_REGISTER.md) quy định phần việc của datapack, RP và Java. Bản thử V4 dựng riêng, có khác biệt với các mốc V2/V3 còn ghi trong STATUS.
 
-**Đang ở đâu?** Đã dựng và kiểm tra nội bộ **20/20 khu vực**. Đã dựng đủ ba sân đợt 5. Chưa nghiệm thu trên Paper với Vanilla Client.
+**Đang ở đâu?** Đã duyệt kiến trúc **20/20 đấu trường** qua ảnh Minecraft Java 26.3 trên thế giới phẳng. Giữ nguyên thiết kế. Ưu tiên đối chiếu gói cài và thử chiến đấu trên Paper 26.3 với Vanilla Client.
 
 [Tiến độ theo khu vực](boss_studio/Ke-hoach-cai-tien-dia-hinh-V4.md) · [Sơ đồ 20 khu vực](boss_studio/mat-bang-V4.png) · [Nhật ký kiểm tra](boss_studio/Tien-do-ban-te-va-dia-hinh-V4.md)
 
@@ -14,9 +14,9 @@
 
 | Mốc | Bằng chứng hiện có | Việc còn thiếu |
 |---|---|---|
-| Nội dung boss | 20 trận, 22 mô hình, 375 phần hiển thị, 32 vùng va chạm. Nhật ký Vanilla GameTest ghi nhận 55/55 mã chiêu và 84 mẫu đánh ở bản trước. | 0/20 trận có biên bản chơi trọn trận trên Paper 26.3 và Vanilla Client 26.3. |
+| Nội dung boss | 20 trận, 22 mô hình, 375 phần hiển thị, 32 vùng va chạm. Nhật ký Vanilla GameTest ghi nhận 55/55 mã chiêu và 84 mẫu đánh ở mốc `714a397`. | 0/20 trận có biên bản chơi trọn trận trên Paper 26.3 và Vanilla Client 26.3. |
 | Địa hình | 6 bàn tế, 14 sân thủ hộ. 80 điểm Jigsaw hợp lệ từ 2 seed × 2 bộ địa hình × 20 khu vực ở bản trước. | 50/80 cặp công trình và hướng xoay có trong CSV. Vẫn cần sinh chunk thật và kiểm tra lại khi đổi mẫu. |
-| Cải tiến cảnh quan | 17 mẫu đợt 1–4, thêm 3/3 mẫu đợt 5. | Đã dựng đủ ba sân đợt 5. Cần đo trong chunk mới. |
+| Cải tiến cảnh quan | Đã duyệt 20 mẫu qua 27 ảnh F2. | Còn kiểm tra cách công trình ghép vào địa hình tự nhiên trong chunk mới. |
 | Chất lượng toàn dự án | Các hệ thống bên dưới đã có mã hoặc tài liệu triển khai. Cột đầu ghi rõ nguồn. | Chưa có lần nghiệm thu toàn hành trình từ thế giới mới đến End trên bộ V4 đồng bộ. |
 
 **Cách đọc.** `[x]` xác nhận đúng việc được mô tả. `[ ]` là việc chưa có đủ bằng chứng. Các mục ghi “theo hồ sơ” kế thừa kết quả của bản trước. Không quy đổi số dòng đã tích thành phần trăm hoàn thành game. Chỉ ghi `TESTED` sau khi thử trực tiếp trên Paper và Vanilla Client đúng phiên bản.
@@ -84,10 +84,13 @@ Bảng theo thứ tự người chơi gặp hệ thống. Mỗi mã nối với 
 
 - [x] 10 · Sân có trục chiến đấu riêng · 3/3 nội bộ. Đã dựng đủ ba sân đợt 5.
 
+- [x] 10, 14 · Duyệt kiến trúc 20/20 sân trên thế giới phẳng TripTour27, seed 0. Chụp 20 ảnh toàn cảnh và 7 ảnh bổ sung có hiệu ứng nhìn đêm. Bản đồ chỉ nạp cấu trúc, chưa thử chiến đấu hoặc sinh địa hình tự nhiên.
+- [x] 10, 11 · Vanilla GameTest 26.3 tại `714a397` đạt phần nghi lễ và sân thủ hộ, ghi nhận 22 mô hình, 55 mã chiêu và 84 mẫu va chạm.
+
 ### Đối chiếu trong game trước khi phát hành
 
 - [ ] 16 · Xác minh đúng mã datapack Stellarity, đồng bộ JAR và ZIP. Bộ thử trước dùng một bản Stellarity khác mã manifest. Hai RP ngoài đã được đối chiếu riêng.
-- [ ] 10 · Chạy lại Vanilla GameTest cho 20 mẫu, cả bộ Jigsaw và các góc xoay thiếu. Sinh chunk Paper với seed 0, 263 và seed bổ sung, đối chiếu đường đi thực tế.
+- [ ] 10 · Chạy lại bộ sinh địa hình Jigsaw với mẫu mới và bổ sung các hướng xoay thiếu. Sinh chunk Paper với seed 0, 263 và seed bổ sung, đối chiếu đường đi thực tế.
 - [ ] 10, 14 · So ảnh cùng góc cho 20 mẫu trên nền tự nhiên. Kiểm tra cửa, độ dốc, chất lỏng, tán lá và tín hiệu báo chiêu.
 - [ ] 06, 10, 12 · Kiểm tra rủi ro mất hoặc nhân đồ, nghi thức bị ngắt, tải lại chunk và nhận thưởng tổ đội.
 
@@ -141,6 +144,7 @@ Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phầ
 
 | Mốc | Phạm vi | Kết quả | Việc tiếp theo |
 |---|---|---|---|
+| Duyệt kiến trúc · `714a397` | 10, 11, 14 | Minecraft Java 26.3, Spectator, Vulkan phần mềm. Người dùng duyệt 20 sân. GameTest chạy riêng. | Kiểm tra gói Stellarity, sinh chunk trên Paper và chơi đủ trận. |
 | Đợt 5 · Farseer | 10, 14 | Đài quan sát hai tầng, thấu kính tím, con ngươi sáng và bờ chắn đảo End. Đạt kiểm tra NBT và validator nguồn. | Thử đường né trên Paper. |
 | Đợt 5 · Tremorzilla | 10, 14 | Khải hoàn môn ba vòm, khán đài đổ thành dốc và hành lang bên. Đạt kiểm tra NBT và validator nguồn. | Thử đường né trên Paper. |
 | Đợt 5 · Shogun | 10, 14 | Cổng torii mái cong cao 15 block, tường gỗ lệch, hai cây anh đào và vườn đá. Đạt kiểm tra NBT và validator nguồn. | Thử đường né trên Paper. |
