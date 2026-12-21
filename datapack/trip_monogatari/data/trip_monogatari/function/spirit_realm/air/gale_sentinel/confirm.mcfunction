@@ -10,6 +10,6 @@ tag @s add tm.spirit_sentinel_confirmed.AIR
 execute as @e[type=minecraft:marker,tag=tm.se_id.gale_sentinel,distance=..24] run scoreboard players set @s tm.se_pose 2
 particle minecraft:cloud ~ ~1.8 ~ 1.2 1.0 1.2 0.06 36
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.85 1.2
-title @s title {"text":"◈ Hoàn Tất 5/5 Giai Đoạn!","color":"green","bold":true}
-title @s subtitle {"text":"Hãy quay về gặp Zephyra nhận Lễ Công Nhận","color":"#C8FFF2"}
+title @s title {"text":"Hoàn tất 5/5","color":"green","bold":true}
+title @s subtitle {"text":"Về gặp Zephyra nhận hồn","color":"#C8FFF2"}
 dialog show @s trip_monogatari:sentinel_air_confirmed

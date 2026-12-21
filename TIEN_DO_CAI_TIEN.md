@@ -216,6 +216,13 @@ Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phầ
 
 - Cả 8 lượt đạt trên bản V4 hợp nhất. Đã chạy validate, check_spirit_models, check_v4_dependencies, check_v4_ai, check_boss_v4, check_v4_sanctuaries và check_v4_rituals ở hai chế độ mặc định và --fluids. GameTest kiểm tra 20 chặng, 4 hồn, 12 chiêu, 15 chuyên môn, nhật ký và chia EXP nhóm.
 - Paper 220 và client 26.3 trên sân phẳng riêng. Gọi goto_sentinel hai lần mỗi hệ bằng lệnh, đếm đúng một tương tác mỗi hệ và bốn gốc model. Chuột phải mở đúng bảng năm chặng của Ignis Warden, Tideborn Warden, Gale Sentinel và Rootwarden. Đã dọn sân phụ và trả nhân vật về vị trí ban đầu.
-- [ ] Rút gọn nhãn nút bắt đầu, gợi ý và làm lại bị cắt ở cửa sổ 1180×812, GUI 2.
+- [x] Rút gọn nhãn nút bắt đầu, gợi ý và làm lại bị cắt ở cửa sổ 1180×812, GUI 2.
 - [ ] Kiểm tra 49 cảnh báo thiếu tham chiếu particle ở 32 model mắt, 11 model vật phẩm khác và 6 model bàn tế trong log client.
 - [ ] Thử trên địa hình tự nhiên với đủ plugin. Bốn hàm goto_sentinel đặt hộ vệ mới cách 16 khối theo trục X, cùng độ cao, không kiểm tra nền hoặc khoảng trống. Chưa xác nhận lỗi kẹt thực tế.
+
+## Chữ thông báo nhỏ hơn
+- [x] Giảm cỡ chữ thông báo V4 và rút gọn nút hội thoại hộ vệ.
+- [x] Kiểm tra hiển thị tiếng Việt và hồi quy.
+
+- Bản dựng V4 dùng phông notice với chữ Latin 8 → 6 px và chữ có dấu 12 → 9 px, dùng lại atlas Minecraft 26.3. Gói xuất áp dụng cho 895 lệnh tellraw, 84 actionbar tạm thời, 62 tiêu đề và 62 phụ đề. Giữ nguyên HUD thường trực và phông biểu tượng.
+- Client 26.3 đã hiển thị bản thử “Hoàn tất 5/5” và “Về gặp Zephyra nhận hồn”. Kiểm tra hộp thoại Phong trực tiếp từ JSON trong ZIP vì phiên đang kết nối vẫn dùng nhãn cũ sau reload. Khi cập nhật cần thay cả hai gói, khởi động lại máy chủ và kết nối lại.

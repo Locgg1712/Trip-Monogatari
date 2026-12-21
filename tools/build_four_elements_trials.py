@@ -270,10 +270,10 @@ def build_dialogs_for_elem(s: ElemSpec) -> None:
         }],
         "columns": 2,
         "actions": [
-            {"label": {"text": "▶ Bắt Đầu / Tiếp Tục Từ Checkpoint", "color": "green"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 4)}"}},
-            {"label": {"text": "💡 Xin Gợi Ý Giai Đoạn Hiện Tại", "color": "yellow"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 5)}"}},
-            {"label": {"text": "🔄 Làm Lại Giai Đoạn Đang Chơi", "color": "aqua"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 6)}"}},
-            {"label": {"text": f"↩ Quay Về Gặp {s.spirit_name}", "color": "gray"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 7)}"}},
+            {"label": {"text": "▶ Bắt đầu / Tiếp tục", "color": "green"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 4)}"}},
+            {"label": {"text": "Gợi ý chặng này", "color": "yellow"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 5)}"}},
+            {"label": {"text": "Làm lại chặng", "color": "aqua"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 6)}"}},
+            {"label": {"text": f"↩ Về gặp {s.spirit_name}", "color": "gray"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 7)}"}},
         ],
     })
 
@@ -290,7 +290,7 @@ def build_dialogs_for_elem(s: ElemSpec) -> None:
         }],
         "columns": 1,
         "actions": [
-            {"label": {"text": f"✦ Mở Lối Quay Về Gặp {s.spirit_name}", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 7)}"}},
+            {"label": {"text": f"✦ Về gặp {s.spirit_name}", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_spirit set {trig_code(s.idx, 7)}"}},
         ],
     })
 
@@ -438,8 +438,8 @@ def build_element_trial_functions(s: ElemSpec) -> None:
         f"execute as @e[type=minecraft:marker,tag=tm.se_id.{s.sentinel_id},distance=..24] run scoreboard players set @s tm.se_pose 2",
         f"particle {s.particle} ~ ~1.8 ~ 1.2 1.0 1.2 0.06 36",
         "playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.85 1.2",
-        f'title @s title {{"text":"◈ Hoàn Tất 5/5 Giai Đoạn!","color":"green","bold":true}}',
-        f'title @s subtitle {{"text":"Hãy quay về gặp {s.spirit_name} nhận Lễ Công Nhận","color":"{s.color}"}}',
+        f'title @s title {{"text":"Hoàn tất 5/5","color":"green","bold":true}}',
+        f'title @s subtitle {{"text":"Về gặp {s.spirit_name} nhận hồn","color":"{s.color}"}}',
         f"dialog show @s trip_monogatari:sentinel_{el}_confirmed",
     ])
 

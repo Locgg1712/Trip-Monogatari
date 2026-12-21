@@ -10,6 +10,6 @@ tag @s add tm.spirit_sentinel_confirmed.FIRE
 execute as @e[type=minecraft:marker,tag=tm.se_id.ignis_warden,distance=..24] run scoreboard players set @s tm.se_pose 2
 particle minecraft:flame ~ ~1.8 ~ 1.2 1.0 1.2 0.06 36
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.85 1.2
-title @s title {"text":"◈ Hoàn Tất 5/5 Giai Đoạn!","color":"green","bold":true}
-title @s subtitle {"text":"Hãy quay về gặp Eternal Flame nhận Lễ Công Nhận","color":"#FF9638"}
+title @s title {"text":"Hoàn tất 5/5","color":"green","bold":true}
+title @s subtitle {"text":"Về gặp Eternal Flame nhận hồn","color":"#FF9638"}
 dialog show @s trip_monogatari:sentinel_fire_confirmed

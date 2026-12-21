@@ -18,7 +18,7 @@
   "actions": [
     {
       "label": {
-        "text": "▶ Bắt Đầu / Tiếp Tục Từ Checkpoint",
+        "text": "▶ Bắt đầu / Tiếp tục",
         "color": "green"
       },
       "action": {
@@ -28,7 +28,7 @@
     },
     {
       "label": {
-        "text": "💡 Xin Gợi Ý Giai Đoạn Hiện Tại",
+        "text": "Gợi ý chặng này",
         "color": "yellow"
       },
       "action": {
@@ -38,7 +38,7 @@
     },
     {
       "label": {
-        "text": "🔄 Làm Lại Giai Đoạn Đang Chơi",
+        "text": "Làm lại chặng",
         "color": "aqua"
       },
       "action": {
@@ -48,7 +48,7 @@
     },
     {
       "label": {
-        "text": "↩ Quay Về Gặp Zephyra",
+        "text": "↩ Về gặp Zephyra",
         "color": "gray"
       },
       "action": {

@@ -10,6 +10,7 @@ import v4_cast as fx
 from v4_impact import strike, rhythm
 from v4_sanctuaries import Sanctuaries
 from v4_compat import upgrade_registry_entries
+from v4_notices import compact_notices
 from v4_patterns import pattern, aims
 from v4_clips import last_wave
 from v4_ai import slots, decisions, TIMERS, SUMMON, target_search, candidate
@@ -749,6 +750,7 @@ def build(out):
         spawn(rig)
         motion(rig)
         brain(n)
+    compact_notices(dp / "data" / trial.NS / "function")
     print(f'22 rigs, {parts} parts; {len(list(trial.base.rglob("*.mcfunction")))} boss functions')
 
 
