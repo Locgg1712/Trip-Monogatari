@@ -298,6 +298,58 @@ class CheckV4Rituals {
         System.out.println("CONTACT " + row + " damage=" + (before - after));
     }
 
+    void shogun(String move, double lane, int impact, int damage, boolean wall) {
+        boolean broken = move.equals("break");
+        if (broken) move = "guard";
+        String core = "@n[tag=tm.dp_boss_core,tag=tm.bid.master_samurai]";
+        String caster = "execute as " + core + " at @s run ";
+        String test = (broken ? "broken guard" : move) + " lane=" + lane + " wall=" + wall;
+        var player = helper.getLevel().players().getFirst();
+        command("kill @e[type=!player,distance=..48]");
+        command("effect clear @a");
+        command("tp @a ~" + lane + " ~ ~5");
+        command("function trip_monogatari:dp_boss/spawn/master_samurai");
+        command(caster + "tp @s ~ ~ ~ 0 0");
+        command(caster + V4 + "tick");
+        command(caster + V4 + "begin/" + move);
+        if (wall) command("fill ~-1 ~ ~3 ~1 ~2 ~3 stone");
+        player.setHealth(player.getMaxHealth());
+        float before = player.getHealth();
+        for (int frame = 0; frame <= 48; frame++) {
+            if (broken && frame == 22) {
+                // Simulate only the notification from the Paper listener.
+                command(caster + "tag @s remove tm.v4.guard");
+                command(caster + "tag @s add tm.v4.broken");
+            }
+            command(caster + V4 + "tick");
+            if (wall && move.equals("storm")) {
+                // The wall first intersects the central blades on frame 30.
+                if (frame == 30 && lane < 0) command("fill ~-1 ~ ~3 ~1 ~2 ~3 air");
+                if (frame == 32 || frame == 40) {
+                    command("execute store result score #z tm.misc run data get entity "
+                            + "@n[tag=tm.v4.sword_01] transformation.translation[2] 100");
+                    check("if score #z tm.misc matches 200");
+                }
+            }
+            if (move.equals("guard")) {
+                boolean guarding = command("execute as " + core + " if entity @s[tag=tm.v4.guard]");
+                helper.assertTrue(guarding == (frame >= 16 && frame < (broken ? 22 : 40)), "Guard window at " + frame);
+            }
+            int expected = frame >= impact ? damage : 0;
+            helper.assertTrue(before - player.getHealth() == expected,
+                    test + " frame=" + frame + " damage=" + (before - player.getHealth()) + " expected=" + expected);
+            check("if score " + core + " v4.hits matches " + (expected > 0 ? 1 : 0));
+            if (command("execute if score " + core + " v4.mode matches 5")) break;
+        }
+        check("if score " + core + " v4.mode matches 5");
+        if (move.equals("guard")) check("if score " + core + " v4.wait matches " + (broken ? 40 : 20));
+        helper.assertTrue(before - player.getHealth() == damage, "Missed " + test);
+        if (wall) command("fill ~-1 ~ ~3 ~1 ~2 ~3 air");
+        command("kill @e[type=!player,distance=..48]");
+        command("effect clear @a");
+        System.out.println("OK Shogun " + test + " damage=" + damage);
+    }
+
     void setupMoves() {
         command("kill @e[type=!player,distance=..48]");
         command("fill ~-16 ~-1 ~-16 ~16 ~-1 ~16 stone");
@@ -366,6 +418,21 @@ class CheckV4Rituals {
             command("attribute @a[limit=1] minecraft:max_health base set 200");
         });
         t += 22;
+        for (int side : new int[]{-1, 1}) {
+            helper.runAtTickTime(t, () -> shogun("storm", side * 0.75, 32, 18, false));
+            helper.runAtTickTime(t + 22, () -> shogun("storm", side * 5.25, 35, 18, false));
+            helper.runAtTickTime(t + 44, () -> shogun("storm", side * 6.75, 37, 18, false));
+            helper.runAtTickTime(t + 66, () -> shogun("storm", side * 3, 0, 0, false));
+            t += 88;
+        }
+        helper.runAtTickTime(t, () -> shogun("guard", 0, 0, 0, false));
+        helper.runAtTickTime(t + 22, () -> shogun("dash", 0, 20, 16, false));
+        helper.runAtTickTime(t + 44, () -> shogun("dash", 0, 0, 0, true));
+        helper.runAtTickTime(t + 66, () -> shogun("storm", 5.25, 35, 18, true));
+        helper.runAtTickTime(t + 88, () -> shogun("storm", 0.75, 0, 0, true));
+        helper.runAtTickTime(t + 110, () -> shogun("storm", -0.75, 0, 0, true));
+        helper.runAtTickTime(t + 132, () -> shogun("break", 0, 0, 0, false));
+        t += 154;
         for (var row : contacts) {
             helper.runAtTickTime(t, () -> contact(row));
             // Leave a full damage cooldown between independent contacts.

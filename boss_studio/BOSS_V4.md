@@ -43,6 +43,8 @@ Sau khi chuẩn bị bundle Vanilla và dựng gói, dùng JDK 25 chạy `python
 
 Bộ thử còn đo sát thương ở một điểm trong đợt đầu của từng mẫu đấu trường. Mỗi lượt độc lập cách nhau 22 tick. Với mục tiêu xa hơn 2,5 block, bộ thử gọi riêng hàm xét trúng khi có tường đá rồi dỡ tường để đo đòn thật. Kết quả 84 mẫu gồm 51 đòn AI và CovenStar ở các cự ly khác nhau.
 
+Riêng Shogun có 15 ca gồm sáu làn kiếm, hai lối né, ba trường hợp vật cản khi phóng kiếm, hai lần lướt và hai lần đỡ. Từng kiếm xét vật cản theo nửa block ở độ cao 1,1 block. Khi va chạm, mô hình dừng ở vị trí thông thoáng cuối cùng và làn đó ngừng gây sát thương. Thử phá thế bằng cách đặt cờ do plugin gửi. Cần thử đòn trước mặt và sau lưng với plugin trên Paper.
+
 ### Thử nạp toàn bộ lõi với datapack nền
 
 Sau khi chuẩn bị Vanilla bằng Java 25, chạy `python tests/check_v4_load.py <thư_mục_ZIP_nền>`. Thư mục chỉ gồm các ZIP đang dùng và gói tương thích End theo [thứ tự nạp](../external-packs/LOAD_ORDER_AND_AUDIT_26_3.md). Lệnh sao chép chúng vào thế giới tạm cùng ZIP lõi, chạy bài thử mặc định của Vanilla, kiểm tra từng gói đã được đưa vào và tìm lỗi trong log. Có thể thêm `--local` để dùng lõi thử nội bộ. Bài thử này chỉ xác nhận quá trình nạp. Xem [ghi chú Stellarity đợt 12](Tien-do-ban-te-va-dia-hinh-V4.md) trước khi so sánh.

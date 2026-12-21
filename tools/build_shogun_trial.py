@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NS = "trip_monogatari"
 CALL = "function trip_monogatari:dp_boss/v4/"
 BOSS = "tm.bid.master_samurai"
+OPEN = "#trip_monogatari:v4_clear"
 PLAY = "@a[gamemode=survival,distance=..12]"
 UID = "if score @s tm.boss_uid = #v4 tm.boss_uid"
 RIG = f"as @e[type=item_display,tag=tm.v4.part,distance=..24] {UID}"
@@ -102,8 +103,12 @@ def motion(rig):
             lines = []
             for name, matrix in rig.pose(clip, tick, duration):
                 if previous.get(name) != matrix:
+                    # Leave blocked blades at the last clear pose until recovery.
+                    gate = ""
+                    if move == "storm" and name.startswith("sword_"):
+                        gate = f"unless entity @s[tag=tm.v4.stuck.{name}] "
                     lines.append(
-                        f"execute as @e[type=item_display,tag=tm.v4.{name},distance=..24] {UID} run data merge entity @s "
+                        f"execute {gate}as @e[type=item_display,tag=tm.v4.{name},distance=..24] {UID} run data merge entity @s "
                         f"{{start_interpolation:0,interpolation_duration:{stride},transformation:{matrix}}}"
                     )
                     previous[name] = matrix
@@ -147,6 +152,10 @@ def death():
         f"execute if score @s v4.time matches 74.. {RIG} run kill @s",
         "execute if score @s v4.time matches 74.. run kill @s",
     )
+
+
+def reset_blades():
+    return [f"tag @s remove tm.v4.stuck.sword_{i+1:02}" for i in range(len(LANES))]
 
 
 def clock():
@@ -228,6 +237,7 @@ def clock():
                 if timer
                 else []
             ),
+            *(reset_blades() if name == "storm" else []),
             f"scoreboard players set @s v4.mode {mode}",
             f"scoreboard players set @s v4.prev {mode}",
             "scoreboard players set @s v4.time 0",
@@ -257,6 +267,7 @@ def clock():
         "scoreboard players set @s v4.mode 0",
         "scoreboard players set @s v4.time 0",
         f"{CALL}clear with storage {STORE}",
+        *reset_blades(),
         *[f"tag @s remove tm.v4.{tag}" for tag in ("lock", "guard", "broken", "recovery")],
     )
     fn(
@@ -300,9 +311,17 @@ def combat():
         )
     fn(
         "warn/storm",
-        *[warn(x, z) for x in LANES for z in range(STEPS + 1)],
+        *[
+            "execute "
+            + " ".join(f"if block ^{x} ^1.1 ^{n/2} {OPEN}" for n in range(2 * z + 1))
+            + " run "
+            + warn(x, z)
+            for x in LANES
+            for z in range(STEPS + 1)
+        ],
         *[warn(x, z, True) for x in (-3, 3) for z in range(1, STEPS + 1)],
     )
+    sweeps = {}
     storm = [CALL + "pose/storm", *[at(t, CALL + "warn/storm") for t in range(0, 28, 4)]]
     for fire in sorted(set(FIRES)):
         storm.append(
@@ -310,18 +329,27 @@ def combat():
         )
     for index, x in enumerate(LANES):
         fire = FIRES[index]
+        clear = f"unless entity @s[tag=tm.v4.stuck.sword_{index+1:02}]"
         for tick in range(fire, fire + STEPS):
             end = flight(index, tick)
-            # Sample both endpoints and midpoint of each one-block sweep.
-            for z in (end - 1, end - 0.5, end):
-                storm.append(
-                    at(
-                        tick,
-                        f"execute positioned ^{x} ^ ^{z} as @a[gamemode=survival,distance=..0.75] run {CALL}hit/storm with storage {STORE}",
-                    )
+            # Test the entire segment before damage and pose updates. A blade
+            # stays stopped even if the obstacle disappears on a later frame.
+            points = (end - 1, end - 0.5, end)
+            lines = sweeps.setdefault(tick, [])
+            for z in points:
+                lines.append(
+                    f"execute {clear} unless block ^{x} ^1.1 ^{z} {OPEN} run tag @s add tm.v4.stuck.sword_{index+1:02}"
                 )
+            for z in points:
+                lines.append(
+                    f"execute positioned ^{x} ^ ^{z} {clear} as @a[gamemode=survival,distance=..0.75] run {CALL}hit/storm with storage {STORE}"
+                )
+    # Dispatch just the moving blades instead of checking all samples every tick.
+    for tick, lines in sweeps.items():
+        fn(f"sweep/{tick}", *lines)
     fn(
         "storm",
+        *[at(tick, CALL + f"sweep/{tick}") for tick in sorted(sweeps)],
         *storm,
         at(48, "scoreboard players set @s v4.cd 140"),
         at(48, "tag @s add tm.v4.recovery"),
@@ -405,6 +433,30 @@ def build(out):
         json.dumps(rig.model, ensure_ascii=False, separators=(",", ":"))
     )
     rig.export(rp / "assets" / NS)
+    write(
+        dp / "data/trip_monogatari/tags/block/v4_clear.json",
+        [
+            json.dumps(
+                {
+                    "values": [
+                        "minecraft:" + x
+                        for x in (
+                            "air",
+                            "cave_air",
+                            "void_air",
+                            "water",
+                            "short_grass",
+                            "tall_grass",
+                            "snow",
+                            "seagrass",
+                            "tall_seagrass",
+                            "bubble_column",
+                        )
+                    ]
+                }
+            )
+        ],
+    )
     install(rig)
     motion(rig)
     death()

@@ -37,23 +37,33 @@ def test_trial():
             for element in json.loads(model.read_text())["elements"]:
                 assert all(-16 <= x <= 32 for side in ("from", "to") for x in element[side])
                 assert all(0 <= x <= 16 for face in element["faces"].values() for x in face["uv"])
-        samples = re.findall(
-            r"v4.time matches (\d+) run execute positioned \^([^ ]+) \^ \^([^ ]+) as", read("v4/storm")
-        )
+        samples = []
+        ticks = sorted({t for fire in FIRES for t in range(fire, fire + STEPS)})
+        for tick in ticks:
+            assert trial.at(tick, trial.CALL + f"sweep/{tick}") in read("v4/storm")
+            for sample in re.findall(
+                r"execute positioned \^([^ ]+) \^ \^([^ ]+) unless entity @s\[tag=tm\.v4\.stuck\.sword_(\d+)\] as",
+                read(f"v4/sweep/{tick}"),
+            ):
+                samples.append((tick, *sample))
         assert len(samples) == 6 * STEPS * 3
         assert sorted(set(FIRES)) == [28, 31, 33]
-        for t, x, z in samples:
+        for t, x, z, blade in samples:
             i = LANES.index(float(x))
-            assert FIRES[i] <= int(t) < FIRES[i] + STEPS
-            assert flight(i, int(t)) - 1 <= float(z) <= flight(i, int(t))
+            assert int(blade) == i + 1
+            tag = f"tm.v4.stuck.sword_{blade}"
+            assert f"unless block ^{x} ^1.1 ^{z} {trial.OPEN} run tag @s add {tag}" in read(f"v4/sweep/{t}")
+            assert f"tag @s remove {tag}" in read("v4/release")
+            assert FIRES[i] <= t < FIRES[i] + STEPS
+            assert flight(i, t) - 1 <= float(z) <= flight(i, t)
             assert all(abs(float(x) - side * 3) >= 2.25 for side in (-1, 1))
             assert f"^{x} ^0.15 ^1" in read("v4/warn/storm")
-            pose = read("v4/pose/storm/" + t)
+            pose = read(f"v4/pose/storm/{t}")
             line = next(l for l in pose.splitlines() if f"tm.v4.sword_{i+1:02}" in l)
-            assert trial.UID in line
+            assert trial.UID in line and f"unless entity @s[tag={tag}]" in line
             matrix = [float(v[:-1]) for v in line.split("transformation:[")[1].split("]")[0].split(",")]
             assert len(matrix) == 16 and all(map(math.isfinite, matrix))
-            assert (matrix[3], matrix[11]) == (float(x), flight(i, int(t)))
+            assert (matrix[3], matrix[11]) == (float(x), flight(i, t))
         for path in (trial.base / "v4").rglob("*.mcfunction"):
             for target in re.findall(r"function trip_monogatari:dp_boss/([\w/]+)", path.read_text()):
                 assert (trial.base / (target + ".mcfunction")).exists(), target

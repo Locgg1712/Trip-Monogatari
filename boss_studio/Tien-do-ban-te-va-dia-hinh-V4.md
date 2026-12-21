@@ -39,6 +39,7 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [x] Đợt 13 · Chạy bộ chọn điểm sinh, lọc biome và ghép Jigsaw của Vanilla 26.3. Đủ 20 khu vực trên cả hai seed với hai cấu hình địa hình.
 - [ ] Sinh chunk thật trên nhiều seed với Paper 26.3, đối chiếu chunk cũ/mới, gói địa hình ngoài và tải lại thế giới.
 - [x] Đợt 15 · Đo sát thương đợt đầu ở 84 mẫu đấu trường, thử tường khi đủ chỗ và gọi lại cùng đợt.
+- [x] Đợt 16 · Kiểm tra sát thương và chuyển động kiếm Shogun khi có tường, thử lướt, né và nhận tín hiệu phá thế.
 - [ ] Chơi thử đủ 20 trận, đối chiếu 55 chiêu, đo TPS khi solo và tổ đội.
 - [x] Đợt 3 · Kiểm tra 375 phần mô hình V4 trỏ đến 22 PNG trong thư mục texture vật phẩm của gói nội bộ.
 - [x] Đợt 3 · Kiểm kê đầu vào cho bộ đọc lệnh, gồm cả bàn tế, thủ hộ và vòng lặp marker.
@@ -131,6 +132,9 @@ Tại `ebb793e`, cả 19 mẫu đơn có `size: 0`. Jigsaw 26.3 dừng trước 
 [Bảng 80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv) ghi chunk khởi tạo, hướng xoay và biên khối theo từng chiều không gian. Cột `candidates` đếm các vị trí thử theo vòng vuông, không phải số chunk đã tạo hay khoảng cách gần nhất. Trên seed 0 với gói nền, Redstone Golem cần xét tới 3.892 ứng viên. Chưa tự chỉnh tần suất từ hai mẫu seed. Cần đối chiếu vị trí với chunk thật, lối ra, chất lỏng, tải lại thế giới và công trình lân cận.
 
 ## Nhật ký
+
+- Đợt 16 · 21/12/2026 · [Shogun](../tools/build_shogun_trial.py) từng gây 18 sát thương ở tick 32 dù tường đá chắn giữa kiếm và mục tiêu. Sau sửa, tường cách 3 block chặn hai kiếm giữa, mục tiêu cách 5 block mất 0 máu. Kiếm đầu dừng ở mốc 2 block tại tick 32 và 40 cả khi gỡ tường sau va chạm. Làn bên vẫn gây 18. Sáu làn trống đều trúng đúng khung, hai lối né không trúng. Lướt gây 16 khi trống, 0 khi bị chặn.
+- Đợt 16 · Đỡ từ tick 16 đến hết 39. Phục hồi 20 tick khi đỡ bình thường, 40 tick khi nhận tín hiệu phá thế giả lập ở tick 22. Tổng 15 ca Shogun đạt trên Vanilla GameTest. Nạp lại lõi cùng 29 gói nền đợt 12 thành công. Chưa chạy sự kiện đòn đánh của plugin Paper, chưa xem độ mượt trên client.
 
 - Đợt 15 · 21/12/2026 · [GameTest vùng đánh](../tests/CheckV4Rituals.java) dùng người chơi Survival giả lập không giáp, cách nhau 22 tick. Với 51 đòn AI và CovenStar, 84/84 mẫu không trúng sớm ở mốc trước 2 tick, trừ đúng máu ở điểm đại diện khi đợt đầu chạm và không tính trùng khi gọi lại đợt đó. Tường đá ngăn 59/59 mẫu có điểm thử xa hơn 2,5 block. Đo riêng phần xét va chạm để tránh việc lao vào tường làm kết thúc chiêu trước khi kiểm tra. Chưa đo mọi điểm biên hay đợt đánh sau.
 

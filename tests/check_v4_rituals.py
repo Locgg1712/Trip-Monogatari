@@ -114,7 +114,7 @@ def fixture(pack, folder, fluids=False):
                     "type": "minecraft:function",
                     "environment": "minecraft:default",
                     "function": "v4:rituals",
-                    "max_ticks": 2700,
+                    "max_ticks": 3100,
                     "structure": "minecraft:empty",
                 }
             ),

@@ -18,7 +18,7 @@ UID = trial.UID
 ANCHOR = f"as @e[type=marker,tag=tm.dp_anchor,distance=..32] {UID}"
 DISPLAYS = f"as @e[type=item_display,tag=tm.v4.rig,distance=..32] {UID}"
 STORE = trial.STORE
-OPEN = "#trip_monogatari:v4_clear"
+OPEN = trial.OPEN
 NODES = {
     "redstone_golem": ("redstone_block", 3),
     "morbex_feared": ("soul_lantern", 3),
@@ -49,30 +49,6 @@ def at(t, cmd):
 def common(dp):
     with (trial.base / "init.mcfunction").open("a") as out:
         print("scoreboard objectives add v4.aim dummy", file=out)
-    trial.write(
-        dp / "data/trip_monogatari/tags/block/v4_clear.json",
-        [
-            json.dumps(
-                {
-                    "values": [
-                        "minecraft:" + x
-                        for x in (
-                            "air",
-                            "cave_air",
-                            "void_air",
-                            "water",
-                            "short_grass",
-                            "tall_grass",
-                            "snow",
-                            "seagrass",
-                            "tall_seagrass",
-                            "bubble_column",
-                        )
-                    ]
-                }
-            )
-        ],
-    )
     trial.write(
         dp / "data/trip_monogatari/predicate/v4_quiet.json",
         [
