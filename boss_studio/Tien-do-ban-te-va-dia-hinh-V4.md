@@ -52,8 +52,10 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [x] Đợt 9 · Sửa 20 lỗi khung trang trí sân Tremorzilla. Kiểm tra vị trí và hướng ở bốn góc xoay bằng Vanilla GameTest.
 - [ ] Xem trực tiếp khoảng cách phiến đá với đuốc tường và mối ghép hai nửa khi sinh bằng Jigsaw.
 - [ ] Thử trên Paper với hai người ném lễ vật cùng lúc, thoát vào lại và tải lại chunk giữa nghi thức.
-- [ ] Thử lực đẩy lên người chơi, mực nước tự nhiên và vật phẩm nổi ở đền Hullbreaker.
-- [ ] Thử ba sân ngầm sát mạch nước hoặc dung nham, kiểm tra cả đường đi bên ngoài cửa.
+- [x] Đợt 14 · Đo xung lực lên người chơi giả lập và so sánh vật phẩm nổi ở hai nguồn bọt với nước thường trong GameTest.
+- [ ] Xác nhận chuyển động thực tế, mực nước tự nhiên và đường bơi ở đền Hullbreaker trên Paper và Vanilla Client.
+- [x] Đợt 14 · Đặt nước và dung nham sát góc vát, tường, mái và trên cửa của ba sân ngầm trong Vanilla GameTest.
+- [ ] Kiểm tra địa hình bên ngoài và nước hoặc dung nham ở đúng cao độ lối đi khi sinh chunk trên Paper.
 
 ## Cách hoạt động trong bản thử
 
@@ -128,6 +130,9 @@ Tại `ebb793e`, cả 19 mẫu đơn có `size: 0`. Jigsaw 26.3 dừng trước 
 [Bảng 80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv) ghi chunk khởi tạo, hướng xoay và biên khối theo từng chiều không gian. Cột `candidates` đếm các vị trí thử theo vòng vuông, không phải số chunk đã tạo hay khoảng cách gần nhất. Trên seed 0 với gói nền, Redstone Golem cần xét tới 3.892 ứng viên. Chưa tự chỉnh tần suất từ hai mẫu seed. Cần đối chiếu vị trí với chunk thật, lối ra, chất lỏng, tải lại thế giới và công trình lân cận.
 
 ## Nhật ký
+
+- Đợt 14 · 21/12/2026 · [Thử chất lỏng](../tests/CheckV4Fluids.java) trên ba sân Magnetron, Forsaken và Blazing Devil. Bản trước lọt chất lỏng ở 9/48 mặt thử sau 100 tick, phần trên cửa mở tới mái. Đã khép bằng vòm cao 6–8 block. Lần chạy sau đạt 0/48 mặt bị lọt, 12/12 ô đối chứng có dòng chảy. Giữ đủ 12 cửa rộng 5 block. Chất lỏng có thể đi qua phần cửa để mở. Thử cả ba mẫu trong Overworld, chưa mô phỏng tốc độ lan dung nham riêng của Nether.
+- Đợt 14 · Ở Hullbreaker, vận tốc dọc sau khi chạm bọt của người chơi giả lập là +0,18 ở cả hai nguồn, bằng 0 trong nước thường. Trong 40 tick, đá lửa ở hai nguồn đều nổi nhanh hơn viên đối chứng. Phép thử đo phản ứng tiếp xúc, chưa xác nhận đường bơi trên client. Validator nguồn đạt 0 lỗi, 0 cảnh báo.
 
 - Đợt 13 · Tái hiện lỗi 19 mẫu đơn trên cả hai seed và sửa độ sâu Jigsaw. Vanilla nguyên bản tăng từ 2/40 lên 40/40, cấu hình có gói ngoài đạt 40/40. Validator nguồn đạt 0 lỗi, 0 cảnh báo. Chưa xác nhận bằng Paper hoặc client.
 

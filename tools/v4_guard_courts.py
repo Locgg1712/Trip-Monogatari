@@ -115,7 +115,12 @@ def court_blocks(c):
         else:
             limit = 0
         for y in range(1, 17):
-            blocks[x, y, z] = c.stone if y <= limit or (buried and y == 16) else "air"
+            # Close the space above each buried entrance. Leave six blocks
+            # clear at both jambs, rising to eight at the center of the arch.
+            if buried and edge == rim and axis <= 2 and y > 8 - axis:
+                blocks[x, y, z] = c.accent if y == 9 - axis else c.stone
+            else:
+                blocks[x, y, z] = c.stone if y <= limit or (buried and y == 16) else "air"
 
     for direction in range(4):
 

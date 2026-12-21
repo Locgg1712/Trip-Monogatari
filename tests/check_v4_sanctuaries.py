@@ -128,7 +128,8 @@ def check_shell(name, blocks, center):
             continue
         if (x, y + 1, z) not in blocks:
             leaks.append((x - cx, y - cy + 1, z - cz, "roof"))
-        if min(abs(x - cx), abs(z - cz)) <= 2:
+        lane = min(abs(x - cx), abs(z - cz))
+        if lane <= 2 and (name not in COURTS or y - cy + 1 <= 8 - lane):
             continue
         if any((x + dx, y, z + dz) not in blocks for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
             leaks.append((x - cx, y - cy + 1, z - cz, "side"))
@@ -179,7 +180,10 @@ def check_world(dp):
                 continue
             assert blocks[x + a, y - 1, z + b] not in ("air", "water", "lava"), (n, a, b)
             clear = 10 if medium == "water" else 6
-            for dy in range(clear if a * a + b * b <= radius**2 else 2):
+            height = clear if a * a + b * b <= radius**2 else 2
+            if n in COURTS and COURTS[n].level is not None and max(abs(a), abs(b)) == rim:
+                height = 8 - min(abs(a), abs(b))
+            for dy in range(height):
                 assert blocks[x + a, y + dy, z + b] == medium, (n, a, b, dy)
     full = {}
     for half, width, offset in (("west", 26, 0), ("east", 25, 26)):

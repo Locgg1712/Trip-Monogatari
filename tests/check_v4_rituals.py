@@ -66,13 +66,35 @@ def include_moves(dp, z, folder, base):
     (folder / "moves.txt").write_text("".join("%s %s %s %s\n" % m for m in moves))
 
 
-def fixture(pack, folder):
+def fixture(pack, folder, fluids=False):
     # Keep unrelated tick and load functions out of this world.
     target = folder / "packs" / "trip.zip"
     target.parent.mkdir()
     base = "data/trip_monogatari/"
     with ZipFile(pack) as dp, ZipFile(target, "w") as z:
         z.writestr("pack.mcmeta", dp.read("pack.mcmeta"))
+        if fluids:
+            z.writestr(
+                "data/v4/test_instance/fluids.json",
+                json.dumps(
+                    {
+                        "type": "minecraft:function",
+                        "environment": "minecraft:default",
+                        "function": "v4:fluids",
+                        "max_ticks": 300,
+                        "structure": "minecraft:empty",
+                    }
+                ),
+            )
+            for name in (
+                "court_magnetron",
+                "court_forsaken",
+                "court_blazing_devil",
+                "sanctuary_hullbreaker",
+            ):
+                path = base + f"structure/{name}.nbt"
+                z.writestr(path, dp.read(path))
+            return
         z.writestr(
             "data/v4/test_instance/rituals.json",
             json.dumps(
@@ -142,13 +164,14 @@ def fixture(pack, folder):
         )
 
 
-def run(pack, bundle):
+def run(pack, bundle, *, fluids=False):
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        fixture(pack, folder)
+        fixture(pack, folder, fluids)
+        check = "CheckV4Fluids.java" if fluids else "CheckV4Rituals.java"
         cp = classpath(bundle, folder)
         subprocess.run(
-            ["java", "-Xmx2g", "-XX:ActiveProcessorCount=4", "-cp", cp, ROOT / "tests/CheckV4Rituals.java"],
+            ["java", "-Xmx2g", "-XX:ActiveProcessorCount=4", "-cp", cp, ROOT / "tests" / check],
             cwd=tmp,
             check=True,
             timeout=150,
@@ -162,9 +185,14 @@ def run(pack, bundle):
         ]
         assert not errors, errors[:3]
         cases = ET.parse(folder / "report.xml").findall(".//testcase")
-        assert len(cases) == 1 and cases[0].get("name") == "v4:rituals" and not list(cases[0])
+        target = "v4:fluids" if fluids else "v4:rituals"
+        assert len(cases) == 1 and cases[0].get("name") == target and not list(cases[0])
 
 
 if __name__ == "__main__":
     folder = "boss_v4_local" if "--local" in sys.argv else "boss_v4"
-    run(ROOT / "out" / folder / "zzzz_trip_monogatari_26_3.zip", CACHE / f"server-{VERSION}.jar")
+    run(
+        ROOT / "out" / folder / "zzzz_trip_monogatari_26_3.zip",
+        CACHE / f"server-{VERSION}.jar",
+        fluids="--fluids" in sys.argv,
+    )
