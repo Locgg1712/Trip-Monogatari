@@ -245,6 +245,59 @@ class CheckV4Rituals {
         System.out.println("OK move " + id + " / " + steps);
     }
 
+    void contact(String row) {
+        var fields = row.split(" ");
+        String boss = fields[0], key = fields[1], aim = fields[2];
+        int impact = Integer.parseInt(fields[3]);
+        String core = "@n[tag=tm.dp_boss_core,tag=tm.bid." + boss + "]";
+        String cast = "execute as " + core + " rotated 0 0 run " + V4 + "arena/" + boss + "/" + key + "/cast";
+        // A blocked rush ends its cast. Probe occlusion and duplicate contacts
+        // with the wave alone so these probes cannot advance the caster twice.
+        String wave = "execute as " + core + " rotated 0 0 run " + V4 + "arena/" + boss + "/" + key
+                + "/at_" + aim + "/wave_" + impact;
+        String position = "tp @a ~" + fields[4] + " ~ ~" + fields[5];
+        var player = helper.getLevel().players().getFirst();
+        command("kill @e[type=!player,distance=..48]");
+        command("effect clear @a");
+        command("function trip_monogatari:dp_boss/spawn/" + boss);
+        command("execute as " + core + " at @s run " + V4 + "arena/tick");
+        command("tag " + core + " add tm.v4.casting");
+        command("scoreboard players set " + core + " v4.aim " + aim);
+        command("scoreboard players set " + core + " v4.hits 0");
+        command("scoreboard players set " + core + " v4.time " + (impact - 2));
+        player.setHealth(player.getMaxHealth());
+        float before = player.getHealth();
+        command(position);
+        command(cast);
+        check("if score " + core + " v4.hits matches 0");
+        helper.assertTrue(player.getHealth() == before, "Early damage " + row);
+        command("scoreboard players set " + core + " v4.time " + impact);
+        command(position);
+        if (Math.hypot(Double.parseDouble(fields[4]), Double.parseDouble(fields[5])) > 2.5) {
+            command("fill ~-1 ~1 ~-1 ~1 ~1 ~1 stone");
+            command("setblock ~ ~1 ~ air");
+            command(wave);
+            command("fill ~-1 ~1 ~-1 ~1 ~1 ~1 air");
+            check("if score " + core + " v4.hits matches 0");
+            helper.assertTrue(player.getHealth() == before, "Damage through wall " + row);
+        }
+        command(position);
+        command(cast);
+        check("if score " + core + " v4.hits matches 1");
+        float after = player.getHealth();
+        helper.assertTrue(Math.abs(before - after - Float.parseFloat(fields[6])) < 0.01f,
+                "Unexpected health " + row + " " + before + " -> " + after);
+        command(position);
+        command(wave);
+        check("if score " + core + " v4.hits matches 1");
+        helper.assertTrue(player.getHealth() == after, "Duplicate damage " + row);
+        check("unless entity @a[tag=tm.v4.pending]");
+        command(V4 + "clear with storage trip_monogatari:v4");
+        command("kill @e[type=!player,distance=..48]");
+        command("effect clear @a");
+        System.out.println("CONTACT " + row + " damage=" + (before - after));
+    }
+
     void setupMoves() {
         command("kill @e[type=!player,distance=..48]");
         command("fill ~-16 ~-1 ~-16 ~16 ~-1 ~16 stone");
@@ -308,14 +361,26 @@ class CheckV4Rituals {
             t += 2;
         }
         helper.runAtTickTime(t, () -> {
+            command("kill @e[type=!player,distance=..48]");
+            command("effect clear @a");
+            command("attribute @a[limit=1] minecraft:max_health base set 200");
+        });
+        t += 22;
+        for (var row : contacts) {
+            helper.runAtTickTime(t, () -> contact(row));
+            // Leave a full damage cooldown between independent contacts.
+            t += 22;
+        }
+        helper.runAtTickTime(t, () -> {
             helper.assertTrue(checked.equals(rigs.keySet()), "Not all 22 rigs were verified");
             helper.succeed();
         });
     }
 
-    static java.util.List<String> moves;
+    static java.util.List<String> moves, contacts;
 
     public static void main(String[] args) throws Exception {
+        contacts = java.nio.file.Files.readAllLines(java.nio.file.Path.of("contacts.txt"));
         moves = java.nio.file.Files.readAllLines(java.nio.file.Path.of("moves.txt"));
         for (var row : java.nio.file.Files.readAllLines(java.nio.file.Path.of("rigs.txt"))) {
             String[] fields = row.split(" ");

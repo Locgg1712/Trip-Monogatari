@@ -12,7 +12,7 @@ Xem [tiến độ bàn tế và địa hình](Tien-do-ban-te-va-dia-hinh-V4.md) 
 
 ## Điểm tiếp tục
 
-Đối chiếu vùng trúng và khung đánh của các chiêu trong GameTest. Thử lối vào ở địa hình tự nhiên và chuyển động trên client.
+Kiểm tra ba chiêu riêng của Shogun, nhất là đường kiếm qua vật cản. Thử chiến đấu trên Paper và client.
 
 ### Nhật ký tiến độ
 
@@ -20,6 +20,7 @@ Sau mỗi phần việc, sửa ngay dòng liên quan trong bảng, cập nhật 
 
 | Ngày | Phạm vi | Đã làm và kiểm tra | Còn lại |
 |---|---|---|---|
+| 21/12/2026 | Đợt 15 · Vùng trúng | GameTest đo đúng sát thương ở 84/84 mẫu của 51 đòn đấu trường và CovenStar. Thử lại cùng đợt không tính trùng. Đặt tường chặn được 59/59 mẫu đủ khoảng cách. | Kiểm tra ba chiêu riêng của Shogun, nhất là đường kiếm qua vật cản. Thử chiến đấu trên Paper và client. |
 | 21/12/2026 | Đợt 14 · Cửa sân ngầm và cột bọt | Khép vòm 12 cửa, thử 48 mặt tiếp xúc với chất lỏng. Xác nhận phản ứng khi chạm bọt trên người chơi giả lập và vật phẩm. [Chi tiết](Tien-do-ban-te-va-dia-hinh-V4.md). | Đối chiếu vùng trúng và khung đánh của các chiêu trong GameTest. Thử lối vào ở địa hình tự nhiên và chuyển động trên client. |
 | 20/12/2026 | Đợt 13 · Sinh công trình | Sửa lỗi Jigsaw khiến 19/20 khu vực không có điểm sinh hợp lệ. Hai seed, hai bộ địa hình đạt 80/80 điểm sinh dự kiến. [Bảng tọa độ](vi-tri-Jigsaw-V4.csv). | Đối chiếu mối ghép, cửa sân ngầm và lực đẩy của đền ngập nước. Cần thử chunk mới, nghi thức tổ đội và 55 chiêu trên Paper 26.3 với Vanilla Client 26.3. |
 | 20/12/2026 | Đợt 12 · Nạp toàn bộ lõi | Sửa 4 advancement, 12 bảng loot và 5 hàm bị Vanilla bỏ qua. GameTest nạp 30 ZIP, có một datapack Stellarity khác mã manifest. [Chi tiết](Tien-do-ban-te-va-dia-hinh-V4.md). | Đối chiếu bản Stellarity của máy chủ. Thử trên Paper 26.3 với Vanilla Client 26.3, ưu tiên chunk mới, nghi thức tổ đội, thời điểm trúng của 55 chiêu và TPS. |

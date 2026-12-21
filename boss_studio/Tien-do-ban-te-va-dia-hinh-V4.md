@@ -38,6 +38,7 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 - [ ] Đối chiếu datapack Stellarity đúng mã trong manifest trước khi xác nhận cấu hình phát hành.
 - [x] Đợt 13 · Chạy bộ chọn điểm sinh, lọc biome và ghép Jigsaw của Vanilla 26.3. Đủ 20 khu vực trên cả hai seed với hai cấu hình địa hình.
 - [ ] Sinh chunk thật trên nhiều seed với Paper 26.3, đối chiếu chunk cũ/mới, gói địa hình ngoài và tải lại thế giới.
+- [x] Đợt 15 · Đo sát thương đợt đầu ở 84 mẫu đấu trường, thử tường khi đủ chỗ và gọi lại cùng đợt.
 - [ ] Chơi thử đủ 20 trận, đối chiếu 55 chiêu, đo TPS khi solo và tổ đội.
 - [x] Đợt 3 · Kiểm tra 375 phần mô hình V4 trỏ đến 22 PNG trong thư mục texture vật phẩm của gói nội bộ.
 - [x] Đợt 3 · Kiểm kê đầu vào cho bộ đọc lệnh, gồm cả bàn tế, thủ hộ và vòng lặp marker.
@@ -130,6 +131,8 @@ Tại `ebb793e`, cả 19 mẫu đơn có `size: 0`. Jigsaw 26.3 dừng trước 
 [Bảng 80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv) ghi chunk khởi tạo, hướng xoay và biên khối theo từng chiều không gian. Cột `candidates` đếm các vị trí thử theo vòng vuông, không phải số chunk đã tạo hay khoảng cách gần nhất. Trên seed 0 với gói nền, Redstone Golem cần xét tới 3.892 ứng viên. Chưa tự chỉnh tần suất từ hai mẫu seed. Cần đối chiếu vị trí với chunk thật, lối ra, chất lỏng, tải lại thế giới và công trình lân cận.
 
 ## Nhật ký
+
+- Đợt 15 · 21/12/2026 · [GameTest vùng đánh](../tests/CheckV4Rituals.java) dùng người chơi Survival giả lập không giáp, cách nhau 22 tick. Với 51 đòn AI và CovenStar, 84/84 mẫu không trúng sớm ở mốc trước 2 tick, trừ đúng máu ở điểm đại diện khi đợt đầu chạm và không tính trùng khi gọi lại đợt đó. Tường đá ngăn 59/59 mẫu có điểm thử xa hơn 2,5 block. Đo riêng phần xét va chạm để tránh việc lao vào tường làm kết thúc chiêu trước khi kiểm tra. Chưa đo mọi điểm biên hay đợt đánh sau.
 
 - Đợt 14 · 21/12/2026 · [Thử chất lỏng](../tests/CheckV4Fluids.java) trên ba sân Magnetron, Forsaken và Blazing Devil. Bản trước lọt chất lỏng ở 9/48 mặt thử sau 100 tick, phần trên cửa mở tới mái. Đã khép bằng vòm cao 6–8 block. Lần chạy sau đạt 0/48 mặt bị lọt, 12/12 ô đối chứng có dòng chảy. Giữ đủ 12 cửa rộng 5 block. Chất lỏng có thể đi qua phần cửa để mở. Thử cả ba mẫu trong Overworld, chưa mô phỏng tốc độ lan dung nham riêng của Nether.
 - Đợt 14 · Ở Hullbreaker, vận tốc dọc sau khi chạm bọt của người chơi giả lập là +0,18 ở cả hai nguồn, bằng 0 trong nước thường. Trong 40 tick, đá lửa ở hai nguồn đều nổi nhanh hơn viên đối chứng. Phép thử đo phản ứng tiếp xúc, chưa xác nhận đường bơi trên client. Validator nguồn đạt 0 lỗi, 0 cảnh báo.

@@ -17,6 +17,7 @@ from prepare_boss_v4 import classpath, VERSION, CACHE
 def include_moves(dp, z, folder, base):
     """Record successful transform writes and wave dispatches in the temporary pack."""
     from v4_ai import ROTATIONS, SHOGUN, SUMMON, slots
+    from v4_patterns import aims, pattern
 
     functions = base + "function/"
     root = functions + "dp_boss/v4/"
@@ -56,12 +57,23 @@ def include_moves(dp, z, folder, base):
             source = "scoreboard players add #waves tm.misc 1\n" + source
         z.writestr(path, source)
     moves = [(SUMMON.id, "witch_kaidaia", 0, "intro")]
+    contacts = []
     for name in ROTATIONS:
         for mode, m in slots(name).items():
+            for aim in aims(m):
+                points = pattern(m, aim)
+                # Pick the furthest disk on the first wave. Check a wall when
+                # there is space between the victim and the locked origin.
+                first = min(points, key=lambda p: (p.delay, -p.x**2 - p.z**2))
+                contacts.append(
+                    f"{name} {m.key} {aim} {m.warning + first.delay} {first.x} {first.z} {m.damage}"
+                )
             if m.id != "CovenStar":
                 moves.append((m.id, name, mode, f"arena/{name}/{m.key}/begin"))
     for mode, key in enumerate(("dash", "guard", "storm"), 2):
         moves.append((SHOGUN[key].id, "master_samurai", mode, "begin/" + key))
+    assert len(set(contacts)) == len(contacts) == 84
+    (folder / "contacts.txt").write_text("\n".join(contacts))
     assert len({m[0] for m in moves}) == len(moves) == 55
     (folder / "moves.txt").write_text("".join("%s %s %s %s\n" % m for m in moves))
 
@@ -102,7 +114,7 @@ def fixture(pack, folder, fluids=False):
                     "type": "minecraft:function",
                     "environment": "minecraft:default",
                     "function": "v4:rituals",
-                    "max_ticks": 820,
+                    "max_ticks": 2700,
                     "structure": "minecraft:empty",
                 }
             ),
