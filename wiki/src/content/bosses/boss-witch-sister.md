@@ -127,9 +127,9 @@ lootTable:
     icon: "/assets/icons/eyes/witch_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/dnt_taverns.jpg"
-    caption: "Đầm Lầy Mù Sương — Vòng Tròn & Biệt Thự Phù Thủy"
-    alt: "Khu vực của Witch Sisters (Kaidaia, Malificaia, Sylvanaia)"
+  - src: "/assets/media/arenas-v4/witch-sister.webp"
+    caption: "Ba am quanh sân nghi lễ · V4 trên thế giới phẳng"
+    alt: "Witch Sisters (Kaidaia, Malificaia, Sylvanaia) — Ba am quanh sân nghi lễ"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

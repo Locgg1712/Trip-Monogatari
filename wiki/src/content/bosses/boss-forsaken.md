@@ -89,9 +89,14 @@ lootTable:
     icon: "/assets/icons/eyes/wither_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/dnt_crypts.jpg"
-    caption: "Thành Cổ Deep Dark & Đại Điện Phong Ấn"
-    alt: "Khu vực của The Forsaken"
+  - src: "/assets/media/arenas-v4/forsaken-inside.webp"
+    caption: "Vòng đá giữa đại điện (nhìn đêm) · V4 trên thế giới phẳng"
+    alt: "The Forsaken — Vòng đá giữa đại điện (nhìn đêm)"
+    kind: "gameplay"
+    version: "26.3"
+  - src: "/assets/media/arenas-v4/forsaken.webp"
+    caption: "Mái đá của đại điện · V4 trên thế giới phẳng"
+    alt: "The Forsaken — Mái đá của đại điện"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

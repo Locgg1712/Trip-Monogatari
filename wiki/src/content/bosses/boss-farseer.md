@@ -79,9 +79,9 @@ lootTable:
     icon: "/assets/icons/eyes/cryptic_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/stellarity_structures.jpg"
-    caption: "Hải Đăng The End, Tháp End & Tàu Đắm Đảo Xa"
-    alt: "Khu vực của Farseer"
+  - src: "/assets/media/arenas-v4/farseer.webp"
+    caption: "Thấu kính tím trên đài quan sát · V4 trên thế giới phẳng"
+    alt: "Farseer — Thấu kính tím trên đài quan sát"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

@@ -79,9 +79,14 @@ lootTable:
     icon: "/assets/icons/eyes/lost_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/terralith_volcano.jpg"
-    caption: "Hầm Mỏ Đá Sâu & Tiền Đồn Khai Mỏ Ngầm"
-    alt: "Khu vực của Magnetron"
+  - src: "/assets/media/arenas-v4/magnetron-inside.webp"
+    caption: "Đường ray và giàn chống hầm mỏ (nhìn đêm) · V4 trên thế giới phẳng"
+    alt: "Magnetron — Đường ray và giàn chống hầm mỏ (nhìn đêm)"
+    kind: "gameplay"
+    version: "26.3"
+  - src: "/assets/media/arenas-v4/magnetron.webp"
+    caption: "Vòm đá phủ kín khu mỏ · V4 trên thế giới phẳng"
+    alt: "Magnetron — Vòm đá phủ kín khu mỏ"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

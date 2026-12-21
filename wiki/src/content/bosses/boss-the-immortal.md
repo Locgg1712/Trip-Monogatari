@@ -89,9 +89,9 @@ lootTable:
     icon: "/assets/icons/eyes/undead_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/dnt_crypts.jpg"
-    caption: "Hầm Mộ Cổ (Catacomb) & Lăng Mộ Dưới Nghĩa Địa"
-    alt: "Khu vực của The Immortal"
+  - src: "/assets/media/arenas-v4/the-immortal.webp"
+    caption: "Lăng mộ và đường rước · V4 trên thế giới phẳng"
+    alt: "The Immortal — Lăng mộ và đường rước"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

@@ -89,9 +89,9 @@ lootTable:
     icon: "/assets/icons/eyes/corrupted_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/dnt_hideout.jpg"
-    caption: "Pháo Đài Mây Skyhold & Căn Cứ Kỵ Sĩ"
-    alt: "Khu vực của Mega Knight"
+  - src: "/assets/media/arenas-v4/mega-knight.webp"
+    caption: "Tháp canh và sân tập · V4 trên thế giới phẳng"
+    alt: "Mega Knight — Tháp canh và sân tập"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

@@ -6,6 +6,10 @@ Xem [tiến độ 55 chiêu và việc tiếp theo](Tien-do-55-chieu-boss-V4.md)
 
 ## Địa hình và bàn tế
 
+![20 đấu trường V4 trong Minecraft Java 26.3](20-dau-truong-F2.jpg)
+
+Ảnh F2 chụp trên thế giới phẳng TripTour27. Các trang boss trên wiki có [27 ảnh trong game](../wiki/public/assets/media/arenas-v4), gồm 7 góc bổ sung dùng hiệu ứng nhìn đêm. Vị trí và địa hình xung quanh khi sinh tự nhiên sẽ khác.
+
 [Xem tiến độ, biome và cách thử từng công trình](Tien-do-ban-te-va-dia-hinh-V4.md) · [Sơ đồ 20 khu vực từ NBT](mat-bang-V4.png) · [Phối cảnh đầm lầy và rừng](dam-lay-va-rung-V4.png) · [Mặt cắt hang và Nether](hang-va-nether-V4.png) · [Phối cảnh sườn núi và đồng trống](suon-nui-va-dong-trong-V4.png)
 
 Bản dựng V4 thêm công trình trong chunk mới và thay quy tắc khám phá tại công trình cũ. Luôn sao lưu thế giới trước khi thử. Khôi phục cả bản sao thế giới nếu cần hoàn tác vì các khối và thực thể đã sinh vẫn tồn tại khi gỡ gói.

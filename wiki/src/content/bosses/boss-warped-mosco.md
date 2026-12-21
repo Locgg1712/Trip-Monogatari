@@ -137,9 +137,14 @@ lootTable:
     icon: "/assets/icons/eyes/cursed_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/structory_warped.jpg"
-    caption: "Tiền Đồn & Tháp Rừng Nấm Xanh Warped (The Nether)"
-    alt: "Khu vực của Warped Mosco"
+  - src: "/assets/media/arenas-v4/warped-mosco-inside.webp"
+    caption: "Cột thân nấm và các lối vào (nhìn đêm) · V4 trên thế giới phẳng"
+    alt: "Warped Mosco — Cột thân nấm và các lối vào (nhìn đêm)"
+    kind: "gameplay"
+    version: "26.3"
+  - src: "/assets/media/arenas-v4/warped-mosco.webp"
+    caption: "Tường thân nấm xanh · V4 trên thế giới phẳng"
+    alt: "Warped Mosco — Tường thân nấm xanh"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

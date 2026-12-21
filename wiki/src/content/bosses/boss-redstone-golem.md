@@ -89,9 +89,9 @@ lootTable:
     icon: "/assets/icons/eyes/corrupted_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/terralith_yellowstone.jpg"
-    caption: "Tháp Bánh Răng Kỹ Sư & Phòng Thí Nghiệm Ngầm"
-    alt: "Khu vực của Redstone Golem"
+  - src: "/assets/media/arenas-v4/redstone-golem.webp"
+    caption: "Mỏ đá với giàn nâng · V4 trên thế giới phẳng"
+    alt: "Redstone Golem — Mỏ đá với giàn nâng"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

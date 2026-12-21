@@ -131,9 +131,9 @@ lootTable:
     note: "Hoặc rèn 100% tại Bàn Tế Rèn 3D (giữ nguyên Phù Phép)."
     icon: "/assets/weapons/astral_void_blade.png"
 gallery:
-  - src: "/assets/media/stellarity_dragon.jpg"
-    caption: "Đảo Xa The End — Xương Rồng Hư Vô, Vết Nứt & Lâu Đài End"
-    alt: "Khu vực của Void Worm"
+  - src: "/assets/media/arenas-v4/void-worm.webp"
+    caption: "Cầu thang xuống đảo End · V4 trên thế giới phẳng"
+    alt: "Void Worm — Cầu thang xuống đảo End"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

@@ -79,9 +79,9 @@ lootTable:
     icon: "/assets/icons/eyes/rogue_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/terralith_oasis.jpg"
-    caption: "Đền Đá Rừng Rậm & Phế Tích Sa Mạc"
-    alt: "Khu vực của Mimic"
+  - src: "/assets/media/arenas-v4/mimic.webp"
+    caption: "Kho đá đổ nát giữa cây xanh · V4 trên thế giới phẳng"
+    alt: "Mimic — Kho đá đổ nát giữa cây xanh"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

@@ -73,9 +73,9 @@ lootTable:
     note: "Hoặc rèn 100% tại Bàn Tế Rèn 3D (giữ nguyên Phù Phép)."
     icon: "/assets/weapons/royal_guard_tyr_shield.png"
 gallery:
-  - src: "/assets/media/dnt_hideout.jpg"
-    caption: "Dinh Thự Gỗ Tối Illager & Doanh Trại Hoàng Gia"
-    alt: "Khu vực của Royal Guard"
+  - src: "/assets/media/arenas-v4/royal-guard.webp"
+    caption: "Tường thành và cờ lam · V4 trên thế giới phẳng"
+    alt: "Royal Guard — Tường thành và cờ lam"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

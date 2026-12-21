@@ -137,9 +137,14 @@ lootTable:
     icon: "/assets/icons/eyes/guardian_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/structory_lighthouse.jpg"
-    caption: "Đại Dương Sâu — Đền Đinh Ba & Thành Phố Chìm"
-    alt: "Khu vực của Hullbreaker"
+  - src: "/assets/media/arenas-v4/hullbreaker-inside.webp"
+    caption: "Sân đá prismarine dưới nước (nhìn đêm) · V4 trên thế giới phẳng"
+    alt: "Hullbreaker — Sân đá prismarine dưới nước (nhìn đêm)"
+    kind: "gameplay"
+    version: "26.3"
+  - src: "/assets/media/arenas-v4/hullbreaker.webp"
+    caption: "Bể nước nhìn từ trên cao · V4 trên thế giới phẳng"
+    alt: "Hullbreaker — Bể nước nhìn từ trên cao"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

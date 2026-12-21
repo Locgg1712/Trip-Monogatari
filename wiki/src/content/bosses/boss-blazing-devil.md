@@ -89,9 +89,14 @@ lootTable:
     icon: "/assets/icons/eyes/nether_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/incendium_1.jpg"
-    caption: "Pháo Đài Địa Ngục, Nether Keep & Thánh Điện Rực Lửa"
-    alt: "Khu vực của Blazing Devil"
+  - src: "/assets/media/arenas-v4/blazing-devil-inside.webp"
+    caption: "Những đường đỏ trên sàn thành (nhìn đêm) · V4 trên thế giới phẳng"
+    alt: "Blazing Devil — Những đường đỏ trên sàn thành (nhìn đêm)"
+    kind: "gameplay"
+    version: "26.3"
+  - src: "/assets/media/arenas-v4/blazing-devil.webp"
+    caption: "Pháo đài gạch Nether · V4 trên thế giới phẳng"
+    alt: "Blazing Devil — Pháo đài gạch Nether"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

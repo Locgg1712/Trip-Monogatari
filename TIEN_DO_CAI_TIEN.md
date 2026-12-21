@@ -6,6 +6,8 @@
 
 **Đang ở đâu?** Đã duyệt kiến trúc **20/20 đấu trường** qua ảnh Minecraft Java 26.3 trên thế giới phẳng. Giữ nguyên thiết kế. Ưu tiên đối chiếu gói cài và thử chiến đấu trên Paper 26.3 với Vanilla Client.
 
+![20 đấu trường trong Minecraft Java 26.3](boss_studio/20-dau-truong-F2.jpg)
+
 [Tiến độ theo khu vực](boss_studio/Ke-hoach-cai-tien-dia-hinh-V4.md) · [Sơ đồ 20 khu vực](boss_studio/mat-bang-V4.png) · [Nhật ký kiểm tra](boss_studio/Tien-do-ban-te-va-dia-hinh-V4.md)
 
 [Mặt cắt đợt 1](boss_studio/mat-cat-loi-vao-V4.png) · [Phối cảnh đợt 2](boss_studio/dam-lay-va-rung-V4.png) · [Mặt cắt đợt 3](boss_studio/hang-va-nether-V4.png) · [Phối cảnh đợt 4](boss_studio/suon-nui-va-dong-trong-V4.png)
@@ -144,6 +146,7 @@ Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phầ
 
 | Mốc | Phạm vi | Kết quả | Việc tiếp theo |
 |---|---|---|---|
+| Ảnh F2 trên wiki | 14, 15 | Đã thay ảnh minh họa trên 20 trang boss bằng 27 ảnh chụp trong TripTour27. Ghi rõ 7 góc nhìn đêm. | Kiểm tra bản triển khai và bổ sung ảnh địa hình tự nhiên khi thử Paper. |
 | Duyệt kiến trúc · `714a397` | 10, 11, 14 | Minecraft Java 26.3, Spectator, Vulkan phần mềm. Người dùng duyệt 20 sân. GameTest chạy riêng. | Kiểm tra gói Stellarity, sinh chunk trên Paper và chơi đủ trận. |
 | Đợt 5 · Farseer | 10, 14 | Đài quan sát hai tầng, thấu kính tím, con ngươi sáng và bờ chắn đảo End. Đạt kiểm tra NBT và validator nguồn. | Thử đường né trên Paper. |
 | Đợt 5 · Tremorzilla | 10, 14 | Khải hoàn môn ba vòm, khán đài đổ thành dốc và hành lang bên. Đạt kiểm tra NBT và validator nguồn. | Thử đường né trên Paper. |

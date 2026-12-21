@@ -89,9 +89,9 @@ lootTable:
     icon: "/assets/icons/eyes/undead_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/structory_warped.jpg"
-    caption: "Tháp Pháp Sư Kính Màu & Dinh Thự Xám"
-    alt: "Khu vực của Morbex the Feared One"
+  - src: "/assets/media/arenas-v4/morbex-feared.webp"
+    caption: "Tháp đá đen bên cây sồi nhợt · V4 trên thế giới phẳng"
+    alt: "Morbex the Feared One — Tháp đá đen bên cây sồi nhợt"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

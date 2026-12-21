@@ -79,9 +79,9 @@ lootTable:
     icon: "/assets/icons/eyes/cold_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/structory_temple.jpg"
-    caption: "Thành Cổ Đá Trắng & Pháo Đài Băng Trên Đỉnh Tuyết"
-    alt: "Khu vực của Fair Challenger"
+  - src: "/assets/media/arenas-v4/fair-challenger.webp"
+    caption: "Vòng đấu trên nền băng · V4 trên thế giới phẳng"
+    alt: "Fair Challenger — Vòng đấu trên nền băng"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

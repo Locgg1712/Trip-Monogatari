@@ -137,9 +137,14 @@ lootTable:
     icon: "/assets/icons/eyes/nether_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/incendium_2.jpg"
-    caption: "Thành Cấm Địa & Bàn Tế Địa Ngục (Incendium Nether)"
-    alt: "Khu vực của Luxtructosaurus"
+  - src: "/assets/media/arenas-v4/luxtructosaurus-inside.webp"
+    caption: "Vòm xương và các dải magma (nhìn đêm) · V4 trên thế giới phẳng"
+    alt: "Luxtructosaurus — Vòm xương và các dải magma (nhìn đêm)"
+    kind: "gameplay"
+    version: "26.3"
+  - src: "/assets/media/arenas-v4/luxtructosaurus.webp"
+    caption: "Vách bazan cao bao quanh bàn tế · V4 trên thế giới phẳng"
+    alt: "Luxtructosaurus — Vách bazan cao bao quanh bàn tế"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

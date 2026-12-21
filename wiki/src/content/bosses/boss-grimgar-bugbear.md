@@ -89,9 +89,9 @@ lootTable:
     icon: "/assets/icons/eyes/evil_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/dnt_firewatch.jpg"
-    caption: "Trại Rừng Đen, Nhà Cây Cướp Bóc & Hang Độc"
-    alt: "Khu vực của Grimgar"
+  - src: "/assets/media/arenas-v4/grimgar-bugbear.webp"
+    caption: "Trại gỗ giữa rừng · V4 trên thế giới phẳng"
+    alt: "Grimgar — Trại gỗ giữa rừng"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

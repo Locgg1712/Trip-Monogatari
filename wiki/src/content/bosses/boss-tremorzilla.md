@@ -137,9 +137,14 @@ lootTable:
     icon: "/assets/icons/eyes/exotic_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/tremorzilla_arena.jpg"
-    caption: "Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37 — Jigsaw 2 mảnh West+East)"
-    alt: "Khu vực của Tremorzilla"
+  - src: "/assets/media/arenas-v4/tremorzilla.webp"
+    caption: "Hai tầng khán đài quanh sân cát · V4 trên thế giới phẳng"
+    alt: "Tremorzilla — Hai tầng khán đài quanh sân cát"
+    kind: "gameplay"
+    version: "26.3"
+  - src: "/assets/media/arenas-v4/tremorzilla-inside.webp"
+    caption: "Góc nhìn từ khán đài xuống sân cát (nhìn đêm) · V4 trên thế giới phẳng"
+    alt: "Tremorzilla — Góc nhìn từ khán đài xuống sân cát (nhìn đêm)"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

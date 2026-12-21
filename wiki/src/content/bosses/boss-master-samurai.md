@@ -89,9 +89,9 @@ lootTable:
     icon: "/assets/icons/eyes/magical_eye.png"
     note: "Mắt Ender 3D thuộc tiến trình 12/16 mở cổng The End."
 gallery:
-  - src: "/assets/media/structory_temple.jpg"
-    caption: "Đền Thánh Tích Cổ & Kiến Trúc Phương Đông"
-    alt: "Khu vực của Shogun — Thánh Kiếm"
+  - src: "/assets/media/arenas-v4/master-samurai.webp"
+    caption: "Cổng torii và hai cây anh đào · V4 trên thế giới phẳng"
+    alt: "Shogun — Thánh Kiếm — Cổng torii và hai cây anh đào"
     kind: "gameplay"
     version: "26.3"
 gameVersions:

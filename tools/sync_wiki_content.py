@@ -106,28 +106,41 @@ BOSS_V3_SIGNATURE = {
     "luxtructosaurus": "3 Thiên Thạch (Meteor Stomp): Phá >=2 thiên thạch trong 8s làm nứt giáp 8.0s (×1.20 DMG)! Núi Lửa chia 5 làn tia lửa, Cataclysm 3 đợt (12+12+14 DMG) & mở 3.0s ×1.25 Recovery.",
 }
 
-BOSS_HABITAT = {
-    "tremorzilla": ("/assets/media/tremorzilla_arena.jpg", "Đấu Trường La Mã Cổ Đại Tremorzilla (51×23×37 — Jigsaw 2 mảnh West+East)"),
-    "luxtructosaurus": ("/assets/media/incendium_2.jpg", "Thành Cấm Địa & Bàn Tế Địa Ngục (Incendium Nether)"),
-    "void_worm": ("/assets/media/stellarity_dragon.jpg", "Đảo Xa The End — Xương Rồng Hư Vô, Vết Nứt & Lâu Đài End"),
-    "warped_mosco": ("/assets/media/structory_warped.jpg", "Tiền Đồn & Tháp Rừng Nấm Xanh Warped (The Nether)"),
-    "hullbreaker": ("/assets/media/structory_lighthouse.jpg", "Đại Dương Sâu — Đền Đinh Ba & Thành Phố Chìm"),
-    "witch_sister": ("/assets/media/dnt_taverns.jpg", "Đầm Lầy Mù Sương — Vòng Tròn & Biệt Thự Phù Thủy"),
-    "forsaken": ("/assets/media/dnt_crypts.jpg", "Thành Cổ Deep Dark & Đại Điện Phong Ấn"),
-    "blazing_devil": ("/assets/media/incendium_1.jpg", "Pháo Đài Địa Ngục, Nether Keep & Thánh Điện Rực Lửa"),
-    "master_samurai": ("/assets/media/structory_temple.jpg", "Đền Thánh Tích Cổ & Kiến Trúc Phương Đông"),
-    "farseer": ("/assets/media/stellarity_structures.jpg", "Hải Đăng The End, Tháp End & Tàu Đắm Đảo Xa"),
-    "fair_challenger": ("/assets/media/structory_temple.jpg", "Thành Cổ Đá Trắng & Pháo Đài Băng Trên Đỉnh Tuyết"),
-    "the_immortal": ("/assets/media/dnt_crypts.jpg", "Hầm Mộ Cổ (Catacomb) & Lăng Mộ Dưới Nghĩa Địa"),
-    "blighted_marrow": ("/assets/media/dnt_crypts.jpg", "Hầm Mộ Dịch Bệnh & Hành Lang Pháo Đài Stronghold"),
-    "magnetron": ("/assets/media/terralith_volcano.jpg", "Hầm Mỏ Đá Sâu & Tiền Đồn Khai Mỏ Ngầm"),
-    "redstone_golem": ("/assets/media/terralith_yellowstone.jpg", "Tháp Bánh Răng Kỹ Sư & Phòng Thí Nghiệm Ngầm"),
-    "mega_knight": ("/assets/media/dnt_hideout.jpg", "Pháo Đài Mây Skyhold & Căn Cứ Kỵ Sĩ"),
-    "royal_guard": ("/assets/media/dnt_hideout.jpg", "Dinh Thự Gỗ Tối Illager & Doanh Trại Hoàng Gia"),
-    "grimgar_bugbear": ("/assets/media/dnt_firewatch.jpg", "Trại Rừng Đen, Nhà Cây Cướp Bóc & Hang Độc"),
-    "morbex_feared": ("/assets/media/structory_warped.jpg", "Tháp Pháp Sư Kính Màu & Dinh Thự Xám"),
-    "mimic": ("/assets/media/terralith_oasis.jpg", "Đền Đá Rừng Rậm & Phế Tích Sa Mạc"),
+ARENA_VIEWS = {
+    "master_samurai": [["master-samurai", "Cổng torii và hai cây anh đào"]],
+    "tremorzilla": [["tremorzilla", "Hai tầng khán đài quanh sân cát"], ["tremorzilla-inside", "Góc nhìn từ khán đài xuống sân cát (nhìn đêm)"]],
+    "farseer": [["farseer", "Thấu kính tím trên đài quan sát"]],
+    "mimic": [["mimic", "Kho đá đổ nát giữa cây xanh"]],
+    "royal_guard": [["royal-guard", "Tường thành và cờ lam"]],
+    "fair_challenger": [["fair-challenger", "Vòng đấu trên nền băng"]],
+    "magnetron": [["magnetron-inside", "Đường ray và giàn chống hầm mỏ (nhìn đêm)"], ["magnetron", "Vòm đá phủ kín khu mỏ"]],
+    "mega_knight": [["mega-knight", "Tháp canh và sân tập"]],
+    "redstone_golem": [["redstone-golem", "Mỏ đá với giàn nâng"]],
+    "the_immortal": [["the-immortal", "Lăng mộ và đường rước"]],
+    "grimgar_bugbear": [["grimgar-bugbear", "Trại gỗ giữa rừng"]],
+    "morbex_feared": [["morbex-feared", "Tháp đá đen bên cây sồi nhợt"]],
+    "blighted_marrow": [["blighted-marrow", "Vòm xương bên bờ đầm"]],
+    "blazing_devil": [["blazing-devil-inside", "Những đường đỏ trên sàn thành (nhìn đêm)"], ["blazing-devil", "Pháo đài gạch Nether"]],
+    "forsaken": [["forsaken-inside", "Vòng đá giữa đại điện (nhìn đêm)"], ["forsaken", "Mái đá của đại điện"]],
+    "witch_sister": [["witch-sister", "Ba am quanh sân nghi lễ"]],
+    "warped_mosco": [["warped-mosco-inside", "Cột thân nấm và các lối vào (nhìn đêm)"], ["warped-mosco", "Tường thân nấm xanh"]],
+    "hullbreaker": [["hullbreaker-inside", "Sân đá prismarine dưới nước (nhìn đêm)"], ["hullbreaker", "Bể nước nhìn từ trên cao"]],
+    "void_worm": [["void-worm", "Cầu thang xuống đảo End"]],
+    "luxtructosaurus": [["luxtructosaurus-inside", "Vòm xương và các dải magma (nhìn đêm)"], ["luxtructosaurus", "Vách bazan cao bao quanh bàn tế"]],
 }
+
+
+def arena_gallery(bid, boss_title):
+    return [
+        {
+            "src": f"/assets/media/arenas-v4/{name}.webp",
+            "caption": f"{caption} · V4 trên thế giới phẳng",
+            "alt": f"{boss_title} — {caption}",
+            "kind": "gameplay",
+            "version": "26.3",
+        }
+        for name, caption in ARENA_VIEWS[bid]
+    ]
 
 
 def slug_id(raw: str) -> str:
@@ -435,16 +448,7 @@ def main() -> int:
             summon_relic_icon = summon_icon_candidate if asset_exists(summon_icon_candidate) else None
             summon_grid = build_grid(b["summon"]["recipe"]["pattern"], b["summon"]["recipe"]["key"])
 
-        hab_img, hab_cap = BOSS_HABITAT.get(bid, ("/assets/media/dnt_crypts.jpg", b["spawn_note"]))
-        gallery = []
-        if asset_exists(hab_img):
-            gallery.append({
-                "src": hab_img,
-                "caption": hab_cap,
-                "alt": f"Khu vực của {boss_title}",
-                "kind": "gameplay",
-                "version": "26.3",
-            })
+        gallery = arena_gallery(bid, boss_title)
 
         related = ["mechanic-boss-v3", "guide-boss-combat-tier"]
         if sig_w:
