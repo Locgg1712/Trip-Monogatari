@@ -1,5 +1,10 @@
 # Start or Resume The Trial of Freedom (Thử Thách Tự Do) from player's saved checkpoint (tm.trial_cp 0..4)
 execute if score @s tm.elem_air_state matches 5.. run return run dialog show @s trip_monogatari:sentinel_air_confirmed
+execute unless score @s tm.pid matches 1.. run function trip_monogatari:survival/assign_pid
+execute if score @s tm.sr_trial_id matches 3 unless score @s tm.cp_air matches 0..5 run scoreboard players operation @s tm.cp_air = @s tm.trial_cp
+execute unless score @s tm.cp_air matches 0..4 run scoreboard players set @s tm.cp_air 0
+scoreboard players operation @s tm.trial_cp = @s tm.cp_air
+execute unless score @s tm.sr_trial_id matches 3 run scoreboard players set @s tm.trial_fails 0
 scoreboard players set @s tm.elem_air_state 4
 scoreboard players set @s tm.sr_trial_id 3
 execute unless score @s tm.trial_cp matches 0..4 run scoreboard players set @s tm.trial_cp 0

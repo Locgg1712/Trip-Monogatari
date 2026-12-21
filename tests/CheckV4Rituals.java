@@ -428,6 +428,143 @@ class CheckV4Rituals {
         }
     }
 
+    void clickNodes(ServerPlayer player, int... indices) {
+        for (int index : indices) {
+            String target = "@n[type=interaction,tag=tm.tr_idx_" + index + ",distance=..96]";
+            check("if entity " + target);
+            command("tp @a " + target);
+            var node = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Interaction.class,
+                player.getBoundingBox().inflate(0.1)).stream()
+                .filter(n -> n.position().distanceToSqr(player.position()) < 0.01).findFirst().orElseThrow();
+            node.interact(player, net.minecraft.world.InteractionHand.MAIN_HAND, Vec3.ZERO);
+            net.minecraft.advancements.triggers.CriteriaTriggers.PLAYER_INTERACTED_WITH_ENTITY.trigger(
+                player, net.minecraft.world.item.ItemStack.EMPTY, node);
+            check("unless entity @a[advancements={trip_monogatari:event/spirit_interact_npc=true}]");
+            check("unless entity @e[type=interaction,tag=tm.tr_v3,distance=..96,nbt={interaction:{}}]");
+            check("if score #nid tm.sr_node_id matches " + index);
+        }
+    }
+
+    void progression(ServerPlayer player) {
+        command("tp @a ~ ~ ~");
+        command("scoreboard objectives add tm.pid dummy");
+        command("scoreboard objectives add tm.cfg dummy");
+        command("function trip_monogatari:classes/init");
+        command("function trip_monogatari:spirit_realm/init");
+        String as = "execute as @a at @s run function trip_monogatari:";
+        String trial = as + "spirit_realm/";
+        String air = trial + "air/gale_sentinel/";
+        String water = trial + "water/tideborn_warden/";
+        String earth = trial + "earth/rootwarden/";
+        command(air + "trial_start");
+        check("if score @p tm.sr_trial_stage matches 1");
+        check("if score @n[type=interaction,tag=tm.tr_idx_3] tm.pid = @p tm.pid");
+        clickNodes(player, 1, 3, 2);
+        check("unless score @p tm.trial_fails matches 1..");
+        check("if score @p tm.cp_air matches 1");
+        command(water + "trial_start");
+        check("if score @p tm.sr_trial_stage matches 1");
+        command(air + "trial_start");
+        check("if score @p tm.sr_trial_stage matches 2");
+        clickNodes(player, 1, 2, 3, 4);
+        check("if score @p tm.sr_trial_stage matches 3");
+        clickNodes(player, 1, 1, 2, 2, 3, 3);
+        check("if score @p tm.sr_trial_stage matches 4");
+        clickNodes(player, 1, 1, 2);
+        check("if score @p tm.elem_air_state matches 5");
+        command("tp @a ~ ~ ~");
+        command(water + "trial_start");
+        clickNodes(player, 1, 2, 3);
+        clickNodes(player, 1, 1, 2, 2, 3, 3, 4, 4);
+        check("if score @p tm.sr_trial_stage matches 3");
+        clickNodes(player, 1, 2, 3, 4);
+        check("if score @p tm.sr_trial_stage matches 4");
+        for (int i = 0; i < 10; i++) {
+            clickNodes(player, 2);
+            command(water + "stage_d_tick");
+        }
+        check("if score @p tm.sr_trial_stage matches 5");
+        for (int i = 1; i <= 3; i++) {
+            for (int t = 0; t < 4; t++) command(water + "stage_e_tick");
+            clickNodes(player, 1);
+            if (i < 3) check("if score @p tm.sr_trial_prog matches " + i);
+        }
+        check("if score @p tm.elem_water_state matches 5");
+        check("unless entity @a[tag=tm.spirit_soul_granted.WATER]");
+        command("tp @a ~ ~ ~");
+        command(earth + "trial_start");
+        clickNodes(player, 1, 2, 3, 4);
+        clickNodes(player, 1, 2, 3, 4, 5, 6);
+        check("if score @p tm.sr_trial_stage matches 3");
+        clickNodes(player, 1, 5, 1, 5, 2, 5, 3, 5, 4);
+        check("if score @p tm.sr_trial_stage matches 4");
+        for (int i : new int[]{2, 1, 2}) {
+            command("scoreboard players set @a tm.trial_phase 4");
+            command(earth + "stage_d_tick");
+            check("if score @p tm.trial_sub matches " + i);
+        }
+        check("if score @p tm.trial_bal matches 3");
+        for (int i : new int[]{2, 1, 2}) {
+            clickNodes(player, i);
+            for (int t = 0; t < 6; t++) command(earth + "stage_d_tick");
+        }
+        clickNodes(player, 1, 2);
+        check("if score @p tm.elem_earth_state matches 5");
+        command("tp @a ~ ~ ~");
+        String fire = trial + "fire/ignis_warden/";
+        command(fire + "trial_start");
+        clickNodes(player, 3, 1, 2, 3, 1, 2, 3);
+        check("if score @p tm.sr_trial_stage matches 4");
+        for (int i = 0; i < 12; i++) {
+            clickNodes(player, 2);
+            command(fire + "stage_d_tick");
+        }
+        clickNodes(player, 1, 2, 3);
+        check("if score @p tm.elem_fire_state matches 5");
+        check("unless entity @e[tag=tm.trial_ent,distance=..96]");
+        command("tp @a ~ ~ ~");
+        command("effect clear @a");
+        command("give @p stone 2304");
+        command(trial + "trials/reward_air");
+        check("if score @p tm.elem_air_state matches 5");
+        check("unless entity @a[tag=tm.spirit_soul_granted.AIR]");
+        command("clear @a stone");
+        int souls = 0;
+        for (String element : new String[]{"air", "earth", "fire", "water"}) {
+            command(trial + "trials/reward_" + element);
+            command(trial + "trials/reward_" + element);
+            check("if score @p tm.elem_" + element + "_state matches 7");
+            check("if entity @p[tag=tm.spirit_soul_granted." + element.toUpperCase(java.util.Locale.ROOT) + "]");
+            command("execute store result score #count tm.misc run clear @p flint 0");
+            check("if score #count tm.misc matches " + (++souls));
+        }
+        command("clear @a flint");
+        String cls = as + "classes/";
+        for (int branch = 0; branch < 15; branch++) {
+            command("scoreboard players set @a tm.skill_pts_earned 15");
+            command("scoreboard players set @a tm.skill_pts 15");
+            int select = 11 + branch / 3, first = 101 + branch * 3, top = 146 + branch;
+            for (int code : new int[]{select, top, first, first+1, first+2, top, top}) {
+                command("scoreboard players set @a tm_class " + code);
+                command(cls + "handle_trigger");
+            }
+            check("if score @p tm.skill_pts_spent matches 9");
+            check("if score @p tm.skill_pts matches 6");
+            // Give excess points to isolate the one-specialization rule from the cap.
+            int sibling = (branch / 3) * 3 + (branch + 1) % 3;
+            command("scoreboard players set @a tm.skill_pts 9");
+            for (int code : new int[]{101 + sibling*3, 102 + sibling*3, 103 + sibling*3, 146 + sibling}) {
+                command("scoreboard players set @a tm_class " + code);
+                command(cls + "handle_trigger");
+            }
+            check("if score @p tm.skill_pts_spent matches 15");
+            command(cls + "respec");
+            check("if score @p tm.skill_pts matches 15");
+            check("if score @p tm.skill_pts_spent matches 0");
+        }
+        System.out.println("OK progression: 20 trial stages, checkpoints, 4 one-time souls and 15 specializations");
+    }
+
     void run() {
         // The stock in-level helper hardcodes creative mode in 26.3. Use the
         // Survival mock with the same in-memory GameTest transport instead.
@@ -447,8 +584,9 @@ class CheckV4Rituals {
         check("unless entity @a[predicate=trip_monogatari:v4_quiet]");
         // Vanilla place checks the unrotated extent from each rotated origin.
         command("forceload add ~-32 ~-32 ~56 ~76");
+        helper.runAtTickTime(10, () -> progression(player));
         for (var scene : Scenario.values()) {
-            int base = 1 + 64 * scene.ordinal();
+            int base = 12 + 64 * scene.ordinal();
             helper.runAtTickTime(base, () -> start(scene));
             for (int t = 1; t <= 60; t++) {
                 int tick = t;
@@ -464,7 +602,7 @@ class CheckV4Rituals {
             }
             helper.runAtTickTime(base + 61, () -> finish(scene));
         }
-        int end = 64 * Scenario.values().length;
+        int end = 11 + 64 * Scenario.values().length;
         helper.runAtTickTime(end, () -> rotatedArena("clockwise_90", 23, -25, 0, 26));
         helper.runAtTickTime(end + 2, () -> rotatedArena("180", 25, 23, -26, 0));
         helper.runAtTickTime(end + 4, () -> rotatedArena("counterclockwise_90", -23, 25, 0, -26));

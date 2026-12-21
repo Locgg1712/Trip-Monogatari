@@ -27,11 +27,17 @@ scoreboard objectives add tm.sp_alt_x dummy
 scoreboard objectives add tm.sp_alt_y dummy
 scoreboard objectives add tm.sp_alt_z dummy
 scoreboard objectives add tm.sr_node_id dummy
+scoreboard objectives add tm.tr_el dummy
+scoreboard objectives add tm.tr_st dummy
 scoreboard objectives add tm.elem_fire_state dummy
 scoreboard objectives add tm.elem_water_state dummy
 scoreboard objectives add tm.elem_air_state dummy
 scoreboard objectives add tm.elem_earth_state dummy
 scoreboard objectives add tm.trial_cp dummy
+scoreboard objectives add tm.cp_fire dummy
+scoreboard objectives add tm.cp_water dummy
+scoreboard objectives add tm.cp_air dummy
+scoreboard objectives add tm.cp_earth dummy
 scoreboard objectives add tm.trial_fails dummy
 scoreboard objectives add tm.trial_sub dummy
 scoreboard objectives add tm.trial_phase dummy

@@ -1,11 +1,10 @@
 # Route trial node clicks strictly to the player's active element & stage (1..5)
 scoreboard players set #nid tm.sr_node_id 0
-execute if entity @e[type=minecraft:interaction,tag=tm.tr_v3,tag=tm.tr_idx_1,distance=..4.5] run scoreboard players set #nid tm.sr_node_id 1
-execute if entity @e[type=minecraft:interaction,tag=tm.tr_v3,tag=tm.tr_idx_2,distance=..4.5] run scoreboard players set #nid tm.sr_node_id 2
-execute if entity @e[type=minecraft:interaction,tag=tm.tr_v3,tag=tm.tr_idx_3,distance=..4.5] run scoreboard players set #nid tm.sr_node_id 3
-execute if entity @e[type=minecraft:interaction,tag=tm.tr_v3,tag=tm.tr_idx_4,distance=..4.5] run scoreboard players set #nid tm.sr_node_id 4
-execute if entity @e[type=minecraft:interaction,tag=tm.tr_v3,tag=tm.tr_idx_5,distance=..4.5] run scoreboard players set #nid tm.sr_node_id 5
-execute if entity @e[type=minecraft:interaction,tag=tm.tr_v3,tag=tm.tr_idx_6,distance=..4.5] run scoreboard players set #nid tm.sr_node_id 6
+execute unless score @s tm.sr_trial_id matches 1..4 run return 0
+scoreboard players operation #owner tm.pid = @s tm.pid
+tag @s add tm.tr_clicker
+execute as @e[type=minecraft:interaction,tag=tm.tr_v3,distance=..6] if score @s tm.pid = #owner tm.pid if score @s tm.tr_el = @a[tag=tm.tr_clicker,limit=1] tm.sr_trial_id if score @s tm.tr_st = @a[tag=tm.tr_clicker,limit=1] tm.sr_trial_stage run function trip_monogatari:spirit_realm/trials/read_click
+tag @s remove tm.tr_clicker
 execute if score #nid tm.sr_node_id matches 0 run return 0
 execute if score @s tm.sr_trial_id matches 1 if score @s tm.sr_trial_stage matches 1 run return run function trip_monogatari:spirit_realm/fire/ignis_warden/stage_a_click
 execute if score @s tm.sr_trial_id matches 1 if score @s tm.sr_trial_stage matches 2 run return run function trip_monogatari:spirit_realm/fire/ignis_warden/stage_b_click

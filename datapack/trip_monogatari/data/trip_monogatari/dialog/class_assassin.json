@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Tốc độ Ẩn Ảnh, nhát chém khai cuộc Chí Mạng và thân pháp Độc Ảnh né tránh linh hoạt.\n• Ẩn Ảnh (Tốc Độ / Ẩn Thân): Bộ Pháp Ẩn Thân [1đ] → Rơi Như Bóng Đêm [2đ] → Hòa Vào Bóng Tối [3đ]\n• Chí Mạng (Đòn Khai Cuộc): Đòn Rạch Chớp Nhoáng [1đ] → Mũi Dao Chí Tử [2đ] → Ám Sát Khai Cuộc [3đ]\n• Độc Ảnh (Linh Hoạt / Né Tránh): Phản Xạ Nhạy Bén [1đ] → Độc Dược Linh Hoạt [2đ] → Thân Ảnh Khó Lường [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
+        "text": "Tốc độ Ẩn Ảnh, nhát chém khai cuộc Chí Mạng và thân pháp Độc Ảnh né tránh linh hoạt.\nT4 · Chọn 1 chuyên tinh. Tẩy điểm để đổi nhánh và hoàn lại SP.\n• Ẩn Ảnh (Tốc Độ / Ẩn Thân): Bộ Pháp Ẩn Thân [1đ] → Rơi Như Bóng Đêm [2đ] → Hòa Vào Bóng Tối [3đ] → Vượt Mái [3đ]\n• Chí Mạng (Đòn Khai Cuộc): Đòn Rạch Chớp Nhoáng [1đ] → Mũi Dao Chí Tử [2đ] → Ám Sát Khai Cuộc [3đ] → Áp Sát [3đ]\n• Độc Ảnh (Linh Hoạt / Né Tránh): Phản Xạ Nhạy Bén [1đ] → Độc Dược Linh Hoạt [2đ] → Thân Ảnh Khó Lường [3đ] → Thoát Hiểm [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
         "color": "gray"
       }
     }
@@ -17,6 +17,9 @@
   "columns": 3,
   "actions": [
     {
+      "tooltip": {
+        "text": "+4% Tốc chạy & +15% Tốc độ di chuyển khi ngồi."
+      },
       "label": {
         "text": "[T1·1đ] Bộ Pháp Ẩn Thân (Ẩn Ảnh)",
         "color": "#22D3EE"
@@ -27,6 +30,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+5% Tốc độ đánh."
+      },
       "label": {
         "text": "[T1·1đ] Đòn Rạch Chớp Nhoáng (Chí Mạng)",
         "color": "#38BDF8"
@@ -37,6 +43,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+1.0 Giáp & +0.25 Tầm với đánh."
+      },
       "label": {
         "text": "[T1·1đ] Phản Xạ Nhạy Bén (Độc Ảnh)",
         "color": "#14B8A6"
@@ -47,6 +56,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+2.5 block rơi an toàn & -15% Sát thương rơi."
+      },
       "label": {
         "text": "[T2·2đ] Rơi Như Bóng Đêm (Ẩn Ảnh)",
         "color": "#22D3EE"
@@ -57,6 +69,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+5% Sát thương & +5% Tốc độ đánh."
+      },
       "label": {
         "text": "[T2·2đ] Mũi Dao Chí Tử (Chí Mạng)",
         "color": "#38BDF8"
@@ -67,6 +82,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+1.5 May mắn; đòn đánh gây Độc I (3s) lên quái (6s CD)."
+      },
       "label": {
         "text": "[T2·2đ] Độc Dược Linh Hoạt (Độc Ảnh)",
         "color": "#14B8A6"
@@ -77,6 +95,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+6% Tốc chạy & +10% Tốc độ di chuyển khi ngồi."
+      },
       "label": {
         "text": "[T3·3đ] Hòa Vào Bóng Tối (Ẩn Ảnh)",
         "color": "#22D3EE"
@@ -87,6 +108,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+6% Sát thương; ra đòn nhận Tốc Độ I (2s) & +2 sát thương phụ (4s CD)."
+      },
       "label": {
         "text": "[T3·3đ] Ám Sát Khai Cuộc (Chí Mạng)",
         "color": "#38BDF8"
@@ -97,6 +121,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+2 Máu tối đa, +4% Tốc đánh & +0.5 Độ cao bước."
+      },
       "label": {
         "text": "[T3·3đ] Thân Ảnh Khó Lường (Độc Ảnh)",
         "color": "#14B8A6"
@@ -104,6 +131,45 @@
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_class set 145"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+0,25 khối bước cao."
+      },
+      "label": {
+        "text": "[T4·3đ] Vượt Mái (Ẩn Ảnh)",
+        "color": "#22D3EE"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 158"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+3% tốc độ di chuyển."
+      },
+      "label": {
+        "text": "[T4·3đ] Áp Sát (Chí Mạng)",
+        "color": "#38BDF8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 159"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+1 khối rơi an toàn."
+      },
+      "label": {
+        "text": "[T4·3đ] Thoát Hiểm (Độc Ảnh)",
+        "color": "#14B8A6"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 160"
       }
     },
     {

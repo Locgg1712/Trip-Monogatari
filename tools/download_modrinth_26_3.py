@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Download & SHA-512 verify official Minecraft 26.3 Datapacks, Resource Packs,
-and BetterModel (Paper 26.3) from the public Modrinth v2 API.
+and GravesX (Paper 26.3) from the public Modrinth v2 API.
 
 Usage:
   python tools/download_modrinth_26_3.py
@@ -10,21 +10,16 @@ from __future__ import annotations
 
 import hashlib
 import json
-import shutil
 import sys
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(r"c:\Users\Admin\Downloads\Trip Monogatari")
+ROOT = Path(__file__).resolve().parents[1]
 DP_DIR = ROOT / "external-packs" / "datapacks-26.3"
 RP_DIR = ROOT / "external-packs" / "resourcepacks-26.3"
 PLUGINS_DIR = ROOT / "server-plugins"
 MANIFEST_PATH = ROOT / "external-packs" / "MANIFEST_26_3.json"
-
-LOCAL_STELLARITY_DIR = Path(
-    r"C:\Users\Admin\.gemini\antigravity\brain\00015c38-979f-4260-ad66-ad903c299ca5\scratch\stellarity_src"
-)
 
 HEADERS = {"User-Agent": "TripMonogatari-PackBuilder/1.0 (Paper-26.3)"}
 GAME_VERSION = "26.3"
@@ -72,7 +67,6 @@ SEARCH_DATAPACKS = [
 ]
 
 PLUGIN_SPECS = [
-    {"slug": "bettermodel", "loader": "paper", "category": "boss_model_engine", "replaces": "3D .bbmodel renderer for MythicMobs"},
     {"slug": "gravesx", "loader": "paper", "category": "death_graves", "replaces": "Corpse / Tombstone Mod (Bia Mộ Giữ Đồ 3D khi chết)"},
 ]
 
@@ -99,12 +93,11 @@ def download_file(url: str, dest: Path, expected_sha512: str | None = None) -> b
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = resp.read()
-    dest.write_bytes(data)
     if expected_sha512:
-        actual = sha512_file(dest)
+        actual = hashlib.sha512(data).hexdigest()
         if actual != expected_sha512:
-            dest.unlink(missing_ok=True)
             raise RuntimeError(f"SHA-512 mismatch for {dest.name}: {actual} != {expected_sha512}")
+    dest.write_bytes(data)
     print(f"  [OK]     {dest.name} ({len(data):,} bytes)")
     return True
 
@@ -159,34 +152,18 @@ def main() -> int:
         "failures": [],
     }
 
-    # 1. Copy local Stellarity 6.0.1 DP + RP first
-    print("=== Copying local Stellarity 6.0.1 ===")
-    for fname, target_dir, bucket in [
-        ("Stellarity-6.0.1.zip", DP_DIR, "datapacks"),
-        ("Stellarity-6.0.1-RP.zip", RP_DIR, "resourcepacks"),
-    ]:
-        src = LOCAL_STELLARITY_DIR / fname
-        dst = target_dir / fname
-        if src.exists():
-            if not dst.exists() or dst.stat().st_size != src.stat().st_size:
-                shutil.copy2(src, dst)
-            print(f"  [LOCAL]  {dst.name} ({dst.stat().st_size:,} bytes)")
-            manifest[bucket].append(
-                {
-                    "slug": "stellarity",
-                    "category": "worldgen_end",
-                    "replaces": "Better End + Tru.e Ending",
-                    "version_number": "6.0.1",
-                    "file": str(dst.relative_to(ROOT)).replace("\\", "/"),
-                    "sha512": sha512_file(dst),
-                    "source": "https://modrinth.com/datapack/stellarity",
-                }
-            )
-        else:
-            # Fallback to Modrinth download
-            DATAPACK_SPECS.insert(
-                3, {"slug": "stellarity", "category": "worldgen_end", "replaces": "Better End + Tru.e Ending"}
-            )
+    # Pin both assets independently. Never replace a curated RP with the latest DP.
+    locked = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    for bucket in ("datapacks", "resourcepacks"):
+        pack = next(entry for entry in locked[bucket] if entry["slug"] == "stellarity")
+        target = ROOT / pack["file"]
+        if not target.exists() or sha512_file(target) != pack["sha512"]:
+            url = pack.get("url")
+            if not url:
+                version = api_get(f"https://api.modrinth.com/v2/version_file/{pack['sha512']}?algorithm=sha512")
+                url = next(f["url"] for f in version["files"] if f["hashes"]["sha512"] == pack["sha512"])
+            download_file(url, target, pack["sha512"])
+        manifest[bucket].append(pack)
 
     # 2. Discover search-based datapacks (e.g. Fast Leaf Decay MD22)
     print("\n=== Resolving Search-Based Datapacks (26.3) ===")
@@ -262,7 +239,7 @@ def main() -> int:
 
     # 4. Also check if Crop & Kettle has a separate companion resourcepack project or link
     # (already checked all attached files in ver['files'], plus check dependencies)
-    print("\n=== Downloading Paper 26.3 Plugins (BetterModel, GravesX) ===")
+    print("\n=== Downloading Paper 26.3 Plugins (GravesX) ===")
     for spec in PLUGIN_SPECS:
         slug = spec["slug"]
         print(f"-> {slug} ({spec['loader']})")

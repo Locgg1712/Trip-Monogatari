@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Bức tường Thánh Thuẫn, hào quang Hộ Vệ giải hiệu ứng cho tổ đội và phản chấn Trừng Phạt.\n• Thánh Thuẫn (Giáp / Phòng Thủ): Giáp Thánh Khởi Nguyên [1đ] → Bức Tường Không Lùi [2đ] → Thánh Thuẫn Bất Hoại [3đ]\n• Hộ Vệ (Hào Quang / Thanh Tẩy): Trái Tim Hộ Vệ [1đ] → Hào Quang Cổ Vũ [2đ] → Thánh Quang Thanh Tẩy [3đ]\n• Trừng Phạt (Phản Đòn / Chống Chịu): Chùy Thánh Trừng Phạt [1đ] → Thân Xác Chống Nổ [2đ] → Phán Quyết Phản Chấn [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
+        "text": "Bức tường Thánh Thuẫn, hào quang Hộ Vệ giải hiệu ứng cho tổ đội và phản chấn Trừng Phạt.\nT4 · Chọn 1 chuyên tinh. Tẩy điểm để đổi nhánh và hoàn lại SP.\n• Thánh Thuẫn (Giáp / Phòng Thủ): Giáp Thánh Khởi Nguyên [1đ] → Bức Tường Không Lùi [2đ] → Thánh Thuẫn Bất Hoại [3đ] → Tường Thành [3đ]\n• Hộ Vệ (Hào Quang / Thanh Tẩy): Trái Tim Hộ Vệ [1đ] → Hào Quang Cổ Vũ [2đ] → Thánh Quang Thanh Tẩy [3đ] → Dẫn Quân [3đ]\n• Trừng Phạt (Phản Đòn / Chống Chịu): Chùy Thánh Trừng Phạt [1đ] → Thân Xác Chống Nổ [2đ] → Phán Quyết Phản Chấn [3đ] → Phản Kích [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
         "color": "gray"
       }
     }
@@ -17,6 +17,9 @@
   "columns": 3,
   "actions": [
     {
+      "tooltip": {
+        "text": "+1.5 Giáp phòng thủ."
+      },
       "label": {
         "text": "[T1·1đ] Giáp Thánh Khởi Nguyên (Thánh Thuẫn)",
         "color": "#FBBF24"
@@ -27,6 +30,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+2 Máu tối đa (+1 Tim)."
+      },
       "label": {
         "text": "[T1·1đ] Trái Tim Hộ Vệ (Hộ Vệ)",
         "color": "#FDE047"
@@ -37,6 +43,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+4% Sát thương tấn công."
+      },
       "label": {
         "text": "[T1·1đ] Chùy Thánh Trừng Phạt (Trừng Phạt)",
         "color": "#D97706"
@@ -47,6 +56,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+1.5 Độ cứng giáp & +15% Kháng đẩy lùi."
+      },
       "label": {
         "text": "[T2·2đ] Bức Tường Không Lùi (Thánh Thuẫn)",
         "color": "#FBBF24"
@@ -57,6 +69,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "Mỗi 6s ban Hồi Máu I (3s) cho đồng đội trong bán kính 8 block."
+      },
       "label": {
         "text": "[T2·2đ] Hào Quang Cổ Vũ (Hộ Vệ)",
         "color": "#FDE047"
@@ -67,6 +82,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+10% Kháng đẩy lùi & +20% Kháng hất tung vụ nổ."
+      },
       "label": {
         "text": "[T2·2đ] Thân Xác Chống Nổ (Trừng Phạt)",
         "color": "#D97706"
@@ -77,6 +95,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+2.5 Giáp & +2 Máu tối đa."
+      },
       "label": {
         "text": "[T3·3đ] Thánh Thuẫn Bất Hoại (Thánh Thuẫn)",
         "color": "#FBBF24"
@@ -87,6 +108,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+1.5 Độ cứng giáp; mỗi 8s xóa Độc/Suy Yếu/Chậm quanh 8 block."
+      },
       "label": {
         "text": "[T3·3đ] Thánh Quang Thanh Tẩy (Hộ Vệ)",
         "color": "#FDE047"
@@ -97,6 +121,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+2 Máu tối đa; bị đánh phát xung 2 sát thương phép 4b (5s CD)."
+      },
       "label": {
         "text": "[T3·3đ] Phán Quyết Phản Chấn (Trừng Phạt)",
         "color": "#D97706"
@@ -104,6 +131,45 @@
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_class set 136"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+10% kháng đẩy lùi do nổ."
+      },
+      "label": {
+        "text": "[T4·3đ] Tường Thành (Thánh Thuẫn)",
+        "color": "#FBBF24"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 155"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+3% tốc độ di chuyển."
+      },
+      "label": {
+        "text": "[T4·3đ] Dẫn Quân (Hộ Vệ)",
+        "color": "#FDE047"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 156"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+4% tốc độ đánh."
+      },
+      "label": {
+        "text": "[T4·3đ] Phản Kích (Trừng Phạt)",
+        "color": "#D97706"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 157"
       }
     },
     {

@@ -7,8 +7,9 @@
       "replaces": "Better End + Tru.e Ending",
       "version_number": "6.0.1",
       "file": "external-packs/datapacks-26.3/Stellarity-6.0.1.zip",
-      "sha512": "3cabac89d7ebdf734712b1a9d46cd1db6410cbb8cd0ee9f27cb7a2050511a0feb6a0803e2b7cdd567634f9b42b0ce969f3c69f6b57e29366699afc9c6812d44d",
-      "source": "https://modrinth.com/datapack/stellarity"
+      "sha512": "6795c8742db98149e2f0f713786da1bb192c2b0539091928946368b0811d594ca46f239fea7a27cd3c10923ed3a698b7882c33f1905d074ea088dea09f03fedf",
+      "url": "https://cdn.modrinth.com/data/bZgeDzN8/versions/oNpN3EJL/Stellarity-6.0.1.zip",
+      "source": "https://modrinth.com/datapack/stellarity/version/oNpN3EJL"
     },
     {
       "slug": "terralith",

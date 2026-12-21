@@ -124,6 +124,19 @@ def fixture(pack, folder, fluids=False):
         include = tuple(
             base + prefix
             for prefix in (
+                "function/classes/",
+                "predicate/ability/is_sneaking.json",
+                "function/spirit_realm/trials/",
+                "function/spirit_realm/init.mcfunction",
+                "function/spirit_realm/on_interact_dispatch.mcfunction",
+                "function/survival/assign_pid.mcfunction",
+                "advancement/event/spirit_interact_npc.json",
+                "advancement/event/root.json",
+                "loot_table/item/spirit/",
+                "dialog/class_",
+                "dialog/spirit_",
+                "dialog/sentinel_",
+                *(f"function/spirit_realm/{element}/" for element in ("air", "earth", "fire", "water")),
                 "function/summon_altar/",
                 "tags/block/v4_",
                 "structure/sanctuary_",

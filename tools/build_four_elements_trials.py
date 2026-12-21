@@ -19,7 +19,6 @@ Strictly implements specs/four_elements/00..04:
 from __future__ import annotations
 
 import json
-import shutil
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -299,8 +298,6 @@ def build_dialogs_for_elem(s: ElemSpec) -> None:
 def build_element_trial_functions(s: ElemSpec) -> None:
     el = s.el
     base = DP_FN / "spirit_realm" / el
-    if base.exists():
-        shutil.rmtree(base)
 
     # ------------------------------------------------------------------
     # Spirit functions: interact, goto_sentinel, return_from_sentinel, ritual
@@ -330,7 +327,7 @@ def build_element_trial_functions(s: ElemSpec) -> None:
         f"execute unless score @s tm.elem_{el}_state matches 3.. run scoreboard players set @s tm.elem_{el}_state 3",
         # Ensure Sentinel rig exists nearby (spawns 16 blocks east on trial platform if not already spawned!)
         f"execute unless entity @e[type=minecraft:interaction,tag=tm.sentinel_npc.{el},distance=..48] positioned ~16 ~ ~ run function trip_monogatari:spirit_realm/entities/{s.sentinel_id}/spawn",
-        f"execute as @n[type=minecraft:interaction,tag=tm.sentinel_npc.{el},distance=..48] at @s run tp @p[distance=..52] ~-3 ~ ~ facing entity @s eyes",
+        f"execute at @n[type=minecraft:interaction,tag=tm.sentinel_npc.{el},distance=..48] run tp @s ~-3 ~ ~ facing ~ ~1 ~",
         f"playsound minecraft:entity.enderman.teleport player @s ~ ~ ~ 0.5 1.3",
         f'tellraw @s [{{"text":"[{s.spirit_name}] ","color":"{s.color}","bold":true}},{{"text":"Hãy trò chuyện với {s.sentinel_name} để bắt đầu {s.trial_title}.","color":"white"}}]',
         f"dialog show @s trip_monogatari:sentinel_{el}_hub",
@@ -339,7 +336,7 @@ def build_element_trial_functions(s: ElemSpec) -> None:
     write_fn(sp_dir / "return_to_spirit.mcfunction", [
         f"# Return path from {s.sentinel_name} back to {s.spirit_name}",
         f"execute if score @s tm.sr_trial_id matches {s.idx} run function trip_monogatari:spirit_realm/trials/cleanup_player",
-        f"execute as @n[type=minecraft:interaction,tag=tm.spirit_npc.{el},distance=..64] at @s run tp @p[distance=..68] ~-3 ~ ~ facing entity @s eyes",
+        f"execute at @n[type=minecraft:interaction,tag=tm.spirit_npc.{el},distance=..64] run tp @s ~-3 ~ ~ facing ~ ~1 ~",
         f"playsound {s.sound_chime} player @s ~ ~ ~ 0.7 1.25",
         f'tellraw @s [{{"text":"[{s.sentinel_name}] ","color":"{s.color}","bold":true}},{{"text":"Lối về {s.spirit_point} đã mở. Hãy tiến lại trò chuyện với {s.spirit_name}.","color":"white"}}]',
     ])
@@ -350,12 +347,13 @@ def build_element_trial_functions(s: ElemSpec) -> None:
         f"execute unless score @s tm.elem_{el}_state matches 5..6 run return run tellraw @s [{{\"text\":\"[{s.spirit_name}] \",\"color\":\"{s.color}\",\"bold\":true}},{{\"text\":\"Ngươi cần hoàn thành 5 giai đoạn cùng {s.sentinel_name} trước khi nhận lễ công nhận.\",\"color\":\"yellow\"}}]",
         f"execute unless entity @s[tag=tm.spirit_sentinel_confirmed.{s.el_upper}] run return 0",
         f"execute if entity @s[tag=tm.spirit_soul_granted.{s.el_upper}] run return run dialog show @s trip_monogatari:spirit_{el}_blessed",
+        f"execute store result score #soul tm.misc run loot give @s loot trip_monogatari:item/spirit/{s.soul_loot}",
+        'execute unless score #soul tm.misc matches 1 run return run tellraw @s {"text":"Chưa trao được linh hồn. Hãy dọn hành trang và thử lại.","color":"yellow"}',
         f"scoreboard players set @s tm.elem_{el}_state 7",
         f"scoreboard players set @s {s.legacy_done_obj} 1",
         f"tag @s add tm.spirit_trial_done.{s.el_upper}",
         f"tag @s add tm.spirit_soul_granted.{s.el_upper}",
         f"execute as @e[type=minecraft:marker,tag=tm.se_id.{s.spirit_id},distance=..12] run scoreboard players set @s tm.se_pose 2",
-        f"loot give @s loot trip_monogatari:item/spirit/{s.soul_loot}",
         f"particle {s.particle} ~ ~1.8 ~ 1.4 1.2 1.4 0.08 45",
         f"particle minecraft:end_rod ~ ~2.0 ~ 1.0 1.0 1.0 0.05 24",
         "playsound minecraft:block.bell.resonate player @a[distance=..24] ~ ~ ~ 1.0 1.1",
@@ -384,6 +382,12 @@ def build_element_trial_functions(s: ElemSpec) -> None:
     write_fn(sn_dir / "trial_start.mcfunction", [
         f"# Start or Resume {s.trial_title} from player's saved checkpoint (tm.trial_cp 0..4)",
         f"execute if score @s tm.elem_{el}_state matches 5.. run return run dialog show @s trip_monogatari:sentinel_{el}_confirmed",
+        "execute unless score @s tm.pid matches 1.. run function trip_monogatari:survival/assign_pid",
+        # Migrate an active pre-upgrade checkpoint only to its own element.
+        f"execute if score @s tm.sr_trial_id matches {s.idx} unless score @s tm.cp_{el} matches 0..5 run scoreboard players operation @s tm.cp_{el} = @s tm.trial_cp",
+        f"execute unless score @s tm.cp_{el} matches 0..4 run scoreboard players set @s tm.cp_{el} 0",
+        f"scoreboard players operation @s tm.trial_cp = @s tm.cp_{el}",
+        f"execute unless score @s tm.sr_trial_id matches {s.idx} run scoreboard players set @s tm.trial_fails 0",
         f"scoreboard players set @s tm.elem_{el}_state 4",
         f"scoreboard players set @s tm.sr_trial_id {s.idx}",
         "execute unless score @s tm.trial_cp matches 0..4 run scoreboard players set @s tm.trial_cp 0",
@@ -426,6 +430,7 @@ def build_element_trial_functions(s: ElemSpec) -> None:
         "function trip_monogatari:spirit_realm/trials/cleanup_player",
         f"scoreboard players set @s tm.elem_{el}_state 5",
         "scoreboard players set @s tm.trial_cp 5",
+        f"scoreboard players set @s tm.cp_{el} 5",
         "scoreboard players set @s tm.sr_trial_id 0",
         "scoreboard players set @s tm.sr_trial_stage 0",
         "scoreboard players set @s tm.trial_fails 0",
@@ -442,16 +447,20 @@ def build_element_trial_functions(s: ElemSpec) -> None:
     def node_summon(dx: int, dy: int, dz: int, stage_num: int, idx_num: int, label: str, col: str, item_id: str | None = None, extra_tag: str = "") -> list[str]:
         et = f',"{extra_tag}"' if extra_tag else ""
         lines = [
-            f'summon minecraft:interaction ~{dx} ~{dy} ~{dz} {{Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_el_{el}","tm.tr_st_{stage_num}","tm.tr_idx_{idx_num}"{et},"smithed.entity"],width:1.4f,height:1.9f,response:true}}',
-            f"scoreboard players operation @n[type=minecraft:interaction,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid",
-            f'summon minecraft:text_display ~{dx} ~{dy+1.7} ~{dz} {{Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_lbl_{stage_num}_{idx_num}"{et},"smithed.entity"],billboard:"center",background:1073741824,text:{{text:"{label}",color:"{col}",bold:true}}}}',
-            f"scoreboard players operation @n[type=minecraft:text_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid",
+            f'summon minecraft:interaction ~{dx} ~{dy} ~{dz} {{Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_el_{el}","tm.tr_st_{stage_num}","tm.tr_idx_{idx_num}"{et},"smithed.entity"],width:1.4f,height:1.9f,response:true}}',
+            f"scoreboard players operation @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid",
+            f"scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.tr_el {s.idx}",
+            f"scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.tr_st {stage_num}",
+            f"scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.sr_node_id {idx_num}",
+            f'summon minecraft:text_display ~{dx} ~{dy+1.7} ~{dz} {{Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_lbl_{stage_num}_{idx_num}"{et},"smithed.entity"],billboard:"center",background:1073741824,text:{{text:"{label}",color:"{col}",bold:true}}}}',
+            f"scoreboard players operation @e[type=minecraft:text_display,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid",
         ]
         if item_id:
             lines.append(
-                f'summon minecraft:item_display ~{dx} ~{dy+0.8} ~{dz} {{Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_vis_{stage_num}_{idx_num}"{et},"smithed.entity"],item:{{id:"{item_id}",count:1}},item_display:"fixed",billboard:"vertical",brightness:{{sky:15,block:15}},transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}}}'
+                f'summon minecraft:item_display ~{dx} ~{dy+0.8} ~{dz} {{Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_vis_{stage_num}_{idx_num}"{et},"smithed.entity"],item:{{id:"{item_id}",count:1}},item_display:"fixed",billboard:"vertical",brightness:{{sky:15,block:15}},transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}}}'
             )
-            lines.append("scoreboard players operation @n[type=minecraft:item_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid")
+            lines.append("scoreboard players operation @e[type=minecraft:item_display,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid")
+        lines.append("tag @e[tag=tm.tr_new,distance=..32] remove tm.tr_new")
         return lines
 
     def stage_header(st_num: int) -> list[str]:
@@ -477,6 +486,7 @@ def build_element_trial_functions(s: ElemSpec) -> None:
     def stage_complete(st_num: int, next_fn: str) -> list[str]:
         return [
             f"scoreboard players set @s tm.trial_cp {st_num}",
+            f"scoreboard players set @s tm.cp_{el} {st_num}",
             "scoreboard players set @s tm.trial_fails 0",
             "playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.7 1.35",
             f'tellraw @s [{{"text":"[✦ Checkpoint {st_num}/5 Đã Lưu!] ","color":"green","bold":true}},{{"text":"{s.sentinel_name} ghi nhận tiến bộ của ngươi.","color":"white"}}]',
@@ -503,8 +513,9 @@ def build_element_trial_functions(s: ElemSpec) -> None:
         a_start += node_summon(0, 0, 15, 1, 3, "🔥 Bếp Lò Cuối Hành Lang", "#FF9638", "minecraft:campfire", "tm.fire_goal")
         # 3 thermal vent markers between alcoves
         for vz in (3, 8, 13):
-            a_start.append(f'summon minecraft:marker ~ ~ ~{vz} {{Tags:["tm.marker","tm.trial_ent","tm.tr_v3","tm.fire_vent","smithed.entity"]}}')
-            a_start.append("scoreboard players operation @n[type=minecraft:marker,tag=tm.fire_vent,distance=..20] tm.pid = @s tm.pid")
+            a_start.append(f'summon minecraft:marker ~ ~ ~{vz} {{Tags:["tm.marker","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.fire_vent","smithed.entity"]}}')
+            a_start.append("scoreboard players operation @e[type=minecraft:marker,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid")
+        a_start.append("tag @e[tag=tm.tr_new,distance=..32] remove tm.tr_new")
         write_fn(sn_dir / "stage_a_start.mcfunction", a_start)
         write_fn(sn_dir / "stage_a_tick.mcfunction", [
             "scoreboard players add @s tm.trial_phase 1",
@@ -515,7 +526,7 @@ def build_element_trial_functions(s: ElemSpec) -> None:
             "execute if score @s tm.trial_phase matches 2 run playsound minecraft:block.campfire.crackle player @s ~ ~ ~ 0.9 1.4",
             "execute if score @s tm.trial_phase matches 2 run title @s actionbar {\"text\":\"⚠ Lỗ Nhiệt Sắp Phun! Nấp vào Hốc Trú Ẩn!\",\"color\":\"gold\",\"bold\":true}",
             "execute if score @s tm.trial_phase matches 3 at @e[type=minecraft:marker,tag=tm.fire_vent,distance=..26] run particle minecraft:flame ~ ~1.0 ~ 0.8 1.4 0.8 0.06 24",
-            "execute if score @s tm.trial_phase matches 3 at @e[type=minecraft:marker,tag=tm.fire_vent,distance=..26] if entity @s[distance=..2.6] run tp @s ^ ^0.2 ^-2.5",
+            "execute if score @s tm.trial_phase matches 3 at @e[type=minecraft:marker,tag=tm.fire_vent,distance=..26] if entity @s[distance=..2.6] if score @n[type=minecraft:marker,tag=tm.fire_vent,distance=..0.01] tm.pid = #pid tm.pid at @s run tp @s ^ ^0.2 ^-2.5",
             "execute if score @s tm.trial_phase matches 3 at @e[type=minecraft:marker,tag=tm.fire_vent,distance=..26] if entity @s[distance=..2.6] run playsound minecraft:entity.blaze.shoot player @s ~ ~ ~ 0.5 0.9",
         ])
         write_fn(sn_dir / "stage_a_click.mcfunction", [
@@ -539,11 +550,9 @@ def build_element_trial_functions(s: ElemSpec) -> None:
         ])
         write_fn(sn_dir / "stage_b_click.mcfunction", [
             # Decoy clicked (4 or 5)
-            "execute if score #nid tm.sr_node_id matches 4..5 run kill @n[type=minecraft:interaction,tag=tm.fire_decoy,distance=..4.5]",
             *["execute if score #nid tm.sr_node_id matches 4..5 run " + ln for ln in fail_snippet("Đó là lõi lửa bất ổn! Quan sát ánh lửa vàng dịu thay vì khói đen hỗn loạn.")],
             "execute if score #nid tm.sr_node_id matches 4..5 run return 0",
             # Genuine core clicked (1..3)
-            "kill @n[type=minecraft:interaction,tag=tm.fire_real,distance=..4.5]",
             "scoreboard players add @s tm.sr_trial_prog 1",
             "playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.9 1.3",
             "particle minecraft:flame ~ ~1.2 ~ 0.4 0.5 0.4 0.04 16",
@@ -701,12 +710,11 @@ def build_element_trial_functions(s: ElemSpec) -> None:
             "execute at @e[type=minecraft:interaction,tag=tm.water_prism,distance=..24] run particle minecraft:glow ~ ~1.0 ~ 0.3 0.3 0.3 0.02 5",
         ])
         write_fn(sn_dir / "stage_c_click.mcfunction", [
-            "execute if score #nid tm.sr_node_id matches 1..3 run kill @n[type=minecraft:interaction,tag=tm.water_prism,distance=..4.5]",
             "execute if score #nid tm.sr_node_id matches 1..3 run scoreboard players add @s tm.trial_carry 1",
             "execute if score #nid tm.sr_node_id matches 1..3 run playsound minecraft:block.conduit.activate player @s ~ ~ ~ 0.7 1.3",
             'execute if score #nid tm.sr_node_id matches 1..3 run tellraw @s [{"text":"[💎 Kho Chìm] ","color":"aqua","bold":true},{"text":"Đã thu thập Lăng Kính (","color":"white"},{"score":{"name":"@s","objective":"tm.trial_carry"},"color":"green"},{"text":"/3) — hãy mang về Bệ Lưu Trữ!","color":"white"}]',
             "execute if score #nid tm.sr_node_id matches 4 run effect give @s minecraft:water_breathing 45 0 true",
-            "execute if score #nid tm.sr_node_id matches 4 if score @s tm.trial_carry matches 3.. run function trip_monogatari:spirit_realm/water/tideborn_warden/stage_c_done",
+            "execute if score #nid tm.sr_node_id matches 4 if score @s tm.trial_carry matches 3.. run return run function trip_monogatari:spirit_realm/water/tideborn_warden/stage_c_done",
             'execute if score #nid tm.sr_node_id matches 4 unless score @s tm.trial_carry matches 3.. run tellraw @s [{"text":"[🫧 Bệ Lưu Trữ] ","color":"aqua"},{"text":"Cần thu đủ 3 Lăng Kính Ký Ức trước khi đặt lên bệ!","color":"yellow"}]',
         ])
         write_fn(sn_dir / "stage_c_done.mcfunction", stage_complete(3, "stage_d_start"))
@@ -753,12 +761,13 @@ def build_element_trial_functions(s: ElemSpec) -> None:
             'execute if score @s tm.trial_phase matches 4..5 run title @s actionbar {"text":"✦ MẶT HỒ TĨNH LẶNG — CHẠM LÕI HỒ NGAY!","color":"aqua","bold":true}',
         ])
         write_fn(sn_dir / "stage_e_click.mcfunction", [
-            "execute if score @s tm.trial_phase matches 4..5 run scoreboard players add @s tm.sr_trial_prog 1",
-            "execute if score @s tm.trial_phase matches 4..5 run playsound minecraft:block.beacon.power_select player @s ~ ~ ~ 0.8 1.35",
-            'execute if score @s tm.trial_phase matches 4..5 run tellraw @s [{"text":"[✦ Mặt Hồ Tĩnh Lặng] ","color":"aqua","bold":true},{"text":"Cộng hưởng hoàn hảo (","color":"white"},{"score":{"name":"@s","objective":"tm.sr_trial_prog"},"color":"green"},{"text":"/3)!","color":"white"}]',
-            "execute if score @s tm.trial_phase matches 4..5 run scoreboard players set @s tm.trial_phase 0",
-            "execute unless score @s tm.trial_phase matches 4..5 run scoreboard players set @s tm.sr_trial_prog 0",
-            *["execute unless score @s tm.trial_phase matches 4..5 run " + ln for ln in fail_snippet("Bạn chạm quá vội khi mặt hồ đang xao động! Hãy lắng nghe tiếng chuông tĩnh lặng.")],
+            "scoreboard players operation #window tm.misc = @s tm.trial_phase",
+            "execute if score #window tm.misc matches 4..5 run scoreboard players add @s tm.sr_trial_prog 1",
+            "execute if score #window tm.misc matches 4..5 run playsound minecraft:block.beacon.power_select player @s ~ ~ ~ 0.8 1.35",
+            'execute if score #window tm.misc matches 4..5 run tellraw @s [{"text":"[✦ Mặt Hồ Tĩnh Lặng] ","color":"aqua","bold":true},{"text":"Cộng hưởng hoàn hảo (","color":"white"},{"score":{"name":"@s","objective":"tm.sr_trial_prog"},"color":"green"},{"text":"/3)!","color":"white"}]',
+            "execute if score #window tm.misc matches 4..5 run scoreboard players set @s tm.trial_phase 0",
+            "execute unless score #window tm.misc matches 4..5 run scoreboard players set @s tm.sr_trial_prog 0",
+            *["execute unless score #window tm.misc matches 4..5 run " + ln for ln in fail_snippet("Bạn chạm quá vội khi mặt hồ đang xao động! Hãy lắng nghe tiếng chuông tĩnh lặng.")],
             "execute if score @s tm.sr_trial_prog matches 3.. run function trip_monogatari:spirit_realm/water/tideborn_warden/confirm",
         ])
 
@@ -778,13 +787,14 @@ def build_element_trial_functions(s: ElemSpec) -> None:
             "playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.45 1.4",
         ])
         write_fn(sn_dir / "stage_a_click.mcfunction", [
-            "execute if score #nid tm.sr_node_id = @s tm.trial_sub run scoreboard players add @s tm.sr_trial_prog 1",
-            "execute if score #nid tm.sr_node_id = @s tm.trial_sub run playsound minecraft:entity.breeze.wind_burst player @s ~ ~ ~ 0.6 1.3",
+            "scoreboard players operation #arch tm.misc = @s tm.trial_sub",
+            "execute if score #nid tm.sr_node_id = #arch tm.misc run scoreboard players add @s tm.sr_trial_prog 1",
+            "execute if score #nid tm.sr_node_id = #arch tm.misc run playsound minecraft:entity.breeze.wind_burst player @s ~ ~ ~ 0.6 1.3",
             # Rotate next true arch: 1->3->2
-            "execute if score #nid tm.sr_node_id = @s tm.trial_sub if score @s tm.sr_trial_prog matches 1 run scoreboard players set @s tm.trial_sub 3",
-            "execute if score #nid tm.sr_node_id = @s tm.trial_sub if score @s tm.sr_trial_prog matches 2 run scoreboard players set @s tm.trial_sub 2",
-            'execute if score #nid tm.sr_node_id = @s tm.trial_sub run tellraw @s [{"text":"[🌬 Lắng Nghe Gió] ","color":"aqua","bold":true},{"text":"Bạn đã đọc đúng hướng gió (","color":"white"},{"score":{"name":"@s","objective":"tm.sr_trial_prog"},"color":"green"},{"text":"/3)!","color":"white"}]',
-            *["execute unless score #nid tm.sr_node_id = @s tm.trial_sub run " + ln for ln in fail_snippet("Luồng gió không thổi qua cổng này — hãy quan sát cổng có dải mây trắng đang bay!")],
+            "execute if score #nid tm.sr_node_id = #arch tm.misc if score @s tm.sr_trial_prog matches 1 run scoreboard players set @s tm.trial_sub 3",
+            "execute if score #nid tm.sr_node_id = #arch tm.misc if score @s tm.sr_trial_prog matches 2 run scoreboard players set @s tm.trial_sub 2",
+            'execute if score #nid tm.sr_node_id = #arch tm.misc run tellraw @s [{"text":"[🌬 Lắng Nghe Gió] ","color":"aqua","bold":true},{"text":"Bạn đã đọc đúng hướng gió (","color":"white"},{"score":{"name":"@s","objective":"tm.sr_trial_prog"},"color":"green"},{"text":"/3)!","color":"white"}]',
+            *["execute unless score #nid tm.sr_node_id = #arch tm.misc run " + ln for ln in fail_snippet("Luồng gió không thổi qua cổng này — hãy quan sát cổng có dải mây trắng đang bay!")],
             "execute if score @s tm.sr_trial_prog matches 3.. run function trip_monogatari:spirit_realm/air/gale_sentinel/stage_a_done",
         ])
         write_fn(sn_dir / "stage_a_done.mcfunction", stage_complete(1, "stage_b_start"))
@@ -868,7 +878,7 @@ def build_element_trial_functions(s: ElemSpec) -> None:
             "execute if score #nid tm.sr_node_id matches 1 run scoreboard players set @s tm.trial_carry 1",
             "execute if score #nid tm.sr_node_id matches 1 run playsound minecraft:block.chain.place player @s ~ ~ ~ 0.9 1.3",
             'execute if score #nid tm.sr_node_id matches 1 run tellraw @s [{"text":"[🪢 Dây Neo Gió] ","color":"aqua","bold":true},{"text":"Đã khóa dây neo an toàn! Giờ hãy tiến tới chạm Cột Mắt Gió.","color":"green"}]',
-            "execute if score #nid tm.sr_node_id matches 2 if score @s tm.trial_carry matches 1 run function trip_monogatari:spirit_realm/air/gale_sentinel/confirm",
+            "execute if score #nid tm.sr_node_id matches 2 if score @s tm.trial_carry matches 1 run return run function trip_monogatari:spirit_realm/air/gale_sentinel/confirm",
             *["execute if score #nid tm.sr_node_id matches 2 unless score @s tm.trial_carry matches 1 run " + ln for ln in fail_snippet("Gió nâng đã đỡ ngươi khỏi cú nhảy liều lĩnh! Tự do đi cùng tỉnh thức — hãy kích hoạt [Dây Neo Gió An Toàn] trước!")],
         ])
 
@@ -936,7 +946,6 @@ def build_element_trial_functions(s: ElemSpec) -> None:
             # Placing on plinth 1..4
             "execute unless score @s tm.trial_carry matches 1 run return run tellraw @s [{\"text\":\"[⚖ Bệ Cân Bằng] \",\"color\":\"yellow\"},{\"text\":\"Hãy chạm vào [Kho Đá Đối Trọng] để nâng 1 khối đá ảo trước!\",\"color\":\"white\"}]",
             "scoreboard players set @s tm.trial_carry 0",
-            "kill @n[type=minecraft:interaction,tag=tm.earth_plinth,distance=..4.5]",
             "scoreboard players add @s tm.sr_trial_prog 1",
             "playsound minecraft:block.anvil.place player @s ~ ~ ~ 0.6 0.8",
             'tellraw @s [{"text":"[⚖ Sức Nặng Của Đá] ","color":"green","bold":true},{"text":"Đã cân bằng bệ đá (","color":"white"},{"score":{"name":"@s","objective":"tm.sr_trial_prog"},"color":"green"},{"text":"/4)!","color":"white"}]',
@@ -964,11 +973,11 @@ def build_element_trial_functions(s: ElemSpec) -> None:
             "execute if score @s tm.trial_phase matches 5 if score @s tm.trial_carry matches 0 run playsound minecraft:entity.generic.explode player @s ~ ~ ~ 0.4 0.6",
             "execute if score @s tm.trial_phase matches 5 if score @s tm.trial_carry matches 1 run scoreboard players add @s tm.sr_trial_prog 1",
             "execute if score @s tm.trial_phase matches 5 if score @s tm.trial_carry matches 1 run scoreboard players set @s tm.trial_carry 0",
-            "execute if score @s tm.trial_phase matches 5 if score @s tm.trial_sub matches 1 run scoreboard players set @s tm.trial_sub 3",
-            "execute if score @s tm.trial_phase matches 5 if score @s tm.trial_sub matches 2 run scoreboard players set @s tm.trial_sub 1",
-            "execute if score @s tm.trial_phase matches 5 if score @s tm.trial_sub matches 3 run scoreboard players set @s tm.trial_sub 2",
-            "execute if score @s tm.trial_bal matches ..0 run scoreboard players set @s tm.trial_bal 3",
+            "scoreboard players operation #root tm.misc = @s tm.trial_sub",
+            "execute if score @s tm.trial_phase matches 5 if score #root tm.misc matches 1 run scoreboard players set @s tm.trial_sub 2",
+            "execute if score @s tm.trial_phase matches 5 if score #root tm.misc matches 2 run scoreboard players set @s tm.trial_sub 1",
             "execute if score @s tm.trial_bal matches ..0 run scoreboard players set @s tm.sr_trial_prog 0",
+            "execute if score @s tm.trial_bal matches ..0 run scoreboard players set @s tm.trial_bal 3",
             "execute if score @s tm.sr_trial_prog matches 3.. run function trip_monogatari:spirit_realm/earth/rootwarden/stage_d_done",
         ])
         write_fn(sn_dir / "stage_d_click.mcfunction", [
@@ -1008,7 +1017,6 @@ def build_element_trial_functions(s: ElemSpec) -> None:
 
 def wire_master_spirit_realm() -> None:
     sr = DP_FN / "spirit_realm"
-
     # 1. spirit_realm/init.mcfunction (add all V3 state/checkpoint/puzzle scoreboards + entities/init!)
     write_fn(sr / "init.mcfunction", [
         "# Wave D1 + Four Elements V3.0 — Spirit Realm, 4x5 Trials & Entities Scoreboards",
@@ -1040,12 +1048,15 @@ def wire_master_spirit_realm() -> None:
         "scoreboard objectives add tm.sp_alt_y dummy",
         "scoreboard objectives add tm.sp_alt_z dummy",
         "scoreboard objectives add tm.sr_node_id dummy",
+        "scoreboard objectives add tm.tr_el dummy",
+        "scoreboard objectives add tm.tr_st dummy",
         # V3.0 Per-element state machine (0..7) + checkpoint (0..5) + hints + puzzle vars
         "scoreboard objectives add tm.elem_fire_state dummy",
         "scoreboard objectives add tm.elem_water_state dummy",
         "scoreboard objectives add tm.elem_air_state dummy",
         "scoreboard objectives add tm.elem_earth_state dummy",
         "scoreboard objectives add tm.trial_cp dummy",
+        *[f"scoreboard objectives add tm.cp_{spec.el} dummy" for spec in ELEMS],
         "scoreboard objectives add tm.trial_fails dummy",
         "scoreboard objectives add tm.trial_sub dummy",
         "scoreboard objectives add tm.trial_phase dummy",
@@ -1129,10 +1140,25 @@ def wire_master_spirit_realm() -> None:
         "execute as @e[type=minecraft:marker,tag=tm.trial_ent,distance=..64] if score @s tm.pid = #cl_pid tm.pid run kill @s",
     ])
 
+    write_fn(sr / "trials" / "read_click.mcfunction", [
+        # Interaction entities remember their last right-clicking player.
+        "execute unless data entity @s interaction run return 0",
+        "scoreboard players set @s tm.misc 0",
+        "execute store success score @s tm.misc on target if entity @s[tag=tm.tr_clicker]",
+        "execute unless score @s tm.misc matches 1 run return 0",
+        "data remove entity @s interaction",
+        "scoreboard players operation #nid tm.sr_node_id = @s tm.sr_node_id",
+        "execute if entity @s[tag=tm.earth_plinth] if score @a[tag=tm.tr_clicker,limit=1] tm.trial_carry matches 1 run kill @s",
+        *[f"execute if entity @s[tag=tm.{tag}] run kill @s" for tag in ("fire_real", "fire_decoy", "water_prism")],
+    ])
     write_fn(sr / "trials" / "on_interact_node.mcfunction", [
         "# Route trial node clicks strictly to the player's active element & stage (1..5)",
         "scoreboard players set #nid tm.sr_node_id 0",
-        *[f"execute if entity @e[type=minecraft:interaction,tag=tm.tr_v3,tag=tm.tr_idx_{i},distance=..4.5] run scoreboard players set #nid tm.sr_node_id {i}" for i in range(1, 7)],
+        "execute unless score @s tm.sr_trial_id matches 1..4 run return 0",
+        "scoreboard players operation #owner tm.pid = @s tm.pid",
+        "tag @s add tm.tr_clicker",
+        "execute as @e[type=minecraft:interaction,tag=tm.tr_v3,distance=..6] if score @s tm.pid = #owner tm.pid if score @s tm.tr_el = @a[tag=tm.tr_clicker,limit=1] tm.sr_trial_id if score @s tm.tr_st = @a[tag=tm.tr_clicker,limit=1] tm.sr_trial_stage run function trip_monogatari:spirit_realm/trials/read_click",
+        "tag @s remove tm.tr_clicker",
         "execute if score #nid tm.sr_node_id matches 0 run return 0",
         # Route per element (1..4) and stage (1..5)
         *[
@@ -1161,13 +1187,11 @@ def wire_master_spirit_realm() -> None:
         "scoreboard players set @s tm.sr_trial_stage 0",
     ])
 
-    # Update legacy reward_<el>.mcfunction so tests/validate.py bridge contract stays 100% intact
+    # Keep legacy reward calls on the same one-time recognition path.
     for s in ELEMS:
         write_fn(sr / "trials" / f"reward_{s.el}.mcfunction", [
             f"# Redirected to Spirit-only Recognition Ritual ({s.spirit_name})",
-            f"scoreboard players set @s tm.elem_{s.el}_state 5",
-            f"tag @s add tm.spirit_sentinel_confirmed.{s.el_upper}",
-            f"tag @s add tm.spirit_trial_done.{s.el_upper}",
+            f"execute unless entity @s[tag=tm.spirit_sentinel_confirmed.{s.el_upper}] run return 0",
             f"function trip_monogatari:spirit_realm/{s.el}/{s.spirit_id}/ritual",
         ])
 

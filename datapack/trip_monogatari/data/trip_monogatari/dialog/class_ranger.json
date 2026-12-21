@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Chuẩn xác Bách Phát, cơ động Du Kích thả diều và trực giác Thợ Săn kho báu.\n• Bách Phát (Chuẩn Xác): Tầm Nhìn Ưng Nhãn [1đ] → Dây Cung Căng Nhanh [2đ] → Mũi Tên Xuyên Tâm [3đ]\n• Du Kích (Cơ Động / Thả Diều): Bước Chân Rừng Xanh [1đ] → Nhảy Vượt Địa Hình [2đ] → Thân Pháp Du Kích [3đ]\n• Thợ Săn (Truy Dấu / Kho Báu): Khứu Giác Kho Báu [1đ] → Bản Năng Sinh Tồn [2đ] → Chúa Tể Săn Bắn [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
+        "text": "Chuẩn xác Bách Phát, cơ động Du Kích thả diều và trực giác Thợ Săn kho báu.\nT4 · Chọn 1 chuyên tinh. Tẩy điểm để đổi nhánh và hoàn lại SP.\n• Bách Phát (Chuẩn Xác): Tầm Nhìn Ưng Nhãn [1đ] → Dây Cung Căng Nhanh [2đ] → Mũi Tên Xuyên Tâm [3đ] → Giữ Tầm [3đ]\n• Du Kích (Cơ Động / Thả Diều): Bước Chân Rừng Xanh [1đ] → Nhảy Vượt Địa Hình [2đ] → Thân Pháp Du Kích [3đ] → Lách Rừng [3đ]\n• Thợ Săn (Truy Dấu / Kho Báu): Khứu Giác Kho Báu [1đ] → Bản Năng Sinh Tồn [2đ] → Chúa Tể Săn Bắn [3đ] → Băng Đèo [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
         "color": "gray"
       }
     }
@@ -17,6 +17,9 @@
   "columns": 3,
   "actions": [
     {
+      "tooltip": {
+        "text": "+4% Sát thương tấn công."
+      },
       "label": {
         "text": "[T1·1đ] Tầm Nhìn Ưng Nhãn (Bách Phát)",
         "color": "#4ADE80"
@@ -27,6 +30,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+4% Tốc độ di chuyển."
+      },
       "label": {
         "text": "[T1·1đ] Bước Chân Rừng Xanh (Du Kích)",
         "color": "#34D399"
@@ -37,6 +43,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+1.0 May mắn (tăng chất lượng rương & câu cá)."
+      },
       "label": {
         "text": "[T1·1đ] Khứu Giác Kho Báu (Thợ Săn)",
         "color": "#86EFAC"
@@ -47,6 +56,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+5% Tốc đánh & +0.25 Tầm tương tác."
+      },
       "label": {
         "text": "[T2·2đ] Dây Cung Căng Nhanh (Bách Phát)",
         "color": "#4ADE80"
@@ -57,6 +69,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+0.5 Độ cao bước & +2.0 block rơi an toàn."
+      },
       "label": {
         "text": "[T2·2đ] Nhảy Vượt Địa Hình (Du Kích)",
         "color": "#34D399"
@@ -67,6 +82,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+2 Máu tối đa & +15% Tốc độ di chuyển khi ngồi."
+      },
       "label": {
         "text": "[T2·2đ] Bản Năng Sinh Tồn (Thợ Săn)",
         "color": "#86EFAC"
@@ -77,6 +95,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+6% Sát thương & +1.0 May mắn."
+      },
       "label": {
         "text": "[T3·3đ] Mũi Tên Xuyên Tâm (Bách Phát)",
         "color": "#4ADE80"
@@ -87,6 +108,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+6% Tốc chạy & +15% Hiệu suất di chuyển địa hình."
+      },
       "label": {
         "text": "[T3·3đ] Thân Pháp Du Kích (Du Kích)",
         "color": "#34D399"
@@ -97,6 +121,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+2.0 May mắn & +4% Sát thương tấn công."
+      },
       "label": {
         "text": "[T3·3đ] Chúa Tể Săn Bắn (Thợ Săn)",
         "color": "#86EFAC"
@@ -104,6 +131,45 @@
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_class set 127"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+3% tốc độ di chuyển."
+      },
+      "label": {
+        "text": "[T4·3đ] Giữ Tầm (Bách Phát)",
+        "color": "#4ADE80"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 152"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+8% tốc độ khi đi rón rén."
+      },
+      "label": {
+        "text": "[T4·3đ] Lách Rừng (Du Kích)",
+        "color": "#34D399"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 153"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+1 khối rơi an toàn."
+      },
+      "label": {
+        "text": "[T4·3đ] Băng Đèo (Thợ Săn)",
+        "color": "#86EFAC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 154"
       }
     },
     {

@@ -2,6 +2,7 @@
 function trip_monogatari:spirit_realm/trials/cleanup_player
 scoreboard players set @s tm.elem_earth_state 5
 scoreboard players set @s tm.trial_cp 5
+scoreboard players set @s tm.cp_earth 5
 scoreboard players set @s tm.sr_trial_id 0
 scoreboard players set @s tm.sr_trial_stage 0
 scoreboard players set @s tm.trial_fails 0

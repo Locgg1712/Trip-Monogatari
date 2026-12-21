@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Tinh thông Cộng Hưởng giảm hồi chiêu, Kết Giới Hộ Mệnh và tia phép Tinh Tú (0 Mana bloat).\n• Cộng Hưởng (Tập Trung / Hồi Chiêu): Mạch Năng Lượng [1đ] → Dòng Chảy Tập Trung [2đ] → Cộng Hưởng Tinh Thuần [3đ]\n• Hộ Mệnh (Kết Giới / Tiện Ích): Áo Choàng Ma Pháp [1đ] → Kháng Chấn Khí Quyển [2đ] → Kết Giới Hộ Mệnh [3đ]\n• Tinh Tú (Phép / AoE): Tia Sáng Tinh Tú [1đ] → Vùng Cộng Hưởng Rộng [2đ] → Tinh Cầu Phá Hủy [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
+        "text": "Tinh thông Cộng Hưởng giảm hồi chiêu, Kết Giới Hộ Mệnh và tia phép Tinh Tú (0 Mana bloat).\nT4 · Chọn 1 chuyên tinh. Tẩy điểm để đổi nhánh và hoàn lại SP.\n• Cộng Hưởng (Tập Trung / Hồi Chiêu): Mạch Năng Lượng [1đ] → Dòng Chảy Tập Trung [2đ] → Cộng Hưởng Tinh Thuần [3đ] → Mạch Năng Lượng [3đ]\n• Hộ Mệnh (Kết Giới / Tiện Ích): Áo Choàng Ma Pháp [1đ] → Kháng Chấn Khí Quyển [2đ] → Kết Giới Hộ Mệnh [3đ] → Khiên Tinh Tú [3đ]\n• Tinh Tú (Phép / AoE): Tia Sáng Tinh Tú [1đ] → Vùng Cộng Hưởng Rộng [2đ] → Tinh Cầu Phá Hủy [3đ] → Tinh Vân [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
         "color": "gray"
       }
     }
@@ -17,6 +17,9 @@
   "columns": 3,
   "actions": [
     {
+      "tooltip": {
+        "text": "+0.30 Tầm tương tác pháp khí."
+      },
       "label": {
         "text": "[T1·1đ] Mạch Năng Lượng (Cộng Hưởng)",
         "color": "#C084FC"
@@ -27,6 +30,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+1.5 Giáp hộ thân."
+      },
       "label": {
         "text": "[T1·1đ] Áo Choàng Ma Pháp (Hộ Mệnh)",
         "color": "#818CF8"
@@ -37,6 +43,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+4% Sát thương tấn công."
+      },
       "label": {
         "text": "[T1·1đ] Tia Sáng Tinh Tú (Tinh Tú)",
         "color": "#E879F9"
@@ -47,6 +56,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+5% Tốc chạy & +1.0 May mắn."
+      },
       "label": {
         "text": "[T2·2đ] Dòng Chảy Tập Trung (Cộng Hưởng)",
         "color": "#C084FC"
@@ -57,6 +69,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+1.5 Độ cứng giáp & +15% Kháng đẩy lùi vụ nổ."
+      },
       "label": {
         "text": "[T2·2đ] Kháng Chấn Khí Quyển (Hộ Mệnh)",
         "color": "#818CF8"
@@ -67,6 +82,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+0.20 Tầm tương tác & +1.0 May mắn."
+      },
       "label": {
         "text": "[T2·2đ] Vùng Cộng Hưởng Rộng (Tinh Tú)",
         "color": "#E879F9"
@@ -77,6 +95,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+6% Tốc đánh & tăng tốc hồi chiêu Kỹ Năng Nguyên Tố."
+      },
       "label": {
         "text": "[T3·3đ] Cộng Hưởng Tinh Thuần (Cộng Hưởng)",
         "color": "#C084FC"
@@ -87,6 +108,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+2 Máu tối đa; mỗi 20s tạo lớp Khiên Hấp Thụ I (6s)."
+      },
       "label": {
         "text": "[T3·3đ] Kết Giới Hộ Mệnh (Hộ Mệnh)",
         "color": "#818CF8"
@@ -97,6 +121,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+6% Sát thương; đòn đánh nổ tia sao 2 sát thương phép (4s CD)."
+      },
       "label": {
         "text": "[T3·3đ] Tinh Cầu Phá Hủy (Tinh Tú)",
         "color": "#E879F9"
@@ -104,6 +131,45 @@
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_class set 118"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+2 máu."
+      },
+      "label": {
+        "text": "[T4·3đ] Mạch Năng Lượng (Cộng Hưởng)",
+        "color": "#C084FC"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 149"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+8% kháng đẩy lùi."
+      },
+      "label": {
+        "text": "[T4·3đ] Khiên Tinh Tú (Hộ Mệnh)",
+        "color": "#818CF8"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 150"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+3% tốc độ di chuyển."
+      },
+      "label": {
+        "text": "[T4·3đ] Tinh Vân (Tinh Tú)",
+        "color": "#E879F9"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 151"
       }
     },
     {

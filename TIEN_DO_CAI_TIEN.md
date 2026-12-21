@@ -32,7 +32,7 @@ Bảng theo thứ tự người chơi gặp hệ thống. Mỗi mã nối với 
 | 01 · Nhập môn, nhiệm vụ | 4 tab, 92 mốc hiển thị, 10 chương theo A4. | Chơi bằng hồ sơ mới, ghi chỗ mất hướng từ lúc vào đến boss đầu. Kiểm tra thưởng, mở chương và vào lại không nhận trùng. |
 | 02 · Sinh tồn và HUD | Khát, nhiệt độ và kỹ năng dùng chung ActionBar. | Thử thay biome, dưới nước, hồi chiêu và nguy hiểm cùng lúc. Cảnh báo quan trọng phải đọc được, không ghi đè liên tục. |
 | 03 · Waystone, khám phá | 16 điểm, tương tác vật lý và hộp thoại theo G. | Kiểm tra điểm chưa mở, dịch chuyển khác chiều, điểm đáp bị chặn và hồi chiêu sau đăng nhập. |
-| 04 · Nghề và kỹ năng | 5 nghề, cây kỹ năng có dữ liệu riêng. | So sánh hai người khác nghề cùng cấp. Xác nhận điều kiện mở, lưu điểm, trang bị và hồi chiêu sau chết hoặc khởi động lại. |
+| 04 · Nghề và kỹ năng | 5 nghề, 60 nút, 15 chuyên tinh bậc 4. | So sánh hai người khác nghề cùng cấp. Xác nhận điều kiện mở, lưu điểm, trang bị và hồi chiêu sau chết hoặc khởi động lại. |
 | 05 · Bốn nguyên tố | Spirit Realm, bốn thử thách, 12 kỹ năng, liên kết linh hồn. | So sánh nhân vật mới và bản sao hồ sơ cũ. Kiểm tra chuyển đổi dữ liệu, quyền sở hữu, mở kỹ năng, dọn thực thể và thoát thử thách. |
 | 06 · Hành trang và Curios | Ba lô 9–180 ô, 6 vị trí Curios, cầu nối Java cho giao diện. | Chuyển trang, kéo nhanh, thoát khi đang cầm đồ, chết và lấy lại mộ. Đối chiếu mã vật phẩm, số lượng, chỉ số trước và sau. |
 | 07 · Rèn, trang bị, phù phép | Ba bộ Warden, Hell, Quartz, bàn rèn WHQ, 26 phù phép theo G. | Kiểm tra nâng cấp, nhánh loại trừ, nguyên liệu sai, đe và sửa đồ. Không mất dữ liệu tùy chỉnh hoặc nhân đôi vật phẩm. |
@@ -89,9 +89,17 @@ Bảng theo thứ tự người chơi gặp hệ thống. Mỗi mã nối với 
 - [x] 10, 14 · Duyệt kiến trúc 20/20 sân trên thế giới phẳng TripTour27, seed 0. Chụp 20 ảnh toàn cảnh và 7 ảnh bổ sung có hiệu ứng nhìn đêm. Bản đồ chỉ nạp cấu trúc, chưa thử chiến đấu hoặc sinh địa hình tự nhiên.
 - [x] 10, 11 · Vanilla GameTest 26.3 tại `714a397` đạt phần nghi lễ và sân thủ hộ, ghi nhận 22 mô hình, 55 mã chiêu và 84 mẫu va chạm.
 
+### Đợt 6 · Nguyên tố và nghề · TESTING
+
+- [x] 03–04 · [GameTest Vanilla 26.3](tests/CheckV4Rituals.java) dùng một người chơi mô phỏng vượt 20/20 chặng của bốn hệ. Đã tách điểm lưu theo hệ và chủ tương tác, sửa thứ tự Gió, trụ Đất, nhịp Nước và lỗ thoát nhiệt Lửa. Đổi hệ rồi quay lại vẫn giữ chặng.
+- [x] 03 · Thử túi đầy rồi dọn chỗ và nhận lại. Gọi đường nhận cũ hai lần mỗi hệ vẫn chỉ có tổng cộng bốn linh hồn. Đây là bước trao vật phẩm, chưa chứng minh liên kết tại bệ.
+- [x] 04 · [Cây nghề](wiki/src/content/mechanics/mechanic-5-classes.md) từ 45 lên 60 nút. Cả 15 nhánh đã thử điều kiện mở, mua lặp, khóa chuyên tinh thứ hai và hoàn điểm. Mỗi nhánh tối đa 9/15 điểm. Wiki dựng được 200 trang.
+- [ ] 03–04 · Thử hai người cùng sân, nhịp thật, liên kết, 12 chiêu và cân bằng chiến đấu. GameTest dịch chuyển tới từng điểm và chủ động chạy nhịp.
+- [x] 16 · Đối chiếu SHA-512 và đọc ZIP của 29 datapack, 2 RP ngoài. Ghim datapack Stellarity 6.0.1 theo bản Modrinth oNpN3EJL. RP có mã riêng. Kiểm tra tệp không đồng nghĩa bật đồng thời được mọi gói.
+
 ### Đối chiếu trong game trước khi phát hành
 
-- [ ] 16 · Xác minh đúng mã datapack Stellarity, đồng bộ JAR và ZIP. Bộ thử trước dùng một bản Stellarity khác mã manifest. Hai RP ngoài đã được đối chiếu riêng.
+- [ ] 16 · Thử cài sạch trên Paper với JAR và ZIP mới, kiểm tra thứ tự nạp, địa hình và khả năng tương thích Stellarity.
 - [ ] 10 · Chạy lại bộ sinh địa hình Jigsaw với mẫu mới và bổ sung các hướng xoay thiếu. Sinh chunk Paper với seed 0, 263 và seed bổ sung, đối chiếu đường đi thực tế.
 - [ ] 10, 14 · So ảnh cùng góc cho 20 mẫu trên nền tự nhiên. Kiểm tra cửa, độ dốc, chất lỏng, tán lá và tín hiệu báo chiêu.
 - [ ] 06, 10, 12 · Kiểm tra rủi ro mất hoặc nhân đồ, nghi thức bị ngắt, tải lại chunk và nhận thưởng tổ đội.

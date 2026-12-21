@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Bậc thầy cận chiến: tăng nhịp chém, sức bền Bất Khuất và phá giáp dứt điểm.\n• Kiếm Đạo (Nhịp Cận Chiến): Nhịp Kiếm Khởi Đầu [1đ] → Quét Kiếm Lưu Chuyển [2đ] → Kiếm Tâm Tối Thượng [3đ]\n• Bất Khuất (Hồi Phục / Lì Đòn): Thể Phách Chiến Binh [1đ] → Ý Chí Thép [2đ] → Bất Khuất Phản Sinh [3đ]\n• Phá Giáp (Bùng Nổ / Kết Liễu): Lưỡi Kiếm Sắc Bén [1đ] → Xung Kích Phá Thế [2đ] → Nhát Chém Kết Liễu [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
+        "text": "Bậc thầy cận chiến: tăng nhịp chém, sức bền Bất Khuất và phá giáp dứt điểm.\nT4 · Chọn 1 chuyên tinh. Tẩy điểm để đổi nhánh và hoàn lại SP.\n• Kiếm Đạo (Nhịp Cận Chiến): Nhịp Kiếm Khởi Đầu [1đ] → Quét Kiếm Lưu Chuyển [2đ] → Kiếm Tâm Tối Thượng [3đ] → Lưỡi Cung Trăng [3đ]\n• Bất Khuất (Hồi Phục / Lì Đòn): Thể Phách Chiến Binh [1đ] → Ý Chí Thép [2đ] → Bất Khuất Phản Sinh [3đ] → Trụ Vững [3đ]\n• Phá Giáp (Bùng Nổ / Kết Liễu): Lưỡi Kiếm Sắc Bén [1đ] → Xung Kích Phá Thế [2đ] → Nhát Chém Kết Liễu [3đ] → Đột Kích [3đ]\n(Bấm vào từng nút T1 → T2 → T3 theo cột để nâng cấp.)",
         "color": "gray"
       }
     }
@@ -17,6 +17,9 @@
   "columns": 3,
   "actions": [
     {
+      "tooltip": {
+        "text": "+4% Tốc độ đánh cơ bản."
+      },
       "label": {
         "text": "[T1·1đ] Nhịp Kiếm Khởi Đầu (Kiếm Đạo)",
         "color": "#F87171"
@@ -27,6 +30,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+2 Máu tối đa (+1 Tim)."
+      },
       "label": {
         "text": "[T1·1đ] Thể Phách Chiến Binh (Bất Khuất)",
         "color": "#FB923C"
@@ -37,6 +43,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+4% Sát thương tấn công."
+      },
       "label": {
         "text": "[T1·1đ] Lưỡi Kiếm Sắc Bén (Phá Giáp)",
         "color": "#DC2626"
@@ -47,6 +56,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+5% Tốc độ đánh & +12% Sát thương quét kiếm."
+      },
       "label": {
         "text": "[T2·2đ] Quét Kiếm Lưu Chuyển (Kiếm Đạo)",
         "color": "#F87171"
@@ -57,6 +69,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+1.5 Giáp & +10% Kháng đẩy lùi."
+      },
       "label": {
         "text": "[T2·2đ] Ý Chí Thép (Bất Khuất)",
         "color": "#FB923C"
@@ -67,6 +82,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+5% Tốc chạy & +10% Kháng đẩy lùi."
+      },
       "label": {
         "text": "[T2·2đ] Xung Kích Phá Thế (Phá Giáp)",
         "color": "#DC2626"
@@ -77,6 +95,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+5% Sát thương cận chiến & +0.35 tầm với đánh."
+      },
       "label": {
         "text": "[T3·3đ] Kiếm Tâm Tối Thượng (Kiếm Đạo)",
         "color": "#F87171"
@@ -87,6 +108,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+2 Máu tối đa; khi máu thấp nhận Hồi Máu I (3s, 12s CD)."
+      },
       "label": {
         "text": "[T3·3đ] Bất Khuất Phản Sinh (Bất Khuất)",
         "color": "#FB923C"
@@ -97,6 +121,9 @@
       }
     },
     {
+      "tooltip": {
+        "text": "+6% Sát thương tấn công & +12% Sát thương quét."
+      },
       "label": {
         "text": "[T3·3đ] Nhát Chém Kết Liễu (Phá Giáp)",
         "color": "#DC2626"
@@ -104,6 +131,45 @@
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_class set 109"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+10% hệ số sát thương quét."
+      },
+      "label": {
+        "text": "[T4·3đ] Lưỡi Cung Trăng (Kiếm Đạo)",
+        "color": "#F87171"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 146"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+8% kháng đẩy lùi."
+      },
+      "label": {
+        "text": "[T4·3đ] Trụ Vững (Bất Khuất)",
+        "color": "#FB923C"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 147"
+      }
+    },
+    {
+      "tooltip": {
+        "text": "+3% tốc độ di chuyển."
+      },
+      "label": {
+        "text": "[T4·3đ] Đột Kích (Phá Giáp)",
+        "color": "#DC2626"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_class set 148"
       }
     },
     {

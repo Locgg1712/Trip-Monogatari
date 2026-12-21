@@ -8,9 +8,9 @@ execute if score @s tm.trial_phase matches 5 if score @s tm.trial_carry matches 
 execute if score @s tm.trial_phase matches 5 if score @s tm.trial_carry matches 0 run playsound minecraft:entity.generic.explode player @s ~ ~ ~ 0.4 0.6
 execute if score @s tm.trial_phase matches 5 if score @s tm.trial_carry matches 1 run scoreboard players add @s tm.sr_trial_prog 1
 execute if score @s tm.trial_phase matches 5 if score @s tm.trial_carry matches 1 run scoreboard players set @s tm.trial_carry 0
-execute if score @s tm.trial_phase matches 5 if score @s tm.trial_sub matches 1 run scoreboard players set @s tm.trial_sub 3
-execute if score @s tm.trial_phase matches 5 if score @s tm.trial_sub matches 2 run scoreboard players set @s tm.trial_sub 1
-execute if score @s tm.trial_phase matches 5 if score @s tm.trial_sub matches 3 run scoreboard players set @s tm.trial_sub 2
-execute if score @s tm.trial_bal matches ..0 run scoreboard players set @s tm.trial_bal 3
+scoreboard players operation #root tm.misc = @s tm.trial_sub
+execute if score @s tm.trial_phase matches 5 if score #root tm.misc matches 1 run scoreboard players set @s tm.trial_sub 2
+execute if score @s tm.trial_phase matches 5 if score #root tm.misc matches 2 run scoreboard players set @s tm.trial_sub 1
 execute if score @s tm.trial_bal matches ..0 run scoreboard players set @s tm.sr_trial_prog 0
+execute if score @s tm.trial_bal matches ..0 run scoreboard players set @s tm.trial_bal 3
 execute if score @s tm.sr_trial_prog matches 3.. run function trip_monogatari:spirit_realm/earth/rootwarden/stage_d_done

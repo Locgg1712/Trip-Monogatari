@@ -1289,8 +1289,8 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
             "5 Chức Nghiệp Độc Lập",
             "datapack",
             "/assets/icons/class_codex.png",
-            "5 hướng phát triển nhân vật độc lập (Warrior, Mage, Ranger, Paladin, Assassin) với 45 node kỹ năng khởi điểm trong class_codex.",
-            [{"label": "Chức nghiệp", "value": "5"}, {"label": "Node khởi điểm", "value": "45 node"}],
+            "5 hướng phát triển nhân vật độc lập (Warrior, Mage, Ranger, Paladin, Assassin) với 60 nút kỹ năng gồm 15 chuyên tinh bậc 4 trong class_codex.",
+            [{"label": "Chức nghiệp", "value": "5"}, {"label": "Cây kỹ năng", "value": "60 nút"}],
             [{"command": "/char (hoặc /trigger tm_dialog set 92)", "description": "Mở bảng chọn 5 Chức Nghiệp Độc Lập."}],
             """## Danh Sách 5 Chức Nghiệp
 - **Chiến Binh (Warrior):** Cận chiến, giáp trụ & sát thương ổn định.
@@ -1298,6 +1298,18 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
 - **Xạ Thủ (Ranger):** Tầm xa, tốc độ di chuyển & chí mạng.
 - **Hiệp Sĩ (Paladin):** Chống chịu, hồi phục & bảo vệ đồng đội.
 - **Sát Thủ (Assassin):** Cơ động, tốc đánh & kết liễu mục tiêu.
+
+## Chuyên tinh bậc 4
+
+Mỗi nghề có ba nhánh. Đầu tư 6 điểm vào ba bậc đầu của một nhánh rồi dùng thêm 3 điểm để chọn chuyên tinh. Với giới hạn 15 điểm, bạn còn 6 điểm để phát triển các nhánh khác. Mỗi nghề chỉ được chọn một chuyên tinh cùng lúc. Tẩy điểm để hoàn lại điểm đã dùng và chọn lại.
+
+| Nghề | Nhánh 1 | Nhánh 2 | Nhánh 3 |
+| --- | --- | --- | --- |
+| Kiếm Sĩ | Lưỡi Cung Trăng | Trụ Vững | Đột Kích |
+| Pháp Sư | Mạch Năng Lượng | Khiên Tinh Tú | Tinh Vân |
+| Cung Thủ | Giữ Tầm | Lách Rừng | Băng Đèo |
+| Hộ Vệ | Tường Thành | Dẫn Quân | Phản Kích |
+| Thích Khách | Vượt Mái | Áp Sát | Thoát Hiểm |
 
 > Hệ thống **8 Tộc & 9 Nguyên Tố** cũ đã được **gỡ bỏ hoàn toàn** và thay thế bằng **Tứ Nguyên Tố V3.0 (Linh Giới)** + **5 Chức Nghiệp**.
 """,

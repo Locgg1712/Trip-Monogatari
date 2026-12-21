@@ -1,5 +1,10 @@
 # Start or Resume The Trial of Endurance (Thử Thách Kiên Định) from player's saved checkpoint (tm.trial_cp 0..4)
 execute if score @s tm.elem_earth_state matches 5.. run return run dialog show @s trip_monogatari:sentinel_earth_confirmed
+execute unless score @s tm.pid matches 1.. run function trip_monogatari:survival/assign_pid
+execute if score @s tm.sr_trial_id matches 4 unless score @s tm.cp_earth matches 0..5 run scoreboard players operation @s tm.cp_earth = @s tm.trial_cp
+execute unless score @s tm.cp_earth matches 0..4 run scoreboard players set @s tm.cp_earth 0
+scoreboard players operation @s tm.trial_cp = @s tm.cp_earth
+execute unless score @s tm.sr_trial_id matches 4 run scoreboard players set @s tm.trial_fails 0
 scoreboard players set @s tm.elem_earth_state 4
 scoreboard players set @s tm.sr_trial_id 4
 execute unless score @s tm.trial_cp matches 0..4 run scoreboard players set @s tm.trial_cp 0

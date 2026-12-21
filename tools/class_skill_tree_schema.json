@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "namespace": "trip_monogatari",
-  "design_notes": "5 Independent Classes decoupled from 8 Races & 4 Bending Elements. Add Tier 4-5 branches or 100+ nodes by appending to this JSON and re-running tools/build_wave_d2_classes.py.",
+  "design_notes": "5 Independent Classes decoupled from 8 Races & 4 Bending Elements. Choose one Tier 4 specialization per class. Respec refunds it.",
   "skill_point_cap": 15,
   "starter_skill_points": 1,
   "attribute_caps": {
@@ -199,6 +199,23 @@
               "cap": "attack_damage <= +15%, reach <= +0.5b",
               "title_vi": "Kiếm Tâm Tối Thượng",
               "desc_vi": "+5% Sát thương cận chiến & +0.35 tầm với đánh."
+            },
+            {
+              "id": "war_sa_4",
+              "code": 146,
+              "tier": 4,
+              "prereq": "war_sa_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "sweeping_damage_ratio_add",
+                  "value": 0.1
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Lưỡi Cung Trăng",
+              "desc_vi": "+10% hệ số sát thương quét."
             }
           ]
         },
@@ -251,6 +268,23 @@
               "cap": "Regen I 3s khi bị đánh lúc HP thấp (12s CD)",
               "title_vi": "Bất Khuất Phản Sinh",
               "desc_vi": "+2 Máu tối đa; khi máu thấp nhận Hồi Máu I (3s, 12s CD)."
+            },
+            {
+              "id": "war_un_4",
+              "code": 147,
+              "tier": 4,
+              "prereq": "war_un_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "knockback_resistance_add",
+                  "value": 0.08
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Trụ Vững",
+              "desc_vi": "+8% kháng đẩy lùi."
             }
           ]
         },
@@ -303,6 +337,23 @@
               "cap": "attack_damage <= +15%",
               "title_vi": "Nhát Chém Kết Liễu",
               "desc_vi": "+6% Sát thương tấn công & +12% Sát thương quét."
+            },
+            {
+              "id": "war_ab_4",
+              "code": 148,
+              "tier": 4,
+              "prereq": "war_ab_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "movement_speed_mult",
+                  "value": 0.03
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Đột Kích",
+              "desc_vi": "+3% tốc độ di chuyển."
             }
           ]
         }
@@ -365,6 +416,23 @@
               "cap": "Tăng tốc hồi chiêu Nguyên Tố (+1s mỗi 4s)",
               "title_vi": "Cộng Hưởng Tinh Thuần",
               "desc_vi": "+6% Tốc đánh & tăng tốc hồi chiêu Kỹ Năng Nguyên Tố."
+            },
+            {
+              "id": "mag_re_4",
+              "code": 149,
+              "tier": 4,
+              "prereq": "mag_re_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "max_health_add",
+                  "value": 2
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Mạch Năng Lượng",
+              "desc_vi": "+2 máu."
             }
           ]
         },
@@ -417,6 +485,23 @@
               "cap": "Absorption I (6s) mỗi 20s",
               "title_vi": "Kết Giới Hộ Mệnh",
               "desc_vi": "+2 Máu tối đa; mỗi 20s tạo lớp Khiên Hấp Thụ I (6s)."
+            },
+            {
+              "id": "mag_wa_4",
+              "code": 150,
+              "tier": 4,
+              "prereq": "mag_wa_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "knockback_resistance_add",
+                  "value": 0.08
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Khiên Tinh Tú",
+              "desc_vi": "+8% kháng đẩy lùi."
             }
           ]
         },
@@ -469,6 +554,23 @@
               "cap": "2 sát thương phép AoE 3b khi đánh trúng (4s CD)",
               "title_vi": "Tinh Cầu Phá Hủy",
               "desc_vi": "+6% Sát thương; đòn đánh nổ tia sao 2 sát thương phép (4s CD)."
+            },
+            {
+              "id": "mag_as_4",
+              "code": 151,
+              "tier": 4,
+              "prereq": "mag_as_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "movement_speed_mult",
+                  "value": 0.03
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Tinh Vân",
+              "desc_vi": "+3% tốc độ di chuyển."
             }
           ]
         }
@@ -531,6 +633,23 @@
               "cap": "attack_damage <= +15%, luck <= +3.0",
               "title_vi": "Mũi Tên Xuyên Tâm",
               "desc_vi": "+6% Sát thương & +1.0 May mắn."
+            },
+            {
+              "id": "rng_de_4",
+              "code": 152,
+              "tier": 4,
+              "prereq": "rng_de_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "movement_speed_mult",
+                  "value": 0.03
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Giữ Tầm",
+              "desc_vi": "+3% tốc độ di chuyển."
             }
           ]
         },
@@ -583,6 +702,23 @@
               "cap": "move_speed <= +12%, move_eff <= +20%",
               "title_vi": "Thân Pháp Du Kích",
               "desc_vi": "+6% Tốc chạy & +15% Hiệu suất di chuyển địa hình."
+            },
+            {
+              "id": "rng_sk_4",
+              "code": 153,
+              "tier": 4,
+              "prereq": "rng_sk_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "sneaking_speed_add",
+                  "value": 0.08
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Lách Rừng",
+              "desc_vi": "+8% tốc độ khi đi rón rén."
             }
           ]
         },
@@ -635,6 +771,23 @@
               "cap": "luck <= +3.0, attack_damage <= +15%",
               "title_vi": "Chúa Tể Săn Bắn",
               "desc_vi": "+2.0 May mắn & +4% Sát thương tấn công."
+            },
+            {
+              "id": "rng_tr_4",
+              "code": 154,
+              "tier": 4,
+              "prereq": "rng_tr_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "safe_fall_distance_add",
+                  "value": 1
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Băng Đèo",
+              "desc_vi": "+1 khối rơi an toàn."
             }
           ]
         }
@@ -697,6 +850,23 @@
               "cap": "armor <= +4.0, max_health <= +6.0",
               "title_vi": "Thánh Thuẫn Bất Hoại",
               "desc_vi": "+2.5 Giáp & +2 Máu tối đa."
+            },
+            {
+              "id": "pal_ae_4",
+              "code": 155,
+              "tier": 4,
+              "prereq": "pal_ae_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "explosion_kb_res_add",
+                  "value": 0.1
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Tường Thành",
+              "desc_vi": "+10% kháng đẩy lùi do nổ."
             }
           ]
         },
@@ -748,6 +918,23 @@
               "cap": "Thanh tẩy Độc/Suy Yếu/Chậm 8b mỗi 8s",
               "title_vi": "Thánh Quang Thanh Tẩy",
               "desc_vi": "+1.5 Độ cứng giáp; mỗi 8s xóa Độc/Suy Yếu/Chậm quanh 8 block."
+            },
+            {
+              "id": "pal_vg_4",
+              "code": 156,
+              "tier": 4,
+              "prereq": "pal_vg_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "movement_speed_mult",
+                  "value": 0.03
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Dẫn Quân",
+              "desc_vi": "+3% tốc độ di chuyển."
             }
           ]
         },
@@ -800,6 +987,23 @@
               "cap": "Phản chấn 2 sát thương phép 4b khi bị đánh (5s CD)",
               "title_vi": "Phán Quyết Phản Chấn",
               "desc_vi": "+2 Máu tối đa; bị đánh phát xung 2 sát thương phép 4b (5s CD)."
+            },
+            {
+              "id": "pal_rt_4",
+              "code": 157,
+              "tier": 4,
+              "prereq": "pal_rt_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "attack_speed_mult",
+                  "value": 0.04
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Phản Kích",
+              "desc_vi": "+4% tốc độ đánh."
             }
           ]
         }
@@ -863,6 +1067,23 @@
               "cap": "move_speed <= +12%, sneak <= +25%",
               "title_vi": "Hòa Vào Bóng Tối",
               "desc_vi": "+6% Tốc chạy & +10% Tốc độ di chuyển khi ngồi."
+            },
+            {
+              "id": "asn_ss_4",
+              "code": 158,
+              "tier": 4,
+              "prereq": "asn_ss_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "step_height_add",
+                  "value": 0.25
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Vượt Mái",
+              "desc_vi": "+0,25 khối bước cao."
             }
           ]
         },
@@ -915,6 +1136,23 @@
               "cap": "Speed I (2s) + 2 sát thương phụ khi ra đòn (4s CD)",
               "title_vi": "Ám Sát Khai Cuộc",
               "desc_vi": "+6% Sát thương; ra đòn nhận Tốc Độ I (2s) & +2 sát thương phụ (4s CD)."
+            },
+            {
+              "id": "asn_le_4",
+              "code": 159,
+              "tier": 4,
+              "prereq": "asn_le_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "movement_speed_mult",
+                  "value": 0.03
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Áp Sát",
+              "desc_vi": "+3% tốc độ di chuyển."
             }
           ]
         },
@@ -969,6 +1207,23 @@
               "cap": "max_health <= +6.0, step <= +0.5b",
               "title_vi": "Thân Ảnh Khó Lường",
               "desc_vi": "+2 Máu tối đa, +4% Tốc đánh & +0.5 Độ cao bước."
+            },
+            {
+              "id": "asn_vs_4",
+              "code": 160,
+              "tier": 4,
+              "prereq": "asn_vs_3",
+              "cost": 3,
+              "max_rank": 1,
+              "effects": [
+                {
+                  "stat": "safe_fall_distance_add",
+                  "value": 1
+                }
+              ],
+              "cap": "Một chuyên tinh T4 mỗi nghề",
+              "title_vi": "Thoát Hiểm",
+              "desc_vi": "+1 khối rơi an toàn."
             }
           ]
         }

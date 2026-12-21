@@ -13,21 +13,33 @@ title @s title {"text":"Giai Đoạn 3/5","color":"#FF9638","bold":true}
 title @s subtitle {"text":"The Three Hearths","color":"white"}
 tellraw @s [{"text":"[Ignis Warden — 3/5 The Three Hearths] ","color":"#FF9638","bold":true},{"text":"Đọc phù điêu trên tường (Ấm Áp → Rèn Luyện → Tái Sinh) và thắp 3 Lò Hỏa đúng thứ tự đó.","color":"white"}]
 playsound minecraft:block.bell.resonate player @s ~ ~ ~ 0.7 1.1
-summon minecraft:interaction ~-5 ~0 ~4 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_el_fire","tm.tr_st_3","tm.tr_idx_1","smithed.entity"],width:1.4f,height:1.9f,response:true}
-scoreboard players operation @n[type=minecraft:interaction,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
-summon minecraft:text_display ~-5 ~1.7 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_lbl_3_1","smithed.entity"],billboard:"center",background:1073741824,text:{text:"🔥 [1] Bếp Ấm Áp (Warmth)",color:"#FFD45A",bold:true}}
-scoreboard players operation @n[type=minecraft:text_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
-summon minecraft:item_display ~-5 ~0.8 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_vis_3_1","smithed.entity"],item:{id:"minecraft:lantern",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-scoreboard players operation @n[type=minecraft:item_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
-summon minecraft:interaction ~0 ~0 ~6 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_el_fire","tm.tr_st_3","tm.tr_idx_2","smithed.entity"],width:1.4f,height:1.9f,response:true}
-scoreboard players operation @n[type=minecraft:interaction,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
-summon minecraft:text_display ~0 ~1.7 ~6 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_lbl_3_2","smithed.entity"],billboard:"center",background:1073741824,text:{text:"🔥 [2] Lò Rèn Luyện (Forge)",color:"#FF9638",bold:true}}
-scoreboard players operation @n[type=minecraft:text_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
-summon minecraft:item_display ~0 ~0.8 ~6 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_vis_3_2","smithed.entity"],item:{id:"minecraft:blast_furnace",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-scoreboard players operation @n[type=minecraft:item_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
-summon minecraft:interaction ~5 ~0 ~4 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_el_fire","tm.tr_st_3","tm.tr_idx_3","smithed.entity"],width:1.4f,height:1.9f,response:true}
-scoreboard players operation @n[type=minecraft:interaction,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
-summon minecraft:text_display ~5 ~1.7 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_lbl_3_3","smithed.entity"],billboard:"center",background:1073741824,text:{text:"🔥 [3] Ngọn Lửa Tái Sinh (Renewal)",color:"#F87171",bold:true}}
-scoreboard players operation @n[type=minecraft:text_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
-summon minecraft:item_display ~5 ~0.8 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_vis_3_3","smithed.entity"],item:{id:"minecraft:soul_campfire",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
-scoreboard players operation @n[type=minecraft:item_display,tag=tm.tr_v3,distance=..24] tm.pid = @s tm.pid
+summon minecraft:interaction ~-5 ~0 ~4 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_el_fire","tm.tr_st_3","tm.tr_idx_1","smithed.entity"],width:1.4f,height:1.9f,response:true}
+scoreboard players operation @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid
+scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.tr_el 1
+scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.tr_st 3
+scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.sr_node_id 1
+summon minecraft:text_display ~-5 ~1.7 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_lbl_3_1","smithed.entity"],billboard:"center",background:1073741824,text:{text:"🔥 [1] Bếp Ấm Áp (Warmth)",color:"#FFD45A",bold:true}}
+scoreboard players operation @e[type=minecraft:text_display,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid
+summon minecraft:item_display ~-5 ~0.8 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_vis_3_1","smithed.entity"],item:{id:"minecraft:lantern",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+scoreboard players operation @e[type=minecraft:item_display,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid
+tag @e[tag=tm.tr_new,distance=..32] remove tm.tr_new
+summon minecraft:interaction ~0 ~0 ~6 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_el_fire","tm.tr_st_3","tm.tr_idx_2","smithed.entity"],width:1.4f,height:1.9f,response:true}
+scoreboard players operation @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid
+scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.tr_el 1
+scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.tr_st 3
+scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.sr_node_id 2
+summon minecraft:text_display ~0 ~1.7 ~6 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_lbl_3_2","smithed.entity"],billboard:"center",background:1073741824,text:{text:"🔥 [2] Lò Rèn Luyện (Forge)",color:"#FF9638",bold:true}}
+scoreboard players operation @e[type=minecraft:text_display,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid
+summon minecraft:item_display ~0 ~0.8 ~6 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_vis_3_2","smithed.entity"],item:{id:"minecraft:blast_furnace",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+scoreboard players operation @e[type=minecraft:item_display,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid
+tag @e[tag=tm.tr_new,distance=..32] remove tm.tr_new
+summon minecraft:interaction ~5 ~0 ~4 {Tags:["tm.spirit_interact","tm.spirit_trial_node","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_el_fire","tm.tr_st_3","tm.tr_idx_3","smithed.entity"],width:1.4f,height:1.9f,response:true}
+scoreboard players operation @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid
+scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.tr_el 1
+scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.tr_st 3
+scoreboard players set @e[type=minecraft:interaction,tag=tm.tr_new,distance=..32] tm.sr_node_id 3
+summon minecraft:text_display ~5 ~1.7 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_lbl_3_3","smithed.entity"],billboard:"center",background:1073741824,text:{text:"🔥 [3] Ngọn Lửa Tái Sinh (Renewal)",color:"#F87171",bold:true}}
+scoreboard players operation @e[type=minecraft:text_display,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid
+summon minecraft:item_display ~5 ~0.8 ~4 {Tags:["tm.spirit_trial_vis","tm.trial_ent","tm.tr_v3","tm.tr_new","tm.tr_vis_3_3","smithed.entity"],item:{id:"minecraft:soul_campfire",count:1},item_display:"fixed",billboard:"vertical",brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.9f,0.9f,0.9f]}}
+scoreboard players operation @e[type=minecraft:item_display,tag=tm.tr_new,distance=..32] tm.pid = @s tm.pid
+tag @e[tag=tm.tr_new,distance=..32] remove tm.tr_new

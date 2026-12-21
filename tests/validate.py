@@ -446,8 +446,14 @@ def check_v4_waves_b_to_e() -> None:
             if not (dp_ns / "loot_table" / "item" / "bending" / f"{el}_{slot}.json").exists():
                 errors.append(f"[WAVED1-GEM] Missing loot_table/item/bending/{el}_{slot}.json")
         rew = dp_fn / "spirit_realm" / "trials" / f"reward_{el}.mcfunction"
-        if not rew.exists() or f"tm.spirit_trial_done.{el.upper()}" not in rew.read_text(encoding="utf-8"):
-            errors.append(f"[WAVED1-BRIDGE] reward_{el}.mcfunction missing Java bridge tag tm.spirit_trial_done.{el.upper()}")
+        redirect = re.search(rf"^function trip_monogatari:(spirit_realm/{el}/[a-z_]+/ritual)$",
+                             rew.read_text(encoding="utf-8") if rew.exists() else "", re.MULTILINE)
+        if not redirect:
+            errors.append(f"[WAVED1-BRIDGE] reward_{el} must call its recognition ritual")
+            continue
+        ritual = dp_fn / (redirect[1] + ".mcfunction")
+        if not ritual.exists() or f"tag @s add tm.spirit_trial_done.{el.upper()}" not in ritual.read_text(encoding="utf-8").splitlines():
+            errors.append(f"[WAVED1-BRIDGE] Missing recognition tag for {el}")
 
     # Wave D2: 5 Classes & Extensible Skill Tree
     if not (ROOT / "tools" / "class_skill_tree_schema.json").exists():

@@ -403,10 +403,10 @@ def build_dialogs(schema: dict[str, Any]) -> None:
         },
     )
 
-    # Individual Class Skill Tree Dialogs (3-column visual tree: Row 1=T1, Row 2=T2, Row 3=T3)
+    # Individual Class Skill Tree Dialogs (3-column visual tree: Row 1=T1, Row 2=T2, Row 3=T3, Row 4=T4)
     for cls in classes:
         branches = cls["branches"]
-        branch_summary = "\n".join(
+        branch_summary = "T4 · Chọn 1 chuyên tinh. Tẩy điểm để đổi nhánh và hoàn lại SP.\n" + "\n".join(
             f"• {b['title_vi']} ({b['role_vi']}): "
             + " → ".join(f"{n['title_vi']} [{n['cost']}đ]" for n in b["nodes"])
             for b in branches
@@ -420,6 +420,7 @@ def build_dialogs(schema: dict[str, Any]) -> None:
                     n = b["nodes"][tier_idx]
                     tree_actions.append(
                         {
+                            "tooltip": {"text": n["desc_vi"]},
                             "label": {
                                 "text": f"[T{n['tier']}·{n['cost']}đ] {n['title_vi']} ({b['title_vi']})",
                                 "color": b["color"],
@@ -646,6 +647,14 @@ def build_functions(schema: dict[str, Any]) -> int:
             f"execute if entity @s[tag=tm.cn.{nid}] run tellraw @s [{{\"text\":\"[Cây Kỹ Năng] \",\"color\":\"aqua\"}},{{\"text\":\"Bạn đã mở khóa '{node['title_vi']}' rồi! ({node['desc_vi']})\",\"color\":\"gray\"}}]",
             f"execute if entity @s[tag=tm.cn.{nid}] run return 0",
         ]
+        if node["tier"] == 4:
+            for other in cls["branches"]:
+                for peer in other["nodes"]:
+                    if peer["tier"] == 4 and peer["id"] != nid:
+                        lines.append(
+                            f'execute if entity @s[tag=tm.cn.{peer["id"]}] run return run tellraw @s '
+                            f'{{"text":"Đã chọn {peer["title_vi"]}. Tẩy điểm để đổi chuyên tinh T4.","color":"yellow"}}'
+                        )
         if prereq:
             pre_title = node_title_map.get(prereq, prereq)
             lines += [
