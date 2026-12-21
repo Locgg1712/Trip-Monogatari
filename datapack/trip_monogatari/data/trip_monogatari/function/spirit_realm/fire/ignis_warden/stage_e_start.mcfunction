@@ -1,4 +1,6 @@
 # FIRE Stage E (5/5) — The Final Ember
+execute unless entity @n[type=minecraft:marker,tag=tm.court.fire,distance=..36] run return run tellraw @s {"text":"Chưa tìm thấy sân hộ vệ. Hãy đến đền mới hoặc chờ khu vực tải xong.","color":"yellow"}
+execute positioned ~2 ~ ~3 unless entity @e[type=marker,tag=tm.court.fire,distance=..0.1] at @n[type=minecraft:marker,tag=tm.court.fire,distance=..36] positioned ~-2 ~ ~-3 run return run function trip_monogatari:spirit_realm/fire/ignis_warden/stage_e_start
 function trip_monogatari:spirit_realm/trials/cleanup_player
 scoreboard players set @s tm.sr_trial_id 1
 scoreboard players set @s tm.sr_trial_stage 5

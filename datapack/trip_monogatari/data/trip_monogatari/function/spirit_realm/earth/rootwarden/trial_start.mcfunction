@@ -1,5 +1,6 @@
 # Start or Resume The Trial of Endurance (Thử Thách Kiên Định) from player's saved checkpoint (tm.trial_cp 0..4)
 execute if score @s tm.elem_earth_state matches 5.. run return run dialog show @s trip_monogatari:sentinel_earth_confirmed
+execute unless entity @n[type=minecraft:marker,tag=tm.court.earth,distance=..36] run return run tellraw @s {"text":"Chưa tìm thấy sân hộ vệ. Hãy đến đền mới hoặc chờ khu vực tải xong.","color":"yellow"}
 execute unless score @s tm.pid matches 1.. run function trip_monogatari:survival/assign_pid
 execute if score @s tm.sr_trial_id matches 4 unless score @s tm.cp_earth matches 0..5 run scoreboard players operation @s tm.cp_earth = @s tm.trial_cp
 execute unless score @s tm.cp_earth matches 0..4 run scoreboard players set @s tm.cp_earth 0

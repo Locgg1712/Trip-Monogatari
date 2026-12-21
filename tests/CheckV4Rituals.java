@@ -615,6 +615,9 @@ class CheckV4Rituals {
         String water = trial + "water/tideborn_warden/";
         String earth = trial + "earth/rootwarden/";
         command(air + "trial_start");
+        check("unless score @p tm.sr_trial_stage matches 1..5");
+        command("summon marker ~2 ~ ~3 {Tags:['tm.court.fire','tm.court.water','tm.court.air','tm.court.earth']}");
+        command(air + "trial_start");
         check("if score @p tm.sr_trial_stage matches 1");
         check("if score @n[type=interaction,tag=tm.tr_idx_3] tm.pid = @p tm.pid");
         clickNodes(player, 1, 3, 2);

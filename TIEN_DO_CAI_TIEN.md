@@ -240,3 +240,23 @@ Paper 26.3 build 220, seed `1100994573130129320`, dimension `trip_monogatari:spi
 | Thổ | 761.5 82 -630.5 | 774.5 81 -630.5 | 4/4 thiếu nền ngay dưới chân, cách đất 1 khối. Từ đông có lá vân sam ở tầm đầu tại 777 82 -631 |
 
 Bốn tâm có bệ và khoảng trống 3×3×5. Chiều về thử từ vị trí hộ vệ của lượt tiếp cận phía tây theo kịch bản trên, cả bốn về đúng đền, cao hơn sàn một khối. Hộ vệ được đặt theo người chơi +16 X và điểm đáp -3 X so với hộ vệ. Nên neo cả hai vào công trình, kiểm tra nền và khoảng trống trước khi dịch chuyển. Riêng Phong cần bệ trên đảo. Chưa sửa logic sinh.
+
+## Sân hộ vệ cố định
+- [x] Xây bốn sân và cầu liền với đền, đánh dấu vị trí hộ vệ.
+- [x] Kiểm tra nền, khoảng trống, đường về và chuyển chặng. Chặn dịch chuyển nguy hiểm ở đền cũ.
+- [x] Thử xoay mẫu, chạy GameTest và kiểm tra lại seed đã phát hiện lỗi.
+
+Mỗi sân cách đền 28 khối theo hướng xoay công trình. Hỏa có vành dung nham, Thủy có hồ và thác, Phong có đảo nổi, Thổ có rễ và tinh thể. Đền đã sinh trước bản này thiếu neo sân. Cần tìm đền ở vùng mới, game sẽ chặn dịch chuyển nếu thiếu neo hoặc bệ không an toàn.
+
+Paper 26.3, seed `1100994573130129320`, thế giới thử riêng sinh tự nhiên, có gói bảng loot tạm cho phụ thuộc ngoài. Dùng marker chạy hàm đi và về từ bốn phía ở mỗi đền, đủ 16/16 lượt khứ hồi, chỉ có 4 hộ vệ. Bệ Phong thiếu nền hoặc bị chắn trên đầu đều chặn chiều đi.
+
+| Hệ | Điểm đáp sân XYZ | Điểm về đền XYZ |
+|---|---|---|
+| Hỏa | -479.5 81 443.5 | -479.5 81 471.5 |
+| Thủy | 458.5 78 741.5 | 458.5 78 713.5 |
+| Phong | 1488.5 108 1179.5 | 1488.5 108 1207.5 |
+| Thổ | 786.5 81 -620.5 | 758.5 81 -620.5 |
+
+- [x] Sau khi build V4, `python tests/check_spirit_courts.py` kiểm tra cầu, bệ, tâm và 66 mục tiêu × 4 hướng xoay trong ZIP. Đã dời gốc chặng để các mục tiêu cách tâm ít nhất 2 khối.
+- [x] `python tests/check_v4_rituals.py` qua 20 chặng, checkpoint, 4 linh hồn và 15 chuyên môn. `python tests/validate.py` không lỗi hoặc cảnh báo.
+- [ ] Chơi tay trên client với đủ plugin, kiểm tra tầm nhìn, di chuyển và giao chiến ở cả bốn sân mới.

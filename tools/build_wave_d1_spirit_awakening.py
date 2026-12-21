@@ -535,9 +535,9 @@ def build_worldgen_and_dimension() -> None:
 
     struct_specs = [
         ("heart_of_spirits", f"{NS}:heart_of_spirits", "beard_thin", 0),
-        ("ember_sanctum", f"{NS}:verdant_ember_sanctum", "beard_thin", -1),
+        ("ember_sanctum", f"{NS}:verdant_ember_sanctum", "beard_thin", -2),
         ("moonwell_sanctum", f"{NS}:moonwell_sanctum", "beard_thin", -1),
-        ("skyborne_monastery", f"{NS}:skyborne_monastery", "none", 16),
+        ("skyborne_monastery", f"{NS}:skyborne_monastery", "none", 11),
         ("rootbound_citadel", f"{NS}:rootbound_citadel", "beard_box", -1),
         ("ancient_spirit_shrine", f"#{NS}:has_structure/ancient_spirit_shrine", "beard_thin", 0),
     ]
@@ -602,6 +602,7 @@ def build_worldgen_and_dimension() -> None:
 
 
 def _build_all_structures_nbt() -> None:
+    from spirit_courts import attach
     sdir = DP / "structure"
 
     # A) Heart of Spirits (19x12x19): reflective pool + 4 elemental pedestals + return gate
@@ -668,6 +669,7 @@ def _build_all_structures_nbt() -> None:
                     sb.set(x, 1, z, "minecraft:deepslate_tiles" if (x + z) % 2 == 0 else "minecraft:polished_basalt")
     sb.set(cx, 2, cz, "minecraft:gilded_blackstone")
     sb.add_marker(cx, 3, cz, ["tm.marker", "tm.spirit_anchor", "tm.spirit_anchor.cinderheart", "tm.sp_needs_init", "smithed.entity"])
+    attach(sb, "fire")
     sb.save(sdir / "ember_sanctum.nbt")
 
     # C) Moonwell Sanctum (19x12x19): circular clear pool + 4 water pillars (Nymara)
@@ -691,6 +693,7 @@ def _build_all_structures_nbt() -> None:
         sb.set(px, 6, pz, "minecraft:sea_lantern")
     sb.set(cx, 2, cz, "minecraft:sea_lantern")
     sb.add_marker(cx, 3, cz, ["tm.marker", "tm.spirit_anchor", "tm.spirit_anchor.nymara", "tm.sp_needs_init", "smithed.entity"])
+    attach(sb, "water")
     sb.save(sdir / "moonwell_sanctum.nbt")
 
     # D) Skyborne Monastery (19x13x19): elevated wind-courtyard + feather pillars (Zephyra)
@@ -712,6 +715,7 @@ def _build_all_structures_nbt() -> None:
         sb.set(px, 9, pz, "minecraft:glowstone")
     sb.set(cx, 2, cz, "minecraft:chiseled_quartz_block")
     sb.add_marker(cx, 3, cz, ["tm.marker", "tm.spirit_anchor", "tm.spirit_anchor.zephyra", "tm.sp_needs_init", "smithed.entity"])
+    attach(sb, "air")
     sb.save(sdir / "skyborne_monastery.nbt")
 
     # E) Rootbound Citadel (19x12x19): deep stone hall + root arches + crystals (Terrava)
@@ -733,6 +737,7 @@ def _build_all_structures_nbt() -> None:
         sb.set(px, 7, pz, "minecraft:shroomlight")
     sb.set(cx, 2, cz, "minecraft:chiseled_deepslate")
     sb.add_marker(cx, 3, cz, ["tm.marker", "tm.spirit_anchor", "tm.spirit_anchor.terrava", "tm.sp_needs_init", "smithed.entity"])
+    attach(sb, "earth")
     sb.save(sdir / "rootbound_citadel.nbt")
 
     # F) Overworld Ancient Spirit Shrine (15x11x15): Spirit Gate arch + 3 Fragment pedestals + Cartographer

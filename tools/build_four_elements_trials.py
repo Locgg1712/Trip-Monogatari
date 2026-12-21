@@ -322,23 +322,51 @@ def build_element_trial_functions(s: ElemSpec) -> None:
         f"dialog show @s trip_monogatari:spirit_{el}_meet",
     ])
 
+    # The NBT marker rotates with its court. Both teleports use the west
+    # landing pad, duplicated on all four axes in the template.
+    court = f"@n[type=minecraft:marker,tag=tm.court.{el},distance=..36]"
+    spirit = f"@n[type=minecraft:interaction,tag=tm.spirit_npc.{el},distance=..64]"
+    near = f"@n[type=minecraft:interaction,tag=tm.spirit_npc.{el},distance=..6]"
+    guard = f"@e[type=minecraft:interaction,tag=tm.sentinel_npc.{el},distance=..0.5]"
+    ensure = f"trip_monogatari:spirit_realm/{el}/{s.sentinel_id}/ensure"
+    from spirit_courts import MATERIALS
+    _, _, _, _, lamp, stone = MATERIALS[el]
+    unavailable = 'return run tellraw @s {"text":"Chưa tìm thấy sân hộ vệ. Hãy đến đền mới hoặc chờ khu vực tải xong.","color":"yellow"}'
+    unsafe = 'return run tellraw @s {"text":"Bệ đáp bị chắn hoặc hỏng. Bạn vẫn ở vị trí an toàn.","color":"yellow"}'
+    clear = [
+        f"execute unless block ~ ~-1 ~ minecraft:{stone} run return 0",
+        *[f"execute unless block ~{x} ~{y} ~{z} minecraft:air run return 0"
+          for x in range(-1, 2) for z in range(-1, 2) for y in range(6)],
+        f"execute unless entity {guard} run function trip_monogatari:spirit_realm/entities/{s.sentinel_id}/spawn",
+        f"execute if entity {guard} run return 1",
+        "return 0",
+    ]
+    write_fn(base / s.sentinel_id / "ensure.mcfunction", clear)
+
+    def landing(target, dy):
+        return [
+            f"execute at {target} unless block ~-3 ~{dy-1} ~ minecraft:{lamp} run {unsafe}",
+            *[f"execute at {target} unless block ~-3 ~{y} ~ minecraft:air run {unsafe}"
+              for y in (dy, dy + 1)],
+        ]
+
     write_fn(sp_dir / "goto_sentinel.mcfunction", [
-        f"# Direct seeker from {s.spirit_name} to {s.sentinel_name} at {s.trial_zone}",
+        f"execute unless entity {near} run {unavailable}",
+        f"execute unless entity {court} run {unavailable}",
+        *landing(court, 0),
+        f"execute at {court} unless function {ensure} run {unsafe}",
+        f"execute at {court} run tp @s ~-3 ~ ~ facing ~ ~1 ~",
         f"execute unless score @s tm.elem_{el}_state matches 3.. run scoreboard players set @s tm.elem_{el}_state 3",
-        # Ensure Sentinel rig exists nearby (spawns 16 blocks east on trial platform if not already spawned!)
-        f"execute unless entity @e[type=minecraft:interaction,tag=tm.sentinel_npc.{el},distance=..48] positioned ~16 ~ ~ run function trip_monogatari:spirit_realm/entities/{s.sentinel_id}/spawn",
-        f"execute at @n[type=minecraft:interaction,tag=tm.sentinel_npc.{el},distance=..48] run tp @s ~-3 ~ ~ facing ~ ~1 ~",
-        f"playsound minecraft:entity.enderman.teleport player @s ~ ~ ~ 0.5 1.3",
-        f'tellraw @s [{{"text":"[{s.spirit_name}] ","color":"{s.color}","bold":true}},{{"text":"Hãy trò chuyện với {s.sentinel_name} để bắt đầu {s.trial_title}.","color":"white"}}]',
+        "playsound minecraft:entity.enderman.teleport player @s ~ ~ ~ 0.5 1.3",
         f"dialog show @s trip_monogatari:sentinel_{el}_hub",
     ])
 
     write_fn(sp_dir / "return_to_spirit.mcfunction", [
-        f"# Return path from {s.sentinel_name} back to {s.spirit_name}",
+        f"execute unless entity {spirit} run {unavailable}",
+        *landing(spirit, -1),
         f"execute if score @s tm.sr_trial_id matches {s.idx} run function trip_monogatari:spirit_realm/trials/cleanup_player",
-        f"execute at @n[type=minecraft:interaction,tag=tm.spirit_npc.{el},distance=..64] run tp @s ~-3 ~ ~ facing ~ ~1 ~",
+        f"execute at {spirit} run tp @s ~-3 ~-1 ~ facing ~ ~1 ~",
         f"playsound {s.sound_chime} player @s ~ ~ ~ 0.7 1.25",
-        f'tellraw @s [{{"text":"[{s.sentinel_name}] ","color":"{s.color}","bold":true}},{{"text":"Lối về {s.spirit_point} đã mở. Hãy tiến lại trò chuyện với {s.spirit_name}.","color":"white"}}]',
     ])
 
     # Recognition Ritual — SOLELY Spirit grants Spirit Soul!
@@ -382,6 +410,7 @@ def build_element_trial_functions(s: ElemSpec) -> None:
     write_fn(sn_dir / "trial_start.mcfunction", [
         f"# Start or Resume {s.trial_title} from player's saved checkpoint (tm.trial_cp 0..4)",
         f"execute if score @s tm.elem_{el}_state matches 5.. run return run dialog show @s trip_monogatari:sentinel_{el}_confirmed",
+        f"execute unless entity {court} run {unavailable}",
         "execute unless score @s tm.pid matches 1.. run function trip_monogatari:survival/assign_pid",
         # Migrate an active pre-upgrade checkpoint only to its own element.
         f"execute if score @s tm.sr_trial_id matches {s.idx} unless score @s tm.cp_{el} matches 0..5 run scoreboard players operation @s tm.cp_{el} = @s tm.trial_cp",
@@ -467,6 +496,9 @@ def build_element_trial_functions(s: ElemSpec) -> None:
         code, sname, intro, _, _ = s.stages[st_num - 1]
         return [
             f"# {s.el_upper} Stage {code.upper()} ({st_num}/5) — {sname}",
+            # Rebase once, even when a previous node finished far from the start.
+            f"execute unless entity {court} run {unavailable}",
+            f"execute positioned ~2 ~ ~3 unless entity @e[type=marker,tag=tm.court.{el},distance=..0.1] at {court} positioned ~-2 ~ ~-3 run return run function trip_monogatari:spirit_realm/{el}/{s.sentinel_id}/stage_{code}_start",
             "function trip_monogatari:spirit_realm/trials/cleanup_player",
             f"scoreboard players set @s tm.sr_trial_id {s.idx}",
             f"scoreboard players set @s tm.sr_trial_stage {st_num}",
@@ -1090,6 +1122,7 @@ def wire_master_spirit_realm() -> None:
         "scoreboard players enable @a tm_spirit",
         "execute as @a[scores={tm_spirit=1..}] at @s run function trip_monogatari:spirit_realm/trigger_menu",
         # Initialize newly generated structure anchors when a player is nearby
+        *[f"execute as @e[type=marker,tag=tm.court.{s.el}] at @s if entity @p[distance=..18] unless entity @e[type=interaction,tag=tm.sentinel_npc.{s.el},distance=..0.5] run function trip_monogatari:spirit_realm/{s.el}/{s.sentinel_id}/ensure" for s in ELEMS],
         "execute as @e[type=minecraft:marker,tag=tm.sp_needs_init] at @s if entity @p[distance=..48] run function trip_monogatari:spirit_realm/init_anchor",
         # Proximity-gated 8 Heroic Spirit & Sentinel Rig Animations + Aura Particles
         "function trip_monogatari:spirit_realm/entities/tick_1s",
