@@ -363,12 +363,66 @@ class CheckV4Rituals {
         System.out.println("OK Shogun " + test + " damage=" + damage);
     }
 
+    void party() {
+        var level = helper.getLevel();
+        var first = level.players().getFirst();
+        first.addTag("nearby");
+        var partner = new ServerPlayer(level.getServer(), level,
+            new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "raid-partner"),
+            net.minecraft.server.level.ClientInformation.createDefault());
+        var link = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(link);
+        level.getServer().getPlayerList().placeNewPlayer(link, partner,
+            CommonListenerCookie.createInitial(partner.getGameProfile(), false));
+        partner.setGameMode(GameType.SURVIVAL);
+        command("tp @a[tag=nearby] ~ ~ ~2");
+        command("tp raid-partner ~4 ~ ~");
+        String core = "@n[tag=tm.dp_boss_core]";
+        String caster = "execute as " + core + " at @s run ";
+        for (String boss : new String[]{"mimic", "master_samurai", "forsaken", "mega_knight"}) {
+            command("kill @e[type=!player,distance=..48]");
+            command("function trip_monogatari:dp_boss/spawn/" + boss);
+            String path = boss.equals("master_samurai") ? "" : "arena/";
+            String tick = caster + V4 + path + "tick";
+            command(tick);
+            command("scoreboard players set " + core + " tm.boss_pct 100");
+            if (boss.equals("forsaken")) first.setPose(Pose.CROUCHING);
+            if (boss.equals("mega_knight")) {
+                command("fill ~-5 ~3 ~-5 ~5 ~3 ~5 stone");
+                command("scoreboard players set " + core + " v4.prev 4");
+            }
+            for (int attempt = 0; attempt < 3; attempt++) {
+                if (attempt == 2) command("fill ~1 ~ ~-1 ~1 ~2 ~1 stone");
+                for (String timer : new String[]{"cd", "first", "second"})
+                    command("scoreboard players set " + core + " v4." + timer + " 0");
+                command(tick);
+                boolean quiet = boss.equals("forsaken");
+                if (attempt == 2 && quiet) {
+                    check("if score " + core + " v4.mode matches 0");
+                } else {
+                    String chosen = quiet || attempt == 1 ? "raid-partner" : "@a[tag=nearby,limit=1]";
+                    check("if score " + core + " v4.last = " + chosen + " v4.last");
+                    check("unless score " + core + " v4.mode matches 0");
+                    if (boss.equals("mega_knight")) check("if score " + core + " v4.mode matches 4");
+                }
+                check("unless entity @a[tag=tm.v4.again]");
+                check("unless entity @a[tag=tm.v4.target]");
+                check("unless entity @e[tag=tm.v4.grounded]");
+                command(caster + V4 + path + "release");
+            }
+            command("fill ~1 ~ ~-1 ~1 ~2 ~1 air");
+            command("fill ~-5 ~3 ~-5 ~5 ~3 ~5 air");
+            first.setPose(Pose.STANDING);
+            System.out.println("OK party " + boss);
+        }
+    }
+
     void setupMoves() {
         command("kill @e[type=!player,distance=..48]");
         command("fill ~-16 ~-1 ~-16 ~16 ~-1 ~16 stone");
         command("fill ~-16 ~ ~-16 ~16 ~14 ~16 air");
         command("effect give @a minecraft:resistance infinite 10 true");
-        for (String name : new String[]{"v4.mode", "v4.time", "v4.cd", "v4.ult", "v4.prev", "v4.wait",
+        for (String name : new String[]{"v4.mode", "v4.last", "tm.boss_pct", "v4.time", "v4.cd", "v4.ult", "v4.prev", "v4.wait",
                 "v4.hits", "v4.first", "v4.second", "v4.aim", "tm.boss_moving", "tm.plague", "tm.plague_exp"}) {
             command("scoreboard objectives add " + name + " dummy");
         }
@@ -454,6 +508,7 @@ class CheckV4Rituals {
             t += 22;
         }
         helper.runAtTickTime(t, () -> {
+            party();
             helper.assertTrue(checked.equals(rigs.keySet()), "Not all 22 rigs were verified");
             helper.succeed();
         });

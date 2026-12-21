@@ -7,7 +7,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from v4_ai import SHOGUN
+from v4_ai import SHOGUN, target_search, candidate
 from shogun_motion import Rig, LANES, FIRES, STEPS, flight
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,7 +59,7 @@ def install(rig):
     lines[0] = f"# V4 trial: {len(displays)} parts, one interaction"
     lines[index:index] = displays
     write(spawn, lines)
-    for obj in ("mode", "time", "cd", "ult", "prev", "wait", "hits", "first", "second"):
+    for obj in ("mode", "time", "cd", "ult", "prev", "wait", "hits", "first", "second", "last"):
         with (base / "init.mcfunction").open("a") as out:
             print(f"scoreboard objectives add v4.{obj} dummy", file=out)
     patch(
@@ -192,23 +192,20 @@ def clock():
         f"execute if score @s tm.boss_moving matches 1 run {CALL}pose/walk",
         f"execute unless score @s tm.boss_moving matches 1 run {CALL}pose/idle",
         "scoreboard players add @s v4.time 1",
-        f"execute if entity {PLAY} facing entity @p[gamemode=survival,distance=..12] feet rotated ~ 0 run {CALL}choose",
-    )
-    fn(
-        "choose",
         "execute if score @s v4.cd matches 1.. if score @s tm.boss_pct matches 45.. run return 0",
         "execute if score @s v4.cd matches 1.. if score @s v4.ult matches 1.. run return 0",
-        *[
-            f"execute unless entity @a[gamemode=survival,distance=..{d}] unless block ^ ^1 ^{d} minecraft:air run return 0"
-            for d in (i / 2 for i in range(1, 23))
-        ],
-        f"execute if score @s tm.boss_pct matches ..44 if score @s v4.ult matches 0 if entity @a[gamemode=survival,distance=..11] unless score @s v4.prev matches 4 run {CALL}space",
+        *target_search(CALL, "@a[gamemode=survival,distance=..11,sort=nearest,limit=4]"),
+    )
+    fn("candidate", *candidate(CALL, 11, OPEN, UID))
+    fn(
+        "choose",
+        f"execute if score @s tm.boss_pct matches ..44 if score @s v4.ult matches 0 if entity @a[tag=tm.v4.target,distance=..11] unless score @s v4.prev matches 4 run {CALL}space",
         "execute if score @s v4.mode matches 4 run return 1",
         "execute if score @s v4.cd matches 1.. run return 0",
-        f"execute if score @s v4.second matches ..0 if score @s tm.boss_pct matches ..35 if score @s v4.prev matches 2 if entity @a[gamemode=survival,distance=..5] run return run {CALL}begin/guard",
-        f"execute if score @s v4.second matches ..0 if entity @a[gamemode=survival,distance=..3.5] if score @s v4.prev matches 1 run return run {CALL}begin/guard",
-        f"execute if entity @a[gamemode=survival,distance=..3.5] run return run {CALL}begin/slash",
-        f"execute if score @s v4.first matches ..0 if entity @a[gamemode=survival,distance=..6] if block ^ ^1 ^1 minecraft:air run {CALL}begin/dash",
+        f"execute if score @s v4.second matches ..0 if score @s tm.boss_pct matches ..35 if score @s v4.prev matches 2 if entity @a[tag=tm.v4.target,distance=..5] run return run {CALL}begin/guard",
+        f"execute if score @s v4.second matches ..0 if entity @a[tag=tm.v4.target,distance=..3.5] if score @s v4.prev matches 1 run return run {CALL}begin/guard",
+        f"execute if entity @a[tag=tm.v4.target,distance=..3.5] run return run {CALL}begin/slash",
+        f"execute if score @s v4.first matches ..0 if entity @a[tag=tm.v4.target,distance=..6] if block ^ ^1 ^1 minecraft:air run {CALL}begin/dash",
     )
     fn(
         "space",
@@ -300,7 +297,11 @@ def warn(x, z, safe=False):
 
 
 def combat():
-    for attack, amount in [("storm", SHOGUN["storm"].damage), ("dash", SHOGUN["dash"].damage), ("normal", 16)]:
+    for attack, amount in [
+        ("storm", SHOGUN["storm"].damage),
+        ("dash", SHOGUN["dash"].damage),
+        ("normal", 16),
+    ]:
         fn(
             "hit/" + attack,
             "$execute if entity @s[tag=tm.v4.hit.$(uid)] run return 0",
@@ -417,7 +418,10 @@ def combat():
         *[at(15 + z, CALL + f"step/{z}") for z in range(1, reach + 1)],
         at(24, CALL + "rest_20"),
     )
-    for path, length, hit, stop in (("step", reach, "dash", "rest_20"), ("finish", STEPS, "storm", "storm_end")):
+    for path, length, hit, stop in (
+        ("step", reach, "dash", "rest_20"),
+        ("finish", STEPS, "storm", "storm_end"),
+    ):
         for z in range(1, length + 1):
             fn(
                 f"{path}/{z}",

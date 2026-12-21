@@ -149,11 +149,43 @@ def priority(name):
             yield mode, avoid_last
 
 
+def target_search(base, targets):
+    # Commands are synchronous. Only a previously chosen player can be
+    # deferred, and only until all other nearby candidates have been tried.
+    return [
+        "tag @s add tm.v4.choosing",
+        f"execute as {targets} facing entity @s feet rotated ~ 0 run {base}candidate",
+        f"execute if score @s v4.mode matches 0 as @a[tag=tm.v4.again,distance=..24] facing entity @s feet rotated ~ 0 run {base}candidate",
+        "tag @a[tag=tm.v4.again,distance=..24] remove tm.v4.again",
+        "tag @s remove tm.v4.choosing",
+    ]
+
+
+def candidate(base, reach, clear, uid):
+    # The same objective stores a stable player number on players and the
+    # last successful target on each carrier. No per-player per-boss tags.
+    owner = "@n[tag=tm.v4.choosing,distance=..1]"
+    yield f"execute unless score {owner} v4.mode matches 0 run return 0"
+    yield "execute unless score @s v4.last matches 1.. run scoreboard players add #next v4.last 1"
+    yield "execute unless score @s v4.last matches 1.. run scoreboard players operation @s v4.last = #next v4.last"
+    yield f"execute unless entity @s[tag=tm.v4.again] if score @s v4.last = {owner} v4.last run return run tag @s add tm.v4.again"
+    for i in range(1, 2 * reach):
+        yield f"execute unless entity @s[distance=..{i/2}] unless block ^ ^1 ^{i/2} {clear} run return 0"
+    yield "tag @s add tm.v4.target"
+    yield f"execute as {owner} {uid} run {base}choose"
+    yield f"execute unless score {owner} v4.mode matches 0 run scoreboard players operation {owner} v4.last = @s v4.last"
+    yield "tag @s remove tm.v4.target"
+
+
 def decisions(name, base):
+    from v4_cast import FLIGHT
+
     moves = slots(name)
     for mode, avoid_last in priority(name):
         move = moves[mode]
         conditions = [f"if score @s v4.{TIMERS[mode]} matches ..0"]
+        if move.id in FLIGHT:
+            conditions.append("unless entity @s[tag=tm.v4.grounded]")
         if move.ultimate:
             conditions.append("if score @s tm.boss_pct matches ..44")
         if avoid_last:

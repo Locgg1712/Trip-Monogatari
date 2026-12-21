@@ -11,7 +11,7 @@ from v4_sanctuaries import Sanctuaries
 from v4_compat import upgrade_registry_entries
 from v4_patterns import pattern, aims
 from v4_clips import last_wave
-from v4_ai import slots, decisions, TIMERS, SUMMON
+from v4_ai import slots, decisions, TIMERS, SUMMON, target_search, candidate
 
 CALL = trial.CALL + "arena/"
 UID = trial.UID
@@ -611,25 +611,35 @@ def brain(n):
         "execute if score @s v4.cd matches 1.. run return 0",
         # Check at most four candidates, once per six ticks when idle.
         "scoreboard players set @s v4.cd 6",
-        "tag @s add tm.v4.choosing",
-        f"execute as {targets} facing entity @s feet rotated ~ 0 run {base}candidate",
-        "tag @s remove tm.v4.choosing",
+        *target_search(base, targets),
     )
-    # Keep the command position at the caster. @s here is one specific player,
-    # so another nearby player cannot accidentally shorten the occlusion ray.
-    owner = "@n[tag=tm.v4.choosing,distance=..1,scores={v4.mode=0}]"
-    fn(
-        n + "/candidate",
-        f"execute unless entity {owner} run return 0",
-        *[
-            f"execute unless entity @s[distance=..{i/2}] unless block ^ ^1 ^{i/2} {OPEN} run return 0"
-            for i in range(1, 2 * target_range)
-        ],
-        "tag @s add tm.v4.target",
-        f"execute as {owner} {UID} run {base}choose",
-        "tag @s remove tm.v4.target",
-    )
-    fn(n + "/choose", *decisions(n, base))
+    preflight = []
+    for mode, move in menu.items():
+        if move.id not in fx.FLIGHT:
+            continue
+        # Pick the same landing band as /begin. Skip the leap before spending
+        # its cooldown if the arc is blocked, then try the next ready attack.
+        for z in aims(move):
+            checks = [
+                f"execute {guard} run return run tag @s add tm.v4.grounded"
+                for _, _, _, guards in fx.flight_segments(move, z, OPEN)
+                for guard in guards
+            ]
+            fn(n + f"/path/{z}", *checks)
+        fn(
+            n + "/preflight",
+            *[
+                f"execute if entity @a[tag=tm.v4.target,distance=..{z+1}] run return run {base}path/{z}"
+                for z in aims(move)
+            ],
+        )
+        preflight.append(f"execute if score @s v4.{TIMERS[mode]} matches ..0 run {base}preflight")
+    fn(n + "/candidate", *candidate(base, target_range, OPEN, UID))
+    if preflight:
+        fn(n + "/choose", *preflight, base + "select", "tag @s remove tm.v4.grounded")
+        fn(n + "/select", *decisions(n, base))
+    else:
+        fn(n + "/choose", *decisions(n, base))
     fn(
         n + "/active",
         "scoreboard players operation #state v4.mode = @s v4.mode",

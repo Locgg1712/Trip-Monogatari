@@ -22,7 +22,7 @@ def trajectory(move, aim):
         yield tick, round(4 * height * u * (1 - u), 3), round(aim * u, 3)
 
 
-def leap_commands(move, aim, at, call, clear):
+def flight_segments(move, aim, clear):
     path = list(trajectory(move, aim))
     # Sample the swept volume at half-block intervals. Check the entire path
     # before lift-off and each segment again in case a block changed.
@@ -36,6 +36,11 @@ def leap_commands(move, aim, at, call, clear):
                     guards.append(f"unless block ^{x} ^{py+h:.3f} ^{pz:.3f} {clear}")
         if t == path[-1][0]:
             guards.append(f"if block ^ ^-0.1 ^{aim} minecraft:air")
+        yield t, y, z, guards
+
+
+def leap_commands(move, aim, at, call, clear):
+    for t, y, z, guards in flight_segments(move, aim, clear):
         for guard in guards:
             for frame in (0, t):
                 yield f"execute if score @s v4.time matches {move.warning+frame} {guard} run return run {call}rest"

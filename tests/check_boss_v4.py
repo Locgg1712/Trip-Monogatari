@@ -104,7 +104,13 @@ def test_pair(local=False):
                 key = base + m.key + "/"
                 if m.id != "CovenStar":
                     seen.add(m.id)
-                assert key + "begin" in read(base + "choose")
+                select = "select" if any(m.id in fx.FLIGHT for m in slots(n).values()) else "choose"
+                assert key + "begin" in read(base + select)
+                assert "v4.last" in read(base + "candidate")
+                if m.id in fx.FLIGHT:
+                    assert "tm.v4.grounded" in read(base + "select") and "preflight" in read(
+                        base + "choose"
+                    )
                 begin = read(key + "begin")
                 assert f"v4.mode {mode}" in begin and f"v4.{TIMERS[mode]} {m.cooldown}" in begin
                 assert f"matches {mode} run function trip_monogatari:dp_boss/{key}cast" in read(

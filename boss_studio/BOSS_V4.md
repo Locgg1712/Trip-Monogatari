@@ -45,6 +45,8 @@ Bộ thử còn đo sát thương ở một điểm trong đợt đầu của t�
 
 Riêng Shogun có 16 ca gồm cú chém tâm, sáu làn kiếm, hai lối né, ba trường hợp vật cản khi phóng kiếm, hai lần lướt và hai lần đỡ. Từng kiếm xét vật cản theo nửa block ở độ cao 1,1 block. Khi va chạm, mô hình dừng ở vị trí thông thoáng cuối cùng và làn đó ngừng gây sát thương. Thử phá thế bằng cách đặt cờ do plugin gửi. Cần thử đòn trước mặt và sau lưng với plugin trên Paper.
 
+Bộ thử còn đặt hai người Survival giả lập để kiểm tra chọn đối thủ khi bị che tầm nhìn, đi khom và ở dưới trần thấp. Việc chọn mục tiêu được thử riêng với Mimic, Shogun, Forsaken và Mega Knight.
+
 ### Thử nạp toàn bộ lõi với datapack nền
 
 Sau khi chuẩn bị Vanilla bằng Java 25, chạy `python tests/check_v4_load.py <thư_mục_ZIP_nền>`. Thư mục chỉ gồm các ZIP đang dùng và gói tương thích End theo [thứ tự nạp](../external-packs/LOAD_ORDER_AND_AUDIT_26_3.md). Lệnh sao chép chúng vào thế giới tạm cùng ZIP lõi, chạy bài thử mặc định của Vanilla, kiểm tra từng gói đã được đưa vào và tìm lỗi trong log. Có thể thêm `--local` để dùng lõi thử nội bộ. Bài thử này chỉ xác nhận quá trình nạp. Xem [ghi chú Stellarity đợt 12](Tien-do-ban-te-va-dia-hinh-V4.md) trước khi so sánh.
@@ -70,7 +72,7 @@ Khởi động lại, kiểm tra console và `/datapack list`. Dùng sân trốn
 
 ## Nội dung và tiêu chí kiểm tra
 
-22 mô hình tạo nên 20 trận. 51 đòn trong danh sách dùng AI đấu trường. Khi sẵn sàng, AI xét tối đa bốn người chơi Survival gần nhất, kiểm tra đường nhìn, ưu tiên đòn vừa tầm và tránh lặp nếu có lựa chọn khác. Từng boss giữ hồi chiêu riêng theo từng đòn. Trước khi đánh, hướng và khoảng cách mục tiêu được khóa. Kỹ năng thường báo 16 tick, tuyệt kỹ báo 28 tick, mở khi máu dưới 45% và nghỉ 60 tick. Mỗi người chỉ trúng sát thương trực tiếp một lần mỗi lượt tung chiêu của cùng boss, kể cả khi các vùng giao nhau.
+22 mô hình tạo nên 20 trận. 51 đòn trong danh sách dùng AI đấu trường. Khi sẵn sàng, AI xét tối đa bốn người chơi Survival gần nhất, kiểm tra đường nhìn, ưu tiên đòn vừa tầm và tránh lặp nếu có lựa chọn khác. Mỗi boss lưu số hiệu người bị nhắm gần nhất trong v4.last. Nếu có mục tiêu khác đủ điều kiện thì ưu tiên đổi người. Khi đánh solo hoặc không có lựa chọn khác, boss quay lại mục tiêu trước. Năm đòn nhảy kiểm tra trần và chỗ đáp ngay khi chọn chiêu. Từng boss giữ hồi chiêu riêng theo từng đòn. Trước khi đánh, hướng và khoảng cách mục tiêu được khóa. Kỹ năng thường báo 16 tick, tuyệt kỹ báo 28 tick, mở khi máu dưới 45% và nghỉ 60 tick. Mỗi người chỉ trúng sát thương trực tiếp một lần mỗi lượt tung chiêu của cùng boss, kể cả khi các vùng giao nhau.
 
 Kaidaia gọi hai chị em khi xuất hiện và giữ đòn ngôi sao hỗ trợ. Shogun có ba kỹ năng riêng và chuỗi chém cơ bản. Shogun dùng sát thương 20, 18, 28 cho ba chiêu. Cài cả JAR mới để nhận phản đòn V4. Đừng cộng đòn sao, đòn đánh thường và các biến thể khoảng cách vào 55 chiêu.
 
