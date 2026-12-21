@@ -1205,7 +1205,7 @@ def wire_master_spirit_realm() -> None:
         # 2: Safe Spirit Soul Recovery
         'execute if score #act tm.misc matches 2 if score @s tm.elem_id matches 1..4 run tellraw @s [{"text":"[Spirit Realm] ","color":"aqua","bold":true},{"text":"Bạn đã liên kết Nguyên Tố rồi — không cần khôi phục Spirit Soul.","color":"yellow"}]',
         "execute if score #act tm.misc matches 2 unless score @s tm.elem_id matches 1..4 run function trip_monogatari:spirit_realm/ritual/recover_soul",
-        # 3: Reissue 3 Hotbar Bending Gems
+        # 3: Open HUD controls
         "execute if score #act tm.misc matches 3 run function trip_monogatari:spirit_realm/ritual/reissue_bending_gems",
         # 4: Safe trial reset or return Overworld
         "execute if score #act tm.misc matches 4 if score @s tm.sr_trial_id matches 1..4 run return run function trip_monogatari:spirit_realm/trials/reset_current",
@@ -1245,7 +1245,6 @@ def wire_master_spirit_realm() -> None:
             {"label": {"text": "📜 Xem Tiến Độ & Checkpoint", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_spirit set 1"}},
             {"label": {"text": "⚙ Bảng Chỉnh Kỹ Năng & HUD", "color": "yellow"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 1"}},
             {"label": {"text": "💎 Khôi Phục Spirit Soul Bị Mất", "color": "aqua"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_spirit set 2"}},
-            {"label": {"text": "⚡ Nhận Lại 3 Ấn Bending", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_spirit set 3"}},
             {"label": {"text": "🌀 Đặt Lại Giai Đoạn / Về Overworld", "color": "red"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_spirit set 4"}},
         ],
     })

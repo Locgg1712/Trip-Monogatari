@@ -15,10 +15,8 @@ Creates:
      respects trial gauges & alert timers).
   3. Native MC 26.3 Skill Config Panel (`dialog/element_skill_config.json` + `/trigger tm_skill_cfg`)
      allowing players to:
-       - Pin Active Skill Slot (1 / 2 / 3 -> moves glowing golden frame!)
-       - Switch Casting Mode (0=3 Hotbar Gems+Quick Focus, 1=Avatar Stance Stand/Sneak/Sprint, 2=Sneak-Cycle Focus)
+       - Cast directly from the three HUD slots and toggle double sneak
        - Switch HUD Display Mode (0=Full Icon HUD, 1=Compact Text, 2=Hidden)
-       - Reclaim 3 Bending Gems / Element Focus & inspect current skills & Celestial Events
   4. Sprint predicate `predicate/ability/is_sprinting.json` + updated `ability/dispatch.mcfunction`.
 """
 from __future__ import annotations
@@ -308,6 +306,7 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
     write_fn(DP_FN / "ability" / "init.mcfunction", [
         "scoreboard objectives add tm.used_bending minecraft.used:minecraft.carrot_on_a_stick",
         "scoreboard objectives add tm_skill_cfg trigger",
+        "scoreboard objectives add tm.tap_time dummy",
         "scoreboard objectives add tm.cd_b1 dummy",
         "scoreboard objectives add tm.cd_b2 dummy",
         "scoreboard objectives add tm.cd_b3 dummy",
@@ -326,10 +325,8 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "scoreboard objectives add tm.b_fired_t dummy",
         # Skill Loadout & HUD Config scoreboards:
         #   tm.skill_slot : 1..3 (active/pinned skill slot highlighted with golden frame on HUD)
-        #   tm.skill_mode : 0 = 3 Hotbar Gems + Focus Quick-Cast | 1 = Avatar Stance (Stand/Sneak/Sprint) | 2 = Sneak-Cycle Focus
         #   tm.hud_mode   : 0 = Full Icon HUD (gold frame + 0:XX timer) | 1 = Compact Text | 2 = Hidden
         "scoreboard objectives add tm.skill_slot dummy",
-        "scoreboard objectives add tm.skill_mode dummy",
         "scoreboard objectives add tm.hud_mode dummy",
         "scoreboard objectives add tm.cd_s1 dummy",
         "scoreboard objectives add tm.cd_s2 dummy",
@@ -349,7 +346,9 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "execute as @a[scores={tm.b_fired_t=1..}] run scoreboard players remove @s tm.b_fired_t 1",
         "# Skill Config Panel trigger",
         "execute as @a[scores={tm_skill_cfg=1..}] at @s run function trip_monogatari:ability/skill_cfg_trigger",
-        "# Right-click dispatch for Torn Spirit Map + 12 Bending Gems + Element Focus",
+        "execute as @a[tag=!tm.hud_migrated,scores={tm.elem_id=1..4}] run function trip_monogatari:ability/migrate_items",
+        "execute as @a[tag=!tm.tap_off,gamemode=!spectator,scores={tm.elem_id=1..4}] at @s run function trip_monogatari:ability/input",
+        "# Right click still opens the spirit map",
         "execute as @a[scores={tm.used_bending=1..}] at @s run function trip_monogatari:ability/dispatch",
         "# Smooth 10-tick (2 Hz) Skill HUD refresh for players with an Element (skips if alert/trial active!)",
         "execute if score #tick tm.clock matches 10 as @a[tag=!tm.hud_off,scores={tm.elem_id=1..4}] at @s unless score @s tm.hud_alert_cd matches 1.. unless score @s tm.sr_trial_id matches 1..4 run function trip_monogatari:survival/hud/render_actionbar",
@@ -363,7 +362,7 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "execute as @e[type=minecraft:block_display,tag=tm.temp_vfx] at @s run function trip_monogatari:ability/temporary/entity_cleanup",
     ])
 
-    # D. Element Focus smart casting (supports all 3 user-configurable Casting Modes!)
+    # D. Item-free slot dispatch
     write_fn(DP_FN / "ability" / "cast_slot.mcfunction", [
         "# Cast the skill in #cast_s tm.misc (1..3) for player's bound element tm.elem_id (1..4)",
         "scoreboard players operation @s tm.skill_slot = #cast_s tm.misc",
@@ -381,27 +380,41 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "execute if score @s tm.elem_id matches 4 if score #cast_s tm.misc matches 3 run return run function trip_monogatari:ability/earth/boulder_shot",
     ])
 
-    write_fn(DP_FN / "ability" / "focus_cast.mcfunction", [
-        "# Smart Element Focus Dispatch (respects user-configured tm.skill_mode: 0=Pinned Slot, 1=Avatar Stance, 2=Sneak-Cycle)",
-        "execute unless score @s tm.elem_id matches 1..4 run return run dialog show @s trip_monogatari:element_skill_config",
-        "execute unless score @s tm.skill_slot matches 1..3 run scoreboard players set @s tm.skill_slot 1",
-        # Mode 2: Sneak + Right-Click cycles active slot 1->2->3 (and lights up the gold frame!)
-        "execute if score @s tm.skill_mode matches 2 if predicate trip_monogatari:ability/is_sneaking run scoreboard players add @s tm.skill_slot 1",
-        "execute if score @s tm.skill_mode matches 2 if predicate trip_monogatari:ability/is_sneaking if score @s tm.skill_slot matches 4.. run scoreboard players set @s tm.skill_slot 1",
-        "execute if score @s tm.skill_mode matches 2 if predicate trip_monogatari:ability/is_sneaking run playsound minecraft:ui.button.click player @s ~ ~ ~ 0.6 1.4",
-        "execute if score @s tm.skill_mode matches 2 if predicate trip_monogatari:ability/is_sneaking run return run function trip_monogatari:survival/hud/render_actionbar",
-        # Mode 1: Avatar Stance Grammar (Stand=1, Sneak=2, Sprint=3)
-        "execute if score @s tm.skill_mode matches 1 run scoreboard players set #cast_s tm.misc 1",
-        "execute if score @s tm.skill_mode matches 1 if predicate trip_monogatari:ability/is_sneaking run scoreboard players set #cast_s tm.misc 2",
-        "execute if score @s tm.skill_mode matches 1 if predicate trip_monogatari:ability/is_sprinting run scoreboard players set #cast_s tm.misc 3",
-        "execute if score @s tm.skill_mode matches 1 run return run function trip_monogatari:ability/cast_slot",
-        # Mode 0 (default): Sneak + Right-Click opens Skill Config Panel; Normal Right-Click casts Pinned Active Slot!
-        "execute unless score @s tm.skill_mode matches 1..2 if predicate trip_monogatari:ability/is_sneaking run return run dialog show @s trip_monogatari:element_skill_config",
-        "scoreboard players operation #cast_s tm.misc = @s tm.skill_slot",
-        "function trip_monogatari:ability/cast_slot",
+    for key in ("left", "right", "sneak"):
+        write_json(DP_PRED / "ability" / f"input_{key}.json", {
+            "type": "minecraft:entity_properties", "entity": "this",
+            "predicate": {"minecraft:type_specific/player": {"input": {key: True}}},
+        })
+    # Require two separate presses. Holding crouch must never repeat a cast.
+    write_fn(DP_FN / "ability" / "input.mcfunction", [
+        "execute if score @s tm.tap_time matches 1.. run scoreboard players remove @s tm.tap_time 1",
+        "execute unless predicate trip_monogatari:ability/input_sneak run return run tag @s remove tm.tap_down",
+        "execute if entity @s[tag=tm.tap_down] run return 0",
+        "tag @s add tm.tap_down",
+        "execute unless score @s tm.tap_time matches 1.. run return run scoreboard players set @s tm.tap_time 11",
+        "scoreboard players set @s tm.tap_time 0",
+        "scoreboard players set #cast_s tm.misc 1",
+        "execute if predicate trip_monogatari:ability/input_left run scoreboard players set #cast_s tm.misc 2",
+        "execute if predicate trip_monogatari:ability/input_right run scoreboard players set #cast_s tm.misc 3",
+        "function trip_monogatari:ability/hud_cast",
     ])
-
-    # E. Update ability/dispatch.mcfunction so clicking any Bending Gem also highlights that slot on the HUD!
+    write_fn(DP_FN / "ability" / "hud_cast.mcfunction", [
+        "execute unless score @s tm.elem_id matches 1..4 run return 0",
+        "execute if entity @s[gamemode=spectator] run return 0",
+        "execute if score @s tm.sr_trial_id matches 1..4 run return 0",
+        "execute if score @s tm.b_fired_t matches 1.. run return 0",
+        "scoreboard players set @s tm.b_fired_t 2",
+        "function trip_monogatari:ability/cast_slot",
+        "execute unless entity @s[tag=tm.hud_off] unless score @s tm.hud_alert_cd matches 1.. run function trip_monogatari:survival/hud/render_actionbar",
+    ])
+    write_fn(DP_FN / "ability" / "migrate_items.mcfunction", [
+        'clear @s minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:item":"' + item + '"}]'
+        for item in ["element_focus"] + [f"bending_{el}_{slot}" for el in ("fire", "water", "air", "earth") for slot in range(1, 4)]
+    ] + ["tag @s add tm.hud_migrated"])
+    write_fn(DP_FN / "ability" / "focus_cast.mcfunction", [
+        "scoreboard players operation #cast_s tm.misc = @s tm.skill_slot",
+        "function trip_monogatari:ability/hud_cast",
+    ])
     write_fn(DP_FN / "ability" / "dispatch.mcfunction", [
         "scoreboard players set @s tm.used_bending 0",
         "execute if score @s tm.b_fired_t matches 1.. run return 0",
@@ -409,33 +422,6 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         # Torn Spirit Map -> Spirit Journal (Sneak opens Skill Config directly!)
         'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:item":"torn_spirit_map"}] if predicate trip_monogatari:ability/is_sneaking run return run dialog show @s trip_monogatari:element_skill_config',
         'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:item":"torn_spirit_map"}] run return run dialog show @s trip_monogatari:spirit_journal',
-        # Element Focus -> Configurable Smart Cast / Skill Config
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:item":"element_focus"}] run return run function trip_monogatari:ability/focus_cast',
-        # 12 Hotbar Bending Skill Gems (auto-pin clicked slot as gold-framed active slot on HUD!)
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_1"}] run scoreboard players set @s tm.skill_slot 1',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_1"}] run return run function trip_monogatari:ability/fire/fire_blast',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_2"}] run scoreboard players set @s tm.skill_slot 2',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_2"}] run return run function trip_monogatari:ability/fire/flame_wave',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_3"}] run scoreboard players set @s tm.skill_slot 3',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_3"}] run return run function trip_monogatari:ability/fire/dragons_breath_start',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_1"}] run scoreboard players set @s tm.skill_slot 1',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_1"}] run return run function trip_monogatari:ability/water/water_whip',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_2"}] run scoreboard players set @s tm.skill_slot 2',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_2"}] run return run function trip_monogatari:ability/water/water_shield',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_3"}] run scoreboard players set @s tm.skill_slot 3',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_3"}] run return run function trip_monogatari:ability/water/tidal_push',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_1"}] run scoreboard players set @s tm.skill_slot 1',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_1"}] run return run function trip_monogatari:ability/air/air_shield_start',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_2"}] run scoreboard players set @s tm.skill_slot 2',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_2"}] run return run function trip_monogatari:ability/air/gale_dash',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_3"}] run scoreboard players set @s tm.skill_slot 3',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_3"}] run return run function trip_monogatari:ability/air/repelling_gust',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_1"}] run scoreboard players set @s tm.skill_slot 1',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_1"}] run return run function trip_monogatari:ability/earth/stone_wall',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_2"}] run scoreboard players set @s tm.skill_slot 2',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_2"}] run return run function trip_monogatari:ability/earth/seismic_stomp',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_3"}] run scoreboard players set @s tm.skill_slot 3',
-        'execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_3"}] run return run function trip_monogatari:ability/earth/boulder_shot',
     ])
 
     # F. Macro-Driven Zero-Shader ActionBar Skill HUD Renderer (matches user's screenshot!)
@@ -555,23 +541,18 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "body": [{
             "type": "minecraft:plain_message",
             "contents": {
-                "text": "Tùy chỉnh Ô Kỹ Năng Chủ Lực (khung viền vàng phát sáng trên thanh Hotbar), Chế Độ Thi Triển và Giao Diện HUD 0-Shader:\n\n• Hỏa: [1] Fire Blast · [2] Flame Wave · [3] Dragon's Breath\n• Thủy: [1] Water Whip · [2] Water Shield · [3] Tidal Push\n• Phong: [1] Air Shield · [2] Gale Dash · [3] Repelling Gust\n• Thổ: [1] Stone Wall · [2] Seismic Stomp · [3] Boulder Shot\n\nMở nhanh mọi lúc bằng: /trigger tm_skill_cfg  (hoặc Shift + Chuột Phải Ấn Focus)",
+                "text": "Nhấn Shift hai lần để dùng ô 1. Giữ A hoặc D khi nhấn lần hai để dùng ô 2 hoặc 3. Giữ Shift nếu cần vận chiêu.",
                 "color": "white",
             },
         }],
         "columns": 2,
         "actions": [
-            {"label": {"text": "✦ Ghim Ô 1 (Viền Vàng)", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 11"}},
-            {"label": {"text": "✦ Ghim Ô 2 (Viền Vàng)", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 12"}},
-            {"label": {"text": "✦ Ghim Ô 3 (Viền Vàng)", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 13"}},
-            {"label": {"text": "📋 Xem Cấu Hình & Thiên Văn", "color": "aqua"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 2"}},
-            {"label": {"text": "🎯 Kiểu Cast: 3 Ấn + Ô Nhanh", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 20"}},
-            {"label": {"text": "🥋 Kiểu Cast: Tư Thế (Đứng/Shift/Chạy)", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 21"}},
-            {"label": {"text": "🔄 Kiểu Cast: Shift Xoay Ô 1→2→3", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 22"}},
-            {"label": {"text": "🖼 HUD: Icon Viền Vàng (Mặc Định)", "color": "yellow"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 30"}},
-            {"label": {"text": "📝 HUD: Chữ Gọn", "color": "gray"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 31"}},
-            {"label": {"text": "🚫 HUD: Ẩn Thanh Kỹ Năng", "color": "red"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 32"}},
-            {"label": {"text": "⚡ Nhận 3 Ấn Bending + Ấn Focus", "color": "light_purple"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 40"}},
+            *[{"label": {"text": f"Dùng ô {slot}", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_skill_cfg set {10+slot}"}} for slot in range(1,4)],
+            {"label": {"text": "Bật Shift kép"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 20"}},
+            {"label": {"text": "Tắt Shift kép"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 21"}},
+            {"label": {"text": "HUD biểu tượng", "color": "yellow"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 30"}},
+            {"label": {"text": "HUD thu gọn", "color": "gray"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 31"}},
+            {"label": {"text": "Ẩn thanh kỹ năng", "color": "red"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 32"}},
             {"label": {"text": "⬅ Về Nhật Ký Linh Giới", "color": "gray"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 50"}},
         ],
     })
@@ -582,23 +563,13 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "scoreboard players enable @s tm_skill_cfg",
         # 1: Open Skill Config Panel
         "execute if score #sc tm.misc matches 1 run return run dialog show @s trip_monogatari:element_skill_config",
-        # 2: Print current config & celestial status
-        'execute if score #sc tm.misc matches 2 run tellraw @s [{"text":"━━━ Cấu Hình Kỹ Năng Nguyên Tố ━━━\\n","color":"gold","bold":true},{"text":"• Ô đang ghim (Viền Vàng): Ô #","color":"gray"},{"score":{"name":"@s","objective":"tm.skill_slot"},"color":"yellow","bold":true},{"text":" | Chế độ Cast (0=3 Ấn, 1=Tư Thế, 2=Xoay): ","color":"gray"},{"score":{"name":"@s","objective":"tm.skill_mode"},"color":"green"},{"text":"\\n• Kiểu HUD (0=Icon, 1=Gọn, 2=Ẩn): ","color":"gray"},{"score":{"name":"@s","objective":"tm.hud_mode"},"color":"aqua"},{"text":" | Sự kiện Thiên Văn (0=Không, 1=Nhật Thực, 2=Trăng Tròn, 3=Nguyệt Thực, 4=Sao Chổi): ","color":"gray"},{"score":{"name":"#cel_active","objective":"tm.cel"},"color":"light_purple"}]',
-        # 11..13: Pin Active Slot 1..3
-        "execute if score #sc tm.misc matches 11 run scoreboard players set @s tm.skill_slot 1",
-        "execute if score #sc tm.misc matches 12 run scoreboard players set @s tm.skill_slot 2",
-        "execute if score #sc tm.misc matches 13 run scoreboard players set @s tm.skill_slot 3",
-        'execute if score #sc tm.misc matches 11..13 run tellraw @s [{"text":"[⚙ Kỹ Năng] ","color":"gold","bold":true},{"text":"Đã ghim Ô #","color":"white"},{"score":{"name":"@s","objective":"tm.skill_slot"},"color":"yellow","bold":true},{"text":" làm kỹ năng chủ lực!","color":"green"}]',
-        "execute if score #sc tm.misc matches 11..13 run playsound minecraft:ui.button.click player @s ~ ~ ~ 0.7 1.3",
-        "execute if score #sc tm.misc matches 11..13 run function trip_monogatari:survival/hud/render_actionbar",
-        # 20..22: Casting Mode
-        "execute if score #sc tm.misc matches 20 run scoreboard players set @s tm.skill_mode 0",
-        "execute if score #sc tm.misc matches 21 run scoreboard players set @s tm.skill_mode 1",
-        "execute if score #sc tm.misc matches 22 run scoreboard players set @s tm.skill_mode 2",
-        'execute if score #sc tm.misc matches 20 run tellraw @s [{"text":"[⚙ Kiểu Cast] ","color":"green","bold":true},{"text":"Chế Độ 3 Ấn Hotbar + Ô Nhanh (Shift+Focus mở bảng chỉnh).","color":"white"}]',
-        'execute if score #sc tm.misc matches 21 run tellraw @s [{"text":"[⚙ Kiểu Cast] ","color":"green","bold":true},{"text":"Chế Độ Tư Thế Avatar (Cầm Focus: Đứng=Ô1 · Ngồi Shift=Ô2 · Chạy=Ô3)!","color":"white"}]',
-        'execute if score #sc tm.misc matches 22 run tellraw @s [{"text":"[⚙ Kiểu Cast] ","color":"green","bold":true},{"text":"Chế Độ Xoay Vòng Nhanh (Shift+Focus xoay Ô 1→2→3, Chuột Phải tung chiêu!).","color":"white"}]',
-        "execute if score #sc tm.misc matches 20..22 run playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.7 1.2",
+        "execute if score #sc tm.misc matches 11..13 run scoreboard players operation #cast_s tm.misc = #sc tm.misc",
+        "execute if score #sc tm.misc matches 11..13 run scoreboard players remove #cast_s tm.misc 10",
+        "execute if score #sc tm.misc matches 11..13 run return run function trip_monogatari:ability/hud_cast",
+        "execute if score #sc tm.misc matches 20 run tag @s remove tm.tap_off",
+        "execute if score #sc tm.misc matches 21 run tag @s add tm.tap_off",
+        "execute if score #sc tm.misc matches 20..21 run scoreboard players set @s tm.tap_time 0",
+        "execute if score #sc tm.misc matches 20..21 run tag @s remove tm.tap_down",
         # 30..32: HUD Display Mode
         "execute if score #sc tm.misc matches 30 run scoreboard players set @s tm.hud_mode 0",
         "execute if score #sc tm.misc matches 31 run scoreboard players set @s tm.hud_mode 1",
@@ -607,9 +578,6 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         'execute if score #sc tm.misc matches 31 run tellraw @s [{"text":"[🖼 HUD] ","color":"yellow","bold":true},{"text":"Đã chuyển sang HUD Chữ Gọn.","color":"white"}]',
         'execute if score #sc tm.misc matches 32 run tellraw @s [{"text":"[🖼 HUD] ","color":"gray","bold":true},{"text":"Đã ẩn thanh kỹ năng (chỉ hiện Nhiệt Độ & Khát Nước).","color":"white"}]',
         "execute if score #sc tm.misc matches 30..32 run function trip_monogatari:survival/hud/render_actionbar",
-        # 40: Reissue 3 Bending Gems + Element Focus
-        "execute if score #sc tm.misc matches 40 run function trip_monogatari:spirit_realm/ritual/reissue_bending_gems",
-        "execute if score #sc tm.misc matches 40 if score @s tm.elem_id matches 1..4 run loot give @s loot trip_monogatari:item/element_focus",
         # 50: Back to Spirit Journal
         "execute if score #sc tm.misc matches 50 run dialog show @s trip_monogatari:spirit_journal",
     ])
@@ -629,7 +597,7 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
             data["actions"] = acts
             write_json(dp, data)
 
-    print("[OK] Built Skill HUD macro renderer, Avatar Stance casting, and Native MC 26.3 Skill Config Panel!")
+    print("[OK] Built Skill HUD macro renderer, double-sneak casting, and Native MC 26.3 Skill Config Panel!")
 
 
 def render_preview_board() -> None:

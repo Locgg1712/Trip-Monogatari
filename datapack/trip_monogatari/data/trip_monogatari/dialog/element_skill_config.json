@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Tùy chỉnh Ô Kỹ Năng Chủ Lực (khung viền vàng phát sáng trên thanh Hotbar), Chế Độ Thi Triển và Giao Diện HUD 0-Shader:\n\n• Hỏa: [1] Fire Blast · [2] Flame Wave · [3] Dragon's Breath\n• Thủy: [1] Water Whip · [2] Water Shield · [3] Tidal Push\n• Phong: [1] Air Shield · [2] Gale Dash · [3] Repelling Gust\n• Thổ: [1] Stone Wall · [2] Seismic Stomp · [3] Boulder Shot\n\nMở nhanh mọi lúc bằng: /trigger tm_skill_cfg  (hoặc Shift + Chuột Phải Ấn Focus)",
+        "text": "Nhấn Shift hai lần để dùng ô 1. Giữ A hoặc D khi nhấn lần hai để dùng ô 2 hoặc 3. Giữ Shift nếu cần vận chiêu.",
         "color": "white"
       }
     }
@@ -18,7 +18,7 @@
   "actions": [
     {
       "label": {
-        "text": "✦ Ghim Ô 1 (Viền Vàng)",
+        "text": "Dùng ô 1",
         "color": "gold"
       },
       "action": {
@@ -28,7 +28,7 @@
     },
     {
       "label": {
-        "text": "✦ Ghim Ô 2 (Viền Vàng)",
+        "text": "Dùng ô 2",
         "color": "gold"
       },
       "action": {
@@ -38,7 +38,7 @@
     },
     {
       "label": {
-        "text": "✦ Ghim Ô 3 (Viền Vàng)",
+        "text": "Dùng ô 3",
         "color": "gold"
       },
       "action": {
@@ -48,18 +48,7 @@
     },
     {
       "label": {
-        "text": "📋 Xem Cấu Hình & Thiên Văn",
-        "color": "aqua"
-      },
-      "action": {
-        "type": "minecraft:run_command",
-        "command": "trigger tm_skill_cfg set 2"
-      }
-    },
-    {
-      "label": {
-        "text": "🎯 Kiểu Cast: 3 Ấn + Ô Nhanh",
-        "color": "green"
+        "text": "Bật Shift kép"
       },
       "action": {
         "type": "minecraft:run_command",
@@ -68,8 +57,7 @@
     },
     {
       "label": {
-        "text": "🥋 Kiểu Cast: Tư Thế (Đứng/Shift/Chạy)",
-        "color": "green"
+        "text": "Tắt Shift kép"
       },
       "action": {
         "type": "minecraft:run_command",
@@ -78,17 +66,7 @@
     },
     {
       "label": {
-        "text": "🔄 Kiểu Cast: Shift Xoay Ô 1→2→3",
-        "color": "green"
-      },
-      "action": {
-        "type": "minecraft:run_command",
-        "command": "trigger tm_skill_cfg set 22"
-      }
-    },
-    {
-      "label": {
-        "text": "🖼 HUD: Icon Viền Vàng (Mặc Định)",
+        "text": "HUD biểu tượng",
         "color": "yellow"
       },
       "action": {
@@ -98,7 +76,7 @@
     },
     {
       "label": {
-        "text": "📝 HUD: Chữ Gọn",
+        "text": "HUD thu gọn",
         "color": "gray"
       },
       "action": {
@@ -108,22 +86,12 @@
     },
     {
       "label": {
-        "text": "🚫 HUD: Ẩn Thanh Kỹ Năng",
+        "text": "Ẩn thanh kỹ năng",
         "color": "red"
       },
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_skill_cfg set 32"
-      }
-    },
-    {
-      "label": {
-        "text": "⚡ Nhận 3 Ấn Bending + Ấn Focus",
-        "color": "light_purple"
-      },
-      "action": {
-        "type": "minecraft:run_command",
-        "command": "trigger tm_skill_cfg set 40"
       }
     },
     {

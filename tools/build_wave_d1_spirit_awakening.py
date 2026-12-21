@@ -1499,7 +1499,7 @@ def build_tags_items_dialog_advancements() -> None:
                 "action": {"type": "minecraft:run_command", "command": "trigger tm_spirit set 2"},
             },
             {
-                "label": {"text": "⚡ Nhận Lại 3 Ấn Bending", "color": "green"},
+                "label": {"text": "⚡ Dùng kỹ năng", "color": "green"},
                 "action": {"type": "minecraft:run_command", "command": "trigger tm_spirit set 3"},
             },
             {
@@ -2143,16 +2143,11 @@ playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.8 1.2
 execute if score @s tm.sr_ritual_t matches ..0 run function trip_monogatari:spirit_realm/ritual/commit
 """)
 
-    # Check storage again at completion. Consuming the main-hand soul frees slot three.
+    # Binding consumes the soul without requiring inventory space.
     checks = [
         "execute if entity @s[tag=tm.core_handled_bind] run tag @s remove tm.core_handled_bind",
         "execute if score @s tm.elem_id matches 1..4 run scoreboard players set @s tm.sr_ritual_el 0",
         "execute if score @s tm.elem_id matches 1..4 run return 0",
-        "scoreboard players set #empty tm.misc 0",
-        *(f"execute unless items entity @s container.{slot} * run scoreboard players add #empty tm.misc 1"
-          for slot in range(36)),
-        "execute if score #empty tm.misc matches ..1 run scoreboard players set @s tm.sr_ritual_el 0",
-        'execute if score #empty tm.misc matches ..1 run return run tellraw @s {"text":"Cần trống thêm 2 ô để nhận đủ 3 ấn. Linh hồn vẫn được giữ lại.","color":"yellow"}',
     ]
     for index, element in enumerate(("fire", "water", "air", "earth"), 1):
         upper = element.upper()
@@ -2175,20 +2170,20 @@ execute if score @s tm.sr_ritual_t matches ..0 run function trip_monogatari:spir
         (4, "EARTH", "earth", "spirit_soul_stone", "#8CBF65", "THỔ (EARTH)"),
     ]:
         write_text(rit / f"finish_{el_low}.mcfunction", f"""
-# Signal TripMonogatariCore bridge tag + consume Spirit Soul + lock Element + grant 3 Bending Gems!
+# Consume the soul and unlock the HUD slots.
 execute unless items entity @s weapon.mainhand minecraft:flint[minecraft:custom_data~{{"trip_monogatari:item":"{soul_id}"}}] run return 0
 item replace entity @s weapon.mainhand with minecraft:air
 scoreboard players set @s tm.elem_id {el_num}
 scoreboard players set @s tm.sr_ritual_el 0
 tag @s add tm.spirit_bound.{el_up}
 tag @s add tm.spirit_bind_request.{el_up}
-function trip_monogatari:spirit_realm/ritual/reissue_bending_gems
+scoreboard players set @s tm.skill_slot 1
 execute unless entity @s[tag=tm.hud_off] unless score @s tm.hud_alert_cd matches 1.. run function trip_monogatari:survival/hud/render_actionbar
 particle minecraft:totem_of_undying ~ ~1.4 ~ 0.8 1.0 0.8 0.2 56
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 0.9
 title @s title {{"text":"✦ THỨC TỈNH {el_vn} ✦","color":"{col}","bold":true}}
-title @s subtitle {{"text":"Đã mở khóa trọn bộ 3 Ấn Kỹ Năng Bending!","color":"gold"}}
-tellraw @s [{{"text":"[Heart of Spirits] ","color":"aqua","bold":true}},{{"text":"Liên kết thành công với nguyên tố {el_vn}! Hãy đặt 3 Ấn Bending lên thanh Hotbar và chuột phải để thi triển.","color":"green"}}]
+title @s subtitle {{"text":"Đã mở 3 ô kỹ năng trên HUD!","color":"gold"}}
+tellraw @s {{"text":"Nhấn Shift hai lần để dùng ô 1. Giữ A hoặc D khi nhấn lần hai để dùng ô 2 hoặc 3. Giữ Shift nếu cần vận chiêu. /trigger tm_skill_cfg mở bảng kỹ năng.","color":"aqua"}}
 """)
 
     write_text(rit / "recover_soul.mcfunction", """
@@ -2199,23 +2194,8 @@ execute if score @s tm.sr_terrava_done matches 1.. unless items entity @s contai
 tellraw @s [{"text":"[Spirit Realm] ","color":"aqua","bold":true},{"text":"Đã kiểm tra & khôi phục Spirit Soul hợp lệ (nếu bạn đã vượt Thử Thách và làm thất lạc).","color":"green"}]
 """)
 
-    write_text(rit / "reissue_bending_gems.mcfunction", """
-execute unless score @s tm.elem_id matches 1..4 run tellraw @s [{"text":"[Bending] ","color":"red"},{"text":"Bạn chưa liên kết Nguyên Tố tại Heart of Spirits!","color":"yellow"}]
-execute unless score @s tm.elem_id matches 1..4 run return 0
-execute if score @s tm.elem_id matches 1 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_1"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_1"}] run loot give @s loot trip_monogatari:item/bending/fire_1
-execute if score @s tm.elem_id matches 1 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_2"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_2"}] run loot give @s loot trip_monogatari:item/bending/fire_2
-execute if score @s tm.elem_id matches 1 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_3"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_3"}] run loot give @s loot trip_monogatari:item/bending/fire_3
-execute if score @s tm.elem_id matches 2 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_1"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_1"}] run loot give @s loot trip_monogatari:item/bending/water_1
-execute if score @s tm.elem_id matches 2 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_2"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_2"}] run loot give @s loot trip_monogatari:item/bending/water_2
-execute if score @s tm.elem_id matches 2 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_3"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_3"}] run loot give @s loot trip_monogatari:item/bending/water_3
-execute if score @s tm.elem_id matches 3 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_1"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_1"}] run loot give @s loot trip_monogatari:item/bending/air_1
-execute if score @s tm.elem_id matches 3 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_2"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_2"}] run loot give @s loot trip_monogatari:item/bending/air_2
-execute if score @s tm.elem_id matches 3 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_3"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_3"}] run loot give @s loot trip_monogatari:item/bending/air_3
-execute if score @s tm.elem_id matches 4 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_1"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_1"}] run loot give @s loot trip_monogatari:item/bending/earth_1
-execute if score @s tm.elem_id matches 4 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_2"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_2"}] run loot give @s loot trip_monogatari:item/bending/earth_2
-execute if score @s tm.elem_id matches 4 unless items entity @s container.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_3"}] unless items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_3"}] run loot give @s loot trip_monogatari:item/bending/earth_3
-tellraw @s [{"text":"[Bending] ","color":"aqua","bold":true},{"text":"Đã bổ sung các Ấn Kỹ Năng Bending còn thiếu vào túi đồ!","color":"green"}]
-""")
+    # Old journal buttons now open the HUD controls.
+    write_text(rit / "reissue_bending_gems.mcfunction", "dialog show @s trip_monogatari:element_skill_config")
 
 
 # ==============================================================================
@@ -2299,19 +2279,6 @@ scoreboard players set @s tm.b_fired_t 2
 # Torn Spirit Map opens native 26.3 Spirit Journal dialog!
 execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:item":"torn_spirit_map"}] run return run dialog show @s trip_monogatari:spirit_journal
 
-# 12 Hotbar Bending Skill Gems
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_1"}] run return run function trip_monogatari:ability/fire/fire_blast
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_2"}] run return run function trip_monogatari:ability/fire/flame_wave
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"fire_3"}] run return run function trip_monogatari:ability/fire/dragons_breath_start
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_1"}] run return run function trip_monogatari:ability/water/water_whip
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_2"}] run return run function trip_monogatari:ability/water/water_shield
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"water_3"}] run return run function trip_monogatari:ability/water/tidal_push
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_1"}] run return run function trip_monogatari:ability/air/air_shield_start
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_2"}] run return run function trip_monogatari:ability/air/gale_dash
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"air_3"}] run return run function trip_monogatari:ability/air/repelling_gust
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_1"}] run return run function trip_monogatari:ability/earth/stone_wall
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_2"}] run return run function trip_monogatari:ability/earth/seismic_stomp
-execute if items entity @s weapon.* minecraft:carrot_on_a_stick[minecraft:custom_data~{"trip_monogatari:bending_skill":"earth_3"}] run return run function trip_monogatari:ability/earth/boulder_shot
 """)
 
     # 5.4 Validation helpers
@@ -2920,6 +2887,9 @@ def main() -> int:
     build_spirit_realm_functions()
     print("[Wave D1] Building 12 Datapack-First Elemental Bending Skills & safe temp-block restore...")
     build_bending_abilities()
+    # Install item-free input after the base ability functions.
+    import build_element_skill_hud as hud
+    hud.build_datapack_skill_hud(hud.generate_font_and_textures())
     print("[Wave D1] Building 4 Avatar-faithful Celestial Events...")
     build_celestial_events()
     print("[Wave D1] Generation COMPLETE! Ready for dp_lint --target 26.3 and tests/validate.py.")

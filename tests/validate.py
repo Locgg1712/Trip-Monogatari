@@ -530,6 +530,9 @@ def check_v4_waves_b_to_e() -> None:
     for req_hud in (
         dp_ns / "dialog" / "element_skill_config.json",
         dp_fn / "ability" / "hud_render.mcfunction",
+        dp_fn / "ability" / "input.mcfunction",
+        dp_fn / "ability" / "hud_cast.mcfunction",
+        dp_fn / "ability" / "migrate_items.mcfunction",
         dp_fn / "ability" / "skill_cfg_trigger.mcfunction",
         dp_fn / "ability" / "focus_cast.mcfunction",
     ):

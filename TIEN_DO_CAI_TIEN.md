@@ -198,3 +198,14 @@ Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phầ
 - [x] GameTest 26.3 kiểm tra bốn thử thách, nghi thức, ba ô mỗi hệ và 12 chiêu. Kiểm tra gói đạt 8 model, 76 bộ phận. validate.py đạt 0 lỗi, 0 cảnh báo.
 - [x] GameTest dòng chảy đạt sau khi cập nhật API đồng phủ sáp và chặn các ngả thoát phụ của nguồn đối chứng.
 - [ ] Chơi thủ công trọn tuyến từng hệ trên bộ máy chủ đầy đủ.
+
+## Thanh kỹ năng không dùng vật phẩm
+- [x] Bỏ cấp ấn và yêu cầu ô trống khi liên kết. Dọn đúng ấn cũ.
+- [x] Điều khiển ba ô HUD bằng phím và bảng kỹ năng.
+- [x] Thử bốn hệ bằng GameTest và kiểm tra client riêng.
+
+**Cách dùng.** Nhấn và nhả phím cúi, rồi nhấn lại trong nửa giây. Mặc định Shift hai lần dùng ô 1. Giữ A hoặc D lúc nhấn lần hai để dùng ô 2 hoặc 3. Giữ lần nhấn cuối cho chiêu cần vận sức. Mở `/trigger tm_skill_cfg` để dùng từng ô, tắt Shift kép hoặc đổi kiểu HUD. Thanh trên hiển thị trạng thái, các nút bấm nằm trong bảng.
+
+- Nghi thức không cần hai ô trống. Người đã liên kết được dọn một lần 12 loại ấn và Focus cũ trong hành trang theo mã vật phẩm. Vật phẩm thường được giữ nguyên.
+- GameTest 26.3 đã kiểm tra thao tác nhấn, giữ, nhả và nhấn lại cho 12 chiêu, chặn dùng lại khi hồi, cả 20 chặng, liên kết khi đầy túi và 15 chuyên môn.
+- Paper 220 và client 26.3 trên sân thử nội bộ. Dùng lệnh chuyển hệ và hoàn tất liên kết, sau đó dùng phím thật với tay trống cho Hỏa 1, Thủy 2, Thổ 3 và Phong 3. Bấm “Dùng ô 2” trong bảng để lướt Phong. Chưa chơi thủ công toàn bộ 20 chặng trong thế giới đầy đủ.

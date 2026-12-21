@@ -1,14 +1,14 @@
-# Signal TripMonogatariCore bridge tag + consume Spirit Soul + lock Element + grant 3 Bending Gems!
+# Consume the soul and unlock the HUD slots.
 execute unless items entity @s weapon.mainhand minecraft:flint[minecraft:custom_data~{"trip_monogatari:item":"spirit_soul_flame"}] run return 0
 item replace entity @s weapon.mainhand with minecraft:air
 scoreboard players set @s tm.elem_id 1
 scoreboard players set @s tm.sr_ritual_el 0
 tag @s add tm.spirit_bound.FIRE
 tag @s add tm.spirit_bind_request.FIRE
-function trip_monogatari:spirit_realm/ritual/reissue_bending_gems
+scoreboard players set @s tm.skill_slot 1
 execute unless entity @s[tag=tm.hud_off] unless score @s tm.hud_alert_cd matches 1.. run function trip_monogatari:survival/hud/render_actionbar
 particle minecraft:totem_of_undying ~ ~1.4 ~ 0.8 1.0 0.8 0.2 56
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 0.9
 title @s title {"text":"✦ THỨC TỈNH HỎA (FIRE) ✦","color":"#F07824","bold":true}
-title @s subtitle {"text":"Đã mở khóa trọn bộ 3 Ấn Kỹ Năng Bending!","color":"gold"}
-tellraw @s [{"text":"[Heart of Spirits] ","color":"aqua","bold":true},{"text":"Liên kết thành công với nguyên tố HỎA (FIRE)! Hãy đặt 3 Ấn Bending lên thanh Hotbar và chuột phải để thi triển.","color":"green"}]
+title @s subtitle {"text":"Đã mở 3 ô kỹ năng trên HUD!","color":"gold"}
+tellraw @s {"text":"Nhấn Shift hai lần để dùng ô 1. Giữ A hoặc D khi nhấn lần hai để dùng ô 2 hoặc 3. Giữ Shift nếu cần vận chiêu. /trigger tm_skill_cfg mở bảng kỹ năng.","color":"aqua"}

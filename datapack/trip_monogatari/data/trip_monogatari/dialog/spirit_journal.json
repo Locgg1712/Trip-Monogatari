@@ -48,16 +48,6 @@
     },
     {
       "label": {
-        "text": "⚡ Nhận Lại 3 Ấn Bending",
-        "color": "green"
-      },
-      "action": {
-        "type": "minecraft:run_command",
-        "command": "trigger tm_spirit set 3"
-      }
-    },
-    {
-      "label": {
         "text": "🌀 Đặt Lại Giai Đoạn / Về Overworld",
         "color": "red"
       },

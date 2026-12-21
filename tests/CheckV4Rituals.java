@@ -2,6 +2,7 @@ import io.netty.channel.embedded.EmbeddedChannel;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.GameType;
@@ -536,11 +537,8 @@ class CheckV4Rituals {
             command("give @p stone 2240");
             command(ritual + "on_interact_pedestal");
             for (int t = 0; t < 6; t++) command(ritual + "tick_1s");
-            check("if score @p tm.elem_id matches 0");
-            check("if items entity @p weapon.mainhand flint");
+            // Full inventory must not block a binding that grants no items.
             command("clear @p stone");
-            command(ritual + "on_interact_pedestal");
-            for (int t = 0; t < 6; t++) command(ritual + "tick_1s");
             check("if score @p tm.elem_id matches " + (i+1));
             check("if score @p tm.skill_slot matches 1");
             for (int slot = 1; slot <= 3; slot++) {
@@ -548,26 +546,42 @@ class CheckV4Rituals {
                 check("if data storage trip_monogatari:skill_hud {s" + slot + ":\"" + glyph + "\"}");
             }
             check("unless items entity @p container.* flint");
-            command("item replace entity @p weapon.offhand from entity @p weapon.mainhand");
-            command("item replace entity @p weapon.mainhand with air");
-            command(ritual + "reissue_bending_gems");
-            command("execute store result score #gems tm.misc run clear @p carrot_on_a_stick 0");
-            check("if score #gems tm.misc matches 3");
+            check("unless items entity @p container.* carrot_on_a_stick");
+            command("loot give @p loot trip_monogatari:item/bending/fire_1");
+            command("give @p carrot_on_a_stick");
+            command(as + "ability/migrate_items");
+            command("execute store result score #kept tm.misc run clear @p carrot_on_a_stick");
+            check("if score #kept tm.misc matches 1");
             for (int slot = 1; slot <= 3; slot++) {
                 String cd = "tm.cd_b" + slot;
                 command("scoreboard players set @p " + cd + " 0");
-                command("scoreboard players set #cast_s tm.misc " + slot);
+                command("scoreboard players set @p tm.b_fired_t 0");
+                command("scoreboard players set @p tm_skill_cfg " + (10 + slot));
                 boolean breath = i == 0 && slot == 3;
                 if (i == 1) command("setblock ~ ~ ~ water");
                 player.setPose(Pose.CROUCHING);
-                command(as + "ability/cast_slot");
+                var press = new Input(false, false, slot == 2, slot == 3, false, true, false);
+                player.setLastClientInput(press);
+                command(as + "ability/input");
+                command(as + "ability/input");
+                check("if score @p " + cd + " matches 0");
+                check("if score @p tm.tap_time matches 10");
+                player.setLastClientInput(Input.EMPTY);
+                command(as + "ability/input");
+                player.setLastClientInput(press);
+                command(as + "ability/input");
+                check("if score @p tm.skill_slot matches " + slot);
+                player.setLastClientInput(Input.EMPTY);
+                command(as + "ability/input");
                 if (breath) {
                     check("if score @p tm.b_charge matches 20");
                     for (int t = 0; t < 20; t++) command(as + "ability/fire/dragons_breath_tick");
                 }
                 player.setPose(Pose.STANDING);
                 check("if score @p " + cd + " matches " + cooldowns[i][slot-1]);
-                command(as + "ability/cast_slot");
+                command("scoreboard players set @p tm.b_fired_t 0");
+                command("scoreboard players set #cd_ok tm.b_ok 1");
+                command(as + "ability/skill_cfg_trigger");
                 check("if score #cd_ok tm.b_ok matches 0");
             }
             if (i == 3) {
