@@ -6,7 +6,7 @@ Xem [tiến độ 55 chiêu và việc tiếp theo](Tien-do-55-chieu-boss-V4.md)
 
 ## Địa hình và bàn tế
 
-[Xem tiến độ, biome và cách thử từng công trình](Tien-do-ban-te-va-dia-hinh-V4.md) · [Sơ đồ 20 khu vực từ NBT](mat-bang-V4.png)
+[Xem tiến độ, biome và cách thử từng công trình](Tien-do-ban-te-va-dia-hinh-V4.md) · [Sơ đồ 20 khu vực từ NBT](mat-bang-V4.png) · [Phối cảnh đầm lầy và rừng](dam-lay-va-rung-V4.png)
 
 Bản dựng V4 thêm công trình trong chunk mới và thay quy tắc khám phá tại công trình cũ. Luôn sao lưu thế giới trước khi thử. Khôi phục cả bản sao thế giới nếu cần hoàn tác vì các khối và thực thể đã sinh vẫn tồn tại khi gỡ gói.
 
@@ -22,6 +22,8 @@ python tests/check_v4_ai.py
 ```
 
 Cờ `--local` tạo thư mục riêng `out/boss_v4_local` với datapack và RP chỉ chứa tài nguyên Trip. Để cập nhật [sơ đồ](mat-bang-V4.png), chạy `python tools/preview_v4_sites.py --local` trên máy có font DejaVu Sans Bold. Bản thử này không kèm JAR, tài nguyên Stellarity hoặc Crop & Kettle. Khi đã có đủ hai RP đúng checksum theo manifest, bỏ cờ `--local` ở các bước trên để dựng và kiểm tra cặp ZIP hợp nhất tại `out/boss_v4`. Plugin được build riêng bằng Gradle.
+
+Dùng `python tools/preview_v4_woodlands.py --local` sau khi dựng để tạo lại ảnh phối cảnh của sáu mẫu. Cần font DejaVu Sans và DejaVu Sans Bold. Công cụ đọc vị trí khối từ ZIP, tô màu minh họa, chưa ghép địa hình ngoài công trình.
 
 ## Chuẩn bị gói hợp nhất và kiểm tra lệnh
 

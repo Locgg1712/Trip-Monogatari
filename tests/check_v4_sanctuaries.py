@@ -21,6 +21,9 @@ def unpack(dp, key):
     root = read_typed_nbt(gzip.decompress(dp.read(DATA + f"structure/{key}.nbt")))[1][1]
     size = root["size"][1][1]
     palette = [e["Name"][1].split(":")[1] for e in root["palette"][1][1]]
+    for state in root["palette"][1][1]:
+        if state["Name"][1].endswith("_leaves") and key.startswith(("court_", "sanctuary_")):
+            assert state["Properties"][1]["persistent"][1] == "true", key
     blocks = {}
     for b in root["blocks"][1][1]:
         p = tuple(b["pos"][1][1])
@@ -182,11 +185,55 @@ def check_approach(name, blocks, center, cfg):
             assert not crosses(None) and crosses((u * 21, v * 21)), (name, u, v)
 
 
+WOODLANDS = {
+    "witch_sister": {"amethyst_block", "mangrove_leaves", "carved_pumpkin", "water"},
+    "blighted_marrow": {"bone_block", "dark_oak_planks", "verdant_froglight", "water"},
+    "mimic": {"jungle_leaves", "jungle_wood", "moss_block", "ochre_froglight"},
+    "royal_guard": {"blue_wool", "yellow_wool", "dark_oak_wood", "cracked_stone_bricks"},
+    "grimgar_bugbear": {"red_wool", "brown_wool", "spruce_wood", "packed_mud"},
+    "morbex_feared": {"pale_oak_leaves", "pale_oak_wood", "amethyst_block", "chiseled_deepslate"},
+}
+
+
+def check_woodland(name, blocks, center, radius, rim):
+    """Check the shipped blocks, including all sides of shallow pools and overhangs."""
+    cx, cy, cz = center
+    assert WOODLANDS[name] <= set(blocks.values()), name
+    floor = cy - 1
+    directions = ((1, 0), (-1, 0), (0, 1), (0, -1))
+    solid = {p for p, block in blocks.items() if p[1] >= floor and block not in ("air", "water")}
+    for u, v in directions:
+        for i, lane in product(range(radius, rim + 1), range(-2, 3)):
+            x, z = cx + u * i - v * lane, cz + v * i + u * lane
+            assert (x, floor, z) in solid, (name, x, z)
+            assert all(blocks.get((x, cy + h, z)) == "air" for h in range(4)), (name, x, z)
+
+    for (x, y, z), block in blocks.items():
+        if block != "water":
+            continue
+        assert y == floor and (x - cx) ** 2 + (z - cz) ** 2 > radius**2
+        assert blocks.get((x, y - 1, z)) not in (None, "air", "water")
+        assert all(blocks.get((x + u, y, z + v)) not in (None, "air") for u, v in directions)
+
+    # Every dry block, including tree crowns and arch tops, must have a
+    # face-connected chain of solid blocks to the main floor. Ignore the subsoil.
+    stack = [(cx, floor, cz)]
+    while stack:
+        x, y, z = stack.pop()
+        if (x, y, z) in solid:
+            solid.remove((x, y, z))
+            stack.extend((x + u, y, z + v) for u, v in directions)
+            stack.extend(((x, y + 1, z), (x, y - 1, z)))
+    assert not solid, (name, "isolated blocks", len(solid), min(solid))
+
+
 def check_world(dp):
     def load(key):
         return json.loads(dp.read(DATA + key + ".json"))
 
     salts = set()
+    woodland_floors = set()
+    woodland_paths = set()
     for n in (*SITES, *COURTS):
         key = ("court_" if n in COURTS else "sanctuary_") + n
         ident = "trip_monogatari:" + key
@@ -222,6 +269,17 @@ def check_world(dp):
         radius = COURTS[n].radius if n in COURTS else 17
         medium = "water" if n == "hullbreaker" else "air"
         rim = radius + 4 if n in COURTS else 23
+        if n in WOODLANDS:
+            check_woodland(n, blocks, (x, y, z), radius, rim)
+            surface = frozenset((u, v) for u, h, v in blocks if h == y - 1)
+            paths = frozenset(
+                (u, v)
+                for u, v in surface
+                if blocks[u, y - 1, v] != "water" and blocks[u, y, v] == blocks[u, y + 1, v] == "air"
+            )
+            assert surface not in woodland_floors and paths not in woodland_paths, (n, "duplicate layout")
+            woodland_floors.add(surface)
+            woodland_paths.add(paths)
         for a, b in product(range(-rim, rim + 1), repeat=2):
             if a * a + b * b > radius**2 and min(abs(a), abs(b)) > 2:
                 continue
@@ -237,6 +295,7 @@ def check_world(dp):
                 height = 6
             for dy in range(rise, rise + height):
                 assert blocks[x + a, y + dy, z + b] == medium, (n, a, b, dy)
+    assert len(woodland_floors) == len(WOODLANDS)
     full = {}
     for half, width, offset in (("west", 26, 0), ("east", 25, 26)):
         size, blocks, markers = unpack(dp, "tremorzilla_arena_" + half)
@@ -338,5 +397,5 @@ if __name__ == "__main__":
         check_world(dp)
         check_logic(dp, rp)
     print(
-        "OK: 20 sites, 21 NBT pieces, four rotations, floor hazards, entrances, vent lights, sills, End descent, anchors, 6 altar models, placement and ritual command order"
+        "OK: 20 sites, 21 NBT pieces, four rotations, floor hazards, entrances, vent lights, sills, End descent, six woodland layouts, anchors, 6 altar models, placement and ritual command order"
     )

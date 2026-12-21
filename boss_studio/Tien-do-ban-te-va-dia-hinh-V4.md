@@ -29,6 +29,9 @@ Các ô đã tích ghi nhận phần triển khai trong **gói V4** và kiểm t
 
 ## 3. Kiểm tra
 
+- [x] Đợt 22 · [Sáu mẫu đầm lầy và rừng](dam-lay-va-rung-V4.png). Kiểm tra kết nối khối, bờ ao, lá bền, 24 lối vào và độ khác nhau của mặt bằng.
+- [ ] Đợt 22 · Thử tiếp giáp rừng, ngập nước, góc nhìn người chơi, thay đổi sau khi tải lại và đường né ở sáu nơi trên Paper.
+
 - [x] Đợt 21 · Mẫu nội bộ cho ba lối tiếp cận, so sánh vùng chiến đấu và xuất [mặt cắt](mat-cat-loi-vao-V4.png).
 - [ ] Đợt 21 · Chạy lại GameTest chất lỏng, nghi thức và Jigsaw cho bản mới. Ghi lại biên khối Void Worm khi sinh tự nhiên.
 
@@ -135,6 +138,11 @@ Tại `ebb793e`, cả 19 mẫu đơn có `size: 0`. Jigsaw 26.3 dừng trước 
 [Bảng 80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv) ghi chunk khởi tạo, hướng xoay và biên khối theo từng chiều không gian. Cột `candidates` đếm các vị trí thử theo vòng vuông, không phải số chunk đã tạo hay khoảng cách gần nhất. Trên seed 0 với gói nền, Redstone Golem cần xét tới 3.892 ứng viên. Chưa tự chỉnh tần suất từ hai mẫu seed. Cần đối chiếu vị trí với chunk thật, lối ra, chất lỏng, tải lại thế giới và công trình lân cận.
 
 ## Nhật ký
+
+- Đợt 22 · Đối chiếu với `a46bef0`. ZIP nội bộ chỉ thay 6 NBT, không đổi kích thước, tọa độ marker, khối bên trong vòng chiến đấu hoặc cấu hình sinh. Có đủ 24 dải tiếp cận rộng 5 block và cao trống ít nhất 4 block trong mẫu. Mỗi nơi có đường viền sàn và tập ô khô trống đầu riêng.
+- Tam Tỷ có ba am trăng, hai cây ngập mặn, ba ao và đường gỗ. Blighted Marrow có ba cặp xương sườn, xương đuôi và hai nhánh bờ qua đầm. Đã kiểm tra 56 và 60 ô nước tương ứng, đều có đáy và bờ bao trong mẫu.
+- Mimic có kho sập mái phủ rêu và rễ cây. Royal Guard có cổng cờ lam, hành lang gỗ và tường vỡ. Grimgar có hai lều, cọc rào, vệt kéo gỗ và cây vân sam. Morbex có tháp đen, cây sồi nhợt và tường đứt đoạn.
+- Đã sửa các khối rời ở mái hành lang, nhánh sồi, đầu trăng và bờ ao. [Bộ kiểm tra](../tests/check_v4_sanctuaries.py) đọc ZIP và kiểm tra đường nối qua các mặt khối đến tâm, bỏ qua đất dưới sàn. Năm bộ kiểm tra V4 và validator đạt. Lint ZIP còn 13 cảnh báo cũ, 0 lỗi. Cần thử trong chunk mới trước khi xác nhận hoạt động trên địa hình thật.
 
 - Đợt 21 · [Bảng tiến độ chung](../TIEN_DO_CAI_TIEN.md). So với ZIP trước khi chỉnh, Hullbreaker thay 328 vị trí, Blazing Devil 84 và Void Worm 1.161, kể cả ô không khí mới ghi trong mẫu. So theo gốc marker, cả ba đều có 0 thay đổi trong vòng chiến đấu. Năm bộ kiểm tra V4 đạt, lint ZIP nội bộ 0 lỗi và 13 cảnh báo cũ.
 - Hullbreaker · Hai dải đèn hai bên đường bơi rộng 5 block, bậc prismarine, bốn trụ thấp lệch và hai cột cũ gãy ngắn. Giữ hai cột nước 12 block trên cát linh hồn. Chưa đo đường lấy khí từ độ sâu tự nhiên.

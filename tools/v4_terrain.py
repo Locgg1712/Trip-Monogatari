@@ -8,6 +8,7 @@ from itertools import product
 
 from build_step4b_structures_and_altars import NS, SUMMON_ALTARS, write_json
 from v4_guard_courts import COURTS, court_blocks
+from v4_woodlands import landscape
 from import_arena_schematic import (
     read_typed_nbt,
     _wpayload,
@@ -252,6 +253,8 @@ def terrain(name, site):
     # into terrain without writing air over the corners of the template.
     for x, z in product(range(-23, 24), repeat=2):
         r = math.hypot(x, z)
+        if name == "witch_sister" and r > 17:
+            continue
         noise = (31 * x + 17 * z + x * z) % 13
         axis = min(abs(x), abs(z))
         if r > 22 + noise / 10 and axis > 2:
@@ -264,8 +267,6 @@ def terrain(name, site):
         tile = site.trim if noise == 0 or axis == 0 or int(r) in (4, 17) else site.base
         if int(r) in (4, 17) and axis <= 1:
             tile = site.light
-        if edge and name == "witch_sister":
-            tile = "moss_block" if noise < 6 else "mud_bricks"
         if edge and name == "luxtructosaurus" and int(r) == 19:
             tile = "magma_block"
         if edge and end and r > 21:
@@ -288,29 +289,19 @@ def terrain(name, site):
             if noise == 0:
                 blocks[x, 2, z] = site.light
     blocks[0, 0, 0] = PEDESTAL[name]
+    if name == "witch_sister":
+        return landscape(blocks, "coven", 17, 23)
     # Different silhouettes, counts and landmarks for navigation.
-    count = {"witch_sister": 3, "warped_mosco": 5, "hullbreaker": 8, "void_worm": 4, "luxtructosaurus": 4}[
-        name
-    ]
+    count = {"warped_mosco": 5, "hullbreaker": 8, "void_worm": 4, "luxtructosaurus": 4}[name]
     for i in range(count):
-        angle = (i + 0.5) * math.tau / count + (
-            math.pi / 12 if count == 3 else math.pi / 20 if count == 5 else 0
-        )
+        angle = (i + 0.5) * math.tau / count + (math.pi / 20 if count == 5 else 0)
         x, z = round(19.5 * math.cos(angle)), round(19.5 * math.sin(angle))
         h = 7 + i % 3
         if wet and i in (3, 7):
             h = 3 if i == 3 else 5
         for y in range(1, h + 1):
             blocks[x, y, z] = site.trim
-        if name == "witch_sister":
-            # Three crescent shrines with a lantern and a low altar table.
-            for dx, dy in ((-1, 0), (1, 0), (-2, 1), (2, 1), (-2, 2), (2, 2)):
-                blocks[x + dx, h + dy, z] = site.light
-            blocks[x, h + 1, z] = "ochre_froglight"
-            for dx in (-1, 1):
-                blocks[x + dx, 1, z] = "chiseled_stone_bricks"
-                blocks[x + dx, 2, z] = "carved_pumpkin"
-        elif name == "warped_mosco":
+        if name == "warped_mosco":
             for dx, dz in product(range(-3, 4), repeat=2):
                 if dx * dx + dz * dz <= 10:
                     blocks[x + dx, h + 1 - int(dx * dx + dz * dz > 5), z + dz] = "warped_wart_block"
@@ -368,10 +359,17 @@ def template(name, blocks, version):
         "pos": nbt_list(TAG_DOUBLE, [23.5, float(base + 1), 23.5]),
         "nbt": (TAG_COMPOUND, {"id": (TAG_STRING, "minecraft:marker"), "Tags": nbt_list(TAG_STRING, tags)}),
     }
+
+    def block_state(block):
+        state = {"Name": (TAG_STRING, "minecraft:" + block)}
+        if block.endswith("_leaves"):
+            state["Properties"] = (TAG_COMPOUND, {"persistent": (TAG_STRING, "true")})
+        return state
+
     return {
         "DataVersion": version,
         "size": nbt_list(TAG_INT, [47, height, 47]),
-        "palette": nbt_list(TAG_COMPOUND, [{"Name": (TAG_STRING, "minecraft:" + k)} for k in palette]),
+        "palette": nbt_list(TAG_COMPOUND, [block_state(k) for k in palette]),
         "blocks": nbt_list(TAG_COMPOUND, entries),
         "entities": nbt_list(TAG_COMPOUND, [anchor]),
     }, base

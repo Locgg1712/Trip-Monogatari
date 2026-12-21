@@ -6,7 +6,7 @@
 
 Dùng file này để quyết định thứ tự và tích các cải tiến mới. [Nhật ký kỹ thuật](Tien-do-ban-te-va-dia-hinh-V4.md) và [bảng 55 chiêu](Tien-do-55-chieu-boss-V4.md) lưu kết quả từng lần chạy. [Hướng dẫn dựng gói](BOSS_V4.md) · [Mặt bằng hiện tại](mat-bang-V4.png) · [80 vị trí dự kiến](vi-tri-Jigsaw-V4.csv)
 
-**Đợt mẫu đang thực hiện.** [Bảng tiến độ toàn dự án](../TIEN_DO_CAI_TIEN.md) · [Mặt cắt ba lối vào](mat-cat-loi-vao-V4.png). Số liệu mặt bằng và CSV trong mục 1 mô tả mốc trước khi sửa. Chưa có máy chủ để hoàn thành phần A. Đã dựng ba mẫu riêng ở bước B và so sánh ZIP với bản đối chứng `e1152cd`. Giữ nguyên các ô cần đo thực tế.
+**Đã có 9/20 mẫu cải tiến nội bộ.** [Phối cảnh sáu sân đầm lầy và rừng](dam-lay-va-rung-V4.png) · [Bảng tiến độ toàn dự án](../TIEN_DO_CAI_TIEN.md) · [Mặt cắt ba lối vào](mat-cat-loi-vao-V4.png). Số liệu mặt bằng và CSV trong mục 1 mô tả mốc trước khi sửa. Chưa có máy chủ để hoàn thành phần A. Đã dựng ba mẫu riêng ở bước B và so sánh ZIP với bản đối chứng `e1152cd`. Giữ nguyên các ô cần đo thực tế.
 
 ## 1. Kết quả rà soát
 
@@ -145,7 +145,8 @@ Mỗi ô dưới đây là việc chưa hoàn thành. Tích sau khi có kết qu
 
 ### C · Mở rộng theo môi trường sau khi mẫu đạt
 
-- [ ] Đầm lầy và rừng · Tam Tỷ, Blighted Marrow, Mimic, Royal Guard, Grimgar, Morbex.
+- [x] Đầm lầy và rừng · Đã dựng Tam Tỷ, Blighted Marrow, Mimic, Royal Guard, Grimgar và Morbex. Kiểm tra nội bộ ở đợt 22.
+- [ ] Thử sáu nơi trên Paper và Vanilla Client. So sánh bờ ao khi cập nhật nước, lá sau khi tải lại, lối đi sát mái, cờ và tầm nhìn khi né. Các mẫu được dựng trong lúc chờ kiểm tra nhóm đầu trong game.
 - [ ] Hang và Nether · Magnetron, Forsaken, Warped Mosco, Luxtructosaurus.
 - [ ] Sườn núi và đồng trống · Redstone Golem, Fair Challenger, Mega Knight, The Immortal.
 - [ ] Công trình có trục chiến đấu đặc biệt · Shogun, Tremorzilla, Farseer.

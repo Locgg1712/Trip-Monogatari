@@ -109,7 +109,9 @@ def draw(dp):
             label(cx, y + 17, title, 23 if not group else 20, anchor="ma")
             for a, b, h, floor in plan(dp, group, name):
                 u, v = cx + a * scale, cz + b * scale
-                if name == "void_worm" and floor == "air":
+                if floor == "water":
+                    color = "#3993cb"
+                elif name == "void_worm" and floor == "air":
                     color = "#bca0ec"
                 elif h:
                     color = "#e9af79" if h >= 3 else "#ac634c"
@@ -128,6 +130,7 @@ def draw(dp):
     label(755, 2414, "Địa hình ngoài công trình tùy theo seed.", 21)
     label(755, 2452, "Ô hồng là nguồn bọt ở đền Hullbreaker.", 21, "#ff91e2")
     label(755, 2490, "Tím nhạt là phần thấp hơn sàn đảo End.", 21, "#bca0ec")
+    label(755, 2528, "Xanh biển là ao ở hai sân đầm lầy.", 21, "#65b6e7")
     return img
 
 
