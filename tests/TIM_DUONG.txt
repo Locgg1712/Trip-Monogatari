@@ -1,0 +1,37 @@
+Chỉ dùng từng lệnh trong console, đổi test thành tên người chơi. Đợi đến đúng chiều trước khi tìm. Ghi X/Z và tự di chuyển.
+
+Overworld • đền cổ
+execute at test run locate structure trip_monogatari:ancient_spirit_shrine
+
+Linh Giới • trung tâm, Hỏa, Thủy, Phong, Thổ
+execute at test run locate structure trip_monogatari:heart_of_spirits
+execute at test run locate structure trip_monogatari:ember_sanctum
+execute at test run locate structure trip_monogatari:moonwell_sanctum
+execute at test run locate structure trip_monogatari:skyborne_monastery
+execute at test run locate structure trip_monogatari:rootbound_citadel
+
+Overworld • B01–B15
+execute at test run locate structure trip_monogatari:court_mimic
+execute at test run locate structure trip_monogatari:court_royal_guard
+execute at test run locate structure trip_monogatari:court_mega_knight
+execute at test run locate structure trip_monogatari:court_grimgar_bugbear
+execute at test run locate structure trip_monogatari:court_fair_challenger
+execute at test run locate structure trip_monogatari:court_master_samurai
+execute at test run locate structure trip_monogatari:court_redstone_golem
+execute at test run locate structure trip_monogatari:court_the_immortal
+execute at test run locate structure trip_monogatari:court_morbex_feared
+execute at test run locate structure trip_monogatari:court_blighted_marrow
+execute at test run locate structure trip_monogatari:court_magnetron
+execute at test run locate structure trip_monogatari:court_forsaken
+execute at test run locate structure trip_monogatari:sanctuary_witch_sister
+execute at test run locate structure trip_monogatari:tremorzilla_arena
+execute at test run locate structure trip_monogatari:sanctuary_hullbreaker
+
+Nether • B16–B18
+execute at test run locate structure trip_monogatari:court_blazing_devil
+execute at test run locate structure trip_monogatari:sanctuary_warped_mosco
+execute at test run locate structure trip_monogatari:sanctuary_luxtructosaurus
+
+End • B19–B20
+execute at test run locate structure trip_monogatari:court_farseer
+execute at test run locate structure trip_monogatari:sanctuary_void_worm

@@ -303,3 +303,7 @@ Cài đồng thời JAR Core và datapack, giữ boss-system.enabled=true. Core 
 - Paper 26.3 build 220 trên thế giới thử riêng với tài khoản test qua giao thức Minecraft và lệnh console. Mimic còn 220 HP sau thử in_wall. Đặt Health về 0 khi chưa đánh cho 0 XP. Mất dấu thực thể quá hạn không trả thưởng.
 - Trận 106, đặt máu còn 2 rồi dùng damage với player_attack by test. XP từ 940 lên 1390, tổng số vật phẩm từ 5 lên 8. Gọi lại death_dispatch hai lần cùng UID và ép một Mimic khác chết, vẫn 1390 XP và 8 vật phẩm.
 - GameTest kiểm tra UID khác, lệnh dọn, gọi lặp và đủ 22 mô hình. Gradle 67/67, check_boss_v4, check_v4_player và validate đạt. Chưa tái hiện chính xác chuỗi tự chết ở thế giới của người chơi. Kiểm tra log Boss removed without reward nếu còn xảy ra.
+
+## Hành trình Survival trên client
+- [x] Soạn [kịch bản](tests/CHOI_THAT.md), [phiếu ghi](tests/LUOT_CHOI.csv) và [lệnh tìm đường](tests/TIM_DUONG.txt). Đã đối chiếu ID của 26 công trình với ZIP V4.
+- [ ] Chơi từ hồ sơ mới, lưu phiếu riêng từng lượt. Chưa dùng các lượt thử bằng lệnh trước đây để đánh dấu đạt.

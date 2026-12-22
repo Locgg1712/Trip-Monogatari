@@ -1,4 +1,5 @@
 # Chơi thử Trip Monogatari V4 trên Paper 26.3
+[Kịch bản chơi Survival](CHOI_THAT.md) · [Phiếu 193 dòng](LUOT_CHOI.csv) · [Tìm đường theo seed](TIM_DUONG.txt)
 
 Chạy client và server **trên cùng máy**. Địa chỉ `127.0.0.1:25567` chỉ dùng được từ máy đang chạy Paper. Nếu Paper ở Cloud, mở Minecraft trong desktop của Cloud. Muốn chơi trên Windows cá nhân, dựng server thử ngay trên Windows theo các bước dưới đây.
 
