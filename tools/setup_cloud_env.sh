@@ -7,6 +7,7 @@ sed -i '/case \$- in/,/esac/d' "$HOME/.bashrc" 2>/dev/null || true
 # Install required OS packages only when missing.
 missing_pkgs=()
 [ -x /usr/lib/jvm/java-25-openjdk-amd64/bin/javac ] || missing_pkgs+=(openjdk-25-jdk)
+[ -x /usr/lib/jvm/java-17-openjdk-amd64/bin/javac ] || missing_pkgs+=(openjdk-17-jdk)
 command -v ffmpeg >/dev/null 2>&1 || missing_pkgs+=(ffmpeg)
 command -v unzip >/dev/null 2>&1 || missing_pkgs+=(unzip)
 
@@ -31,13 +32,16 @@ if [ ! -x "${GRADLE_INSTALL_DIR}/bin/gradle" ]; then
   trap - EXIT
 fi
 
-# Persist JAVA_HOME, GRADLE_HOME, and prepended PATH (before system Gradle 8.8 / JDK 21).
+# Persist JAVA_HOME (JDK 25 default), JAVA_17_HOME, GRADLE_HOME, and prepended PATH
+# (ahead of system Gradle 8.8 / JDK 21).
 export JAVA_HOME="/usr/lib/jvm/java-25-openjdk-amd64"
+export JAVA_17_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
 export GRADLE_HOME="$GRADLE_INSTALL_DIR"
 export PATH="$GRADLE_HOME/bin:$JAVA_HOME/bin:$PATH"
 
 for line in \
   'export JAVA_HOME="/usr/lib/jvm/java-25-openjdk-amd64"' \
+  'export JAVA_17_HOME="/usr/lib/jvm/java-17-openjdk-amd64"' \
   'export GRADLE_HOME="$HOME/.local/gradle/gradle-9.9.3"' \
   'export PATH="$GRADLE_HOME/bin:$JAVA_HOME/bin:$PATH"'
 do
@@ -68,12 +72,25 @@ gradle.beforeProject { proj ->
 }
 EOF
 
-# Install Python dependencies (Pillow, numpy, PyYAML).
+# Install Python libraries (graphics, SFTP, HTTP, YAML, Graphify CLI).
+EXTRA_PY_PKGS=(PyYAML scipy matplotlib opencv-python-headless paramiko requests graphifyy)
 if [ -f boss_studio/requirements.txt ]; then
-  python3 -m pip install --no-input -q -r boss_studio/requirements.txt PyYAML
+  python3 -m pip install --no-input -q -r boss_studio/requirements.txt "${EXTRA_PY_PKGS[@]}"
 else
-  python3 -m pip install --no-input -q Pillow numpy PyYAML
+  python3 -m pip install --no-input -q Pillow numpy "${EXTRA_PY_PKGS[@]}"
 fi
+command -v uv >/dev/null 2>&1 || python3 -m pip install --no-input -q uv
+
+# Install Superpowers (obra/superpowers) as an Antigravity plugin and symlink its skills.
+SUPERPOWERS_DIR="$HOME/.gemini/config/plugins/superpowers"
+mkdir -p "$HOME/.gemini/config/plugins" "$HOME/.agents/skills"
+if [ ! -d "$SUPERPOWERS_DIR/.git" ]; then
+  git clone --depth 1 https://github.com/obra/superpowers.git "$SUPERPOWERS_DIR"
+fi
+for skill_dir in "$SUPERPOWERS_DIR"/skills/*; do
+  [ -f "$skill_dir/SKILL.md" ] || continue
+  ln -sfn "$skill_dir" "$HOME/.agents/skills/$(basename "$skill_dir")"
+done
 
 # Install Wiki Node dependencies.
 if [ -f wiki/package-lock.json ]; then
