@@ -2,6 +2,7 @@
 scoreboard players add #next_uid tm.boss_uid 1
 scoreboard players operation #uid tm.boss_uid = #next_uid tm.boss_uid
 summon minecraft:iron_golem ~ ~ ~ {PersistenceRequired:1b,Silent:1b,DeathLootTable:"minecraft:empty",Tags:["trip_boss","tm.dp_boss_core","tm.bid.grimgar_bugbear","tm.tier.dungeon","tm.dp_new"],CustomName:{"text":"Grimgar — Chiến Tướng Hung Tàn [Dungeon Boss]","color":"gold","bold":true},CustomNameVisible:0b,attributes:[{id:"minecraft:max_health",base:680.0d},{id:"minecraft:armor",base:10.0d},{id:"minecraft:knockback_resistance",base:0.85d},{id:"minecraft:movement_speed",base:0.30d},{id:"minecraft:follow_range",base:48.0d},{id:"minecraft:attack_damage",base:14.0d}],active_effects:[{id:"minecraft:invisibility",amplifier:0b,duration:-1,show_particles:0b,show_icon:0b}]}
+execute unless entity @n[type=minecraft:iron_golem,tag=tm.dp_new,tag=tm.dp_boss_core,tag=tm.bid.grimgar_bugbear,distance=..1] run return 0
 execute as @n[type=minecraft:iron_golem,tag=tm.dp_new,distance=..4] run data modify entity @s Health set value 680.0f
 execute as @n[type=minecraft:iron_golem,tag=tm.dp_new,distance=..4] run scoreboard players operation @s tm.boss_uid = #uid tm.boss_uid
 execute as @n[type=minecraft:iron_golem,tag=tm.dp_new,distance=..4] run scoreboard players set @s tm.boss_ai_cd 7

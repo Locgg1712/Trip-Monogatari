@@ -2,6 +2,7 @@
 scoreboard players add #next_uid tm.boss_uid 1
 scoreboard players operation #uid tm.boss_uid = #next_uid tm.boss_uid
 summon minecraft:elder_guardian ~ ~ ~ {PersistenceRequired:1b,Silent:1b,DeathLootTable:"minecraft:empty",Tags:["trip_boss","tm.dp_boss_core","tm.bid.hullbreaker","tm.tier.world","tm.dp_new"],CustomName:{"text":"Hullbreaker — Thủy Quái Vực Sâu [World Boss]","color":"aqua","bold":true},CustomNameVisible:0b,attributes:[{id:"minecraft:max_health",base:2200.0d},{id:"minecraft:armor",base:14.0d},{id:"minecraft:knockback_resistance",base:0.95d},{id:"minecraft:movement_speed",base:0.34d},{id:"minecraft:follow_range",base:48.0d}],active_effects:[{id:"minecraft:invisibility",amplifier:0b,duration:-1,show_particles:0b,show_icon:0b},{id:"minecraft:water_breathing",amplifier:0b,duration:-1,show_particles:0b,show_icon:0b}]}
+execute unless entity @n[type=minecraft:elder_guardian,tag=tm.dp_new,tag=tm.dp_boss_core,tag=tm.bid.hullbreaker,distance=..1] run return 0
 execute as @n[type=minecraft:elder_guardian,tag=tm.dp_new,distance=..4] run data modify entity @s Health set value 2200.0f
 execute as @n[type=minecraft:elder_guardian,tag=tm.dp_new,distance=..4] run scoreboard players operation @s tm.boss_uid = #uid tm.boss_uid
 execute as @n[type=minecraft:elder_guardian,tag=tm.dp_new,distance=..4] run scoreboard players set @s tm.boss_ai_cd 8

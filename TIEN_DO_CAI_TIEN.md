@@ -291,3 +291,14 @@ Dấu tích phía trên ghi nhận phần triển khai V4. Các mục kiểm th�
 - [ ] Tiếp cận từng boss ngoài tự nhiên, ghi tên, tọa độ, máu và nguyên nhân sát thương nếu chết. Chưa tái hiện chính xác lỗi người chơi báo. Mất dấu liên tục 10 lần kiểm tra vẫn kích hoạt dọn boss.
 - [ ] Client thật thử ba phím, đổi tay thường, chuột phải NPC, chọn tộc lần đầu, đọc 5 trang ở GUI scale 2–4 và xem L sau đăng nhập lại.
 - [ ] Thử Shift-click và kéo từng cổ vật vào 6 ô, thử sai ô và ô đầy. Đóng rồi mở lại, chết khi keepInventory tắt với GravesX, kiểm tra đúng một túi và đủ phụ kiện, đăng nhập lại và kiểm tra chỉ số.
+
+## Chặn thưởng khi boss tự chết
+- [x] Phân biệt mất dấu, chết do môi trường và người chơi hạ boss.
+- [x] Kiểm tra một UID chỉ thanh toán một lần và không ảnh hưởng UID khác.
+- [x] Kiểm tra gói V4 và Paper.
+
+Cài đồng thời JAR Core và datapack, giữ boss-system.enabled=true. Core xác nhận đòn kết liễu do người chơi Survival gây ra, datapack tiêu thụ xác nhận theo UID trước khi trao thưởng. Thiếu xác nhận sẽ không phát đồ hoặc XP boss. Đòn cuối không có nguồn người chơi (kể cả sát thương gián tiếp mất thông tin nguồn) không được tính. Chặn sát thương địa hình không có tác nhân và dừng tạo mô hình nếu thực thể chính không sinh được.
+
+- Paper 26.3 build 220 trên thế giới thử riêng với tài khoản test qua giao thức Minecraft và lệnh console. Mimic còn 220 HP sau thử in_wall. Đặt Health về 0 khi chưa đánh cho 0 XP. Mất dấu thực thể quá hạn không trả thưởng.
+- Trận 106, đặt máu còn 2 rồi dùng damage với player_attack by test. XP từ 940 lên 1390, tổng số vật phẩm từ 5 lên 8. Gọi lại death_dispatch hai lần cùng UID và ép một Mimic khác chết, vẫn 1390 XP và 8 vật phẩm.
+- GameTest kiểm tra UID khác, lệnh dọn, gọi lặp và đủ 22 mô hình. Gradle 67/67, check_boss_v4, check_v4_player và validate đạt. Chưa tái hiện chính xác chuỗi tự chết ở thế giới của người chơi. Kiểm tra log Boss removed without reward nếu còn xảy ra.

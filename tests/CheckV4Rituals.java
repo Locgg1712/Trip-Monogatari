@@ -784,6 +784,25 @@ class CheckV4Rituals {
                 "tm.boss_ai_cd", "tm.boss_state", "tm.boss_anim", "tm.boss_cast"}) {
             command("scoreboard objectives add " + name + " dummy");
         }
+        // A missing core, a different kill, an admin cleanup and duplicate dispatches.
+        command("summon marker ~ ~ ~ {Tags:['tm.dp_anchor','tm.bid.mimic','audit']}");
+        String dispatch = "execute as @n[tag=audit] run function trip_monogatari:dp_boss/death_dispatch";
+        command("scoreboard players set #loot tm.misc 0");
+        command("scoreboard players set @n[tag=audit] tm.boss_uid 831");
+        command("scoreboard players set #won.832 tm.boss_uid 1");
+        command(dispatch);
+        check("if score #loot tm.misc matches 0");
+        command("scoreboard players set #won.831 tm.boss_uid 1");
+        command("tag @n[tag=audit] add tm.dp_despawning");
+        command(dispatch);
+        check("if score #loot tm.misc matches 0");
+        command("tag @n[tag=audit] remove tm.dp_despawning");
+        command(dispatch);
+        command(dispatch);
+        check("if score #loot tm.misc matches 1");
+        check("if score #won.832 tm.boss_uid matches 1");
+        command("kill @e[tag=audit]");
+        System.out.println("OK single-use boss kill receipt");
         // Forsaken must ignore crouching players but still hear standing ones.
         player.setPose(Pose.CROUCHING);
         check("if entity @a[predicate=trip_monogatari:v4_quiet]");

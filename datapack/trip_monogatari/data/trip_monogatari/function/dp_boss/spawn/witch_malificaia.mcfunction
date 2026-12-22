@@ -2,6 +2,7 @@
 scoreboard players add #next_uid tm.boss_uid 1
 scoreboard players operation #uid tm.boss_uid = #next_uid tm.boss_uid
 summon minecraft:witch ~ ~ ~ {PersistenceRequired:1b,Silent:1b,DeathLootTable:"minecraft:empty",Tags:["trip_boss","tm.dp_boss_core","tm.bid.witch_malificaia","tm.tier.mini","tm.dp_new"],CustomName:{"text":"Malificaia — Nhị Tỷ Hỏa Nguyền [Coven]","color":"red","bold":true},CustomNameVisible:0b,attributes:[{id:"minecraft:max_health",base:260.0d},{id:"minecraft:armor",base:5.0d},{id:"minecraft:knockback_resistance",base:0.60d},{id:"minecraft:movement_speed",base:0.31d},{id:"minecraft:follow_range",base:48.0d}],active_effects:[{id:"minecraft:invisibility",amplifier:0b,duration:-1,show_particles:0b,show_icon:0b},{id:"minecraft:fire_resistance",amplifier:0b,duration:-1,show_particles:0b,show_icon:0b}]}
+execute unless entity @n[type=minecraft:witch,tag=tm.dp_new,tag=tm.dp_boss_core,tag=tm.bid.witch_malificaia,distance=..1] run return 0
 execute as @n[type=minecraft:witch,tag=tm.dp_new,distance=..4] run data modify entity @s Health set value 260.0f
 execute as @n[type=minecraft:witch,tag=tm.dp_new,distance=..4] run scoreboard players operation @s tm.boss_uid = #uid tm.boss_uid
 execute as @n[type=minecraft:witch,tag=tm.dp_new,distance=..4] run scoreboard players set @s tm.boss_ai_cd 7

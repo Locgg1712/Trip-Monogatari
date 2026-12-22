@@ -1,5 +1,11 @@
 # Dispatch per-boss death drops & cleanup at anchor's last known boss position
 function trip_monogatari:boss_engine/cleanup_boss
+execute unless entity @s[type=minecraft:marker,tag=tm.dp_anchor,tag=!tm.dp_despawning] run return 0
+execute unless score @s tm.boss_uid matches 1.. run return 0
+execute store result storage trip_monogatari:dp_boss uid int 1 run scoreboard players get @s tm.boss_uid
+scoreboard players set #paid tm.misc 0
+execute store result score #paid tm.misc run function trip_monogatari:dp_boss/consume_kill with storage trip_monogatari:dp_boss
+execute unless score #paid tm.misc matches 1 run return 0
 execute if entity @s[tag=tm.bid.blazing_devil] run function trip_monogatari:dp_boss/death/blazing_devil
 execute if entity @s[tag=tm.bid.blighted_marrow] run function trip_monogatari:dp_boss/death/blighted_marrow
 execute if entity @s[tag=tm.bid.fair_challenger] run function trip_monogatari:dp_boss/death/fair_challenger

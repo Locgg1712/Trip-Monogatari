@@ -2,6 +2,7 @@
 scoreboard players add #next_uid tm.boss_uid 1
 scoreboard players operation #uid tm.boss_uid = #next_uid tm.boss_uid
 summon minecraft:ravager ~ ~ ~ {PersistenceRequired:1b,Silent:1b,DeathLootTable:"minecraft:empty",Tags:["trip_boss","tm.dp_boss_core","tm.bid.warped_mosco","tm.tier.world","tm.dp_new"],CustomName:{"text":"Warped Mosco — Quái Muỗi Hư Biến [World Boss]","color":"dark_aqua","bold":true},CustomNameVisible:0b,attributes:[{id:"minecraft:max_health",base:1450.0d},{id:"minecraft:armor",base:11.0d},{id:"minecraft:knockback_resistance",base:0.90d},{id:"minecraft:movement_speed",base:0.34d},{id:"minecraft:follow_range",base:48.0d},{id:"minecraft:attack_damage",base:16.0d}],active_effects:[{id:"minecraft:invisibility",amplifier:0b,duration:-1,show_particles:0b,show_icon:0b},{id:"minecraft:fire_resistance",amplifier:0b,duration:-1,show_particles:0b,show_icon:0b}]}
+execute unless entity @n[type=minecraft:ravager,tag=tm.dp_new,tag=tm.dp_boss_core,tag=tm.bid.warped_mosco,distance=..1] run return 0
 execute as @n[type=minecraft:ravager,tag=tm.dp_new,distance=..4] run data modify entity @s Health set value 1450.0f
 execute as @n[type=minecraft:ravager,tag=tm.dp_new,distance=..4] run scoreboard players operation @s tm.boss_uid = #uid tm.boss_uid
 execute as @n[type=minecraft:ravager,tag=tm.dp_new,distance=..4] run scoreboard players set @s tm.boss_ai_cd 7

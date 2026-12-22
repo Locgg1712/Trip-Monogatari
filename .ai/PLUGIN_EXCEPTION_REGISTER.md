@@ -182,3 +182,6 @@
 
 ### Paper input bridge for the elemental HUD
 Vanilla lacks a cancellable swap-hand criterion. SpiritSoulListener translates sneak + swap and left/right into existing tm_skill_cfg values 11–13 for bound players. Cast checks, costs, damage and cooldowns remain in the datapack. The existing death listener also retains the Curios pouch through Paper getItemsToKeep.
+
+### Boss death confirmation
+A missing core is not proof of a kill. The vanilla player_killed_entity reward function runs as the player without access to the victim's scoreboard UID. The existing Paper combat listener records a one-shot #won.<uid> score only on uncancelled Survival player kills, suppresses vanilla duplicate drops and guards cores from terrain hazards. The datapack owns consumption, XP, loot and cooldown. Update Core together with the pack, with boss-system.enabled enabled.

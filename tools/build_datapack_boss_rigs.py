@@ -862,9 +862,20 @@ def generate_dp_boss_system(boss_parts_map: dict[str, list[ConsolidatedPart]]) -
     ]
     write_fn("handle_anchor_death", handle_death)
 
+    write_fn("consume_kill", [
+        "$execute unless score #won.$(uid) tm.boss_uid matches 1 run return 0",
+        "$scoreboard players reset #won.$(uid) tm.boss_uid",
+        "return 1",
+    ])
     write_fn("death_dispatch", [
         "# Dispatch per-boss death drops & cleanup at anchor's last known boss position",
         "function trip_monogatari:boss_engine/cleanup_boss",
+        "execute unless entity @s[type=minecraft:marker,tag=tm.dp_anchor,tag=!tm.dp_despawning] run return 0",
+        "execute unless score @s tm.boss_uid matches 1.. run return 0",
+        "execute store result storage trip_monogatari:dp_boss uid int 1 run scoreboard players get @s tm.boss_uid",
+        "scoreboard players set #paid tm.misc 0",
+        "execute store result score #paid tm.misc run function trip_monogatari:dp_boss/consume_kill with storage trip_monogatari:dp_boss",
+        "execute unless score #paid tm.misc matches 1 run return 0",
         *[f"execute if entity @s[tag=tm.bid.{bid}] run function trip_monogatari:dp_boss/death/{bid}" for bid in sorted(BOSS_SPECS)],
     ])
 
@@ -1028,6 +1039,7 @@ def generate_dp_boss_system(boss_parts_map: dict[str, list[ConsolidatedPart]]) -
                 f'attributes:[{",".join(attrs)}],'
                 f'active_effects:[{",".join(effects)}]}}'
             ),
+            f"execute unless entity @n[type=minecraft:{sp.carrier},tag=tm.dp_new,tag=tm.dp_boss_core,tag=tm.bid.{bid},distance=..1] run return 0",
             f"execute as @n[type=minecraft:{sp.carrier},tag=tm.dp_new,distance=..4] run data modify entity @s Health set value {sp.hp}.0f",
             f"execute as @n[type=minecraft:{sp.carrier},tag=tm.dp_new,distance=..4] run scoreboard players operation @s tm.boss_uid = #uid tm.boss_uid",
             f"execute as @n[type=minecraft:{sp.carrier},tag=tm.dp_new,distance=..4] run scoreboard players set @s tm.boss_ai_cd {sp.skill_cd_s}",

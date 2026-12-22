@@ -170,6 +170,43 @@ public final class BossCombatListener implements Listener {
         }
     }
 
+    static boolean terrainHazard(DamageCause cause) {
+        return switch (cause) {
+            case SUFFOCATION, DROWNING, FALL, FIRE, FIRE_TICK, LAVA, HOT_FLOOR,
+                 CONTACT, FREEZE, CRAMMING, DRYOUT -> true;
+            default -> false;
+        };
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onCoreTerrainDamage(EntityDamageEvent event) {
+        if (terrainHazard(event.getCause()) && event.getEntity().getScoreboardTags().contains("tm.dp_boss_core")
+                && event.getDamageSource().getCausingEntity() == null) {
+            event.setCancelled(true);
+        }
+    }
+
+    // The marker watchdog cannot distinguish a chunk unload from a real kill.
+    // Record only a player-caused death. The datapack consumes this receipt once.
+    private boolean confirmCoreKill(EntityDeathEvent event) {
+        LivingEntity core = event.getEntity();
+        if (!core.getScoreboardTags().contains("tm.dp_boss_core")) return true;
+        event.getDrops().clear();
+        event.setDroppedExp(0);
+        if (!(event.getDamageSource().getCausingEntity() instanceof Player player)
+                || player.getGameMode() != GameMode.SURVIVAL) {
+            plugin.getLogger().info("Boss removed without reward " + core.getScoreboardTags()
+                + " at " + core.getLocation() + " source " + event.getDamageSource().getDamageType());
+            return false;
+        }
+        var objective = Bukkit.getScoreboardManager().getMainScoreboard().getObjective("tm.boss_uid");
+        if (objective == null) return false;
+        var uid = objective.getScoreFor(core);
+        if (!uid.isScoreSet() || uid.getScore() <= 0) return false;
+        objective.getScore("#won." + uid.getScore()).setScore(1);
+        return true;
+    }
+
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBossDeath(EntityDeathEvent event) {
         LivingEntity boss = event.getEntity();
@@ -179,6 +216,7 @@ public final class BossCombatListener implements Listener {
         peakParticipants.remove(bossId);
         lastScaleTime.remove(bossId);
 
+        if (!confirmCoreKill(event)) return;
         if (tracker == null && detectTripBossTier(boss) == null) {
             return;
         }

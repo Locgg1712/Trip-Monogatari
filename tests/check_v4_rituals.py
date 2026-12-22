@@ -229,6 +229,8 @@ def fixture(pack, folder, fluids=False):
         functions = base + "function/"
         for key in (
             "dp_boss/bar_create",
+            "dp_boss/consume_kill",
+            "dp_boss/death_dispatch",
             "structure_boss/approach",
             "structure_boss/rearm",
         ):
@@ -238,6 +240,8 @@ def fixture(pack, folder, fluids=False):
             for stem in ("fixed_", "claim_", "exec_"):
                 path = functions + "structure_boss/" + stem + boss + ".mcfunction"
                 z.writestr(path, dp.read(path))
+        z.writestr(functions + "boss_engine/cleanup_boss.mcfunction", "return 1\n")
+        z.writestr(functions + "dp_boss/death/mimic.mcfunction", "scoreboard players add #loot tm.misc 1\n")
         include_journal(dp, z, folder, base)
         include_moves(dp, z, folder, base)
         expected = []
