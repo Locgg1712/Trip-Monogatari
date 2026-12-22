@@ -1,4 +1,5 @@
 # Trip Monogatari · Tiến độ cải tiến toàn dự án
+[Hướng dẫn mở Legacy Launcher và dựng server Paper thử nội bộ](tests/README.md)
 
 **Nhánh** `codex/boss-remaster-v4` · **Mốc đối chiếu ban đầu** `e1152cd` · **Toàn dự án** `IMPLEMENTING`
 

@@ -1,4 +1,5 @@
 # TripMonogatariTestSuite (Paper 26.3 · Java 25 LTS)
+[Chơi thử nội bộ với Legacy Launcher và Paper](../../tests/README.md)
 
 Plugin công cụ kiểm thử QA & xuất log có cấu trúc đọc bằng AI cho **Trip Monogatari** (Paper 26.3 / Java 25 LTS).
 
