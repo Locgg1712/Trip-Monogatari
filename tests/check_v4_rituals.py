@@ -165,6 +165,11 @@ def fixture(pack, folder, fluids=False):
             base + prefix
             for prefix in (
                 "function/classes/",
+                "advancement/profession/",
+                "function/guide/lineage.mcfunction",
+                "dialog/lineage.json",
+                "function/spirit_realm/cartographer/body.mcfunction",
+                "function/spirit_realm/cartographer/spawn.mcfunction",
                 "function/boss_system/party/",
                 "tags/worldgen/biome/has_structure/tremorzilla_arena.json",
                 "tags/worldgen/structure/boss_loc/tremorzilla.json",
@@ -225,6 +230,7 @@ def fixture(pack, folder, fluids=False):
         for key in (
             "dp_boss/bar_create",
             "structure_boss/approach",
+            "structure_boss/rearm",
         ):
             path = functions + key + ".mcfunction"
             z.writestr(path, dp.read(path))

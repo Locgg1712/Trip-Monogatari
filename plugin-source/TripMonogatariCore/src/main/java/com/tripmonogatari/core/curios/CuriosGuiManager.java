@@ -202,6 +202,10 @@ public final class CuriosGuiManager implements Listener {
             player.sendMessage(Component.text("✦ [Curios] Khoang 6 ô Cổ Vật đang tắt trong config.yml.", NamedTextColor.RED));
             return;
         }
+        if (!cache.containsKey(player.getUniqueId())) {
+            player.sendMessage(Component.text("Chưa tải được túi. Hãy thử lại sau."));
+            return;
+        }
         CuriosHolder holder = new CuriosHolder(player.getUniqueId());
         Inventory inv = Bukkit.createInventory(
             holder,
@@ -215,7 +219,7 @@ public final class CuriosGuiManager implements Listener {
             inv.setItem(i, filler);
         }
 
-        Map<CurioSlot, ItemStack> equipped = cache.computeIfAbsent(player.getUniqueId(), k -> new EnumMap<>(CurioSlot.class));
+        Map<CurioSlot, ItemStack> equipped = cache.get(player.getUniqueId());
         for (CurioSlot slot : CurioSlot.values()) {
             // Put informative label pane directly above each slot
             inv.setItem(slot.guiIndex - 9, createFiller(Material.CYAN_STAINED_GLASS_PANE, slot.label));
@@ -230,6 +234,7 @@ public final class CuriosGuiManager implements Listener {
         if (!(event.getInventory().getHolder() instanceof CuriosHolder)) {
             return;
         }
+        if (event.isCancelled()) return;
         int rawSlot = event.getRawSlot();
         if (rawSlot < 27) {
             CurioSlot slot = CurioSlot.byGuiIndex(rawSlot);
@@ -251,8 +256,21 @@ public final class CuriosGuiManager implements Listener {
                 }
             }
         } else if (event.isShiftClick()) {
-            // Cancel shift-clicking from player inventory directly into Curios GUI to prevent slot mismatch/dupe
             event.setCancelled(true);
+            ItemStack stack = event.getCurrentItem();
+            if (stack == null || stack.getAmount() != 1) return;
+            Inventory top = event.getView().getTopInventory();
+            for (CurioSlot target : CurioSlot.values()) {
+                if (!isValidForSlot(stack, target)) continue;
+                if (top.getItem(target.guiIndex) != null) {
+                    event.getWhoClicked().sendMessage(Component.text("Hãy tháo món cũ trước."));
+                    return;
+                }
+                top.setItem(target.guiIndex, stack.clone());
+                event.setCurrentItem(null);
+                return;
+            }
+            event.getWhoClicked().sendMessage(Component.text("Chỉ nhận cổ vật đúng loại."));
         }
     }
 
@@ -263,7 +281,12 @@ public final class CuriosGuiManager implements Listener {
         }
         for (int rawSlot : event.getRawSlots()) {
             if (rawSlot < 27) {
-                event.setCancelled(true);
+                CurioSlot slot = CurioSlot.byGuiIndex(rawSlot);
+                ItemStack next = event.getNewItems().get(rawSlot);
+                if (slot == null || event.getRawSlots().size() != 1 || next == null
+                    || next.getAmount() != 1 || !isValidForSlot(next, slot)) {
+                    event.setCancelled(true);
+                }
                 return;
             }
         }
@@ -311,13 +334,14 @@ public final class CuriosGuiManager implements Listener {
                 }
             } catch (Exception e) {
                 plugin.getLogger().warning("Failed loading curios for " + uuid + ": " + e.getMessage());
+                return null;
             }
             return loaded;
         }).thenAccept(loaded -> {
             if (loaded != null) {
-                cache.put(uuid, loaded);
                 Bukkit.getScheduler().runTask(plugin, () -> {
                     if (player.isOnline()) {
+                        cache.put(uuid, loaded);
                         applyCappedModifiers(player, loaded);
                     }
                 });
@@ -452,7 +476,7 @@ public final class CuriosGuiManager implements Listener {
         if (item == null || item.getType().isAir() || !item.hasItemMeta()) {
             return false;
         }
-        if (isCuriosPouch(item)) {
+        if (item.getAmount() != 1 || isCuriosPouch(item)) {
             return false;
         }
         // Prevent double-stacking Stellarity trinkets inside Trip's Curios GUI

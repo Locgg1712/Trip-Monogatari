@@ -78,8 +78,18 @@ def common(dp):
         "function trip_monogatari:dp_boss/bar_remove",
         f"execute if entity @s[tag=tm.v4.anchor] run {CALL}cleanup\nfunction trip_monogatari:dp_boss/bar_remove",
     )
+    # Both watchdogs run every two ticks. Allow a second for chunk transitions.
+    for key, alive in (("sync_anchor", "#a_alive"), ("watchdog_part", "#w_alive")):
+        old = f"execute if score {alive} tm.misc matches 0 run"
+        trial.patch(key, old, "\n".join([
+            f"execute if score {alive} tm.misc matches 1 run scoreboard players set @s tm.clock 0",
+            f"execute if score {alive} tm.misc matches 0 run scoreboard players add @s tm.clock 1",
+            f"execute if score @s tm.clock matches 10.. if score {alive} tm.misc matches 0 run",
+        ]))
     fn(
         "cleanup",
+        "scoreboard players operation #defeated tm.boss_uid = @s tm.boss_uid",
+        "execute unless entity @s[tag=tm.dp_despawning] as @e[type=marker,tag=tm.v4.site] if score @s tm.boss_uid = #defeated tm.boss_uid run scoreboard players set @s tm.sa_cd 6000",
         f"{trial.CALL}clear with storage trip_monogatari:dp_boss",
         "scoreboard players operation #v4 tm.boss_uid = @s tm.boss_uid",
         CALL + "clear_prop",
@@ -750,6 +760,8 @@ def build(out):
         spawn(rig)
         motion(rig)
         brain(n)
+    import v4_player
+    v4_player.build(dp / "data" / trial.NS)
     compact_notices(dp / "data" / trial.NS / "function")
     print(f'22 rigs, {parts} parts; {len(list(trial.base.rglob("*.mcfunction")))} boss functions')
 

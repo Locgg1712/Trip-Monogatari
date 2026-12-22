@@ -179,3 +179,6 @@
 - **`GravesX-2026.4.9.3.jar`** — Status: `NOT_IN_MIGRATION_SCOPE` (Explicitly kept by user: *"plugin graveX đang tốt của bên ngoài nên k cần làm về này"*). Only verified config bug (`grave.yml:937-939` `death.entity: true`, `death.environmental: true`) fixed. Dormant fallback `CorpseGraveManager` in `TripMonogatariCore` stays disabled.
 - **`EssentialsX`, `Chunky`, `Multiverse-Core`, `SkinsRestorer`, `PlaceholderAPI`, `VaultUnlocked`** — Status: `NOT_IN_MIGRATION_SCOPE` (Operational server infrastructure / shared plugin dependencies).
 - **`oraxen-1.221.0.jar`** — Status: `REJECTED` / Unused (`STATUS.md` D2). Do not deploy.
+
+### Paper input bridge for the elemental HUD
+Vanilla lacks a cancellable swap-hand criterion. SpiritSoulListener translates sneak + swap and left/right into existing tm_skill_cfg values 11–13 for bound players. Cast checks, costs, damage and cooldowns remain in the datapack. The existing death listener also retains the Curios pouch through Paper getItemsToKeep.

@@ -126,7 +126,7 @@ class Sanctuaries:
 
     def guardian(self, name):
         self.search(name, True)
-        # Only the fixed marker is retired. The permanent claim remains.
+        # Only the fixed marker is retired. The claim becomes the next approach point after cooldown.
         self.fn(
             "structure_boss/fixed_" + name,
             f"execute if entity @e[type=marker,tag=tm.guard_claimed_{name},distance=..96] run return 0",
@@ -136,7 +136,8 @@ class Sanctuaries:
             "structure_boss/claim_" + name,
             f"{CALL}structure_boss/exec_{name}",
             f"execute unless entity @e[tag=tm.dp_boss_core,tag=tm.bid.{name},distance=..3] run return 0",
-            f'summon minecraft:marker ~ ~ ~ {{Tags:["tm.guard_claimed_{name}","smithed.entity"]}}',
+            f'summon minecraft:marker ~ ~ ~ {{Tags:["tm.guard_claimed_{name}","tm.marker","tm.v4.site","smithed.entity"]}}',
+            f"scoreboard players operation @n[type=marker,tag=tm.guard_claimed_{name},distance=..1] tm.boss_uid = #uid tm.boss_uid",
             "return 1",
         )
 
@@ -189,6 +190,7 @@ class Sanctuaries:
         held = item.replace("type=item,", "type=item,tag=tm.sa_offering,")
         self.fn(
             SA + "valid_" + n,
+            "execute if score @s tm.sa_cd matches 1.. run return 0",
             f"execute unless block ~ ~-1 ~ {block} run return 0",
             # At start also catch a duplicate marker at the exact same point.
             # At completion keep the nearby check but exclude this altar.
@@ -237,6 +239,8 @@ class Sanctuaries:
             # Keep the lock until the spawn check, so blocked can release
             # exactly the offering associated with this active ritual.
             "tag @s remove tm.sa_cast",
+            f"scoreboard players operation @s tm.boss_uid = @n[tag=tm.dp_anchor,tag=tm.bid.{boss},distance=..4] tm.boss_uid",
+            "tag @s add tm.v4.site",
             "scoreboard players set @s tm.sa_cd 300",
             "particle minecraft:explosion_emitter ~ ~1 ~ 0 0 0 0 1 force",
             "playsound minecraft:entity.ender_dragon.growl hostile @a[distance=..96] ~ ~ ~ 1.5 0.85",
@@ -298,10 +302,18 @@ class Sanctuaries:
             "execute store result entity @s Item.count int 1 run scoreboard players get #offering tm.misc",
         )
         assert set(COURTS) == {spec["boss_id"] for spec in STRUCTURE_GUARDIANS}
+        self.fn("structure_boss/rearm",
+                "scoreboard players remove @s tm.sa_cd 1",
+                "execute if score @s tm.sa_cd matches 1.. run return 0",
+                *(f"execute if entity @s[tag=tm.guard_claimed_{n}] run tag @s add tm.v4.guard.{n}" for n in COURTS),
+                *(f"tag @s remove tm.guard_claimed_{n}" for n in COURTS),
+                "tag @s remove tm.v4.site",
+                "tag @s add tm.v4.guard")
         dispatch = "loop/marker/main"
         self.fn(
             dispatch,
             *self.read(dispatch),
+            f"execute if entity @s[tag=tm.v4.site,tag=!tm.summon_altar] if score @s tm.sa_cd matches 1.. run {CALL}structure_boss/rearm",
             "execute if score #tick tm.clock matches 0 if entity @s[tag=tm.v4.guard] "
             f"if entity @a[gamemode=survival,distance=..12] run {CALL}structure_boss/approach",
         )

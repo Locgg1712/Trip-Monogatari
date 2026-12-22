@@ -156,12 +156,21 @@ class CheckV4Rituals {
         check("unless entity " + guard);
         check("if entity @e[type=marker,tag=tm.guard_claimed_" + boss + "]");
         checkRig(boss);
-        // Re-enter after the core is gone. The permanent claim must prevent a repeat.
+        // Re-enter after the core is gone. The active claim must prevent a repeat.
         command("kill @e[tag=tm.dp_boss_core]");
         check("unless entity @e[tag=tm.dp_boss_core,distance=..32]");
         command("summon marker ~ ~ ~ {Tags:[\"tm.v4.guard\",\"tm.v4.guard." + boss + "\"]}");
         command(approach);
         check("if score #attempt tm.misc matches 1");
+        command("kill " + guard);
+        String claim = "@n[type=marker,tag=tm.guard_claimed_" + boss + ",distance=..1]";
+        command("scoreboard players set " + claim + " tm.sa_cd 2");
+        String rearm = "execute as " + claim + " at @s run function trip_monogatari:structure_boss/rearm";
+        command(rearm);
+        check("unless entity " + guard);
+        command(rearm);
+        check("if entity " + guard);
+        check("unless entity " + claim);
     }
 
     void finish(Scenario scene) {
@@ -610,6 +619,20 @@ class CheckV4Rituals {
         command("function trip_monogatari:classes/init");
         command("function trip_monogatari:spirit_realm/init");
         String as = "execute as @a at @s run function trip_monogatari:";
+        command("scoreboard objectives add tm.lineage dummy");
+        command("scoreboard objectives add tm_lineage trigger");
+        for (int choice : new int[]{3, 8}) {
+            command("scoreboard players set @a tm_lineage " + choice);
+            command(as + "guide/lineage");
+            check("if score @p tm.lineage matches 3");
+            check("if score @p tm_lineage matches 0");
+        }
+        command("execute positioned ~8 ~ ~ run function trip_monogatari:spirit_realm/cartographer/spawn");
+        check("if entity @e[type=villager,tag=tm.cart_body]");
+        check("if entity @e[type=interaction,tag=tm.spirit_cartographer_interact]");
+        check("unless entity @e[type=item_display,tag=tm.spirit_cartographer_vis]");
+        command("kill @e[tag=tm.cart_body]");
+        command("kill @e[tag=tm.spirit_cartographer_interact]");
         String trial = as + "spirit_realm/";
         String air = trial + "air/gale_sentinel/";
         String water = trial + "water/tideborn_warden/";
@@ -740,7 +763,9 @@ class CheckV4Rituals {
                 command(cls + "handle_trigger");
             }
             check("if score @p tm.skill_pts_spent matches 15");
+            if (branch == 0) check("if entity @p[advancements={trip_monogatari:profession/war_sa_4=true}]");
             command(cls + "respec");
+            check("unless entity @p[advancements={trip_monogatari:profession/war_sa_4=true}]");
             check("if score @p tm.skill_pts matches 15");
             check("if score @p tm.skill_pts_spent matches 0");
         }

@@ -116,10 +116,11 @@ public final class SpiritSoulListener implements Listener {
     // Run at LOW priority so protected items are moved to itemsToKeep BEFORE external grave plugins snapshot drops.
     @EventHandler(priority = EventPriority.LOW)
     public void onDeath(PlayerDeathEvent event) {
+        if (event.getKeepInventory()) return;
         Iterator<ItemStack> it = event.getDrops().iterator();
         while (it.hasNext()) {
             ItemStack drop = it.next();
-            if (SpiritProfileManager.isProtectedSpiritItem(drop)) {
+            if (SpiritProfileManager.isProtectedSpiritItem(drop) || com.tripmonogatari.core.curios.CuriosGuiManager.isCuriosPouch(drop)) {
                 it.remove();
                 event.getItemsToKeep().add(drop);
             }
@@ -294,5 +295,27 @@ public final class SpiritSoulListener implements Listener {
                 NamedTextColor.RED
             ));
         }
+    }
+
+    static int skillTrigger(boolean left, boolean right) {
+        return left ? 12 : right ? 13 : 11;
+    }
+
+    // Vanilla has no swap-hand criterion. Leave eligibility and damage to the datapack.
+    @EventHandler(ignoreCancelled = true)
+    public void onSkillSwap(org.bukkit.event.player.PlayerSwapHandItemsEvent event) {
+        var player = event.getPlayer();
+        if (!player.isSneaking() || player.getGameMode() == org.bukkit.GameMode.SPECTATOR) return;
+        var board = player.getServer().getScoreboardManager().getMainScoreboard();
+        var element = board.getObjective("tm.elem_id");
+        var trigger = board.getObjective("tm_skill_cfg");
+        if (element == null || trigger == null) return;
+        int id = element.getScore(player.getName()).getScore();
+        if (id < 1 || id > 4) return;
+        event.setCancelled(true);
+        var input = player.getCurrentInput();
+        trigger.getScore(player.getName()).setScore(skillTrigger(input.isLeft(), input.isRight()));
+        var tap = board.getObjective("tm.tap_time");
+        if (tap != null) tap.getScore(player.getName()).setScore(0);
     }
 }

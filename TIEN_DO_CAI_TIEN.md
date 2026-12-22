@@ -268,3 +268,26 @@ Paper 26.3, seed `1100994573130129320`, thế giới thử riêng sinh tự nhi�
 - [x] 05 · Thu nhỏ nhãn trên điểm tương tác, rút gọn phần nhận linh hồn và bỏ tên trạng thái nội bộ khỏi lời thoại. Lò Hỏa nay tính lỗi và gợi ý trước khi tự giảm áp về 70. Trước đó điều kiện quá tải không còn đúng sau khi giảm áp.
 - [x] 16 · Validator, bốn sân ở bốn hướng xoay và GameTest 26.3 đạt. Paper 220 đã nạp lại gói mới và trả lời truy vấn trạng thái Minecraft. Dịch vụ kiểm tra phiên bản Paper báo lỗi kết nối.
 - [ ] 04–05 · Chơi lại trên bốn sân tự nhiên của bản mới, đối chiếu hiển thị Zephyra, nhận và liên kết linh hồn tại bệ, kiểm tra chuyên tinh và hoàn điểm qua đăng nhập lại. Chưa xác nhận từ máy khách Windows.
+
+## Đợt sửa theo phản hồi chơi server
+- [x] 1. Boss biến mất lúc tiếp cận
+- [x] 2. Thời gian chờ sau chiến thắng
+- [x] 3. Thao tác kỹ năng nhanh
+- [x] 4. Nhân vật trao đổi
+- [x] 5. Trang bị túi phụ kiện
+- [x] 6. Giao diện gọn
+- [x] 7. Bỏ lựa chọn 9 hệ cũ
+- [x] 8. Chọn tộc và cây nghề
+- [x] 9. Giữ túi và sách hướng dẫn
+- [x] 10. Kiểm thử hồi quy
+
+Dấu tích phía trên ghi nhận phần triển khai V4. Các mục kiểm thử còn mở nằm dưới đây. Cần thay cả datapack, RP và JAR Core rồi khởi động lại. Dùng /trigger tm_dialog để mở menu cho nhân vật đã vào trước bản này. Tộc chỉ là danh tính, chọn một lần. Sách đã nhận không tự thay nội dung.
+
+### Bằng chứng kiểm tra
+- [x] Paper 26.3 build 220, server riêng dùng Core, gói loot thử và lệnh console. Mất dấu Forsaken 8 tick vẫn còn 18 phần, đồng hồ trở về 0. Đặt Health về 0 thấy đếm lùi 5972/6000 tick. Rút ngắn bước chờ còn 2 tick để kiểm tra mở lại và gọi được đúng một boss. Chỉ đếm khi điểm sinh được tải. Điểm đã bị khóa vĩnh viễn từ phiên bản cũ không có UID mới.
+- [x] Paper tạo được dân làng vẽ bản đồ và sách mới. Đọc NBT trang đầu thấy phông notice. Dịch vụ tra phiên bản Paper lỗi mạng, server vẫn chạy.
+- [x] Sau python tools/build_boss_v4.py chạy python tests/check_v4_rituals.py. GameTest Survival kiểm tra tái mở sân, tộc không đổi lần hai, NPC, 20 chặng, 15 chuyên tinh và thu hồi thành tựu khi tẩy điểm.
+- [x] tests/check_v4_player.py, tests/check_v4_sanctuaries.py, tests/check_spirit_courts.py và tests/validate.py đạt. Gradle test build đạt 66 test, có kiểm tra ánh xạ Shift + F, A, D.
+- [ ] Tiếp cận từng boss ngoài tự nhiên, ghi tên, tọa độ, máu và nguyên nhân sát thương nếu chết. Chưa tái hiện chính xác lỗi người chơi báo. Mất dấu liên tục 10 lần kiểm tra vẫn kích hoạt dọn boss.
+- [ ] Client thật thử ba phím, đổi tay thường, chuột phải NPC, chọn tộc lần đầu, đọc 5 trang ở GUI scale 2–4 và xem L sau đăng nhập lại.
+- [ ] Thử Shift-click và kéo từng cổ vật vào 6 ô, thử sai ô và ô đầy. Đóng rồi mở lại, chết khi keepInventory tắt với GravesX, kiểm tra đúng một túi và đủ phụ kiện, đăng nhập lại và kiểm tra chỉ số.
