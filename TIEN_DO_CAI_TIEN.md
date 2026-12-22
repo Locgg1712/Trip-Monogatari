@@ -307,3 +307,4 @@ Cài đồng thời JAR Core và datapack, giữ boss-system.enabled=true. Core 
 ## Test nhanh trên client
 - [x] Rút gọn thành [26 điểm](tests/LUOT_CHOI.csv), [kịch bản Creative](tests/CHOI_THAT.md) và [lệnh TP, cấp lễ vật](tests/TIM_DUONG.txt). Đã đối chiếu 26 ID công trình và 6 bảng loot với ZIP V4.
 - [ ] Vào thẳng boss và sự kiện bằng lệnh, dùng Survival khi cần kích hoạt và kiểm tra thưởng. Chỉ đào sâu khi có lỗi.
+- [x] [Test nhanh kỹ năng và pha](tests/KET_QUA_PHASE.md) trên sân thử bằng lệnh. Paper ghi đủ 22 pha 2, 14 pha 3 và 22 lần test hạ boss. GameTest đạt 55 chiêu chính và chiêu hỗ trợ CovenStar. Không tính là đã tới 26 công trình.

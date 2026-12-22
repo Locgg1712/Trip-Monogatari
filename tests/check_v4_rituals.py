@@ -68,13 +68,12 @@ def include_moves(dp, z, folder, base):
                 contacts.append(
                     f"{name} {m.key} {aim} {m.warning + first.delay} {first.x} {first.z} {m.damage}"
                 )
-            if m.id != "CovenStar":
-                moves.append((m.id, name, mode, f"arena/{name}/{m.key}/begin"))
+            moves.append((m.id, name, mode, f"arena/{name}/{m.key}/begin"))
     for mode, key in enumerate(("dash", "guard", "storm"), 2):
         moves.append((SHOGUN[key].id, "master_samurai", mode, "begin/" + key))
     assert len(set(contacts)) == len(contacts) == 84
     (folder / "contacts.txt").write_text("\n".join(contacts))
-    assert len({m[0] for m in moves}) == len(moves) == 55
+    assert len({m[0] for m in moves}) == len(moves) == 56  # 55 main skills plus Kaidaia’s support cast
     (folder / "moves.txt").write_text("".join("%s %s %s %s\n" % m for m in moves))
 
 

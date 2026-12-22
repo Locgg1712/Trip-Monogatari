@@ -14,19 +14,27 @@ execute in minecraft:overworld run tp test X 180 Z
 
 Thay X và Z bằng kết quả locate. Bật bay và xuống sân. Với hang hoặc Nether, dùng `gamemode spectator test` trước khi TP, tìm khoảng trống rồi trở lại Creative. Nếu không thấy công trình, kiểm tra chiều, gói dữ liệu và thử tìm từ tọa độ khác. Không dùng tọa độ seed cũ. Trước mỗi lần TP tiếp theo nhớ đổi khỏi Survival.
 
-## Boss và bàn tế · B01–B20
+## Boss · kiểm chiêu, chuyển pha rồi hạ
 
-1. Bay quanh một vòng xem nền, mô hình và lối vào. Hạ xuống nền cách tâm khoảng 8 khối. Gõ `gamemode survival test` để kích hoạt sân. Với bàn tế, lấy lễ bằng dòng loot trong danh sách rồi thả một món bằng Q vào giữa bệ. Chờ khoảng 3 giây. Riêng nhóm phù thủy có ba con.
-2. Đứng quan sát 15 giây không đánh. Nếu boss tự chết hoặc lặp thưởng, ghi tọa độ, tên boss và giờ, quay clip rồi chuyển điểm. Nếu ổn, thử một đòn và né một chiêu. Không cần đánh hết từng trận.
-3. Với Mimic và một bàn tế, thử kết liễu để đối chiếu đồ và XP. Chạy hai lệnh đếm trước và sau. Dòng damage dùng được khi chỉ có một boss gần người chơi. Nếu có nhiều con, chọn đúng mục tiêu bằng kiếm. Giữ Survival khi kết liễu.
+Dùng sân thử riêng. TP bằng Creative, đáp xuống nền rồi chạy các dòng sau trong console. Kháng cự V dùng để xem chiêu, không đo sát thương lên người chơi.
 
 ```text
-data get entity test XpTotal
-clear test * 0
-execute at test run damage @n[tag=tm.dp_boss_core,distance=..20] 10000 minecraft:player_attack by test
+gamemode survival test
+effect give test minecraft:strength 600 1 true
+effect give test minecraft:resistance 600 4 true
 ```
 
-Giữ số **0** ở lệnh clear để chỉ đếm. Boss có khóa pha có thể cần đánh tiếp. Ra vào sân lần nữa, kiểm tra không nhận thưởng trùng. Chỉ kiểm tra hồi sinh 5 phút ở một sân đang tải hoặc khi nghi có lỗi.
+1. Kích hoạt sân hoặc thả lễ bằng Q. Có thể gọi trực tiếp, ví dụ `execute at test positioned ~6 ~ ~ run function trip_monogatari:dp_boss/spawn/mimic` trên nền trống. Chọn một cách. Đổi ID theo [bảng chiêu](KET_QUA_PHASE.md). Gọi witch_kaidaia sẽ có cả ba chị em.
+2. Quan sát cảnh báo, ra đòn và kết thúc chiêu. Dùng lệnh đầu để đặt máu còn khoảng 45%, chờ 2 giây rồi đọc pha bằng dòng thứ hai. Cần thấy 2. Với boss ba pha, đổi 0.45 thành 0.25 rồi lặp, cần thấy 3. Các lệnh chọn boss gần nhất, nếu có nhiều con thì thêm `,tag=tm.bid.witch_kaidaia` hoặc ID tương ứng vào bộ chọn.
+3. Khi đã xem đủ chiêu và pha, dùng dòng cuối để hạ. Nếu bị khóa pha, chờ cơ chế bảo vệ kết thúc rồi đánh tiếp. Ghi lỗi nếu boss chết sớm hoặc chiêu không kết thúc. Không cần đợi hồi sinh.
+
+```text
+execute at test as @n[tag=tm.dp_boss_core,distance=..32] store result entity @s Health float 0.45 run attribute @s minecraft:max_health get
+execute at test run scoreboard players get @n[tag=tm.dp_boss_core,distance=..32] tm.boss_phase
+execute at test run damage @n[tag=tm.dp_boss_core,distance=..32] 10000 minecraft:player_attack by test
+```
+
+Kết thúc bằng `effect clear test minecraft:strength` và `effect clear test minecraft:resistance`. Chạy `python tests/check_v4_rituals.py` sau khi build V4 để kiểm từng chiêu chủ động, kể cả khi AI chưa chọn chiêu đó.
 
 ## Sự kiện · G01–G06
 
