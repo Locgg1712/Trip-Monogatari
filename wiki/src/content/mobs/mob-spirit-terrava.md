@@ -3,7 +3,7 @@ id: "mob-spirit-terrava"
 title: "Terrava (Linh Thể Thổ)"
 slug: "mobs/terrava"
 type: "mob"
-description: "Ban Spirit Soul: Stone sau khi hoàn thành 5 giai đoạn thử thách Thổ (A–E)."
+description: "Linh Thể canh giữ dòng Thổ tại Rootbound Citadel. Không chiến đấu — trao Tinh Hồn Đá (Spirit Soul: Stone) sau khi vượt thử thách của Rootwarden."
 summary: "Linh Thể · Rootbound Citadel"
 category:
   - "entities"
@@ -11,7 +11,6 @@ category:
 tags:
   - "spirit-realm"
   - "four-elements"
-  - "linh-thể"
 origin: "trip-monogatari"
 icon: "/assets/spirits/terrava.png"
 image: "/assets/spirits/terrava.png"
@@ -19,15 +18,14 @@ pixelArt: false
 entityId: "trip_monogatari:terrava"
 hostility: "passive"
 spawnLocations:
-  - "Spirit Realm — Rootbound Citadel"
-rigInfo: "Heroic Multi-Part item_display Rig (glow_ 15/15, 256×256 RGBA)"
+  - "Linh Giới — Rootbound Citadel"
 abilities:
-  - "Ban Spirit Soul: Stone sau khi hoàn thành 5 giai đoạn thử thách Thổ (A–E)."
+  - "Trao Tinh Hồn Đá (Spirit Soul: Stone) sau khi hoàn thành 5 giai đoạn thử thách tại Rootwarden."
 drops:
   - itemId: "spirit_soul_stone"
-    label: "Spirit Soul Stone"
+    label: "Spirit Soul: Stone"
     icon: "/assets/icons/spirit/spirit_soul_stone.png"
-    condition: "Hoàn thành 5 giai đoạn A–E"
+    condition: "Hoàn thành 5 giai đoạn thử thách của Rootwarden"
 gameVersions:
   - "26.3"
 projectVersions:
@@ -37,15 +35,16 @@ verification: "implemented"
 related:
   - "mechanic-four-elements"
   - "biome-spirit-realm"
+  - "mob-spirit-rootwarden"
+  - "structure-spirit-realm-sanctums"
 sources:
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
-## Vai Trò Trong Tứ Nguyên Tố V3.0
-**Terrava (Linh Thể Thổ)** ngự tại **Rootbound Citadel** thuộc chiều không gian `trip_monogatari:spirit_realm`.
+## Dấu Hiệu Tìm Kiếm & Vai Trò
+**Terrava** ngự tại **The Deep Foundation** thuộc **Rootbound Citadel** trong [Linh Giới](/wiki/biomes/spirit-realm/). Cảm nhận **mặt đất rung nhẹ, rễ cây cổ xuyên qua đá sâu và những tinh thể nâu lục**.
 
-- **Vai trò:** Linh Thể
-- Ban Spirit Soul: Stone sau khi hoàn thành 5 giai đoạn thử thách Thổ (A–E).
+- **Không giao tranh:** Hoàn thành 5 giai đoạn thử thách cùng Hộ Vệ [Rootwarden](/wiki/mobs/rootwarden/), quay lại nhận **Spirit Soul: Stone** rồi mang tới **Điện Tâm Linh (Heart of Spirits)** liên kết.

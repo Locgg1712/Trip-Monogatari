@@ -645,6 +645,46 @@ def check_v4_waves_b_to_e() -> None:
     print(f"[V4-WAVES-CHECK] Wave B ({len(boss_spawns)} DP bosses) | Wave C ({len(ench_jsons)} enchants) | Wave D1 ({len(sr_biomes)} Spirit biomes, 6 NBTs, 8 Heroic V3 rigs, 20 Trial stages, 4 Souls, 12 Gems) | Skill HUD ({len(hud_pngs)} glyphs) | Wave D2 (5 classes) | Wave E (Fishing V2 End-Safe) | Mod Wave 1 ({len(w1_items)} items, 9 recipes) | Mod Wave 2 ({len(w2_items)} items, 5 recipes, {len(w2_mob_loots)} mob loots) | Wildlife+Ribbits ({len(wl_mobs)} models, {len(wl_parts)} articulated parts, 4 items) | {custom_items_checked} custom items verified.")
 
 
+def check_recipe_book() -> None:
+    dp_ns = DP / "data" / "trip_monogatari"
+    recipe_dir = dp_ns / "recipe"
+    unlock_fn = dp_ns / "function" / "recipes" / "unlock_all.mcfunction"
+    main_1s = dp_ns / "function" / "loop" / "player" / "main_1s.mcfunction"
+    valid_cats = {"building", "redstone", "equipment", "misc"}
+
+    recipes = sorted(recipe_dir.glob("*.json"))
+    if not recipes:
+        errors.append("[RECIPE-BOOK] No recipes found under data/trip_monogatari/recipe/")
+        return
+
+    missing_cat = []
+    for rf in recipes:
+        data = json.loads(rf.read_text(encoding="utf-8"))
+        if data.get("category") not in valid_cats:
+            missing_cat.append(rf.stem)
+    if missing_cat:
+        errors.append(f"[RECIPE-BOOK] Missing/invalid 'category' in recipes: {', '.join(missing_cat)}")
+
+    if not unlock_fn.exists():
+        errors.append("[RECIPE-BOOK] Missing function/recipes/unlock_all.mcfunction")
+    else:
+        unlock_text = unlock_fn.read_text(encoding="utf-8")
+        unlocked = {
+            line.strip().split("trip_monogatari:", 1)[1]
+            for line in unlock_text.splitlines()
+            if line.strip().startswith("recipe give @s trip_monogatari:")
+        }
+        all_stems = {rf.stem for rf in recipes}
+        missing_unlock = sorted(all_stems - unlocked)
+        if missing_unlock:
+            errors.append(f"[RECIPE-BOOK] Recipes missing from unlock_all.mcfunction: {', '.join(missing_unlock)}")
+
+    if not main_1s.exists() or "trip_monogatari:recipes/unlock_all" not in main_1s.read_text(encoding="utf-8"):
+        errors.append("[RECIPE-BOOK] loop/player/main_1s.mcfunction does not invoke trip_monogatari:recipes/unlock_all")
+
+    print(f"[RECIPE-BOOK] {len(recipes)}/{len(recipes)} recipes checked (category + unlock_all + main_1s hook).")
+
+
 def main() -> int:
     check_dp_lint()
     check_mc26_3_json_schemas()
@@ -653,6 +693,7 @@ def main() -> int:
     check_dist_rp_zero_shaders()
     check_phase5_plugin_shrink()
     check_v4_waves_b_to_e()
+    check_recipe_book()
 
     if warnings:
         print("\nWARNINGS:")

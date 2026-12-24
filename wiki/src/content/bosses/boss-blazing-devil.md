@@ -54,21 +54,24 @@ attacks:
     damage: 19
     radius: 12
     cooldown: 7.5
-    description: "Bán kính tác động 12 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Vung cổ tay ném vật thể **đinh ba địa ngục** bay thẳng dọc trục (kiểm tra va chạm theo **5 đoạn bay**, mỗi đoạn 2.4 block, tổng tầm xa 12 block)."
+    counter: "Quan sát cổ tay ném và bước ngang khỏi đường trục thẳng; đừng lùi thẳng theo hướng bay của đinh ba."
   - name: "DevilInfernoDive"
     id: "DevilInfernoDive"
     type: "Kỹ năng 2"
     damage: 20
     radius: 8
     cooldown: 11.0
-    description: "Bán kính tác động 8 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Gập gối tụ lực rồi bổ nhào dữ dội tới vị trí đã khóa của người chơi."
+    counter: "Đổi hướng ngay sau khoảnh khắc Boss gập gối bay lên để cú lao đáp hụt xuống mặt đất."
   - name: "DevilBrimstoneNova"
     id: "DevilBrimstoneNova"
     type: "Tuyệt kỹ (<45% HP)"
     damage: 27
     radius: 13
     cooldown: 23.0
-    description: "Kích hoạt khi HP giảm dưới ngưỡng 45% (Phase 2→3)."
+    description: "Tuyệt kỹ mở dưới 45% máu: mở hai tay phát nổ **Tân Tinh Lưu Huỳnh** tạo 3 nhánh lửa/vành nổ nhưng **chừa vùng tâm và cửa sau**. Boss nghỉ 3 giây sau khi nổ."
+    counter: "Chạy áp sát vào vùng tâm an toàn hoặc lách ra cửa sau khi thấy Boss mở rộng hai tay; nhớ **phá 2 vật liên kết** để tránh bị thiêu đốt liên tục."
 lootTable:
   - itemId: "trophy-blazing-devil"
     label: "Sừng Ác Quỷ Rực Cháy"
@@ -110,22 +113,26 @@ related:
   - "item-blazing-demon-greataxe"
   - "eye-nether-eye"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Tổng Quan
-**Blazing Devil** là Boss **DUNGEON_BOSS (Tier 3)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
+**Blazing Devil** là Boss **DUNGEON_BOSS (Tier 3)** thuộc hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Toàn bộ đòn đánh đều có tín hiệu cảnh báo rõ ràng (kỹ năng thường báo trước khoảng **0.8 giây**, tuyệt kỹ báo trước khoảng **1.4 giây**), sau mỗi tuyệt kỹ Boss sẽ có khoảng **3 giây nghỉ** để người chơi phản công.
 
 ## Vị Trí & Cách Gặp
 Tự thức tỉnh canh giữ công trình: Pháo Đài Nether / Nether Keep / Sanctum Incendium (1 Boss / công trình).
 
-## Chiến Thuật Cơ Bản
-- Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
-- Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).
+Tọa lạc ở môi trường lửa nóng khắc nghiệt. Trước khi gọi Boss, hãy kiểm tra đường lùi khỏi dung nham xung quanh và xác định vị trí 2 vật liên kết.
+
+## Diễn Biến Theo Giai Đoạn & Mẹo Chiến Đấu
+- **Đổi mục tiêu thông minh (tổ đội):** Khi đánh nhiều người, Boss ưu tiên xoay sang mục tiêu khác còn trong tầm sau mỗi lượt chiêu — hãy luân phiên hút sự chú ý và giữ đội hình hợp lý.
+- **Nhịp Phase:** Boss chuyển giai đoạn rõ rệt theo mốc máu (**Phase 2 < 65% HP**, mở khóa **Tuyệt Kỹ < 45% HP**, **Cuồng Nộ < 35% HP**).
+- **Kinh nghiệm thực chiến:** Luôn duy trì **Kháng Lửa** xuyên suốt cả trận để tránh sát thương phụ từ môi trường và bỏng kéo dài khi dồn vào né 3 nhánh lửa.
+
+## Trang Bị & Chuẩn Bị Khuyên Dùng
+- **Thuốc Kháng Lửa (Fire Resistance)** là bắt buộc! Mang kèm **Cúp / Vũ khí tầm xa** để phá 2 vật liên kết nhanh và bộ giáp **Bước Qua Dung Nham** nếu có.
+- Để nhận phần thưởng tổ đội, mỗi thành viên cần đạt ít nhất **10% tổng điểm đóng góp** và tối thiểu **25 điểm** (tính cả sát thương, hồi máu và chặn đòn).
+- Chú ý **cửa sổ hồi thế (Recovery)** sau các chiêu lớn — đây là lúc lý tưởng để dồn sát thương tối đa!

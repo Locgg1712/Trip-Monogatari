@@ -62,6 +62,7 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
     links: [
       { label: 'Quần Xã (Biomes)', href: '/category/biomes/' },
       { label: 'Công Trình (Structures)', href: '/category/structures/' },
+      { label: '5 Thánh Địa & 20 Đấu Trường', href: '/wiki/structures/spirit-realm-sanctums/' },
       { label: 'Khối & Bàn Tế (Blocks)', href: '/category/blocks/' },
     ],
   },
@@ -72,9 +73,11 @@ export const SIDEBAR_SECTIONS: SidebarSection[] = [
     links: [
       { label: 'Tứ Nguyên Tố V3.0', href: '/wiki/mechanics/four-elements/' },
       { label: '5 Chức Nghiệp Độc Lập', href: '/wiki/mechanics/5-classes/' },
+      { label: '26 Phù Phép Mới', href: '/wiki/mechanics/26-enchants/' },
+      { label: 'Sinh Tồn & Waystones', href: '/wiki/mechanics/survival-waystones/' },
       { label: 'WHQ V2 & Bàn Tế Rèn 3D', href: '/wiki/mechanics/whq-v2/' },
       { label: 'Câu Cá V2 & SOL', href: '/wiki/mechanics/fishing-v2-sol/' },
-      { label: 'Tất Cả Công Thức', href: '/category/crafting/' },
+      { label: 'Tất Cả 36 Công Thức', href: '/category/crafting/' },
     ],
   },
   {

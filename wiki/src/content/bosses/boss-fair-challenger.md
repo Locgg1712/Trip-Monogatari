@@ -51,14 +51,16 @@ attacks:
     damage: 14
     radius: 5
     cooldown: 6.5
-    description: "Bán kính tác động 5 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Fair Challenger xoay vai vung nhát trảm hình quạt lệch phía trước kèm chuyển động thân ngang rõ rệt trước khi chém xuống."
+    counter: "Lùi khỏi rìa quạt hoặc né vòng hẳn ra phía sau lưng để tránh toàn bộ vùng chém."
   - name: "ChallengerJudgmentThrust"
     id: "ChallengerJudgmentThrust"
     type: "Kỹ năng 2"
     damage: 16
     radius: 7
     cooldown: 10.0
-    description: "Bán kính tác động 7 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Boss nghiêng người tới trước, giữ thế phản đòn rồi lao đâm thẳng về mục tiêu. Tay trái giơ ra giữ thăng bằng là dấu hiệu sắp xuất chiêu."
+    counter: "Đánh từ sau lưng hoặc tung đòn mạnh khi Boss đang giữ thế để phá phản đòn, tuyệt đối không spam đánh thường trực diện."
 lootTable:
   - itemId: "trophy-fair-challenger"
     label: "Vương Miện Vị Vua Sa Ngã"
@@ -95,22 +97,26 @@ related:
   - "item-challenger-royal-greatsword"
   - "eye-cold-eye"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Tổng Quan
-**Fair Challenger** là Boss **MINI_BOSS (Tier 2)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
+**Fair Challenger** là Boss **MINI_BOSS (Tier 2)** thuộc hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Toàn bộ đòn đánh đều có tín hiệu cảnh báo rõ ràng (kỹ năng thường báo trước khoảng **0.8 giây**, tuyệt kỹ báo trước khoảng **1.4 giây**), sau mỗi tuyệt kỹ Boss sẽ có khoảng **3 giây nghỉ** để người chơi phản công.
 
 ## Vị Trí & Cách Gặp
 Tự thức tỉnh canh giữ công trình: Thành Cổ Cô Độc Tuyết (Lone Citadel) / Pháo Đài Tuyết (1 Boss / công trình).
 
-## Chiến Thuật Cơ Bản
-- Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
-- Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).
+Canh giữ đấu trường danh dự với mặt sàn thoáng rộng — không gian này rất thuận lợi để giữ nhịp di chuyển ngang và vòng ra sau lưng Boss.
+
+## Diễn Biến Theo Giai Đoạn & Mẹo Chiến Đấu
+- **Đổi mục tiêu thông minh (tổ đội):** Khi đánh nhiều người, Boss ưu tiên xoay sang mục tiêu khác còn trong tầm sau mỗi lượt chiêu — hãy luân phiên hút sự chú ý và giữ đội hình hợp lý.
+- **Nhịp Phase:** Boss chuyển giai đoạn rõ rệt theo mốc máu (**Phase 2 < 65% HP**, mở khóa **Tuyệt Kỹ < 45% HP**, **Cuồng Nộ < 35% HP**).
+- **Kinh nghiệm thực chiến:** Fair Challenger trừng phạt người chơi thiếu kiên nhẫn spam đánh. Đợi Boss kết thúc **Trảm Vương Quyền** hoặc phá thế **Đâm Phán Quyết** từ phía sau rồi mới combo.
+
+## Trang Bị & Chuẩn Bị Khuyên Dùng
+- Khiên tốt, vũ khí sát thương mỗi nhát cao (Rìu hoặc Kiếm trọng kích) và giày có phù phép **Linh Hoạt (Agility)** giúp đổi góc nhanh.
+- Để nhận phần thưởng tổ đội, mỗi thành viên cần đạt ít nhất **10% tổng điểm đóng góp** và tối thiểu **25 điểm** (tính cả sát thương, hồi máu và chặn đòn).
+- Chú ý **cửa sổ hồi thế (Recovery)** sau các chiêu lớn — đây là lúc lý tưởng để dồn sát thương tối đa!

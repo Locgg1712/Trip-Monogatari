@@ -3,7 +3,7 @@ id: "mob-spirit-nymara"
 title: "Nymara (Linh Thể Thủy)"
 slug: "mobs/nymara"
 type: "mob"
-description: "Ban Spirit Soul: Tide sau khi hoàn thành 5 giai đoạn thử thách Thủy (A–E)."
+description: "Linh Thể canh giữ dòng Thủy tại Moonwell Sanctuary. Không chiến đấu — trao Tinh Hồn Thủy (Spirit Soul: Tide) sau khi vượt thử thách của Tideborn Warden."
 summary: "Linh Thể · Moonwell Sanctuary"
 category:
   - "entities"
@@ -11,7 +11,6 @@ category:
 tags:
   - "spirit-realm"
   - "four-elements"
-  - "linh-thể"
 origin: "trip-monogatari"
 icon: "/assets/spirits/nymara.png"
 image: "/assets/spirits/nymara.png"
@@ -19,15 +18,14 @@ pixelArt: false
 entityId: "trip_monogatari:nymara"
 hostility: "passive"
 spawnLocations:
-  - "Spirit Realm — Moonwell Sanctuary"
-rigInfo: "Heroic Multi-Part item_display Rig (glow_ 15/15, 256×256 RGBA)"
+  - "Linh Giới — Moonwell Sanctuary"
 abilities:
-  - "Ban Spirit Soul: Tide sau khi hoàn thành 5 giai đoạn thử thách Thủy (A–E)."
+  - "Trao Tinh Hồn Thủy (Spirit Soul: Tide) sau khi hoàn thành 5 giai đoạn thử thách tại Tideborn Warden."
 drops:
   - itemId: "spirit_soul_tide"
-    label: "Spirit Soul Tide"
+    label: "Spirit Soul: Tide"
     icon: "/assets/icons/spirit/spirit_soul_tide.png"
-    condition: "Hoàn thành 5 giai đoạn A–E"
+    condition: "Hoàn thành 5 giai đoạn thử thách của Tideborn Warden"
 gameVersions:
   - "26.3"
 projectVersions:
@@ -37,15 +35,16 @@ verification: "implemented"
 related:
   - "mechanic-four-elements"
   - "biome-spirit-realm"
+  - "mob-spirit-tideborn-warden"
+  - "structure-spirit-realm-sanctums"
 sources:
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
-## Vai Trò Trong Tứ Nguyên Tố V3.0
-**Nymara (Linh Thể Thủy)** ngự tại **Moonwell Sanctuary** thuộc chiều không gian `trip_monogatari:spirit_realm`.
+## Dấu Hiệu Tìm Kiếm & Vai Trò
+**Nymara** ngự tại **Moonwell** thuộc **Moonwell Sanctuary** trong [Linh Giới](/wiki/biomes/spirit-realm/). Hãy lắng nghe **tiếng chuông nước** và lần theo **dòng nước phát sáng xanh lam dẫn tới hồ trăng cổ**.
 
-- **Vai trò:** Linh Thể
-- Ban Spirit Soul: Tide sau khi hoàn thành 5 giai đoạn thử thách Thủy (A–E).
+- **Không giao tranh:** Hoàn thành 5 giai đoạn thử thách cùng Hộ Vệ [Tideborn Warden](/wiki/mobs/tideborn-warden/) rồi quay lại gặp Nymara để nhận **Spirit Soul: Tide**, sau đó mang tới **Điện Tâm Linh (Heart of Spirits)** làm lễ liên kết.

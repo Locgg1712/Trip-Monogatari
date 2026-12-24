@@ -51,14 +51,16 @@ attacks:
     damage: 14
     radius: 10
     cooldown: 7.5
-    description: "Bán kính tác động 10 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Hai càng khép lại, 5 mảnh sắt xoáy vào tâm tạo lực hút mạnh qua các vòng co rồi chuyển sang lực đẩy trước khi kết thúc biến thể dài."
+    counter: "Chạy ngược hướng hút và ưu tiên **phá 2 khối lõi sắt** khi Boss đang tụ lực để ngừng tác động từ trường."
   - name: "MagnetronPolarityBeam"
     id: "MagnetronPolarityBeam"
     type: "Kỹ năng 2"
     damage: 18
     radius: 12
     cooldown: 11.0
-    description: "Bán kính tác động 12 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Hai tay phóng tia lệch nhịp rồi nhập lại thành một chùm sấm sét phân cực mạnh khiến thân Magnetron giật ngược về sau."
+    counter: "Lợi dụng lúc hai tia còn tách đôi để tìm góc né chéo; tránh đứng thẳng trước mặt khi hai tia bắt đầu nhập tâm."
 lootTable:
   - itemId: "trophy-magnetron"
     label: "Lõi Nam Châm Lưỡng Cực"
@@ -100,22 +102,26 @@ related:
   - "item-magnetron-mjolnir"
   - "eye-lost-eye"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Tổng Quan
-**Magnetron** là Boss **MINI_BOSS (Tier 3)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
+**Magnetron** là Boss **MINI_BOSS (Tier 3)** thuộc hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Toàn bộ đòn đánh đều có tín hiệu cảnh báo rõ ràng (kỹ năng thường báo trước khoảng **0.8 giây**, tuyệt kỹ báo trước khoảng **1.4 giây**), sau mỗi tuyệt kỹ Boss sẽ có khoảng **3 giây nghỉ** để người chơi phản công.
 
 ## Vị Trí & Cách Gặp
 Tự thức tỉnh canh giữ công trình: Hầm Mỏ Deepslate / Sulfur Hopo / Tiền Đồn Khai Mỏ (1 Boss / công trình).
 
-## Chiến Thuật Cơ Bản
-- Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
-- Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).
+Đấu trường nhiều khoảng trống với hai lõi sắt liên kết. Hãy để ý vị trí 5 mảnh sắt xoáy trên không để nhận diện ngay thời điểm lực hút bắt đầu.
+
+## Diễn Biến Theo Giai Đoạn & Mẹo Chiến Đấu
+- **Đổi mục tiêu thông minh (tổ đội):** Khi đánh nhiều người, Boss ưu tiên xoay sang mục tiêu khác còn trong tầm sau mỗi lượt chiêu — hãy luân phiên hút sự chú ý và giữ đội hình hợp lý.
+- **Nhịp Phase:** Boss chuyển giai đoạn rõ rệt theo mốc máu (**Phase 2 < 65% HP**, mở khóa **Tuyệt Kỹ < 45% HP**, **Cuồng Nộ < 35% HP**).
+- **Kinh nghiệm thực chiến:** Khi lực hút chuyển thành lực đẩy, đừng chạy quá sát mép hoặc chướng ngại. Phá hai khối sắt đúng lúc sẽ mở ra cửa sổ tấn công an toàn rất lớn.
+
+## Trang Bị & Chuẩn Bị Khuyên Dùng
+- Cúp đào nhanh để xử lý các lõi sắt, kèm giáp độ bền cao và thuốc hồi phục tức thì.
+- Để nhận phần thưởng tổ đội, mỗi thành viên cần đạt ít nhất **10% tổng điểm đóng góp** và tối thiểu **25 điểm** (tính cả sát thương, hồi máu và chặn đòn).
+- Chú ý **cửa sổ hồi thế (Recovery)** sau các chiêu lớn — đây là lúc lý tưởng để dồn sát thương tối đa!

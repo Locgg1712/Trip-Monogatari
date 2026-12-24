@@ -300,6 +300,7 @@ def main() -> int:
                 DP / f"data/{NS}/recipe/{rid}.json",
                 {
                     "type": "minecraft:crafting_shaped",
+                    "category": "equipment",
                     "pattern": r["pattern"],
                     "key": r["key"],
                     "result": {"id": "minecraft:fishing_rod", "count": 1, "components": rod_components},

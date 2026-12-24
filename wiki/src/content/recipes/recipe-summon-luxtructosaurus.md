@@ -90,13 +90,16 @@ related:
   - "boss-luxtructosaurus"
   - "block-summon-altar"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Cách Sử Dụng
 1. Chế tạo **Hổ Phách Cổ Đại (Triệu Hồi Luxtructosaurus)** theo lưới 3×3 phía trên.
 2. Di chuyển tới **Bàn Tế Địa Ngục / Thành Cấm Địa / Lò Nether (Incendium)**.
 3. Ném vật phẩm (`Q`) trực tiếp lên mặt Bàn Tế để triệu hồi **Luxtructosaurus**.
+
+## Cách Xem Trong Game
+Mở **Bàn Chế Tạo 3×3**, bấm biểu tượng **Sách Công Thức (màu xanh lá)** — công thức này được tự động mở khóa cho mọi người chơi.

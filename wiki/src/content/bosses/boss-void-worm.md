@@ -101,21 +101,24 @@ attacks:
     damage: 26
     radius: 16
     cooldown: 8.0
-    description: "Bán kính tác động 16 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Phần đầu và tinh thể cùng hướng về mục tiêu rồi phóng **Chùm Tia Hư Vô** thẳng."
+    counter: "Quan sát hướng đầu rắn và lách vuông góc ngay khi tinh thể sáng lên."
   - name: "VoidWormCoilCrush"
     id: "VoidWormCoilCrush"
     type: "Kỹ năng 2"
     damage: 24
     radius: 9
     cooldown: 11.5
-    description: "Bán kính tác động 9 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "12 đốt thân và 3 đốt đuôi uốn nối tiếp **siết chặt 3 nhịp liên tiếp** theo đúng vị trí thân vòng tròn có khe hở. Boss mở **3 vùng nhận đòn động** khớp với đầu, thân và đuôi."
+    counter: "Đọc nhanh **khe hở thoát thân** của vòng xà tại từng nhịp siết; tập trung tấn công vào vùng đầu hoặc đốt thân ở gần nhất."
   - name: "VoidWormRiftCollapse"
     id: "VoidWormRiftCollapse"
     type: "Tuyệt kỹ (<45% HP)"
     damage: 34
     radius: 15
     cooldown: 25.0
-    description: "Kích hoạt khi HP giảm dưới ngưỡng 45% (Phase 2→3)."
+    description: "Tuyệt kỹ mở dưới 45% máu: mở khe nứt không gian với **8 mảnh đá xoáy hút vào tâm** rồi phát nổ dữ dội. Sau chiêu Boss nghỉ 3 giây."
+    counter: "Chạy ngược lực hút ra xa khỏi tâm khe nứt trước khi mảnh đá hội tụ phát nổ; quay lại đánh vào vùng đầu trong 3 giây hồi thế."
 lootTable:
   - itemId: "trophy-void-worm"
     label: "Hàm Răng Cự Xà Hư Vô"
@@ -147,22 +150,26 @@ related:
   - "item-astral-void-blade"
   - "recipe-summon-void-worm"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Tổng Quan
-**Void Worm** là Boss **WORLD_BOSS (Tier 4)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
+**Void Worm** là Boss **WORLD_BOSS (Tier 4)** thuộc hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Toàn bộ đòn đánh đều có tín hiệu cảnh báo rõ ràng (kỹ năng thường báo trước khoảng **0.8 giây**, tuyệt kỹ báo trước khoảng **1.4 giây**), sau mỗi tuyệt kỹ Boss sẽ có khoảng **3 giây nghỉ** để người chơi phản công.
 
 ## Vị Trí & Cách Gặp
 Ném (Q) [Ấu Trùng Hư Không] lên Bàn Tế Triệu Hồi tại Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End (The End).
 
-## Chiến Thuật Cơ Bản
-- Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
-- Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).
+Sân đấu Hư Không rộng lớn với góc nhìn xa để theo dõi toàn bộ chiều dài 15 đốt thân của Void Worm.
+
+## Diễn Biến Theo Giai Đoạn & Mẹo Chiến Đấu
+- **Đổi mục tiêu thông minh (tổ đội):** Khi đánh nhiều người, Boss ưu tiên xoay sang mục tiêu khác còn trong tầm sau mỗi lượt chiêu — hãy luân phiên hút sự chú ý và giữ đội hình hợp lý.
+- **Nhịp Phase:** Boss chuyển giai đoạn rõ rệt theo mốc máu (**Phase 2 < 65% HP**, mở khóa **Tuyệt Kỹ < 45% HP**, **Cuồng Nộ < 35% HP**).
+- **Kinh nghiệm thực chiến:** Đừng đứng im cố thủ trước vòng siết — luôn để mắt tới hướng cuộn của đầu rắn và tìm khe thoát trước nhịp thứ 2 và 3. Tấn công vào **vùng đầu** cho hiệu quả tối ưu.
+
+## Trang Bị & Chuẩn Bị Khuyên Dùng
+- Vũ khí tầm xa mạnh (Cung/Nỏ với **Tiễn Vọng Âm** hoặc **Xạ Thủ Chuẩn Xác**), **Elytra** hoặc thuốc Rơi Chậm + Tốc Độ.
+- Để nhận phần thưởng tổ đội, mỗi thành viên cần đạt ít nhất **10% tổng điểm đóng góp** và tối thiểu **25 điểm** (tính cả sát thương, hồi máu và chặn đòn).
+- Chú ý **cửa sổ hồi thế (Recovery)** sau các chiêu lớn — đây là lúc lý tưởng để dồn sát thương tối đa!

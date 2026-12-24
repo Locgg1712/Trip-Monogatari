@@ -1071,6 +1071,7 @@ WitchSummonSisters:
             DP / f"data/{NS}/recipe/summon_{sid}.json",
             {
                 "type": "minecraft:crafting_shaped",
+                "category": "misc",
                 "pattern": sm["recipe"]["pattern"],
                 "key": sm["recipe"]["key"],
                 "result": {

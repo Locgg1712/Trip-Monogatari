@@ -54,21 +54,24 @@ attacks:
     damage: 24
     radius: 15
     cooldown: 8.0
-    description: "Bán kính tác động 15 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Ngực dồn về phía trước, hàm rung rồi phóng **sóng âm hình nón** cực mạnh. Đặc biệt: Boss sẽ **bỏ qua người chơi đang đi khom (Sneak)** khi chọn mục tiêu cho chiêu này!"
+    counter: "Chủ động **đi khom (Shift)** hoặc đứng sau tường dày để tránh bị nhắm làm mục tiêu; nếu đang nằm trong vùng hình nón thì vẫn phải lách ra ngoài."
   - name: "ForsakenShadowPounce"
     id: "ForsakenShadowPounce"
     type: "Kỹ năng 2"
     damage: 22
     radius: 8
     cooldown: 10.5
-    description: "Bán kính tác động 8 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Vồ theo đường vòng cung rồi vung móng cào tầm gần khi tiếp đất."
+    counter: "Nghe tiếng chuẩn bị bật nhảy và chạy chéo sang bên cạnh để dụ cú cào hụt."
   - name: "ForsakenAbyssalDarkness"
     id: "ForsakenAbyssalDarkness"
     type: "Tuyệt kỹ (<45% HP)"
     damage: 30
     radius: 14
     cooldown: 24.0
-    description: "Kích hoạt khi HP giảm dưới ngưỡng 45% (Phase 2→3)."
+    description: "Tuyệt kỹ mở dưới 45% máu: lõi nâng lên, hai tầng cánh khép lại rồi bung rộng tạo **vùng tối co dần** gây mù lòa (Darkness). Boss nghỉ 3 giây sau chiêu."
+    counter: "Chạy thoát khỏi rìa vùng tối khi cánh vừa khép, giữ hướng nhìn bằng âm thanh và sẵn sàng phản công khi ánh sáng quay lại."
 lootTable:
   - itemId: "trophy-forsaken"
     label: "Tinh Chất Hắc Ám Thuần Khiết"
@@ -110,22 +113,26 @@ related:
   - "item-forsaken-sculk-scythe"
   - "eye-wither-eye"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Tổng Quan
-**The Forsaken** là Boss **DUNGEON_BOSS (Tier 4)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
+**The Forsaken** là Boss **DUNGEON_BOSS (Tier 4)** thuộc hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Toàn bộ đòn đánh đều có tín hiệu cảnh báo rõ ràng (kỹ năng thường báo trước khoảng **0.8 giây**, tuyệt kỹ báo trước khoảng **1.4 giây**), sau mỗi tuyệt kỹ Boss sẽ có khoảng **3 giây nghỉ** để người chơi phản công.
 
 ## Vị Trí & Cách Gặp
 Tự thức tỉnh canh giữ công trình: Thành Cổ Ancient City (DnT Overhaul) / Đại Điện Phong Ấn (1 Boss / công trình).
 
-## Chiến Thuật Cơ Bản
-- Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
-- Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).
+Sử dụng **tường chắn và chế độ đi khom (Shift)** một cách chiến thuật — Forsaken có cơ chế phát hiện mục tiêu rất nhạy với âm thanh.
+
+## Diễn Biến Theo Giai Đoạn & Mẹo Chiến Đấu
+- **Đổi mục tiêu thông minh (tổ đội):** Khi đánh nhiều người, Boss ưu tiên xoay sang mục tiêu khác còn trong tầm sau mỗi lượt chiêu — hãy luân phiên hút sự chú ý và giữ đội hình hợp lý.
+- **Nhịp Phase:** Boss chuyển giai đoạn rõ rệt theo mốc máu (**Phase 2 < 65% HP**, mở khóa **Tuyệt Kỹ < 45% HP**, **Cuồng Nộ < 35% HP**).
+- **Kinh nghiệm thực chiến:** Khi đi tổ đội, một người có thể dụ Boss quay đi bằng đòn đánh còn người khác đi khom vòng sườn để tránh **Tiếng Thét Sóng Âm**.
+
+## Trang Bị & Chuẩn Bị Khuyên Dùng
+- Mũ có **Dạ Quang / Đèn Thợ Mỏ**, giày êm bước nhẹ và thuốc hồi máu tức thì (phòng mất tầm nhìn trong Darkness).
+- Để nhận phần thưởng tổ đội, mỗi thành viên cần đạt ít nhất **10% tổng điểm đóng góp** và tối thiểu **25 điểm** (tính cả sát thương, hồi máu và chặn đòn).
+- Chú ý **cửa sổ hồi thế (Recovery)** sau các chiêu lớn — đây là lúc lý tưởng để dồn sát thương tối đa!

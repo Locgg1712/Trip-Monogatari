@@ -3,7 +3,7 @@ id: "mob-spirit-zephyra"
 title: "Zephyra (Linh Thể Phong)"
 slug: "mobs/zephyra"
 type: "mob"
-description: "Ban Spirit Soul: Gale sau khi hoàn thành 5 giai đoạn thử thách Phong (A–E)."
+description: "Linh Thể canh giữ dòng Phong tại Skyborne Monastery. Không chiến đấu — trao Tinh Hồn Gió (Spirit Soul: Gale) sau khi vượt thử thách của Gale Sentinel."
 summary: "Linh Thể · Skyborne Monastery"
 category:
   - "entities"
@@ -11,7 +11,6 @@ category:
 tags:
   - "spirit-realm"
   - "four-elements"
-  - "linh-thể"
 origin: "trip-monogatari"
 icon: "/assets/spirits/zephyra.png"
 image: "/assets/spirits/zephyra.png"
@@ -19,15 +18,14 @@ pixelArt: false
 entityId: "trip_monogatari:zephyra"
 hostility: "passive"
 spawnLocations:
-  - "Spirit Realm — Skyborne Monastery"
-rigInfo: "Heroic Multi-Part item_display Rig (glow_ 15/15, 256×256 RGBA)"
+  - "Linh Giới — Skyborne Monastery"
 abilities:
-  - "Ban Spirit Soul: Gale sau khi hoàn thành 5 giai đoạn thử thách Phong (A–E)."
+  - "Trao Tinh Hồn Gió (Spirit Soul: Gale) sau khi hoàn thành 5 giai đoạn thử thách tại Gale Sentinel."
 drops:
   - itemId: "spirit_soul_gale"
-    label: "Spirit Soul Gale"
+    label: "Spirit Soul: Gale"
     icon: "/assets/icons/spirit/spirit_soul_gale.png"
-    condition: "Hoàn thành 5 giai đoạn A–E"
+    condition: "Hoàn thành 5 giai đoạn thử thách của Gale Sentinel"
 gameVersions:
   - "26.3"
 projectVersions:
@@ -37,15 +35,16 @@ verification: "implemented"
 related:
   - "mechanic-four-elements"
   - "biome-spirit-realm"
+  - "mob-spirit-gale-sentinel"
+  - "structure-spirit-realm-sanctums"
 sources:
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
-## Vai Trò Trong Tứ Nguyên Tố V3.0
-**Zephyra (Linh Thể Phong)** ngự tại **Skyborne Monastery** thuộc chiều không gian `trip_monogatari:spirit_realm`.
+## Dấu Hiệu Tìm Kiếm & Vai Trò
+**Zephyra** ngự tại **Eye of the Gale** thuộc **Skyborne Monastery** trong [Linh Giới](/wiki/biomes/spirit-realm/). Quan sát **hướng lá bay, vòng bụi gió và những cột đá khắc lông vũ vươn cao trên mây**.
 
-- **Vai trò:** Linh Thể
-- Ban Spirit Soul: Gale sau khi hoàn thành 5 giai đoạn thử thách Phong (A–E).
+- **Không giao tranh:** Vượt qua 5 giai đoạn thử thách cùng Hộ Vệ [Gale Sentinel](/wiki/mobs/gale-sentinel/), sau đó quay lại gặp Zephyra để nhận **Spirit Soul: Gale** và mang tới **Điện Tâm Linh (Heart of Spirits)** liên kết.

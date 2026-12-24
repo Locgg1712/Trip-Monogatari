@@ -51,14 +51,16 @@ attacks:
     damage: 12
     radius: 6
     cooldown: 5.5
-    description: "Bán kính tác động 6 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Mimic bật nắp rương, vươn lưỡi đỏ dài theo trục thẳng rồi quét ngang trước mặt. Có tín hiệu báo chiêu trước 0.8 giây trước khi lưỡi quét ra."
+    counter: "Lùi khỏi tầm quét hoặc vòng sang hai bên hông khi nắp rương bắt đầu bật mở."
   - name: "MimicLeapingChomp"
     id: "MimicLeapingChomp"
     type: "Kỹ năng 2"
     damage: 15
     radius: 5
     cooldown: 8.5
-    description: "Bán kính tác động 5 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Mimic phóng vồ theo đường vòng cung tới vị trí đã khóa rồi ngoạm mạnh xuống mặt đất. Nắp rương nảy nhẹ sau cú đáp, tạo khoảnh khắc hở đòn."
+    counter: "Di chuyển ngang sau khi Mimic khóa vị trí nhảy để dụ cú vồ đáp hụt rồi phản công trong lúc nắp rương hồi thế."
 lootTable:
   - itemId: "trophy-mimic"
     label: "Chiếc Răng Vàng Của Mimic"
@@ -95,22 +97,26 @@ related:
   - "item-mimic-vampiric-needle"
   - "eye-rogue-eye"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Tổng Quan
-**Mimic** là Boss **MINI_BOSS (Tier 1)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
+**Mimic** là Boss **MINI_BOSS (Tier 1)** thuộc hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Toàn bộ đòn đánh đều có tín hiệu cảnh báo rõ ràng (kỹ năng thường báo trước khoảng **0.8 giây**, tuyệt kỹ báo trước khoảng **1.4 giây**), sau mỗi tuyệt kỹ Boss sẽ có khoảng **3 giây nghỉ** để người chơi phản công.
 
 ## Vị Trí & Cách Gặp
 Tự thức tỉnh canh giữ công trình: Đền Rừng / Di Tích Sa Mạc / Mimic Desert / Hầm Ngục (1 Boss / công trình).
 
-## Chiến Thuật Cơ Bản
-- Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
-- Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).
+Thường ẩn thân canh giữ kho báu trong hầm ngục và cấu trúc ngầm. Trước khi mở chiến đấu, nên dọn quái nhỏ quanh phòng và giữ khoảng trống 6–8 ô để dễ né cú vồ.
+
+## Diễn Biến Theo Giai Đoạn & Mẹo Chiến Đấu
+- **Đổi mục tiêu thông minh (tổ đội):** Khi đánh nhiều người, Boss ưu tiên xoay sang mục tiêu khác còn trong tầm sau mỗi lượt chiêu — hãy luân phiên hút sự chú ý và giữ đội hình hợp lý.
+- **Nhịp Phase:** Boss chuyển giai đoạn rõ rệt theo mốc máu (**Phase 2 < 65% HP**, mở khóa **Tuyệt Kỹ < 45% HP**, **Cuồng Nộ < 35% HP**).
+- **Kinh nghiệm thực chiến:** Ở giai đoạn đầu hãy dụ cú **Nhảy Vồ Ngoạm** để mở cửa sổ phản công. Khi máu giảm dưới mốc giữa, Mimic tăng tốc độ áp sát và xoay đòn nhanh hơn giữa Quất Lưỡi và Nhảy Vồ.
+
+## Trang Bị & Chuẩn Bị Khuyên Dùng
+- Trang bị giáp Sắt hoặc Kim Cương cơ bản, khiên chắn và vũ khí cận chiến tốc độ đánh tốt. Tránh bị dồn vào góc tường hẹp khi rương bật nắp.
+- Để nhận phần thưởng tổ đội, mỗi thành viên cần đạt ít nhất **10% tổng điểm đóng góp** và tối thiểu **25 điểm** (tính cả sát thương, hồi máu và chặn đòn).
+- Chú ý **cửa sổ hồi thế (Recovery)** sau các chiêu lớn — đây là lúc lý tưởng để dồn sát thương tối đa!

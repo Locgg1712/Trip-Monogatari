@@ -3,7 +3,7 @@ id: "mob-spirit-eternal-flame"
 title: "Eternal Flame (Linh Thể Hỏa)"
 slug: "mobs/eternal-flame"
 type: "mob"
-description: "Ban Spirit Soul: Flame sau khi hoàn thành 5 giai đoạn thử thách Hỏa (A–E)."
+description: "Linh Thể canh giữ dòng Hỏa tại Verdant Ember Sanctum. Không chiến đấu — trao Tinh Hồn Hỏa (Spirit Soul: Flame) sau khi bạn vượt qua thử thách của Ignis Warden."
 summary: "Linh Thể · Verdant Ember Sanctum"
 category:
   - "entities"
@@ -11,7 +11,6 @@ category:
 tags:
   - "spirit-realm"
   - "four-elements"
-  - "linh-thể"
 origin: "trip-monogatari"
 icon: "/assets/spirits/eternal_flame.png"
 image: "/assets/spirits/eternal_flame.png"
@@ -19,15 +18,14 @@ pixelArt: false
 entityId: "trip_monogatari:eternal_flame"
 hostility: "passive"
 spawnLocations:
-  - "Spirit Realm — Verdant Ember Sanctum"
-rigInfo: "Heroic Multi-Part item_display Rig (glow_ 15/15, 256×256 RGBA)"
+  - "Linh Giới — Verdant Ember Sanctum"
 abilities:
-  - "Ban Spirit Soul: Flame sau khi hoàn thành 5 giai đoạn thử thách Hỏa (A–E)."
+  - "Trao Tinh Hồn Hỏa (Spirit Soul: Flame) sau khi hoàn thành 5 giai đoạn thử thách tại Ignis Warden."
 drops:
   - itemId: "spirit_soul_flame"
-    label: "Spirit Soul Flame"
+    label: "Spirit Soul: Flame"
     icon: "/assets/icons/spirit/spirit_soul_flame.png"
-    condition: "Hoàn thành 5 giai đoạn A–E"
+    condition: "Hoàn thành 5 giai đoạn thử thách của Ignis Warden"
 gameVersions:
   - "26.3"
 projectVersions:
@@ -37,15 +35,17 @@ verification: "implemented"
 related:
   - "mechanic-four-elements"
   - "biome-spirit-realm"
+  - "mob-spirit-ignis-warden"
+  - "structure-spirit-realm-sanctums"
 sources:
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
-## Vai Trò Trong Tứ Nguyên Tố V3.0
-**Eternal Flame (Linh Thể Hỏa)** ngự tại **Verdant Ember Sanctum** thuộc chiều không gian `trip_monogatari:spirit_realm`.
+## Dấu Hiệu Tìm Kiếm & Vai Trò
+**Eternal Flame** ngự tại **Ember Altar** thuộc **Verdant Ember Sanctum** trong [Linh Giới](/wiki/biomes/spirit-realm/). Hãy tìm nơi **tro bay xoáy giữa rừng cháy, vách đá đen nứt cam và miệng núi lửa tắt một nửa**.
 
-- **Vai trò:** Linh Thể
-- Ban Spirit Soul: Flame sau khi hoàn thành 5 giai đoạn thử thách Hỏa (A–E).
+- **Không giao tranh:** Linh Thể chỉ lắng nghe và kiểm chứng tâm ý của người tìm đường.
+- **Cách nhận Tinh Hồn Hỏa:** Đi qua cầu nối sang gặp Hộ Vệ [Ignis Warden](/wiki/mobs/ignis-warden/) để vượt qua **5 giai đoạn thử thách**, sau đó quay lại nhận **Spirit Soul: Flame** và mang đến **Điện Tâm Linh (Heart of Spirits)** làm lễ liên kết.

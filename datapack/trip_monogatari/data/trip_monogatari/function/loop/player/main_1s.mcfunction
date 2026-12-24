@@ -8,6 +8,7 @@ scoreboard players enable @s tm_fish
 scoreboard players enable @s tm_compass
 scoreboard players enable @s tm_titles
 execute unless score @s tm.pid matches 1.. run function trip_monogatari:survival/assign_pid
+execute unless entity @s[tag=tm.recipes_v4_1] run function trip_monogatari:recipes/unlock_all
 execute if score @s tm.ws_cd matches 46.. run scoreboard players set @s tm.ws_cd 45
 execute if score @s tm.ws_cd matches 1.. run scoreboard players remove @s tm.ws_cd 1
 execute if score #fast_leaf_decay tm.cfg matches 1 if score @s tm.fld_cd matches 1.. run scoreboard players remove @s tm.fld_cd 1

@@ -3,14 +3,14 @@ id: "mob-crow"
 title: "Quạ Đen (Crow)"
 slug: "mobs/crow"
 type: "mob"
-description: "Hoang dã nhặt đồ sáng; thuần hóa gom đồ rơi an toàn cho chủ."
+description: "Loài chim thông minh sống ở rừng rậm và đầm lầy: thuần hóa bằng Hạt Bí Ngô để gom đồ rơi an toàn và nhận hiệu ứng Nhìn Đêm + Tốc Độ."
 category:
   - "entities"
   - "mobs"
 tags:
   - "mob"
   - "neutral"
-  - "vanilla-client"
+  - "wildlife"
 origin: "trip-monogatari"
 icon: "/assets/wildlife/crow.png"
 image: "/assets/wildlife/crow.png"
@@ -20,10 +20,10 @@ hostility: "neutral"
 spawnLocations:
   - "Forest / Swamp / Taiga / Dark Forest"
 taming: "Hạt Bí Ngô (35%)"
-rigInfo: "Rig 4 khớp động (2 cánh vỗ khi bay)"
 abilities:
-  - "Hoang dã nhặt đồ sáng; thuần hóa gom đồ rơi an toàn cho chủ."
-  - "Tặng Lông Quạ Đen nhận Night Vision + Speed I (60s)."
+  - "Quạ hoang thích nhặt các vật phẩm lấp lánh trên mặt đất."
+  - "Khi đã thuần hóa: hỗ trợ thu gom đồ rơi an toàn cho chủ nhân."
+  - "Tặng Lông Quạ Đen giúp nhận hiệu ứng Nhìn Đêm (Night Vision) + Tốc Độ I trong 60 giây."
 drops:
   - itemId: "item-crow-feather"
     label: "Lông Quạ Đen"
@@ -38,11 +38,14 @@ verification: "implemented"
 related:
   - "item-crow-feather"
 sources:
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
-## Tổng Quan
-Sinh vật xuất hiện tại **Forest / Swamp / Taiga / Dark Forest** với rig tối ưu cho server 6 GB RAM / 2–5 người chơi (ngủ đông animation ngoài 28 block, không dùng BetterModel/MythicMobs).
+## Hành Vi & Lợi Ích
+- **Nơi sinh sống:** Rừng thường, Đầm lầy, Taiga và Rừng Tối.
+- **Thuần hóa:** Cho ăn **Hạt Bí Ngô** (**35%** cơ hội mỗi lần).
+- **Đồng hành đắc lực:** Quạ đã thuần hóa biết thu gom đồ rơi an toàn cho bạn khi đi chặt cây hoặc khám phá.
+- **Buff hữu ích:** Tặng **Lông Quạ Đen** để nhận đồng thời **Nhìn Đêm** và **Tốc Độ I** trong **60 giây** — rất tiện khi xuống hang hoặc di chuyển ban đêm!

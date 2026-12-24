@@ -90,13 +90,16 @@ related:
   - "boss-witch-sister"
   - "block-summon-altar"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Cách Sử Dụng
 1. Chế tạo **Chén Độc Tam Tỷ (Triệu Hồi Witch Sisters)** theo lưới 3×3 phía trên.
 2. Di chuyển tới **Biệt Thự / Vòng Tròn Phù Thủy (DnT / Katter)**.
 3. Ném vật phẩm (`Q`) trực tiếp lên mặt Bàn Tế để triệu hồi **Witch Sisters (Kaidaia, Malificaia, Sylvanaia)**.
+
+## Cách Xem Trong Game
+Mở **Bàn Chế Tạo 3×3**, bấm biểu tượng **Sách Công Thức (màu xanh lá)** — công thức này được tự động mở khóa cho mọi người chơi.

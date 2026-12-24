@@ -54,21 +54,24 @@ attacks:
     damage: 17
     radius: 8
     cooldown: 8.0
-    description: "Bán kính tác động 8 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Phóng một làn sóng dịch bệnh (Nova) lan tròn từ thân Boss ra xung quanh."
+    counter: "Lùi nhanh khỏi tầm thân Boss khi hàm và gai bắt đầu rung mở rộng."
   - name: "MarrowBlightCleave"
     id: "MarrowBlightCleave"
     type: "Kỹ năng 2"
     damage: 18
     radius: 6
     cooldown: 10.5
-    description: "Bán kính tác động 6 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Chém chéo để lại vệt dịch bệnh kéo dài theo đúng hướng chém, phần đuôi phân đốt phản lực theo cú vung."
+    counter: "Bước né vuông góc sang phía không có vệt dịch; tuyệt đối không đi ngược qua dải độc còn lưu lại."
   - name: "MarrowPestilenceStorm"
     id: "MarrowPestilenceStorm"
     type: "Tuyệt kỹ (<45% HP)"
     damage: 25
     radius: 12
     cooldown: 23.0
-    description: "Kích hoạt khi HP giảm dưới ngưỡng 45% (Phase 2→3)."
+    description: "Tuyệt kỹ mở dưới 45% máu: **3 đợt bào tử ôn dịch** liên tiếp làm tích tầng dịch bệnh, có thể **lây lan sang đồng đội đứng gần hơn 3 block**. Sau chiêu Boss nghỉ 3 giây."
+    counter: "Khi đi tổ đội, **giữ khoảng cách trên 3 block** giữa từng người chơi để chặn hiệu ứng lây tầng dịch bệnh!"
 lootTable:
   - itemId: "trophy-blighted-marrow"
     label: "Tủy Xương Dịch Bệnh"
@@ -105,22 +108,26 @@ related:
   - "item-marrow-plague-longsword"
   - "eye-undead-eye"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Tổng Quan
-**The Blighted Marrow** là Boss **DUNGEON_BOSS (Tier 3)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
+**The Blighted Marrow** là Boss **DUNGEON_BOSS (Tier 3)** thuộc hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Toàn bộ đòn đánh đều có tín hiệu cảnh báo rõ ràng (kỹ năng thường báo trước khoảng **0.8 giây**, tuyệt kỹ báo trước khoảng **1.4 giây**), sau mỗi tuyệt kỹ Boss sẽ có khoảng **3 giây nghỉ** để người chơi phản công.
 
 ## Vị Trí & Cách Gặp
 Tự thức tỉnh canh giữ công trình: Hầm Mộ Dịch Bệnh (Creeping Crypt) / Stronghold / Trại Đầm Lầy (1 Boss / công trình).
 
-## Chiến Thuật Cơ Bản
-- Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
-- Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).
+Đấu trường rộng rãi là chìa khóa cho tổ đội: hãy chia mỗi người một góc cách nhau tối thiểu 3–4 block.
+
+## Diễn Biến Theo Giai Đoạn & Mẹo Chiến Đấu
+- **Đổi mục tiêu thông minh (tổ đội):** Khi đánh nhiều người, Boss ưu tiên xoay sang mục tiêu khác còn trong tầm sau mỗi lượt chiêu — hãy luân phiên hút sự chú ý và giữ đội hình hợp lý.
+- **Nhịp Phase:** Boss chuyển giai đoạn rõ rệt theo mốc máu (**Phase 2 < 65% HP**, mở khóa **Tuyệt Kỹ < 45% HP**, **Cuồng Nộ < 35% HP**).
+- **Kinh nghiệm thực chiến:** Theo dõi thanh tầng dịch bệnh trên người; nếu bị trúng bào tử, chủ động tách khỏi đồng đội cho tới khi hết đợt rồi mới hội quân đánh tiếp.
+
+## Trang Bị & Chuẩn Bị Khuyên Dùng
+- Phù phép **Kháng Độc (Venom Protection)**, xô sữa hoặc thuốc giải độc và táo vàng hồi phục liên tục.
+- Để nhận phần thưởng tổ đội, mỗi thành viên cần đạt ít nhất **10% tổng điểm đóng góp** và tối thiểu **25 điểm** (tính cả sát thương, hồi máu và chặn đòn).
+- Chú ý **cửa sổ hồi thế (Recovery)** sau các chiêu lớn — đây là lúc lý tưởng để dồn sát thương tối đa!

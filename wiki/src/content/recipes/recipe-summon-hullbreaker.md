@@ -90,13 +90,16 @@ related:
   - "boss-hullbreaker"
   - "block-summon-altar"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Cách Sử Dụng
 1. Chế tạo **Chuông Triệu Hồi Vực Thẳm (Triệu Hồi Hullbreaker)** theo lưới 3×3 phía trên.
 2. Di chuyển tới **Đền Đinh Ba / Thành Phố Biển Sâu (DnT / Hopo / Katter)**.
 3. Ném vật phẩm (`Q`) trực tiếp lên mặt Bàn Tế để triệu hồi **Hullbreaker**.
+
+## Cách Xem Trong Game
+Mở **Bàn Chế Tạo 3×3**, bấm biểu tượng **Sách Công Thức (màu xanh lá)** — công thức này được tự động mở khóa cho mọi người chơi.

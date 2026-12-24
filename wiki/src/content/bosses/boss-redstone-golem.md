@@ -54,21 +54,24 @@ attacks:
     damage: 16
     radius: 6
     cooldown: 8.0
-    description: "Bán kính tác động 6 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Piston khóa lại trước khi thân máy hạ xuống đập đất, tạo các vết nứt hình chữ thập **4 hướng** phát nổ."
+    counter: "Di chuyển chéo góc **45 độ** so với hướng Boss quay mặt để đứng gọn giữa khoảng an toàn của 4 nhánh chữ thập."
   - name: "RedstoneMineField"
     id: "RedstoneMineField"
     type: "Kỹ năng 2"
     damage: 18
     radius: 9
     cooldown: 13.0
-    description: "Bán kính tác động 9 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Hai càng gài bãi mìn Redstone trên mặt sàn rồi kích nổ **lần lượt theo thứ tự** thay vì nổ cùng lúc."
+    counter: "Quan sát thứ tự gài mìn và di chuyển ngược chiều để không bị mắc kẹt khi chuỗi nổ lan tới."
   - name: "RedstoneOverload"
     id: "RedstoneOverload"
     type: "Tuyệt kỹ (<45% HP)"
     damage: 26
     radius: 12
     cooldown: 26.0
-    description: "Kích hoạt khi HP giảm dưới ngưỡng 45% (Phase 2→3)."
+    description: "Tuyệt kỹ mở dưới 45% máu: lõi lò nhô ra, bánh đà quay ngược và phát ra sóng quá tải mở rộng vòng có khe hở. Boss nghỉ 3 giây sau khi phóng xong."
+    counter: "Tìm **khe hở** trên vòng sóng để lách qua và ưu tiên **phá 3 trụ Redstone** để giảm giáp Boss."
 lootTable:
   - itemId: "trophy-redstone-golem"
     label: "Lõi Redstone Cổ Đại"
@@ -105,22 +108,26 @@ related:
   - "item-redstone-fuse-hammer"
   - "eye-corrupted-eye"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Tổng Quan
-**Redstone Golem** là Boss **RAID_BOSS (Tier 2)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
+**Redstone Golem** là Boss **RAID_BOSS (Tier 2)** thuộc hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Toàn bộ đòn đánh đều có tín hiệu cảnh báo rõ ràng (kỹ năng thường báo trước khoảng **0.8 giây**, tuyệt kỹ báo trước khoảng **1.4 giây**), sau mỗi tuyệt kỹ Boss sẽ có khoảng **3 giây nghỉ** để người chơi phản công.
 
 ## Vị Trí & Cách Gặp
 Tự thức tỉnh canh giữ công trình: Phòng Thí Nghiệm Biển Sâu / Tháp Kỹ Sư / Đền Chiến Đấu T4–T5 (1 Boss / công trình).
 
-## Chiến Thuật Cơ Bản
-- Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
-- Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).
+Đấu trường công nghiệp với **3 trụ Redstone** xung quanh. Phá sớm 3 trụ này giúp giảm rõ rệt giáp phòng thủ của Golem.
+
+## Diễn Biến Theo Giai Đoạn & Mẹo Chiến Đấu
+- **Đổi mục tiêu thông minh (tổ đội):** Khi đánh nhiều người, Boss ưu tiên xoay sang mục tiêu khác còn trong tầm sau mỗi lượt chiêu — hãy luân phiên hút sự chú ý và giữ đội hình hợp lý.
+- **Nhịp Phase:** Boss chuyển giai đoạn rõ rệt theo mốc máu (**Phase 2 < 65% HP**, mở khóa **Tuyệt Kỹ < 45% HP**, **Cuồng Nộ < 35% HP**).
+- **Kinh nghiệm thực chiến:** Luôn giữ tầm nhìn thoáng để đọc vị trí các quả mìn trên nền. Sau **Quá Tải Lõi Lò**, tận dụng 3 giây hồi thế để tung đòn mạnh nhất.
+
+## Trang Bị & Chuẩn Bị Khuyên Dùng
+- Cúp tốt để phá trụ nhanh, thuốc kháng lửa/nổ (Blast Protection) và giày chạy nhanh.
+- Để nhận phần thưởng tổ đội, mỗi thành viên cần đạt ít nhất **10% tổng điểm đóng góp** và tối thiểu **25 điểm** (tính cả sát thương, hồi máu và chặn đòn).
+- Chú ý **cửa sổ hồi thế (Recovery)** sau các chiêu lớn — đây là lúc lý tưởng để dồn sát thương tối đa!

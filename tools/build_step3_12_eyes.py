@@ -642,6 +642,7 @@ def main() -> int:
         DP / f"data/{NS}/recipe/exotic_eye.json",
         {
             "type": "minecraft:crafting_shaped",
+            "category": "misc",
             "pattern": [
                 "PNS",
                 "NHN",

@@ -102,21 +102,24 @@ attacks:
     damage: 28
     radius: 12
     cooldown: 8.5
-    description: "Bán kính tác động 12 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Cổ cuộn từng đốt rồi kích hoạt các **cột núi lửa phun trào lần lượt** trên mặt sân."
+    counter: "Di chuyển liên tục theo vòng tròn quanh sân đấu và tránh giẫm vào vị trí cột dung nham sắp phun."
   - name: "LuxMeteorStomp"
     id: "LuxMeteorStomp"
     type: "Kỹ năng 2"
     damage: 26
     radius: 10
     cooldown: 12.0
-    description: "Bán kính tác động 10 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Hai chân giẫm luân phiên kéo theo dao động cổ và thân, gọi **thiên thạch rơi chính xác vào vị trí đã khóa**."
+    counter: "Luôn bước ra khỏi vòng tròn cảnh báo dưới chân ngay khi Boss nhấc chân chuẩn bị giẫm xuống."
   - name: "LuxExtinctionCataclysm"
     id: "LuxExtinctionCataclysm"
     type: "Tuyệt kỹ (<45% HP)"
     damage: 38
     radius: 16
     cooldown: 27.0
-    description: "Kích hoạt khi HP giảm dưới ngưỡng 45% (Phase 2→3)."
+    description: "Tuyệt kỹ mở dưới 45% máu: tín hiệu sáng chạy dọc giáp trước khi **vành lửa Đại Họa khép dần vào trong** rồi quét đường đánh cuối cùng. Sau chiêu Boss nghỉ 3 giây."
+    counter: "Tìm **khe hở** trên vành lửa trước khi nó khép lại hoàn toàn và né đường quét cuối cùng; tận dụng 3 giây nghỉ để kết liễu Boss."
 lootTable:
   - itemId: "trophy-luxtructosaurus"
     label: "Mảnh Kiến Tạo Địa Chấn"
@@ -159,22 +162,26 @@ related:
   - "eye-nether-eye"
   - "recipe-summon-luxtructosaurus"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Tổng Quan
-**Luxtructosaurus** là Boss **WORLD_BOSS (Tier 5)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
+**Luxtructosaurus** là Boss **WORLD_BOSS (Tier 5)** thuộc hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Toàn bộ đòn đánh đều có tín hiệu cảnh báo rõ ràng (kỹ năng thường báo trước khoảng **0.8 giây**, tuyệt kỹ báo trước khoảng **1.4 giây**), sau mỗi tuyệt kỹ Boss sẽ có khoảng **3 giây nghỉ** để người chơi phản công.
 
 ## Vị Trí & Cách Gặp
 Ném (Q) [Hổ Phách Cổ Đại] lên Bàn Tế Triệu Hồi tại Bàn Tế Địa Ngục / Thành Cấm Địa / Lò Nether (Incendium).
 
-## Chiến Thuật Cơ Bản
-- Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
-- Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).
+Trùm cuối đỉnh cao tại đấu trường dung nham rộng lớn. Hãy chuẩn bị sẵn đường rút và luôn đứng trên phần nền chắc chắn xa mép hồ lửa.
+
+## Diễn Biến Theo Giai Đoạn & Mẹo Chiến Đấu
+- **Đổi mục tiêu thông minh (tổ đội):** Khi đánh nhiều người, Boss ưu tiên xoay sang mục tiêu khác còn trong tầm sau mỗi lượt chiêu — hãy luân phiên hút sự chú ý và giữ đội hình hợp lý.
+- **Nhịp Phase:** Boss chuyển giai đoạn rõ rệt theo mốc máu (**Phase 2 < 65% HP**, mở khóa **Tuyệt Kỹ < 45% HP**, **Cuồng Nộ < 35% HP**).
+- **Kinh nghiệm thực chiến:** Sức ép của Luxtructosaurus nằm ở nhịp kết hợp giữa **thiên thạch dưới chân** và **vành lửa khép kín**. Đừng hoảng loạn khi giáp sáng lên — bình tĩnh tìm khe hở trước rồi mới nhìn lại Boss.
+
+## Trang Bị & Chuẩn Bị Khuyên Dùng
+- Trang bị tối thượng WHQ V2 (full set), **Thuốc Kháng Lửa** + **Táo Vàng Phù Phép**, **Bùa Hộ Mệnh Hỏa Ngục** và vũ khí có **Đao Phủ / Hút Huyết**.
+- Để nhận phần thưởng tổ đội, mỗi thành viên cần đạt ít nhất **10% tổng điểm đóng góp** và tối thiểu **25 điểm** (tính cả sát thương, hồi máu và chặn đòn).
+- Chú ý **cửa sổ hồi thế (Recovery)** sau các chiêu lớn — đây là lúc lý tưởng để dồn sát thương tối đa!

@@ -54,21 +54,24 @@ attacks:
     damage: 20
     radius: 6
     cooldown: 7.0
-    description: "Bán kính tác động 6 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Shogun rút kiếm từ hông rồi **lướt Cư Hợp đi 6 block**, gây **20 sát thương** dọc đường lướt (hồi chiêu 7.5 giây)."
+    counter: "Quan sát động tác tra/rút kiếm bên hông để né ngang trước đường chém 6 block."
   - name: "ShogunParryCounter"
     id: "ShogunParryCounter"
     type: "Kỹ năng 2"
     damage: 18
     radius: 5
     cooldown: 11.0
-    description: "Bán kính tác động 5 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
+    description: "Shogun khóa tay đỡ kiếm trước ngực trong thế phòng thủ. Đánh chính diện trong phạm vi **5 block** sẽ kích hoạt **phản đòn 18 sát thương** một lần (hồi chiêu 11 giây)."
+    counter: "Ngừng tấn công chính diện khi kiếm dựng trước ngực; đợi thế đỡ kết thúc hoặc vòng ra sau để không ăn phản đòn 18 sát thương."
   - name: "ShogunCrimsonStorm"
     id: "ShogunCrimsonStorm"
     type: "Tuyệt kỹ (<45% HP)"
     damage: 28
     radius: 11
     cooldown: 23.0
-    description: "Kích hoạt khi HP giảm dưới ngưỡng 45% (Phase 2→3)."
+    description: "Tuyệt kỹ mở dưới 45% máu (hồi chiêu 24 giây): Shogun điều khiển **6 thanh kiếm bay 11 block** theo 3 cặp rồi lao chém xuyên tâm (mỗi người chơi chịu tối đa **28 sát thương** cho toàn chiêu). Nghỉ 3 giây sau chiêu."
+    counter: "Chạy vào **1 trong 2 hành lang né** giữa các cặp kiếm bay và tránh trục chém xuyên tâm cuối cùng; dồn sát thương trong 3 giây hồi thế."
 lootTable:
   - itemId: "trophy-master-samurai"
     label: "Ấn Tín Tướng Quân Shogun"
@@ -105,22 +108,26 @@ related:
   - "item-shogun-muramasa"
   - "eye-magical-eye"
 sources:
-  - title: "tools/build_step4_20_bosses.py"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-  - title: "STATUS.md — Single Source of Truth (Trip Monogatari)"
-    type: "source-code"
-    accessedAt: "2026-12-19"
-updatedAt: "2026-12-19"
+  - title: "Dữ liệu trong game Trip Monogatari 26.3"
+    type: "in-game"
+    accessedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 ---
 
 ## Tổng Quan
-**Shogun — Thánh Kiếm** là Boss **RAID_BOSS (Tier 3)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
+**Shogun — Thánh Kiếm** là Boss **RAID_BOSS (Tier 3)** thuộc hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Toàn bộ đòn đánh đều có tín hiệu cảnh báo rõ ràng (kỹ năng thường báo trước khoảng **0.8 giây**, tuyệt kỹ báo trước khoảng **1.4 giây**), sau mỗi tuyệt kỹ Boss sẽ có khoảng **3 giây nghỉ** để người chơi phản công.
 
 ## Vị Trí & Cách Gặp
 Tự thức tỉnh canh giữ công trình: Đền Thánh Tích / Đền Chiến Đấu T6 / Tháp Phương Đông (1 Boss / công trình).
 
-## Chiến Thuật Cơ Bản
-- Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
-- Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).
+Sân đấu rộng thoáng giúp bạn đọc rõ 3 cặp kiếm bay và 2 hành lang né của **Huyết Phong Bão Kiếm**.
+
+## Diễn Biến Theo Giai Đoạn & Mẹo Chiến Đấu
+- **Đổi mục tiêu thông minh (tổ đội):** Khi đánh nhiều người, Boss ưu tiên xoay sang mục tiêu khác còn trong tầm sau mỗi lượt chiêu — hãy luân phiên hút sự chú ý và giữ đội hình hợp lý.
+- **Nhịp Phase:** Boss chuyển giai đoạn rõ rệt theo mốc máu (**Phase 2 < 65% HP**, mở khóa **Tuyệt Kỹ < 45% HP**, **Cuồng Nộ < 35% HP**).
+- **Kinh nghiệm thực chiến:** Mỗi chiêu của Shogun đều có hồi riêng rõ ràng (Lướt 7.5s · Phản Đòn 11s · Bão Kiếm 24s). Ngoài 3 tuyệt kỹ, Shogun vẫn có chuỗi chém cơ bản — hãy giữ kỷ luật không đánh vào thế đỡ!
+
+## Trang Bị & Chuẩn Bị Khuyên Dùng
+- Khiên chắc chắn, táo vàng/thuốc hồi máu nhanh và giáp bảo vệ vật lý cao. Chú ý kiểm tra thanh máu luôn trên 28 HP trước mốc tuyệt kỹ <45%.
+- Để nhận phần thưởng tổ đội, mỗi thành viên cần đạt ít nhất **10% tổng điểm đóng góp** và tối thiểu **25 điểm** (tính cả sát thương, hồi máu và chặn đòn).
+- Chú ý **cửa sổ hồi thế (Recovery)** sau các chiêu lớn — đây là lúc lý tưởng để dồn sát thương tối đa!
