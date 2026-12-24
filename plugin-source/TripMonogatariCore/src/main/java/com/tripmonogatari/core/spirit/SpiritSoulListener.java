@@ -298,22 +298,18 @@ public final class SpiritSoulListener implements Listener {
     }
 
     static int skillTrigger(boolean left, boolean right) {
-        return skillTrigger(true, false, left, right, true);
+        return skillTrigger(true, false, false, left, right);
     }
 
-    static int skillTrigger(boolean sneak, boolean backward, boolean left, boolean right, boolean fSwapOnly) {
-        if (fSwapOnly) {
-            if (!sneak && !backward) return 0;
-            if (sneak && left) return 12;
-            if (sneak && (right || backward)) return 13;
-            if (sneak) return 11;
-            return 12;
+    static int skillTrigger(boolean sneak, boolean forward, boolean backward, boolean left, boolean right) {
+        if (sneak) {
+            if (left) return 12;
+            if (right) return 13;
+            return 11;
         }
-        if (sneak && left) return 12;
-        if (sneak && right) return 13;
-        if (backward) return 13;
-        if (sneak) return 12;
-        return 11;
+        if (backward) return 12;
+        if (forward) return 13;
+        return 0;
     }
 
     // Vanilla has no swap-hand criterion. Leave eligibility and damage to the datapack.
@@ -328,8 +324,7 @@ public final class SpiritSoulListener implements Listener {
         int id = element.getScore(player.getName()).getScore();
         if (id < 1 || id > 4) return;
         var input = player.getCurrentInput();
-        boolean fSwapOnly = player.getScoreboardTags().contains("tm.f_swap_only");
-        int code = skillTrigger(player.isSneaking(), input.isBackward(), input.isLeft(), input.isRight(), fSwapOnly);
+        int code = skillTrigger(player.isSneaking(), input.isForward(), input.isBackward(), input.isLeft(), input.isRight());
         if (code == 0) return;
         event.setCancelled(true);
         trigger.getScore(player.getName()).setScore(code);

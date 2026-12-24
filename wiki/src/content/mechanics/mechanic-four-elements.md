@@ -52,12 +52,12 @@ updatedAt: "2026-12-24"
 ---
 
 ## Cách Thi Triển Kỹ Năng (Phím Nhanh Vanilla — Không Chiếm Ô Đồ)
-Sau khi hoàn thành thử thách và liên kết với **1 Linh Hồn Nguyên Tố** duy nhất tại **Điện Tâm Linh (Heart of Spirits)**, 3 kỹ năng sẽ hiển thị trực tiếp trên thanh giao diện màn hình và dùng ngay bằng phím nhanh của Minecraft:
-- **`F` (đổi tay):** Thi triển **Ô 1**.
-- **`Shift + F`:** Thi triển **Ô 2**.
-- **`S + F`:** Thi triển **Ô 3**.
+Sau khi hoàn thành thử thách và liên kết với **1 Linh Hồn Nguyên Tố** duy nhất tại **Điện Tâm Linh (Heart of Spirits)**, 3 kỹ năng sẽ hiển thị trực tiếp trên thanh giao diện màn hình và dùng ngay bằng tổ hợp phím của Minecraft:
+- **`F` thường:** Giữ nguyên chức năng **đổi đồ sang tay phụ** như Vanilla.
+- **`Shift + F`:** Thi triển **Ô 1** *(giữ `Shift + A + F` → Ô 2, `Shift + D + F` → Ô 3)*.
+- **`S + F`:** Thi triển **Ô 2**.
+- **`W + F`:** Thi triển **Ô 3**.
 - **`G` (*Quick Actions*):** Mở nhanh bảng kỹ năng & tùy chỉnh *(có thể đổi sang phím **`R`** trong Cài đặt → Điều khiển → Quick Actions)*.
-- **Tùy chọn đổi tay phụ:** Nếu muốn giữ phím **`F`** thường để đổi đồ sang tay phụ, bấm **Dùng F đổi tay phụ** trong bảng `G` (khi đó dùng `Shift + F` · `Shift + A + F` · `Shift + D + F` · `S + F`).
 - Vẫn hỗ trợ dự phòng **Shift kép** (`Shift ×2`, `A + Shift ×2`, `D + Shift ×2`).
 - Mở **`/trigger tm_skill_cfg`** (hoặc bấm `G`) bất kỳ lúc nào để tùy chỉnh HUD hoặc bấm dùng trực tiếp từng ô.
 

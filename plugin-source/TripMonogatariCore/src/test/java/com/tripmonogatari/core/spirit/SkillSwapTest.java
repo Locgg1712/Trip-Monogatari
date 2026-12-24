@@ -11,21 +11,17 @@ class SkillSwapTest {
         assertEquals(12, SpiritSoulListener.skillTrigger(true, true));
     }
 
-    @Test void mapsFastKeysAndSwapOnlyMode() {
-        // Default fast mode: F -> 11, Shift+F -> 12, S+F -> 13, Shift+A/D+F -> 12/13
-        assertEquals(11, SpiritSoulListener.skillTrigger(false, false, false, false, false));
-        assertEquals(12, SpiritSoulListener.skillTrigger(true, false, false, false, false));
+    @Test void mapsDirectionalKeysAndKeepsBareFForOffhand() {
+        // Bare F stays normal Vanilla offhand swap (0)
+        assertEquals(0, SpiritSoulListener.skillTrigger(false, false, false, false, false));
+        // Shift + F -> Slot 1
+        assertEquals(11, SpiritSoulListener.skillTrigger(true, false, false, false, false));
+        // S + F -> Slot 2
+        assertEquals(12, SpiritSoulListener.skillTrigger(false, false, true, false, false));
+        // W + F -> Slot 3
         assertEquals(13, SpiritSoulListener.skillTrigger(false, true, false, false, false));
-        assertEquals(13, SpiritSoulListener.skillTrigger(true, true, false, false, false));
-        assertEquals(12, SpiritSoulListener.skillTrigger(true, false, true, false, false));
-        assertEquals(13, SpiritSoulListener.skillTrigger(true, false, false, true, false));
-
-        // Optional fSwapOnly mode: bare F stays offhand swap (0)
-        assertEquals(0, SpiritSoulListener.skillTrigger(false, false, false, false, true));
-        assertEquals(11, SpiritSoulListener.skillTrigger(true, false, false, false, true));
-        assertEquals(12, SpiritSoulListener.skillTrigger(true, false, true, false, true));
-        assertEquals(13, SpiritSoulListener.skillTrigger(true, false, false, true, true));
-        assertEquals(13, SpiritSoulListener.skillTrigger(true, true, false, false, true));
-        assertEquals(12, SpiritSoulListener.skillTrigger(false, true, false, false, true));
+        // Shift + A + F -> Slot 2, Shift + D + F -> Slot 3
+        assertEquals(12, SpiritSoulListener.skillTrigger(true, false, false, true, false));
+        assertEquals(13, SpiritSoulListener.skillTrigger(true, false, false, false, true));
     }
 }
