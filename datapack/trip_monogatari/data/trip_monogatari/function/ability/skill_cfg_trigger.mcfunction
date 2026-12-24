@@ -9,6 +9,10 @@ execute if score #sc tm.misc matches 20 run tag @s remove tm.tap_off
 execute if score #sc tm.misc matches 21 run tag @s add tm.tap_off
 execute if score #sc tm.misc matches 20..21 run scoreboard players set @s tm.tap_time 0
 execute if score #sc tm.misc matches 20..21 run tag @s remove tm.tap_down
+execute if score #sc tm.misc matches 22 run tag @s remove tm.f_swap_only
+execute if score #sc tm.misc matches 23 run tag @s add tm.f_swap_only
+execute if score #sc tm.misc matches 22 run tellraw @s [{"text":"[⚡ Kỹ Năng] ","color":"gold","bold":true},{"text":"Đã bật Phím Nhanh: F (Ô 1) · Shift+F (Ô 2) · S+F (Ô 3).","color":"green"}]
+execute if score #sc tm.misc matches 23 run tellraw @s [{"text":"[⚡ Kỹ Năng] ","color":"gold","bold":true},{"text":"Đã trả phím F thường về đổi tay phụ (dùng Shift+F · S+F · Shift+S+F hoặc phím G).","color":"white"}]
 execute if score #sc tm.misc matches 30 run scoreboard players set @s tm.hud_mode 0
 execute if score #sc tm.misc matches 31 run scoreboard players set @s tm.hud_mode 1
 execute if score #sc tm.misc matches 32 run scoreboard players set @s tm.hud_mode 2

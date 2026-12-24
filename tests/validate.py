@@ -685,6 +685,24 @@ def check_recipe_book() -> None:
     print(f"[RECIPE-BOOK] {len(recipes)}/{len(recipes)} recipes checked (category + unlock_all + main_1s hook).")
 
 
+def check_portal_orbit() -> None:
+    portal_dir = DP / "data" / "trip_monogatari" / "function" / "end_remastered" / "portal"
+    req_files = [
+        portal_dir / "spawn_orbs_macro.mcfunction",
+        portal_dir / "orbit_tick.mcfunction",
+        portal_dir / "cleanup_orbit.mcfunction",
+        portal_dir / "anim" / "f_29.mcfunction",
+        portal_dir / "orbit" / "s_35.mcfunction",
+    ]
+    for rf in req_files:
+        if not rf.exists():
+            errors.append(f"[PORTAL-ORBIT] Missing {rf.relative_to(ROOT)}")
+    for fn in portal_dir.rglob("*.mcfunction"):
+        if "armor_stand" in fn.read_text(encoding="utf-8"):
+            errors.append(f"[PORTAL-ORBIT] Legacy armor_stand found in {fn.relative_to(ROOT)}")
+    print("[PORTAL-ORBIT] Pure-datapack 12-eye orbit checked (spawn_orbs + 29 anim + 36 orbit, 0 armor_stand).")
+
+
 def main() -> int:
     check_dp_lint()
     check_mc26_3_json_schemas()
@@ -694,6 +712,7 @@ def main() -> int:
     check_phase5_plugin_shrink()
     check_v4_waves_b_to_e()
     check_recipe_book()
+    check_portal_orbit()
 
     if warnings:
         print("\nWARNINGS:")

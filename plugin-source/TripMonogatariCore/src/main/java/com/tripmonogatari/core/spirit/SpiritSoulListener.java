@@ -298,23 +298,41 @@ public final class SpiritSoulListener implements Listener {
     }
 
     static int skillTrigger(boolean left, boolean right) {
-        return left ? 12 : right ? 13 : 11;
+        return skillTrigger(true, false, left, right, true);
+    }
+
+    static int skillTrigger(boolean sneak, boolean backward, boolean left, boolean right, boolean fSwapOnly) {
+        if (fSwapOnly) {
+            if (!sneak && !backward) return 0;
+            if (sneak && left) return 12;
+            if (sneak && (right || backward)) return 13;
+            if (sneak) return 11;
+            return 12;
+        }
+        if (sneak && left) return 12;
+        if (sneak && right) return 13;
+        if (backward) return 13;
+        if (sneak) return 12;
+        return 11;
     }
 
     // Vanilla has no swap-hand criterion. Leave eligibility and damage to the datapack.
     @EventHandler(ignoreCancelled = true)
     public void onSkillSwap(org.bukkit.event.player.PlayerSwapHandItemsEvent event) {
         var player = event.getPlayer();
-        if (!player.isSneaking() || player.getGameMode() == org.bukkit.GameMode.SPECTATOR) return;
+        if (player.getGameMode() == org.bukkit.GameMode.SPECTATOR) return;
         var board = player.getServer().getScoreboardManager().getMainScoreboard();
         var element = board.getObjective("tm.elem_id");
         var trigger = board.getObjective("tm_skill_cfg");
         if (element == null || trigger == null) return;
         int id = element.getScore(player.getName()).getScore();
         if (id < 1 || id > 4) return;
-        event.setCancelled(true);
         var input = player.getCurrentInput();
-        trigger.getScore(player.getName()).setScore(skillTrigger(input.isLeft(), input.isRight()));
+        boolean fSwapOnly = player.getScoreboardTags().contains("tm.f_swap_only");
+        int code = skillTrigger(player.isSneaking(), input.isBackward(), input.isLeft(), input.isRight(), fSwapOnly);
+        if (code == 0) return;
+        event.setCancelled(true);
+        trigger.getScore(player.getName()).setScore(code);
         var tap = board.getObjective("tm.tap_time");
         if (tap != null) tap.getScore(player.getName()).setScore(0);
     }

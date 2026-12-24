@@ -3,7 +3,6 @@ execute store result score #cz tm.misc run data get entity @s Pos[2] 1
 scoreboard players set #cancel tm.misc 0
 execute unless score #cx tm.misc = @s tm.b_x run scoreboard players set #cancel tm.misc 1
 execute unless score #cz tm.misc = @s tm.b_z run scoreboard players set #cancel tm.misc 1
-execute unless predicate trip_monogatari:ability/is_sneaking run scoreboard players set #cancel tm.misc 1
 execute if score #cancel tm.misc matches 1 run scoreboard players set @s tm.b_shield_t 0
 execute if score #cancel tm.misc matches 1 run effect clear @s minecraft:resistance
 execute if score #cancel tm.misc matches 1 run title @s actionbar {"text":"🌪 Air Shield đã tắt do rời thế đứng yên.","color":"gray"}

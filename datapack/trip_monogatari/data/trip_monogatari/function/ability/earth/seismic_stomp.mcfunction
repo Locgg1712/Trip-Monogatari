@@ -6,9 +6,6 @@ function trip_monogatari:ability/validation/cooldown_ready
 execute if score #cd_ok tm.b_ok matches 0 run return 0
 function trip_monogatari:ability/validation/valid_ground
 execute if score #ground_ok tm.b_ok matches 0 run return 0
-execute unless predicate trip_monogatari:ability/is_sneaking run title @s actionbar {"text":"🪨 Hãy giữ Sneak trên mặt đất để dậm Seismic Stomp!","color":"#C9A45B"}
-execute unless predicate trip_monogatari:ability/is_sneaking run scoreboard players set @s tm.hud_alert_cd 2
-execute unless predicate trip_monogatari:ability/is_sneaking run return 0
 
 scoreboard players set @s tm.cd_b2 320
 scoreboard players set #ttl tm.misc 40

@@ -177,5 +177,8 @@ scoreboard objectives remove tm.eye_exotic_eye
 kill @e[type=minecraft:marker,tag=tm.marker]
 kill @e[type=minecraft:interaction,tag=tm.portal_slot]
 kill @e[type=minecraft:item_display,tag=tm.socketed_eye]
+kill @e[type=minecraft:item_display,tag=tm.orbit_eye]
+kill @e[type=minecraft:marker,tag=tm.portal_orbit_hub]
+kill @e[type=minecraft:marker,tag=tm.portal_cinematic]
 tag @a remove tm.recipes_v4_1
 tellraw @s [{"text":"[Trip Monogatari] ","color":"gold"},{"text":"Đã gỡ bỏ sạch dữ liệu lõi & 16 Mắt Ender.","color":"yellow"}]

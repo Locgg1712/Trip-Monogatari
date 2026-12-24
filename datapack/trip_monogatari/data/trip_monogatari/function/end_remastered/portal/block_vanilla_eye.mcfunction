@@ -3,6 +3,8 @@ execute unless score #end_remastered tm.cfg matches 1 run return 0
 # Do not interfere if Stellarity End Portal is already open or animating
 execute if entity @e[type=minecraft:marker,tag=stellarity.end_portal,distance=..10] run return 0
 execute if entity @e[type=minecraft:marker,tag=stellarity.end_portal_animation,distance=..10] run return 0
+execute if entity @e[type=minecraft:marker,tag=tm.portal_orbit_hub,distance=..10] run return 0
+execute if entity @e[type=minecraft:marker,tag=tm.portal_cinematic,distance=..10] run return 0
 # Strip any eye=true frame inserted by vanilla ender_eye and clear accidental vanilla portal
 fill ~-6 ~-3 ~-6 ~6 ~3 ~6 minecraft:end_portal_frame[eye=false,facing=north] replace minecraft:end_portal_frame[eye=true,facing=north]
 fill ~-6 ~-3 ~-6 ~6 ~3 ~6 minecraft:end_portal_frame[eye=false,facing=south] replace minecraft:end_portal_frame[eye=true,facing=south]

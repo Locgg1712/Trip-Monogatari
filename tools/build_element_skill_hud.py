@@ -541,13 +541,17 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "body": [{
             "type": "minecraft:plain_message",
             "contents": {
-                "text": "Nhấn Shift hai lần để dùng ô 1. Giữ A hoặc D khi nhấn lần hai để dùng ô 2 hoặc 3. Giữ Shift nếu cần vận chiêu.",
+                "text": "Phím nhanh: F = Ô 1 · Shift+F = Ô 2 · S+F = Ô 3. Bấm G (đổi sang R trong Điều khiển → Quick Actions) mở nhanh bảng này.",
                 "color": "white",
             },
         }],
         "columns": 2,
         "actions": [
-            *[{"label": {"text": f"Dùng ô {slot}", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": f"trigger tm_skill_cfg set {10+slot}"}} for slot in range(1,4)],
+            {"label": {"text": "Dùng ô 1 (F)", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 11"}},
+            {"label": {"text": "Dùng ô 2 (Shift+F)", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 12"}},
+            {"label": {"text": "Dùng ô 3 (S+F)", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 13"}},
+            {"label": {"text": "Bật phím F nhanh", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 22"}},
+            {"label": {"text": "Dùng F đổi tay phụ", "color": "gray"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 23"}},
             {"label": {"text": "Bật Shift kép"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 20"}},
             {"label": {"text": "Tắt Shift kép"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 21"}},
             {"label": {"text": "HUD biểu tượng", "color": "yellow"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 30"}},
@@ -570,6 +574,10 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "execute if score #sc tm.misc matches 21 run tag @s add tm.tap_off",
         "execute if score #sc tm.misc matches 20..21 run scoreboard players set @s tm.tap_time 0",
         "execute if score #sc tm.misc matches 20..21 run tag @s remove tm.tap_down",
+        "execute if score #sc tm.misc matches 22 run tag @s remove tm.f_swap_only",
+        "execute if score #sc tm.misc matches 23 run tag @s add tm.f_swap_only",
+        'execute if score #sc tm.misc matches 22 run tellraw @s [{"text":"[⚡ Kỹ Năng] ","color":"gold","bold":true},{"text":"Đã bật Phím Nhanh: F (Ô 1) · Shift+F (Ô 2) · S+F (Ô 3).","color":"green"}]',
+        'execute if score #sc tm.misc matches 23 run tellraw @s [{"text":"[⚡ Kỹ Năng] ","color":"gold","bold":true},{"text":"Đã trả phím F thường về đổi tay phụ (dùng Shift+F · S+F · Shift+S+F hoặc phím G).","color":"white"}]',
         # 30..32: HUD Display Mode
         "execute if score #sc tm.misc matches 30 run scoreboard players set @s tm.hud_mode 0",
         "execute if score #sc tm.misc matches 31 run scoreboard players set @s tm.hud_mode 1",

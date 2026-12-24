@@ -327,3 +327,9 @@ Cài đồng thời JAR Core và datapack, giữ boss-system.enabled=true. Core 
   - Cập nhật thanh điều hướng bên (`wiki/src/data/navigation.ts`).
 - [ ] Kiểm thử trực tiếp trên client thật (mở Sách Công Thức Bàn Chế Tạo xanh lá trong game và xác nhận hiển thị giao diện Wiki đã triển khai) vẫn giữ mở; `tests/LUOT_CHOI.csv` giữ nguyên `0/26` `CHƯA CHẠY`.
 
+## Đợt cải tiến hiệu ứng 12 Mắt Ender xoay ngoài cổng & phím nhanh kỹ năng (24/12/2026)
+- [x] 13 · **Thay hiệu ứng mở cổng cũ bằng 12 quả cầu mắt 3D bay xoáy thuần Datapack (`tools/build_portal_orbit.py`):** xóa bỏ `swap_orbiting_eyes` / `swap_orbiting_macro` (triệt tiêu luôn **12 cảnh báo `armor_stand`** cũ của `dp_lint`). Thay bằng `spawn_orbs_macro`, `29` keyframe mở cổng **6 giây** (`anim/f_01..29`: nhấc khỏi khung → xoáy tụ lực → bùng nổ mở cổng) và `36` bước xoay lơ lửng vĩnh viễn ngoài rìa cổng (`orbit/s_00..35`, `teleport_duration: 4`, tự dọn khi vỡ cổng, tắt khi xa >36 block). Thêm chốt `[PORTAL-ORBIT]` vào `tests/validate.py`.
+- [x] 05 · **Chuyển điều khiển kỹ năng Nguyên Tố sang phím nhanh Vanilla:** `F` (Ô 1) · `Shift + F` (Ô 2) · `S + F` (Ô 3) + đăng ký **`data/minecraft/tags/dialog/quick_actions.json`** để mở bảng kỹ năng bằng phím **`G`** (người chơi đổi sang **`R`** trong Điều khiển → Quick Actions). Thêm nút bật/tắt `tm.f_swap_only` (trả `F` về đổi tay phụ), bỏ ép giữ Sneak khi khởi động `Dragon's Breath` / `Air Shield` / `Seismic Stomp` (thêm 3 tick ân hạn thả phím `S` cho `Dragon's Breath` nhưng vẫn hủy nếu di chuyển sau đó). Đồng bộ `SpiritSoulListener.java`, `SkillSwapTest.java`, `tools/v4_player.py`, `tools/build_element_skill_hud.py`, `tools/build_wave_d1_spirit_awakening.py`, Wiki và `README.md`.
+- [ ] Chơi thử trực tiếp trên Paper 26.3 + Vanilla Client 26.3 để duyệt cảm giác bấm `F / Shift+F / S+F / G` và độ mượt của 12 quả cầu mắt bay xoay quanh cổng End; `tests/LUOT_CHOI.csv` giữ nguyên `0/26`.
+
+

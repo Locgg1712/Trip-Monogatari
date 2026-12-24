@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Nhấn Shift hai lần để dùng ô 1. Giữ A hoặc D khi nhấn lần hai để dùng ô 2 hoặc 3. Giữ Shift nếu cần vận chiêu.",
+        "text": "Phím nhanh: F = Ô 1 · Shift+F = Ô 2 · S+F = Ô 3. Bấm G (đổi sang R trong Điều khiển → Quick Actions) mở nhanh bảng này.",
         "color": "white"
       }
     }
@@ -18,7 +18,7 @@
   "actions": [
     {
       "label": {
-        "text": "Dùng ô 1",
+        "text": "Dùng ô 1 (F)",
         "color": "gold"
       },
       "action": {
@@ -28,7 +28,7 @@
     },
     {
       "label": {
-        "text": "Dùng ô 2",
+        "text": "Dùng ô 2 (Shift+F)",
         "color": "gold"
       },
       "action": {
@@ -38,12 +38,32 @@
     },
     {
       "label": {
-        "text": "Dùng ô 3",
+        "text": "Dùng ô 3 (S+F)",
         "color": "gold"
       },
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger tm_skill_cfg set 13"
+      }
+    },
+    {
+      "label": {
+        "text": "Bật phím F nhanh",
+        "color": "green"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_skill_cfg set 22"
+      }
+    },
+    {
+      "label": {
+        "text": "Dùng F đổi tay phụ",
+        "color": "gray"
+      },
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger tm_skill_cfg set 23"
       }
     },
     {

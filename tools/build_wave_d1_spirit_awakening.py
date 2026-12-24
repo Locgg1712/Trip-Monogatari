@@ -2413,9 +2413,6 @@ function trip_monogatari:ability/validation/cooldown_ready
 execute if score #cd_ok tm.b_ok matches 0 run return 0
 function trip_monogatari:ability/validation/element_event_modifier
 execute if score #el_sealed tm.b_mod matches 1 run return 0
-execute unless predicate trip_monogatari:ability/is_sneaking run title @s actionbar {"text":"🔥 Hãy giữ Sneak + đứng yên để tụ lực Dragon's Breath!","color":"gold"}
-execute unless predicate trip_monogatari:ability/is_sneaking run scoreboard players set @s tm.hud_alert_cd 2
-execute unless predicate trip_monogatari:ability/is_sneaking run return 0
 
 execute store result score @s tm.b_x run data get entity @s Pos[0] 1
 execute store result score @s tm.b_z run data get entity @s Pos[2] 1
@@ -2424,14 +2421,16 @@ playsound minecraft:entity.ender_dragon.growl player @a[distance=..20] ~ ~ ~ 0.6
 title @s actionbar {"text":"🔥 Đang tụ lực Dragon's Breath... (Đứng yên!)","color":"#FFD45A","bold":true}
 scoreboard players set @s tm.hud_alert_cd 2
 """)
+
     write_text(fire / "dragons_breath_tick.mcfunction", """
-# Cancel charge cleanly (no full CD penalty) if player stops sneaking or moves!
+# Cancel charge cleanly (no full CD penalty) if player moves after initial 3-tick release grace!
+execute if score @s tm.b_charge matches 17 run execute store result score @s tm.b_x run data get entity @s Pos[0] 1
+execute if score @s tm.b_charge matches 17 run execute store result score @s tm.b_z run data get entity @s Pos[2] 1
 execute store result score #cx tm.misc run data get entity @s Pos[0] 1
 execute store result score #cz tm.misc run data get entity @s Pos[2] 1
 scoreboard players set #moved tm.misc 0
-execute unless score #cx tm.misc = @s tm.b_x run scoreboard players set #moved tm.misc 1
-execute unless score #cz tm.misc = @s tm.b_z run scoreboard players set #moved tm.misc 1
-execute unless predicate trip_monogatari:ability/is_sneaking run scoreboard players set #moved tm.misc 1
+execute if score @s tm.b_charge matches ..16 unless score #cx tm.misc = @s tm.b_x run scoreboard players set #moved tm.misc 1
+execute if score @s tm.b_charge matches ..16 unless score #cz tm.misc = @s tm.b_z run scoreboard players set #moved tm.misc 1
 execute if score #moved tm.misc matches 1 run scoreboard players set @s tm.b_charge 0
 execute if score #moved tm.misc matches 1 run title @s actionbar {"text":"🔥 Đã hủy tụ lực Dragon's Breath!","color":"gray"}
 execute if score #moved tm.misc matches 1 run return 0
@@ -2559,9 +2558,6 @@ execute if score #ok tm.b_ok matches 0 run return 0
 scoreboard players set #req_slot tm.b_ok 1
 function trip_monogatari:ability/validation/cooldown_ready
 execute if score #cd_ok tm.b_ok matches 0 run return 0
-execute unless predicate trip_monogatari:ability/is_sneaking run title @s actionbar {"text":"🌪 Hãy giữ Sneak + đứng yên để mở Air Shield!","color":"#B8F5E8"}
-execute unless predicate trip_monogatari:ability/is_sneaking run scoreboard players set @s tm.hud_alert_cd 2
-execute unless predicate trip_monogatari:ability/is_sneaking run return 0
 
 scoreboard players set @s tm.cd_b1 360
 scoreboard players set @s tm.b_shield_t 80
@@ -2569,7 +2565,7 @@ execute store result score @s tm.b_x run data get entity @s Pos[0] 1
 execute store result score @s tm.b_z run data get entity @s Pos[2] 1
 effect give @s minecraft:resistance 4 1 true
 playsound minecraft:entity.breeze.inhale player @a[distance=..18] ~ ~ ~ 0.9 1.2
-title @s actionbar {"text":"🌪 Air Shield kích hoạt (Giữ Sneak tại chỗ!)","color":"#E8F0E8"}
+title @s actionbar {"text":"🌪 Air Shield kích hoạt (Đứng yên tại chỗ 4s!)","color":"#E8F0E8"}
 scoreboard players set @s tm.hud_alert_cd 2
 """)
     write_text(air / "air_shield_tick.mcfunction", """
@@ -2578,7 +2574,6 @@ execute store result score #cz tm.misc run data get entity @s Pos[2] 1
 scoreboard players set #cancel tm.misc 0
 execute unless score #cx tm.misc = @s tm.b_x run scoreboard players set #cancel tm.misc 1
 execute unless score #cz tm.misc = @s tm.b_z run scoreboard players set #cancel tm.misc 1
-execute unless predicate trip_monogatari:ability/is_sneaking run scoreboard players set #cancel tm.misc 1
 execute if score #cancel tm.misc matches 1 run scoreboard players set @s tm.b_shield_t 0
 execute if score #cancel tm.misc matches 1 run effect clear @s minecraft:resistance
 execute if score #cancel tm.misc matches 1 run title @s actionbar {"text":"🌪 Air Shield đã tắt do rời thế đứng yên.","color":"gray"}
@@ -2680,9 +2675,6 @@ function trip_monogatari:ability/validation/cooldown_ready
 execute if score #cd_ok tm.b_ok matches 0 run return 0
 function trip_monogatari:ability/validation/valid_ground
 execute if score #ground_ok tm.b_ok matches 0 run return 0
-execute unless predicate trip_monogatari:ability/is_sneaking run title @s actionbar {"text":"🪨 Hãy giữ Sneak trên mặt đất để dậm Seismic Stomp!","color":"#C9A45B"}
-execute unless predicate trip_monogatari:ability/is_sneaking run scoreboard players set @s tm.hud_alert_cd 2
-execute unless predicate trip_monogatari:ability/is_sneaking run return 0
 
 scoreboard players set @s tm.cd_b2 320
 scoreboard players set #ttl tm.misc 40
