@@ -1,5 +1,6 @@
 {
   "textures": {
+    "particle": "trip_monogatari:item/ranged/ankh_scepter",
     "staff_golden_crook": "trip_monogatari:item/ranged/ankh_scepter"
   },
   "elements": [

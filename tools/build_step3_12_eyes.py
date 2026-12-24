@@ -499,7 +499,7 @@ def main() -> int:
         write_json(
             RP / f"assets/{NS}/models/item/eye_orb/{eid}.json",
             {
-                "textures": {"eye": f"{NS}:item/eye_block/{eid}"},
+                "textures": {"particle": f"{NS}:item/eye_block/{eid}", "eye": f"{NS}:item/eye_block/{eid}"},
                 "elements": [
                     {
                         "from": [3.5, 3.5, 3.5],
@@ -561,7 +561,7 @@ def main() -> int:
         write_json(
             RP / f"assets/{NS}/models/item/eye_block/{eid}.json",
             {
-                "textures": {"top": f"{NS}:item/eye_block/{eid}", "side": f"{NS}:item/eye_block/{eid}"},
+                "textures": {"particle": f"{NS}:item/eye_block/{eid}", "top": f"{NS}:item/eye_block/{eid}", "side": f"{NS}:item/eye_block/{eid}"},
                 "elements": [
                     {
                         "from": [3, 13, 3],

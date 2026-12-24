@@ -3,7 +3,7 @@ id: "boss-morbex-feared"
 title: "Morbex the Feared One"
 slug: "bosses/morbex-feared"
 type: "boss"
-description: "DUNGEON_BOSS (Tier 3) (820 HP cơ bản) — chạy 100% Datapack Boss Engine (`dp_boss/*`). Tự thức tỉnh canh giữ công trình: Tháp Pháp Sư (Katter / Structory / Terralith) / Pale Residence (1 Boss / công trình)."
+description: "DUNGEON_BOSS (Tier 3) (820 HP cơ bản) — tự thức tỉnh canh giữ công trình: Tháp Pháp Sư (Katter / Structory / Terralith) / Pale Residence (1 Boss / công trình)."
 summary: "DUNGEON_BOSS (Tier 3)"
 category:
   - "entities"
@@ -12,7 +12,6 @@ category:
 tags:
   - "boss"
   - "dungeon_boss"
-  - "dp-boss"
 origin: "trip-monogatari"
 aliases:
   - "morbex_feared"
@@ -55,14 +54,14 @@ attacks:
     damage: 18
     radius: 14
     cooldown: 7.5
-    description: "Bán kính tác động 14 block · telegraph chuẩn Datapack Boss Engine."
+    description: "Bán kính tác động 14 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
   - name: "MorbexVoidRitual"
     id: "MorbexVoidRitual"
     type: "Kỹ năng 2"
     damage: 20
     radius: 9
     cooldown: 11.5
-    description: "Bán kính tác động 9 block · telegraph chuẩn Datapack Boss Engine."
+    description: "Bán kính tác động 9 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
   - name: "MorbexSoulHarvest"
     id: "MorbexSoulHarvest"
     type: "Tuyệt kỹ (<45% HP)"
@@ -116,12 +115,12 @@ updatedAt: "2026-12-19"
 ---
 
 ## Tổng Quan
-**Morbex the Feared One** là Boss **DUNGEON_BOSS (Tier 3)** trong hệ thống **20 Boss Encounter (22 rig 3D `item_display`)** của Trip Monogatari. Từ bản 2.0.0, toàn bộ Boss chạy thuần **Datapack Boss Engine (`dp_boss/*` + `BossHitboxBridgeListener`)**, không còn phụ thuộc MythicMobs hay BetterModel.
+**Morbex the Feared One** là Boss **DUNGEON_BOSS (Tier 3)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
 
 ## Vị Trí & Cách Gặp
 Tự thức tỉnh canh giữ công trình: Tháp Pháp Sư (Katter / Structory / Terralith) / Pale Residence (1 Boss / công trình).
 
 ## Chiến Thuật Cơ Bản
 - Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Ngưỡng chuyển phase được kẹp đồng bộ qua `BossMechanicsListener` (Phase 2 `<65%`, mở khóa Ultimate `<45%`, Enrage `<35%`).
+- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
 - Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).

@@ -5,6 +5,7 @@
     16
   ],
   "textures": {
+    "particle": "trip_monogatari:item/ranged/aegir_trident_3d",
     "0": "trip_monogatari:item/ranged/aegir_trident_3d"
   },
   "elements": [

@@ -51,8 +51,18 @@ sources:
 updatedAt: "2026-12-19"
 ---
 
+## Cách Sử Dụng Kỹ Năng Nguyên Tố (HUD Không Cần Ấn Hotbar)
+Sau khi liên kết với Linh Hồn Nguyên Tố tại **Trái Tim Tinh Linh (Heart of Spirits)**, 3 kỹ năng sẽ hiển thị trực tiếp trên thanh HUD màn hình mà **không chiếm ô đồ**:
+- **Nhấn đúp `Shift`** (trong 0.5 giây): thi triển **Ô 1**.
+- **Giữ `A` + nhấn đúp `Shift`** *(hoặc `Shift + F + A`)*: thi triển **Ô 2**.
+- **Giữ `D` + nhấn đúp `Shift`** *(hoặc `Shift + F + D`)*: thi triển **Ô 3**.
+- Giữ phím nhấn cuối đối với các chiêu cần vận sức.
+- Mở **`/trigger tm_skill_cfg`** để bấm dùng từng ô, bật/tắt Shift kép hoặc đổi kiểu hiển thị HUD.
+
 ## 4 Cặp Linh Thể & Hộ Vệ
-| Nguyên Tố | Linh Thể (0 combat) | Hộ Vệ (Trial) | Thánh Địa | Spirit Soul |
+Mỗi thánh địa tại **Linh Giới** đều có **sân hộ vệ cố định** nối cầu trực tiếp với đền (đi và về hai chiều qua nút hội thoại).
+
+| Nguyên Tố | Linh Thể (0 combat) | Hộ Vệ (Trial) | Thánh Địa | Linh Hồn |
 |---|---|---|---|---|
 | **Hỏa (Fire)** | Eternal Flame | Ignis Warden | Verdant Ember Sanctum | Spirit Soul: Flame |
 | **Thủy (Water)** | Nymara | Tideborn Warden | Moonwell Sanctuary | Spirit Soul: Tide |
@@ -62,5 +72,5 @@ updatedAt: "2026-12-19"
 ## 4 Sự Kiện Thiên Văn
 - `Solar Eclipse` · `Full Moon` · `Lunar Eclipse` · `Sozin's Comet`
 
-## Bảo Vệ Spirit Soul (SQLite v5)
-`SpiritProfileManager` thực hiện gắn kết nguyên tử (DB transaction trước, trừ vật phẩm sau), giữ khi chết tương thích `GravesX`, chặn vứt/cháy/trade villager.
+## Bảo Vệ Linh Hồn Nguyên Tố
+Linh Hồn Nguyên Tố (**Spirit Soul**) được bảo vệ an toàn trước khi chết (tương thích bia mộ `GravesX`), không thể vô tình vứt ra ngoài, bị cháy hay đem trao đổi với dân làng. Quá trình liên kết chỉ tiêu hao Linh Hồn sau khi hồ sơ của bạn đã được cập nhật thành công.

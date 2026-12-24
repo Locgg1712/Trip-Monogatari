@@ -3,7 +3,7 @@ id: "boss-warped-mosco"
 title: "Warped Mosco"
 slug: "bosses/warped-mosco"
 type: "boss"
-description: "WORLD_BOSS (Tier 3) (1,450 HP cơ bản) — chạy 100% Datapack Boss Engine (`dp_boss/*`). Ném (Q) [Túi Máu Warped] lên Bàn Tế Triệu Hồi tại Tiền Đồn & Tháp Warped (Structory / DnT · Nether)."
+description: "WORLD_BOSS (Tier 3) (1,450 HP cơ bản) — Ném (Q) [Túi Máu Warped] lên Bàn Tế Triệu Hồi tại Tiền Đồn & Tháp Warped (Structory / DnT · Nether)."
 summary: "WORLD_BOSS (Tier 3)"
 category:
   - "entities"
@@ -12,7 +12,6 @@ category:
 tags:
   - "boss"
   - "world_boss"
-  - "dp-boss"
 origin: "trip-monogatari"
 aliases:
   - "warped_mosco"
@@ -103,14 +102,14 @@ attacks:
     damage: 20
     radius: 7
     cooldown: 7.5
-    description: "Bán kính tác động 7 block · telegraph chuẩn Datapack Boss Engine."
+    description: "Bán kính tác động 7 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
   - name: "MoscoHemolymphSpray"
     id: "MoscoHemolymphSpray"
     type: "Kỹ năng 2"
     damage: 18
     radius: 12
     cooldown: 11.0
-    description: "Bán kính tác động 12 block · telegraph chuẩn Datapack Boss Engine."
+    description: "Bán kính tác động 12 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
   - name: "MoscoBloodFrenzy"
     id: "MoscoBloodFrenzy"
     type: "Tuyệt kỹ (<45% HP)"
@@ -170,12 +169,12 @@ updatedAt: "2026-12-19"
 ---
 
 ## Tổng Quan
-**Warped Mosco** là Boss **WORLD_BOSS (Tier 3)** trong hệ thống **20 Boss Encounter (22 rig 3D `item_display`)** của Trip Monogatari. Từ bản 2.0.0, toàn bộ Boss chạy thuần **Datapack Boss Engine (`dp_boss/*` + `BossHitboxBridgeListener`)**, không còn phụ thuộc MythicMobs hay BetterModel.
+**Warped Mosco** là Boss **WORLD_BOSS (Tier 3)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
 
 ## Vị Trí & Cách Gặp
 Ném (Q) [Túi Máu Warped] lên Bàn Tế Triệu Hồi tại Tiền Đồn & Tháp Warped (Structory / DnT · Nether).
 
 ## Chiến Thuật Cơ Bản
 - Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Ngưỡng chuyển phase được kẹp đồng bộ qua `BossMechanicsListener` (Phase 2 `<65%`, mở khóa Ultimate `<45%`, Enrage `<35%`).
+- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
 - Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).

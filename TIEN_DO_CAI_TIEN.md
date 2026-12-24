@@ -218,7 +218,7 @@ Mỗi lượt ghi mã hệ thống, phạm vi thay đổi, bằng chứng, phầ
 - Cả 8 lượt đạt trên bản V4 hợp nhất. Đã chạy validate, check_spirit_models, check_v4_dependencies, check_v4_ai, check_boss_v4, check_v4_sanctuaries và check_v4_rituals ở hai chế độ mặc định và --fluids. GameTest kiểm tra 20 chặng, 4 hồn, 12 chiêu, 15 chuyên môn, nhật ký và chia EXP nhóm.
 - Paper 220 và client 26.3 trên sân phẳng riêng. Gọi goto_sentinel hai lần mỗi hệ bằng lệnh, đếm đúng một tương tác mỗi hệ và bốn gốc model. Chuột phải mở đúng bảng năm chặng của Ignis Warden, Tideborn Warden, Gale Sentinel và Rootwarden. Đã dọn sân phụ và trả nhân vật về vị trí ban đầu.
 - [x] Rút gọn nhãn nút bắt đầu, gợi ý và làm lại bị cắt ở cửa sổ 1180×812, GUI 2.
-- [ ] Kiểm tra 49 cảnh báo thiếu tham chiếu particle ở 32 model mắt, 11 model vật phẩm khác và 6 model bàn tế trong log client.
+- [x] Đã sửa thiếu tham chiếu `particle` trên `42` model 3D trong `resourcepack/` (`32` mắt Ender + `10` vũ khí/khiên/relic) và `6` model bàn tế trong `tools/v4_terrain.py`, kèm guard chống tái phát ở `tests/validate.py` & `tests/check_boss_v4.py` (`0` model thiếu `particle`). *(Chờ xác nhận log sạch lại khi mở client thật.)*
 - [ ] Thử trên địa hình tự nhiên với đủ plugin. Bốn hàm goto_sentinel đặt hộ vệ mới cách 16 khối theo trục X, cùng độ cao, không kiểm tra nền hoặc khoảng trống. Chưa xác nhận lỗi kẹt thực tế.
 
 ## Chữ thông báo nhỏ hơn
@@ -308,3 +308,10 @@ Cài đồng thời JAR Core và datapack, giữ boss-system.enabled=true. Core 
 - [x] Rút gọn thành [26 điểm](tests/LUOT_CHOI.csv), [kịch bản Creative](tests/CHOI_THAT.md) và [lệnh TP, cấp lễ vật](tests/TIM_DUONG.txt). Đã đối chiếu 26 ID công trình và 6 bảng loot với ZIP V4.
 - [ ] Vào thẳng boss và sự kiện bằng lệnh, dùng Survival khi cần kích hoạt và kiểm tra thưởng. Chỉ đào sâu khi có lỗi.
 - [x] [Test nhanh kỹ năng và pha](tests/KET_QUA_PHASE.md) trên sân thử bằng lệnh. Paper ghi đủ 22 pha 2, 14 pha 3 và 22 lần test hạ boss. GameTest đạt 55 chiêu chính và chiêu hỗ trợ CovenStar. Không tính là đã tới 26 công trình.
+
+## Đợt cải tiến kỹ thuật ngoại tuyến (Phần A · 24/12/2026)
+- [x] Sửa `48` model 3D thiếu khóa `particle` (`32` mắt Ender, `10` vũ khí/khiên/relic, `6` bàn tế) và thêm kiểm tra chống tái phát vào `tests/validate.py` & `tests/check_boss_v4.py`.
+- [x] Dọn `3` cảnh báo Gradle `by project` deprecation ở `TripMonogatariCore/build.gradle.kts` và bổ sung `CuriosRulesTest.java` (slot lookup, parse `custom_data` `curios_pouch`, trần chỉ số B2).
+- [x] Chạy lại `prepare_boss_v4.py --local` (`3.398` hàm boss, `0` lỗi + `CheckV4Bubbles`), `check_v4_rituals.py --local`, `--fluids` và `check_v4_load.py --local --worldgen` (`40` điểm trên `2` seed). Đối chiếu `227/227` `item_model` trong `loot_table`/`recipe` và `MANIFEST_26_3.json` (`29` DP, `2` RP, `0` trùng, `0` thiếu SHA-512).
+- [x] Làm sạch Wiki cho người đọc: ẩn nguồn `source-code` (`STATUS.md`, `tools/*`), ẩn badge trạng thái dev, ẩn link GitHub ở chân trang, bỏ nhãn `Model 3D` / `Tầng chạy` khỏi Infobox, dọn thuật ngữ dev ở `34+` trang Boss/Giáp/Cơ chế, đồng bộ hướng dẫn **Shift kép** và `/trigger tm_dialog`. Sửa đường dẫn Windows cứng ở `tools/sync_wiki_content.py`.
+- [ ] Các mục chơi thử trực tiếp trên Paper 26.3 + Vanilla Client và phiếu `tests/LUOT_CHOI.csv` (`0/26`) vẫn giữ nguyên trạng thái mở cho đội chơi thử.

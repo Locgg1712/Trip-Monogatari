@@ -1,5 +1,6 @@
 {
   "textures": {
+    "particle": "trip_monogatari:item/ranged/staff_unholy_wisdom",
     "staff_unholy_wisdom": "trip_monogatari:item/ranged/staff_unholy_wisdom"
   },
   "elements": [

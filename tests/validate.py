@@ -118,7 +118,15 @@ def check_resourcepack() -> None:
             if not target or not target.exists():
                 errors.append(f"[RP-PARENT] {mpath.relative_to(ROOT)} missing parent '{parent}'")
 
-        for k, tref in (data.get("textures") or {}).items():
+        textures = data.get("textures") or {}
+        if data.get("elements"):
+            particle = textures.get("particle")
+            if not isinstance(particle, str) or not particle:
+                errors.append(f"[RP-PARTICLE] {mpath.relative_to(ROOT)} has elements but missing 'particle' texture")
+            elif particle.startswith("#") and particle[1:] not in textures:
+                errors.append(f"[RP-PARTICLE] {mpath.relative_to(ROOT)} has unresolved particle ref '{particle}'")
+
+        for k, tref in textures.items():
             if not isinstance(tref, str) or tref.startswith("#"):
                 continue
             ns, sep, path = tref.partition(":")

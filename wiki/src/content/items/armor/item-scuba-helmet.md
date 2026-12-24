@@ -3,7 +3,7 @@ id: "item-scuba-helmet"
 title: "Mũ Lặn Đồng Thau"
 slug: "items/armor/scuba-helmet"
 type: "item"
-description: "2 Giáp • +4 Oxygen Bonus • Night Vision dưới nước (native equipment/scuba.json Zero-Shader)."
+description: "2 Giáp • +4 Oxygen Bonus • Night Vision dưới nước (hiển thị trực tiếp trên Minecraft Vanilla, không cần mod hay shader)."
 category:
   - "items"
   - "armor"
@@ -34,7 +34,7 @@ updatedAt: "2026-12-19"
 ---
 
 ## Tổng Quan
-2 Giáp • +4 Oxygen Bonus • Night Vision dưới nước (native equipment/scuba.json Zero-Shader).
+2 Giáp • +4 Oxygen Bonus • Night Vision dưới nước (hiển thị trực tiếp trên Minecraft Vanilla, không cần mod hay shader).
 
 ## Cách Nhận
 5 Đồng + 1 Kính Mỏng + 2 Tảo Bẹ Khô

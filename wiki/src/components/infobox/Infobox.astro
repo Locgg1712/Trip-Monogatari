@@ -65,7 +65,6 @@ if (article.type === 'item') {
   push('Rig 3D', article.rigInfo);
 } else if (article.type === 'boss') {
   push('Boss ID', article.entityId, { mono: true });
-  push('Model 3D', article.modelId, { mono: true });
   push('Cấp bậc', article.bossTierLabel);
   push('Máu cơ bản (1P)', article.health?.toLocaleString('vi-VN'), { suffix: ' HP', hint: 'Chưa nhân Scaling đa người chơi' });
   push('Sát thương cơ bản', article.damage);
@@ -93,13 +92,6 @@ if (article.type === 'item') {
   push('Trạm chế tạo', article.station);
   push('Thành phẩm', `${article.result.label} ×${article.result.count}`);
 } else if (article.type === 'mechanic') {
-  const ownerMap: Record<string, string> = {
-    datapack: '100% Datapack 26.3',
-    'plugin-kernel': 'TripMonogatariCore (Minimal Kernel)',
-    hybrid: 'Datapack + Minimal Kernel Hook',
-    external: 'External Plugin',
-  };
-  push('Tầng chạy', article.systemOwner ? ownerMap[article.systemOwner] : undefined);
   for (const s of article.keyStats ?? []) push(s.label, s.value);
 } else if (article.type === 'guide') {
   const diffMap: Record<string, string> = {

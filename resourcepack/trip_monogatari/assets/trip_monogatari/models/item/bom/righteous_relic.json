@@ -1,6 +1,7 @@
 {
   "credit": "Made by Eftann",
   "textures": {
+    "particle": "trip_monogatari:item/bom/unique_longsword_holy",
     "4": "trip_monogatari:item/bom/unique_longsword_holy"
   },
   "elements": [

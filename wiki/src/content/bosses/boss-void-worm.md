@@ -3,7 +3,7 @@ id: "boss-void-worm"
 title: "Void Worm"
 slug: "bosses/void-worm"
 type: "boss"
-description: "WORLD_BOSS (Tier 4) (2,600 HP cơ bản) — chạy 100% Datapack Boss Engine (`dp_boss/*`). Ném (Q) [Ấu Trùng Hư Không] lên Bàn Tế Triệu Hồi tại Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End (The End)."
+description: "WORLD_BOSS (Tier 4) (2,600 HP cơ bản) — Ném (Q) [Ấu Trùng Hư Không] lên Bàn Tế Triệu Hồi tại Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End (The End)."
 summary: "WORLD_BOSS (Tier 4)"
 category:
   - "entities"
@@ -12,7 +12,6 @@ category:
 tags:
   - "boss"
   - "world_boss"
-  - "dp-boss"
 origin: "trip-monogatari"
 aliases:
   - "void_worm"
@@ -102,14 +101,14 @@ attacks:
     damage: 26
     radius: 16
     cooldown: 8.0
-    description: "Bán kính tác động 16 block · telegraph chuẩn Datapack Boss Engine."
+    description: "Bán kính tác động 16 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
   - name: "VoidWormCoilCrush"
     id: "VoidWormCoilCrush"
     type: "Kỹ năng 2"
     damage: 24
     radius: 9
     cooldown: 11.5
-    description: "Bán kính tác động 9 block · telegraph chuẩn Datapack Boss Engine."
+    description: "Bán kính tác động 9 block · có tín hiệu báo chiêu rõ ràng trước khi đánh."
   - name: "VoidWormRiftCollapse"
     id: "VoidWormRiftCollapse"
     type: "Tuyệt kỹ (<45% HP)"
@@ -158,12 +157,12 @@ updatedAt: "2026-12-19"
 ---
 
 ## Tổng Quan
-**Void Worm** là Boss **WORLD_BOSS (Tier 4)** trong hệ thống **20 Boss Encounter (22 rig 3D `item_display`)** của Trip Monogatari. Từ bản 2.0.0, toàn bộ Boss chạy thuần **Datapack Boss Engine (`dp_boss/*` + `BossHitboxBridgeListener`)**, không còn phụ thuộc MythicMobs hay BetterModel.
+**Void Worm** là Boss **WORLD_BOSS (Tier 4)** trong hệ thống **20 trận Boss (22 mô hình 3D)** của Trip Monogatari. Mỗi Boss sở hữu mô hình 3D riêng, hoạt ảnh ra đòn rõ ràng và nhiều vùng nhận sát thương khớp theo kích thước cơ thể.
 
 ## Vị Trí & Cách Gặp
 Ném (Q) [Ấu Trùng Hư Không] lên Bàn Tế Triệu Hồi tại Xương Rồng Hư Vô / Vết Nứt Nullscape / Lâu Đài End (The End).
 
 ## Chiến Thuật Cơ Bản
 - Tận dụng **cửa sổ Recovery / Stagger** sau các chiêu lớn hoặc chiêu Ultimate (sát thương nhận tăng `+15%` đến `+50%`).
-- Ngưỡng chuyển phase được kẹp đồng bộ qua `BossMechanicsListener` (Phase 2 `<65%`, mở khóa Ultimate `<45%`, Enrage `<35%`).
+- Boss chuyển pha rõ ràng theo mốc máu (Phase 2 `<65%`, mở khóa tuyệt kỹ `<45%`, Cuồng Nộ `<35%`) để không bị bỏ qua giai đoạn khi dồn sát thương.
 - Để nhận loot tổ đội, cần đạt ít nhất **10% tổng điểm đóng góp** và **≥ 25.0 điểm** (sát thương, hồi máu hoặc chặn đòn).

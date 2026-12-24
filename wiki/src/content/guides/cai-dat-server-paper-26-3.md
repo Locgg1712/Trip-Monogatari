@@ -38,7 +38,7 @@ sources:
 updatedAt: "2026-12-19"
 ---
 
-## Yêu Cầu Hạ Tầng (STATUS.md E1–E2)
+## Yêu Cầu Hạ Tầng Server
 - **Server:** PaperMC **26.3**, **Java 25 LTS**.
 - **RAM:** khuyến nghị **6–8 GB** cho 31 datapack và 22 rig 3D Boss Datapack.
 - **Pre-gen:** nên chạy `Chunky` bán kính `2000–3000` block Overworld trước khi mở server.

@@ -19,7 +19,7 @@ from typing import Any
 
 from PIL import Image
 
-ROOT = Path(r"c:\Users\Admin\Downloads\Trip Monogatari")
+ROOT = Path(__file__).resolve().parents[1]
 WIKI = ROOT / "wiki"
 CONTENT = WIKI / "src" / "content"
 PUBLIC_ASSETS = WIKI / "public" / "assets"

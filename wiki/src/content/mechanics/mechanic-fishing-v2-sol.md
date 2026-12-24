@@ -38,8 +38,8 @@ sources:
 updatedAt: "2026-12-19"
 ---
 
-## Quy Tắc SOL: Carrot (STATUS.md B1)
-- **Đã bỏ hoàn toàn** cộng máu tối đa (`sol_hearts`).
+## Quy Tắc Sưu Tầm Ẩm Thực (SOL: Carrot)
+- **Không còn cộng máu tối đa** từ hệ thống ẩm thực.
 - 40 món (`24` Vanilla + `16` cá Trip đầu) là mục tiêu sưu tầm Lifestyle thuần túy: `+40 EXP` mỗi 4 món (`+200 EXP` ở mốc `40/40`).
 
 ## Câu Cá Tương Tác V2

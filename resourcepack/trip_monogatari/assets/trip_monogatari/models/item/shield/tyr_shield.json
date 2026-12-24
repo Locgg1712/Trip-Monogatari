@@ -2,6 +2,7 @@
   "credit": "Made with Blockbench",
   "ambientocclusion": false,
   "textures": {
+    "particle": "trip_monogatari:item/shield/deer_shield",
     "back": "trip_monogatari:item/shield/deer_buckler_shield_shape",
     "base": "trip_monogatari:item/shield/deer_shield"
   },

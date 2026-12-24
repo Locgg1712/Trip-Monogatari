@@ -559,9 +559,11 @@ def altar_model(assets, name):
             box(x, 14, z, 1, 2, 1, "gem")
         for y, w in ((6, 5), (9, 7), (12, 5), (15, 3)):
             box(8, y, 8, w, 3, w, "gem")
+    model_textures = {key: "minecraft:block/" + tex for key, tex in textures.items()}
+    model_textures["particle"] = model_textures["stone"]
     write_json(
         assets / f"models/sanctuary/{name}.json",
-        {"textures": {key: "minecraft:block/" + tex for key, tex in textures.items()}, "elements": parts},
+        {"textures": model_textures, "elements": parts},
     )
     write_json(
         assets / f"items/sanctuary/{name}.json",

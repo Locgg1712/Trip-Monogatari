@@ -3,7 +3,7 @@ id: "item-frontier-cap"
 title: "Mũ Lông Gấu Mèo (Frontier Cap)"
 slug: "items/armor/frontier-cap"
 type: "item"
-description: "2 Giáp • +8% Tốc độ di chuyển • Native MC 26.3 equipment/frontier_cap.json (đuôi vằn phía sau mũ)."
+description: "2 Giáp • +8% Tốc độ di chuyển • Hiển thị mũ đuôi vằn ngay trên Minecraft Vanilla, không cần mod hay shader."
 category:
   - "items"
   - "armor"
@@ -34,7 +34,7 @@ updatedAt: "2026-12-19"
 ---
 
 ## Tổng Quan
-2 Giáp • +8% Tốc độ di chuyển • Native MC 26.3 equipment/frontier_cap.json (đuôi vằn phía sau mũ).
+2 Giáp • +8% Tốc độ di chuyển • Hiển thị mũ đuôi vằn ngay trên Minecraft Vanilla, không cần mod hay shader.
 
 ## Cách Nhận
 Gấu Mèo thuần hóa: Mũ Da + Đuôi Gấu Mèo

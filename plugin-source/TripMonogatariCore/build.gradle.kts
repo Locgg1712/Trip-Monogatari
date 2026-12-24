@@ -2,9 +2,9 @@ plugins {
     java
 }
 
-val pluginVersion: String by project
-val paperApiVersion: String by project
-val javaVersion: String by project
+val pluginVersion = project.property("pluginVersion") as String
+val paperApiVersion = project.property("paperApiVersion") as String
+val javaVersion = project.property("javaVersion") as String
 
 group = "com.tripmonogatari"
 version = pluginVersion

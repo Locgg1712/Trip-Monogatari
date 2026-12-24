@@ -172,6 +172,15 @@ def test_pair(local=False):
                         assert all(hypot(x - q.x, -2 - q.z) > q.radius for q in points for x in (-1, 0, 1))
         assert seen == {m.id for group in ROSTER.values() for m in group}
         assert not any("/shaders/" in name for name in rp.namelist())
+        for name in rp.namelist():
+            if name.startswith("assets/trip_monogatari/models/") and name.endswith(".json"):
+                model = json.loads(rp.read(name))
+                if model.get("elements"):
+                    textures = model.get("textures") or {}
+                    particle = textures.get("particle")
+                    assert isinstance(particle, str) and particle, f"Missing particle texture in {name}"
+                    if particle.startswith("#"):
+                        assert particle[1:] in textures, f"Unresolved particle ref {particle} in {name}"
         print(
             f"OK: 22 rigs, {len(BOSS_SPECS)} item sprites, {count} display models, {len(seen)} skill entries, {len(geometries)} patterns, UID filters, links, geometry and hit timing"
         )

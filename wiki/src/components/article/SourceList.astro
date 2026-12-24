@@ -8,6 +8,11 @@ interface Props {
 
 const { sources = [] } = Astro.props;
 
+const INTERNAL_SOURCE_RE = /(STATUS\.md|tools\/|datapack\/|plugin-source\/|resourcepack\/|specs\/|Trip Monogatari Datapack & Resource Pack|Single Source of Truth)/i;
+const filteredSources = sources.filter(
+  (src) => src.type !== 'source-code' && !INTERNAL_SOURCE_RE.test(src.title),
+);
+
 const TYPE_LABEL: Record<Source['type'], string> = {
   official: 'Chính thức',
   'in-game': 'Trong game',
@@ -17,11 +22,11 @@ const TYPE_LABEL: Record<Source['type'], string> = {
   other: 'Khác',
 };
 ---
-{sources.length > 0 && (
+{filteredSources.length > 0 && (
   <section class="source-list" aria-label="Nguồn tham khảo">
-    <h2 class="section-heading">Nguồn Tham Khảo &amp; Xác Minh</h2>
+    <h2 class="section-heading">Tham Khảo &amp; Cộng Đồng</h2>
     <ol>
-      {sources.map((src) => (
+      {filteredSources.map((src) => (
         <li>
           <span class="badge">{TYPE_LABEL[src.type]}</span>
           {src.url ? (

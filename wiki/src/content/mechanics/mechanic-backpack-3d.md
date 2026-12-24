@@ -47,4 +47,4 @@ updatedAt: "2026-12-19"
 - **Bậc III:** 27 ô (`8 Vàng`)
 - **Bậc IV:** 45 ô (`8 Kim Cương`)
 - **Bậc V:** 90 ô / 2 trang (`8 Netherite`)
-- **Bậc VI:** 180 ô / 4 trang (`3 Sao Nether + 1 vật phẩm đặc biệt`, mở 11 skin 3D lưu SQLite)
+- **Bậc VI:** 180 ô / 4 trang (`3 Sao Nether + 1 vật phẩm đặc biệt`, mở khóa 11 giao diện 3D riêng được lưu giữ vĩnh viễn theo nhân vật)

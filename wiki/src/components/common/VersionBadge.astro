@@ -1,5 +1,5 @@
 ---
-import { formatVersionRange, getOriginMeta, verificationLabel } from '@/lib/versions';
+import { formatVersionRange, getOriginMeta } from '@/lib/versions';
 import type { OriginKey, ArticleData } from '@/lib/validation';
 
 interface Props {
@@ -14,24 +14,17 @@ const {
   gameVersions,
   projectVersions,
   origin = 'trip-monogatari',
-  verification,
   status = 'published',
 } = Astro.props;
 
 const gameText = formatVersionRange(gameVersions);
 const projText = formatVersionRange(projectVersions);
 const originMeta = getOriginMeta(origin);
-const verText = verificationLabel(verification);
 ---
 <div class="version-badges">
   <span class="badge info" title="Phiên bản Minecraft áp dụng">MC {gameText}</span>
   {projText && <span class="badge primary" title="Phiên bản dự án Trip Monogatari">Trip v{projText}</span>}
-  <span class={`badge origin-${originMeta.tone}`} title={`Nguồn gốc: ${originMeta.label}`}>{originMeta.shortLabel}</span>
-  {verText && (
-    <span class={`badge ${verification === 'tested' ? 'success' : verification === 'proposed' ? 'warning' : 'primary'}`} title="Trạng thái xác minh dữ liệu">
-      {verText}
-    </span>
-  )}
+  <span class={`badge origin-${originMeta.tone}`} title={`Gói nội dung: ${originMeta.label}`}>{originMeta.shortLabel}</span>
   {status === 'deprecated' && (
     <span class="badge danger" title="Nội dung đã cũ hoặc đã được thay thế">Đã cũ (Deprecated)</span>
   )}

@@ -12,7 +12,6 @@ tags:
   - "whq-v2"
   - "hell"
   - "armor"
-  - "native-equipment"
 origin: "trip-monogatari"
 icon: "/assets/icons/whq/hell_boots.png"
 pixelArt: true
@@ -52,7 +51,7 @@ updatedAt: "2026-12-19"
 ---
 
 ## Ngoại Hình Zero-Shader
-Sử dụng cơ chế native MC 26.3 `equipment/hell.json` — không cần OptiFine, không cần shader.
+Hiển thị bộ giáp riêng ngay trên nhân vật ở Minecraft Vanilla — không cần OptiFine hay cài thêm shader.
 
 ## Quy Tắc An Toàn
 - Toàn bộ 3 nhánh có chỉ số giáp đồng nhất **20 Armor / 12 Toughness / 40% KB Resistance**.

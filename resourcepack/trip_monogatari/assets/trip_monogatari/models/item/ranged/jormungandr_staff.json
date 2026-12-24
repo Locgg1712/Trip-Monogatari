@@ -1,5 +1,6 @@
 {
   "textures": {
+    "particle": "trip_monogatari:item/ranged/staff_black_snake_staff",
     "staff_black_snake_staff": "trip_monogatari:item/ranged/staff_black_snake_staff"
   },
   "elements": [

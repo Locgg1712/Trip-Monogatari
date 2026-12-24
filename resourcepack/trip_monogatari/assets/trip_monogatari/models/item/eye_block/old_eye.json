@@ -1,5 +1,6 @@
 {
   "textures": {
+    "particle": "trip_monogatari:item/eye_block/old_eye",
     "eye": "trip_monogatari:item/eye_block/old_eye"
   },
   "elements": [

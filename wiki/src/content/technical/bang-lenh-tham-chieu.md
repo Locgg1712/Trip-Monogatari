@@ -31,10 +31,12 @@ updatedAt: "2026-12-19"
 | Lệnh / Tương tác | Chức năng |
 |---|---|
 | `/menu` (`/trip`, `/tm`) | Mở Sổ Tay Hub 26.3 & Bảng Điều Khiển RPG |
+| `/trigger tm_dialog` | Mở nhanh menu chọn tộc, cây nghề & HUD bằng chat (tiện cho nhân vật cũ) |
 | `/char` (`/nhanvat`) | Mở Hồ Sơ **5 Chức Nghiệp Độc Lập** & Linh Giới |
 | `/quest` (`/nhiemvu`) | Mở Sổ Nhiệm Vụ & tiến trình Thành Tựu (hoặc phím `L`) |
 | `/trigger tm_spirit` | Mở Nhật Ký Linh Giới (Spirit Realm) |
 | `/trigger tm_skill_cfg` | Bảng Chỉnh Kỹ Năng (3 chế độ Cast + 3 kiểu Skill HUD) |
+| `Shift kép` *(hoặc + `A` / `D`)* | Thi triển nhanh kỹ năng nguyên tố ô 1 / 2 / 3 (không cần ấn hotbar) |
 | `/trigger tm_titles` | Bật/tắt tên vùng đất Traveler's Titles |
 | `/graves` (`/trip grave`) | Mở GUI Bia Mộ 3D GravesX |
 | `Lodestone` (Chuột Phải) | Đăng ký & dịch chuyển Waystone (tối đa 16 điểm, CD 45s) |
@@ -46,4 +48,4 @@ updatedAt: "2026-12-19"
 | Lệnh | Chức năng |
 |---|---|
 | `/tmtest` | Dịch tới Đền thật, spawn nhanh, xem VFX & dọn dẹp 20 Boss |
-| `/trip admin <race\|element> <player> <VAL>` | Ghi đè Tộc / Nguyên Tố (có ghi `profile_audit_log`) |
+| `/trip admin spirit <player> <VAL>` | Quản trị đặt lại / điều chỉnh Linh Hồn Nguyên Tố (có lưu nhật ký) |

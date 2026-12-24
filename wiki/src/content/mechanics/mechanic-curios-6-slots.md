@@ -41,7 +41,7 @@ sources:
 updatedAt: "2026-12-19"
 ---
 
-## Trần Chỉ Số (STATUS.md B2)
-- `max-health: 0.0` và `attack-damage: 0.0` (giữ mở trần để không chặn thành tựu `+10 Max Health` của Stellarity).
-- Vẫn giữ trần `armor: 6.0`, `movement-speed-mult: 0.20`, `luck: 4.0`, `entity-interaction-range: 0.5`.
-- Chặn đưa trinket của Stellarity vào ô Curios.
+## Giới Hạn Chỉ Số Cân Bằng
+- **Máu tối đa & Sát thương:** giữ **mở không giới hạn** để không cản trở thành tựu `+10 Máu tối đa` của nhánh Stellarity.
+- **Giáp:** tối đa `+6.0` · **Tốc độ chạy:** tối đa `+20%` · **May mắn (Luck):** tối đa `+4.0` · **Tầm tương tác:** tối đa `+0.5 block`.
+- Không thể lắp phụ kiện của Stellarity vào khoang Curios (tránh cộng dồn sai quy tắc).
