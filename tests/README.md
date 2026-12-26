@@ -41,6 +41,17 @@ Riêng hồ sơ offline `test` trên server nội bộ, đổi `online-mode=fals
 
 Đặt file trước khi sinh thế giới lần đầu.
 
+Với world thử đã có sẵn, xác nhận độ khó riêng từng chiều sau khi Paper khởi động. Trên seed kiểm định, Overworld trả Normal nhưng các chiều khác vẫn trả Peaceful. Điều này có thể chặn boss thù địch kể cả khi bàn tế nhận vật phẩm.
+
+```text
+execute in minecraft:overworld run difficulty
+execute in minecraft:the_nether run difficulty
+execute in minecraft:the_end run difficulty
+execute in trip_monogatari:spirit_realm run difficulty
+```
+
+Trên server thử, nếu một chiều trả Peaceful, thêm ` normal` vào cuối dòng tương ứng và kiểm tra lại trước khi kết luận lỗi spawn.
+
 | Vị trí trong TripTest | File |
 |---|---|
 | `plugins/` | `TripMonogatariCore-1.0.0.jar` cùng bản với datapack |

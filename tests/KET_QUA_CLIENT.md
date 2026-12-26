@@ -48,3 +48,18 @@ Thủy 1 và 3 giữ hồi chiêu bằng 0 trên nền khô, chạy sau khi đ�
 | Có tm.sa_cast nhưng chưa thấy boss khi đo lại | B17, B20 |
 
 Chi tiết tọa độ trong LUOT_CHOI.csv. B04, B05 và B12 có room_guard bằng 0 trước khi dọn. Chỉ thay khối cản trong vùng 3×4×3 quanh marker bằng không khí. Với B14 và B15 chỉ thay tuyết bằng không khí hoặc cỏ biển bằng nước trong vùng 5×6×5. Thử lại trên world chưa chỉnh để xác nhận bản sửa sau này. Không tự xóa khối trên server người chơi. Chưa có bản sửa địa hình trong lượt này.
+
+## Kiểm tra lại độ khó và 20 chặng
+
+Kết quả mới thay thế bốn trường hợp chưa thấy boss. Paper trả Normal ở Overworld nhưng Peaceful tại Nether, End và Linh Giới. Sau khi đặt Normal cho từng chiều trên máy thử, Farseer xuất hiện ngay tại sân (420 HP), Blazing Devil 920 HP, Warped Mosco và Void Worm cùng 760 HP. Đã gặp boss tại 15/20 sân không sửa địa hình và 5/20 sân sau khi dọn khối. Chưa xác nhận trường hợp tự chết trong cấu hình thật của người chơi.
+
+Gọi trực tiếp stage_a_start đến stage_e_start tại sân từng hệ, tài khoản test ở Spectator. Đọc tm.sr_trial_stage từ 1 đến 5 và đếm interaction có tag tm.trial_ent trong 48 khối. Dọn thực thể thử sau từng hệ. Chưa xác nhận tương tác, thắng, nhận linh hồn hoặc liên kết từ lượt này.
+
+| Hệ | A | B | C | D | E |
+|---|---:|---:|---:|---:|---:|
+| Hỏa |3|5|3|3|3|
+| Thủy |3|4|4|3|1|
+| Thổ |4|6|5|2|3|
+| Phong |3|4|3|2|2|
+
+Trong Nether, Paper báo lỗi đọc carriedBlockState dùng Name. Sau khi đổi thành id, build và nạp lại ZIP, chạy bốn hàm conv_enderman trên thực thể thử. Đọc lại lần lượt shroomlight, sculk, blue_ice và chiseled_sandstone đúng như dự kiến.

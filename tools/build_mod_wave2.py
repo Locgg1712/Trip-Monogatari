@@ -479,7 +479,7 @@ def build_module1_mobs() -> None:
             f"tag @s add tm.w2_end_{kind}",
             f'data modify entity @s CustomName set value {{"text":"{name}","color":"{color}","bold":true}}',
             f'data modify entity @s DeathLootTable set value "{NS}:entities/mod_wave2/enderman_{kind}"',
-            f'data modify entity @s carriedBlockState set value {{Name:"{block}"}}',
+            f'data modify entity @s carriedBlockState set value {{id:"{block}"}}',
             f"attribute @s minecraft:max_health base set {float(hp)}",
             f"data modify entity @s Health set value {float(hp)}f",
             f"attribute @s minecraft:attack_damage base set {dmg}",
