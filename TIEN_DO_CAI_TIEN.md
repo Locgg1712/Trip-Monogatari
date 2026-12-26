@@ -1,9 +1,17 @@
 # Trip Monogatari · Tiến độ cải tiến toàn dự án
 [Hướng dẫn mở Legacy Launcher và dựng server Paper thử nội bộ](tests/README.md)
 
-**Nhánh** `codex/boss-remaster-v4` · **Mốc đối chiếu ban đầu** `e1152cd` · **Toàn dự án** `IMPLEMENTING`
+**Nhánh** `codex/live-qa-26-3` · **Mốc đối chiếu ban đầu** `e1152cd` · **Toàn dự án** `IMPLEMENTING`
 
 Đọc bảng này để chọn việc tiếp theo và xem bằng chứng đã có. [STATUS.md](STATUS.md) giữ số liệu và quyết định cân bằng đã khóa. [Kiến trúc](.ai/DATAPACK_FIRST_ARCHITECTURE.md) và [ngoại lệ plugin](.ai/PLUGIN_EXCEPTION_REGISTER.md) quy định phần việc của datapack, RP và Java. Bản thử V4 dựng riêng, có khác biệt với các mốc V2/V3 còn ghi trong STATUS.
+
+## Khảo sát Paper 26.3 tại 13923dc · TESTING
+
+[Nhật ký client](tests/KET_QUA_CLIENT.md) · [26 địa điểm](tests/LUOT_CHOI.csv). Bản sao thế giới dùng loot thử và thiếu GravesX.
+
+- G01–06 đã quan sát, gồm bốn hộ vệ. Tại Normal theo từng chiều, 15/20 sân có boss trên địa hình gốc. B04, B05, B12, B14 và B15 chỉ có boss sau khi dọn khối trên bản sao. Cần thử lại trên địa hình nguyên trạng.
+- Spectator gọi riêng 20 chặng và đếm thực thể. Cần chơi từ hội thoại đến nhận và liên kết linh hồn, vào lại kiểm tra dữ liệu và thử hai người cùng sân. Ưu tiên Phong vì sàn thử cũ có Zephyra nhưng thiếu mốc sân.
+- Đã đo hồi chiêu 12 ô bằng lệnh. Cần đo sát thương, thử phím thật từng hệ và so sánh năm nghề cùng cấp. Mở cây bằng L sau khi cấp nút chưa xác nhận được quá trình lên nghề.
 
 **Đang ở đâu?** Đã duyệt kiến trúc **20/20 đấu trường** qua ảnh Minecraft Java 26.3 trên thế giới phẳng. Giữ nguyên thiết kế. Ưu tiên đối chiếu gói cài và thử chiến đấu trên Paper 26.3 với Vanilla Client.
 
@@ -314,7 +322,7 @@ Cài đồng thời JAR Core và datapack, giữ boss-system.enabled=true. Core 
 - [x] Dọn `3` cảnh báo Gradle `by project` deprecation ở `TripMonogatariCore/build.gradle.kts` và bổ sung `CuriosRulesTest.java` (slot lookup, parse `custom_data` `curios_pouch`, trần chỉ số B2).
 - [x] Chạy lại `prepare_boss_v4.py --local` (`3.398` hàm boss, `0` lỗi + `CheckV4Bubbles`), `check_v4_rituals.py --local`, `--fluids` và `check_v4_load.py --local --worldgen` (`40` điểm trên `2` seed). Đối chiếu `227/227` `item_model` trong `loot_table`/`recipe` và `MANIFEST_26_3.json` (`29` DP, `2` RP, `0` trùng, `0` thiếu SHA-512).
 - [x] Làm sạch Wiki cho người đọc: ẩn nguồn `source-code` (`STATUS.md`, `tools/*`), ẩn badge trạng thái dev, ẩn link GitHub ở chân trang, bỏ nhãn `Model 3D` / `Tầng chạy` khỏi Infobox, dọn thuật ngữ dev ở `34+` trang Boss/Giáp/Cơ chế, đồng bộ hướng dẫn **Shift kép** và `/trigger tm_dialog`. Sửa đường dẫn Windows cứng ở `tools/sync_wiki_content.py`.
-- [ ] Các mục chơi thử trực tiếp trên Paper 26.3 + Vanilla Client và phiếu `tests/LUOT_CHOI.csv` (`0/26`) vẫn giữ nguyên trạng thái mở cho đội chơi thử.
+- [x] Đã ghi nhận 26/26 địa điểm trong [phiếu khảo sát](tests/LUOT_CHOI.csv). Xem các lỗi còn mở ở phần đầu.
 
 ## Đợt sửa Sách Công Thức Bàn Chế Tạo (36/36) & làm giàu Wiki cho người chơi (24/12/2026)
 - [x] 08 · **Sửa lỗi 0/36 công thức không hiện ở Sách Công Thức Bàn Chế Tạo 3×3:** bổ sung khóa `"category"` (`equipment` / `misc`) cho `11` công thức còn thiếu cả trong JSON lẫn `3` bộ sinh (`tools/build_step3_12_eyes.py`, `tools/build_step6_sol_fishing.py`, `tools/build_step4_20_bosses.py`). Tạo `function/recipes/unlock_all.mcfunction` mở khóa đủ `36/36` công thức `trip_monogatari:*`, móc một lần mỗi người chơi trong `function/loop/player/main_1s.mcfunction`, dọn tag ở `_cmd/uninstall.mcfunction`. Thêm kiểm tra chống tái phát `[RECIPE-BOOK]` trong `tests/validate.py`.
@@ -325,11 +333,11 @@ Cài đồng thời JAR Core và datapack, giữ boss-system.enabled=true. Core 
   - Thêm mới: **26 Phù Phép Mới**, **Sinh Tồn / Nhiệt Độ / Waystones (16 điểm) & 92 Thành Tựu**, **3 Khuôn Rèn WHQ (Echo / Wither / Prismatic)**, **3 Mảnh Linh Giới & Bản Đồ Rách**, **5 Thánh Địa Linh Giới & Bản Đồ 20 Đấu Trường Boss**.
   - Làm dày nội dung thật từ dữ liệu game: **Tứ Nguyên Tố** (12 kỹ năng + hồi chiêu, 20 chặng thử thách, 4 sự kiện thiên văn), **Câu Cá V2** (đủ 28 cá Trip + 12 cá End, 4 cần câu, minigame, danh sách 40 món ẩm thực thưởng EXP — không cộng HP), **5 Chức Nghiệp** (đủ 60 nút kỹ năng & 15 chuyên tinh bậc 4), **WHQ V2 & Bàn Tế Rèn 3D**, **Ba Lô 3D** (6 bậc + 16 skin), `4` trang khối, `5` trang quần xã, `4` trang công trình, `14` trang sinh vật (gồm 5 chiêu Rồng Ender True Ending, 5 nghề Ếch Ribbits, Wildlife, 8 biến thể Creeper/Enderman, 8 Linh Thể/Hộ Vệ) và **Lộ Trình Tân Thủ A–Z**.
   - Cập nhật thanh điều hướng bên (`wiki/src/data/navigation.ts`).
-- [ ] Kiểm thử trực tiếp trên client thật (mở Sách Công Thức Bàn Chế Tạo xanh lá trong game và xác nhận hiển thị giao diện Wiki đã triển khai) vẫn giữ mở; `tests/LUOT_CHOI.csv` giữ nguyên `0/26` `CHƯA CHẠY`.
+- [ ] Kiểm thử trực tiếp trên client thật (mở Sách Công Thức Bàn Chế Tạo xanh lá trong game và xác nhận hiển thị giao diện Wiki đã triển khai) vẫn giữ mở.
 
 ## Đợt cải tiến hiệu ứng 12 Mắt Ender xoay ngoài cổng & phím nhanh kỹ năng (24/12/2026)
 - [x] 13 · **Thay hiệu ứng mở cổng cũ bằng 12 quả cầu mắt 3D bay xoáy thuần Datapack (`tools/build_portal_orbit.py`):** xóa bỏ `swap_orbiting_eyes` / `swap_orbiting_macro` (triệt tiêu luôn **12 cảnh báo `armor_stand`** cũ của `dp_lint`). Thay bằng `spawn_orbs_macro`, `29` keyframe mở cổng **6 giây** (`anim/f_01..29`: nhấc khỏi khung → xoáy tụ lực → bùng nổ mở cổng) và `36` bước xoay lơ lửng vĩnh viễn ngoài rìa cổng (`orbit/s_00..35`, `teleport_duration: 4`, tự dọn khi vỡ cổng, tắt khi xa >36 block). Thêm chốt `[PORTAL-ORBIT]` vào `tests/validate.py`.
 - [x] 05 · **Chuyển điều khiển kỹ năng Nguyên Tố sang tổ hợp phím Vanilla (giữ nguyên `F` thường cho tay phụ):** **`Shift + F`** (Ô 1) · **`S + F`** (Ô 2) · **`W + F`** (Ô 3) *(vẫn giữ `Shift + A/D + F` → Ô 2/3 & dự phòng Shift kép)* + đăng ký **`data/minecraft/tags/dialog/quick_actions.json`** để mở bảng kỹ năng bằng phím **`G`** (người chơi đổi sang **`R`** trong Điều khiển → Quick Actions). Bỏ ép giữ Sneak khi khởi động `Dragon's Breath` / `Air Shield` / `Seismic Stomp` (thêm 3 tick ân hạn thả phím di chuyển cho `Dragon's Breath` nhưng vẫn hủy nếu di chuyển sau đó). Đồng bộ `SpiritSoulListener.java`, `SkillSwapTest.java`, `tools/v4_player.py`, `tools/build_element_skill_hud.py`, `tools/build_wave_d1_spirit_awakening.py`, Wiki và `README.md`.
-- [ ] Chơi thử trực tiếp trên Paper 26.3 + Vanilla Client 26.3 để duyệt cảm giác bấm `Shift+F / S+F / W+F / G` (và `F` thường đổi tay phụ) cùng độ mượt của 12 quả cầu mắt bay xoay quanh cổng End; `tests/LUOT_CHOI.csv` giữ nguyên `0/26`.
+- [ ] Kiểm tra bấm nhanh Shift+F và độ mượt của 12 mắt quanh cổng End. Từ 0fc1231, F đổi tay, giữ Shift rồi bấm F để dùng chiêu đang chọn. S+F và W+F đã bỏ.
 
 
