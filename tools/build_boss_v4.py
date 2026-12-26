@@ -76,6 +76,8 @@ def common(dp):
     trial.patch(
         "handle_anchor_death",
         "function trip_monogatari:dp_boss/bar_remove",
+        # Shogun has a separate death animation and no arena anchor tag.
+        f"execute unless entity @s[tag=tm.dp_despawning] run {CALL}start_cooldown\n"
         f"execute if entity @s[tag=tm.v4.anchor] run {CALL}cleanup\nfunction trip_monogatari:dp_boss/bar_remove",
     )
     # Both watchdogs run every two ticks. Allow a second for chunk transitions.
@@ -87,9 +89,12 @@ def common(dp):
             f"execute if score @s tm.clock matches 10.. if score {alive} tm.misc matches 0 run",
         ]))
     fn(
-        "cleanup",
+        "start_cooldown",
         "scoreboard players operation #defeated tm.boss_uid = @s tm.boss_uid",
-        "execute unless entity @s[tag=tm.dp_despawning] as @e[type=marker,tag=tm.v4.site] if score @s tm.boss_uid = #defeated tm.boss_uid run scoreboard players set @s tm.sa_cd 6000",
+        "execute as @e[type=marker,tag=tm.v4.site] if score @s tm.boss_uid = #defeated tm.boss_uid run scoreboard players set @s tm.sa_cd 6000",
+    )
+    fn(
+        "cleanup",
         f"{trial.CALL}clear with storage trip_monogatari:dp_boss",
         "scoreboard players operation #v4 tm.boss_uid = @s tm.boss_uid",
         CALL + "clear_prop",

@@ -91,3 +91,43 @@ Trước sửa, hàm scaling chia máu cho giới hạn cơ sở thay vì giới
 ### Grimgar — kiểm tra thưởng khi quay lại
 
 Paper 26.3, người chơi test qua giao thức. Sau lần hạ thứ hai tại điểm tự nhiên, clear với số lượng 0 đếm được 2 trophy_grimgar_bugbear. Khi hồi còn 4947 tick, chuyển Survival và dịch chuyển ra 1744 rồi về 1728. Sau 6 giây vẫn 2 cúp và không có core Grimgar trong 25 khối. Chưa thử rời hẳn phạm vi tải chunk ở bước này. Thử riêng loot spawn trên cao 20 lần được tổng 44 vật phẩm, đã dọn tại chỗ. Đây là mẫu nhỏ, chưa xác minh tỉ lệ từng món.
+
+### Kiểm tra tiếp 14 sân trên Paper 26.3
+
+Dùng cùng seed và tọa độ trong LUOT_CHOI.csv, máy thử cục bộ có Core và gói test_only cho các phụ thuộc loot. Client giao thức test dịch chuyển bằng lệnh, vào Survival với Kháng cự, dùng damage player_attack nhiều lần qua khóa pha. Đếm core theo loại trong 45 khối. Khi bộ đếm gần 6000, rút xuống 65 để kiểm tra trước và sau khi hết hạn. Với bàn tế, thả lại lễ sau khi hết hạn. Các phép thử này không đánh giá độ khó khi chơi tay hoặc xác nhận mọi chiêu đã diễn ra.
+
+#### B06 Shogun
+
+- [x] Tái hiện trên bản 46aaebf. Sau khi người chơi nhận thành tựu, marker tm.guard_claimed_master_samurai chỉ còn tm.boss_uid 116, thiếu tm.sa_cd ngay cả khi tải lại chunk.
+- [x] Tách đặt hồi khỏi phần dọn hiệu ứng arena. Shogun có hoạt ảnh chết riêng và thiếu tag tm.v4.anchor. Bản mới đối chiếu UID ở bước xử lý chết trước khi chuyển sang hoạt ảnh, bỏ qua despawn.
+- [x] Build, check_v4_player, check_boss_v4 và validate. Bổ sung kiểm tra thứ tự xử lý và khớp UID.
+- [x] Trên máy thử thứ hai, cùng seed và trần 1024, hạ Shogun ở sân mới. Còn 5966 tick sau khi chết. Rút xuống 65, còn 37 chưa thấy boss, sau đó đúng một Shogun 1024 HP.
+
+Sân trên thế giới cũ đã kẹt từ trước bản sửa không tự nhận bộ đếm. Chỉ dùng lệnh quản trị sau khi kiểm tra sân đã tải, Shogun thực sự chết và không còn trận đang diễn ra. Đứng trong phạm vi 12 khối từ tâm sân. Lệnh bỏ qua sân đã có bộ đếm và sẽ chờ 6000 tick.
+
+```mcfunction
+execute as @n[type=marker,tag=tm.guard_claimed_master_samurai,tag=tm.v4.site,distance=..12] at @s unless score @s tm.sa_cd matches 0.. unless entity @e[tag=tm.bid.master_samurai,tag=tm.dp_boss_core,distance=..96] unless entity @e[tag=tm.bid.master_samurai,tag=tm.dp_anchor,distance=..96] run scoreboard players set @s tm.sa_cd 6000
+```
+
+Trên máy thứ nhất, lệnh khôi phục tại tọa độ Shogun đã đặt lại 6000 tick. Chưa đợi hết lần khôi phục này.
+
+#### Số đo khi thử hồi rút ngắn
+
+B02, B06 và B13 đã chạy trên bản sửa Shogun. Các sân khác trong bảng chạy trên bản 46aaebf. B13 kiểm cả ba chị em theo tên. Cột giữa là thời gian còn lại khi xác nhận không có boss.
+
+| Sân | Tick sau khi hạ | Tick khi sân trống | Máu sau khi hồi |
+|---|---:|---:|---:|
+| B02 court_royal_guard | 5964 | 36 | 320.0 |
+| B03 court_mega_knight | 5964 | 37 | 680.0 |
+| B06 court_master_samurai | 5966 | 37 | 1024.0 |
+| B07 court_redstone_golem | 5965 | 37 | 900.0 |
+| B08 court_the_immortal | 5965 | 37 | 620.0 |
+| B09 court_morbex_feared | 5965 | 37 | 820.0 |
+| B10 court_blighted_marrow | 5965 | 37 | 860.0 |
+| B11 court_magnetron | 5965 | 36 | 460.0 |
+| B13 sanctuary_witch_sister | 5980 | 37 | 320 + 260 + 260 |
+| B16 court_blazing_devil | 5963 | 38 | 920.0 |
+| B17 sanctuary_warped_mosco | 5965 | 37 | 1024.0 |
+| B18 sanctuary_luxtructosaurus | 5965 | 37 | 1024.0 |
+| B19 court_farseer | 5965 | 37 | 420.0 |
+| B20 sanctuary_void_worm | 5965 | 37 | 1024.0 |

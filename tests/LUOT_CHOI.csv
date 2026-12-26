@@ -6,22 +6,22 @@ G04,moonwell_sanctum,ĐÃ XEM,Tideborn Warden 461.5 78 741.5
 G05,skyborne_monastery,ĐÃ XEM,Gale Sentinel 1491.5 108 1179.5
 G06,rootbound_citadel,ĐÃ XEM,Rootwarden 789.5 81 -620.5
 B01,court_mimic,ĐÃ THỬ HỒI,953.5 67 -584.5 một Mimic hồi sau 6000 tick
-B02,court_royal_guard,ĐÃ GẶP,-422.5 109 -758.5 giữ 320 HP và hạ người chơi
-B03,court_mega_knight,ĐÃ GẶP,-1096.5 80.0 -2984.5 680 HP
+B02,court_royal_guard,ĐÃ THỬ HỒI,-422.5 109 -758.5 giữ 320 HP và hạ người chơi. Thử hồi rút ngắn: 5964 tick sau hạ. Còn 36 tick sân trống. Hồi 320.0 HP.
+B03,court_mega_knight,ĐÃ THỬ HỒI,-1096.5 80.0 -2984.5 680 HP. Thử hồi rút ngắn: 5964 tick sau hạ. Còn 37 tick sân trống. Hồi 680.0 HP.
 B04,court_grimgar_bugbear,ĐẠT PAPER,Đã thử hồi rút ngắn. Trước sửa 343.5 70.0 1721.5 Lá thông chặn. Dọn 9 khối mới xuất hiện 680 HP
 B05,court_fair_challenger,ĐẠT PAPER,Đã thử hồi rút ngắn. Trước sửa -4632.5 71.0 -2902.5 Tuyết chặn. Dọn 9 khối mới xuất hiện 360 HP
-B06,court_master_samurai,ĐÃ GẶP,5351.5 122.0 -4470.5 1024 → 1023 HP chưa xác định nguồn sát thương
-B07,court_redstone_golem,ĐÃ GẶP,7111.5 165.0 -7846.5 900 HP
-B08,court_the_immortal,ĐÃ GẶP,-4472.5 62.0 7575.5 620 HP
-B09,court_morbex_feared,ĐÃ GẶP,-7384.5 118.0 -1142.5 820 HP
-B10,court_blighted_marrow,ĐÃ GẶP,-630.5 63.0 1993.5 860 HP
-B11,court_magnetron,ĐÃ GẶP,1865.5 -15.0 1847.5 460 HP
+B06,court_master_samurai,ĐÃ THỬ HỒI,5351.5 122.0 -4470.5 1024 → 1023 HP chưa xác định nguồn sát thương. Thử hồi rút ngắn: 5966 tick sau hạ. Còn 37 tick sân trống. Hồi 1024.0 HP.
+B07,court_redstone_golem,ĐÃ THỬ HỒI,7111.5 165.0 -7846.5 900 HP. Thử hồi rút ngắn: 5965 tick sau hạ. Còn 37 tick sân trống. Hồi 900.0 HP.
+B08,court_the_immortal,ĐÃ THỬ HỒI,-4472.5 62.0 7575.5 620 HP. Thử hồi rút ngắn: 5965 tick sau hạ. Còn 37 tick sân trống. Hồi 620.0 HP.
+B09,court_morbex_feared,ĐÃ THỬ HỒI,-7384.5 118.0 -1142.5 820 HP. Thử hồi rút ngắn: 5965 tick sau hạ. Còn 37 tick sân trống. Hồi 820.0 HP.
+B10,court_blighted_marrow,ĐÃ THỬ HỒI,-630.5 63.0 1993.5 860 HP. Thử hồi rút ngắn: 5965 tick sau hạ. Còn 37 tick sân trống. Hồi 860.0 HP.
+B11,court_magnetron,ĐÃ THỬ HỒI,1865.5 -15.0 1847.5 460 HP. Thử hồi rút ngắn: 5965 tick sau hạ. Còn 36 tick sân trống. Hồi 460.0 HP.
 B12,court_forsaken,ĐẠT PAPER,Đã thử hồi rút ngắn. Trước sửa -696.5 -40.0 361.5 Sculk chặn. Dọn cảm biến và 2 lớp vân mới xuất hiện 1012 HP
-B13,sanctuary_witch_sister,ĐÃ GẶP,-294.5 63.0 2311.5 Đủ ba chị em
+B13,sanctuary_witch_sister,ĐÃ THỬ HỒI,-294.5 63.0 2311.5 Đủ ba chị em. Thử hồi rút ngắn: 5980 tick sau hạ. Còn 37 tick sân trống. Hồi 320 + 260 + 260 HP.
 B14,tremorzilla_arena,ĐẠT PAPER,Đã thử hồi rút ngắn. Trước sửa 1433.5 179.0 -1222.5 Dọn 5 khối tuyết mới gọi được 1024 HP
 B15,sanctuary_hullbreaker,ĐẠT PAPER,Đã thử hồi rút ngắn. Trước sửa 633.5 36.0 1031.5 Dọn cỏ biển mới gọi được 759 HP
-B16,court_blazing_devil,ĐÃ GẶP,-678.5 58.0 2215.5 920 HP sau khi chuyển chiều sang Normal
-B17,sanctuary_warped_mosco,ĐÃ GẶP,-374.5 55.0 169.5 760 HP sau khi chuyển chiều sang Normal
-B18,sanctuary_luxtructosaurus,ĐÃ GẶP,295.5 55.0 39.5 768 HP
-B19,court_farseer,ĐÃ GẶP,-1320.5 65.0 -1272.5 420 HP sau khi chuyển chiều sang Normal
-B20,sanctuary_void_worm,ĐÃ GẶP,-438.5 73.0 969.5 760 HP sau khi chuyển chiều sang Normal
+B16,court_blazing_devil,ĐÃ THỬ HỒI,-678.5 58.0 2215.5 920 HP sau khi chuyển chiều sang Normal. Thử hồi rút ngắn: 5963 tick sau hạ. Còn 38 tick sân trống. Hồi 920.0 HP.
+B17,sanctuary_warped_mosco,ĐÃ THỬ HỒI,-374.5 55.0 169.5 760 HP sau khi chuyển chiều sang Normal. Thử hồi rút ngắn: 5965 tick sau hạ. Còn 37 tick sân trống. Hồi 1024.0 HP.
+B18,sanctuary_luxtructosaurus,ĐÃ THỬ HỒI,295.5 55.0 39.5 768 HP. Thử hồi rút ngắn: 5965 tick sau hạ. Còn 37 tick sân trống. Hồi 1024.0 HP.
+B19,court_farseer,ĐÃ THỬ HỒI,-1320.5 65.0 -1272.5 420 HP sau khi chuyển chiều sang Normal. Thử hồi rút ngắn: 5965 tick sau hạ. Còn 37 tick sân trống. Hồi 420.0 HP.
+B20,sanctuary_void_worm,ĐÃ THỬ HỒI,-438.5 73.0 969.5 760 HP sau khi chuyển chiều sang Normal. Thử hồi rút ngắn: 5965 tick sau hạ. Còn 37 tick sân trống. Hồi 1024.0 HP.

@@ -32,7 +32,12 @@ with ZipFile(out / "boss_v4_unified.zip") as rp, ZipFile(out / "zzzz_trip_monoga
         assert base + "advancement/" + parent + ".json" in dp.namelist()
     for key in ("sync_anchor", "watchdog_part"):
         assert "tm.clock matches 10.." in fn("dp_boss/" + key)
-    assert "tm.sa_cd 6000" in fn("dp_boss/v4/arena/cleanup")
+    death = fn("dp_boss/handle_anchor_death")
+    cooldown = "execute unless entity @s[tag=tm.dp_despawning] run function trip_monogatari:dp_boss/v4/arena/start_cooldown"
+    assert cooldown in death.splitlines()
+    assert death.index(cooldown) < death.index("return run function trip_monogatari:dp_boss/v4/fall")
+    start = fn("dp_boss/v4/arena/start_cooldown")
+    assert "if score @s tm.boss_uid = #defeated tm.boss_uid run scoreboard players set @s tm.sa_cd 6000" in start
     claims = [p for p in dp.namelist() if p.startswith(base + "function/structure_boss/claim_")]
     assert len(claims) == 14
     assert all("tm.boss_uid = #uid" in dp.read(p).decode() for p in claims)
