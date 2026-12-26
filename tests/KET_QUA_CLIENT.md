@@ -131,3 +131,22 @@ B02, B06 và B13 đã chạy trên bản sửa Shogun. Các sân khác trong b�
 | B18 sanctuary_luxtructosaurus | 5965 | 37 | 1024.0 |
 | B19 court_farseer | 5965 | 37 | 420.0 |
 | B20 sanctuary_void_worm | 5965 | 37 | 1024.0 |
+
+### Bốn thử thách và liên kết Phong trên Paper 26.3 build 220
+
+Máy thử terrain-qa, Core, datapack 5cb6f65 và test_only cho phụ thuộc loot. Client giao thức test, không đánh giá hình ảnh. Đến đúng tọa độ G03–G06 bằng lệnh, chuyển Survival và gọi trials/start từng hệ. Dịch chuyển tới từng interaction, đặt dữ liệu interaction của người chơi rồi gọi on_interact_dispatch. Để trò chơi tự tăng tiến độ, chuyển chặng và đếm thời gian. Không đặt điểm thắng. Đây là mô phỏng tương tác bằng lệnh, chưa thử đường đi hoặc bấm chuột bằng tay.
+
+| Hệ | Các thao tác từ A đến E | Điểm lưu | Linh hồn trước liên kết |
+|---|---|---|---|
+| Phong | 132 → 1234 → 112233 → 1 → 12 | 5 | 1 |
+| Thổ | 1234 → 123456 → 51525354 → theo rễ sáng 3 lần → 12 | 5 | 1 |
+| Hỏa | 3 → 123 → 123 → giữ cân bằng bằng nút 2 → 123 | 5 | 1 |
+| Thủy | 123 → 11223344 → 1234 → cân bằng bằng nút 2 → chạm 3 lần ở nhịp 4–5 | 5 | 1 |
+
+- [x] Gọi trials/reward của từng linh thể. Khi 36 ô đầy, Phong vẫn ở trạng thái 5 và không cấp đồ. Sao lưu hành trang thử rồi giải phóng 9 ô. Nhận lại thành công. Gọi lặp vẫn một linh hồn mỗi hệ, trạng thái 7. SQLite ghi COMPLETED cả bốn.
+- [x] G02 có đủ bốn bệ. Gửi gói tương tác tay chính tới thực thể bệ Phong. Cầm sách không liên kết. Cầm linh hồn Phong thì tiêu hao đúng một, SQLite lưu AIR và SPIRIT_TRIAL. Đăng nhập lại vẫn tm.elem_id 3 và tm.skill_slot 1. Không nhận lại linh hồn Phong bằng cách gọi lại thưởng.
+- [x] Gửi gói F hai lần để đổi sách qua lại. Giữ Shift rồi F, cuộn một nấc, F, cuộn một nấc, F. Ô vật phẩm vẫn 0, tay chính giữ sách. Ba bộ đếm lần lượt ghi nhận 353, 233 và 273 tick ngay sau khi dùng. Có khoảng nghỉ giữa các gói. Chưa xác nhận nhấn Shift và F cùng lúc hay hình ảnh HUD.
+- [x] Cầm linh hồn Thổ tương tác bệ Thổ sau khi đã liên kết Phong. Vẫn giữ linh hồn Thổ và hệ Phong.
+- [ ] Thử liên kết lần đầu ở ba hệ còn lại với hồ sơ riêng. Kiểm tra giao diện, lời thoại và hiệu ứng trên client đồ họa.
+
+Client thử ban đầu bị ngắt do đứng lơ lửng và thiếu dữ liệu xác nhận dịch chuyển. Đã sửa client thử, dùng hiệu ứng hỗ trợ khi dịch chuyển đến bệ. Không đổi cấu hình bay của máy chủ.

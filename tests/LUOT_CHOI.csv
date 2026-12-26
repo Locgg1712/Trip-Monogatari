@@ -1,10 +1,10 @@
 ﻿Mã,Địa điểm,Kết quả,Ghi chú / XYZ nếu lỗi
 G01,ancient_spirit_shrine,ĐÃ XEM,Lượt trước NPC 58.5 84 205.5
-G02,heart_of_spirits,ĐÃ XEM MỐC,23.5 86 153.5 thấy đủ bốn mốc bệ
-G03,ember_sanctum,ĐÃ XEM,Ignis Warden -476.5 81 443.5
-G04,moonwell_sanctum,ĐÃ XEM,Tideborn Warden 461.5 78 741.5
-G05,skyborne_monastery,ĐÃ XEM,Gale Sentinel 1491.5 108 1179.5
-G06,rootbound_citadel,ĐÃ XEM,Rootwarden 789.5 81 -620.5
+G02,heart_of_spirits,ĐÃ LIÊN KẾT PHONG,23.5 86 153.5 thấy đủ bốn mốc bệ
+G03,ember_sanctum,5/5 MÔ PHỎNG VÀ NHẬN HỒN,Ignis Warden -476.5 81 443.5
+G04,moonwell_sanctum,5/5 MÔ PHỎNG VÀ NHẬN HỒN,Tideborn Warden 461.5 78 741.5
+G05,skyborne_monastery,5/5 MÔ PHỎNG VÀ NHẬN HỒN,Gale Sentinel 1491.5 108 1179.5
+G06,rootbound_citadel,5/5 MÔ PHỎNG VÀ NHẬN HỒN,Rootwarden 789.5 81 -620.5
 B01,court_mimic,ĐÃ THỬ HỒI,953.5 67 -584.5 một Mimic hồi sau 6000 tick
 B02,court_royal_guard,ĐÃ THỬ HỒI,-422.5 109 -758.5 giữ 320 HP và hạ người chơi. Thử hồi rút ngắn: 5964 tick sau hạ. Còn 36 tick sân trống. Hồi 320.0 HP.
 B03,court_mega_knight,ĐÃ THỬ HỒI,-1096.5 80.0 -2984.5 680 HP. Thử hồi rút ngắn: 5964 tick sau hạ. Còn 37 tick sân trống. Hồi 680.0 HP.
