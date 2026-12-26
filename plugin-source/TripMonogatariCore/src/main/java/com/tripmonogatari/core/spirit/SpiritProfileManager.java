@@ -522,10 +522,7 @@ public final class SpiritProfileManager {
             heldComponentString,
             hasDatapackTrialTag,
             () -> consumeOneMatchingSpiritSoul(player, targetElement),
-            () -> {
-                syncElementScoreboard(player, targetElement);
-                grantBendingSkillGems(player, targetElement);
-            }
+            () -> syncElementScoreboard(player, targetElement)
         );
     }
 
@@ -630,7 +627,7 @@ public final class SpiritProfileManager {
                 return new BindResult(BindOutcome.SOUL_CONSUME_FAILED_ROLLED_BACK, previous);
             }
 
-            // Step 3: Commit in-memory cache & sync Datapack scoreboard + 3 Hotbar Bending Skill Gems
+            // Step 3: Commit in-memory cache & sync Datapack scoreboard
             cache.put(uuid, bound);
             if (postBindSync != null) {
                 postBindSync.run();
@@ -808,7 +805,7 @@ public final class SpiritProfileManager {
     }
 
     // =========================================================================
-    // Datapack Sync & Skill Gem Grant / Recovery
+    // Datapack HUD sync
     // =========================================================================
 
     public void syncElementScoreboard(Player player, SpiritElement element) {
@@ -830,50 +827,6 @@ public final class SpiritProfileManager {
                 "scoreboard players set " + player.getName() + " " + ELEM_ID_OBJECTIVE + " " + elemId
             );
         }
-    }
-
-    public void grantBendingSkillGems(Player player, SpiritElement element) {
-        recoverMissingBendingSkillGems(player, element);
-    }
-
-    private static boolean[] gemSlots(Player player, SpiritElement element) {
-        boolean[] present = new boolean[4];
-        for (ItemStack item : player.getInventory().getContents()) {
-            if (item == null || item.getType().isAir() || !item.hasItemMeta()) {
-                continue;
-            }
-            OptionalInt slot = extractBendingSkillSlot(item.getItemMeta().getAsComponentString(), element);
-            if (slot.isPresent()) {
-                present[slot.getAsInt()] = true;
-            }
-        }
-        return present;
-    }
-
-    static int missingGems(Player player, SpiritElement element) {
-        boolean[] present = gemSlots(player, element);
-        int missing = 0;
-        for (int slot = 1; slot <= 3; slot++) {
-            if (!present[slot]) missing++;
-        }
-        return missing;
-    }
-
-    public int recoverMissingBendingSkillGems(Player player, SpiritElement element) {
-        if (player == null || !player.isOnline() || element == null
-                || !SAFE_PLAYER_NAME.matcher(player.getName()).matches()) {
-            return 0;
-        }
-        boolean[] present = gemSlots(player, element);
-        int recovered = 0;
-        for (int slot = 1; slot <= 3; slot++) {
-            if (present[slot] || player.getInventory().firstEmpty() < 0) continue;
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
-                "loot give " + player.getName() + " loot trip_monogatari:item/bending/" + element.key + "_" + slot);
-            // A recognized command does not guarantee a stack entered the inventory.
-            if (gemSlots(player, element)[slot]) recovered++;
-        }
-        return recovered;
     }
 
     public SpiritProfile syncTrialTagsFromPlayer(Player player) {

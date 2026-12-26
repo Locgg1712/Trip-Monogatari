@@ -210,7 +210,7 @@ public final class CuriosGuiManager implements Listener {
         Inventory inv = Bukkit.createInventory(
             holder,
             27,
-            Component.text("Khoang Phụ Kiện & Cổ Vật (Curios)", NamedTextColor.GOLD, TextDecoration.BOLD)
+            Component.text("Túi phụ kiện", NamedTextColor.GOLD, TextDecoration.BOLD)
         );
         holder.inventory = inv;
 

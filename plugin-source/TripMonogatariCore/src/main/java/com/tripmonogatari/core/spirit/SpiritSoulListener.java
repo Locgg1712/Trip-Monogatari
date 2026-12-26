@@ -205,21 +205,8 @@ public final class SpiritSoulListener implements Listener {
 
         if (profile.element() == pedestalElement) {
             spiritManager.syncElementScoreboard(player, pedestalElement);
-            int recovered = spiritManager.recoverMissingBendingSkillGems(player, pedestalElement);
-            if (SpiritProfileManager.missingGems(player, pedestalElement) > 0) {
-                player.sendMessage(Component.text("Chưa nhận đủ ấn. Hãy dọn chỗ và chạm lại bệ.", NamedTextColor.YELLOW));
-            } else if (recovered > 0) {
-                player.sendMessage(Component.text(
-                    "✦ [Điện Tâm Linh] Đã khôi phục " + recovered + " Ấn Kỹ Năng " + pedestalElement.displayName + " bị thiếu!",
-                    pedestalElement.color
-                ));
-                player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.2f);
-            } else {
-                player.sendMessage(Component.text(
-                    "✦ [Điện Tâm Linh] Bạn đã liên kết nguyên tố " + pedestalElement.displayName + " và đang sở hữu đủ 3 Ấn Kỹ Năng.",
-                    pedestalElement.color
-                ));
-            }
+            player.sendMessage(Component.text("Đã liên kết " + pedestalElement.displayName
+                + ". Dùng Shift+F, S+F hoặc W+F.", pedestalElement.color));
             return;
         }
 
@@ -239,31 +226,12 @@ public final class SpiritSoulListener implements Listener {
             ? mainHand
             : (SpiritProfileManager.isSpiritSoul(offHand, pedestalElement) ? offHand : mainHand);
 
-        // Off-hand consumption does not free a storage slot.
-        if (SpiritProfileManager.isSpiritSoul(heldSoul, pedestalElement)) {
-            int free = 0;
-            for (ItemStack stack : player.getInventory().getStorageContents()) {
-                if (stack == null || stack.getType().isAir()) free++;
-            }
-            if (heldSoul == mainHand && mainHand.getAmount() == 1) free++;
-            int needed = SpiritProfileManager.missingGems(player, pedestalElement) - free;
-            if (needed > 0) {
-                player.sendMessage(Component.text("Cần trống thêm " + needed
-                    + " ô để nhận đủ ấn. Bạn vẫn giữ linh hồn.", NamedTextColor.YELLOW));
-                return;
-            }
-        }
-
         SpiritProfileManager.BindResult result = spiritManager.bindElementAtomically(player, pedestalElement, heldSoul);
         switch (result.outcome()) {
             case SUCCESS -> {
                 player.sendMessage(Component.text(
-                    "✦ [ĐIỆN TÂM LINH] Thức tỉnh thành công nguyên tố " + pedestalElement.displayName
-                        + (SpiritProfileManager.missingGems(player, pedestalElement) == 0
-                            ? "! Bạn đã có đủ ba ấn kỹ năng."
-                            : "! Chưa nhận đủ ấn. Hãy dọn chỗ và chạm lại bệ."),
-                    pedestalElement.color,
-                    TextDecoration.BOLD
+                    "Đã thức tỉnh " + pedestalElement.displayName + ". Dùng Shift+F, S+F hoặc W+F.",
+                    pedestalElement.color
                 ));
                 player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.0f);
             }

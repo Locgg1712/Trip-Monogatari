@@ -1,11 +1,11 @@
 ﻿Mã,Địa điểm,Kết quả,Ghi chú / XYZ nếu lỗi
-G01,ancient_spirit_shrine,CHƯA CHẠY,
+G01,ancient_spirit_shrine,ĐÃ XEM,Lượt trước NPC 58.5 84 205.5
 G02,heart_of_spirits,CHƯA CHẠY,
-G03,ember_sanctum,CHƯA CHẠY,
-G04,moonwell_sanctum,CHƯA CHẠY,
-G05,skyborne_monastery,CHƯA CHẠY,
-G06,rootbound_citadel,CHƯA CHẠY,
-B01,court_mimic,CHƯA CHẠY,
+G03,ember_sanctum,ĐÃ XEM,Ignis Warden -476.5 81 443.5
+G04,moonwell_sanctum,ĐÃ XEM,Tideborn Warden 461.5 78 741.5
+G05,skyborne_monastery,ĐÃ XEM,Gale Sentinel 1491.5 108 1179.5
+G06,rootbound_citadel,ĐÃ XEM,Rootwarden 789.5 81 -620.5
+B01,court_mimic,ĐÃ THỬ HỒI,953.5 67 -584.5 một Mimic hồi sau 6000 tick
 B02,court_royal_guard,CHƯA CHẠY,
 B03,court_mega_knight,CHƯA CHẠY,
 B04,court_grimgar_bugbear,CHƯA CHẠY,
@@ -17,7 +17,7 @@ B09,court_morbex_feared,CHƯA CHẠY,
 B10,court_blighted_marrow,CHƯA CHẠY,
 B11,court_magnetron,CHƯA CHẠY,
 B12,court_forsaken,CHƯA CHẠY,
-B13,sanctuary_witch_sister,CHƯA CHẠY,
+B13,sanctuary_witch_sister,ĐÃ XEM,Bàn tế -294.5 63 2311.5
 B14,tremorzilla_arena,CHƯA CHẠY,
 B15,sanctuary_hullbreaker,CHƯA CHẠY,
 B16,court_blazing_devil,CHƯA CHẠY,

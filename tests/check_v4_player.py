@@ -37,3 +37,15 @@ with ZipFile(out / "boss_v4_unified.zip") as rp, ZipFile(out / "zzzz_trip_monoga
     assert len(claims) == 14
     assert all("tm.boss_uid = #uid" in dp.read(p).decode() for p in claims)
 print("OK: 8 lineages, 5 pages, 60 skill nodes, 14 claims, watchdogs and cooldown")
+
+# New bindings work with a full inventory. Keep old gem recognition for existing saves.
+java = out.parents[1] / "plugin-source/TripMonogatariCore/src/main/java/com/tripmonogatari/core"
+for source in ("spirit/SpiritProfileManager.java", "spirit/SpiritSoulListener.java", "command/TripCommand.java"):
+    code = (java / source).read_text(encoding="utf-8")
+    for legacy in ("item/bending/", "grantBendingSkillGems(", "recoverMissingBendingSkillGems(", "missingGems("):
+        assert legacy not in code, (source, legacy)
+with ZipFile(out / "zzzz_trip_monogatari_26_3.zip") as dp:
+    config = json.loads(read("dialog/element_skill_config.json"))
+    commands = {button["action"].get("command") for button in config["actions"]}
+    assert {f"trigger tm_skill_cfg set {slot}" for slot in (11, 12, 13)} <= commands
+print("OK: HUD commands for all three slots, no automatic skill items or gem capacity gate")

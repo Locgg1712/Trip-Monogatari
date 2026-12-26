@@ -617,7 +617,6 @@ public final class TripCommand implements BasicCommand {
                 spiritManager.adminSetElement(targetUuid, element, actor);
                 if (onlineTarget != null) {
                     spiritManager.syncElementScoreboard(onlineTarget, element);
-                    spiritManager.grantBendingSkillGems(onlineTarget, element);
                     onlineTarget.sendMessage(Component.text(
                         "✦ [Admin] Nguyên tố Linh Giới của bạn đã được đặt thành " + element.displayName + " (" + element.name() + ").",
                         element.color

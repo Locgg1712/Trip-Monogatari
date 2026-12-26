@@ -477,7 +477,7 @@ def build_5_chapter_quests() -> int:
         "quests",
         {
             "icon": {"id": "minecraft:nether_star"},
-            "title": "Trip Monogatari — Hành Trình & Phiêu Lưu",
+            "title": "Hành Trình & Phiêu Lưu",
             "color": "gold",
             "desc": "Chương I (Sinh Tồn), II (Cần Thủ 3 Chiều), VI–VII (Cổng The End & Stellarity) & X (Khảo Cổ & Đĩa Nhạc)!",
             "bg": "minecraft:block/deepslate_tiles",
