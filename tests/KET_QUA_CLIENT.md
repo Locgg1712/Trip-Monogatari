@@ -87,3 +87,7 @@ Hạ từng boss bằng damage player_attack, có đợi khóa pha. Kiểm tra b
 ### Lỗi trần máu
 
 Trước sửa, hàm scaling chia máu cho giới hạn cơ sở thay vì giới hạn thực. Khi đặt cơ sở 2200 và Paper chặn ở 1024, thực thể thử đủ máu còn 759 sau scaling solo. Sau sửa, reload ZIP rồi gọi update_one trên bò thử mang tag tm.tier.world. Với trần 1024, 1024 và 512 được giữ nguyên. Với trần 8192 trên máy thử thứ hai, 1100/2200 thành 825/1650. Gọi Hullbreaker riêng và chạy update_one ngay, xác nhận 1024 trên máy có trần mặc định. Đây là lỗi giảm máu, chưa chứng minh là nguyên nhân mọi ca chết tự động.
+
+### Grimgar — kiểm tra thưởng khi quay lại
+
+Paper 26.3, người chơi test qua giao thức. Sau lần hạ thứ hai tại điểm tự nhiên, clear với số lượng 0 đếm được 2 trophy_grimgar_bugbear. Khi hồi còn 4947 tick, chuyển Survival và dịch chuyển ra 1744 rồi về 1728. Sau 6 giây vẫn 2 cúp và không có core Grimgar trong 25 khối. Chưa thử rời hẳn phạm vi tải chunk ở bước này. Thử riêng loot spawn trên cao 20 lần được tổng 44 vật phẩm, đã dọn tại chỗ. Đây là mẫu nhỏ, chưa xác minh tỉ lệ từng món.
