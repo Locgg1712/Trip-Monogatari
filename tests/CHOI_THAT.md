@@ -40,7 +40,7 @@ Kết thúc bằng `effect clear test minecraft:strength` và `effect clear test
 
 - **G01** Nhấp người vẽ bản đồ, xem có nhận đúng bản đồ. Thử cổng. Nếu thiếu mảnh, dùng TP trực tiếp tới Linh Giới và ghi cổng chưa thử xong.
 - **G03–G06** Bay tới từng đền, xem tinh linh và hộ vệ, thử nút đi và về. Chuyển Survival nhận thử thách, chạm mục tiêu đầu, xem có phản hồi. Chỉ chạy hết 5 chặng khi cần kiểm tra nhận linh hồn hoặc tái hiện lỗi.
-- **G02** Khi đã có linh hồn, đến bệ đúng hệ, giữ trên tay 6 giây. Kiểm tra HUD và Shift + F, thêm A hoặc D cho hai ô còn lại. Nếu chưa có linh hồn, chỉ đánh dấu đã xem bệ.
+- **G02** Khi đã có linh hồn, đến bệ đúng hệ, giữ trên tay 6 giây. Kiểm tra HUD và giữ Shift rồi cuộn để chọn ô và nhấn F để dùng chiêu. Nếu chưa có linh hồn, chỉ đánh dấu đã xem bệ.
 - **Tiện kiểm tra** Mở `/trigger tm_dialog` trong game, xem tộc, bốn hệ, chữ và cây nghề bằng L. Cấp phụ kiện bằng `loot give test loot trip_monogatari:item/artifact/crystal_heart`, thử Shift-click vào ô cổ rồi mở lại túi.
 
-Mỗi điểm chỉ ghi **ỔN / LỖI / CHƯA THỬ XONG** và một câu nếu lỗi. Nếu chỉ xem mô hình, đừng ghi đã kiểm tra thưởng. Mặc định tất cả chưa chạy.
+Mỗi điểm chỉ ghi **ỔN / LỖI / CHƯA THỬ XONG** và một câu nếu lỗi. Nếu chỉ xem mô hình, đừng ghi đã kiểm tra thưởng. Đối chiếu kết quả với KET_QUA_CLIENT.md.

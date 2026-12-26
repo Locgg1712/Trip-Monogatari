@@ -1,27 +1,27 @@
 ﻿Mã,Địa điểm,Kết quả,Ghi chú / XYZ nếu lỗi
 G01,ancient_spirit_shrine,ĐÃ XEM,Lượt trước NPC 58.5 84 205.5
-G02,heart_of_spirits,CHƯA CHẠY,
+G02,heart_of_spirits,ĐÃ XEM MỐC,23.5 86 153.5 thấy đủ bốn mốc bệ
 G03,ember_sanctum,ĐÃ XEM,Ignis Warden -476.5 81 443.5
 G04,moonwell_sanctum,ĐÃ XEM,Tideborn Warden 461.5 78 741.5
 G05,skyborne_monastery,ĐÃ XEM,Gale Sentinel 1491.5 108 1179.5
 G06,rootbound_citadel,ĐÃ XEM,Rootwarden 789.5 81 -620.5
 B01,court_mimic,ĐÃ THỬ HỒI,953.5 67 -584.5 một Mimic hồi sau 6000 tick
 B02,court_royal_guard,ĐÃ GẶP,-422.5 109 -758.5 giữ 320 HP và hạ người chơi
-B03,court_mega_knight,CHƯA CHẠY,
-B04,court_grimgar_bugbear,CHƯA CHẠY,
-B05,court_fair_challenger,CHƯA CHẠY,
-B06,court_master_samurai,CHƯA CHẠY,
-B07,court_redstone_golem,CHƯA CHẠY,
-B08,court_the_immortal,CHƯA CHẠY,
-B09,court_morbex_feared,CHƯA CHẠY,
-B10,court_blighted_marrow,CHƯA CHẠY,
-B11,court_magnetron,CHƯA CHẠY,
-B12,court_forsaken,CHƯA CHẠY,
-B13,sanctuary_witch_sister,ĐÃ XEM,Bàn tế -294.5 63 2311.5
-B14,tremorzilla_arena,CHƯA CHẠY,
-B15,sanctuary_hullbreaker,CHƯA CHẠY,
-B16,court_blazing_devil,CHƯA CHẠY,
-B17,sanctuary_warped_mosco,CHƯA CHẠY,
-B18,sanctuary_luxtructosaurus,CHƯA CHẠY,
-B19,court_farseer,CHƯA CHẠY,
-B20,sanctuary_void_worm,CHƯA CHẠY,
+B03,court_mega_knight,ĐÃ GẶP,-1096.5 80.0 -2984.5 680 HP
+B04,court_grimgar_bugbear,LỖI,343.5 70.0 1721.5 Lá thông chặn. Dọn 9 khối mới xuất hiện 680 HP
+B05,court_fair_challenger,LỖI,-4632.5 71.0 -2902.5 Tuyết chặn. Dọn 9 khối mới xuất hiện 360 HP
+B06,court_master_samurai,ĐÃ GẶP,5351.5 122.0 -4470.5 1024 → 1023 HP chưa xác định nguồn sát thương
+B07,court_redstone_golem,ĐÃ GẶP,7111.5 165.0 -7846.5 900 HP
+B08,court_the_immortal,ĐÃ GẶP,-4472.5 62.0 7575.5 620 HP
+B09,court_morbex_feared,ĐÃ GẶP,-7384.5 118.0 -1142.5 820 HP
+B10,court_blighted_marrow,ĐÃ GẶP,-630.5 63.0 1993.5 860 HP
+B11,court_magnetron,ĐÃ GẶP,1865.5 -15.0 1847.5 460 HP
+B12,court_forsaken,LỖI,-696.5 -40.0 361.5 Sculk chặn. Dọn cảm biến và 2 lớp vân mới xuất hiện 1012 HP
+B13,sanctuary_witch_sister,ĐÃ GẶP,-294.5 63.0 2311.5 Đủ ba chị em
+B14,tremorzilla_arena,LỖI,1433.5 179.0 -1222.5 Dọn 5 khối tuyết mới gọi được 1024 HP
+B15,sanctuary_hullbreaker,LỖI,633.5 36.0 1031.5 Dọn cỏ biển mới gọi được 759 HP
+B16,court_blazing_devil,CẦN KIỂM TRA,-678.5 58.0 2215.5 Đủ chỗ nhưng chưa thấy boss
+B17,sanctuary_warped_mosco,CẦN KIỂM TRA,-374.5 55.0 169.5 Nghi lễ chạy nhưng chưa thấy boss
+B18,sanctuary_luxtructosaurus,ĐÃ GẶP,295.5 55.0 39.5 768 HP
+B19,court_farseer,CẦN KIỂM TRA,-1320.5 65.0 -1272.5 Đủ chỗ nhưng chưa thấy boss
+B20,sanctuary_void_worm,CẦN KIỂM TRA,-438.5 73.0 969.5 Nghi lễ chạy nhưng chưa thấy boss

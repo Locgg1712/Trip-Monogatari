@@ -35,3 +35,16 @@ Thủy 1 và 3 giữ hồi chiêu bằng 0 trên nền khô, chạy sau khi đ�
 - [x] B02 ở -422.5 109 -758.5 hiện model và giữ 320 HP qua nhiều lần đo. Boss hạ test. Hồi sinh còn 1 túi và 24 HP tối đa. Chưa hạ boss để đo hồi tại B02.
 - [x] F đổi tay. Bỏ gán riêng S+F và W+F. Shift cuộn từ 3 về 1 khi cầm túi. Khi đã cúi (Sneak Toggle) cuộn chọn và bấm F lần lượt ghi nhận hồi chiêu Phong 290, 159 và 169 tick ở ba lần đo. Đã trả Sneak về Hold.
 - [ ] Bấm Shift và F đồng thời có thể đổi tay nếu server chưa nhận trạng thái cúi. Hãy giữ Shift trước rồi bấm F. Paper không phân biệt cuộn với phím số chọn ô kề khi cúi. Chưa xác minh mọi thiết bị cuộn nhanh.
+
+## Quét 26 địa điểm trên Paper sau 0fc1231
+
+Đã tới 26/26 điểm tính cả các lượt trên cùng seed. G02 có đủ bốn marker bệ. Chưa xác minh liên kết bằng linh hồn tại đó. Lượt bổ sung dùng console điều khiển nhân vật test đang kết nối. Đọc tọa độ marker ở Spectator, chuyển Survival cách mốc 6–7 khối, đo Health của tm.dp_boss_core. Với bàn tế, dùng loot spawn đúng vật phẩm tại mốc. Đây là kiểm tra kích hoạt, chưa xác nhận hình ảnh, pha, thưởng hoặc hồi của mọi sân.
+
+| Trạng thái | Sân |
+| --- | --- |
+| Có boss khi tiếp cận hoặc dâng vật phẩm | B01–03, B06–11, B13, B18 |
+| Chỉ thấy boss sau khi sửa địa hình trên bản sao | B04 lá thông, B05 tuyết, B12 sculk, B14 tuyết, B15 cỏ biển |
+| Chưa thấy boss dù room_guard trả 1 | B16, B19 |
+| Có tm.sa_cast nhưng chưa thấy boss khi đo lại | B17, B20 |
+
+Chi tiết tọa độ trong LUOT_CHOI.csv. B04, B05 và B12 có room_guard bằng 0 trước khi dọn. Chỉ thay khối cản trong vùng 3×4×3 quanh marker bằng không khí. Với B14 và B15 chỉ thay tuyết bằng không khí hoặc cỏ biển bằng nước trong vùng 5×6×5. Thử lại trên world chưa chỉnh để xác nhận bản sửa sau này. Không tự xóa khối trên server người chơi. Chưa có bản sửa địa hình trong lượt này.
