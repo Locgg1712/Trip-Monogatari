@@ -4,24 +4,16 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class SkillSwapTest {
-    @Test void mapsMovementToExistingTriggers() {
-        assertEquals(11, SpiritSoulListener.skillTrigger(false, false));
-        assertEquals(12, SpiritSoulListener.skillTrigger(true, false));
-        assertEquals(13, SpiritSoulListener.skillTrigger(false, true));
-        assertEquals(12, SpiritSoulListener.skillTrigger(true, true));
+    @Test void wrapsSkillSelection() {
+        assertEquals(1, SpiritSoulListener.selectedSlot(0, 0));
+        assertEquals(2, SpiritSoulListener.selectedSlot(2, 0));
+        assertEquals(1, SpiritSoulListener.selectedSlot(3, 1));
+        assertEquals(3, SpiritSoulListener.selectedSlot(1, -1));
     }
 
-    @Test void mapsDirectionalKeysAndKeepsBareFForOffhand() {
-        // Bare F stays normal Vanilla offhand swap (0)
-        assertEquals(0, SpiritSoulListener.skillTrigger(false, false, false, false, false));
-        // Shift + F -> Slot 1
-        assertEquals(11, SpiritSoulListener.skillTrigger(true, false, false, false, false));
-        // S + F -> Slot 2
-        assertEquals(12, SpiritSoulListener.skillTrigger(false, false, true, false, false));
-        // W + F -> Slot 3
-        assertEquals(13, SpiritSoulListener.skillTrigger(false, true, false, false, false));
-        // Shift + A + F -> Slot 2, Shift + D + F -> Slot 3
-        assertEquals(12, SpiritSoulListener.skillTrigger(true, false, false, true, false));
-        assertEquals(13, SpiritSoulListener.skillTrigger(true, false, false, false, true));
+    @Test void ignoresNonAdjacentHotbarChanges() {
+        assertEquals(0, SpiritSoulListener.wheelStep(1, 5));
+        assertEquals(1, SpiritSoulListener.wheelStep(8, 0));
+        assertEquals(-1, SpiritSoulListener.wheelStep(0, 8));
     }
 }

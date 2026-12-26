@@ -541,15 +541,15 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "body": [{
             "type": "minecraft:plain_message",
             "contents": {
-                "text": "Phím nhanh: Shift+F = Ô 1 · S+F = Ô 2 · W+F = Ô 3 (phím F thường giữ đổi tay phụ). Bấm G (đổi sang R trong Điều khiển → Quick Actions) mở bảng này.",
+                "text": "Giữ Shift và cuộn để chọn chiêu. Shift+F dùng chiêu đã chọn. F đổi tay.",
                 "color": "white",
             },
         }],
         "columns": 2,
         "actions": [
-            {"label": {"text": "Dùng ô 1 (Shift+F)", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 11"}},
-            {"label": {"text": "Dùng ô 2 (S+F)", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 12"}},
-            {"label": {"text": "Dùng ô 3 (W+F)", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 13"}},
+            {"label": {"text": "Dùng ô 1", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 11"}},
+            {"label": {"text": "Dùng ô 2", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 12"}},
+            {"label": {"text": "Dùng ô 3", "color": "gold"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 13"}},
             {"label": {"text": "Bật Shift kép"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 20"}},
             {"label": {"text": "Tắt Shift kép"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 21"}},
             {"label": {"text": "HUD biểu tượng", "color": "yellow"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 30"}},

@@ -9,7 +9,7 @@
     {
       "type": "minecraft:plain_message",
       "contents": {
-        "text": "Phím nhanh: Shift+F = Ô 1 · S+F = Ô 2 · W+F = Ô 3 (phím F thường giữ đổi tay phụ). Bấm G (đổi sang R trong Điều khiển → Quick Actions) mở bảng này.",
+        "text": "Giữ Shift và cuộn để chọn chiêu. Shift+F dùng chiêu đã chọn. F đổi tay.",
         "color": "white"
       }
     }
@@ -18,7 +18,7 @@
   "actions": [
     {
       "label": {
-        "text": "Dùng ô 1 (Shift+F)",
+        "text": "Dùng ô 1",
         "color": "gold"
       },
       "action": {
@@ -28,7 +28,7 @@
     },
     {
       "label": {
-        "text": "Dùng ô 2 (S+F)",
+        "text": "Dùng ô 2",
         "color": "gold"
       },
       "action": {
@@ -38,7 +38,7 @@
     },
     {
       "label": {
-        "text": "Dùng ô 3 (W+F)",
+        "text": "Dùng ô 3",
         "color": "gold"
       },
       "action": {

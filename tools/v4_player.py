@@ -49,7 +49,7 @@ def build(data):
         for action, label in zip(menu["actions"], labels, strict=True):
             action["label"]["text"] = label
         write(dialogs / (key + ".json"), menu)
-    skills = edit("element_skill_config", "Kỹ năng", "Phím nhanh: Shift+F = Ô 1 · S+F = Ô 2 · W+F = Ô 3 (phím F thường giữ đổi tay phụ). Bấm G (đổi sang R trong Điều khiển → Quick Actions) mở bảng này.")
+    skills = edit("element_skill_config", "Kỹ năng", "Giữ Shift và cuộn để chọn chiêu. Shift+F dùng chiêu đã chọn. F đổi tay.")
     write(dialogs / "element_skill_config.json", skills)
 
     write(dialogs / "lineage.json", {
@@ -78,7 +78,7 @@ def build(data):
         "Bắt đầu\n\n/trigger tm_dialog\nMở menu.\n\n/trigger tm_class\nChọn nghề.\n\nNhấn L để xem cây nghề.",
         "Phụ kiện\n\nChuột phải túi. Shift + nhấp cổ vật để đeo. Lấy món cũ ra trước khi đổi. Đóng túi để áp dụng.",
         "Linh giới\n\nGặp người vẽ bản đồ. Tìm 3 mảnh ở di tích. Mở cổng, gặp tinh linh và vượt thử thách.",
-        "Kỹ năng\n\nShift+F: Ô 1\nS+F: Ô 2\nW+F: Ô 3\nF thường: đổi tay phụ.\nPhím G: mở bảng chỉnh (đổi sang R trong Quick Actions).",
+        "Kỹ năng\n\nGiữ Shift và cuộn để chọn.\nShift+F dùng chiêu.\nF đổi tay.",
         "Săn boss\n\nMở menu, chọn Boss và bàn tế. Đặt lễ vật đúng loại. Sau chiến thắng, chờ 5 phút ở khu vực đó.",
     )]
     write(book, obj)

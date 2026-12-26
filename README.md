@@ -126,7 +126,7 @@ Xem chi tiết cài đặt máy chủ tại **[INSTALL_PAPER_26_3.md](INSTALL_PA
 |---|---|
 | **Bàn Chế Tạo 3×3 → Sách xanh lá** | Xem & đặt nhanh toàn bộ **`36/36` công thức đặc sản** Trip Monogatari (tự động mở khóa ngay khi vào thế giới) |
 | **Phím `L` (Advancements)** | Mở **4 Tab Thành Tựu Trip Monogatari (`92` mốc / `10` Chương)** cùng thành tựu Stellarity / Incendium / DnT |
-| **`Shift+F` · `S+F` · `W+F` · `G`** *(không chiếm ô Hotbar)* | **`Shift+F`** (Ô 1) · **`S+F`** (Ô 2) · **`W+F`** (Ô 3) — thi triển 3 kỹ năng **Tứ Nguyên Tố** (**`F` thường** giữ nguyên đổi tay phụ); **`G`** (*Quick Actions*, đổi sang `R` trong Điều khiển) mở bảng chỉnh |
+| **Kỹ năng** | Giữ Shift và cuộn để chọn chiêu. Shift+F dùng chiêu đang chọn. F đổi tay kể cả khi di chuyển. |
 | **`/trigger tm_dialog`** *(hoặc Sổ Tay)* | Mở Sổ Tay Trung Tâm (`20` Boss, `16` Mắt Ender, Waystones, Chức Nghiệp, Nhiệm Vụ...) |
 | **`/trigger tm_class`** · **`/trigger tm_spirit`** | Mở **Sổ Chức Nghiệp (`5` phái · `60` nút)** · mở **Nhật Ký Linh Giới (`Spirit Realm`)** |
 | **`/trigger tm_fish`** · **`/trigger tm_waystone`** | Mở **Sổ Tay Kỷ Lục Câu Cá (`28+12` loài)** · mở bảng dịch chuyển **Waystones (`16` điểm)** |

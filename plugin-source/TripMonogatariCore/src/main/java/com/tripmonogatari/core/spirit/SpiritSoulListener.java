@@ -206,7 +206,7 @@ public final class SpiritSoulListener implements Listener {
         if (profile.element() == pedestalElement) {
             spiritManager.syncElementScoreboard(player, pedestalElement);
             player.sendMessage(Component.text("Đã liên kết " + pedestalElement.displayName
-                + ". Dùng Shift+F, S+F hoặc W+F.", pedestalElement.color));
+                + ". Giữ Shift để cuộn chọn chiêu và bấm F để dùng.", pedestalElement.color));
             return;
         }
 
@@ -230,7 +230,7 @@ public final class SpiritSoulListener implements Listener {
         switch (result.outcome()) {
             case SUCCESS -> {
                 player.sendMessage(Component.text(
-                    "Đã thức tỉnh " + pedestalElement.displayName + ". Dùng Shift+F, S+F hoặc W+F.",
+                    "Đã thức tỉnh " + pedestalElement.displayName + ". Giữ Shift để cuộn chọn chiêu và bấm F để dùng.",
                     pedestalElement.color
                 ));
                 player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.0f);
@@ -265,35 +265,45 @@ public final class SpiritSoulListener implements Listener {
         }
     }
 
-    static int skillTrigger(boolean left, boolean right) {
-        return skillTrigger(true, false, false, left, right);
+    static int selectedSlot(int slot, int delta) {
+        int current = slot >= 1 && slot <= 3 ? slot : 1;
+        return 1 + Math.floorMod(current - 1 + delta, 3);
     }
 
-    static int skillTrigger(boolean sneak, boolean forward, boolean backward, boolean left, boolean right) {
-        if (sneak) {
-            if (left) return 12;
-            if (right) return 13;
-            return 11;
-        }
-        if (backward) return 12;
-        if (forward) return 13;
-        return 0;
+    static int wheelStep(int previous, int next) {
+        int distance = Math.floorMod(next - previous, 9);
+        return distance == 1 ? 1 : distance == 8 ? -1 : 0;
     }
 
-    // Vanilla has no swap-hand criterion. Leave eligibility and damage to the datapack.
+    private org.bukkit.scoreboard.Score skillSlot(Player player) {
+        if (!player.isSneaking() || player.getGameMode() == org.bukkit.GameMode.SPECTATOR) return null;
+        var board = player.getServer().getScoreboardManager().getMainScoreboard();
+        var element = board.getObjective("tm.elem_id");
+        var slot = board.getObjective("tm.skill_slot");
+        if (element == null || slot == null) return null;
+        int id = element.getScore(player.getName()).getScore();
+        return id >= 1 && id <= 4 ? slot.getScore(player.getName()) : null;
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onSkillScroll(org.bukkit.event.player.PlayerItemHeldEvent event) {
+        int step = wheelStep(event.getPreviousSlot(), event.getNewSlot());
+        if (step == 0) return;
+        var slot = skillSlot(event.getPlayer());
+        if (slot == null) return;
+        event.setCancelled(true);
+        slot.setScore(selectedSlot(slot.getScore(), step));
+    }
+
     @EventHandler(ignoreCancelled = true)
     public void onSkillSwap(org.bukkit.event.player.PlayerSwapHandItemsEvent event) {
         var player = event.getPlayer();
-        if (player.getGameMode() == org.bukkit.GameMode.SPECTATOR) return;
+        var slot = skillSlot(player);
+        if (slot == null) return;
         var board = player.getServer().getScoreboardManager().getMainScoreboard();
-        var element = board.getObjective("tm.elem_id");
         var trigger = board.getObjective("tm_skill_cfg");
-        if (element == null || trigger == null) return;
-        int id = element.getScore(player.getName()).getScore();
-        if (id < 1 || id > 4) return;
-        var input = player.getCurrentInput();
-        int code = skillTrigger(player.isSneaking(), input.isForward(), input.isBackward(), input.isLeft(), input.isRight());
-        if (code == 0) return;
+        if (trigger == null) return;
+        int code = 10 + selectedSlot(slot.getScore(), 0);
         event.setCancelled(true);
         trigger.getScore(player.getName()).setScore(code);
         var tap = board.getObjective("tm.tap_time");
