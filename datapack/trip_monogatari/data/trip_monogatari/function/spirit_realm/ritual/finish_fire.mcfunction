@@ -11,4 +11,4 @@ particle minecraft:totem_of_undying ~ ~1.4 ~ 0.8 1.0 0.8 0.2 56
 playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 1 0.9
 title @s title {"text":"✦ THỨC TỈNH HỎA (FIRE) ✦","color":"#F07824","bold":true}
 title @s subtitle {"text":"Đã mở 3 ô kỹ năng trên HUD!","color":"gold"}
-tellraw @s {"text":"Nhấn Shift hai lần để dùng ô 1. Giữ A hoặc D khi nhấn lần hai để dùng ô 2 hoặc 3. Giữ Shift nếu cần vận chiêu. /trigger tm_skill_cfg mở bảng kỹ năng.","color":"aqua"}
+tellraw @s {"text":"Giữ Shift, cuộn chọn chiêu rồi bấm F khi vẫn giữ Shift. /trigger tm_skill_cfg mở bảng kỹ năng.","color":"aqua"}

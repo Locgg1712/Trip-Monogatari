@@ -206,7 +206,7 @@ public final class SpiritSoulListener implements Listener {
         if (profile.element() == pedestalElement) {
             spiritManager.syncElementScoreboard(player, pedestalElement);
             player.sendMessage(Component.text("Đã liên kết " + pedestalElement.displayName
-                + ". Giữ Shift để cuộn chọn chiêu và bấm F để dùng.", pedestalElement.color));
+                + ". Giữ Shift, cuộn chọn chiêu rồi bấm F khi vẫn giữ Shift.", pedestalElement.color));
             return;
         }
 
@@ -230,7 +230,7 @@ public final class SpiritSoulListener implements Listener {
         switch (result.outcome()) {
             case SUCCESS -> {
                 player.sendMessage(Component.text(
-                    "Đã thức tỉnh " + pedestalElement.displayName + ". Giữ Shift để cuộn chọn chiêu và bấm F để dùng.",
+                    "Đã thức tỉnh " + pedestalElement.displayName + ". Giữ Shift, cuộn chọn chiêu rồi bấm F khi vẫn giữ Shift.",
                     pedestalElement.color
                 ));
                 player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.0f);

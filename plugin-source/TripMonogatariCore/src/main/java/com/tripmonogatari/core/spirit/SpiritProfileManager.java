@@ -522,7 +522,20 @@ public final class SpiritProfileManager {
             heldComponentString,
             hasDatapackTrialTag,
             () -> consumeOneMatchingSpiritSoul(player, targetElement),
-            () -> syncElementScoreboard(player, targetElement)
+            () -> {
+                syncElementScoreboard(player, targetElement);
+                // The plugin consumes the click before the datapack ritual can initialize its HUD.
+                var manager = Bukkit.getScoreboardManager();
+                if (manager == null || !player.isOnline()) return;
+                var slot = manager.getMainScoreboard().getObjective("tm.skill_slot");
+                if (slot == null) return;
+                slot.getScore(player.getName()).setScore(1);
+                if (SAFE_PLAYER_NAME.matcher(player.getName()).matches()) {
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
+                        "minecraft:execute as " + player.getName() + " at @s unless entity @s[tag=tm.hud_off] "
+                        + "unless score @s tm.hud_alert_cd matches 1.. run function trip_monogatari:survival/hud/render_actionbar");
+                }
+            }
         );
     }
 

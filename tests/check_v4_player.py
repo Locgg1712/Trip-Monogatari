@@ -14,6 +14,10 @@ with ZipFile(out / "boss_v4_unified.zip") as rp, ZipFile(out / "zzzz_trip_monoga
     def fn(path):
         return read("function/" + path + ".mcfunction")
 
+    for element in ("fire", "water", "air", "earth"):
+        finish = fn("spirit_realm/ritual/finish_" + element)
+        assert "Giữ Shift" in finish and "bấm F" in finish and "Shift hai lần" not in finish
+
     menu = read("dialog/main.json")
     assert "9 Nguyên Tố" not in menu and "Bốn nguyên tố" in menu
     assert len(json.loads(read("dialog/lineage.json"))["actions"]) == 8

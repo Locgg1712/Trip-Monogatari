@@ -147,6 +147,28 @@ Máy thử terrain-qa, Core, datapack 5cb6f65 và test_only cho phụ thuộc lo
 - [x] G02 có đủ bốn bệ. Gửi gói tương tác tay chính tới thực thể bệ Phong. Cầm sách không liên kết. Cầm linh hồn Phong thì tiêu hao đúng một, SQLite lưu AIR và SPIRIT_TRIAL. Đăng nhập lại vẫn tm.elem_id 3 và tm.skill_slot 1. Không nhận lại linh hồn Phong bằng cách gọi lại thưởng.
 - [x] Gửi gói F hai lần để đổi sách qua lại. Giữ Shift rồi F, cuộn một nấc, F, cuộn một nấc, F. Ô vật phẩm vẫn 0, tay chính giữ sách. Ba bộ đếm lần lượt ghi nhận 353, 233 và 273 tick ngay sau khi dùng. Có khoảng nghỉ giữa các gói. Chưa xác nhận nhấn Shift và F cùng lúc hay hình ảnh HUD.
 - [x] Cầm linh hồn Thổ tương tác bệ Thổ sau khi đã liên kết Phong. Vẫn giữ linh hồn Thổ và hệ Phong.
-- [ ] Thử liên kết lần đầu ở ba hệ còn lại với hồ sơ riêng. Kiểm tra giao diện, lời thoại và hiệu ứng trên client đồ họa.
+- [x] Thử liên kết lần đầu ở ba hệ còn lại với hồ sơ riêng.
+- [ ] Kiểm tra giao diện, lời thoại và hiệu ứng trên client đồ họa.
 
 Client thử ban đầu bị ngắt do đứng lơ lửng và thiếu dữ liệu xác nhận dịch chuyển. Đã sửa client thử, dùng hiệu ứng hỗ trợ khi dịch chuyển đến bệ. Không đổi cấu hình bay của máy chủ.
+
+### G02 — liên kết trên từng hồ sơ và Shift + F
+
+Paper 26.3 build 220 nội bộ, giới hạn kết nối loopback, dùng bản Core và datapack cùng lượt build. Kiểm thử bằng gói tin. Mỗi hệ có hồ sơ thử riêng. Cấp đúng linh hồn bằng loot, tới đúng bệ trong Linh Giới và gửi tương tác tay chính khi chưa hoàn thành thử thách. Sau đó thêm tag hoàn thành của riêng hệ đó bằng lệnh rồi tương tác lại. Bài thử này tách phần liên kết khỏi 20 chặng đã kiểm ở lượt trước.
+
+Trước sửa, hồ sơ QAStone đã có tm.elem_id 4 nhưng chưa có điểm tm.skill_slot ở lần đo đầu. Khi đăng nhập lại thì có ô 1. Core xử lý trực tiếp thao tác ở bệ, nên không chạy bước tạo ô và vẽ HUD của nghi thức datapack. Đã đặt ô 1 sau khi lưu và trừ linh hồn thành công, gọi hàm vẽ HUD nếu người chơi không tắt HUD và không có cảnh báo ưu tiên. Hướng dẫn của cả bốn nghi thức đã đổi sang giữ Shift, cuộn chọn rồi bấm F khi vẫn giữ Shift.
+
+Thử thứ tự phím trên tài khoản test. Khi đang giữ Shift, cuộn từ ô 3 trở lại 1. Nhấn F hai lần thấy hồi chiêu giảm từ 356 xuống 344 tick, sách vẫn cầm ở tay chính. Gửi F trước Shift thì sách chuyển tay. Đây là giới hạn khi máy chủ nhận F trước trạng thái cúi.
+
+Sau sửa, chạy máy thử thứ hai với dữ liệu riêng. Gói Action Bar 89 trong lần kết nối đầu có đúng biểu tượng hệ, ô 1 đang chọn, ô 2 và 3 sẵn sàng. Đối chiếu ký tự với font skill_hud trong resource pack và kiểm tra có đủ tệp PNG. Đây là kiểm tra dữ liệu gửi tới client, chưa đánh giá hình ảnh trên màn hình. Nhật ký có cảnh báo dịch chuyển nhanh của client thử và lỗi truy vấn phiên bản Paper từ bên ngoài.
+
+- [x] Bốn hồ sơ khi chưa có tag hoàn thành giữ nguyên linh hồn và hệ 0. Sau khi có tag, trừ một linh hồn và chọn ô 1, SQLite ghi đúng hệ. Đăng nhập lại vẫn đúng hệ.
+- [x] Gradle chạy 72 kiểm thử thành công. check_v4_player và validate đạt.
+- [x] Cầm gậy thường, giữ Shift và dùng F, cuộn sang chiêu tiếp rồi lặp lại. Gậy vẫn cầm trên tay. Số tick hồi còn lại khi đo khoảng 1,5 giây sau mỗi lần bấm được ghi dưới đây. Chưa đo sát thương hoặc phạm vi từng chiêu.
+
+| Hồ sơ | Hệ | Ô 1 | Ô 2 | Ô 3 |
+|---|---|---:|---:|---:|
+| QAFlame | Hỏa | 90 | 250 | 429 |
+| QATide | Thủy | 170 | 370 | 330 |
+| QAStone | Thổ | 371 | 290 | 170 |
+| QAGale | Phong | 330 | 210 | 249 |
