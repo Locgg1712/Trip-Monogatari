@@ -69,3 +69,21 @@ Trong Nether, Paper báo lỗi đọc carriedBlockState dùng Name. Sau khi đ�
 - Paper 26.3, bản sao sân Grimgar đặt bằng template. Đá tại (110,245,105) chặn kích hoạt. Thay đá bằng lá thông, boss xuất hiện với 680 HP tại (113.5,244,105.5), cách mốc gốc 3 khối. Lá và mốc ở (110.5,244,105.5) vẫn nguyên. Phiên console bị ngắt khi thử Fair Challenger.
 - Vanilla GameTest 26.3, chạy tests/check_v4_rituals.py với người chơi mô phỏng. B04 lá thông, B05 tuyết một lớp, B12 cảm biến sculk, B14 tuyết một lớp và B15 cỏ biển đều đạt. Kiểm tra vật cản đá, liên kết model, mốc sau hồi và trừ vật phẩm nghi lễ vẫn đạt. Chưa chạy lại cả năm sân tự nhiên trên world mới bằng client.
 - Vị trí thay thế chỉ áp dụng cho sân hộ vệ khi nền vẫn hợp lệ và vật cản thuộc nhóm lá hoặc sculk đã liệt kê. Kiểm tra tối đa 16 điểm cùng cao độ, không dọn khối. Nếu không có chỗ an toàn thì không sinh. Tuyết dày hơn một lớp vẫn chặn.
+
+## Kiểm tra Paper trên world mới · 5 sân và tỷ lệ máu
+
+Paper 220, Normal, cùng seed 1100994573130129320, Core và test_only.zip. Dùng tài khoản test qua giao thức, không chụp hình. TP Spectator đến mốc rồi chuyển Survival, hai bàn tế dùng loot spawn. Hai lần đo cách nhau khoảng 2,5 giây cho cùng UUID ở từng sân. Đọc lại region sau save-all flush xác nhận vật cản vẫn còn.
+
+| Sân | Khối trong vùng kiểm tra | HP hai lần |
+|---|---|---|
+| Grimgar | 9 lá thông và 2 dương xỉ | 680 → 680 |
+| Fair Challenger | 9 lớp tuyết mỏng | 360 → 360 |
+| Forsaken | 1 cảm biến và 2 vân sculk | 1024 → 1012 |
+| Tremorzilla | 5 lớp tuyết mỏng | 750 → 750 |
+| Hullbreaker | 10 khối cỏ biển cao và 1 cỏ biển | 759 → 759 |
+
+Hạ từng boss bằng damage player_attack, có đợi khóa pha. Kiểm tra bộ đếm gần 6000 rồi rút xuống 65 tick. Tại 36–37 tick không còn core, sau hồi đếm đúng 1 core cùng loại trong 45 khối, có dâng lại vật phẩm ở hai bàn tế. Chưa kiểm số lượng thưởng. Không dùng kết quả này để kết luận đã chờ đủ 5 phút.
+
+### Lỗi trần máu
+
+Trước sửa, hàm scaling chia máu cho giới hạn cơ sở thay vì giới hạn thực. Khi đặt cơ sở 2200 và Paper chặn ở 1024, thực thể thử đủ máu còn 759 sau scaling solo. Sau sửa, reload ZIP rồi gọi update_one trên bò thử mang tag tm.tier.world. Với trần 1024, 1024 và 512 được giữ nguyên. Với trần 8192 trên máy thử thứ hai, 1100/2200 thành 825/1650. Gọi Hullbreaker riêng và chạy update_one ngay, xác nhận 1024 trên máy có trần mặc định. Đây là lỗi giảm máu, chưa chứng minh là nguyên nhân mọi ca chết tự động.

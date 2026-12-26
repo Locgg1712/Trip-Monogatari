@@ -49,3 +49,10 @@ with ZipFile(out / "zzzz_trip_monogatari_26_3.zip") as dp:
     commands = {button["action"].get("command") for button in config["actions"]}
     assert {f"trigger tm_skill_cfg set {slot}" for slot in (11, 12, 13)} <= commands
 print("OK: HUD commands for all three slots, no automatic skill items or gem capacity gate")
+
+with ZipFile(out / "zzzz_trip_monogatari_26_3.zip") as dp:
+    scale = fn("boss_system/scaling/update_one")
+    apply = fn("boss_system/scaling/apply_macro")
+    assert "#old_max tm.misc run attribute @s minecraft:max_health get 1" in scale
+    assert "data get entity @s Health 10000" in scale
+    assert apply.index("base set $(max)") < apply.index("minecraft:max_health get 1") < apply.index("Health float 0.0001")

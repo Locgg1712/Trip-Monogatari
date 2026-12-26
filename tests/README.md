@@ -76,3 +76,14 @@ Kiểm tra Core đã bật, `boss-system.enabled=true` trong `plugins/TripMonoga
 - [ ] Kiểm tra sách và NPC có hình đúng. Nếu tím đen, kiểm tra gói tài nguyên đang bật.
 - [ ] Khi thử boss, ghi tên, tọa độ, XP và số đồ trước và sau. Trong console dùng `data get entity test XpTotal` và `clear test * 0` để đếm. Giữ số 0 để không xóa đồ. Boss tự biến mất không được phát thưởng. Hạ bằng người chơi Survival chỉ được nhận thưởng một lần.
 - [ ] Ghi kết quả vào [tiến độ](../TIEN_DO_CAI_TIEN.md), phân biệt chơi tay với dùng lệnh. Dừng bằng `stop` trong console trước khi thay JAR hoặc ZIP.
+
+### Kiểm tra giới hạn máu trên Paper
+
+Đọc cả hai giá trị trên cùng boss khi đứng gần trong Survival.
+
+```text
+execute at test as @n[tag=tm.dp_boss_core,distance=..32] run attribute @s minecraft:max_health base get
+execute at test as @n[tag=tm.dp_boss_core,distance=..32] run attribute @s minecraft:max_health get
+```
+
+Nếu giá trị thực thấp hơn cấu hình, kiểm tra settings.attribute.maxHealth.max trong spigot.yml. Mặc định máy thử là 1024. Để đối chiếu, máy thử thứ hai đặt 8192 rồi khởi động lại. Thay đổi này áp dụng cho toàn server và không bảo đảm đủ cho mọi mức nhân máu nhiều người chơi.

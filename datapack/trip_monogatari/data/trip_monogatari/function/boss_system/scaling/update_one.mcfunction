@@ -14,8 +14,8 @@ execute if entity @s[tag=tm.tier.mini] run function trip_monogatari:boss_system/
 execute if entity @s[tag=tm.tier.dungeon] run function trip_monogatari:boss_system/scaling/lut_dungeon
 execute if entity @s[tag=tm.tier.raid] run function trip_monogatari:boss_system/scaling/lut_raid
 execute if entity @s[tag=tm.tier.world] run function trip_monogatari:boss_system/scaling/lut_world
-execute store result score #cur_hp tm.misc run data get entity @s Health 100
-execute store result score #old_max tm.misc run attribute @s minecraft:max_health base get 1
+execute store result score #cur_hp tm.misc run data get entity @s Health 10000
+execute store result score #old_max tm.misc run attribute @s minecraft:max_health get 1
 execute if score #old_max tm.misc matches ..0 run scoreboard players set #old_max tm.misc 1
 scoreboard players operation #hp_pct tm.misc = #cur_hp tm.misc
 scoreboard players operation #hp_pct tm.misc /= #old_max tm.misc
@@ -23,12 +23,6 @@ scoreboard players set #c1000 tm.misc 1000
 scoreboard players operation #new_max tm.misc = @s tm.boss_base_hp
 scoreboard players operation #new_max tm.misc *= #mult tm.misc
 scoreboard players operation #new_max tm.misc /= #c1000 tm.misc
-scoreboard players set #c100 tm.misc 100
-scoreboard players operation #new_hp tm.misc = #new_max tm.misc
-scoreboard players operation #new_hp tm.misc *= #hp_pct tm.misc
-scoreboard players operation #new_hp tm.misc /= #c100 tm.misc
-execute if score #new_hp tm.misc matches ..0 run scoreboard players set #new_hp tm.misc 1
 data modify storage trip_monogatari:temp boss_scale set value {}
 execute store result storage trip_monogatari:temp boss_scale.max int 1 run scoreboard players get #new_max tm.misc
-execute store result storage trip_monogatari:temp boss_scale.hp float 1.0 run scoreboard players get #new_hp tm.misc
 function trip_monogatari:boss_system/scaling/apply_macro with storage trip_monogatari:temp boss_scale

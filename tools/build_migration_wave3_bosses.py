@@ -251,8 +251,8 @@ def build_boss_hp_scaling() -> None:
         f"execute if entity @s[tag=tm.tier.raid] run function {NS}:boss_system/scaling/lut_raid",
         f"execute if entity @s[tag=tm.tier.world] run function {NS}:boss_system/scaling/lut_world",
         # Preserve current HP percentage before updating max_health
-        "execute store result score #cur_hp tm.misc run data get entity @s Health 100",
-        "execute store result score #old_max tm.misc run attribute @s minecraft:max_health base get 1",
+        "execute store result score #cur_hp tm.misc run data get entity @s Health 10000",
+        "execute store result score #old_max tm.misc run attribute @s minecraft:max_health get 1",
         "execute if score #old_max tm.misc matches ..0 run scoreboard players set #old_max tm.misc 1",
         "scoreboard players operation #hp_pct tm.misc = #cur_hp tm.misc",
         "scoreboard players operation #hp_pct tm.misc /= #old_max tm.misc",
@@ -261,15 +261,8 @@ def build_boss_hp_scaling() -> None:
         "scoreboard players operation #new_max tm.misc = @s tm.boss_base_hp",
         "scoreboard players operation #new_max tm.misc *= #mult tm.misc",
         "scoreboard players operation #new_max tm.misc /= #c1000 tm.misc",
-        # new_hp = new_max * hp_pct / 100 (clamped >= 1)
-        "scoreboard players set #c100 tm.misc 100",
-        "scoreboard players operation #new_hp tm.misc = #new_max tm.misc",
-        "scoreboard players operation #new_hp tm.misc *= #hp_pct tm.misc",
-        "scoreboard players operation #new_hp tm.misc /= #c100 tm.misc",
-        "execute if score #new_hp tm.misc matches ..0 run scoreboard players set #new_hp tm.misc 1",
         f"data modify storage {NS}:temp boss_scale set value {{}}",
         f"execute store result storage {NS}:temp boss_scale.max int 1 run scoreboard players get #new_max tm.misc",
-        f"execute store result storage {NS}:temp boss_scale.hp float 1.0 run scoreboard players get #new_hp tm.misc",
         f"function {NS}:boss_system/scaling/apply_macro with storage {NS}:temp boss_scale",
     ]
     write_fn("boss_system/scaling/update_one.mcfunction", update_lines)
@@ -278,7 +271,11 @@ def build_boss_hp_scaling() -> None:
         "boss_system/scaling/apply_macro.mcfunction",
         [
             "$attribute @s minecraft:max_health base set $(max)",
-            "$data modify entity @s Health set value $(hp)f",
+            # Preserve the fraction of effective health even when Paper caps both maxima.
+            "execute store result score #new_hp tm.misc run attribute @s minecraft:max_health get 1",
+            "scoreboard players operation #new_hp tm.misc *= #hp_pct tm.misc",
+            "execute if score #new_hp tm.misc matches ..0 run scoreboard players set #new_hp tm.misc 1",
+            "execute store result entity @s Health float 0.0001 run scoreboard players get #new_hp tm.misc",
         ],
     )
 
