@@ -78,6 +78,8 @@ class CheckV4Rituals {
         check("if entity " + ALTAR);
         if (scene == Scenario.NO_SPAWN) command("tag " + ALTAR + " add no_spawn");
         String relic = scene.site.equals("witch_sister") ? "WITCH_KAIDAIA" : scene.site.toUpperCase(java.util.Locale.ROOT);
+        if (scene == Scenario.SINGLE) command("setblock ~ ~ ~ snow[layers=1]");
+        if (scene == Scenario.WATER) command("setblock ~1 ~ ~ seagrass");
         offer(relic, scene == Scenario.SINGLE ? 1 : 3, false);
         if (scene == Scenario.TWO_STACKS) offer(relic, 5, true);
         command(TICK);
@@ -151,7 +153,15 @@ class CheckV4Rituals {
         command(approach);
         check("if score #attempt tm.misc matches 0");
         command("setblock ~ ~1 ~ air");
+        String obstruction = switch (boss) {
+            case "grimgar_bugbear" -> "spruce_leaves[persistent=true]";
+            case "forsaken" -> "sculk_sensor";
+            case "fair_challenger" -> "snow[layers=1]";
+            default -> null;
+        };
+        if (obstruction != null) command("setblock ~ ~ ~ " + obstruction);
         command(approach);
+        if (obstruction != null) check("if block ~ ~ ~ " + obstruction);
         check("if score #attempt tm.misc matches 1");
         check("unless entity " + guard);
         check("if entity @e[type=marker,tag=tm.guard_claimed_" + boss + "]");

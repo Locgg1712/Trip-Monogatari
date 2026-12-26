@@ -49,13 +49,21 @@ def footing(radius, medium):
         yield f"{check} unless block {pos(x,-2,z)} #{NS}:v4_floor run return 0"
 
 
-def volume(radius, height, medium, floor=-1):
+def volume(radius, height, medium, floor=-1, *, clearance=False, extra=()):
     """Small full collision volume, not a per-tick scan of the whole arena."""
     for x, z in sorted(product(range(-radius, radius + 1), repeat=2), key=lambda p: sum(map(abs, p))):
         if floor is not None:
             yield f"execute unless block {pos(x, floor, z)} #{NS}:v4_floor run return 0"
         for y in range(height):
-            yield f"execute unless block {pos(x, y, z)} {medium} run return 0"
+            # Only relax entity clearance. Never use these exceptions to place blocks.
+            at = pos(x, y, z)
+            allowed = [medium]
+            if clearance and medium == "minecraft:water":
+                allowed.extend(("minecraft:seagrass", "minecraft:tall_seagrass"))
+            elif clearance and y == 0:
+                allowed.append("minecraft:snow[layers=1]")
+            allowed.extend(extra)
+            yield "execute" + "".join(f" unless block {at} {b}" for b in allowed) + " run return 0"
 
 
 class Sanctuaries:
@@ -136,8 +144,13 @@ class Sanctuaries:
             "structure_boss/claim_" + name,
             f"{CALL}structure_boss/exec_{name}",
             f"execute unless entity @e[tag=tm.dp_boss_core,tag=tm.bid.{name},distance=..3] run return 0",
-            f'summon minecraft:marker ~ ~ ~ {{Tags:["tm.guard_claimed_{name}","tm.marker","tm.v4.site","smithed.entity"]}}',
-            f"scoreboard players operation @n[type=marker,tag=tm.guard_claimed_{name},distance=..1] tm.boss_uid = #uid tm.boss_uid",
+            # Keep cooldown at the original court, even when spawning off-center.
+            *(f"execute {where} run {command}"
+              for where in ("if entity @s[tag=tm.v4.guard] at @s", "unless entity @s[tag=tm.v4.guard]")
+              for command in (
+                  f'summon minecraft:marker ~ ~ ~ {{Tags:["tm.guard_claimed_{name}","tm.marker","tm.v4.site","smithed.entity"]}}',
+                  f"scoreboard players operation @n[type=marker,tag=tm.guard_claimed_{name},distance=..1] tm.boss_uid = #uid tm.boss_uid",
+              )),
             "return 1",
         )
 
@@ -264,7 +277,13 @@ class Sanctuaries:
             *footing(1, air),
             "return 1",
         )
-        self.fn(SA + "room_guard", *volume(1, 4, air), "return 1")
+        self.fn(
+            SA + "natural_obstruction",
+            *volume(1, 4, air, clearance=True,
+                    extra=("#minecraft:leaves", "minecraft:sculk_sensor", "minecraft:sculk_vein")),
+            "return 1",
+        )
+        self.fn(SA + "room_guard", *volume(1, 4, air, clearance=True), "return 1")
         for kind, medium, height in (("land", air, 6), ("water", "minecraft:water", 10)):
             # At discovery the origin is the future pedestal block. Existing
             # markers sit one block above the pedestal, including NBT sites.
@@ -275,7 +294,7 @@ class Sanctuaries:
             )
             self.fn(
                 SA + "spawn_" + kind,
-                *volume(2, height, medium, floor=None),
+                *volume(2, height, medium, floor=None, clearance=True),
                 *footing(2, medium),
                 "return 1",
             )
@@ -323,7 +342,16 @@ class Sanctuaries:
             "execute if entity @e[type=marker,tag=tm.sa_cast,distance=..48] run return 0",
             "execute if entity @e[tag=tm.dp_boss_core,distance=..32] run return 0",
             "execute positioned ~-12 ~-3 ~-12 unless entity @a[gamemode=survival,dx=24,dy=6,dz=24] run return 0",
-            f"execute unless {CALL}{SA}room_guard run return 0",
+            # Try a bounded set of positions only when the center is obstructed.
+            f"execute if {CALL}{SA}room_guard run return run {CALL}structure_boss/ready",
+            # Only bypass vegetation and sculk, never a blocked floor or solid structure.
+            f"execute unless {CALL}{SA}natural_obstruction run return 0",
+            *(f"execute positioned {pos(x,0,z)} unless entity @a[distance=..2.5] "
+              f"if {CALL}{SA}room_guard run return run {CALL}structure_boss/ready"
+              for r in (3, 5) for x,z in ((r,0),(-r,0),(0,r),(0,-r),(r,r),(-r,r),(r,-r),(-r,-r))),
+        )
+        self.fn(
+            "structure_boss/ready",
             *(
                 f"execute if entity @s[tag=tm.v4.guard.{n}] run return run {CALL}structure_boss/fixed_{n}"
                 for n in COURTS

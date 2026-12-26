@@ -8,18 +8,18 @@ G06,rootbound_citadel,ĐÃ XEM,Rootwarden 789.5 81 -620.5
 B01,court_mimic,ĐÃ THỬ HỒI,953.5 67 -584.5 một Mimic hồi sau 6000 tick
 B02,court_royal_guard,ĐÃ GẶP,-422.5 109 -758.5 giữ 320 HP và hạ người chơi
 B03,court_mega_knight,ĐÃ GẶP,-1096.5 80.0 -2984.5 680 HP
-B04,court_grimgar_bugbear,LỖI,343.5 70.0 1721.5 Lá thông chặn. Dọn 9 khối mới xuất hiện 680 HP
-B05,court_fair_challenger,LỖI,-4632.5 71.0 -2902.5 Tuyết chặn. Dọn 9 khối mới xuất hiện 360 HP
+B04,court_grimgar_bugbear,ĐẠT GAMETEST,Trước sửa 343.5 70.0 1721.5 Lá thông chặn. Dọn 9 khối mới xuất hiện 680 HP
+B05,court_fair_challenger,ĐẠT GAMETEST,Trước sửa -4632.5 71.0 -2902.5 Tuyết chặn. Dọn 9 khối mới xuất hiện 360 HP
 B06,court_master_samurai,ĐÃ GẶP,5351.5 122.0 -4470.5 1024 → 1023 HP chưa xác định nguồn sát thương
 B07,court_redstone_golem,ĐÃ GẶP,7111.5 165.0 -7846.5 900 HP
 B08,court_the_immortal,ĐÃ GẶP,-4472.5 62.0 7575.5 620 HP
 B09,court_morbex_feared,ĐÃ GẶP,-7384.5 118.0 -1142.5 820 HP
 B10,court_blighted_marrow,ĐÃ GẶP,-630.5 63.0 1993.5 860 HP
 B11,court_magnetron,ĐÃ GẶP,1865.5 -15.0 1847.5 460 HP
-B12,court_forsaken,LỖI,-696.5 -40.0 361.5 Sculk chặn. Dọn cảm biến và 2 lớp vân mới xuất hiện 1012 HP
+B12,court_forsaken,ĐẠT GAMETEST,Trước sửa -696.5 -40.0 361.5 Sculk chặn. Dọn cảm biến và 2 lớp vân mới xuất hiện 1012 HP
 B13,sanctuary_witch_sister,ĐÃ GẶP,-294.5 63.0 2311.5 Đủ ba chị em
-B14,tremorzilla_arena,LỖI,1433.5 179.0 -1222.5 Dọn 5 khối tuyết mới gọi được 1024 HP
-B15,sanctuary_hullbreaker,LỖI,633.5 36.0 1031.5 Dọn cỏ biển mới gọi được 759 HP
+B14,tremorzilla_arena,ĐẠT GAMETEST,Trước sửa 1433.5 179.0 -1222.5 Dọn 5 khối tuyết mới gọi được 1024 HP
+B15,sanctuary_hullbreaker,ĐẠT GAMETEST,Trước sửa 633.5 36.0 1031.5 Dọn cỏ biển mới gọi được 759 HP
 B16,court_blazing_devil,ĐÃ GẶP,-678.5 58.0 2215.5 920 HP sau khi chuyển chiều sang Normal
 B17,sanctuary_warped_mosco,ĐÃ GẶP,-374.5 55.0 169.5 760 HP sau khi chuyển chiều sang Normal
 B18,sanctuary_luxtructosaurus,ĐÃ GẶP,295.5 55.0 39.5 768 HP

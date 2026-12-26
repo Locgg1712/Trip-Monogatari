@@ -469,7 +469,8 @@ def check_logic(dp, rp):
         assert "room_guard" in fn("structure_boss/probe_" + n)
         claim = fn("structure_boss/claim_" + n)
         assert claim.index("exec_" + n) < claim.index("tm.bid." + n) < claim.index("tm.guard_claimed_" + n)
-        assert "fixed_" + n in fn("structure_boss/approach")
+        assert "fixed_" + n in fn("structure_boss/ready")
+        assert "if entity @s[tag=tm.v4.guard] at @s run summon" in claim
     for n in PEDESTAL:
         key = "tremorzilla_arena" if n == "tremorzilla" else "sanctuary_" + n
         assert json.loads(dp.read(DATA + f"tags/worldgen/structure/v4_sanctuary/{n}.json"))["values"] == [
@@ -517,7 +518,12 @@ def check_logic(dp, rp):
         r = 1 if kind == "guard" else 2
         checks = set()
         for line in volume.splitlines():
-            if line.endswith(medium + " run return 0") and line.count("unless block") == 1:
+            if line.startswith("execute unless block ") and line.split()[6] == medium and line.split()[4] != "~-1":
+                xyz = " ".join(line.split()[3:6])
+                extra = ["minecraft:seagrass", "minecraft:tall_seagrass"] if kind == "water" else (
+                    ["minecraft:snow[layers=1]"] if line.split()[4] == "~" else [])
+                assert line == "execute" + "".join(
+                    f" unless block {xyz} {b}" for b in [medium, *extra]) + " run return 0"
                 checks.add(tuple(int(t[1:] or 0) for t in line.split()[3:6]))
         assert checks == set(product(range(-r, r + 1), range(height), range(-r, r + 1)))
 

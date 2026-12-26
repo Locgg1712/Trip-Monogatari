@@ -63,3 +63,9 @@ Gọi trực tiếp stage_a_start đến stage_e_start tại sân từng hệ, t
 | Phong |3|4|3|2|2|
 
 Trong Nether, Paper báo lỗi đọc carriedBlockState dùng Name. Sau khi đổi thành id, build và nạp lại ZIP, chạy bốn hàm conv_enderman trên thực thể thử. Đọc lại lần lượt shroomlight, sculk, blue_ice và chiseled_sandstone đúng như dự kiến.
+
+## Kiểm tra bản sửa năm sân bị chặn
+
+- Paper 26.3, bản sao sân Grimgar đặt bằng template. Đá tại (110,245,105) chặn kích hoạt. Thay đá bằng lá thông, boss xuất hiện với 680 HP tại (113.5,244,105.5), cách mốc gốc 3 khối. Lá và mốc ở (110.5,244,105.5) vẫn nguyên. Phiên console bị ngắt khi thử Fair Challenger.
+- Vanilla GameTest 26.3, chạy tests/check_v4_rituals.py với người chơi mô phỏng. B04 lá thông, B05 tuyết một lớp, B12 cảm biến sculk, B14 tuyết một lớp và B15 cỏ biển đều đạt. Kiểm tra vật cản đá, liên kết model, mốc sau hồi và trừ vật phẩm nghi lễ vẫn đạt. Chưa chạy lại cả năm sân tự nhiên trên world mới bằng client.
+- Vị trí thay thế chỉ áp dụng cho sân hộ vệ khi nền vẫn hợp lệ và vật cản thuộc nhóm lá hoặc sculk đã liệt kê. Kiểm tra tối đa 16 điểm cùng cao độ, không dọn khối. Nếu không có chỗ an toàn thì không sinh. Tuyết dày hơn một lớp vẫn chặn.

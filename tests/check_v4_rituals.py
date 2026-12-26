@@ -231,6 +231,7 @@ def fixture(pack, folder, fluids=False):
             "dp_boss/consume_kill",
             "dp_boss/death_dispatch",
             "structure_boss/approach",
+            "structure_boss/ready",
             "structure_boss/rearm",
         ):
             path = functions + key + ".mcfunction"
