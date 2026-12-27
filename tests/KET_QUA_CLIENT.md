@@ -172,3 +172,25 @@ Sau sửa, chạy máy thử thứ hai với dữ liệu riêng. Gói Action Bar
 | QATide | Thủy | 170 | 370 | 330 |
 | QAStone | Thổ | 371 | 290 | 170 |
 | QAGale | Phong | 330 | 210 | 249 |
+
+### Đo tác dụng 12 chiêu trên Paper 26.3
+
+Máy health-qa, bốn hồ sơ đã liên kết. Dùng sân thử Y 250, mục tiêu bò NoAI không giáp có 100 máu. Đặt mục tiêu cách 4 khối, riêng khiên là 2 khối kèm một mũi tên đang ở trên không. Đọc máu sau khoảng 0,85 giây, riêng Hơi Thở Rồng 2,3 giây. Số đo gồm mọi nguồn mất máu đến thời điểm đọc, không dùng làm sát thương cơ bản hay tổng sát thương kéo dài.
+
+Các lượt gửi Shift và F sau khi dịch chuyển liên tục có lần không kích hoạt chiêu. Chưa xác định nguyên nhân. Để đo tác dụng độc lập, đặt lại hồi chiêu và gọi skill_cfg_trigger với mã 11–13 trên đúng hồ sơ. Bảng này không xác nhận độ ổn định của phím sau khi dịch chuyển.
+
+| Hệ | Ô 1 | Ô 2 | Ô 3 |
+|---|---|---|---|
+| Hỏa | Mất 7 máu | Mất 7 máu | Mất 12 máu sau tụ lực |
+| Thổ | 13 mốc tường, không còn mốc sau 6 giây | 8 mốc và mất 10 máu | Mất 9 máu và chậm |
+| Thủy | Mất 7 máu và chậm | Kháng cự II, mũi tên biến mất | Mất 6 máu, đẩy 2,4 khối |
+| Phong | Kháng cự II, mũi tên biến mất, đẩy mục tiêu 1,2 khối | Lướt 7 khối, tăng tốc và rơi chậm | Mất 5 máu, đẩy 2,8 khối |
+
+Hỏa và Thổ đo trước bản vá, Thủy và Phong đo lại sau khi reload ZIP. Các thay đổi chỉ tác động đến dò nước và đẩy mục tiêu.
+
+- [x] Dò nước cũ bỏ sót nguồn ngay bên cạnh ở 103 249 104 khi người chơi đứng 104.5 250 104.5. Đã đổi từ lấy mẫu cách quãng sang duyệt đủ các cột trong bán kính ngang 6, giữ nguyên bốn độ cao từ -2 đến +1 và dừng tại nguồn đầu tiên. Thử trên sàn hai lớp để tránh nước chảy xuống dưới. Nhận các độ lệch (-1,0), (6,0), (4,4), loại (6,1), (7,0). Nước còn nguyên sau kiểm tra.
+- [x] Phong từng không đẩy hoặc làm mục tiêu tụt từ Y 250 xuống 249,199. Đã đẩy theo phương ngang, kiểm tra dọc đường từng 0,4 khối ở chân và đầu. Khi chắn kính ở Z 110, chiêu 3 Thủy và Phong giữ mục tiêu ở Z 108,5, không xuyên tường. Chưa thử sinh vật cỡ lớn hoặc góc chéo.
+- [x] Kiểm tra ZIP bằng check_v4_player và validate. Không có lỗi hoặc cảnh báo từ validate.
+
+- [x] Thử lại bằng gói phím trên bản mới. Đặt ô và xóa hồi chiêu bằng lệnh, chờ 0,8 giây sau dịch chuyển, giữ Shift 0,5 giây rồi đọc trạng thái cúi trước khi gửi F. Cả 12 lần đều đang cúi, vào hồi chiêu và giữ gậy trên tay chính. Đây là khoảng chờ của kịch bản thử, chưa đo thời gian chờ tối thiểu. Không kết luận lỗi bấm nhanh đã hết.
+- Log direct ghi lần đo bằng lệnh trước sửa, impact ghi Thủy và Phong sau sửa, radius ghi phạm vi nguồn nước trên nền hai lớp. Log second và retry là hai lần thử bằng phím. Trong log đo, Test failed với truy vấn đếm mũi tên hoặc khối tạm nghĩa là không tìm thấy thực thể tương ứng.

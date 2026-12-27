@@ -2316,11 +2316,15 @@ execute if score #cd_ok tm.b_ok matches 0 run scoreboard players set @s tm.hud_a
 
     # Non-destructive 6-block radial scan for #trip_monogatari:water_sources (never removes water!)
     water_checks = ["scoreboard players set #water_ok tm.b_ok 0"]
-    for dx in (-5, -3, 0, 3, 5):
-        for dy in (-2, -1, 0, 1):
-            for dz in (-5, -3, 0, 3, 5):
-                if dx * dx + dz * dz <= 36:
-                    water_checks.append(f"execute if block ~{dx} ~{dy} ~{dz} #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1")
+    # Visit every column, nearest first, and stop at the first valid source.
+    columns = sorted((x*x + z*z, x, z) for x in range(-6, 7) for z in range(-6, 7)
+                     if x*x + z*z <= 36)
+    for _, dx, dz in columns:
+        for dy in (0, -1, 1, -2):
+            water_checks.append(
+                f"execute if block ~{dx} ~{dy} ~{dz} #trip_monogatari:water_sources "
+                "run return run scoreboard players set #water_ok tm.b_ok 1"
+            )
     water_checks.extend([
         'execute if score #water_ok tm.b_ok matches 0 run playsound minecraft:block.note_block.bass player @s ~ ~ ~ 0.6 0.8',
         'execute if score #water_ok tm.b_ok matches 0 run title @s actionbar {"text":"💧 Cần đứng gần nguồn nước (sông/hồ/biển/băng trong 6b) — không trừ CD!","color":"aqua"}',
@@ -2524,6 +2528,14 @@ kill @e[type=minecraft:arrow,distance=..2.5,nbt={inGround:0b}]
 kill @e[type=minecraft:small_fireball,distance=..2.8]
 """)
 
+    def push_path(steps: int) -> str:
+        # Project away from the caster horizontally. Check feet and head along the path.
+        checks = [
+            f"if block ^ ^{height} ^-{step * 0.4:.1f} #trip_monogatari:bending_replaceable"
+            for step in range(1, steps + 1) for height in (0, 1)
+        ]
+        return "rotated ~ 0 " + " ".join(checks) + f" positioned ^ ^ ^-{steps * 0.4:.1f}"
+
     write_text(water / "tidal_push.mcfunction", """
 scoreboard players set #req_el tm.b_ok 2
 function trip_monogatari:ability/validation/has_element
@@ -2544,7 +2556,7 @@ playsound minecraft:entity.dolphin.splash player @a[distance=..20] ~ ~ ~ 1 0.8
 particle minecraft:splash ^ ^1 ^3.0 1.8 0.7 1.8 0.12 36
 # Push regular mobs away (Bosses resist knockback, stops before arena walls!)
 execute anchored eyes positioned ^ ^ ^3.5 as @e[type=!#trip_monogatari:invalid_targets,type=!minecraft:player,tag=!tm.caster_tmp,tag=!trip_boss,distance=..4.2] run damage @s 6 minecraft:magic by @p[tag=tm.caster_tmp]
-execute anchored eyes positioned ^ ^ ^3.5 as @e[type=!#trip_monogatari:invalid_targets,type=!minecraft:player,tag=!tm.caster_tmp,tag=!trip_boss,distance=..4.2] at @s facing entity @p[tag=tm.caster_tmp] eyes run execute positioned ^ ^ ^-2.4 if block ~ ~ ~ #trip_monogatari:bending_replaceable run tp @s ~ ~0.2 ~
+execute anchored eyes positioned ^ ^ ^3.5 as @e[type=!#trip_monogatari:invalid_targets,type=!minecraft:player,tag=!tm.caster_tmp,tag=!trip_boss,distance=..4.2] at @s facing entity @p[tag=tm.caster_tmp] eyes """ + push_path(6) + """ run tp @s ~ ~0.2 ~
 execute anchored eyes positioned ^ ^ ^3.5 as @e[type=!#trip_monogatari:invalid_targets,tag=trip_boss,distance=..4.2] run damage @s 4 minecraft:magic by @p[tag=tm.caster_tmp]
 tag @s remove tm.caster_tmp
 """)
@@ -2585,7 +2597,7 @@ execute if score #tick tm.clock matches 10 run particle minecraft:white_ash ~ ~1
 kill @e[type=minecraft:arrow,distance=..2.6,nbt={inGround:0b}]
 # Gentle wind push on close non-boss mobs
 tag @s add tm.caster_tmp
-execute as @e[type=!#trip_monogatari:invalid_targets,type=!minecraft:player,tag=!tm.caster_tmp,tag=!trip_boss,distance=..2.6] at @s facing entity @p[tag=tm.caster_tmp] eyes run execute positioned ^ ^ ^-1.2 if block ~ ~ ~ #trip_monogatari:bending_replaceable run tp @s ~ ~0.1 ~
+execute as @e[type=!#trip_monogatari:invalid_targets,type=!minecraft:player,tag=!tm.caster_tmp,tag=!trip_boss,distance=..2.6] at @s facing entity @p[tag=tm.caster_tmp] eyes """ + push_path(3) + """ run tp @s ~ ~0.1 ~
 tag @s remove tm.caster_tmp
 """)
 
@@ -2628,7 +2640,7 @@ playsound minecraft:entity.breeze.wind_burst player @a[distance=..20] ~ ~ ~ 1 1.
 particle minecraft:gust_emitter_small ^ ^1 ^2.5 0.5 0.3 0.5 0 4
 particle minecraft:cloud ^ ^1 ^3.0 1.4 0.6 1.4 0.12 24
 execute anchored eyes positioned ^ ^ ^3.2 as @e[type=!#trip_monogatari:invalid_targets,type=!minecraft:player,tag=!tm.caster_tmp,tag=!trip_boss,distance=..3.8] run damage @s 5 minecraft:magic by @p[tag=tm.caster_tmp]
-execute anchored eyes positioned ^ ^ ^3.2 as @e[type=!#trip_monogatari:invalid_targets,type=!minecraft:player,tag=!tm.caster_tmp,tag=!trip_boss,distance=..3.8] at @s facing entity @p[tag=tm.caster_tmp] eyes run execute positioned ^ ^ ^-2.8 if block ~ ~ ~ #trip_monogatari:bending_replaceable run tp @s ~ ~0.25 ~
+execute anchored eyes positioned ^ ^ ^3.2 as @e[type=!#trip_monogatari:invalid_targets,type=!minecraft:player,tag=!tm.caster_tmp,tag=!trip_boss,distance=..3.8] at @s facing entity @p[tag=tm.caster_tmp] eyes """ + push_path(7) + """ run tp @s ~ ~0.25 ~
 execute anchored eyes positioned ^ ^ ^3.2 as @e[type=!#trip_monogatari:invalid_targets,tag=trip_boss,distance=..3.8] run damage @s 3 minecraft:magic by @p[tag=tm.caster_tmp]
 tag @s remove tm.caster_tmp
 """)

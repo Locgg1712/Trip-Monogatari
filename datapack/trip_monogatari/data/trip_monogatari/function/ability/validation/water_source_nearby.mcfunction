@@ -1,88 +1,456 @@
 scoreboard players set #water_ok tm.b_ok 0
-execute if block ~-5 ~-2 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-5 ~-2 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-5 ~-2 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-5 ~-1 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-5 ~-1 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-5 ~-1 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-5 ~0 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-5 ~0 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-5 ~0 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-5 ~1 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-5 ~1 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-5 ~1 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~-2 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~-2 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~-2 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~-2 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~-2 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~-1 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~-1 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~-1 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~-1 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~-1 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~0 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~0 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~0 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~0 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~0 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~1 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~1 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~1 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~1 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~-3 ~1 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~-2 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~-2 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~-2 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~-2 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~-2 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~-1 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~-1 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~-1 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~-1 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~-1 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~0 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~0 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~0 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~0 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~0 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~1 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~1 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~1 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~1 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~0 ~1 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~-2 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~-2 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~-2 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~-2 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~-2 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~-1 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~-1 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~-1 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~-1 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~-1 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~0 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~0 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~0 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~0 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~0 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~1 ~-5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~1 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~1 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~1 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~3 ~1 ~5 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~-2 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~-2 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~-2 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~-1 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~-1 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~-1 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~0 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~0 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~0 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~1 ~-3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~1 ~0 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
-execute if block ~5 ~1 ~3 #trip_monogatari:water_sources run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~0 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-2 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~0 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-2 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~0 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-2 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~0 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-2 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~0 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-2 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~0 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-2 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~0 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-2 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~0 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-2 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~0 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-2 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~0 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-2 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~0 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-2 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~0 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-2 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~0 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-2 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~0 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-2 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~0 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-2 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~0 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-2 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~0 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-2 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~0 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-2 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~0 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-2 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~0 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-2 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~0 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-2 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~0 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-2 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~0 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-2 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~0 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-2 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~0 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-2 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~0 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-2 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~0 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-2 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~0 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-2 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~0 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-2 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~0 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-2 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~0 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-2 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~0 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-2 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~0 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-2 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~0 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-2 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~0 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-2 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~0 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-2 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~0 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-2 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~0 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-2 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~0 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-2 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~0 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-2 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~0 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-2 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~0 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-2 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~0 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-2 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~0 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-2 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~0 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-2 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~0 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-2 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~0 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-2 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~0 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-2 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~0 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-2 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~0 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-2 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~0 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-2 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~0 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-2 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~0 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-2 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~0 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-2 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~0 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-2 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~0 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-2 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~0 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-2 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~0 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-2 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~0 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-2 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~0 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-2 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~0 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-2 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~0 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-2 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~0 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-2 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~0 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-1 ~-2 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~0 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-2 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~0 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~1 ~-2 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~0 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~1 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-2 ~-1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~0 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~1 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-2 ~1 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~0 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-2 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~0 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-2 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~0 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-2 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~0 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-2 ~-2 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~0 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-2 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~0 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~2 ~-2 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~0 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~1 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-2 ~-2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~0 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~1 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-2 ~2 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~0 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-2 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~0 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-4 ~-2 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~0 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~1 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-2 ~-4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~0 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~1 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~4 ~-2 ~4 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~0 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-2 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~0 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-5 ~-2 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~0 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-2 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~0 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-3 ~-2 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~0 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~1 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-2 ~-5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~0 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~1 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~3 ~-2 ~5 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~0 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~1 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-2 ~-3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~0 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~1 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~5 ~-2 ~3 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-6 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-6 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-6 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~-6 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~-6 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~-6 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~-6 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~-6 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~0 ~6 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-1 ~6 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~1 ~6 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~0 ~-2 ~6 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~6 ~0 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~6 ~-1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~6 ~1 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
+execute if block ~6 ~-2 ~0 #trip_monogatari:water_sources run return run scoreboard players set #water_ok tm.b_ok 1
 execute if score #water_ok tm.b_ok matches 0 run playsound minecraft:block.note_block.bass player @s ~ ~ ~ 0.6 0.8
 execute if score #water_ok tm.b_ok matches 0 run title @s actionbar {"text":"💧 Cần đứng gần nguồn nước (sông/hồ/biển/băng trong 6b) — không trừ CD!","color":"aqua"}
 execute if score #water_ok tm.b_ok matches 0 run scoreboard players set @s tm.hud_alert_cd 2

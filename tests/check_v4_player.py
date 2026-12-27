@@ -14,6 +14,19 @@ with ZipFile(out / "boss_v4_unified.zip") as rp, ZipFile(out / "zzzz_trip_monoga
     def fn(path):
         return read("function/" + path + ".mcfunction")
 
+    water = fn("ability/validation/water_source_nearby")
+    for x in range(-6, 7):
+        for z in range(-6, 7):
+            if x*x + z*z <= 36:
+                for y in range(-2, 2):
+                    assert f"if block ~{x} ~{y} ~{z} #trip_monogatari:water_sources run return run" in water
+    for skill, steps in (("water/tidal_push", 6), ("air/repelling_gust", 7), ("air/air_shield_tick", 3)):
+        push = next(line for line in fn("ability/" + skill).splitlines() if "run tp @s" in line)
+        assert "rotated ~ 0" in push
+        for i in range(1, steps + 1):
+            for height in (0, 1):
+                assert f"if block ^ ^{height} ^-{i * 0.4:.1f} #trip_monogatari:bending_replaceable" in push
+
     for element in ("fire", "water", "air", "earth"):
         finish = fn("spirit_realm/ritual/finish_" + element)
         assert "Giữ Shift" in finish and "bấm F" in finish and "Shift hai lần" not in finish

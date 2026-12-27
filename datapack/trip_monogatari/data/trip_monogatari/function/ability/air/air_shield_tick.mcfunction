@@ -14,5 +14,5 @@ execute if score #tick tm.clock matches 10 run particle minecraft:white_ash ~ ~1
 kill @e[type=minecraft:arrow,distance=..2.6,nbt={inGround:0b}]
 # Gentle wind push on close non-boss mobs
 tag @s add tm.caster_tmp
-execute as @e[type=!#trip_monogatari:invalid_targets,type=!minecraft:player,tag=!tm.caster_tmp,tag=!trip_boss,distance=..2.6] at @s facing entity @p[tag=tm.caster_tmp] eyes run execute positioned ^ ^ ^-1.2 if block ~ ~ ~ #trip_monogatari:bending_replaceable run tp @s ~ ~0.1 ~
+execute as @e[type=!#trip_monogatari:invalid_targets,type=!minecraft:player,tag=!tm.caster_tmp,tag=!trip_boss,distance=..2.6] at @s facing entity @p[tag=tm.caster_tmp] eyes rotated ~ 0 if block ^ ^0 ^-0.4 #trip_monogatari:bending_replaceable if block ^ ^1 ^-0.4 #trip_monogatari:bending_replaceable if block ^ ^0 ^-0.8 #trip_monogatari:bending_replaceable if block ^ ^1 ^-0.8 #trip_monogatari:bending_replaceable if block ^ ^0 ^-1.2 #trip_monogatari:bending_replaceable if block ^ ^1 ^-1.2 #trip_monogatari:bending_replaceable positioned ^ ^ ^-1.2 run tp @s ~ ~0.1 ~
 tag @s remove tm.caster_tmp
