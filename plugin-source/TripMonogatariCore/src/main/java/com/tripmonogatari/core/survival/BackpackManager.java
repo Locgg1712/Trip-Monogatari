@@ -491,6 +491,11 @@ public final class BackpackManager implements Listener {
         if (!(event.getWhoClicked() instanceof Player player)) {
             return;
         }
+        // Closing the table also empties its grid. A non-stackable result cannot
+        // move into a full inventory, even if the grid is empty by the next tick.
+        if (event.isShiftClick() && player.getInventory().firstEmpty() == -1) {
+            return;
+        }
         ItemStack result = inv.getResult();
         if (!isBackpack(result)) {
             return;
@@ -511,7 +516,6 @@ public final class BackpackManager implements Listener {
             return;
         }
 
-        // A full inventory can prevent a shift-click from moving the result.
         // The single, non-stackable backpack must actually leave the center.
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (!isBackpack(inv.getMatrix()[4])) {

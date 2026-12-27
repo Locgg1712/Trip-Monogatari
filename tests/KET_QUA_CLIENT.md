@@ -256,3 +256,10 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Sau sửa, làm lại từ rương và 8 da. Mỗi lần lấy kết quả còn một ba lô. SQLite lần lượt ghi 9, 18, 27, 45, 90, 180 ô trước khi mở kho. Dùng 3 sao Nether và băng xanh ở lần cuối, lưu và mở khóa nomad_frost. Menu hiện VI 180/180.
 - [x] QAFull chỉ xem kết quả rồi Shift + nhấp khi hành trang có 2304 đá. Đợi một giây, chưa có bản ghi nâng cấp. Xóa đá và đóng bàn, còn 8 sắt và một ba lô bậc I.
 - [ ] Chưa thử đóng bàn trong cùng tick với nhấp thất bại. Lượt này dùng client giao thức và gói thử có loot thay thế, chưa đánh giá hình ảnh. Bản sửa áp dụng cho lần chế tạo mới, chưa chuyển đổi dữ liệu lịch sử.
+
+### Đóng bàn ngay sau Shift + nhấp · Paper 26.3 build 220
+
+- [x] QAFull với 2304 đá. Trước sửa, gửi Shift + nhấp kết quả rồi đóng bàn trong cùng lần ghi của client giao thức. SQLite từ chưa có bản ghi lên 18 ô dù hành trang đầy. Đóng bàn cũng làm trống lưới nên chỉ kiểm tra ô giữa ở tick sau là chưa đủ.
+- [x] Đã kiểm tra ô trống ngay khi Shift + nhấp. Thử lại bằng QARapid với 2304 đá. SQLite không ghi nâng cấp. Ba lô và sắt rơi trên sàn khi đóng bàn. Sau khi dọn đá và gom đồ rơi về nhân vật bằng lệnh, kiểm đếm đủ 8 sắt và 1 ba lô bậc I.
+- [x] Đối chứng với 2240 đá, còn một ô trống. Cùng thao tác, SQLite lưu 18 ô, còn đúng 1 ba lô bậc II và hết sắt. Gradle 72 bài qua.
+- Giới hạn của phép thử là không đo tick xử lý từng gói trên server. Không tự sửa dữ liệu bậc đã lưu trước bản vá.

@@ -94,3 +94,7 @@ Dùng hồ sơ thử, đặt ba lô ở ô hành trang ngoài tay chính để n
 - Ngay sau khi lấy kết quả, kiểm tra menu Shift + chuột phải trước khi mở kho. Dung lượng phải lần lượt là 9, 18, 27, 45, 90 ô. Mở kho trước có thể che lỗi lưu dung lượng.
 - Từ bậc V, đặt ba sao Nether và một khối băng xanh ở bốn ô ngoài, để trống bốn ô ngoài còn lại. Lấy kết quả và kiểm tra 180 ô, mẫu Băng Giá đã mở khóa.
 - Thử chỉ xem trước rồi lấy lại nguyên liệu, thử Shift + nhấp khi đầy hành trang. Không được tăng bậc nếu chưa lấy được thành phẩm.
+
+### Đóng bàn ngay sau Shift + nhấp
+
+Dùng hồ sơ thử bậc I trên sàn kín, không có vật phẩm rơi sẵn. Đặt ba lô và 8 sắt vào bàn, sau đó mới lấp 36 ô hành trang bằng 2304 đá. Shift + nhấp ô kết quả và đóng bàn ngay. Với client giao thức, gửi hai gói liên tiếp trong một lần ghi. Kiểm tra bậc đã lưu trước khi mở lại kho. Dọn đá, nhặt lại vật phẩm trên sàn. Phải còn ba lô bậc I và 8 sắt. Thử lại với 2240 đá, chừa một ô trống. Lần này phải có đúng một ba lô bậc II, 18 ô và hết sắt.
