@@ -107,3 +107,9 @@ Dùng nhân vật đã liên kết nguyên tố, cầm gậy tay chính và táo
 2. Giữ Shift trước khi nhấn F. Nhấn F thêm ba lần khi vẫn giữ Shift. Đồ không đổi tay, hồi chiêu tiếp tục giảm. Thả Shift rồi nhấn F phải đổi tay ngay cả khi còn hồi chiêu.
 3. Giữ Shift, cuộn một nấc từ ô 3 sang ô 1 rồi bấm F. Kiểm tra hồi chiêu ô 1 và vật phẩm cầm tay.
 4. Nếu hay cúi người khi xây hoặc né đòn, chọn **Tắt Shift kép** trong bảng kỹ năng hoặc dùng `/trigger tm_skill_cfg set 21`. Cúi hai lần không được tự dùng chiêu. Vào lại và kiểm tra Shift + F vẫn hoạt động. Dùng `/trigger tm_skill_cfg set 20` để bật lại nếu ban đầu đã bật.
+
+### Thanh kỹ năng thu gọn
+
+Trên hồ sơ thử đã liên kết, chọn HUD thu gọn bằng `/trigger tm_skill_cfg set 31`. Dùng ô 3 bằng Shift + F. Số giây phải làm tròn lên theo ô 3. Chuyển sang ô 1 đã hồi xong rồi trở lại ô 3. Kiểm tra số ô và thời gian riêng của mỗi ô. Thoát vào lại để kiểm tra chế độ đã lưu. Thử mã 32 để ẩn phần kỹ năng, giữ nhiệt độ và khát. Mã 30 khôi phục biểu tượng.
+
+Để kiểm tra làm tròn trên server thử, đặt tm.skill_slot lần lượt 1, 2, 3. Đặt hai bộ đếm còn lại là 100, bộ đếm tm.cd_b1, tm.cd_b2 hoặc tm.cd_b3 đang chọn lần lượt 0, 1, 20, 21. Trong cùng lượt lệnh gọi trip_monogatari:survival/hud/calc_elem_cd với tư cách người chơi rồi đọc tm.elem_cd_sec. Kết quả phải là 0, 1, 1, 2.

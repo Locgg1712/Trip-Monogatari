@@ -270,3 +270,10 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Gửi liền Shift xuống, F, Shift lên vẫn dùng ô 3. Đảo thứ tự để F đến trước Shift thì đổi tay. Shift + cuộn + F từ ô 3 chuyển sang ô 1 và dùng chiêu 1.
 - [x] Bật Shift kép, cúi hai lần không kèm hướng dùng chiêu 1. Tắt bằng trigger 21 thì cả ba hồi chiêu vẫn bằng 0. Đăng nhập lại vẫn tắt, Shift + F dùng ô 3, còn 273 tick lúc đọc. Đã bật lại theo trạng thái ban đầu.
 - Dùng client giao thức, đặt ô và xóa hồi chiêu giữa các ca độc lập bằng lệnh. Trong log, d là nhấn Shift, u là thả, f là đổi tay, w là cuộn. Test failed ở phép kiểm tra táo tay phụ là kết quả mong đợi khi táo ở tay chính hoặc khi kiểm tra tag tm.tap_off chưa có. Lượt đầu bị ngắt do thiếu sàn, đã chạy lại từ đầu. Chưa đo độ trễ bàn phím vật lý.
+
+### Hồi chiêu trên HUD thu gọn · Paper 26.3 build 220
+
+- [x] QAGale hệ Phong, client giao thức. Trước sửa, Shift + F dùng ô 3 còn 269 tick nhưng tm.elem_cd_sec bằng 0 và gói actionbar báo sẵn sàng. HUD thu gọn đọc tm.elem_cd_until cũ.
+- [x] Chuyển sang bộ đếm riêng của ô đang chọn, thêm số ô ở trạng thái sẵn sàng. Sau khi nạp lại datapack, gói ô 3 hiện 14 giây với 272 tick. Chọn ô 1 bằng lệnh, ô 1 sẵn sàng dù ô 3 còn 226 tick. Quay lại ô 3 thấy 6 giây với 115 tick.
+- [x] 12/12 phép thử trên ba ô cho kết quả 0, 1, 1, 2 giây với 0, 1, 20, 21 tick. Chế độ 32 giữ nhiệt độ và khát. Đăng nhập lại ở chế độ 31 giữ đúng ô 3. Khôi phục 30 nhận gói biểu tượng.
+- Đã loại các lượt ngắt kết nối do thiếu sàn đứng. Kiểm tra gói actionbar bằng cách gọi hàm hiển thị trực tiếp, chưa đo độ dễ đọc trên client đồ họa. ZIP phát hành đã đối chiếu hai hàm với mã nguồn.

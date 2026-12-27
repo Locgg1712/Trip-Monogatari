@@ -519,6 +519,18 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         ], ensure_ascii=False, separators=(",", ":"))
         for element in ("air", "fire", "water", "earth"):
             pending.append(f"{show_locked} if score @s tm.elem_{element}_state matches {state} run return run title @s actionbar {message}")
+    # Compact mode follows the selected skill, not the legacy global cooldown.
+    write_fn(DP_FN / "survival" / "hud" / "calc_elem_cd.mcfunction", [
+        "execute unless score @s tm.skill_slot matches 1..3 run scoreboard players set @s tm.skill_slot 1",
+        "scoreboard players set @s tm.elem_cd_sec 0",
+        "execute if score @s tm.skill_slot matches 1 if score @s tm.cd_b1 matches 1.. run scoreboard players operation @s tm.elem_cd_sec = @s tm.cd_b1",
+        "execute if score @s tm.skill_slot matches 2 if score @s tm.cd_b2 matches 1.. run scoreboard players operation @s tm.elem_cd_sec = @s tm.cd_b2",
+        "execute if score @s tm.skill_slot matches 3 if score @s tm.cd_b3 matches 1.. run scoreboard players operation @s tm.elem_cd_sec = @s tm.cd_b3",
+        "execute if score @s tm.elem_cd_sec matches 1.. run scoreboard players add @s tm.elem_cd_sec 19",
+        "scoreboard players set #c20 tm.misc 20",
+        "execute if score @s tm.elem_cd_sec matches 1.. run scoreboard players operation @s tm.elem_cd_sec /= #c20 tm.misc",
+    ])
+
     # G. Update Unified ActionBar Bus (`survival/hud/render_actionbar.mcfunction`) — single owner, zero conflict!
     write_fn(DP_FN / "survival" / "hud" / "render_actionbar.mcfunction", [
         "# Unified ActionBar HUD Bus (Temperature, Thirst + Zero-Shader Elemental Skill Slot HUD!)",
@@ -527,8 +539,8 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
         "execute if score @s tm.elem_id matches 1..4 unless score @s tm.hud_mode matches 1..2 run return run function trip_monogatari:ability/hud_render",
         # HUD Mode 1 (Compact text) for Element players
         "execute if score @s tm.elem_id matches 1..4 if score @s tm.hud_mode matches 1 run function trip_monogatari:survival/hud/calc_elem_cd",
-        'execute if score @s tm.elem_id matches 1..4 if score @s tm.hud_mode matches 1 if score @s tm.elem_cd_sec matches 1.. run return run title @s actionbar [{"text":"☀ ","color":"gold"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C | 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"},{"text":"/20 | Ô ","color":"gray"},{"score":{"name":"@s","objective":"tm.skill_slot"},"color":"gold"},{"text":" CD: ","color":"red"},{"score":{"name":"@s","objective":"tm.elem_cd_sec"},"color":"red"},{"text":"s","color":"red"}]',
-        'execute if score @s tm.elem_id matches 1..4 if score @s tm.hud_mode matches 1 run return run title @s actionbar [{"text":"☀ ","color":"gold"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C | 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"},{"text":"/20 | ","color":"gray"},{"text":"✦ Kỹ Năng Sẵn Sàng","color":"green"}]',
+        'execute if score @s tm.elem_id matches 1..4 if score @s tm.hud_mode matches 1 if score @s tm.elem_cd_sec matches 1.. run return run title @s actionbar [{"text":"☀ ","color":"gold"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C | 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"},{"text":"/20 | Ô ","color":"gray"},{"score":{"name":"@s","objective":"tm.skill_slot"},"color":"gold"},{"text":" Còn ","color":"red"},{"score":{"name":"@s","objective":"tm.elem_cd_sec"},"color":"red"},{"text":"s","color":"red"}]',
+        'execute if score @s tm.elem_id matches 1..4 if score @s tm.hud_mode matches 1 run return run title @s actionbar [{"text":"☀ ","color":"gold"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C | 💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"},{"text":"/20 | Ô ","color":"gray"},{"score":{"name":"@s","objective":"tm.skill_slot"},"color":"gold"},{"text":" Sẵn sàng","color":"green"}]',
         *pending,
         # Default / Unbound / HUD Mode 2 (Hidden Skill Bar): clean Temp + Thirst
         'title @s actionbar [{"text":"☀ ","color":"gold"},{"score":{"name":"@s","objective":"tm.temp"},"color":"yellow"},{"text":"°C  |  💧 ","color":"gray"},{"score":{"name":"@s","objective":"tm.thirst"},"color":"aqua"},{"text":"/20","color":"dark_aqua"}]',
