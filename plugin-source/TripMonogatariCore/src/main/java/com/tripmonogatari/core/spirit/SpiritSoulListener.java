@@ -1,6 +1,8 @@
 package com.tripmonogatari.core.spirit;
 
 import com.tripmonogatari.core.TripMonogatariPlugin;
+import com.tripmonogatari.core.curios.CuriosGuiManager;
+import com.tripmonogatari.core.survival.BackpackManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -120,7 +122,9 @@ public final class SpiritSoulListener implements Listener {
         Iterator<ItemStack> it = event.getDrops().iterator();
         while (it.hasNext()) {
             ItemStack drop = it.next();
-            if (SpiritProfileManager.isProtectedSpiritItem(drop) || com.tripmonogatari.core.curios.CuriosGuiManager.isCuriosPouch(drop)) {
+            if (SpiritProfileManager.isProtectedSpiritItem(drop)
+                || CuriosGuiManager.isCuriosPouch(drop)
+                || BackpackManager.isBackpack(drop)) {
                 it.remove();
                 event.getItemsToKeep().add(drop);
             }

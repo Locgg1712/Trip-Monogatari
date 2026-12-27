@@ -223,3 +223,13 @@ QAClass kết nối qua giao thức Minecraft trên máy chủ nội bộ. Dùng
 - [x] Cấp thử 17 lần, giới hạn 15 điểm. Cả 15 nhánh của 5 nghề đều chặn nhảy thẳng lên bậc 4. Mua tuần tự 60/60 nút có đúng tag, thành tựu và điểm theo giá khai báo trong gói. Mua lại nút đầu không mất thêm điểm.
 - [x] Đặt lại từng nhánh xóa tag và thành tựu. Nhánh cuối giữ đến khi đăng nhập lại, còn asn_vs_4 và 6 điểm dư, 9 đã dùng. Thử mua nút 101 của nghề khác không mất điểm. Đặt lại hai lần vẫn có 15 điểm, chuyển sang nghề 2 vẫn giữ tộc 3.
 - [ ] Kiểm tra trực quan bố cục cây, chữ, thao tác bấm và hiệu ứng chiến đấu từng nút bằng client đồ họa.
+
+### Ba lô cầm tay bậc I · Paper 26.3 build 220
+
+QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory=false. Gói thử có bảng loot thay thế cho các phụ thuộc còn thiếu.
+
+- [x] Trước sửa, Shift + nhấp không cất được ba lô vào chính nó. Cất 17 kim cương, đóng mở và lấy đủ. Chết khi mở kho làm rơi ba lô. Cấp ba lô khác vẫn lấy được đủ 17.
+- [x] Cất lại 17, ngắt kết nối khi đang mở kho, khởi động lại Paper với plugin mới. Rút đủ 17. Một số thao tác đến trước gói mở cửa sổ, đã chờ OPEN và thử lại.
+- [x] Sau sửa, cất lại 17, dùng kill khi kho đang mở. Hồi sinh còn đúng một ba lô, đá đối chứng rơi. Kiểm tra vật phẩm trên đất chỉ thấy ba lô cũ từ lượt trước ở cùng tọa độ. Rút đủ 17, mở lại và thử rút ô đầu lần nữa vẫn có 17.
+- [x] Gradle test và jar thành công, 72 bài qua. Thay JAR và khởi động lại server để áp dụng. Không tự cấp lại ba lô đã rơi trước khi cập nhật.
+- [ ] Chưa xác nhận các bậc nâng cấp, chuyển trang, hình ảnh và thao tác kéo đồ bằng client đồ họa trong lượt này.

@@ -64,3 +64,12 @@ Dùng phòng cổng stronghold còn nguyên trên thế giới thử. Đứng gi
 ### Kiểm tra nhanh cây nghề trên hồ sơ thử riêng
 
 Chọn Nhân loại, mở Kiếm Sĩ, thử bấm bậc 4 trước khi học bậc 1. Với 15 điểm, mua lần lượt cả bốn bậc cùng nhánh, còn 6 điểm. Bấm lại nút đầu rồi đăng nhập lại. Kiểm tra dấu đã học và điểm còn lại. Đặt lại hai lần, phải có 15 điểm và giữ tộc. Chụp cây trước và sau khi đặt lại để so chữ, đường nối và trạng thái khóa. Chỉ dùng trên hồ sơ thử vì đặt lại sẽ xóa tiến độ nghề.
+
+### Ba lô cầm tay khi chết và mất kết nối
+
+Dùng hồ sơ thử với kho trống và keep_inventory=false. Đứng xa điểm hồi sinh để tránh nhặt lại đồ rơi.
+
+1. Cầm đúng một Ba Lô Thám Hiểm bậc I, mang 17 kim cương và 1 viên đá làm đối chứng.
+2. Nhấp phải, thử Shift + nhấp ba lô vào chính nó. Ba lô phải còn trên tay. Chuyển 17 kim cương vào kho. Đóng, mở lại và rút đủ 17.
+3. Cất lại cả chồng, ngắt kết nối khi cửa sổ mở rồi khởi động lại Paper. Vào lại, kiểm tra rút được đúng 17.
+4. Cất lại cả chồng, dùng /kill khi kho còn mở. Hồi sinh phải còn đúng một ba lô, đá phải rơi. Kiểm tra tại chỗ chết không có bản sao ba lô. Mở kho và lấy đúng 17, đóng mở lại để kiểm tra kho trống.
