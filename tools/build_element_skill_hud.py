@@ -565,9 +565,9 @@ def build_datapack_skill_hud(glyphs: dict[str, str]) -> None:
             {"label": {"text": "Bật Shift kép"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 20"}},
             {"label": {"text": "Tắt Shift kép"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 21"}},
             {"label": {"text": "HUD biểu tượng", "color": "yellow"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 30"}},
-            {"label": {"text": "HUD thu gọn", "color": "gray"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 31"}},
+            {"label": {"text": "HUD thu gọn", "color": "white"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 31"}},
             {"label": {"text": "Ẩn thanh kỹ năng", "color": "red"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 32"}},
-            {"label": {"text": "⬅ Về Nhật Ký Linh Giới", "color": "gray"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 50"}},
+            {"label": {"text": "⬅ Về Nhật Ký Linh Giới", "color": "white"}, "action": {"type": "minecraft:run_command", "command": "trigger tm_skill_cfg set 50"}},
         ],
     })
 

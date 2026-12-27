@@ -77,7 +77,7 @@
     {
       "label": {
         "text": "HUD thu gọn",
-        "color": "gray"
+        "color": "white"
       },
       "action": {
         "type": "minecraft:run_command",
@@ -97,7 +97,7 @@
     {
       "label": {
         "text": "⬅ Về Nhật Ký Linh Giới",
-        "color": "gray"
+        "color": "white"
       },
       "action": {
         "type": "minecraft:run_command",

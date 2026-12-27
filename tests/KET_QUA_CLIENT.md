@@ -285,3 +285,8 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Dùng lại tài nguyên bản V4 mới hơn trong out/boss_v4, đóng gói với atlas vật phẩm bổ sung texture entity và ánh xạ cnk_entity. Loại tên đường dẫn không hợp lệ khỏi ZIP. Sau mở lại client cả bốn nhóm cảnh báo trên đều về 0. Kiểm tra 79 sprite trong ZIP. Vẫn có cảnh báo minecraft:end_of_frame và kết nối dịch vụ trực tuyến khi thử offline.
 - [x] Ảnh Phong-26.png cho thấy Zephyra xanh trắng viền vàng, ba ô trên thanh đồ, ô 3 viền vàng. Skills-26.png hiển thị đủ chữ và các nút. Hai nhãn màu xám có độ tương phản thấp. HUD thu gọn hiển thị Ô 3 Sẵn sàng.
 - [ ] Chưa nhìn trực tiếp mọi boss, động vật hoặc kiểm tra ở mọi cỡ giao diện. Ảnh sân thử không chứng minh vị trí sinh tự nhiên.
+
+### QAGale · Paper 26.3 · 1180×812 · GUI 2
+- [x] Dùng dialog show mở hai trang. Skills-contrast.png xác nhận chữ trắng trên nút HUD thu gọn và về nhật ký. Hướng dẫn Shift + cuộn, Shift+F dùng chiêu và F đổi tay hiện đủ.
+- [x] Warrior-26.png hiện Kiếm Sĩ với 3 cột × 4 bậc và 3 nút dưới. Mô tả Ý Chí Thép che một phần hàng kế khi rê chuột. Chưa bấm học trong lượt này.
+- [x] Nhấn L và bấm thẻ sách khi chưa chọn nghề, không cấp thành tựu bằng lệnh. Tree-26.png hiện Chức nghiệp. Khung chỉ hiện một phần cây và ba nhánh kiếm dùng cùng biểu tượng, khó phân biệt.

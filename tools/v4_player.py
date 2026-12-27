@@ -150,4 +150,7 @@ def build(data):
             label = action.get("label")
             if isinstance(label, dict) and "text" in label:
                 label.setdefault("font", NS + "notice")
+                # Gray text blends into the vanilla button background.
+                if label.get("color") == "gray":
+                    label["color"] = "white"
         write(path, dialog)

@@ -14,6 +14,17 @@ with ZipFile(out / "boss_v4_unified.zip") as rp, ZipFile(out / "zzzz_trip_monoga
     def fn(path):
         return read("function/" + path + ".mcfunction")
 
+    for path in dp.namelist():
+        if path.startswith(base + "dialog/") and path.endswith(".json"):
+            for button in json.loads(dp.read(path)).get("actions", []):
+                label = button.get("label")
+                if isinstance(label, dict) and label.get("text"):
+                    assert label.get("color") != "gray", (path, label)
+    skills = json.loads(read("dialog/element_skill_config.json"))
+    colors = {b["action"].get("command"): b["label"].get("color") for b in skills["actions"]}
+    for mode in (31, 50):
+        assert colors[f"trigger tm_skill_cfg set {mode}"] == "white"
+
     pouch = json.loads(read("loot_table/item/curios_pouch.json"))["pools"][0]["entries"][0]
     starter = pouch["modifier"][0]["components"]
     crafted = json.loads(read("recipe/curios_pouch.json"))["result"]["components"]

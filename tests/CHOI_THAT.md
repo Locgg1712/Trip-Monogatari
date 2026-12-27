@@ -117,3 +117,6 @@ Trên hồ sơ thử đã liên kết, chọn HUD thu gọn bằng `/trigger tm_
 ### Kiểm tra texture khi phát hành
 
 Chạy `python3 tests/check_entity_atlas.py` sau khi tạo ZIP hợp nhất. Bật đúng boss_v4_unified.zip trong Minecraft 26.3. Chờ tải địa hình và hiệu ứng chuyển cảnh kết thúc trước khi chụp F2. Kiểm tra log client sau khi tạo atlas items.png bằng cách tìm Missing textures in model, Missing texture references, Unresolved texture references và Invalid path. Quan sát Zephyra ở cách 4 khối, thử HUD biểu tượng, HUD thu gọn và mở bảng Kỹ năng ở GUI Scale 2.
+
+- [x] QAGale mở L → sách Chức nghiệp. Đã kiểm tra màu chữ kỹ năng và trang Kiếm Sĩ bằng dialog show ở GUI 2. Xem KET_QUA_CLIENT.md.
+- [ ] Kéo cây xem từng nhánh và đối chiếu sau học, tẩy điểm trên client.
