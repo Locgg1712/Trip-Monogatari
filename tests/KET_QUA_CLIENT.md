@@ -233,3 +233,11 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Sau sửa, cất lại 17, dùng kill khi kho đang mở. Hồi sinh còn đúng một ba lô, đá đối chứng rơi. Kiểm tra vật phẩm trên đất chỉ thấy ba lô cũ từ lượt trước ở cùng tọa độ. Rút đủ 17, mở lại và thử rút ô đầu lần nữa vẫn có 17.
 - [x] Gradle test và jar thành công, 72 bài qua. Thay JAR và khởi động lại server để áp dụng. Không tự cấp lại ba lô đã rơi trước khi cập nhật.
 - [ ] Chưa xác nhận các bậc nâng cấp, chuyển trang, hình ảnh và thao tác kéo đồ bằng client đồ họa trong lượt này.
+
+### Ba lô 9–180 ô và lỗi trừ nguyên liệu hai lần · Paper 26.3 build 220
+
+- [x] Trước sửa, QAClass gửi hai lần nhấp bậc II trong cùng cửa sổ 2, trạng thái 6. Mất 16 sắt dù chỉ lên 18 ô, nhận hai cửa sổ mới. Đã chặn thao tác tiếp theo trên cửa sổ đã nhận giao dịch trong lúc chờ SQLite.
+- [x] Sau sửa, QAPages thử bậc VI rồi III khi còn ở I, tiếp đó gửi cùng hai lần nhấp bậc II. Còn 8/16 sắt và chỉ mở một cửa sổ mới. Thao tác sai trước đó không khóa menu.
+- [x] Nâng qua menu tới 180 ô, mẫu Hàng Hóa. Mỗi bậc III–V trừ đúng 8 vàng, 8 kim cương, 8 netherite tương ứng. VI trừ 3 sao Nether và 1 hộp Shulker.
+- [x] Sau đóng mở kho, rút ngược từ trang 4 về 1 được đúng 13 củ dền, 12 khoai, 11 cà rốt và 10 táo. Rút đủ 13 ngọc lục bảo cất từ bậc I. SQLite ghi 180 ô và explorer_cargo.
+- [x] Gradle test và jar thành công, 72 bài qua. Dùng client giao thức, lệnh cấp đồ và gói thử có loot thay thế. Chưa thử kéo chuột đồ họa, nâng bằng bàn chế tạo hoặc toàn bộ 11 mẫu.

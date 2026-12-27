@@ -189,6 +189,8 @@ public final class BackpackManager implements Listener {
         private final String currentSkin;
         private final Set<String> unlockedSkins;
         private Inventory inventory;
+        // A successful selection replaces this menu asynchronously. Ignore queued clicks on the old one.
+        private boolean submitted;
 
         public UpgradeHolder(UUID ownerUuid, int currentSlots, String currentSkin, Set<String> unlockedSkins) {
             this.ownerUuid = ownerUuid;
@@ -543,7 +545,7 @@ public final class BackpackManager implements Listener {
             event.setCancelled(true);
             if (!(event.getWhoClicked() instanceof Player player)) return;
             int rawSlot = event.getRawSlot();
-            if (rawSlot < 0 || rawSlot >= 27) return;
+            if (uh.submitted || rawSlot < 0 || rawSlot >= 27) return;
 
             if (rawSlot == 0) {
                 ItemStack pack = findHeldOrAnyBackpack(player);
@@ -573,6 +575,7 @@ public final class BackpackManager implements Listener {
                     player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
                     return;
                 }
+                uh.submitted = true;
                 consumeMaterials(player, cost);
                 int newSlots = next.slots();
                 String newSkin = next.sharedSkinId();
@@ -601,6 +604,7 @@ public final class BackpackManager implements Listener {
                 boolean alreadyTier6 = curSlots >= 180;
                 if (alreadyTier6 && unlocked.contains(variant.skinId())) {
                     // Free switch to an already-unlocked Tier VI skin
+                    uh.submitted = true;
                     long now = System.currentTimeMillis();
                     db.runAsync(conn -> updateMetaSync(conn, player.getUniqueId(), 180, variant.skinId(), unlocked, now)).thenRun(() ->
                         Bukkit.getScheduler().runTask(plugin, () -> {
@@ -626,6 +630,7 @@ public final class BackpackManager implements Listener {
                     return;
                 }
 
+                uh.submitted = true;
                 consumeMaterials(player, cost);
                 unlocked.add(variant.skinId());
                 long now = System.currentTimeMillis();

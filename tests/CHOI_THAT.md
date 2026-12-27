@@ -73,3 +73,12 @@ Dùng hồ sơ thử với kho trống và keep_inventory=false. Đứng xa đi�
 2. Nhấp phải, thử Shift + nhấp ba lô vào chính nó. Ba lô phải còn trên tay. Chuyển 17 kim cương vào kho. Đóng, mở lại và rút đủ 17.
 3. Cất lại cả chồng, ngắt kết nối khi cửa sổ mở rồi khởi động lại Paper. Vào lại, kiểm tra rút được đúng 17.
 4. Cất lại cả chồng, dùng /kill khi kho còn mở. Hồi sinh phải còn đúng một ba lô, đá phải rơi. Kiểm tra tại chỗ chết không có bản sao ba lô. Mở kho và lấy đúng 17, đóng mở lại để kiểm tra kho trống.
+
+### Nâng cấp ba lô và chuyển trang
+
+Dùng nhân vật thử mới. Để 13 ngọc lục bảo trong ba lô 9 ô trước khi nâng cấp.
+
+1. Mang 16 sắt, 8 vàng, 8 kim cương, 8 netherite, 3 sao Nether và một hộp Shulker. Giữ Shift rồi nhấp phải ba lô.
+2. Thử chọn bậc VI và III trước. Cả hai phải bị chặn. Trong cùng cửa sổ bấm nhanh hai lần vào bậc II. Chỉ được trừ 8 sắt. Để tái hiện chính xác, gửi hai gói nhấp cùng mã cửa sổ trước khi nhận cửa sổ mới.
+3. Nâng lần lượt III, IV, V, rồi chọn mẫu Hàng Hóa ở VI. Đối chiếu số ô 18, 27, 45, 90, 180 và nguyên liệu sau từng lần.
+4. Cất 10 táo ở trang 1, 11 cà rốt ở trang 2, 12 khoai tây ở trang 3 và 13 củ dền ở trang 4. Đóng và mở lại, đến trang 4 rồi rút ngược về trang 1. Sau mỗi lần rút chỉ số lượng của đúng loại đồ trên trang đó được tăng. Kiểm tra đủ 13 ngọc ban đầu.
