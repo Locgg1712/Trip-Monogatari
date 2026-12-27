@@ -98,3 +98,12 @@ Dùng hồ sơ thử, đặt ba lô ở ô hành trang ngoài tay chính để n
 ### Đóng bàn ngay sau Shift + nhấp
 
 Dùng hồ sơ thử bậc I trên sàn kín, không có vật phẩm rơi sẵn. Đặt ba lô và 8 sắt vào bàn, sau đó mới lấp 36 ô hành trang bằng 2304 đá. Shift + nhấp ô kết quả và đóng bàn ngay. Với client giao thức, gửi hai gói liên tiếp trong một lần ghi. Kiểm tra bậc đã lưu trước khi mở lại kho. Dọn đá, nhặt lại vật phẩm trên sàn. Phải còn ba lô bậc I và 8 sắt. Thử lại với 2240 đá, chừa một ô trống. Lần này phải có đúng một ba lô bậc II, 18 ô và hết sắt.
+
+### F đổi tay và Shift + F dùng chiêu
+
+Dùng nhân vật đã liên kết nguyên tố, cầm gậy tay chính và táo tay phụ. Chọn ô 3 đã hồi xong.
+
+1. Nhấn F rồi F lần nữa. Hai món đổi chỗ rồi trở về như cũ. Không bắt đầu hồi chiêu.
+2. Giữ Shift trước khi nhấn F. Nhấn F thêm ba lần khi vẫn giữ Shift. Đồ không đổi tay, hồi chiêu tiếp tục giảm. Thả Shift rồi nhấn F phải đổi tay ngay cả khi còn hồi chiêu.
+3. Giữ Shift, cuộn một nấc từ ô 3 sang ô 1 rồi bấm F. Kiểm tra hồi chiêu ô 1 và vật phẩm cầm tay.
+4. Nếu hay cúi người khi xây hoặc né đòn, chọn **Tắt Shift kép** trong bảng kỹ năng hoặc dùng `/trigger tm_skill_cfg set 21`. Cúi hai lần không được tự dùng chiêu. Vào lại và kiểm tra Shift + F vẫn hoạt động. Dùng `/trigger tm_skill_cfg set 20` để bật lại nếu ban đầu đã bật.

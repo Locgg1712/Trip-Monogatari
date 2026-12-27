@@ -263,3 +263,10 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Đã kiểm tra ô trống ngay khi Shift + nhấp. Thử lại bằng QARapid với 2304 đá. SQLite không ghi nâng cấp. Ba lô và sắt rơi trên sàn khi đóng bàn. Sau khi dọn đá và gom đồ rơi về nhân vật bằng lệnh, kiểm đếm đủ 8 sắt và 1 ba lô bậc I.
 - [x] Đối chứng với 2240 đá, còn một ô trống. Cùng thao tác, SQLite lưu 18 ô, còn đúng 1 ba lô bậc II và hết sắt. Gradle 72 bài qua.
 - Giới hạn của phép thử là không đo tick xử lý từng gói trên server. Không tự sửa dữ liệu bậc đã lưu trước bản vá.
+
+### Thứ tự phím và hồi chiêu trên Paper 26.3 build 220 · a6a2b11
+
+- [x] QAGale hệ Phong, Sinh tồn. F hai lần đổi gậy và táo rồi trả về vị trí cũ. Giữ Shift rồi F dùng ô 3. Bấm thêm F ba lần khi giữ Shift, đồ giữ nguyên, hồi chiêu từ 272 xuống 244 tick. Thả Shift rồi F đổi tay khi còn 217 tick.
+- [x] Gửi liền Shift xuống, F, Shift lên vẫn dùng ô 3. Đảo thứ tự để F đến trước Shift thì đổi tay. Shift + cuộn + F từ ô 3 chuyển sang ô 1 và dùng chiêu 1.
+- [x] Bật Shift kép, cúi hai lần không kèm hướng dùng chiêu 1. Tắt bằng trigger 21 thì cả ba hồi chiêu vẫn bằng 0. Đăng nhập lại vẫn tắt, Shift + F dùng ô 3, còn 273 tick lúc đọc. Đã bật lại theo trạng thái ban đầu.
+- Dùng client giao thức, đặt ô và xóa hồi chiêu giữa các ca độc lập bằng lệnh. Trong log, d là nhấn Shift, u là thả, f là đổi tay, w là cuộn. Test failed ở phép kiểm tra táo tay phụ là kết quả mong đợi khi táo ở tay chính hoặc khi kiểm tra tag tm.tap_off chưa có. Lượt đầu bị ngắt do thiếu sàn, đã chạy lại từ đầu. Chưa đo độ trễ bàn phím vật lý.
