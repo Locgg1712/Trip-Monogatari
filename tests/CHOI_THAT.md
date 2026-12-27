@@ -86,3 +86,11 @@ Dùng nhân vật thử mới. Để 13 ngọc lục bảo trong ba lô 9 ô tr�
 ### 11 mẫu ba lô bậc VI
 
 Dùng hồ sơ vừa mở mẫu Hàng Hóa. Mở menu bằng Shift + chuột phải, chọn mẫu Bản Đồ khi chưa có la bàn phục hồi. Mẫu hiện tại phải giữ nguyên. Sau đó cấp từng nguyên liệu đúng theo thẻ của mẫu, mỗi lần một món. Kiểm tra món đó đã bị trừ, không cần thêm sao Nether và kho vẫn có 180 ô. Đăng nhập lại, lần lượt chọn đủ 11 mẫu khi không mang nguyên liệu. Kiểm tra tên và hình trong tay, kho đồ, màn hình góc nhìn thứ ba. Chạy `python3 tests/check_backpack_assets.py` để kiểm tra tệp mô hình, texture và mô tả vật phẩm ban đầu.
+
+### Nâng ba lô trên bàn chế tạo 3×3
+
+Dùng hồ sơ thử, đặt ba lô ở ô hành trang ngoài tay chính để nhấp phải mở được bàn. Cầm ba lô sẽ mở kho riêng. Tạo bậc I bằng rương ở giữa, 8 da bao quanh. Mỗi lần nâng, đặt ba lô ở giữa, bao quanh lần lượt bằng 8 thỏi sắt, 8 thỏi vàng, 8 kim cương rồi 8 thỏi netherite. Lấy kết quả, kiểm tra chỉ còn một ba lô.
+
+- Ngay sau khi lấy kết quả, kiểm tra menu Shift + chuột phải trước khi mở kho. Dung lượng phải lần lượt là 9, 18, 27, 45, 90 ô. Mở kho trước có thể che lỗi lưu dung lượng.
+- Từ bậc V, đặt ba sao Nether và một khối băng xanh ở bốn ô ngoài, để trống bốn ô ngoài còn lại. Lấy kết quả và kiểm tra 180 ô, mẫu Băng Giá đã mở khóa.
+- Thử chỉ xem trước rồi lấy lại nguyên liệu, thử Shift + nhấp khi đầy hành trang. Không được tăng bậc nếu chưa lấy được thành phẩm.

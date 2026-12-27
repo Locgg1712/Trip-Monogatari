@@ -248,3 +248,11 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Khởi động lại Paper với JAR và datapack rút gọn mô tả. Mẫu Bắc Cực đang chọn và đủ 11 mẫu đã mở vẫn còn. Đổi qua 11 mẫu không cần cấp thêm nguyên liệu. Lần đọc đầu thiếu kết quả kiểm đếm do log đến muộn, chạy lại với thời gian đợi 2,5 giây.
 - [x] Đọc minecraft:lore trên Paper cho ba lô mới từ loot và bậc VI sau đổi mẫu. Kiểm tra tĩnh mô tả loot khớp công thức, đường dẫn 11 mẫu tới model và PNG, Gradle 72 bài qua. Kiểm tra tính toàn vẹn ZIP và hai tệp đã chỉnh.
 - [ ] Dùng client giao thức và bảng loot thay thế cho phụ thuộc thiếu. Chưa đánh giá bằng mắt hình ảnh, cỡ chữ hoặc thao tác chế tạo 3×3. Đồ cũ có thể giữ chữ cũ đến khi cập nhật hiển thị.
+
+### Bàn 3×3 trên Paper 26.3 build 220
+
+- [x] QACraft dùng gói tương tác khối và nhấp từng ô của container.crafting. Cấp nguyên liệu bằng lệnh. Nếu cầm ba lô, nhấp phải mở kho thay cho bàn nên đã chuyển ba lô vào hành trang trước khi thử.
+- [x] Trước sửa, tạo bậc I rồi bọc 8 sắt cho ra scavenger_default nhưng SQLite vẫn 9 ô và menu vẫn I. Kết quả tùy chỉnh không có recipe đăng ký có thể chỉ phát InventoryClickEvent. Đã xử lý khi nhấp ô kết quả và kiểm tra ô giữa ở tick sau. Rút gọn dòng báo nâng cấp.
+- [x] Sau sửa, làm lại từ rương và 8 da. Mỗi lần lấy kết quả còn một ba lô. SQLite lần lượt ghi 9, 18, 27, 45, 90, 180 ô trước khi mở kho. Dùng 3 sao Nether và băng xanh ở lần cuối, lưu và mở khóa nomad_frost. Menu hiện VI 180/180.
+- [x] QAFull chỉ xem kết quả rồi Shift + nhấp khi hành trang có 2304 đá. Đợi một giây, chưa có bản ghi nâng cấp. Xóa đá và đóng bàn, còn 8 sắt và một ba lô bậc I.
+- [ ] Chưa thử đóng bàn trong cùng tick với nhấp thất bại. Lượt này dùng client giao thức và gói thử có loot thay thế, chưa đánh giá hình ảnh. Bản sửa áp dụng cho lần chế tạo mới, chưa chuyển đổi dữ liệu lịch sử.

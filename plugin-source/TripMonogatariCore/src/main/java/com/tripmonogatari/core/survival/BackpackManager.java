@@ -18,7 +18,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.inventory.ClickType;
-import org.bukkit.event.inventory.CraftItemEvent;
+import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
@@ -480,15 +480,22 @@ public final class BackpackManager implements Listener {
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onCompleteBackpackCraft(CraftItemEvent event) {
+    public void onCompleteBackpackCraft(InventoryClickEvent event) {
+        // Paper can expose a custom PrepareItemCraft result without a registered recipe.
+        // Taking it then produces an ordinary result click instead of CraftItemEvent.
+        if (event.getRawSlot() != 0 || event.getSlotType() != InventoryType.SlotType.RESULT
+            || event.getAction() == InventoryAction.NOTHING
+            || !(event.getView().getTopInventory() instanceof CraftingInventory inv)) {
+            return;
+        }
         if (!(event.getWhoClicked() instanceof Player player)) {
             return;
         }
-        ItemStack result = event.getInventory().getResult();
+        ItemStack result = inv.getResult();
         if (!isBackpack(result)) {
             return;
         }
-        ItemStack[] matrix = event.getInventory().getMatrix();
+        ItemStack[] matrix = inv.getMatrix();
         if (matrix.length != 9 || !isBackpack(matrix[4])) {
             return;
         }
@@ -504,6 +511,16 @@ public final class BackpackManager implements Listener {
             return;
         }
 
+        // A full inventory can prevent a shift-click from moving the result.
+        // The single, non-stackable backpack must actually leave the center.
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!isBackpack(inv.getMatrix()[4])) {
+                recordCraftUpgrade(player, match);
+            }
+        });
+    }
+
+    private void recordCraftUpgrade(Player player, CraftUpgradeMatch match) {
         long now = System.currentTimeMillis();
         UUID pid = player.getUniqueId();
         db.runAsync(conn -> {
@@ -516,7 +533,7 @@ public final class BackpackManager implements Listener {
         });
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.9f, 1.25f);
         player.sendMessage(Component.text(
-            "✦ Đã nâng Ba Lô Cầm Tay lên Bậc " + romanForSlots(match.targetSlots()) + " (" + match.targetSlots() + " Ô) — " + match.targetDisplayName() + "! (Giữ nguyên 100% đồ bên trong)",
+            "Ba lô lên bậc " + romanForSlots(match.targetSlots()) + " (" + match.targetSlots() + " ô)",
             NamedTextColor.GREEN,
             TextDecoration.BOLD
         ));
