@@ -14,6 +14,13 @@ with ZipFile(out / "boss_v4_unified.zip") as rp, ZipFile(out / "zzzz_trip_monoga
     def fn(path):
         return read("function/" + path + ".mcfunction")
 
+    pouch = json.loads(read("loot_table/item/curios_pouch.json"))["pools"][0]["entries"][0]
+    starter = pouch["modifier"][0]["components"]
+    crafted = json.loads(read("recipe/curios_pouch.json"))["result"]["components"]
+    for key in ("minecraft:lore", "minecraft:custom_data", "minecraft:item_model"):
+        assert starter[key] == crafted[key], key
+    assert any("Shift" in line["text"] for line in starter["minecraft:lore"])
+
     water = fn("ability/validation/water_source_nearby")
     for x in range(-6, 7):
         for z in range(-6, 7):

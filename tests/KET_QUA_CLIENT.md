@@ -8,7 +8,7 @@ Clone main 80065bc, seed 1100994573130129320, client test 960 × 600, GUI 2, gó
 - [x] Trong bán kính 60 khối, đếm 0 core khi còn 113 tick. Lúc 05:11:27 và 05:11:39 có 1 core cùng UUID, 220 HP. Chờ đủ bộ đếm 6000 tick, giữ chunk tải, có lưu và khởi động lại giữa lượt. Dòng Test failed trong log là phép if entity tìm được 0 thực thể.
 - [ ] Shift+F và S+F bấm nhanh vẫn có thể đổi tay. W+F chưa xác nhận. Ba nút Phong qua menu đều chạy. Lướt trên đường trống từ Z 101.5 đến 108.5. Trước sửa, cấp AIR phát ba ấn. Sau sửa, kiểm tra lần lượt cả bốn hệ không có ấn mới. Đã bỏ phát ấn và yêu cầu ô trống ở bệ, cần chơi lại luồng liên kết bằng linh hồn khi đầy túi. Giữ vật phẩm cũ của người chơi.
 - [x] Lượt trước 4b0ef66 ở đền cổ 58.5 84 205.5 đã nhấp Người vẽ bản đồ, nhận bản đồ và mở nhật ký. Lượt mới vẫn thấy dân làng. Chưa kiểm hết NPC khác.
-- [x] Lượt trước đặt đủ sáu món bằng chuột, lưu đủ sáu hàng SQLite. Lượt mới mở lại đủ sáu, máu tối đa 24. Chưa xác nhận Shift-click liên tiếp.
+- [x] Lượt trước đặt đủ sáu món bằng chuột, lưu đủ sáu hàng SQLite. Lượt mới mở lại đủ sáu, máu tối đa 24. Đã kiểm tra Shift-click liên tiếp bằng gói tin ở lượt QABag bên dưới.
 - [x] Rút ngắn tiêu đề túi và tab Hành trình. Ảnh 05.09.28 xác nhận tiêu đề túi vừa khung. Cần xem lại tab sau sửa.
 - [x] Nhật ký ở lượt trước chỉ hiện bốn hệ. Kiểm tra ZIP mới xác nhận menu chính. Chưa rà từng trang phụ.
 - [x] Lượt trước chọn Nhân loại và mở cây nghề bằng L sau khi cấp nút qua lệnh. Lượt mới tm.lineage vẫn là 3.
@@ -204,3 +204,14 @@ Client giao thức QAPortal ở Survival, có hiệu ứng hỗ trợ. Cấp t�
 - [x] Bản 67f9625, seed 1100994573130129320. Dùng locate stronghold, đọc dữ liệu chunk để tìm phòng tự sinh. Tâm 1357 -20 853. Cả 9 ô là cave_air. Lắp đủ 12 mắt có hoạt ảnh nhưng kết thúc không có khối cổng nào. Thêm cave_air và void_air vào bước mở cổng, giữ nguyên khối đặc. Bổ sung kiểm tra f_29 trong validate.
 - [x] Sau khi nạp bản vá, đợi quét lại đủ 12 khung ở đúng phòng cũ. Cấp lại mắt bằng lệnh vì lượt lỗi đã tiêu hao mắt. Không can thiệp khối trong phòng. Sau 11 mắt cổng vẫn đóng. Sau mắt thứ 12, kiểm từng ô được 9/9 end_portal và 12/12 mô hình khớp mắt đã lắp. Người thử từ Overworld sang The End ở 100.5 49 0.5, 20 máu. Hai vòng thử dùng tổng cộng 16 loại mắt khác nhau.
 - [x] Kiểm tra validate và check_v4_player đều đạt. Bản vá không hoàn lại mắt đã tiêu hao trước đó. Các dòng Test failed trong log đếm là điều kiện không thỏa, ví dụ chưa có tâm quỹ đạo trước khi lắp đủ mắt.
+
+### Túi phụ kiện · QABag trên Paper 26.3 build 220
+
+Dùng hồ sơ Survival mới trên health-qa, keep_inventory=false. Client giao thức gửi gói dùng vật phẩm, Shift + nhấp, đóng cửa sổ và hồi sinh. Kiểm tra trạng thái qua hành trang, max_health và bảng curios_slots của SQLite. Không chỉnh dữ liệu SQLite.
+
+- [x] Nhấp phải mở cửa sổ Túi phụ kiện. Shift + nhấp liên tiếp sáu món ở ô 27–32 đã lưu đúng head, necklace, ring, belt, hands và boots. Gậy và khăn cùng loại với ô dây chuyền đã đầy vẫn ở hành trang.
+- [x] Tháo Trái Tim Pha Lê thì còn năm hàng và máu tối đa giảm từ 24 về 20. Đeo lại thì về 24. Thử khi túi đồ đầy bằng 2240 đá và một hộp, tim vẫn ở ô dây chuyền. Sau khi bỏ đá, tháo được đúng một tim.
+- [x] Đeo lại rồi dùng kill khi cửa sổ còn mở, hồi sinh đủ sáu món. Hai hộp ở lượt đầu gồm hộp khởi đầu và hộp cấp thử. Xóa một hộp, kiểm tra đúng một trước và sau lần chết tiếp theo.
+- [x] Ngắt kết nối ngay sau khi tháo tim khi chưa đóng túi. Vào lại có một tim trong hành trang, năm hàng SQLite và máu tối đa 20. Đeo lại đủ sáu món.
+- [x] Rút ngắn ba dòng mô tả ở loot và công thức. Kiểm tra hai nguồn trong ZIP có cùng mô tả, mã vật phẩm và dữ liệu tùy chỉnh. Hộp mới trên Paper có hướng dẫn Shift + nhấp và đeo lại được tim. Đồ đã phát trước đó có thể vẫn hiện mô tả cũ.
+- Paper cảnh báo watchdog trong lúc reloadResources. Lệnh đến trễ nên bỏ lượt bấm khi cửa sổ chưa mở, thử lại sau reload. Không đánh giá độ dễ đọc bằng mắt ở lượt này.

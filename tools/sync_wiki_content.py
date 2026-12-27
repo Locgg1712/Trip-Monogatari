@@ -714,7 +714,7 @@ def main() -> int:
             },
             f"""## Cách Trang Bị
 1. Mở **Hộp Cổ Vật** (`curios_pouch`) bằng Chuột Phải.
-2. Kéo **{a['name']}** vào ô **`{a['slot'].upper()}`**.
+2. Giữ Shift và nhấp **{a['name']}** để đeo hoặc tháo. Bạn cũng có thể kéo vào ô **`{a['slot'].upper()}`**. Đóng túi để áp dụng hiệu ứng.
 3. Hiệu ứng tự động kích hoạt và chịu trần an toàn của hệ thống Curios (`armor ≤ 6`, `movement-speed ≤ +20%`, `luck ≤ 4`; giữ mở trần HP/DMG).
 """,
         )

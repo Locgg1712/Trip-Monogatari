@@ -31,17 +31,17 @@
       },
       "minecraft:lore": [
         {
-          "text": "Chuột phải để mở khoang 6 ô kéo-thả Cổ Vật & Di Vật!",
+          "text": "Chuột phải mở túi 6 ô.",
           "color": "#E9D5FF",
           "italic": false
         },
         {
-          "text": "6 Ô: Đầu · Dây Chuyền · Nhẫn · Thắt Lưng · Găng Tay · Giày",
+          "text": "Shift + nhấp để đeo hoặc tháo.",
           "color": "gold",
           "italic": false
         },
         {
-          "text": "Chế tạo lại: 4 Da thuộc + 1 Mảnh Thạch Anh Tím",
+          "text": "4 da + 1 mảnh thạch anh tím",
           "color": "gray",
           "italic": true
         }

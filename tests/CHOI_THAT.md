@@ -53,3 +53,10 @@ Dùng phòng cổng stronghold còn nguyên trên thế giới thử. Đứng gi
 2. Thay old_eye lần lượt bằng rogue_eye, cold_eye, lost_eye, black_eye, guardian_eye, magical_eye, evil_eye, exotic_eye, nether_eye và cursed_eye. Sau mắt thứ 11, kiểm tra `/execute if entity @e[tag=tm.socketed_eye,distance=..9]` và xác nhận cổng vẫn đóng.
 3. Đứng ngoài lòng cổng sát ô cuối, lắp wither_eye. Đếm `/execute if entity @e[tag=tm.orbit_eye,distance=..9]` được 12. Sau 120 tick, kiểm tra đủ vùng 3×3, một tm.portal_orbit_hub và các mắt còn di chuyển. Bước vào cổng và kiểm tra chiều bằng `/data get entity @s Dimension`.
 4. Ở lượt mới có thể đổi bốn mắt đầu thành witch_eye, cryptic_eye, undead_eye, corrupted_eye để kiểm đủ 16 loại. Chỉ thử phá khối giữa trên bản sao riêng. Cần kiểm tra riêng các khối cổng còn lại và hiệu ứng.
+
+## Túi phụ kiện · thử bằng nhân vật mới
+
+1. Chuyển sang Survival và kiểm tra `/gamerule keep_inventory` đang là false trên máy thử. Giữ một Hộp Cổ Vật, đếm bằng `/clear @s *[minecraft:custom_data~{"trip_monogatari:item":"curios_pouch"}] 0`.
+2. Dùng `/loot give @s loot trip_monogatari:item/artifact/crystal_heart`. Thay phần cuối lần lượt bằng miner_lantern_hat, scarab_amulet, cloud_in_a_bottle, digging_claws, running_shoes, lucky_scarf. Lấy thêm một gậy.
+3. Nhấp phải mở hộp. Giữ Shift và nhấp sáu món đầu. Thử thêm khăn vào ô dây chuyền đã có tim rồi thử gậy. Hai món cuối phải ở lại hành trang. Đóng túi. Nhân vật thử không có bổ trợ khác tăng từ 20 lên 24 máu tối đa.
+4. Mở lại và Shift + nhấp vào tim. Đóng túi, kiểm tra có đúng một tim trong hành trang và máu tối đa về 20. Trang bị lại, thử chết khi giao diện còn mở, hồi sinh và đăng nhập lại. Kiểm tra đủ sáu món, máu tối đa 24 và số hộp không đổi.
