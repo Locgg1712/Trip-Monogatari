@@ -82,3 +82,7 @@ Dùng nhân vật thử mới. Để 13 ngọc lục bảo trong ba lô 9 ô tr�
 2. Thử chọn bậc VI và III trước. Cả hai phải bị chặn. Trong cùng cửa sổ bấm nhanh hai lần vào bậc II. Chỉ được trừ 8 sắt. Để tái hiện chính xác, gửi hai gói nhấp cùng mã cửa sổ trước khi nhận cửa sổ mới.
 3. Nâng lần lượt III, IV, V, rồi chọn mẫu Hàng Hóa ở VI. Đối chiếu số ô 18, 27, 45, 90, 180 và nguyên liệu sau từng lần.
 4. Cất 10 táo ở trang 1, 11 cà rốt ở trang 2, 12 khoai tây ở trang 3 và 13 củ dền ở trang 4. Đóng và mở lại, đến trang 4 rồi rút ngược về trang 1. Sau mỗi lần rút chỉ số lượng của đúng loại đồ trên trang đó được tăng. Kiểm tra đủ 13 ngọc ban đầu.
+
+### 11 mẫu ba lô bậc VI
+
+Dùng hồ sơ vừa mở mẫu Hàng Hóa. Mở menu bằng Shift + chuột phải, chọn mẫu Bản Đồ khi chưa có la bàn phục hồi. Mẫu hiện tại phải giữ nguyên. Sau đó cấp từng nguyên liệu đúng theo thẻ của mẫu, mỗi lần một món. Kiểm tra món đó đã bị trừ, không cần thêm sao Nether và kho vẫn có 180 ô. Đăng nhập lại, lần lượt chọn đủ 11 mẫu khi không mang nguyên liệu. Kiểm tra tên và hình trong tay, kho đồ, màn hình góc nhìn thứ ba. Chạy `python3 tests/check_backpack_assets.py` để kiểm tra tệp mô hình, texture và mô tả vật phẩm ban đầu.

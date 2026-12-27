@@ -218,11 +218,11 @@ def build_miner_hat_and_upgradeable_backpack() -> None:
         },
     }
     lore = [
-        {"text": "Ba Lô Cầm Tay 3D • Mở Rộng 6 Bậc (9 → 18 → 27 → 45 → 90 → 180 Ô)", "color": "gold", "italic": False},
-        {"text": "✦ Chuột Phải: Mở kho đồ di động (HỖ TRỢ ĐỂ CẢ HỘP SHULKER!).", "color": "#4ADE80", "italic": False},
-        {"text": "✦ Bọc full Sắt/Vàng/Kim Cương/Netherite quanh Ba Lô để lên Bậc II–V (5 giao diện chung).", "color": "#38BDF8", "italic": False},
-        {"text": "✦ Bậc VI (180 Ô • 4 Trang): 3 Sao Nether + 1 Vật Phẩm Đặc Biệt → 11 giao diện riêng!", "color": "#C084FC", "italic": False},
-        {"text": "Shift + Chuột Phải (hoặc /trip backpack) để xem công thức & nâng trực tiếp.", "color": "gray", "italic": True},
+        {"text": "Chứa được hộp Shulker.", "color": "gold", "italic": False},
+        {"text": "Chuột phải để mở kho.", "color": "#4ADE80", "italic": False},
+        {"text": "Shift + chuột phải để nâng cấp.", "color": "#38BDF8", "italic": False},
+        {"text": "Bậc VI có 180 ô, 4 trang và 11 mẫu.", "color": "#C084FC", "italic": False},
+        {"text": "Xem công thức bằng /trip backpack.", "color": "gray", "italic": True},
     ]
 
     lt = {

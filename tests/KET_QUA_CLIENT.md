@@ -241,3 +241,10 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Nâng qua menu tới 180 ô, mẫu Hàng Hóa. Mỗi bậc III–V trừ đúng 8 vàng, 8 kim cương, 8 netherite tương ứng. VI trừ 3 sao Nether và 1 hộp Shulker.
 - [x] Sau đóng mở kho, rút ngược từ trang 4 về 1 được đúng 13 củ dền, 12 khoai, 11 cà rốt và 10 táo. Rút đủ 13 ngọc lục bảo cất từ bậc I. SQLite ghi 180 ô và explorer_cargo.
 - [x] Gradle test và jar thành công, 72 bài qua. Dùng client giao thức, lệnh cấp đồ và gói thử có loot thay thế. Chưa thử kéo chuột đồ họa, nâng bằng bàn chế tạo hoặc toàn bộ 11 mẫu.
+
+### 11 mẫu ba lô và mô tả ngắn · Paper 26.3 build 220
+
+- [x] QAPages có sẵn mẫu Hàng Hóa từ lượt trước. Khi thiếu la bàn phục hồi, chọn Bản Đồ không đổi mẫu. Cấp từng nguyên liệu riêng lẻ, mở thêm 10 mẫu, sau mỗi lần kiểm tra nguyên liệu hết, mã item_model khớp SQLite và dung lượng vẫn là 180 ô.
+- [x] Khởi động lại Paper với JAR và datapack rút gọn mô tả. Mẫu Bắc Cực đang chọn và đủ 11 mẫu đã mở vẫn còn. Đổi qua 11 mẫu không cần cấp thêm nguyên liệu. Lần đọc đầu thiếu kết quả kiểm đếm do log đến muộn, chạy lại với thời gian đợi 2,5 giây.
+- [x] Đọc minecraft:lore trên Paper cho ba lô mới từ loot và bậc VI sau đổi mẫu. Kiểm tra tĩnh mô tả loot khớp công thức, đường dẫn 11 mẫu tới model và PNG, Gradle 72 bài qua. Kiểm tra tính toàn vẹn ZIP và hai tệp đã chỉnh.
+- [ ] Dùng client giao thức và bảng loot thay thế cho phụ thuộc thiếu. Chưa đánh giá bằng mắt hình ảnh, cỡ chữ hoặc thao tác chế tạo 3×3. Đồ cũ có thể giữ chữ cũ đến khi cập nhật hiển thị.

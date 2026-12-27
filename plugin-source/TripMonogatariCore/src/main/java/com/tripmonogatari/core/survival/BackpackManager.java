@@ -941,11 +941,11 @@ public final class BackpackManager implements Listener {
             int pages = pagesForSlots(normSlots);
             String capLabel = pages > 1 ? (normSlots + " Ô • " + pages + " Trang") : (normSlots + " Ô");
             NamedTextColor col = normSlots >= 180 ? NamedTextColor.LIGHT_PURPLE : (normSlots >= 90 ? NamedTextColor.GOLD : NamedTextColor.GREEN);
-            meta.itemName(Component.text(displayName + " • Bậc " + romanForSlots(normSlots) + " (" + capLabel + ")", col, TextDecoration.BOLD));
+            meta.itemName(Component.text(displayName + " • " + romanForSlots(normSlots), col, TextDecoration.BOLD));
             meta.lore(List.of(
-                Component.text("Ba Lô Cầm Tay 3D • Không Gian: " + capLabel + " (Tối đa 180 Ô)", NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false),
-                Component.text("✦ Chuột Phải: Mở kho đồ (hỗ trợ để cả Hộp Shulker!).", NamedTextColor.GREEN).decoration(TextDecoration.ITALIC, false),
-                Component.text("✦ Shift + Chuột Phải (/trip backpack) hoặc Bàn Chế Tạo 3×3: Nâng cấp & Đổi mẫu Bậc VI.", NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false)
+                Component.text(capLabel + " • Chứa được hộp Shulker", NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false),
+                Component.text("Chuột phải để mở kho.", NamedTextColor.GREEN).decoration(TextDecoration.ITALIC, false),
+                Component.text(normSlots >= 180 ? "Shift + chuột phải để đổi mẫu." : "Shift + chuột phải để nâng cấp.", NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false)
             ));
             target.setItemMeta(meta);
         }
