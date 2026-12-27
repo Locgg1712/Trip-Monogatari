@@ -70,3 +70,13 @@ Cả 18 trận có đúng một cúp mỗi trận, kể cả trận ba chị em.
 - [x] Lượt bổ sung ghi nhận Shogun lướt lúc 17:44:08 khi dịch người chơi cách khoảng 5 khối, Mega Knight chọn Quake Combo lúc 17:45:13 ở 170 HP, Redstone Golem chọn Slam lúc 17:45:55 khi đứng gần. Shogun dùng mã riêng 1 chém, 2 lướt, 3 đỡ, 4 bão, 5 nghỉ. Sau khi ghi nhận lướt đã đưa cả boss và người chơi về sân. Tài khoản bị ngắt do lơ lửng sau đòn kết liễu và đã vào lại. Không đưa ba lượt bổ sung vào bảng thưởng trên.
 - [x] Gộp hai trận QACombat trước và loạt này, đã quan sát lựa chọn chiêu của cả 22 boss. Đối chiếu v4.mode với các hàm begin của từng boss và v4/active của Shogun. Trạng thái chọn chiêu không chứng minh chiêu đã trúng hay gây đúng sát thương.
 - [ ] Chưa xác nhận toàn bộ hiệu ứng bằng mắt, sát thương khi không có Resistance, chia thưởng tổ đội hay việc dỡ và tải lại chunk trong khi đánh.
+
+## Mimic · hai người và dỡ chunk · Paper 26.3 build 220
+
+Hai client giao thức, Survival khi đánh, damage player_attack luân phiên. Sân đá Y=250. Để dỡ chunk, chuyển cả hai sang Creative và đưa về 8 200 8. Chờ cả hai lệnh execute if loaded tại 307 250 308 và 301 250 302 cùng hai phép tìm lõi và marker đều thất bại. Đưa về sân và trả lại Survival. Ghi nhận ba lần dỡ thành công.
+
+- [x] UID 140 giữ đúng một lõi và marker cùng mã. Máu 186,304 → 251,4996 khi trần từ 220 lên 297 cho hai người, giữ nguyên tỷ lệ. Lượt sát thương đầu còn 41,974514 HP nên phải đánh thêm. QARaid kết liễu.
+- [x] QARaid từ 0 lên 1 cúp, XP 25990 → 27530 (450 cơ bản và 1090 thành tựu). QACombat từ 2 lên 3 cúp, XP 3080 → 3840 (450 cơ bản, 160 thành tựu, 150 thưởng tổ đội). Sau dỡ và tải lại không có lõi, marker, cúp hay XP mới.
+- [x] UID 141 ở mức 297 HP. Lệnh kill lần đầu bị chặn ở 149 HP. Trước dỡ, sau tải và sau thêm 6 giây đều 149/297, tm.boss_scaled_n và tm.boss_peak cùng bằng 2. Lần kill tiếp theo Core ghi Boss removed without reward. Không có cúp hay XP mới.
+- [ ] Rủi ro nhận thưởng khi đứng gần. Chỉ QARaid đánh. QACombat ở 317 250 317 vẫn từ 3 lên 4 cúp, XP 3840 → 4290. Khi đứng trên bục cao hơn sân 54 khối, QACombat giữ 4 cúp và 4290 XP. QARaid mỗi trận nhận 1 cúp và 450 XP. Bục thử đã được dọn.
+- 20/20 hàm boss_system/drops trong ZIP cấp loot cho Survival trong 48 khối. Đây là phần thưởng cơ bản tách khỏi thưởng đóng góp. Chỉ kiểm chứng tình huống đứng gần trên Mimic. Chưa thay đổi quy tắc vì có thể ảnh hưởng người chơi hỗ trợ. Nếu giới hạn thưởng, cần kiểm tra cả sát thương, hồi máu và đỡ đòn.
