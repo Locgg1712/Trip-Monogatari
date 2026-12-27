@@ -215,3 +215,11 @@ Dùng hồ sơ Survival mới trên health-qa, keep_inventory=false. Client giao
 - [x] Ngắt kết nối ngay sau khi tháo tim khi chưa đóng túi. Vào lại có một tim trong hành trang, năm hàng SQLite và máu tối đa 20. Đeo lại đủ sáu món.
 - [x] Rút ngắn ba dòng mô tả ở loot và công thức. Kiểm tra hai nguồn trong ZIP có cùng mô tả, mã vật phẩm và dữ liệu tùy chỉnh. Hộp mới trên Paper có hướng dẫn Shift + nhấp và đeo lại được tim. Đồ đã phát trước đó có thể vẫn hiện mô tả cũ.
 - Paper cảnh báo watchdog trong lúc reloadResources. Lệnh đến trễ nên bỏ lượt bấm khi cửa sổ chưa mở, thử lại sau reload. Không đánh giá độ dễ đọc bằng mắt ở lượt này.
+
+### Chọn tộc và cây nghề trên Paper 26.3 build 220 · ea4f96a
+
+QAClass kết nối qua giao thức Minecraft trên máy chủ nội bộ. Dùng lệnh trigger từ console với tư cách người chơi, gọi trực tiếp hàm xử lý khi chạy hàng loạt. Có dữ liệu loot thay thế trong môi trường thử.
+- [x] Chọn Nhân loại (3), thử chọn lại 8 vẫn giữ 3. Chọn Kiếm Sĩ, thử đổi nghề khi chưa đặt lại bị chặn. Thiếu nút trước hoặc thiếu điểm đều không mua được.
+- [x] Cấp thử 17 lần, giới hạn 15 điểm. Cả 15 nhánh của 5 nghề đều chặn nhảy thẳng lên bậc 4. Mua tuần tự 60/60 nút có đúng tag, thành tựu và điểm theo giá khai báo trong gói. Mua lại nút đầu không mất thêm điểm.
+- [x] Đặt lại từng nhánh xóa tag và thành tựu. Nhánh cuối giữ đến khi đăng nhập lại, còn asn_vs_4 và 6 điểm dư, 9 đã dùng. Thử mua nút 101 của nghề khác không mất điểm. Đặt lại hai lần vẫn có 15 điểm, chuyển sang nghề 2 vẫn giữ tộc 3.
+- [ ] Kiểm tra trực quan bố cục cây, chữ, thao tác bấm và hiệu ứng chiến đấu từng nút bằng client đồ họa.

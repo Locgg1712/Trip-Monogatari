@@ -60,3 +60,7 @@ Dùng phòng cổng stronghold còn nguyên trên thế giới thử. Đứng gi
 2. Dùng `/loot give @s loot trip_monogatari:item/artifact/crystal_heart`. Thay phần cuối lần lượt bằng miner_lantern_hat, scarab_amulet, cloud_in_a_bottle, digging_claws, running_shoes, lucky_scarf. Lấy thêm một gậy.
 3. Nhấp phải mở hộp. Giữ Shift và nhấp sáu món đầu. Thử thêm khăn vào ô dây chuyền đã có tim rồi thử gậy. Hai món cuối phải ở lại hành trang. Đóng túi. Nhân vật thử không có bổ trợ khác tăng từ 20 lên 24 máu tối đa.
 4. Mở lại và Shift + nhấp vào tim. Đóng túi, kiểm tra có đúng một tim trong hành trang và máu tối đa về 20. Trang bị lại, thử chết khi giao diện còn mở, hồi sinh và đăng nhập lại. Kiểm tra đủ sáu món, máu tối đa 24 và số hộp không đổi.
+
+### Kiểm tra nhanh cây nghề trên hồ sơ thử riêng
+
+Chọn Nhân loại, mở Kiếm Sĩ, thử bấm bậc 4 trước khi học bậc 1. Với 15 điểm, mua lần lượt cả bốn bậc cùng nhánh, còn 6 điểm. Bấm lại nút đầu rồi đăng nhập lại. Kiểm tra dấu đã học và điểm còn lại. Đặt lại hai lần, phải có 15 điểm và giữ tộc. Chụp cây trước và sau khi đặt lại để so chữ, đường nối và trạng thái khóa. Chỉ dùng trên hồ sơ thử vì đặt lại sẽ xóa tiến độ nghề.
