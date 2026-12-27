@@ -194,3 +194,13 @@ Hỏa và Thổ đo trước bản vá, Thủy và Phong đo lại sau khi reloa
 
 - [x] Thử lại bằng gói phím trên bản mới. Đặt ô và xóa hồi chiêu bằng lệnh, chờ 0,8 giây sau dịch chuyển, giữ Shift 0,5 giây rồi đọc trạng thái cúi trước khi gửi F. Cả 12 lần đều đang cúi, vào hồi chiêu và giữ gậy trên tay chính. Đây là khoảng chờ của kịch bản thử, chưa đo thời gian chờ tối thiểu. Không kết luận lỗi bấm nhanh đã hết.
 - Log direct ghi lần đo bằng lệnh trước sửa, impact ghi Thủy và Phong sau sửa, radius ghi phạm vi nguồn nước trên nền hai lớp. Log second và retry là hai lần thử bằng phím. Trong log đo, Test failed với truy vấn đếm mũi tên hoặc khối tạm nghĩa là không tìm thấy thực thể tương ứng.
+
+### Cổng End 12 mắt trên Paper 26.3
+
+Client giao thức QAPortal ở Survival, có hiệu ứng hỗ trợ. Cấp từng mắt bằng loot, gửi gói tương tác tay chính tới đúng interaction của khung. Không gọi hàm mở cổng thủ công. Đo chuyển động bằng tọa độ item_display. Chưa đánh giá hình ảnh trên màn hình.
+
+- [x] Vòng thử Y 250. Lắp Old Eye lần hai không tăng số mắt, vật phẩm vẫn trên tay. Với 11 mắt vẫn còn một ô trống, cổng đóng. Sau mắt thứ 12 có 12 biểu tượng chuyển động, đúng từng loại, một tâm quỹ đạo và 9 khối cổng. Dịch chuyển tới tâm trong Overworld, trò chơi đưa người thử sang The End ở 100.5 49 0.5, còn 20 máu.
+- [x] Xóa khối cổng chính giữa ở vòng thử. Hiệu ứng và tâm quỹ đạo được dọn, 8 khối cổng còn lại vẫn tồn tại. Đã dọn riêng các khối đó bằng lệnh.
+- [x] Bản 67f9625, seed 1100994573130129320. Dùng locate stronghold, đọc dữ liệu chunk để tìm phòng tự sinh. Tâm 1357 -20 853. Cả 9 ô là cave_air. Lắp đủ 12 mắt có hoạt ảnh nhưng kết thúc không có khối cổng nào. Thêm cave_air và void_air vào bước mở cổng, giữ nguyên khối đặc. Bổ sung kiểm tra f_29 trong validate.
+- [x] Sau khi nạp bản vá, đợi quét lại đủ 12 khung ở đúng phòng cũ. Cấp lại mắt bằng lệnh vì lượt lỗi đã tiêu hao mắt. Không can thiệp khối trong phòng. Sau 11 mắt cổng vẫn đóng. Sau mắt thứ 12, kiểm từng ô được 9/9 end_portal và 12/12 mô hình khớp mắt đã lắp. Người thử từ Overworld sang The End ở 100.5 49 0.5, 20 máu. Hai vòng thử dùng tổng cộng 16 loại mắt khác nhau.
+- [x] Kiểm tra validate và check_v4_player đều đạt. Bản vá không hoàn lại mắt đã tiêu hao trước đó. Các dòng Test failed trong log đếm là điều kiện không thỏa, ví dụ chưa có tâm quỹ đạo trước khi lắp đủ mắt.

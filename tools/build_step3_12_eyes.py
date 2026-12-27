@@ -910,6 +910,8 @@ function {NS}:end_remastered/portal/swap_orbiting_macro with storage {NS}:portal
 
 # Standalone fallback if Stellarity is not installed
 execute unless entity @e[type=minecraft:marker,tag=stellarity.end_portal,distance=..8] run fill ~-1 ~ ~-1 ~1 ~ ~1 minecraft:end_portal replace minecraft:air
+execute unless entity @e[type=minecraft:marker,tag=stellarity.end_portal,distance=..8] run fill ~-1 ~ ~-1 ~1 ~ ~1 minecraft:end_portal replace minecraft:cave_air
+execute unless entity @e[type=minecraft:marker,tag=stellarity.end_portal,distance=..8] run fill ~-1 ~ ~-1 ~1 ~ ~1 minecraft:end_portal replace minecraft:void_air
 execute unless entity @e[type=minecraft:marker,tag=stellarity.end_portal,distance=..8] run playsound minecraft:block.end_portal.spawn master @a ~ ~ ~ 1.5 1.0
 """,
     )

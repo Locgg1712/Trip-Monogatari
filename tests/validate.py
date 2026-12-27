@@ -697,6 +697,14 @@ def check_portal_orbit() -> None:
     for rf in req_files:
         if not rf.exists():
             errors.append(f"[PORTAL-ORBIT] Missing {rf.relative_to(ROOT)}")
+    final_frame = portal_dir / "anim" / "f_29.mcfunction"
+    if final_frame.is_file():
+        # Stronghold portal rooms generate with cave_air inside the frame.
+        fills = {line for line in final_frame.read_text(encoding="utf-8").splitlines() if line.startswith("fill ")}
+        expected = {f"fill ~-1 ~ ~-1 ~1 ~ ~1 minecraft:end_portal replace minecraft:{block}"
+                    for block in ("air", "cave_air", "void_air")}
+        if fills != expected:
+            errors.append("[PORTAL-ORBIT] Open the 3x3 portal in air, cave_air and void_air only.")
     for fn in portal_dir.rglob("*.mcfunction"):
         if "armor_stand" in fn.read_text(encoding="utf-8"):
             errors.append(f"[PORTAL-ORBIT] Legacy armor_stand found in {fn.relative_to(ROOT)}")

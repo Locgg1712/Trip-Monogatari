@@ -44,3 +44,12 @@ Kết thúc bằng `effect clear test minecraft:strength` và `effect clear test
 - **Tiện kiểm tra** Mở `/trigger tm_dialog` trong game, xem tộc, bốn hệ, chữ và cây nghề bằng L. Cấp phụ kiện bằng `loot give test loot trip_monogatari:item/artifact/crystal_heart`, thử Shift-click vào ô cổ rồi mở lại túi.
 
 Mỗi điểm chỉ ghi **ỔN / LỖI / CHƯA THỬ XONG** và một câu nếu lỗi. Nếu chỉ xem mô hình, đừng ghi đã kiểm tra thưởng. Đối chiếu kết quả với KET_QUA_CLIENT.md.
+
+## Cổng End · 12 mắt
+
+Dùng phòng cổng stronghold còn nguyên trên thế giới thử. Đứng giữa vòng khi cấp mắt, đủ gần để cả 12 khung được quét. Có thể dùng Kháng lửa, Kháng cự và dịch chuyển. Kiểm tra ở Survival.
+
+1. Cấp từng mắt bằng `/loot give @s loot trip_monogatari:item/eye/old_eye`. Cầm ở tay chính, đợi quét khung và bấm chuột phải. Thử Old Eye thứ hai ở ô trống khác. Mắt phải còn trong tay và số mắt đã lắp vẫn là 1.
+2. Thay old_eye lần lượt bằng rogue_eye, cold_eye, lost_eye, black_eye, guardian_eye, magical_eye, evil_eye, exotic_eye, nether_eye và cursed_eye. Sau mắt thứ 11, kiểm tra `/execute if entity @e[tag=tm.socketed_eye,distance=..9]` và xác nhận cổng vẫn đóng.
+3. Đứng ngoài lòng cổng sát ô cuối, lắp wither_eye. Đếm `/execute if entity @e[tag=tm.orbit_eye,distance=..9]` được 12. Sau 120 tick, kiểm tra đủ vùng 3×3, một tm.portal_orbit_hub và các mắt còn di chuyển. Bước vào cổng và kiểm tra chiều bằng `/data get entity @s Dimension`.
+4. Ở lượt mới có thể đổi bốn mắt đầu thành witch_eye, cryptic_eye, undead_eye, corrupted_eye để kiểm đủ 16 loại. Chỉ thử phá khối giữa trên bản sao riêng. Cần kiểm tra riêng các khối cổng còn lại và hiệu ứng.

@@ -1,5 +1,7 @@
 # Opening cinematic keyframe f_29 (tick 116)
 fill ~-1 ~ ~-1 ~1 ~ ~1 minecraft:end_portal replace minecraft:air
+fill ~-1 ~ ~-1 ~1 ~ ~1 minecraft:end_portal replace minecraft:cave_air
+fill ~-1 ~ ~-1 ~1 ~ ~1 minecraft:end_portal replace minecraft:void_air
 playsound minecraft:block.end_portal.spawn master @a[distance=..48] ~ ~ ~ 1.5 1.0
 playsound minecraft:entity.ender_dragon.growl hostile @a[distance=..48] ~ ~ ~ 1.0 1.15
 particle minecraft:sonic_boom ~ ~1.2 ~ 0 0 0 0 1 force @a[distance=..48]
