@@ -16,6 +16,7 @@ Generates:
 """
 from __future__ import annotations
 
+import re
 import hashlib
 import json
 import shutil
@@ -581,6 +582,29 @@ def zip_dir(src_dir: Path, dst_zip: Path) -> None:
                 z.write(p, p.relative_to(src_dir).as_posix())
 
 
+def include_entity_sprites(merged: dict[str, bytes]) -> None:
+    """Expose rig textures to the 26.3 item atlas without replacing trim sources."""
+    atlas = "assets/minecraft/atlases/items.json"
+    data = json.loads(merged.get(atlas, b'{"sources":[]}'))
+    sources = data["sources"]
+    for path in sorted(merged):
+        if not path.endswith(".png"):
+            continue
+        if path.startswith(("assets/trip_monogatari/textures/entity/boss_dp/",
+                            "assets/trip_monogatari/textures/entity/wildlife/")):
+            resource = "trip_monogatari:" + path.split("/textures/")[1][:-4]
+            sprite = resource
+        elif path.startswith("assets/cnk/textures/cnk_entity/"):
+            resource = "cnk:" + path.split("/textures/")[1][:-4]
+            sprite = resource.replace(":cnk_entity/", ":entity/")
+        else:
+            continue
+        source = {"type": "minecraft:single", "resource": resource, "sprite": sprite}
+        if source not in sources:
+            sources.append(source)
+    merged[atlas] = json.dumps(data, indent=2).encode()
+
+
 def build_unified_rp(dst_zip: Path, strip_shaders: bool) -> tuple[int, str]:
     """
     Merge Crop & Kettle RP + Stellarity 6.0.1 RP + Trip Monogatari RP cleanly into ONE unified MC 26.3 RP!
@@ -624,6 +648,12 @@ def build_unified_rp(dst_zip: Path, strip_shaders: bool) -> tuple[int, str]:
             if strip_shaders and "/shaders/" in rel:
                 continue
             merged[rel] = p.read_bytes()
+
+    # Keep unused source artwork out of the pack when its path is invalid in Minecraft.
+    for name in list(merged):
+        if name.startswith("assets/") and not re.fullmatch(r"[a-z0-9_./-]+", name):
+            del merged[name]
+    include_entity_sprites(merged)
 
     # Unified MC 26.3 pack.mcmeta (Zero-Shader Vanilla Client 26.3)
     suffix_label = " (Zero-Shader 26.3)" if strip_shaders else ""

@@ -277,3 +277,11 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Chuyển sang bộ đếm riêng của ô đang chọn, thêm số ô ở trạng thái sẵn sàng. Sau khi nạp lại datapack, gói ô 3 hiện 14 giây với 272 tick. Chọn ô 1 bằng lệnh, ô 1 sẵn sàng dù ô 3 còn 226 tick. Quay lại ô 3 thấy 6 giây với 115 tick.
 - [x] 12/12 phép thử trên ba ô cho kết quả 0, 1, 1, 2 giây với 0, 1, 20, 21 tick. Chế độ 32 giữ nhiệt độ và khát. Đăng nhập lại ở chế độ 31 giữ đúng ô 3. Khôi phục 30 nhận gói biểu tượng.
 - Đã loại các lượt ngắt kết nối do thiếu sàn đứng. Kiểm tra gói actionbar bằng cách gọi hàm hiển thị trực tiếp, chưa đo độ dễ đọc trên client đồ họa. ZIP phát hành đã đối chiếu hai hàm với mã nguồn.
+
+### Client đồ họa 26.3 và gói tài nguyên hợp nhất
+
+- [x] Minecraft 26.3 chạy Vulkan llvmpipe trên Cloud Desktop, kết nối Paper nội bộ bằng QAGale. Dùng lệnh gọi Zephyra tại sàn thử, dịch chuyển nhân vật, mở dialog và đổi HUD. Ảnh F2 1180×812, GUI Scale 2.
+- [x] Gói cũ trong thư mục tải xuống có 428 cảnh báo Missing textures in model (345 bộ phận boss, 33 động vật và 50 từ cnk), 49 Missing texture references, 4 Unresolved texture references và 8 lượt cảnh báo cho 4 đường dẫn không hợp lệ. Đây là số dòng log, không phải 428 boss. Zephyra đã có màu trên bản trước.
+- [x] Dùng lại tài nguyên bản V4 mới hơn trong out/boss_v4, đóng gói với atlas vật phẩm bổ sung texture entity và ánh xạ cnk_entity. Loại tên đường dẫn không hợp lệ khỏi ZIP. Sau mở lại client cả bốn nhóm cảnh báo trên đều về 0. Kiểm tra 79 sprite trong ZIP. Vẫn có cảnh báo minecraft:end_of_frame và kết nối dịch vụ trực tuyến khi thử offline.
+- [x] Ảnh Phong-26.png cho thấy Zephyra xanh trắng viền vàng, ba ô trên thanh đồ, ô 3 viền vàng. Skills-26.png hiển thị đủ chữ và các nút. Hai nhãn màu xám có độ tương phản thấp. HUD thu gọn hiển thị Ô 3 Sẵn sàng.
+- [ ] Chưa nhìn trực tiếp mọi boss, động vật hoặc kiểm tra ở mọi cỡ giao diện. Ảnh sân thử không chứng minh vị trí sinh tự nhiên.

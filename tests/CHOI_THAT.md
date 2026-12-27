@@ -113,3 +113,7 @@ Dùng nhân vật đã liên kết nguyên tố, cầm gậy tay chính và táo
 Trên hồ sơ thử đã liên kết, chọn HUD thu gọn bằng `/trigger tm_skill_cfg set 31`. Dùng ô 3 bằng Shift + F. Số giây phải làm tròn lên theo ô 3. Chuyển sang ô 1 đã hồi xong rồi trở lại ô 3. Kiểm tra số ô và thời gian riêng của mỗi ô. Thoát vào lại để kiểm tra chế độ đã lưu. Thử mã 32 để ẩn phần kỹ năng, giữ nhiệt độ và khát. Mã 30 khôi phục biểu tượng.
 
 Để kiểm tra làm tròn trên server thử, đặt tm.skill_slot lần lượt 1, 2, 3. Đặt hai bộ đếm còn lại là 100, bộ đếm tm.cd_b1, tm.cd_b2 hoặc tm.cd_b3 đang chọn lần lượt 0, 1, 20, 21. Trong cùng lượt lệnh gọi trip_monogatari:survival/hud/calc_elem_cd với tư cách người chơi rồi đọc tm.elem_cd_sec. Kết quả phải là 0, 1, 1, 2.
+
+### Kiểm tra texture khi phát hành
+
+Chạy `python3 tests/check_entity_atlas.py` sau khi tạo ZIP hợp nhất. Bật đúng boss_v4_unified.zip trong Minecraft 26.3. Chờ tải địa hình và hiệu ứng chuyển cảnh kết thúc trước khi chụp F2. Kiểm tra log client sau khi tạo atlas items.png bằng cách tìm Missing textures in model, Missing texture references, Unresolved texture references và Invalid path. Quan sát Zephyra ở cách 4 khối, thử HUD biểu tượng, HUD thu gọn và mở bảng Kỹ năng ở GUI Scale 2.
