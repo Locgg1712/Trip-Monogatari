@@ -103,6 +103,12 @@ if [ -f boss_studio/requirements.txt ]; then
 else
   python3 -m pip install --no-input -q Pillow numpy "${EXTRA_PY_PKGS[@]}"
 fi
+# Install local art-modeling skill MCP dependency when present (or fallback spec).
+if [ -f .agents/skills/minecraft-rpg-3d-modeling/requirements-mcp.txt ]; then
+  python3 -m pip install --no-input -q -r .agents/skills/minecraft-rpg-3d-modeling/requirements-mcp.txt
+else
+  python3 -m pip install --no-input -q 'mcp>=1.29,<2'
+fi
 command -v uv >/dev/null 2>&1 || python3 -m pip install --no-input -q uv
 
 # Install Superpowers (obra/superpowers) as an Antigravity plugin and symlink its skills.
