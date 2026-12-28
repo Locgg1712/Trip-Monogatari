@@ -10,8 +10,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import shutil
 import sys
+import tempfile
 import unicodedata
 import zipfile
 from pathlib import Path
@@ -237,32 +237,58 @@ def yaml_dump(obj: Any, indent: int = 0) -> str:
     return json.dumps(str(obj), ensure_ascii=False)
 
 
+# Player guides maintained directly in Astro. Keep their IDs for related links.
+EDITORIAL_PAGES = {
+    "mechanic-four-elements": "mechanics/mechanic-four-elements",
+    "guide-lo-trinh-tan-thu": "guides/lo-trinh-tan-thu",
+}
+
+
 class WikiWriter:
     def __init__(self) -> None:
         self.articles: dict[str, tuple[str, dict[str, Any], str]] = {}
 
     def add(self, rel_path: str, frontmatter: dict[str, Any], body: str) -> None:
         aid = frontmatter["id"]
-        if aid in self.articles:
+        if aid in self.articles or aid in EDITORIAL_PAGES:
             raise ValueError(f"Duplicate article id: {aid}")
         # Clean empty/None values for strict schema compliance
         fm = {k: v for k, v in frontmatter.items() if v is not None}
         self.articles[aid] = (rel_path, fm, body.strip() + "\n")
 
     def finalize_and_write(self) -> int:
-        valid_ids = set(self.articles.keys())
-        if CONTENT.exists():
-            shutil.rmtree(CONTENT)
-        CONTENT.mkdir(parents=True, exist_ok=True)
+        valid_ids = set(self.articles)
+        for page in CONTENT.rglob("*.md"):
+            match = re.search(r'^id: *"([^"]+)"', page.read_text(encoding="utf-8"), re.M)
+            if match:
+                valid_ids.add(match.group(1))
+        for aid, path in EDITORIAL_PAGES.items():
+            if aid not in valid_ids or not (CONTENT / f"{path}.md").is_file():
+                raise ValueError(f"Missing editorial article: {path}")
 
+        # New articles can be added directly. Never overwrite hand edits or
+        # delete published articles that have no matching Python template.
+        review_dir = None
+        changes = 0
         for aid, (rel_path, fm, body) in self.articles.items():
             if "related" in fm:
                 fm["related"] = [r for r in fm["related"] if r in valid_ids and r != aid]
             out_file = CONTENT / f"{rel_path}.md"
             out_file.parent.mkdir(parents=True, exist_ok=True)
             text = f"---\n{yaml_dump(fm)}\n---\n\n{body}"
+            if out_file.exists():
+                if out_file.read_text(encoding="utf-8") == text:
+                    continue
+                if review_dir is None:
+                    (ROOT / "out").mkdir(exist_ok=True)
+                    review_dir = Path(tempfile.mkdtemp(prefix="wiki-review-", dir=ROOT / "out"))
+                changes += 1
+                out_file = review_dir / f"{rel_path}.md"
+                out_file.parent.mkdir(parents=True, exist_ok=True)
             out_file.write_text(text, encoding="utf-8")
-        return len(self.articles)
+        if review_dir:
+            print(f"[REVIEW] {changes} changed drafts in {review_dir}")
+        return len(valid_ids)
 
 
 def mirror_all_icons() -> None:
@@ -1261,30 +1287,6 @@ Mọi proc chiến đấu chạy 100% trong Datapack (`whq/combat/*`) với safe
     # --- 10. MECHANICS (ALL CORE SYSTEMS) ---
     mechanics = [
         (
-            "mechanic-four-elements",
-            "Tứ Nguyên Tố V3.0 & Linh Giới",
-            "datapack",
-            "/assets/icons/spirit/spirit_soul_flame.png",
-            "Hệ thống 4 Nguyên Tố (Hỏa, Thủy, Phong, Thổ) với 8 heroic multi-part rigs, 20 giai đoạn thử thách (A–E), 32 dialog phân nhánh và Zero-Shader Skill HUD.",
-            [{"label": "Thử thách", "value": "4×5 = 20 giai đoạn (A–E)"}, {"label": "Dialogs", "value": "32 phân nhánh"}, {"label": "Skill HUD", "value": "45 glyph bitmap Zero-Shader"}],
-            [{"command": "/trigger tm_spirit", "description": "Mở Nhật Ký Linh Giới (Spirit Realm)."}, {"command": "/trigger tm_skill_cfg", "description": "Mở Bảng Chỉnh Kỹ Năng (3 chế độ Cast + 3 kiểu HUD)."}],
-            """## 4 Cặp Linh Thể & Hộ Vệ
-| Nguyên Tố | Linh Thể (0 combat) | Hộ Vệ (Trial) | Thánh Địa | Spirit Soul |
-|---|---|---|---|---|
-| **Hỏa (Fire)** | Eternal Flame | Ignis Warden | Verdant Ember Sanctum | Spirit Soul: Flame |
-| **Thủy (Water)** | Nymara | Tideborn Warden | Moonwell Sanctuary | Spirit Soul: Tide |
-| **Phong (Air)** | Zephyra | Gale Sentinel | Skyborne Monastery | Spirit Soul: Gale |
-| **Thổ (Earth)** | Terrava | Rootwarden | Rootbound Citadel | Spirit Soul: Stone |
-
-## 4 Sự Kiện Thiên Văn
-- `Solar Eclipse` · `Full Moon` · `Lunar Eclipse` · `Sozin's Comet`
-
-## Bảo Vệ Spirit Soul (SQLite v5)
-`SpiritProfileManager` thực hiện gắn kết nguyên tử (DB transaction trước, trừ vật phẩm sau), giữ khi chết tương thích `GravesX`, chặn vứt/cháy/trade villager.
-""",
-            ["biome-spirit-realm", "mob-spirit-eternal-flame", "mob-spirit-ignis-warden", "mob-spirit-nymara", "mob-spirit-tideborn-warden", "mob-spirit-zephyra", "mob-spirit-gale-sentinel", "mob-spirit-terrava", "mob-spirit-rootwarden"],
-        ),
-        (
             "mechanic-5-classes",
             "5 Chức Nghiệp Độc Lập",
             "datapack",
@@ -1497,49 +1499,6 @@ Mỗi nghề có ba nhánh. Đầu tư 6 điểm vào ba bậc đầu của mộ
         )
 
     # --- 11. GUIDES ---
-    w.add(
-        "guides/lo-trinh-tan-thu",
-        {
-            "id": "guide-lo-trinh-tan-thu",
-            "title": "Lộ Trình Tân Thủ A–Z (5 Giai Đoạn)",
-            "slug": "guides/lo-trinh-tan-thu",
-            "type": "guide",
-            "description": "Hướng dẫn từng bước cho người mới bắt đầu trên máy chủ Trip Monogatari Paper 26.3.",
-            "category": ["getting-started", "guides"],
-            "tags": ["guide", "beginner", "progression"],
-            "origin": "trip-monogatari",
-            "difficulty": "beginner",
-            "prerequisites": ["Minecraft Java Edition 26.3 (Vanilla Client, không cần cài mod hay shader)."],
-            "keyStats": [{"label": "Giai đoạn", "value": "5"}, {"label": "Nhánh chơi", "value": "4 (Combat/Lifestyle/Explore/Collect)"}],
-            "gameVersions": ["26.3"],
-            "projectVersions": ["2.0.0"],
-            "status": "published",
-            "verification": "implemented",
-            "related": ["mechanic-16-ender-eyes", "mechanic-four-elements", "mechanic-5-classes", "mechanic-whq-v2", "mechanic-boss-v3"],
-            "sources": [src_status],
-            "updatedAt": TODAY,
-        },
-        """## 1. Khởi Đầu & Chọn Chức Nghiệp
-- Gõ `/menu` để mở Sổ Tay Hub 26.3 và `/char` để chọn 1 trong **5 Chức Nghiệp Độc Lập**.
-- Chế tạo **Ba Lô Cầm Tay** (`8 Da + 1 Rương`) và **Hộp Cổ Vật** (`curios_pouch`).
-
-## 2. Sinh Tồn & Khám Phá Overworld
-- Lưu Waystone tại các `Lodestone` vật lý để di chuyển nhanh (tối đa 16 điểm).
-- Ghé **Làng Ếch Đầm Lầy** (`Swamp / Mangrove Swamp`) để đổi đồ bằng `Amethyst Shard`.
-- Bắt đầu thu thập các **Mắt Ender 3D** đầu tiên và trang bị **Scuba Gear** khi lặn biển sâu (`Y ≤ 45`).
-
-## 3. Rèn Trang Bị WHQ V2 & Thử Thách Linh Giới
-- Dựng **Bàn Tế Rèn 3D** để nâng cấp giáp & vũ khí **Warden / Hell / Quartz V2** từ Netherite.
-- Truy cập **Spirit Realm** qua `/trigger tm_spirit` để hoàn thành 4×5 thử thách Tứ Nguyên Tố.
-
-## 4. Chinh Phục 20 Boss 3D
-- Săn Boss theo bậc `MINI → DUNGEON → RAID → WORLD` để thu thập 24 Phần Thưởng Boss V2 và Mắt Ender còn thiếu.
-
-## 5. Mở Cổng & End Game Stellarity
-- Lắp **12/16 Mắt Ender 3D** để mở Cổng The End, đối mặt Rồng Ender Stellarity + True Ending Add-on và săn trang bị Endgame.
-""",
-    )
-
     w.add(
         "guides/cai-dat-server-paper-26-3",
         {
@@ -1764,7 +1723,7 @@ resource-pack-sha1={rp_stats['sha1']}
     )
 
     total = w.finalize_and_write()
-    print(f"[OK] Synced {total} verified Wiki articles into {CONTENT}")
+    print(f"[OK] Found {total} Wiki article IDs in {CONTENT}")
     return 0
 
 

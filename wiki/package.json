@@ -10,7 +10,7 @@
     "validate": "tsx scripts/validate-content.ts && tsx scripts/validate-links.ts && tsx scripts/check-assets.ts",
     "index:fallback": "tsx scripts/generate-index.ts",
     "test": "vitest run",
-    "build": "npm run validate && npm run index:fallback && astro build && npx pagefind --site dist",
+    "build": "npm run validate && npm run index:fallback && astro build && node scripts/check-built-links.mjs && npx pagefind --site dist",
     "preview": "astro preview"
   },
   "dependencies": {

@@ -39,24 +39,26 @@ const recentUpdates = [...allArticles]
     <h1 class="hero-wordmark">TRIP MONOGATARI</h1>
     <div class="hero-ornament" aria-hidden="true"></div>
     <p>
-      Bách khoa toàn thư chính thức cho máy chủ RPG <strong>Trip Monogatari</strong>
-      (PaperMC {SITE.gameVersion} · {SITE.javaVersion}). Toàn bộ mô hình 3D, chỉ số, công thức,
-      bảng rơi đồ và liên kết hai chiều đều trích xuất từ dữ liệu nguồn xác thực của dự án.
+      Mới vào thế giới? Bắt đầu từ việc chọn tộc và chế tạo ba lô.
+      Khi đã sẵn sàng, tìm hệ nguyên tố của bạn và chuẩn bị cho trận boss đầu tiên.
     </p>
     <div class="hero-actions" style="justify-content:center;">
       <button type="button" class="btn-primary" id="heroSearchBtn">
         <Icon name="search" size={16} />
-        <span>Tìm kiếm nhanh (Ctrl+K)</span>
+        <span>Tìm kiếm<span class="search-hint"> (Ctrl+K)</span></span>
       </button>
       <a href={withBase('/wiki/guides/lo-trinh-tan-thu/')} class="btn-secondary">
-        Lộ trình tân thủ A–Z
+        Năm phút đầu tiên
+      </a>
+      <a href={withBase('/wiki/mechanics/four-elements/')} class="btn-secondary">
+        Cách dùng kỹ năng
       </a>
       <a href={categoryUrl('bosses')} class="btn-secondary">
         Xem 20 Boss 3D
       </a>
     </div>
     <div class="portal-stats-strip">
-      <div class="stat-tile"><strong>{SITE.counts.bossEncounters}</strong><span>Boss 3D ({SITE.counts.bossModels} rig)</span></div>
+      <div class="stat-tile"><strong>{SITE.counts.bossEncounters}</strong><span>trận boss · {SITE.counts.bossModels} mô hình</span></div>
       <div class="stat-tile"><strong>{SITE.counts.bossRewards}</strong><span>Thần Binh V2</span></div>
       <div class="stat-tile"><strong>{SITE.counts.enderEyes}</strong><span>Mắt Ender 3D</span></div>
       <div class="stat-tile"><strong>{SITE.counts.datapacks}</strong><span>Datapacks 26.3</span></div>
@@ -207,6 +209,8 @@ const recentUpdates = [...allArticles]
   .btn-primary,
   .btn-secondary {
     display: inline-flex;
+    min-height: 44px;
+    justify-content: center;
     align-items: center;
     gap: 8px;
     padding: 8px 15px;
@@ -401,6 +405,19 @@ const recentUpdates = [...allArticles]
   .compact-list a span {
     font-size: 0.79rem;
     color: var(--color-text-muted);
+  }
+  @media (max-width: 640px) {
+    .hero-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero-actions > * {
+      padding-inline: 6px;
+      text-align: center;
+    }
+    .search-hint {
+      display: none;
+    }
   }
   @media (max-width: 960px) {
     .portal-stats-strip {

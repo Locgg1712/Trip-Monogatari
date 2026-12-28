@@ -41,17 +41,20 @@ sources:
   - title: "Dữ liệu trong game Trip Monogatari 26.3"
     type: "in-game"
     accessedAt: "2026-12-24"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-28"
 ---
 
-## 1. Khởi Đầu & Mở Sách Công Thức
-- Ngay khi vào thế giới, toàn bộ **36 công thức chế tạo** đặc sản Trip Monogatari sẽ tự động mở khóa trong biểu tượng **Sách Công Thức (màu xanh lá)** ở **Bàn Chế Tạo 3×3**.
-- Chế tạo sớm [Ba Lô Thám Hiểm](/wiki/recipes/backpack-traveler/) (9 → 180 ô), [Hộp Cổ Vật Curios](/wiki/recipes/curios-pouch/) (6 ô trang bị phụ), [Biên Niên Sử 20 Boss](/wiki/recipes/boss-guide-book/) và [Sổ Chức Nghiệp](/wiki/recipes/class-codex/).
-- Mở `/trigger tm_class` để chọn **1 trong 5 Chức Nghiệp Độc Lập** (Kiếm Sĩ, Pháp Sư, Cung Thủ, Hộ Vệ, Thích Khách) và dùng `/trigger tm_dialog` bất cứ lúc nào để mở Sổ Tay Trung Tâm.
+## 1. Năm phút đầu tiên
+
+1. **Chọn tộc** khi bảng nhân vật xuất hiện. Đọc đặc tính trước khi xác nhận vì lựa chọn được lưu cho những lần đăng nhập sau.
+2. **Mở sổ tay** bằng `/trigger tm_dialog`. Để xem năm hướng phát triển và cây kỹ năng, dùng `/trigger tm_class`. Bạn có thể chọn nghề riêng sau khi chọn tộc.
+3. **Mở Sách Công Thức** bằng biểu tượng sách xanh ở bàn chế tạo 3×3. Ưu tiên [ba lô](/wiki/recipes/backpack-traveler/) để mang thêm đồ và [Hộp Cổ Vật](/wiki/recipes/curios-pouch/) để trang bị phụ kiện.
+
+> **Đã vượt thử thách nguyên tố?** Xem [cách mở thanh kỹ năng và dùng chiêu](/wiki/mechanics/four-elements/).
 
 ## 2. Sinh Tồn, Waystones & Thám Hiểm Overworld
 - Theo dõi **Khát Nước** (mang chai nước/trái cây khi đi sa mạc và Nether) và **Nhiệt Độ** (tránh ngâm nước lâu ở vùng băng tuyết). Chi tiết xem tại [Sinh Tồn & Waystones](/wiki/mechanics/survival-waystones/).
-- Đặt khối **Lodestone** tại căn cứ để làm **Waystone** (lưu tối đa **16 điểm**, hồi chiêu 45s). Khi chết, đồ đạc được giữ an toàn trong **bia mộ (GravesX)**.
+- Đặt khối **Lodestone** tại căn cứ để làm **Waystone** (lưu tối đa **16 điểm**, hồi chiêu 45s). Nếu máy chủ bật GravesX, hãy kiểm tra hướng dẫn nhận lại đồ tại bia mộ.
 - Ghé **Làng Ếch Đầm Lầy (Ribbits)** tại đầm lầy để đổi đồ bằng **Mảnh Thạch Anh Tím (Amethyst Shard)**.
 - Giải trí bất cứ lúc nào với [Câu Cá V2 (40 loài)](/wiki/mechanics/fishing-v2-sol/) và bộ sưu tập **40 món ẩm thực** thưởng EXP.
 - Chế tạo [La Bàn Thiên Nhiên](/wiki/recipes/natures-compass/) để tìm quần xã và bộ [Scuba Gear](/category/crafting/) trước khi lặn biển sâu.
@@ -59,7 +62,7 @@ updatedAt: "2026-12-24"
 ## 3. Phù Phép Mới, Trang Bị WHQ V2 & Linh Giới
 - Phù phép vũ khí và giáp bằng **26 Phù Phép Mới** (xem [Cẩm Nang 26 Phù Phép](/wiki/mechanics/26-enchants/)) — *Hút Huyết*, *Đao Phủ*, *Sinh Lực*, *Bước Qua Dung Nham*, *Nam Châm Thu Hút*, *Tái Gieo Hạt*...
 - Dựng **Bàn Tế Rèn 3D** bằng [Lõi Bàn Tế Thần Binh](/wiki/recipes/forge-altar-core/) và săn 3 khuôn rèn **Echo / Wither / Prismatic** để nâng cấp lên **3 bộ giáp WHQ V2** (nhớ nhân bản khuôn bằng **7 Kim Cương**!).
-- Khi đủ **3 Mảnh Linh Giới**, mở cánh cổng tiến vào **Linh Giới (Spirit Realm)** để vượt thử thách 5 giai đoạn tại 4 Điện Hộ Vệ và mở khóa **12 kỹ năng Ngự Thuật** ([Tứ Nguyên Tố V3.0](/wiki/mechanics/four-elements/)).
+- Nộp **3 Mảnh Linh Giới** để mở cổng, rồi tương tác lần nữa để bước qua. Chọn một trong bốn hệ, vượt 5 chặng của hệ đó và liên kết linh hồn tại Điện Tâm Linh để mở **3 chiêu của hệ đã chọn**.
 
 ## 4. Chinh Phục 20 Boss 3D (V4)
 - Săn Boss tăng dần theo bậc: **Mini-Boss → Dungeon Boss → Raid Boss → World Boss** (xem [20 Boss 3D](/category/bosses/) để đọc kỹ tín hiệu né chiêu và mẹo khắc chế từng con).

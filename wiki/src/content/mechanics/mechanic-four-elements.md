@@ -48,20 +48,27 @@ sources:
   - title: "Dữ liệu trong game Trip Monogatari 26.3"
     type: "in-game"
     accessedAt: "2026-12-24"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-28"
 ---
 
-## Cách Thi Triển Kỹ Năng (Phím Nhanh Vanilla — Không Chiếm Ô Đồ)
-Sau khi hoàn thành thử thách và liên kết với **1 Linh Hồn Nguyên Tố** duy nhất tại **Điện Tâm Linh (Heart of Spirits)**, 3 kỹ năng sẽ hiển thị trực tiếp trên thanh giao diện màn hình và dùng ngay bằng tổ hợp phím của Minecraft:
-- **`F` thường:** Giữ nguyên chức năng **đổi đồ sang tay phụ** như Vanilla.
-- **`Shift + F`:** Thi triển **Ô 1** *(giữ `Shift + A + F` → Ô 2, `Shift + D + F` → Ô 3)*.
-- **`S + F`:** Thi triển **Ô 2**.
-- **`W + F`:** Thi triển **Ô 3**.
-- **`G` (*Quick Actions*):** Mở nhanh bảng kỹ năng & tùy chỉnh *(có thể đổi sang phím **`R`** trong Cài đặt → Điều khiển → Quick Actions)*.
-- Vẫn hỗ trợ dự phòng **Shift kép** (`Shift ×2`, `A + Shift ×2`, `D + Shift ×2`).
-- Mở **`/trigger tm_skill_cfg`** (hoặc bấm `G`) bất kỳ lúc nào để tùy chỉnh HUD hoặc bấm dùng trực tiếp từng ô.
+## Dùng chiêu đầu tiên
 
----
+Sau khi qua 5 chặng của một hệ, hãy liên kết Linh Hồn Nguyên Tố tại **Điện Tâm Linh**. Ba ô kỹ năng của hệ đó hiện trên thanh phía trên thanh vật phẩm. Bạn có thể giữ vũ khí trên tay.
+
+| Muốn làm gì? | Phím mặc định |
+|---|---|
+| Chọn một trong ba ô | Giữ `Shift` và cuộn chuột |
+| Dùng ô đang chọn | Vẫn giữ `Shift`, nhấn `F` |
+| Đổi đồ giữa hai tay | Thả `Shift`, nhấn `F` |
+
+**Thử với Phong.** Cuộn đến ô 2 khi đang giữ Shift, rồi nhấn F. Khi chiêu kích hoạt, ô 2 bắt đầu đếm ngược. Bạn vẫn cầm vật phẩm ban đầu.
+
+## Vì sao chiêu chưa hoạt động?
+
+- **Chưa thấy ba ô?** Xem tiến độ và liên kết bằng `/trigger tm_spirit`. Nếu đã liên kết, mở `/trigger tm_skill_cfg` và kiểm tra chế độ hiển thị.
+- **Vừa bấm đã đổi tay?** Giữ Shift trước khi bấm F. Khi đi tới hoặc lùi, F vẫn đổi tay nếu bạn đứng thẳng.
+- **Ô đã sẵn sàng mà vẫn không tung chiêu?** Đứng trên nền đặc khi dùng Hỏa 2 hoặc các chiêu Thổ. Với Thủy 1 và 3, thử đứng cạnh nguồn nước.
+- **Vừa qua cổng?** Chờ thế giới tải xong rồi thử lại.
 
 ## 12 Kỹ Năng Ngự Thuật (4 Hệ × 3 Chiêu)
 
@@ -118,5 +125,5 @@ Mỗi Thử Thách có **5 giai đoạn công bằng**, **không mất đồ**, 
 | **Sao Chổi Sozin** (*Sozin's Comet*) | **4 phút** | **Hỏa Thuật** được cường hóa mạnh mẽ về cả tầm đánh lẫn sát thương. |
 
 ## Bảo Vệ Spirit Soul
-- **Spirit Soul** được bảo vệ an toàn khi tử vong (tương thích bia mộ GravesX), không thể vứt bỏ nhầm, không cháy trong dung nham và không trao đổi với dân làng.
+- Linh hồn được bảo vệ khi chết. Cách nhận lại các vật phẩm khác phụ thuộc vào cấu hình bia mộ của máy chủ.
 - Nếu lỡ thất lạc trước khi liên kết, dùng nút **Khôi Phục Spirit Soul Bị Mất** trong `/trigger tm_spirit`.
