@@ -93,8 +93,17 @@ def _parse_tracks(clip: dict[str, Any]) -> dict[tuple[str, str], list[tuple[floa
 
 
 class CompiledProp:
-    def __init__(self, spec: PropSpec, source_dir: Path = PROPS_DIR):
+    def __init__(
+        self,
+        spec: PropSpec,
+        source_dir: Path = PROPS_DIR,
+        *,
+        boss_subdir: str = "lux",
+        atlas_name: str = ATLAS_NAME,
+    ):
         self.spec = spec
+        self.boss_subdir = boss_subdir
+        self.atlas_name = atlas_name
         self.model = json.loads((source_dir / f"{spec.name}.bbmodel").read_text(encoding="utf-8"))
         self.texture: Image.Image = decode(self.model["textures"][0]).convert("RGBA")
         self.bones = {g["uuid"]: g for g in self.model["groups"]}
@@ -115,7 +124,7 @@ class CompiledProp:
                 part = ConsolidatedPart(bname, "", tuple(origin), direct)
                 self.parts[bname] = part
                 self.models[bname] = build_part_model_json(
-                    part, ATLAS_NAME, *self.texture.size, texture_dir=ITEM_SPRITES
+                    part, self.atlas_name, *self.texture.size, texture_dir=ITEM_SPRITES
                 )
             for child in node.get("children", []):
                 if isinstance(child, dict):
@@ -159,11 +168,11 @@ class CompiledProp:
     def export(self, assets_dir: Path) -> None:
         tex_dir = assets_dir / "textures" / ITEM_SPRITES
         tex_dir.mkdir(parents=True, exist_ok=True)
-        atlas_path = tex_dir / f"{ATLAS_NAME}.png"
+        atlas_path = tex_dir / f"{self.atlas_name}.png"
         if not atlas_path.exists():
             self.texture.save(atlas_path)
         for bname, model_json in self.models.items():
-            rel = f"vfx/lux/{self.spec.name}/{bname}"
+            rel = f"vfx/{self.boss_subdir}/{self.spec.name}/{bname}"
             item_json = {"model": {"type": "minecraft:model", "model": f"trip_monogatari:{rel}"}}
             for folder, data in (("models", model_json), ("items", item_json)):
                 target = assets_dir / folder / f"{rel}.json"
@@ -171,8 +180,36 @@ class CompiledProp:
                 target.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
 
 
+WORLD_PROP_SPECS: dict[str, tuple[PropSpec, ...]] = {
+    "void_worm": (
+        PropSpec("void_rift_ring", 2.0, 40, False, 0.0, frozenset({"outer_ring", "shard_0", "shard_1", "shard_2", "shard_3"})),
+        PropSpec("void_portal_gate", 2.2, 36, False, 0.0, frozenset({"core", "fangs"})),
+        PropSpec("void_stitch_anchor", 1.5, 32, False, 0.0, frozenset({"thread"})),
+    ),
+    "tremorzilla": (
+        PropSpec("tremor_spine_pillar", 1.8, 36, False, 0.0, frozenset({"crystal"})),
+        PropSpec("tremor_fault_slab", 1.6, 32, False, 0.0, frozenset({"fissure"})),
+        PropSpec("tremor_reactor_orb", 1.8, 36, False, 0.0, frozenset({"core", "ring_a", "ring_b"})),
+    ),
+    "hullbreaker": (
+        PropSpec("hull_maelstrom_funnel", 2.4, 44, False, 0.0, frozenset({"funnel_low", "funnel_mid", "funnel_top"})),
+        PropSpec("hull_bubble_bell", 2.8, 36, True, 0.0, frozenset({"dome", "bubbles"})),
+        PropSpec("hull_wreck_beam", 2.0, 30, False, 0.0, frozenset({"kelp_glow"})),
+    ),
+}
+
+
+def compile_boss_props(boss_id: str) -> list[CompiledProp]:
+    source_dir = ROOT / "models/vfx" / boss_id
+    atlas_name = f"v5_{boss_id}_atlas"
+    return [
+        CompiledProp(spec, source_dir, boss_subdir=boss_id, atlas_name=atlas_name)
+        for spec in WORLD_PROP_SPECS[boss_id]
+    ]
+
+
 def compile_all_props(source_dir: Path = PROPS_DIR) -> list[CompiledProp]:
-    return [CompiledProp(spec, source_dir) for spec in PROP_SPECS]
+    return [CompiledProp(spec, source_dir, boss_subdir="lux", atlas_name=ATLAS_NAME) for spec in PROP_SPECS]
 
 
 def emit_prop_functions(
@@ -181,23 +218,25 @@ def emit_prop_functions(
     fn: Callable[..., None],
     call_prefix: str,
     uid_guard: str,
+    *,
+    owner_tag: str = "tm.v5.prop",
 ) -> None:
-    """Export all 7 prop models and emit spawn/frame/clear mcfunctions tagged by UID+turn."""
+    """Export all prop models and emit spawn/frame/clear mcfunctions tagged by UID+turn."""
     for prop in props:
         prop.export(assets_dir)
         name = prop.spec.name
+        subdir = prop.boss_subdir
         base = f"{call_prefix}prop/{name}/"
         turn_guard = f"{uid_guard} if score @s v5.turn = #v5 v5.turn"
 
-        # Bind helper for each summoned part.
         spawn_lines: list[str] = []
         for bname, mat_str, _ in prop.pose(0):
             glow = ",brightness:{sky:15,block:15}" if bname in prop.spec.glow_bones else ""
             part_tag = f"tm.v5.p.{name}.{bname}"
             spawn_lines.append(
-                'summon minecraft:item_display ~ ~ ~ {Tags:["tm.dp_part","tm.v5.prop","tm.v5.new",'
+                f'summon minecraft:item_display ~ ~ ~ {{Tags:["tm.dp_part","{owner_tag}","tm.v5.new",'
                 f'"tm.v5.prop.{name}","{part_tag}"],item:{{id:"minecraft:flint",count:1,'
-                f'components:{{"minecraft:item_model":"trip_monogatari:vfx/lux/{name}/{bname}"}}}},'
+                f'components:{{"minecraft:item_model":"trip_monogatari:vfx/{subdir}/{name}/{bname}"}}}},'
                 f'item_display:"fixed",teleport_duration:2,interpolation_duration:2,view_range:2.0f{glow},'
                 f"transformation:{mat_str}}}"
             )
@@ -210,7 +249,6 @@ def emit_prop_functions(
         spawn_lines.append("tag @e[type=item_display,tag=tm.v5.new,distance=..2] remove tm.v5.new")
         fn(f"prop/{name}/spawn", *spawn_lines)
 
-        # 2-tick animation frames (both arena-wide and distance=..3 local variants).
         prev: dict[str, str] = {}
         frame_calls: list[str] = []
         local_calls: list[str] = []
@@ -240,3 +278,14 @@ def emit_prop_functions(
             f"prop/{name}/clear",
             f"execute as @e[type=item_display,tag=tm.v5.prop.{name},distance=..48] {turn_guard} run kill @s",
         )
+
+
+def emit_boss_prop_functions(
+    boss_id: str,
+    props: list[CompiledProp],
+    assets_dir: Path,
+    fn: Callable[..., None],
+    call_prefix: str,
+    uid_guard: str,
+) -> None:
+    emit_prop_functions(props, assets_dir, fn, call_prefix, uid_guard, owner_tag=f"tm.v5.wprop.{boss_id}")

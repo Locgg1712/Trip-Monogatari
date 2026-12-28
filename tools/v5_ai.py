@@ -21,6 +21,25 @@ DODGE_STYLE_IDS = {
     "lane_pocket": 6,
     "lane_shift": 7,
     "node_radial": 8,
+    # World Bosses wave 2
+    "beam_line": 9,
+    "coil_gap": 10,
+    "rift_collapse": 11,
+    "portal_lunge": 12,
+    "boomerang_fan": 13,
+    "zig_stitch": 14,
+    "sweep_beam": 15,
+    "rear_arc": 16,
+    "outer_rings": 17,
+    "spine_lanes": 18,
+    "zig_fault": 19,
+    "orb_blast": 20,
+    "lunge_tube": 21,
+    "vortex_pull": 22,
+    "pressure_bubble": 23,
+    "vertical_bolts": 24,
+    "surface_waves": 25,
+    "wreck_beams": 26,
 }
 
 
@@ -53,7 +72,7 @@ class V5Move:
         return DODGE_STYLE_IDS[self.dodge_style]
 
 
-# Exact per-ID tuning aligned with boss_studio/v5/skills.json and boss_studio/v5/DEV.md.
+# Exact per-ID tuning aligned with boss_studio/v5/skills.json, CHIEU.md, and DEV.md.
 _LUX_TUNING: dict[str, dict[str, object]] = {
     "LuxVolcanicEruption": dict(
         slot=1, dodge_style="corridor", min_reach=0.0, max_reach=14.0,
@@ -95,16 +114,105 @@ _LUX_TUNING: dict[str, dict[str, object]] = {
     ),
 }
 
+_BOSS_TUNING: dict[str, dict[str, dict[str, object]]] = {
+    "luxtructosaurus": _LUX_TUNING,
+    "void_worm": {
+        "VoidWormBeam": dict(
+            slot=1, dodge_style="beam_line", min_reach=0.0, max_reach=16.0,
+            recovery_t=18, total_t=48, aoe=False, is_cc=False,
+        ),
+        "VoidWormCoilCrush": dict(
+            slot=2, dodge_style="coil_gap", min_reach=0.0, max_reach=10.0,
+            recovery_t=24, total_t=58, aoe=True, is_cc=False,
+            requires_safe_sector=True,
+        ),
+        "VoidWormRiftCollapse": dict(
+            slot=3, dodge_style="rift_collapse", min_reach=0.0, max_reach=15.0,
+            recovery_t=60, total_t=84, aoe=True, is_cc=True,
+        ),
+        "VoidTwinGate": dict(
+            slot=4, dodge_style="portal_lunge", min_reach=4.0, max_reach=14.0,
+            recovery_t=24, total_t=62, aoe=False, is_cc=False,
+            requires_solid_floor=True,
+        ),
+        "VoidMolt": dict(
+            slot=5, dodge_style="boomerang_fan", min_reach=4.0, max_reach=14.0,
+            recovery_t=22, total_t=64, aoe=True, is_cc=False,
+        ),
+        "VoidStitch": dict(
+            slot=6, dodge_style="zig_stitch", min_reach=0.0, max_reach=14.0,
+            recovery_t=26, total_t=68, aoe=True, is_cc=False,
+        ),
+    },
+    "tremorzilla": {
+        "TremorAtomicBreath": dict(
+            slot=1, dodge_style="sweep_beam", min_reach=4.0, max_reach=17.0,
+            recovery_t=20, total_t=56, aoe=True, is_cc=False,
+        ),
+        "TremorTailQuake": dict(
+            slot=2, dodge_style="rear_arc", min_reach=0.0, max_reach=9.0,
+            recovery_t=20, total_t=52, aoe=True, is_cc=False,
+        ),
+        "TremorNuclearMeltdown": dict(
+            slot=3, dodge_style="outer_rings", min_reach=0.0, max_reach=15.0,
+            recovery_t=36, total_t=96, aoe=True, is_cc=False,
+        ),
+        "TremorSpines": dict(
+            slot=4, dodge_style="spine_lanes", min_reach=5.0, max_reach=12.0,
+            recovery_t=22, total_t=58, aoe=True, is_cc=False,
+        ),
+        "TremorFault": dict(
+            slot=5, dodge_style="zig_fault", min_reach=0.0, max_reach=12.0,
+            recovery_t=22, total_t=60, aoe=True, is_cc=False,
+            requires_solid_floor=True,
+        ),
+        "TremorReactor": dict(
+            slot=6, dodge_style="orb_blast", min_reach=0.0, max_reach=14.0,
+            recovery_t=26, total_t=64, aoe=True, is_cc=False,
+        ),
+    },
+    "hullbreaker": {
+        "HullbreakerAbyssalLunge": dict(
+            slot=1, dodge_style="lunge_tube", min_reach=4.0, max_reach=12.0,
+            recovery_t=18, total_t=52, aoe=False, is_cc=False,
+        ),
+        "HullbreakerMaelstrom": dict(
+            slot=2, dodge_style="vortex_pull", min_reach=0.0, max_reach=12.0,
+            recovery_t=24, total_t=68, aoe=True, is_cc=True,
+        ),
+        "HullbreakerDepthCrush": dict(
+            slot=3, dodge_style="pressure_bubble", min_reach=0.0, max_reach=15.0,
+            recovery_t=54, total_t=88, aoe=True, is_cc=False,
+            requires_safe_sector=True,
+        ),
+        "HullbreakerHarpoon": dict(
+            slot=4, dodge_style="vertical_bolts", min_reach=6.0, max_reach=15.0,
+            recovery_t=18, total_t=52, aoe=False, is_cc=False,
+        ),
+        "HullbreakerBreach": dict(
+            slot=5, dodge_style="surface_waves", min_reach=0.0, max_reach=12.0,
+            recovery_t=22, total_t=60, aoe=True, is_cc=False,
+            requires_ceiling=6.0,
+        ),
+        "HullbreakerWreck": dict(
+            slot=6, dodge_style="wreck_beams", min_reach=0.0, max_reach=12.0,
+            recovery_t=26, total_t=68, aoe=True, is_cc=False,
+            requires_solid_floor=True,
+        ),
+    },
+}
 
-def load_lux_moves(skills_path: Path = SKILLS_JSON) -> tuple[V5Move, ...]:
+
+def load_boss_moves(boss_id: str, skills_path: Path = SKILLS_JSON) -> tuple[V5Move, ...]:
     raw = json.loads(skills_path.read_text(encoding="utf-8"))
-    entries = [row for row in raw if row.get("boss") == "luxtructosaurus"]
-    if len(entries) != 8:
-        raise ValueError(f"Expected 8 Lux V5 entries in {skills_path}, got {len(entries)}")
+    tune_map = _BOSS_TUNING[boss_id]
+    entries = [row for row in raw if row.get("boss") == boss_id]
+    if len(entries) != len(tune_map):
+        raise ValueError(f"Expected {len(tune_map)} {boss_id} V5 entries in {skills_path}, got {len(entries)}")
     moves: list[V5Move] = []
     for row in entries:
         mid = row["id"]
-        tune = _LUX_TUNING[mid]
+        tune = tune_map[mid]
         unlock = str(row["unlock"])
         moves.append(
             V5Move(
@@ -135,7 +243,15 @@ def load_lux_moves(skills_path: Path = SKILLS_JSON) -> tuple[V5Move, ...]:
     return tuple(moves)
 
 
-LUX_MOVES: tuple[V5Move, ...] = load_lux_moves()
+def load_lux_moves(skills_path: Path = SKILLS_JSON) -> tuple[V5Move, ...]:
+    return load_boss_moves("luxtructosaurus", skills_path)
+
+
+WORLD_BOSS_MOVES: dict[str, tuple[V5Move, ...]] = {
+    boss_id: load_boss_moves(boss_id)
+    for boss_id in ("luxtructosaurus", "void_worm", "tremorzilla", "hullbreaker")
+}
+LUX_MOVES: tuple[V5Move, ...] = WORLD_BOSS_MOVES["luxtructosaurus"]
 LUX_BY_SLOT: dict[int, V5Move] = {m.slot: m for m in LUX_MOVES}
 LUX_BY_ID: dict[str, V5Move] = {m.id: m for m in LUX_MOVES}
 
@@ -256,6 +372,7 @@ def _situational_match(
     state: V5State,
 ) -> bool:
     match move.id:
+        # Luxtructosaurus
         case "LuxVolcanicEruption":
             return env.solid_floor and env.corridors_ok and (env.shelter_count == 0 or target.distance <= 12.0)
         case "LuxMeteorStomp":
@@ -272,18 +389,60 @@ def _situational_match(
             return env.lateral_space >= 8.0 and (env.shelter_count >= 1 or state.p3)
         case "LuxHeartFracture":
             return state.p3 and (env.chest_exposed or env.has_safe_sector)
+        # Void Worm
+        case "VoidWormBeam":
+            return target.has_los and 4.0 <= target.distance <= 16.0
+        case "VoidWormCoilCrush":
+            return target.distance <= 8.0 and env.has_safe_sector
+        case "VoidWormRiftCollapse":
+            return state.pu and env.lateral_space >= 8.0
+        case "VoidTwinGate":
+            return env.solid_floor and target.distance >= 6.0
+        case "VoidMolt":
+            return 6.0 <= target.distance <= 14.0
+        case "VoidStitch":
+            return state.p3 and target.has_los
+        # Tremorzilla
+        case "TremorAtomicBreath":
+            return target.has_los and target.distance >= 6.0
+        case "TremorTailQuake":
+            return target.behind_boss or target.distance <= 7.0
+        case "TremorNuclearMeltdown":
+            return state.pu and env.has_escape_route
+        case "TremorSpines":
+            return 5.0 <= target.distance <= 12.0
+        case "TremorFault":
+            return env.solid_floor and env.lateral_space >= 8.0
+        case "TremorReactor":
+            return state.p3 and target.has_los and target.distance <= 12.0
+        # Hullbreaker
+        case "HullbreakerAbyssalLunge":
+            return target.has_los and 6.0 <= target.distance <= 12.0
+        case "HullbreakerMaelstrom":
+            return target.distance <= 10.0 and env.lateral_space >= 8.0
+        case "HullbreakerDepthCrush":
+            return state.pu and env.has_safe_sector
+        case "HullbreakerHarpoon":
+            return target.distance > 6.0
+        case "HullbreakerBreach":
+            return env.ceiling_clear >= 6.0 and target.distance <= 10.0
+        case "HullbreakerWreck":
+            return state.p3 and env.solid_floor
     return False
 
 
-def choose_lux_move(
+def choose_v5_move(
+    boss_id: str,
     state: V5State,
     targets: list[V5Target],
     env: V5Env,
     rng: random.Random,
     *,
-    moves: tuple[V5Move, ...] = LUX_MOVES,
+    moves: tuple[V5Move, ...] | None = None,
 ) -> V5Decision:
-    """Reference V5 selector following boss_studio/v5/DEV.md exactly."""
+    """Reference V5 selector following boss_studio/v5/DEV.md for any registered boss."""
+    active_moves = moves if moves is not None else WORLD_BOSS_MOVES[boss_id]
+    by_slot = {m.slot: m for m in active_moves}
     state.latch_phases()
     rejections: dict[str, list[str]] = {}
 
@@ -302,7 +461,7 @@ def choose_lux_move(
 
     # Hard filters per DEV.md.
     valid: list[V5Move] = []
-    for m in moves:
+    for m in active_moves:
         reasons: list[str] = []
         if not state.phase_unlocked(m):
             reasons.append(f"phase_{m.unlock}_locked")
@@ -341,8 +500,8 @@ def choose_lux_move(
 
     non_prev = [m for m in valid if m.slot != state.prev1]
     if non_prev:
-        if any(m.slot == state.prev1 for m in valid):
-            rejections[LUX_BY_SLOT[state.prev1].id] = ["avoid_immediate_repeat"]
+        if any(m.slot == state.prev1 for m in valid) and state.prev1 in by_slot:
+            rejections[by_slot[state.prev1].id] = ["avoid_immediate_repeat"]
         pool = non_prev
     else:
         only = valid[0]
@@ -400,6 +559,17 @@ def choose_lux_move(
     )
 
 
+def choose_lux_move(
+    state: V5State,
+    targets: list[V5Target],
+    env: V5Env,
+    rng: random.Random,
+    *,
+    moves: tuple[V5Move, ...] = LUX_MOVES,
+) -> V5Decision:
+    return choose_v5_move("luxtructosaurus", state, targets, env, rng, moves=moves)
+
+
 V5_OBJECTIVES = (
     "v5.mode",
     "v5.time",
@@ -427,21 +597,60 @@ V5_OBJECTIVES = (
     "v5.shelter_ttl",
     "v5.shelter_hold",
     "v5.lock_hp",
+    "v5.rec_t",
     *[f"v5.cd{i}" for i in range(1, 9)],
     *[f"v5.w{i}" for i in range(1, 9)],
 )
 
 
-def emit_lux_ai(
+_SIT_BONUS_LINES: dict[str, str] = {
+    # Luxtructosaurus
+    "LuxVolcanicEruption": "execute if entity @s[tag=tm.v5.solid_ok] run scoreboard players add @s v5.w1 10",
+    "LuxMeteorStomp": "execute if entity @s[tag=tm.v5.spread] run scoreboard players add @s v5.w2 10",
+    "LuxExtinctionCataclysm": "execute if entity @s[tag=tm.v5.has_shelter] run scoreboard players add @s v5.w3 10",
+    "LuxBasaltJaw": "execute unless entity @s[tag=tm.v5.behind] if score @s v5.dist matches ..5 run scoreboard players add @s v5.w4 10",
+    "LuxTailKiln": "execute if entity @s[tag=tm.v5.behind] if score @s v5.dist matches ..9 run scoreboard players add @s v5.w5 10",
+    "LuxAshLung": "execute if score @s v5.dist matches 6..14 run scoreboard players add @s v5.w6 10",
+    "LuxObsidianRain": "execute if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w7 10",
+    "LuxHeartFracture": "execute if entity @s[tag=tm.v5.p3] run scoreboard players add @s v5.w8 10",
+    # Void Worm
+    "VoidWormBeam": "execute if score @s v5.dist matches 4..16 run scoreboard players add @s v5.w1 10",
+    "VoidWormCoilCrush": "execute if score @s v5.dist matches ..8 run scoreboard players add @s v5.w2 10",
+    "VoidWormRiftCollapse": "execute if entity @s[tag=tm.v5.pu] if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w3 10",
+    "VoidTwinGate": "execute if entity @s[tag=tm.v5.solid_ok] if score @s v5.dist matches 6..14 run scoreboard players add @s v5.w4 10",
+    "VoidMolt": "execute if score @s v5.dist matches 6..14 run scoreboard players add @s v5.w5 10",
+    "VoidStitch": "execute if entity @s[tag=tm.v5.p3] run scoreboard players add @s v5.w6 10",
+    # Tremorzilla
+    "TremorAtomicBreath": "execute if score @s v5.dist matches 6..17 run scoreboard players add @s v5.w1 10",
+    "TremorTailQuake": "execute if score @s v5.dist matches ..7 run scoreboard players add @s v5.w2 10",
+    "TremorNuclearMeltdown": "execute if entity @s[tag=tm.v5.pu] run scoreboard players add @s v5.w3 10",
+    "TremorSpines": "execute if score @s v5.dist matches 5..12 run scoreboard players add @s v5.w4 10",
+    "TremorFault": "execute if entity @s[tag=tm.v5.solid_ok] if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w5 10",
+    "TremorReactor": "execute if entity @s[tag=tm.v5.p3] if score @s v5.dist matches ..12 run scoreboard players add @s v5.w6 10",
+    # Hullbreaker
+    "HullbreakerAbyssalLunge": "execute if score @s v5.dist matches 6..12 run scoreboard players add @s v5.w1 10",
+    "HullbreakerMaelstrom": "execute if score @s v5.dist matches ..10 if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w2 10",
+    "HullbreakerDepthCrush": "execute if entity @s[tag=tm.v5.pu] run scoreboard players add @s v5.w3 10",
+    "HullbreakerHarpoon": "execute if score @s v5.dist matches 7..15 run scoreboard players add @s v5.w4 10",
+    "HullbreakerBreach": "execute if score @s v5.ceil matches 6.. if score @s v5.dist matches ..10 run scoreboard players add @s v5.w5 10",
+    "HullbreakerWreck": "execute if entity @s[tag=tm.v5.p3] if entity @s[tag=tm.v5.solid_ok] run scoreboard players add @s v5.w6 10",
+}
+
+
+def emit_boss_ai(
+    boss_id: str,
+    carrier: str,
+    moves: tuple[V5Move, ...],
     fn: Callable[..., None],
     call_prefix: str,
     uid_guard: str,
     open_tag: str,
-    *,
-    moves: tuple[V5Move, ...] = LUX_MOVES,
 ) -> None:
-    """Emit Datapack MC 26.3 functions implementing the V5 adaptive weighted selector for Lux."""
+    """Emit Datapack MC 26.3 functions implementing the V5 adaptive weighted selector for any boss."""
     base = call_prefix + "ai/"
+    max_slot = len(moves)
+    choosing_tag = f"tm.v5.choosing.{boss_id}"
+    max_reach = int(max(m.max_reach for m in moves))
 
     fn(
         "ai/init_obj",
@@ -475,7 +684,7 @@ def emit_lux_ai(
         "ai/tick_timers",
         *[
             f"execute if score @s v5.cd{i} matches 1.. run scoreboard players remove @s v5.cd{i} 2"
-            for i in range(1, 9)
+            for i in range(1, max_slot + 1)
         ],
         "execute if score @s v5.wait matches 1.. run scoreboard players remove @s v5.wait 2",
         "execute if score @s tm.boss_pct matches ..64 run tag @s add tm.v5.p2",
@@ -494,7 +703,6 @@ def emit_lux_ai(
         "scoreboard players operation @s v5.ceil = #ceil v5.ceil",
     )
 
-    # Weight evaluator macro-free using explicit scoreboards per slot.
     fn(
         "ai/eval_start",
         "tag @s remove tm.v5.has_alt",
@@ -504,25 +712,24 @@ def emit_lux_ai(
         "tag @s remove tm.v5.solid_ok",
         "tag @s remove tm.v5.lat_ok",
         "scoreboard players set @s v5.total 0",
-        *[f"scoreboard players set @s v5.w{i} 0" for i in range(1, 9)],
+        *[f"scoreboard players set @s v5.w{i} 0" for i in range(1, max_slot + 1)],
         "execute if score @s v5.shelters matches 1.. run tag @s add tm.v5.has_shelter",
         "execute unless block ~ ~-0.2 ~ minecraft:air unless block ~3 ~-0.2 ~ minecraft:air unless block ~-3 ~-0.2 ~ minecraft:air run tag @s add tm.v5.solid_ok",
         f"execute if block ~4 ~1 ~ {open_tag} if block ~-4 ~1 ~ {open_tag} run tag @s add tm.v5.lat_ok",
-        f"execute positioned ^ ^1 ^-4 if entity @a[tag=tm.v5.target,distance=..6] run tag @s add tm.v5.behind",
-        "execute as @a[tag=tm.v5.target,distance=..20] at @s if entity @a[gamemode=survival,distance=9..28] run tag @n[type=iron_golem,tag=tm.v5.choosing,distance=..24] add tm.v5.spread",
+        "execute positioned ^ ^1 ^-4 if entity @a[tag=tm.v5.target,distance=..6] run tag @s add tm.v5.behind",
+        f"execute as @a[tag=tm.v5.target,distance=..20] at @s if entity @a[gamemode=survival,distance=9..28] run tag @n[type={carrier},tag={choosing_tag},distance=..24] add tm.v5.spread",
     )
 
-    # Compute distance band against locked target (0..16 blocks).
-    dist_lines = [
-        "scoreboard players set @s v5.dist 17",
+    dist_cap = max(17, max_reach + 1)
+    fn(
+        "ai/measure_dist",
+        f"scoreboard players set @s v5.dist {dist_cap}",
         *[
             f"execute if entity @a[tag=tm.v5.target,distance=..{d}] run scoreboard players set @s v5.dist {d}"
-            for d in range(16, -1, -1)
+            for d in range(max_reach, -1, -1)
         ],
-    ]
-    fn("ai/measure_dist", *dist_lines)
+    )
 
-    # Hard filters & weights per move.
     for m in moves:
         s = m.slot
         conds: list[str] = [f"if score @s v5.cd{s} matches ..0"]
@@ -537,7 +744,7 @@ def emit_lux_ai(
             conds.append(f"if score @s v5.ceil matches {math.ceil(m.requires_ceiling)}..")
         if m.requires_lateral > 0:
             conds.append("if entity @s[tag=tm.v5.lat_ok]")
-        if m.requires_solid_floor:
+        if m.requires_solid_floor and boss_id != "hullbreaker":
             conds.append("if entity @s[tag=tm.v5.solid_ok]")
         if m.is_ultimate:
             conds.append("unless score @s v5.prev_u matches 1")
@@ -545,45 +752,30 @@ def emit_lux_ai(
             conds.append("unless score @s v5.prev_cc matches 1")
             conds.append("unless entity @a[tag=tm.v5.target,scores={v5.air_lock=1..}]")
 
-        sit_line = {
-            "LuxVolcanicEruption": "execute if entity @s[tag=tm.v5.solid_ok] run scoreboard players add @s v5.w1 10",
-            "LuxMeteorStomp": "execute if entity @s[tag=tm.v5.spread] run scoreboard players add @s v5.w2 10",
-            "LuxExtinctionCataclysm": "execute if entity @s[tag=tm.v5.has_shelter] run scoreboard players add @s v5.w3 10",
-            "LuxBasaltJaw": "execute unless entity @s[tag=tm.v5.behind] if score @s v5.dist matches ..5 run scoreboard players add @s v5.w4 10",
-            "LuxTailKiln": "execute if entity @s[tag=tm.v5.behind] if score @s v5.dist matches ..9 run scoreboard players add @s v5.w5 10",
-            "LuxAshLung": "execute if score @s v5.dist matches 6..14 run scoreboard players add @s v5.w6 10",
-            "LuxObsidianRain": "execute if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w7 10",
-            "LuxHeartFracture": "execute if entity @s[tag=tm.v5.p3] run scoreboard players add @s v5.w8 10",
-        }[m.id]
-
         fn(
             f"ai/weight_{s}",
             f"scoreboard players set @s v5.w{s} 10",
-            sit_line,
+            _SIT_BONUS_LINES[m.id],
             f"execute unless score @s v5.prev1 matches {s} unless score @s v5.prev2 matches {s} unless score @s v5.prev3 matches {s} run scoreboard players add @s v5.w{s} 5",
             f"execute if score @s v5.prev_style matches {m.style_id} run scoreboard players remove @s v5.w{s} 6",
             f"execute if score @s v5.prev2 matches {s} run scoreboard players operation @s v5.w{s} /= #two v5.rng",
             f"execute if score @s v5.w{s} matches ..0 run scoreboard players set @s v5.w{s} 1",
             f"execute unless score @s v5.prev1 matches {s} run tag @s add tm.v5.has_alt",
         )
-        fn(
-            f"ai/check_{s}",
-            f"execute {' '.join(conds)} run {base}weight_{s}",
-        )
+        fn(f"ai/check_{s}", f"execute {' '.join(conds)} run {base}weight_{s}")
 
-    # Zero out prev1 if any alternative exists; otherwise defer 12t twice before permitting repeat (never U).
-    drop_prev_lines = [
-        f"execute if entity @s[tag=tm.v5.has_alt] if score @s v5.prev1 matches {i} run scoreboard players set @s v5.w{i} 0"
-        for i in range(1, 9)
-    ]
+    ult_slot = next((m.slot for m in moves if m.is_ultimate), 3)
     fn(
         "ai/filter_repeat",
-        *drop_prev_lines,
-        *[f"scoreboard players operation @s v5.total += @s v5.w{i}" for i in range(1, 9)],
+        *[
+            f"execute if entity @s[tag=tm.v5.has_alt] if score @s v5.prev1 matches {i} run scoreboard players set @s v5.w{i} 0"
+            for i in range(1, max_slot + 1)
+        ],
+        *[f"scoreboard players operation @s v5.total += @s v5.w{i}" for i in range(1, max_slot + 1)],
         "execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.total matches 1.. if score @s v5.recheck matches ..1 run scoreboard players add @s v5.recheck 1",
         "execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.total matches 1.. if score @s v5.recheck matches ..2 run scoreboard players set @s v5.wait 12",
         "execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.total matches 1.. if score @s v5.recheck matches ..1 run scoreboard players set @s v5.total 0",
-        "execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.prev1 matches 3 run scoreboard players set @s v5.total 0",
+        f"execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.prev1 matches {ult_slot} run scoreboard players set @s v5.total 0",
     )
 
     fn(
@@ -594,13 +786,13 @@ def emit_lux_ai(
         "scoreboard players set @s v5.pick 0",
         *[
             line
-            for i in range(1, 9)
+            for i in range(1, max_slot + 1)
             for line in (
                 f"execute if score @s v5.pick matches 0 if score @s v5.w{i} matches 1.. run scoreboard players operation @s v5.acc += @s v5.w{i}",
                 f"execute if score @s v5.pick matches 0 if score @s v5.w{i} matches 1.. if score @s v5.acc >= @s v5.rng run scoreboard players set @s v5.pick {i}",
             )
         ],
-        "execute if score @s v5.debug matches 1 run " + base + "log_debug",
+        f"execute if score @s v5.debug matches 1 run {base}log_debug",
         *[
             f"execute if score @s v5.pick matches {m.slot} run {call_prefix}{m.key}/begin"
             for m in moves
@@ -616,18 +808,18 @@ def emit_lux_ai(
         "execute store result storage trip_monogatari:v5_log pick int 1 run scoreboard players get @s v5.pick",
         "execute store result storage trip_monogatari:v5_log ceil int 1 run scoreboard players get @s v5.ceil",
         "execute store result storage trip_monogatari:v5_log shelters int 1 run scoreboard players get @s v5.shelters",
-        'tellraw @a[distance=..40] ["",{"text":"[V5 Lux AI] ","color":"gold"},{"text":"turn=","color":"gray"},{"score":{"name":"@s","objective":"v5.turn"}},{"text":" pick=","color":"gray"},{"score":{"name":"@s","objective":"v5.pick"}},{"text":" roll=","color":"gray"},{"score":{"name":"@s","objective":"v5.rng"}},{"text":"/","color":"dark_gray"},{"score":{"name":"@s","objective":"v5.total"}},{"text":" ceil=","color":"gray"},{"score":{"name":"@s","objective":"v5.ceil"}},{"text":" sh=","color":"gray"},{"score":{"name":"@s","objective":"v5.shelters"}}]',
+        f'tellraw @a[distance=..40] ["",{{"text":"[V5 {boss_id} AI] ","color":"gold"}},{{"text":"turn=","color":"gray"}},{{"score":{{"name":"@s","objective":"v5.turn"}}}},{{"text":" pick=","color":"gray"}},{{"score":{{"name":"@s","objective":"v5.pick"}}}},{{"text":" roll=","color":"gray"}},{{"score":{{"name":"@s","objective":"v5.rng"}}}},{{"text":"/","color":"dark_gray"}},{{"score":{{"name":"@s","objective":"v5.total"}}}},{{"text":" ceil=","color":"gray"}},{{"score":{{"name":"@s","objective":"v5.ceil"}}}},{{"text":" sh=","color":"gray"}},{{"score":{{"name":"@s","objective":"v5.shelters"}}}}]',
     )
 
     fn(
         "ai/select",
         "scoreboard players set #two v5.rng 2",
         "scoreboard players set @s v5.shelters 0",
-        f"execute as @e[type=marker,tag=tm.v5.shelter,distance=..32] {uid_guard} run scoreboard players add @n[type=iron_golem,tag=tm.v5.choosing,distance=..32] v5.shelters 1",
+        f"execute as @e[type=marker,tag=tm.v5.shelter,distance=..32] {uid_guard} run scoreboard players add @n[type={carrier},tag={choosing_tag},distance=..32] v5.shelters 1",
         base + "eval_start",
         base + "measure_dist",
-        "execute at @a[tag=tm.v5.target,limit=1] run " + base + "measure_ceiling",
-        *[base + f"check_{i}" for i in range(1, 9)],
+        f"execute at @a[tag=tm.v5.target,limit=1] run {base}measure_ceiling",
+        *[base + f"check_{i}" for i in range(1, max_slot + 1)],
         base + "filter_repeat",
         "execute if score @s v5.total matches ..0 run scoreboard players set @s v5.wait 12",
         "execute if score @s v5.total matches ..0 run return 0",
@@ -636,25 +828,35 @@ def emit_lux_ai(
         base + "pick_macro with storage trip_monogatari:v5_ai",
     )
 
-    # Target selection (up to 4 live Survival targets; prefer target != last_tgt).
     fn(
         "ai/candidate",
-        "execute unless score @n[type=iron_golem,tag=tm.v5.choosing,distance=..24] v5.mode matches 0 run return 0",
+        f"execute unless score @n[type={carrier},tag={choosing_tag},distance=..24] v5.mode matches 0 run return 0",
         "execute unless score @s v4.last matches 1.. run scoreboard players add #next v4.last 1",
         "execute unless score @s v4.last matches 1.. run scoreboard players operation @s v4.last = #next v4.last",
-        "execute unless entity @s[tag=tm.v5.again] if score @s v4.last = @n[type=iron_golem,tag=tm.v5.choosing,distance=..24] v5.last_tgt run return run tag @s add tm.v5.again",
+        f"execute unless entity @s[tag=tm.v5.again] if score @s v4.last = @n[type={carrier},tag={choosing_tag},distance=..24] v5.last_tgt run return run tag @s add tm.v5.again",
         "tag @s add tm.v5.target",
-        f"execute as @n[type=iron_golem,tag=tm.v5.choosing,distance=..24] {uid_guard} run {base}select",
-        "execute unless score @n[type=iron_golem,tag=tm.v5.choosing,distance=..24] v5.mode matches 0 run scoreboard players operation @n[type=iron_golem,tag=tm.v5.choosing,distance=..24] v5.last_tgt = @s v4.last",
+        f"execute as @n[type={carrier},tag={choosing_tag},distance=..24] {uid_guard} run {base}select",
+        f"execute unless score @n[type={carrier},tag={choosing_tag},distance=..24] v5.mode matches 0 run scoreboard players operation @n[type={carrier},tag={choosing_tag},distance=..24] v5.last_tgt = @s v4.last",
         "tag @s remove tm.v5.target",
     )
 
     fn(
         "ai/choose",
         "execute if score @s v5.manual matches 1 run return 0",
-        "tag @s add tm.v5.choosing",
-        f"execute as @a[gamemode=survival,distance=..16,sort=nearest,limit=4] facing entity @s feet rotated ~ 0 run {base}candidate",
-        f"execute if score @s v5.mode matches 0 as @a[tag=tm.v5.again,gamemode=survival,distance=..16,sort=nearest,limit=4] facing entity @s feet rotated ~ 0 run {base}candidate",
+        f"tag @s add {choosing_tag}",
+        f"execute as @a[gamemode=survival,distance=..{max_reach},sort=nearest,limit=4] facing entity @s feet rotated ~ 0 run {base}candidate",
+        f"execute if score @s v5.mode matches 0 as @a[tag=tm.v5.again,gamemode=survival,distance=..{max_reach},sort=nearest,limit=4] facing entity @s feet rotated ~ 0 run {base}candidate",
         "tag @a[tag=tm.v5.again,distance=..24] remove tm.v5.again",
-        "tag @s remove tm.v5.choosing",
+        f"tag @s remove {choosing_tag}",
     )
+
+
+def emit_lux_ai(
+    fn: Callable[..., None],
+    call_prefix: str,
+    uid_guard: str,
+    open_tag: str,
+    *,
+    moves: tuple[V5Move, ...] = LUX_MOVES,
+) -> None:
+    emit_boss_ai("luxtructosaurus", "iron_golem", moves, fn, call_prefix, uid_guard, open_tag)

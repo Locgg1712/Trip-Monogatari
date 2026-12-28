@@ -51,6 +51,34 @@ Tự đánh giá bản dựng không hạt ở góc xiên đạt 7/10 về độ
   - [ ] Chạy trực tiếp trên Paper 26.3 + Vanilla Client 26.3 (1 người, tổ đội, trần thấp, hủy lượt, dỡ chunk, 2 Lux cạnh nhau, sát thương sau giáp, MSPT/`spark` và góc nhìn sát đất).
   - [ ] Xác minh `check_entity_atlas.py` trên bản `boss_v4_unified.zip` / `boss_v5_lux_unified.zip` đầy đủ (bản `--local` giữ 4 ảnh cũ có dấu cách/chữ hoa trong `textures/item/bom/`).
 
+## V5 · Đợt 2 — World Boss Titans (`Void Worm`, `Tremorzilla`, `Hullbreaker` · 4/20 boss · 26/100 chiêu)
+
+**IMPLEMENTED · đã kiểm tra ngoại tuyến.** Gói thử hợp nhất nằm trong `out/boss_v5_world/` (lớp trên `v4` + `Lux V5`, không sửa `datapack/`, `resourcepack/`, `dist/`, `models/bosses/` hay `tools/build_boss_v4.py`).
+
+- **Biên dịch:** `18` bộ phận `void_worm` (`419` hàm), `17` bộ phận `tremorzilla` (`407` hàm), `17` bộ phận `hullbreaker` (`417` hàm) + `lux` (`718` hàm) = **`1961` hàm** `dp_boss/v5/*`; **`16` đạo cụ Zero-Shader** (`7` Lux + `9` mới, atlas `64×64` RGBA riêng `v5_<boss>_atlas.png`, cô lập chủ sở hữu bằng `tm.v5.wprop.{boss_id}`); 4 dialog điều khiển `dialog/v5_{lux,void_worm,tremorzilla,hullbreaker}_control.json`.
+- **Sửa lỗi kiểm toán chung (áp dụng cho cả Lux và 3 World Boss):**
+  1. Hàm `_at()` trước đây chỉ gắn `execute if score @s v5.time matches <tick>` vào dòng 1 của `hit_cmd()` đa dòng, khiến dòng `hit_apply` chạy mỗi tick từ `t=0` (10 vị trí ở Lux, 19 vị trí ở Wave 2). Đã bọc từng dòng và thêm kiểm tra hồi quy trong cả `check_boss_v5_lux.py` lẫn `check_boss_v5_world.py`.
+  2. `tick_timers` trừ hết `v5.wait` trong lúc tung chiêu nên `rest` thoát ngay lập tức; đã thêm `v5.rec_t` vào `v5_ai.py`, lưu `m.recovery_t` khi `begin` và nạp lại `v5.wait = @s v5.rec_t` khi vào `rest` (đồng thời sửa phạt hụt `VoidTwinGate` thành `v5.rec_t 48`).
+  3. `TremorReactor` dịch chuyển cầu theo hướng mặt boss (`positioned ^ ^1.5 ^<d>`) thay vì hướng nam mặc định (`yaw=0`).
+  4. `HullbreakerBreach` đo trần `at @s` để chạy đúng cả khi ép chiêu thủ công không có `tm.v5.target`.
+  5. Tách thẻ khe an toàn `tm.v5.in_gap.{boss_id}` cho `VoidWormCoilCrush`, `HullbreakerDepthCrush` và `HullbreakerWreck` nhằm tránh xung đột khi nhiều boss cạnh nhau.
+- **Kiểm định ngoại tuyến (`tests/check_boss_v5_world.py`):**
+  - Khớp `26/26` mục `boss_studio/v5/skills.json` qua 4 boss.
+  - Monte Carlo AI (`30` lượt × `5` nhóm máu × `1`/`3` người): `void_worm` `6/6` (`10/10` đa dạng), `tremorzilla` `6/6` (`9/10`), `hullbreaker` `6/6` (`9/10`); từ chối **`30/30`** `HullbreakerBreach` khi `ceiling_clear < 6.0`.
+  - Clip thân ở 20 TPS: `void_worm` `6/6` (`min_y=6.000`), `tremorzilla` `6/6` (`min_y=0.000`), `hullbreaker` `6/6` hữu hạn (`min_y=-60.706`, bơi dưới mặt phẳng nền).
+  - Đạo cụ VFX: **`9/9`** file `.bbmodel` đạt `bbmodel_studio.py validate --tier vfx --target display --vfx` (`0` lỗi), biên `[-16, 32]`, góc xoay Java hợp lệ, UV `[0, 16]`, đường dẫn chữ thường MC 26.3, không shader.
+  - `dp_lint.py --target 26.3`: **`0` lỗi, `0` cảnh báo mới** trong `dp_boss/v5/`.
+- **Kiểm tra thị giác ngoại tuyến (360px, góc `iso`, không hạt, không shader):**
+
+![Chín đạo cụ VFX Zero-Shader đợt 2: Void Worm, Tremorzilla, Hullbreaker](world_v5_props.png)
+
+![Chín dáng trụ V5 đợt 2 sau khi chỉnh dấu cánh tay Tremorzilla, góc ngẩng Meltdown và biên độ cuộn Void Worm](world_v5_poses.png)
+
+  - **Readability:** **`8.5/10`** — **Silent-Playback: PASS**, **Over-Correction: PASS**. `Void Worm` phân biệt rõ `Coil Crush` (cuộn vòng tròn), `Twin Gate` (lượn chữ S lao thẳng), `Rift Collapse` (vồng cao dựng đầu). `Tremorzilla` đã hạ tổng góc ngẩng `Meltdown` về `+21°` tự nhiên, dang rộng 2 tay đúng dấu (`+Z` trái / `-Z` phải), tách rõ với `Atomic Breath` và `Tail Quake`. `Hullbreaker` tách hẳn 3 trục: lao ngang (`Abyssal Lunge`), phóng vút lên trời (`Breach Leap`), chúi mũi xuống đáy (`Depth Crush`).
+  - **Art:** **`7.5/10`** — 9 đạo cụ rõ khối và đúng bảng màu từng boss (tím/lục lam Void Worm, bazan/lục lam/xanh phản ứng Tremorzilla, xanh biển/tảo sáng/gỗ đắm Hullbreaker); điểm trừ còn lại: dáng `TremorAtomicBreath` hơi gọn ở góc `iso` và chưa có ảnh ghép boss + đạo cụ trực tiếp trong game.
+- **Còn chờ kiểm chứng thật (`TESTED`):**
+  - [ ] Thử trực tiếp `out/boss_v5_world/` trên Paper 26.3 + Vanilla Client 26.3 (1 người, tổ đội, trần thấp, đa boss cùng khu vực, phạt hụt `VoidTwinGate`, MSPT/`spark`, nội suy 2t và góc nhìn sát đất).
+
 ## Công cụ và cách chạy lại
 
 Nguồn [MythicExpansion tại dba9156](https://github.com/Locgg1712/MythicExpansion/tree/dba9156c988348cc42566a184b34373155b78569/.agents/skills) trên nhánh `feat/mc-art-direction-skill-and-env`. Ba skill trong `.agents/skills` gồm `minecraft-rpg-3d-modeling`, `mc-combat-vfx-art-direction` và `mc-classpack-recreation`. Cài trong phạm vi repo. Máy chủ MCP được kiểm tra qua stdio cục bộ, không yêu cầu plugin trên Paper.
@@ -63,6 +91,7 @@ python -m pip install -r "$studio/requirements-mcp.txt"
 (cd "$studio/scripts" && python -m unittest test_router test_pipeline)
 python "$studio/scripts/test_mcp.py"
 python boss_studio/v5/build_props.py
+python boss_studio/v5/build_world_props.py
 python tests/check_art_models.py
 python tools/build_boss_v4.py --local
 python tests/check_skill_clips.py --local
@@ -70,6 +99,8 @@ python tests/check_v4_ai.py
 python tests/check_boss_studio.py
 python tools/build_boss_v5_lux.py --local
 python tests/check_boss_v5_lux.py
+python tools/build_boss_v5_world.py --local
+python tests/check_boss_v5_world.py
 python tests/check_spirit_models.py
 python tests/check_entity_atlas.py
 python tests/validate.py

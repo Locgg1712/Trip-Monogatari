@@ -135,7 +135,13 @@ def _write(path: Path, lines: list[str] | tuple[str, ...]) -> None:
 
 
 def _at(tick: int | str, cmd: str) -> str:
-    return f"execute if score @s v5.time matches {tick} run {cmd}"
+    wrapped: list[str] = []
+    for line in cmd.splitlines():
+        if line.startswith("execute "):
+            wrapped.append(f"execute if score @s v5.time matches {tick} {line[len('execute '):]}")
+        else:
+            wrapped.append(f"execute if score @s v5.time matches {tick} run {line}")
+    return "\n".join(wrapped)
 
 
 def _shelter_occlusion_check() -> str:
@@ -367,6 +373,7 @@ def build_lux_v5(out: Path) -> None:
         "scoreboard players operation #v5 tm.boss_uid = @s tm.boss_uid",
         "scoreboard players operation #v5 v5.turn = @s v5.turn",
         f"{CALL}cleanup_turn",
+        "scoreboard players operation @s v5.wait = @s v5.rec_t",
         "scoreboard players set @s v5.mode 99",
         "scoreboard players set @s v5.time 0",
         "tag @s remove tm.v5.winding",
@@ -405,7 +412,7 @@ def build_lux_v5(out: Path) -> None:
             f"scoreboard players set @s v5.prev_cc {1 if m.is_cc else 0}",
             f"scoreboard players set @s v5.mode {m.slot}",
             f"scoreboard players set @s v5.cd{m.slot} {m.cooldown_t}",
-            f"scoreboard players set @s v5.wait {m.recovery_t}",
+            f"scoreboard players set @s v5.rec_t {m.recovery_t}",
             "scoreboard players operation #v5 tm.boss_uid = @s tm.boss_uid",
             "scoreboard players operation #v5 v5.turn = @s v5.turn",
             f"execute store result storage {NS}:v5_hit uid int 1 run scoreboard players get @s tm.boss_uid",

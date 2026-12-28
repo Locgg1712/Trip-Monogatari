@@ -212,6 +212,8 @@ def check_packaged_zips() -> None:
                 # Ensure type= is first in every @e[...] selector.
                 for sel in re.findall(r"@e\[([^\]]+)\]", line):
                     assert sel.startswith("type="), (name, sel)
+                if name.endswith("/cast.mcfunction") and "hit_apply" in line:
+                    assert line.startswith("execute if score @s v5.time matches "), (name, line)
 
         # Verify all 8 force-cast functions + control dialog exist and parse cleanly.
         for m in LUX_MOVES:
@@ -225,6 +227,8 @@ def check_packaged_zips() -> None:
         assert "tm.boss_uid" in cleanup_turn and "v5.turn" in cleanup_turn
         assert "tag=!tm.v5.shelter_prop" in cleanup_turn
         assert "v5.shelter_ttl 12" in cleanup_turn
+        rest = dp.read(f"{v5_prefix}rest.mcfunction").decode("utf-8")
+        assert "v5.wait = @s v5.rec_t" in rest
         hit_apply = dp.read(f"{v5_prefix}hit_apply.mcfunction").decode("utf-8")
         assert "tm.v5.hit.$(uid).$(turn)" in hit_apply
         cat_begin = dp.read(f"{v5_prefix}luxextinctioncataclysm/begin.mcfunction").decode("utf-8")
