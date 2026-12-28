@@ -1,12 +1,10 @@
+> Đây là các ví dụ pose và dáng cơ thể cho nhân vật nguyên bản. Tùy chỉnh theo chiều dài chi, khớp, phong cách và định dạng thực tế. Các ví dụ nhắc tới nhân vật khác chỉ để so tỷ lệ. Không sao chép tài sản. Góc tự do nằm trên xương của rig hỗ trợ, không ép sang Java tĩnh. Dùng bbmodel_sample_pose và bbmodel_validate_animations để kiểm tra lại.
+
 # Boss Archetypes, Anatomy Blueprints & Blockbench Rotation Cheat Sheet
 
-> NOTE: bone/part counts quoted below come from the V4 experiment and are SUPERSEDED by the budget table in SKILL.md (e.g. world boss <= 100 cubes). Use the archetypes for silhouette, proportions and animation recipes only. Rotation signs: calibrate with a test render before trusting the table.
+Các số liệu bên dưới là ví dụ. Ưu tiên bảng ngân sách và loại asset trong SKILL.md. Kiểm hướng quay bằng render trước khi dựng toàn bộ chuyển động.
 
-Distilled from top RPG bosses across **MCModels**, **BuiltByBit**, **MythicCraft**, **Phaven Studio**, and production `.geo.json` rigs (`Illager Additions`, `The Undead Revamped`).
-
----
-
-## 1. Blockbench Right-Hand-Rule Rotation Cheat Sheet (Zero Sign Bugs!)
+## 1. Blockbench Right-Hand-Rule Rotation Cheat Sheet
 
 Model faces **North (`-Z`)**, **Up is `+Y`**, **Left (model's left / viewer's right in front view) is `+X`**.
 
@@ -19,7 +17,7 @@ Model faces **North (`-Z`)**, **Up is `+Y`**, **Left (model's left / viewer's ri
 | **`+Z` (Roll)** | Tilts `+Y` toward **`-X`** (inward from `+X` side) | Sloping shoulders/trapezius inward; banking wings down on `+X` side |
 | **`-Z` (Roll)** | Tilts `+Y` toward **`+X`** (outward from `+X` side) | Flaring bat ears, horns, or deltoid crests **outward** on `+X` side |
 
-### Exact Euler XYZ Tip Formula (`_rot_xyz`) & Bidirectional Wingtip UVs (Zero Detachment!)
+### Exact Euler XYZ Tip Formula (`_rot_xyz`) & Bidirectional Wingtip UVs
 Keep **all bone groups at rest `rotation = [0, 0, 0]`** and apply static sweep/arch rotations to elements. Compute exact child bone origins (e.g., elbow → outer wing, wingtip spar, curved horn segments) with Blockbench's intrinsic XYZ Euler matrix:
 ```python
 def _rot_xyz(dx, dy, dz, rx_d, ry_d, rz_d):
@@ -30,7 +28,7 @@ def _rot_xyz(dx, dy, dz, rx_d, ry_d, rz_d):
     x3, y3 = x2*math.cos(rz) - y1*math.sin(rz), x2*math.sin(rz) + y1*math.cos(rz)
     return x3, y3, z2
 ```
-- **Joint Overlap Rule:** Start every child bone/segment **`1.5–2.5` units inside** the computed tip of its parent spar/limb so extreme animation swings (`±60°`) NEVER trigger `floating` or `detachment` warnings.
+- **Joint Overlap Rule:** Start every child bone/segment **`0.5–2.0` units inside** the computed tip of its parent spar/limb so extreme animation swings (`±60°`) NEVER trigger `floating` or `detachment` warnings.
 - **Tapered 3-Stage Wingtip UV Rule:** For outer tapered membrane tiles (`bat_tip`, tapering left-to-right from full height to a razor tip), flip UVs horizontally depending on side AND face so BOTH `north` and `south` faces point outward:
   - Right/Left wing outer membrane: `north` uses `[u0, v0, u1, v1]` on `+X` wing and `[u1, v0, u0, v1]` on `-X` wing; `south` uses the opposite horizontal direction so the membrane tapers cleanly from both front and back camera angles.
 - **Off-Center Coiled Segment Rule:** On S-curved serpentine bosses (`Void Worm`), NEVER call `mirror_cube` (mirrors across `X = 0`) on segments where `cx != 0`. Compute flank armor & side fins explicitly at `cx + offset` and `cx - offset` with neutral suffixes (`_a`, `_b`) to avoid detached stray blocks.
@@ -65,7 +63,7 @@ def _rot_xyz(dx, dy, dz, rx_d, ry_d, rz_d):
 
 ### Archetype C — Grand Winged Dragon / Archdemon / Undead Wyvern
 *Examples: The Forsaken, Blazing Devil, Angel of Death, Elemental Dragons*
-- **Scale:** Wingspan `≥ 1.5–2.5×` body length (`110–145+ px`) paired with a **full, commanding horizontal 4-legged body** (`36–46 px` torso + `44–56 px` spiked tail) — NEVER shrink or hide the hindquarters behind the wings!
+- **Scale:** Wingspan `≥ 0.5–2.0×` body length (`110–145+ px`) paired with a **full, commanding horizontal 4-legged body** (`36–46 px` torso + `44–56 px` spiked tail) — NEVER shrink or hide the hindquarters behind the wings!
 - **Silhouette Keys:**
   - **3-Stage Tapered Pointed Wings:** `wing_in` (shoulder pivot, swept up-back with thick leading spar + scalloped membrane) → `wing_out` (elbow pivot, wide angled fingers + torn membrane) → **narrowing tip stage** (`wing_spar_tip_a` → razor `wing_spar_tip_b` + `bat_tip` tapered alpha membrane with bidirectional UVs — ZERO flat vertical cutoffs!).
   - **Exposed Skeletal Grandeur (Undead / Blind Demons):** Dark obsidian skull + high-contrast white lower jaw & horns; **6 pairs of prominently exposed white ribs + sternum keel + scapulae + dorsal vertebrae + pelvis crest + joint bone spurs** framing a deep dark/blood-crimson cavity.
@@ -95,7 +93,7 @@ def _rot_xyz(dx, dy, dz, rx_d, ry_d, rz_d):
 
 ---
 
-## 3. Prone `death` & Winged Locomotion Keyframe Recipes (0 Errors / 0 Warnings)
+## 3. Prone `death` & Winged Locomotion Keyframe Recipes
 
 ### Prone / Lie-Down `death` Tuning (Avoiding `ground_sink` Warnings)
 When dropping `root.pos.y` to rest a boss belly-down on `Y = 0`:
@@ -108,5 +106,18 @@ When dropping `root.pos.y` to rest a boss belly-down on `Y = 0`:
 | Clip | Duration | `root.pos.y` | `wing_in` Stroke (Z / X) | `wing_out` Secondary Lag | Legs & Tail |
 |---|---|---|---|---|---|
 | **`walk`** | `1.1–1.2s` | `0 → +2.0` bounce | Moderate supporting flaps (`±14°–22°` Z) synced to stride | Delayed `0.15s` whip (`±10°–18°`) | Heavy alternating quadruped stride |
-| **`run`** | `0.75–0.85s` | `+5.0 → +10.0` low swoop | Deep aggressive beats (`+28°` up → `-26°` down) | Delayed `0.12s` snap (`±24°`) | Legs tucked back (`+24°–38°` X), predatory forward lean (`-8°–12°` X) |
+| **`run`** | `0.75–0.85s` | `+5.0 → +10.0` low swoop | Deep aggressive beats (`+28°` up → `-26°` down) | Delayed `0.10s` snap (`±24°`) | Legs tucked back (`+24°–38°` X), predatory forward lean (`-8°–12°` X) |
 | **`fly`** | `1.0–1.15s` | `+12.0 → +18.0` hover sine | Full soaring arc (`+36°` upstroke → `-32°` downstroke) | Delayed `0.15–0.20s` fold & snap (`±32°`) | Legs trailed neatly underneath, smooth sinusoidal tail glide |
+
+---
+
+## 4. Datapack FK & Joint Continuity Checklist (Lessons from Real Boss Audits)
+
+Before shipping ANY multi-part boss rig (`display`, `bettermodel`, or `geckolib`), verify these 6 items:
+
+1. **Full Forward Kinematics (FK) Baking for Datapacks:** NEVER animate flat, unlinked `item_display` parts rotating around fixed local origins (`arm_r`, `forearm_r`, `ri_weapon` detach at the shoulder/elbow mid-swing!). Bake full parent-child FK `transformation` matrices per tick from the `.bbmodel` animation clips.
+2. **Bone Pivot Proximity (`bad_joints = 0`):** Every animating bone's pivot MUST sit inside or within `<= 2.5u` of its own cubes' joint face. Far-flung pivots cause teeth, armor plates, eyes, and spines to swing off the body in wide arcs.
+3. **Connected Rig Components (`detached parts = 0`):** Ensure limbs, shoulders, tails, and armor connect to the body with `0.5–2.0u` joint overlap. Prefix deliberate floaters (`float_`, `orbit_`, `halo_`, `vfx_`, `glow_`) so the linter distinguishes intentional magic from detached errors.
+4. **No Angle-Snap Distortion:** If targeting vanilla `item_display`, author elements strictly on single-axis `±22.5°/±45°` within `[-16, 32]`. Never rely on an exporter snapping arbitrary multi-axis rotations after the fact — that warps horns, jaws, and shoulder plates away from the Blockbench silhouette.
+5. **20 TPS Grid + Smooth Easing:** Snap EVERY keyframe to multiples of `0.05s` (`50ms`) and choose interpolation to match the movement. Grounded bosses must rest cleanly at `minY = 0.0` (avoid sinking `< -0.5` or floating `>= 1.0`).
+6. **Selective Emissive Separation:** Emit `"light_emission": 15` directly on eye/core cubes instead of flagging whole mixed metal+glow `item_display` parts `brightness: 15`. Keep spirit/mini-boss cube budgets disciplined (avoid 180–240 cube voxel clutter and copy-pasted halos across multiple entities).

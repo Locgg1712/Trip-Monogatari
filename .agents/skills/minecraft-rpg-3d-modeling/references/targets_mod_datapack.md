@@ -1,36 +1,18 @@
-# Delivery targets: Datapack, Mod, Plugin
+# Chọn đích từ bản nguồn
 
-Items marked (verify) depend on the exact Minecraft/loader version - check current docs before promising they work.
+| Đích | File giao | Kiểm dễ bỏ sót |
+|---|---|---|
+| Java item tĩnh | .bbmodel, atlas, models/item, items, pack.mcmeta | UV từng mặt, điểm cầm, hai tay, GUI, metadata và lệnh thử |
+| Datapack có item_display | Resource pack từng phần, datapack, hàm sinh, đổi pose và dọn entity | Truyền chuyển động từ cha tới con, nội suy, chi phí mỗi tick |
+| BetterModel hoặc ModelEngine | Nguồn đúng format engine, atlas, clip, cấu hình và hướng dẫn build pack | Bone tag, limit xoay theo bản, tên clip và locator |
+| GeckoLib | Hình học, animation, PNG và mã tích hợp theo loader | Dấu trục, quy ước thư mục, tên bone, controller |
+| Bedrock | Geometry, animation, texture, khai báo entity và manifest theo nhu cầu | Identifier, controller, particle, tài nguyên và behavior pack |
 
-## Which target?
+## Chuyển đổi không mất dữ liệu
 
-| | Datapack (+ resource pack) | Mod (Fabric/Forge/NeoForge) | Plugin (Paper) |
-|---|---|---|---|
-| Model tech | Animated Java rig (or hand-made `item_display` models) | GeckoLib: `geo.json` + `animation.json` | BetterModel / ModelEngine read `.bbmodel` |
-| Real entity? | No - display entities follow a base entity (usually an invisible mob/marker) | Yes - custom entity + renderer | Base entity + display entities |
-| Animation | Baked to function/keyframes; no Molang | Full GeckoLib (Molang, easing, triggers) | Engine runtime |
-| Rotation rule | **Strict** Java item rule (1 axis, 22.5 deg steps, +-45, coords -16..32) | Free rotation allowed | Same strict rule as Java items |
-| Best for | Vanilla-server custom bosses, no mods | Full-control mobs with AI/renderer | Servers with MythicMobs/Oraxen |
-
-Design for the strictest target (display) unless the user says "mod only"; then free rotation can be used but keep the MC budget.
-
-## Datapack / Animated Java
-1. Build `.bbmodel` under the budget; keep one bone per animated part; names lowercase_with_underscores.
-2. Export textures to `assets/<namespace>/textures/...`; emissive: use a separate fullbright layer if the pack supports it (verify) or keep glow pixels bright and saturated.
-3. Animated Java compiles the rig into a datapack + resource pack; the resource pack needs a valid `pack_format` for the target version (verify). Entity count per instance = number of bones with cubes -> keep boss <= ~35 bones.
-4. Hit detection: a base mob (e.g. invisible `minecraft:interaction` or a mob with the right hitbox) drives the rig; `b_/ob_` tags are plugin-only concepts.
-
-## Mod / GeckoLib
-1. Export `geo.json` (Bedrock geometry, X mirrored) + `animation.json` + texture (+ `_glowmask` for glowing layers, name depends on renderer layer you register) (verify).
-2. Files: `assets/<modid>/geo/<mob>.geo.json`, `animations/<mob>.animation.json`, `textures/entity/<mob>.png`.
-3. Register entity type, attributes, renderer with the loader. Use bone names `head`, `body` for head-look; GeckoLib's model class reads them.
-4. `export_targets.py --to geo` is a fallback: X is mirrored (`origin.x = -to.x`, pivot.x negated, rot x/y negated). Always re-import into Blockbench and compare with the source.
-
-## Plugin (BetterModel / ModelEngine)
-See `engine_tags_and_export.md` for bone tags. Same strict rotation rule as datapack.
-
-## Converting an existing mod model (geo.json -> .bbmodel)
-Allowed for study/reference. **Check the mod's license before redistributing converted assets** (many are "all rights reserved" or non-commercial). When in doubt, rebuild the look from scratch with the pipeline instead of shipping extracted geometry or textures.
-
-## Java item JSON (weapons, held items)
-`export_targets.py --to java-item` converts per-face UVs to the 0-16 range, converts element rotations, and errors on multi-axis rotation. Replace the `REPLACE:` texture placeholders. Add `display` transforms from `weapon_modeling_majestica.md`.
+- Đọc [quy trình MCP](mcp.md) để ưu tiên tool đúng đích. Chạy thử trên bản sao. Bảo toàn bản gốc, file mới và báo cáo các thuộc tính không chuyển được.
+- **Java tĩnh** · Profile Python chung giới hạn từng cube trong −16 tới 32, xoay tối đa một trục với 0, ±22.5 hoặc ±45 độ. Đây là tập tương thích, không phải giới hạn chung của mọi phiên bản. Muốn khai thác xoay nhiều trục trên Java 1.21.11 thì dùng bộ xuất hỗ trợ đúng bản và kiểm native. Tệp models/item không tự tạo ra item hoặc skill server.
+- **Datapack** · Chuyển từng cụm sang hệ trục cục bộ trước khi kiểm giới hạn JSON. Không áp hộp giới hạn một item lên chiều cao của cả boss. Dùng Animated Java hoặc chương trình riêng để tính ma trận thế giới của xương con bằng ma trận cha nhân ma trận cục bộ quanh pivot. Quy đổi đơn vị ở ranh giới 16u/block. Kiểm ít nhất vai → cẳng tay → bàn tay → vũ khí tại tick giữa. Bộ CLI đi kèm chưa tạo datapack FK hoàn chỉnh.
+- **Plugin** · Ưu tiên định dạng engine hỗ trợ. Giữ rotation xương tách khỏi rotation của cube đưa vào JSON. Kiểm mã build của engine, phiên bản Minecraft và pack sau khi ghép. Không mặc định hai engine hỗ trợ cùng tag.
+- **Mod và Bedrock** · Đọc [hướng dẫn chuyển xương](engine_tags_and_export.md). `bbmodel_export_bedrock_geometry` và `bbmodel_export_bedrock_animation` tạo hai phần khác nhau. `python scripts/bbmodel_studio.py export-geo mob.bbmodel --out out/mob.geo.json` chỉ xuất hình học cơ bản, cần kiểm khi nhập lại.
+- Nếu cần chuyển ngược từ Java hoặc format cũ, xem khả năng của `bbmodel_import_java_block` và `bbmodel_convert_legacy`. Với geo.json, dùng codec nhập phù hợp của Blockbench, không coi import Java là import Bedrock.

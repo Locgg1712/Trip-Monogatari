@@ -1,16 +1,10 @@
-# MC_LOOK_COOKBOOK — Công thức "Nhìn Là Thấy Minecraft"
+# Sổ tay pixel cho phong cách Vanilla+
 
-> Tài liệu chuẩn thẩm mỹ Minecraft thuần (Vanilla+ / Alex's Mobs / Illager Additions) tích hợp vào skill `minecraft-rpg-3d-modeling`. Tập trung vào **tỷ lệ khối gọn gàng, mật độ texel 1:1, chi tiết bằng pixel-art có chủ đích thay vì nhồi hàng trăm khối nhỏ**.
+Các quy tắc dưới đây là gợi ý cho mob theo phong cách vanilla. Có thể đổi mật độ, palette và khuôn mặt theo thiết kế. Dùng [bảng kiểm chung](quality.md) để ghi nhận kết quả.
 
----
+## 1. Tham khảo tỷ lệ
 
-## 1. Quy trình bắt buộc: Tra cứu mẫu Mod gốc + Tham chiếu Mob Vanilla trước khi dựng
-
-0. **Tra cứu tạo hình gốc trên Wiki / Web (BẮT BUỘC với mọi Boss có tên từ Mod/Modpack):** Trước khi đặt bất kỳ khối cube nào cho các Boss có sẵn danh tính (VD: *The Fell King*, *Magnetron*, *Farseer*, *Mimic*, *Boss Witch Sisters*, *Alex's Mobs/Caves*, *Cisco's RPG*), phải **tìm kiếm wiki/ảnh chụp thực tế trong Minecraft** của đúng sinh vật đó để ghi nhận chính xác: dáng người/khung xương, màu giáp/da chủ đạo, chi tiết đầu/vương miện/mũ giáp, màu mắt phát sáng và vũ khí cầm tay — sau đó tái hiện giống nhất theo thẩm mỹ Minecraft thuần!
-1. Chọn **2 mob vanilla** gần nhất với ý tưởng (VD: `Iron Golem` + `Pillager` cho hiệp sĩ/vua giáp nặng; `Warden` + `Ravager` cho thú nặng).
-2. Đối chiếu tỷ lệ khối, mật độ pixel (chuẩn `1 px = 1 đơn vị Blockbench`, `16 px/block`), cách vẽ mắt và điểm phát sáng của mob vanilla.
-3. Chỉ **mượn cấu trúc & mức chi tiết**, không copy nguyên texture.
-4. Khi hoàn thành, đặt cạnh mob vanilla trong preview: nếu trông "khác thế giới" (quá nhiều voxel vụn, quá chói, sai texel density) → quay lại chỉnh.
+Chọn một hoặc hai sinh vật để so tỷ lệ khối và độ rõ ở cự ly chơi. Dựng nhân vật nguyên bản hoặc điều chỉnh tài sản có quyền sử dụng. Tránh sao chép chi tiết nhận diện từ tác phẩm khác.
 
 | Loại sinh vật / Boss | Mob Vanilla chuẩn nên học theo |
 |---|---|
@@ -26,7 +20,7 @@
 
 ## 2. Bảng màu 4 tông chuẩn Minecraft (Ramp: Tối → Sáng)
 
-Mỗi vật liệu dùng **đúng 1 ramp 4 tông** xuyên suốt toàn bộ model:
+Thử một dải bốn tông cho mỗi vật liệu.
 
 | Chất liệu | Tối (1) | Tối vừa (2) | Sáng vừa (3) | Sáng (4) |
 |---|---|---|---|---|
@@ -83,15 +77,3 @@ Khi dựng Boss/Mini-Boss dạng người (VD: `Fair Challenger / Fallen King`, 
 2. Có thể tăng scale nhẹ `1.1–1.25×` cho Mini-Boss để tạo uy thế nhưng vẫn giữ nguyên tỷ lệ khối vuông đặc trưng của Minecraft.
 
 ---
-
-## 6. Thang điểm tự chấm "MC-ness" (Bắt buộc đạt ≥ 12/16 trước khi bàn giao!)
-
-Tự chấm `0–2` điểm cho từng tiêu chí (tối đa 16 điểm):
-1. **Số cube trong ngân sách** (gọn gàng, không vụn vặt thừa thãi)
-2. **Texel density đồng nhất (`1:1`, không mixel)**
-3. **Silhouette đọc rõ** (tô đen 3 góc vẫn nhận ra ngay, không có cục rối, thấy rõ khe giữa tay/chân)
-4. **Palette ≤ 5 màu + 1 màu nhấn emissive (60–30–10)**
-5. **Texture pixel-art có chủ đích** (không noise đồng đều, không caro, không viền đen bao quanh)
-6. **Mặt tối giản chuẩn MC** (mắt `2×1`/`2×2` emissive, dễ đọc)
-7. **Đặt cạnh mob vanilla vẫn "cùng một thế giới"**
-8. **Animation giòn, tự nhiên** (`death` nằm sấp / 4 chân duỗi trước / cánh bay thật, 0 lỗi MCP)

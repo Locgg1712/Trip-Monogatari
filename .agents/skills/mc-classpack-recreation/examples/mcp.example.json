@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "rpg_studio": {
+      "command": "/absolute/venv/bin/python",
+      "args": [
+        "/absolute/skill/scripts/studio_mcp.py",
+        "--root",
+        "/absolute/project"
+      ]
+    }
+  }
+}

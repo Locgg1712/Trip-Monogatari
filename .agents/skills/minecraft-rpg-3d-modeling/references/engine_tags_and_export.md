@@ -1,54 +1,21 @@
-# Engine Bone Tags, Paper 26.3 Compatibility & `.geo.json` Conversion
+# Xương và hiệu ứng theo engine
 
-Quick reference for targeting **BetterModel (Paper 26.3 — Free / MIT)**, **ModelEngine R4**, and **Animated Java (Datapack)** from a single clean `.bbmodel`.
+Giữ cây xương nguồn có tên duy nhất. Lưu bảng ánh xạ gồm tên gốc, UUID, tên engine, cha, pivot và chức năng. Kiểm tài liệu và bản plugin thực tế trước khi đổi tên. Một số tên là quy ước dự án, không tự sinh tính năng.
 
----
-
-## 1. Engine Comparison for Paper 26.3
-
-| Feature | **BetterModel** *(Recommended Free)* | **ModelEngine R4** *(Paid)* | **Animated Java** *(Datapack)* |
-|---|---|---|---|
-| **Paper 26.3 Support** | **Native** (1.21–26.3 via Modrinth) | Depends on R4 updates | Vanilla `item_display` (needs 26.3 pack format) |
-| **Input Format** | Reads **`.bbmodel`** directly | Reads **`.bbmodel`** directly | Compiles `.bbmodel` → Datapack + RP |
-| **MythicMobs Integration** | Built-in (`model`, `state`, `remapmodel`, hitbox & mount listeners) | Industry standard (native mechanics) | Manual scoreboard/function triggers |
-| **License / Cost** | **Free / Open Source (MIT)** | Paid plugin | Free Blockbench plugin |
-| **Best Use Case** | All Paper 26.3 Bosses & Custom Mobs | Paid MCModels packs requiring MEG-only configs | Pure vanilla Datapack worlds without plugins |
-
----
-
-## 2. Bone Naming Tags Reference (BetterModel & ModelEngine)
-
-Always place tags as prefixes on **Blockbench Group (Bone) names**, e.g. `h_head`, `b_tail_hit`, `p_saddle`.
-
-| Prefix / Tag | Behavior | Notes |
+| Vai trò | Tên có thể gặp | Cách kiểm |
 |---|---|---|
-| `h_` | **Head tracking** | Bone tracks entity yaw/pitch independently of body |
-| `hi_` | **Inherited head** *(ModelEngine)* | Child bones automatically inherit head look-tracking |
-| `p_` / `seat_` | **Passenger / Mount seat** | Pivot point defines exact rider seat position |
-| `b_` | **Sub-hitbox (AABB)** | Axis-aligned extra collision/damage box following bone position |
-| `ob_` | **Oriented Bounding Box (OBB)** | Rotating hitbox attached to swinging limbs/tails/wings |
-| `hit_` | **Named Hitbox Zone** | Allows MythicMobs conditions per limb (e.g., headshot vs body) |
-| `tag_` / `mtag_` | **Nametag anchor** | Positions floating boss name / HP display above tall bosses |
-| `glow_` | **Emissive / Glow part** | Marks bone/group for full-bright glowing display (engine-dependent) |
-| `li` / `ri` | **Left / Right held item** | Dynamically displays equipped MythicMobs weapons in boss hands |
-| `vfx_` / `p_emitter` | **Skill VFX locator** | Empty bone (0 cubes) marking mouth, staff tip, or hand for MythicMobs `modelpart` particles/projectiles |
+| Theo dõi đầu | h_head, hi_head | Xoay camera và thân theo hướng ngược nhau |
+| Mốc cưỡi | p_saddle, seat | Kiểm vị trí đứng, chuyển hướng và xuống thú |
+| Hitbox | b_body, ob_tail, hit_head | Hiện hộp va chạm rồi thử đánh từng vùng |
+| Nhãn | tag_name, mtag_name | Kiểm chiều cao ở pose thường và cúi |
+| Tay trái, phải | li, ri, hand_l, hand_r | Thử đổi trang bị và vung hai tay |
+| Locator | vfx_mouth, vfx_tip | Lấy pose và thử điểm sinh ở tick chạm đích |
+| Vùng sáng | glow_core | Kiểm vật liệu engine, không mặc định hiệu lực từ tên |
 
-> **Pro Tip (Skill VFX Locators):** Always add 1–3 empty locator bones (e.g., `vfx_mouth`, `vfx_hand_r`, `vfx_core`) on every Boss so MythicMobs laser beams, breath attacks, and shockwave particles spawn from the EXACT animated mouth/claw position instead of the entity center!
+## Chuyển Bedrock hoặc GeckoLib
 
----
-
-## 3. Converting Mod GeckoLib `.geo.json` + `.animation.json` → `.bbmodel`
-
-Many Forge/Fabric mods (e.g., `Illager Additions`, `The Undead Revamped`, `Enderman Overhaul`, `Creeper Overhaul`) already ship complete Bedrock/GeckoLib assets inside their JAR:
-- Geometry: `assets/<mod>/geo/<mob>.geo.json`
-- Animations: `assets/<mod>/animations/<mob>.animation.json`
-- Textures: `assets/<mod>/textures/entity/<mob>.png` (and optional `_glow.png` / `_e.png`)
-
-### Conversion Checklist
-1. Extract the `.geo.json`, `.animation.json`, and `.png` texture(s) from the mod JAR.
-2. Import into Blockbench (or convert cleanly via Python into `.bbmodel` `format_version: "5.0"`, `model_format: "free"`):
-   - Convert Bedrock `origin` + `size` coordinates accurately (note Bedrock X-axis mirroring: `from_x = -(origin_x + size_x)`, `to_x = -origin_x` when converting to standard Blockbench/Java space, and preserve `pivot`, `rotation`, `inflate`, and `uv` per-face or box-UV).
-   - Map GeckoLib bone hierarchy (`parent` links) into Blockbench `groups` + `outliner`.
-   - Import keyframes from `.animation.json` (`rotation`, `position`, `scale`), normalizing any Molang expressions to clean keyframes if targeting BetterModel/Animated Java.
-3. Add BetterModel/ModelEngine prefixes (`h_` on head, `vfx_` locators, `tag_` above head).
-4. Run the mandatory `bbmodel_validate` + `bbmodel_validate_animations` + `bbmodel_contact_sheet` verification loop before deploying to Paper 26.3!
+1. Đọc geometry, file animation và texture được phép dùng. Chốt đúng identifier nếu có nhiều đối tượng. Chọn plugin hoặc codec tương ứng và giữ bản nhập nguyên trạng.
+2. Đối chiếu X bằng một chi tiết bất đối xứng. Trong quy ước của exporter Python, từ Bedrock về không gian mẫu dùng from.x = −(origin.x + size.x) và to.x = −origin.x. Pivot đổi dấu X. Không áp lần nữa khi codec đã đổi. Kiểm thêm mặt trên, dưới và hướng UV bằng một dải màu có hướng.
+3. Ánh xạ parent thành cây nhóm, giữ pivot, rotation, inflate và thứ tự. Blockbench 4 có thể lưu thông tin nhóm trong outliner, bản 5 có thể tách groups và outliner theo UUID. Đổi tên phải cập nhật animator, điểm neo và cấu hình sử dụng tên cũ.
+4. Dùng công cụ native cho Molang, controller, box UV, mesh, nhiều atlas, UV xoay hoặc trường không được mô phỏng. Không thay biểu thức động bằng số 0. Nếu bake cần ghi rõ giá trị biến, bước lấy mẫu và tính năng bị mất.
+5. Export geometry và animation từ cùng revision. Nhập lại bản xuất, đối chiếu tư thế nghỉ, khung cực đại và cuối clip. Kiểm trong engine trước khi tuyên bố hỗ trợ.

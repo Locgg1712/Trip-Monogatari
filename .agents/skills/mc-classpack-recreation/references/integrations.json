@@ -1,0 +1,84 @@
+{
+  "jason": {
+    "repo": "jasonjgardner/blockbench-mcp-project",
+    "skills": [
+      "blockbench-use",
+      "blockbench-new-model",
+      "blockbench-mcp-overview",
+      "blockbench-modeling",
+      "blockbench-texturing",
+      "blockbench-pbr-materials",
+      "blockbench-animation",
+      "blockbench-hytale",
+      "blockbench-gpt-image-textures",
+      "blockbench-flipbook-textures",
+      "blockbench-albedo-to-pbr",
+      "blockbench-particles",
+      "blockbench-vanilla-textures",
+      "blockbench-substance",
+      "blockbench-plugins"
+    ]
+  },
+  "midday": {
+    "repo": "midday34/blockbench-skills",
+    "skills": [
+      "blockbench",
+      "blockbench-modeling",
+      "blockbench-uv",
+      "blockbench-texturing",
+      "blockbench-item-model",
+      "blockbench-animation",
+      "modelengine-animation",
+      "modelengine-boss-design",
+      "blockbench-validation"
+    ]
+  },
+  "mythic": {
+    "repo": "midday34/mythic-skills",
+    "skills": [
+      "mythic",
+      "mythicmobs",
+      "mythiccrucible",
+      "mythic-interactables",
+      "mythic-modelengine",
+      "mythic-effects",
+      "mythic-tooltips",
+      "mythic-integrations",
+      "mythic-validation"
+    ]
+  },
+  "artist": {
+    "repo": "ChoRym227/blockbench-texture-artist",
+    "skills": [
+      "blockbench-texture-artist"
+    ]
+  },
+  "export": {
+    "repo": "DarkSack/minecraft-models-skill",
+    "skills": [
+      "minecraft-models"
+    ]
+  },
+  "art": {
+    "repo": "taopeiran/mc-blockbench-art-skill",
+    "skills": [
+      "mc-blockbench-art-en",
+      "mc-blockbench-art-cn"
+    ]
+  },
+  "import": {
+    "repo": "NPJigaK/minecraft-modeling-skill",
+    "skills": [
+      "minecraft-modeling-skill"
+    ]
+  },
+  "rebuild": {
+    "repo": "1251639747jm-ctrl/blockbench-codex-skills",
+    "skills": [
+      "reference-model-rebuild",
+      "blockbench-shared-edge-modeling",
+      "mc-blockbench-creatures-public",
+      "task-progress"
+    ]
+  }
+}

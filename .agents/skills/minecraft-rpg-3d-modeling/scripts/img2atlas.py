@@ -351,6 +351,10 @@ def project_emissive_guide(atlas, img_path, crop, uv_rect, color_hex="#ffd25a", 
 
     img = Image.open(img_path).convert("RGBA")
     sub = img.crop(_resolve_crop(img, crop)).resize((tw, th), Image.Resampling.BOX)
+    if u2 < u1:
+        sub = sub.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    if v2 < v1:
+        sub = sub.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
     spx = sub.load()
     apx = atlas.img.load()
     epx = atlas.emit.load()
@@ -397,9 +401,9 @@ def paste_cross_net(
 
     Returns dict of per-face stats from paste_ai_region.
     """
-    img = Image.open(img_path)
-    rx1, ry1, rx2, ry2 = _resolve_crop(img, cross_crop)
-    w, h = img.size
+    with Image.open(img_path) as img:
+        rx1, ry1, rx2, ry2 = _resolve_crop(img, cross_crop)
+        w, h = img.size
     x1, y1, x2, y2 = rx1 / w, ry1 / h, rx2 / w, ry2 / h
     cw, ch = x2 - x1, y2 - y1
 

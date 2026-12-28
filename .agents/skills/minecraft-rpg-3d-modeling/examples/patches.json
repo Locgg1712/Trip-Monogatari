@@ -1,0 +1,10 @@
+[
+  {
+    "name": "grip",
+    "face": "north",
+    "crop": [0, 0, 1, 1],
+    "ramps": ["hide", "gold"],
+    "resample": "nearest",
+    "allow_shared": true
+  }
+]

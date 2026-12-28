@@ -1,0 +1,18 @@
+{
+  "server": "bbmodel",
+  "source": "user_inventory",
+  "stages": {
+    "start": ["bbmodel_create", "bbmodel_import_java_block", "bbmodel_convert_legacy"],
+    "inspect": ["bbmodel_info", "bbmodel_outline", "bbmodel_get_node", "bbmodel_find_elements"],
+    "edit": ["bbmodel_edit"],
+    "atlas": ["bbmodel_list_textures", "bbmodel_add_texture"],
+    "pose": ["bbmodel_list_animations", "bbmodel_sample_pose"],
+    "validate": ["bbmodel_validate", "bbmodel_validate_animations"],
+    "visual": ["bbmodel_render", "bbmodel_contact_sheet"],
+    "bedrock_particles": ["bbmodel_particle_effect", "bbmodel_particle_pack"],
+    "java": ["bbmodel_export_java_block"],
+    "bedrock": ["bbmodel_export_bedrock_geometry", "bbmodel_export_bedrock_animation"],
+    "modded": ["bbmodel_export_modded_entity"],
+    "view": ["bbmodel_web_url", "blockbench_launch"]
+  }
+}

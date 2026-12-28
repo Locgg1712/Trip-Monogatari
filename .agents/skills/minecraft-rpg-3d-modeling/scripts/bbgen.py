@@ -56,6 +56,8 @@ class Atlas:
 
     def rect(self, x, y, w, h, ramp, kind="solid"):
         """Paint a w*h pixel rect. kind: solid | steel | stone | cloth | fur | bone."""
+        if min(x, y, w, h) < 0 or x+w > self.w or y+h > self.h:
+            raise ValueError("Atlas overflow: enlarge the sheet or move the UV island")
         r = [_hex(c) for c in RAMPS[ramp]]
         px = self.img.load()
         for j in range(h):
@@ -92,7 +94,7 @@ class Atlas:
 
     def paint_box(self, u, v, size, ramp, kind="solid"):
         """Vanilla-style box net at (u,v) for size (w,h,d). Returns per-face uv dict (integer pixels)."""
-        w, h, d = (int(round(s)) for s in size)
+        w, h, d = (max(1, round(s)) if s > 0 else 0 for s in size)
         # net: top(d,w)@(u+d,v) bottom(d,w)@(u+d+w,v) / west(d,h) front(w,h) east(d,h) back(w,h) at v+d
         spots = {"up": (u + d, v, w, d), "down": (u + d + w, v, w, d),
                  "west": (u, v + d, d, h), "north": (u + d, v + d, w, h),
@@ -104,8 +106,11 @@ class Atlas:
         return uv
 
     def save(self, path):
+        from pathlib import Path
+        path = Path(path)
         self.img.save(path)
-        self.emit.save(path.replace(".png", "_e.png"))
+        if self.emit.getbbox():
+            self.emit.save(path.with_name(path.stem + "_e.png"))
 
     def data_url(self):
         b = io.BytesIO()
@@ -120,6 +125,8 @@ class Model:
 
     # ---- structure -------------------------------------------------------
     def group(self, name, pivot=(0, 0, 0), parent=None, rotation=(0, 0, 0)):
+        if name in self.groups:
+            raise ValueError(f"Duplicate group {name}")
         g = {"name": name, "origin": list(pivot), "rotation": list(rotation),
              "uuid": _uid(), "children": [], "color": 0}
         (self.groups[parent]["children"] if parent else self.outliner).append(g)
@@ -151,15 +158,21 @@ class Model:
         return self.cube(group, name, f, t, {k: uv for k in faces}, rotation)
 
     # ---- animation -------------------------------------------------------
-    def animation(self, name, length, loop="loop", tracks=None):
+    def animation(self, name, length, loop="loop", tracks=None, interpolation="catmullrom", snapping=20):
         """tracks = {bone: {"rotation": [(t,(x,y,z)),...], "position": [...]}}"""
         an = {"uuid": _uid(), "name": name, "loop": loop, "override": False, "length": length,
-              "snapping": 24, "animators": {}}
+              "snapping": snapping, "animators": {}}
         for bone, chans in (tracks or {}).items():
             kfs = []
             for ch, pts in chans.items():
-                for t, (x, y, z) in pts:
-                    kfs.append({"channel": ch, "time": t, "interpolation": "linear", "uuid": _uid(),
+                for pt in pts:
+                    t, (x, y, z) = pt[:2]
+                    mode = pt[2] if len(pt) == 3 else interpolation
+                    if mode not in ("catmullrom", "linear", "step"):
+                        raise ValueError(f"Unsupported interpolation: {mode}")
+                    if not (0 <= t <= length) or abs(t*snapping - round(t*snapping)) > 1e-5:
+                        raise ValueError(f"{name}.{bone}.{ch}: {t}s outside clip or {snapping} fps grid")
+                    kfs.append({"channel": ch, "time": t, "interpolation": mode, "uuid": _uid(),
                                 "color": -1, "data_points": [{"x": str(x), "y": str(y), "z": str(z)}]})
             an["animators"][self.groups[bone]["uuid"]] = {"name": bone, "type": "bone", "keyframes": kfs}
         self.anims.append(an)
@@ -202,7 +215,7 @@ class Model:
         with open(path, "w") as f:
             json.dump(self.to_dict(atlas), f)
         if atlas:
-            atlas.save(path.replace(".bbmodel", ".png"))
+            atlas.save(os.path.splitext(path)[0] + ".png")
 
 
 def rot_xyz(dx, dy, dz, rx_d, ry_d, rz_d):
