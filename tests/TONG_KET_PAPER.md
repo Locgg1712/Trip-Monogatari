@@ -7,6 +7,7 @@ Máy chủ nội bộ. Các đợt dùng cả Minecraft đồ họa và client g
 - [x] [Nhật ký client](KET_QUA_CLIENT.md) gồm tổ hợp phím, 12 chiêu, túi, phụ kiện, chọn tộc, cây nghề, giao diện, NPC và cổng hai chiều.
 - [x] Mimic trong lượt hai người không nhân đôi thưởng khi nạp lại chunk. Người đứng gần trong 48 khối dù không đánh vẫn nhận cúp và 450 XP. Người ở 54 khối không nhận. Cần cân nhắc khi áp dụng cho nhóm có người hỗ trợ.
 - [ ] Chưa xác minh tích hợp GravesX và loot ngoài bằng bộ plugin sản xuất. Có dùng bảng loot thay thế trên sân thử.
+- [x] [Đo sát thương trực tiếp và kiểm tra 55 clip](SAT_THUONG_BOSS_V4.md) ở hai cấu hình giáp.
 - [ ] Chưa xem từng hoạt ảnh và đo mọi mức sát thương bằng client đồ họa. Chưa kiểm tra mọi loại rương.
 
 [Kịch bản chạy lại](CHOI_THAT.md)

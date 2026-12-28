@@ -6,7 +6,7 @@ Nhánh `codex/boss-remaster-v4`. Mốc đối chiếu ban đầu là `4c0bf17`. 
 
 **Clip Blockbench riêng theo mã kỹ năng · 55/55.** Các clip được sinh vào `out/boss_v4/models` cùng lúc với datapack. Chưa xác nhận trên client.
 
-**0/20 trận có xác nhận chơi thử trực tiếp** trên Paper 26.3 với Vanilla Client 26.3. Kiểm tra ngoại tuyến chưa xác nhận độ khó, thời gian hạ boss hay mức tải máy chủ.
+**Paper 26.3** đã có [kết quả thử pha và AI](../tests/KET_QUA_PHASE.md) và [bảng đo sát thương từng chiêu](../tests/SAT_THUONG_BOSS_V4.md). Chưa xác nhận đủ 20 trận bằng client đồ họa. Cần kiểm tra khả năng né, thời gian hạ boss và tải máy chủ.
 
 Xem [tiến độ bàn tế và địa hình](Tien-do-ban-te-va-dia-hinh-V4.md) cho 20 khu vực thử.
 
@@ -20,6 +20,7 @@ Sau mỗi phần việc, sửa ngay dòng liên quan trong bảng, cập nhật 
 
 | Ngày | Phạm vi | Đã làm và kiểm tra | Còn lại |
 |---|---|---|---|
+| 28/12/2026 | Hoạt ảnh và sát thương | 55 clip qua kiểm tra. Đo 54 chiêu gây sát thương cùng CovenStar và chém thường Shogun khi không giáp và khi mặc Netherite trên Paper. | 24 chiêu chính đạt ít nhất 20 HP qua Netherite. Cần thử đồ RPG và né trong trận. |
 | 21/12/2026 | Đợt 20 · Chuyển động và tín hiệu né | Chỉnh trọng tâm cho 49 chiêu và CovenStar, ghép âm thanh và hiệu ứng theo vùng va chạm, báo riêng nhịp sau trước 4 tick. Đồng bộ đường đinh ba và cú lao dưới nước. Bản dựng có 55 clip, 20 chương video. Trình kiểm tra gói và Vanilla GameTest đạt. | Thử bản đồng bộ datapack, RP và JAR trên Paper 26.3 với Vanilla Client 26.3. Ưu tiên góc nhìn khi né, độ trễ, phản đòn chính diện, ngắt chiêu và hai boss cùng loại. Ghi kết quả riêng cho từng trận. |
 | 21/12/2026 | Đợt 19 · AI tổ đội | Mỗi boss nhớ người vừa bị nhắm và thử người khác còn trong tầm trước. Năm đòn nhảy xét quỹ đạo trước khi tiêu hồi chiêu. GameTest với hai người giả lập đạt 12 lượt chọn của Mimic, Shogun, Forsaken và Mega Knight. | Hoàn thiện nhịp ra đòn, tín hiệu né và chuyển động từng nhóm boss. Đo hiệu năng khi chơi thật. |
 | 21/12/2026 | Đợt 18 · Độn thổ, siết thân và vật thể 3D | The Immortal biến mất 10 tick, hiện vệt linh hồn rồi kiểm tra điểm trồi lên. Void Worm có 3 vùng nhận đòn động và 45 điểm siết theo xương. Thêm đá xoáy và mảnh sắt cho Magnetron. GameTest kiểm tra ẩn, hiện, dọn vật thể và 84 vùng đánh. | Nâng cấp chọn mục tiêu theo nhóm, giữ hướng đã báo và hoàn thiện hiệu ứng các chiêu. |
