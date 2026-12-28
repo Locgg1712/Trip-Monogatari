@@ -79,6 +79,20 @@ Tự đánh giá bản dựng không hạt ở góc xiên đạt 7/10 về độ
 - **Còn chờ kiểm chứng thật (`TESTED`):**
   - [ ] Thử trực tiếp `out/boss_v5_world/` trên Paper 26.3 + Vanilla Client 26.3 (1 người, tổ đội, trần thấp, đa boss cùng khu vực, phạt hụt `VoidTwinGate`, MSPT/`spark`, nội suy 2t và góc nhìn sát đất).
 
+## V5 · Đợt 3 — Dev-Only: 2 Apex 6-chiêu & 8 Dungeon Lords 5-chiêu (`14/20` boss · `78/100` chiêu)
+
+**IMPLEMENTED · đã kiểm tra ngoại tuyến (chỉ Phần 1 Dev chiến đấu).** Gói thử hợp nhất nằm trong `out/boss_v5_dev/` (lớp trên `v4` + `Lux V5` + `World Bosses V5`). **Không tạo/sửa file `.bbmodel` hay tài nguyên RP** — giữ nguyên 9 đạo cụ Wave 2 làm placeholder chờ bên dựng hình; toàn bộ 10 boss đợt 3 tái dùng pose V4 qua cầu nối `v4.time` và mở **`156` hook** `dp_boss/v5/<boss_id>/hook/<move_key>/{begin,tick,clear}` chờ gắn VFX/clip.
+
+- **Phạm vi (`10` boss · `52` chiêu):** `forsaken` (`6`), `warped_mosco` (`6`), `mega_knight` (`5`), `redstone_golem` (`5`), `master_samurai` (`5`), `the_immortal` (`5`), `grimgar_bugbear` (`5`), `morbex_feared` (`5`), `blighted_marrow` (`5`), `blazing_devil` (`5`).
+- **Tách luồng Shogun (`master_samurai`) không chạy trùng:** `dp_boss/tick.mcfunction` thêm `tag=!tm.v5.master_samurai` vào lời gọi `v4/tick`, còn `dp_boss/sync_core.mcfunction` rẽ nhánh `tag=tm.v5.master_samurai` sang `v5/master_samurai/tick` (tái dùng `tag=tm.v4.part` và `dp_boss/v4/pose/*`).
+- **Kiểm định ngoại tuyến (`tests/check_boss_v5_dev.py`):**
+  - Khớp `78/78` chiêu trong `boss_studio/v5/skills.json` qua `14` boss.
+  - Monte Carlo AI (`30` lượt × `5` mức máu × `1`/`3` người): **`10/10` boss đạt `100%` ID** (`8/10`–`10/10` đa dạng), giữ cổng pha khi hồi máu, chặn U/CC liền kề; từ chối **`30/30`** khi trần thấp cho `MegaLeapSlam` (`<6.0`), `DevilInfernoDive` (`<5.0`), `MoscoLarva` (`<5.0`).
+  - Gói ZIP + `dp_lint.py --target 26.3`: **`2762` hàm** `dp_boss/v5/*`, **`156` Part 2 hooks**, `14` dialog điều khiển, `0` dòng `hit_apply` thiếu cổng tick, `0` khoảng trắng kép, `0` lỗi, `0` cảnh báo mới trong `dp_boss/v5/`.
+  - Kiểm tra cơ chế đặc trưng: `MegaIronCharge` (húc tường → `v5.rec_t 30`), `RedstoneMineField` (3 mìn cảm biến 60t), `ShogunParryCounter` (kiểm `HurtTime > 0`, 1 lần phản đòn), hồi máu qua `Health float 1` (`ImmortalSoulBite`, `MorbexSoulHarvest`, `MoscoBloodFrenzy`, `MoscoSiphon` 3 nhịp), vòng rỗng tâm (`MoscoPounceSlam`, `MoscoRotor`), `DevilBrimstoneNova` sóng xoay `+30°` và `ForsakenBell` chuông thật/giả.
+- **Còn chờ kiểm chứng thật (`TESTED`):**
+  - [ ] Thử trực tiếp `out/boss_v5_dev/` trên Paper 26.3 + Vanilla Client 26.3 (bao gồm chuyển đổi `Shogun` V4 → V5 không chạy trùng, cơ chế `HurtTime` đỡ đòn, mìn `RedstoneMineField`, hút máu `MoscoSiphon`, và ghép model/VFX khi bên dựng giao đủ hook Phần 2).
+
 ## Công cụ và cách chạy lại
 
 Nguồn [MythicExpansion tại dba9156](https://github.com/Locgg1712/MythicExpansion/tree/dba9156c988348cc42566a184b34373155b78569/.agents/skills) trên nhánh `feat/mc-art-direction-skill-and-env`. Ba skill trong `.agents/skills` gồm `minecraft-rpg-3d-modeling`, `mc-combat-vfx-art-direction` và `mc-classpack-recreation`. Cài trong phạm vi repo. Máy chủ MCP được kiểm tra qua stdio cục bộ, không yêu cầu plugin trên Paper.
@@ -101,6 +115,8 @@ python tools/build_boss_v5_lux.py --local
 python tests/check_boss_v5_lux.py
 python tools/build_boss_v5_world.py --local
 python tests/check_boss_v5_world.py
+python tools/build_boss_v5_dev.py --local
+python tests/check_boss_v5_dev.py
 python tests/check_spirit_models.py
 python tests/check_entity_atlas.py
 python tests/validate.py

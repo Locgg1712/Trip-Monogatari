@@ -40,6 +40,59 @@ DODGE_STYLE_IDS = {
     "vertical_bolts": 24,
     "surface_waves": 25,
     "wreck_beams": 26,
+    # Wave 3: Apex 6-move remainder & 5-move Dungeon Lords
+    "sonic_cone": 27,
+    "shadow_pounce": 28,
+    "sound_waves": 29,
+    "echo_bounce": 30,
+    "decoy_bell": 31,
+    "buried_columns": 32,
+    "hollow_slam": 33,
+    "spray_sweep": 34,
+    "blood_vee": 35,
+    "larva_drop": 36,
+    "rotor_ring": 37,
+    "siphon_beam": 38,
+    "leap_double": 39,
+    "iron_charge": 40,
+    "quake_lanes": 41,
+    "chain_sweep": 42,
+    "buckler_arc": 43,
+    "tee_slam": 44,
+    "mine_tri": 45,
+    "circuit_burst": 46,
+    "piston_pinch": 47,
+    "fuse_zig": 48,
+    "iaido_dash": 49,
+    "parry_stance": 50,
+    "blade_lanes": 51,
+    "delayed_x": 52,
+    "twin_moon": 53,
+    "burrow_ambush": 54,
+    "soul_bite": 55,
+    "shell_surge": 56,
+    "grave_grasp": 57,
+    "decoy_husk": 58,
+    "tri_smash": 59,
+    "twin_cleave": 60,
+    "ell_rampage": 61,
+    "bounce_rock": 62,
+    "drum_arcs": 63,
+    "skull_fan": 64,
+    "ritual_square": 65,
+    "harvest_line": 66,
+    "lantern_cone": 67,
+    "tithe_pinch": 68,
+    "spore_fan": 69,
+    "blight_cleave": 70,
+    "storm_corridor": 71,
+    "pod_trail": 72,
+    "rib_cage": 73,
+    "trident_fork": 74,
+    "inferno_dive": 75,
+    "brimstone_petals": 76,
+    "claw_brand": 77,
+    "kiln_chain": 78,
 }
 
 
@@ -200,6 +253,253 @@ _BOSS_TUNING: dict[str, dict[str, dict[str, object]]] = {
             requires_solid_floor=True,
         ),
     },
+    # Wave 3: Apex 6-move remainder (forsaken, warped_mosco)
+    "forsaken": {
+        "ForsakenSonicScreech": dict(
+            slot=1, dodge_style="sonic_cone", min_reach=0.0, max_reach=15.0,
+            recovery_t=20, total_t=50, aoe=True, is_cc=False,
+        ),
+        "ForsakenShadowPounce": dict(
+            slot=2, dodge_style="shadow_pounce", min_reach=3.0, max_reach=10.0,
+            recovery_t=22, total_t=56, aoe=True, is_cc=False,
+        ),
+        "ForsakenAbyssalDarkness": dict(
+            slot=3, dodge_style="sound_waves", min_reach=0.0, max_reach=15.0,
+            recovery_t=40, total_t=92, aoe=True, is_cc=True,
+            requires_safe_sector=True,
+        ),
+        "ForsakenEcho": dict(
+            slot=4, dodge_style="echo_bounce", min_reach=3.0, max_reach=12.0,
+            recovery_t=18, total_t=52, aoe=False, is_cc=False,
+        ),
+        "ForsakenBell": dict(
+            slot=5, dodge_style="decoy_bell", min_reach=0.0, max_reach=14.0,
+            recovery_t=24, total_t=62, aoe=True, is_cc=False,
+        ),
+        "ForsakenBurial": dict(
+            slot=6, dodge_style="buried_columns", min_reach=0.0, max_reach=12.0,
+            recovery_t=24, total_t=68, aoe=True, is_cc=False,
+            requires_solid_floor=True,
+        ),
+    },
+    "warped_mosco": {
+        "MoscoPounceSlam": dict(
+            slot=1, dodge_style="hollow_slam", min_reach=3.0, max_reach=10.0,
+            recovery_t=22, total_t=60, aoe=True, is_cc=False,
+        ),
+        "MoscoHemolymphSpray": dict(
+            slot=2, dodge_style="spray_sweep", min_reach=0.0, max_reach=12.0,
+            recovery_t=20, total_t=58, aoe=True, is_cc=False,
+        ),
+        "MoscoBloodFrenzy": dict(
+            slot=3, dodge_style="blood_vee", min_reach=0.0, max_reach=15.0,
+            recovery_t=40, total_t=84, aoe=True, is_cc=False,
+            requires_lateral=8.0,
+        ),
+        "MoscoLarva": dict(
+            slot=4, dodge_style="larva_drop", min_reach=0.0, max_reach=14.0,
+            recovery_t=22, total_t=66, aoe=True, is_cc=True,
+            requires_ceiling=5.0,
+        ),
+        "MoscoRotor": dict(
+            slot=5, dodge_style="rotor_ring", min_reach=0.0, max_reach=8.0,
+            recovery_t=22, total_t=66, aoe=True, is_cc=False,
+        ),
+        "MoscoSiphon": dict(
+            slot=6, dodge_style="siphon_beam", min_reach=0.0, max_reach=10.0,
+            recovery_t=24, total_t=72, aoe=False, is_cc=False,
+        ),
+    },
+    # Wave 3: 5-move Dungeon Lords
+    "mega_knight": {
+        "MegaLeapSlam": dict(
+            slot=1, dodge_style="leap_double", min_reach=2.0, max_reach=9.0,
+            recovery_t=22, total_t=56, aoe=True, is_cc=False,
+            requires_ceiling=6.0,
+        ),
+        "MegaIronCharge": dict(
+            slot=2, dodge_style="iron_charge", min_reach=3.0, max_reach=11.0,
+            recovery_t=20, total_t=52, aoe=False, is_cc=False,
+        ),
+        "MegaQuakeCombo": dict(
+            slot=3, dodge_style="quake_lanes", min_reach=0.0, max_reach=13.0,
+            recovery_t=36, total_t=82, aoe=True, is_cc=False,
+            requires_lateral=8.0,
+        ),
+        "MegaChain": dict(
+            slot=4, dodge_style="chain_sweep", min_reach=4.0, max_reach=12.0,
+            recovery_t=22, total_t=60, aoe=True, is_cc=False,
+        ),
+        "MegaBuckler": dict(
+            slot=5, dodge_style="buckler_arc", min_reach=0.0, max_reach=8.0,
+            recovery_t=24, total_t=62, aoe=True, is_cc=False,
+            requires_safe_sector=True,
+        ),
+    },
+    "redstone_golem": {
+        "RedstoneSlam": dict(
+            slot=1, dodge_style="tee_slam", min_reach=0.0, max_reach=8.0,
+            recovery_t=20, total_t=48, aoe=True, is_cc=False,
+            requires_solid_floor=True,
+        ),
+        "RedstoneMineField": dict(
+            slot=2, dodge_style="mine_tri", min_reach=0.0, max_reach=12.0,
+            recovery_t=22, total_t=88, aoe=True, is_cc=False,
+        ),
+        "RedstoneOverload": dict(
+            slot=3, dodge_style="circuit_burst", min_reach=0.0, max_reach=13.0,
+            recovery_t=36, total_t=82, aoe=True, is_cc=False,
+            requires_safe_sector=True,
+        ),
+        "RedstonePiston": dict(
+            slot=4, dodge_style="piston_pinch", min_reach=0.0, max_reach=10.0,
+            recovery_t=22, total_t=56, aoe=True, is_cc=False,
+            requires_lateral=8.0,
+        ),
+        "RedstoneFuse": dict(
+            slot=5, dodge_style="fuse_zig", min_reach=0.0, max_reach=12.0,
+            recovery_t=24, total_t=64, aoe=True, is_cc=False,
+        ),
+    },
+    "master_samurai": {
+        "ShogunIaidoDash": dict(
+            slot=1, dodge_style="iaido_dash", min_reach=2.0, max_reach=9.0,
+            recovery_t=18, total_t=48, aoe=False, is_cc=False,
+        ),
+        "ShogunParryCounter": dict(
+            slot=2, dodge_style="parry_stance", min_reach=0.0, max_reach=7.0,
+            recovery_t=20, total_t=62, aoe=False, is_cc=False,
+        ),
+        "ShogunCrimsonStorm": dict(
+            slot=3, dodge_style="blade_lanes", min_reach=0.0, max_reach=13.0,
+            recovery_t=38, total_t=88, aoe=True, is_cc=False,
+            requires_lateral=8.0,
+        ),
+        "ShogunSheath": dict(
+            slot=4, dodge_style="delayed_x", min_reach=2.0, max_reach=11.0,
+            recovery_t=22, total_t=58, aoe=True, is_cc=False,
+        ),
+        "ShogunMoon": dict(
+            slot=5, dodge_style="twin_moon", min_reach=0.0, max_reach=12.0,
+            recovery_t=24, total_t=64, aoe=True, is_cc=False,
+            requires_lateral=8.0,
+        ),
+    },
+    "the_immortal": {
+        "ImmortalBurrowAmbush": dict(
+            slot=1, dodge_style="burrow_ambush", min_reach=2.0, max_reach=10.0,
+            recovery_t=20, total_t=56, aoe=True, is_cc=True,
+            requires_solid_floor=True,
+        ),
+        "ImmortalSoulBite": dict(
+            slot=2, dodge_style="soul_bite", min_reach=0.0, max_reach=6.0,
+            recovery_t=18, total_t=48, aoe=False, is_cc=False,
+        ),
+        "ImmortalUndyingSurge": dict(
+            slot=3, dodge_style="shell_surge", min_reach=0.0, max_reach=13.0,
+            recovery_t=38, total_t=82, aoe=True, is_cc=False,
+        ),
+        "ImmortalGrasp": dict(
+            slot=4, dodge_style="grave_grasp", min_reach=0.0, max_reach=10.0,
+            recovery_t=22, total_t=54, aoe=True, is_cc=True,
+            requires_solid_floor=True,
+        ),
+        "ImmortalHusk": dict(
+            slot=5, dodge_style="decoy_husk", min_reach=0.0, max_reach=9.0,
+            recovery_t=24, total_t=60, aoe=True, is_cc=False,
+        ),
+    },
+    "grimgar_bugbear": {
+        "GrimgarEarthquakeSmash": dict(
+            slot=1, dodge_style="tri_smash", min_reach=2.0, max_reach=10.0,
+            recovery_t=20, total_t=52, aoe=True, is_cc=False,
+        ),
+        "GrimgarFrenzyCleave": dict(
+            slot=2, dodge_style="twin_cleave", min_reach=0.0, max_reach=7.0,
+            recovery_t=20, total_t=54, aoe=True, is_cc=False,
+        ),
+        "GrimgarWarlordRampage": dict(
+            slot=3, dodge_style="ell_rampage", min_reach=0.0, max_reach=12.0,
+            recovery_t=36, total_t=76, aoe=True, is_cc=False,
+        ),
+        "GrimgarBoulder": dict(
+            slot=4, dodge_style="bounce_rock", min_reach=4.0, max_reach=13.0,
+            recovery_t=20, total_t=60, aoe=True, is_cc=False,
+        ),
+        "GrimgarDrum": dict(
+            slot=5, dodge_style="drum_arcs", min_reach=0.0, max_reach=12.0,
+            recovery_t=24, total_t=70, aoe=True, is_cc=False,
+        ),
+    },
+    "morbex_feared": {
+        "MorbexDreadBarrage": dict(
+            slot=1, dodge_style="skull_fan", min_reach=3.0, max_reach=15.0,
+            recovery_t=18, total_t=50, aoe=True, is_cc=False,
+        ),
+        "MorbexVoidRitual": dict(
+            slot=2, dodge_style="ritual_square", min_reach=0.0, max_reach=12.0,
+            recovery_t=22, total_t=66, aoe=True, is_cc=False,
+        ),
+        "MorbexSoulHarvest": dict(
+            slot=3, dodge_style="harvest_line", min_reach=0.0, max_reach=14.0,
+            recovery_t=38, total_t=76, aoe=True, is_cc=False,
+        ),
+        "MorbexLantern": dict(
+            slot=4, dodge_style="lantern_cone", min_reach=0.0, max_reach=11.0,
+            recovery_t=20, total_t=56, aoe=True, is_cc=False,
+        ),
+        "MorbexTithe": dict(
+            slot=5, dodge_style="tithe_pinch", min_reach=0.0, max_reach=12.0,
+            recovery_t=24, total_t=64, aoe=True, is_cc=False,
+        ),
+    },
+    "blighted_marrow": {
+        "MarrowPlagueNova": dict(
+            slot=1, dodge_style="spore_fan", min_reach=0.0, max_reach=9.0,
+            recovery_t=20, total_t=68, aoe=True, is_cc=False,
+        ),
+        "MarrowBlightCleave": dict(
+            slot=2, dodge_style="blight_cleave", min_reach=0.0, max_reach=7.0,
+            recovery_t=18, total_t=50, aoe=False, is_cc=False,
+        ),
+        "MarrowPestilenceStorm": dict(
+            slot=3, dodge_style="storm_corridor", min_reach=0.0, max_reach=13.0,
+            recovery_t=38, total_t=92, aoe=True, is_cc=False,
+            requires_lateral=8.0,
+        ),
+        "MarrowPods": dict(
+            slot=4, dodge_style="pod_trail", min_reach=0.0, max_reach=12.0,
+            recovery_t=22, total_t=74, aoe=True, is_cc=False,
+        ),
+        "MarrowGraft": dict(
+            slot=5, dodge_style="rib_cage", min_reach=0.0, max_reach=11.0,
+            recovery_t=24, total_t=66, aoe=True, is_cc=False,
+            requires_lateral=8.0,
+        ),
+    },
+    "blazing_devil": {
+        "DevilHellfireTrident": dict(
+            slot=1, dodge_style="trident_fork", min_reach=3.0, max_reach=13.0,
+            recovery_t=20, total_t=56, aoe=True, is_cc=False,
+        ),
+        "DevilInfernoDive": dict(
+            slot=2, dodge_style="inferno_dive", min_reach=2.0, max_reach=12.0,
+            recovery_t=22, total_t=62, aoe=True, is_cc=False,
+            requires_ceiling=5.0,
+        ),
+        "DevilBrimstoneNova": dict(
+            slot=3, dodge_style="brimstone_petals", min_reach=0.0, max_reach=13.0,
+            recovery_t=38, total_t=82, aoe=True, is_cc=False,
+        ),
+        "DevilBrand": dict(
+            slot=4, dodge_style="claw_brand", min_reach=0.0, max_reach=9.0,
+            recovery_t=20, total_t=56, aoe=True, is_cc=False,
+        ),
+        "DevilKiln": dict(
+            slot=5, dodge_style="kiln_chain", min_reach=0.0, max_reach=12.0,
+            recovery_t=24, total_t=64, aoe=True, is_cc=False,
+        ),
+    },
 }
 
 
@@ -247,9 +547,25 @@ def load_lux_moves(skills_path: Path = SKILLS_JSON) -> tuple[V5Move, ...]:
     return load_boss_moves("luxtructosaurus", skills_path)
 
 
+WAVE3_BOSS_IDS: tuple[str, ...] = (
+    "forsaken",
+    "warped_mosco",
+    "mega_knight",
+    "redstone_golem",
+    "master_samurai",
+    "the_immortal",
+    "grimgar_bugbear",
+    "morbex_feared",
+    "blighted_marrow",
+    "blazing_devil",
+)
 WORLD_BOSS_MOVES: dict[str, tuple[V5Move, ...]] = {
     boss_id: load_boss_moves(boss_id)
     for boss_id in ("luxtructosaurus", "void_worm", "tremorzilla", "hullbreaker")
+}
+ALL_V5_MOVES: dict[str, tuple[V5Move, ...]] = {
+    **WORLD_BOSS_MOVES,
+    **{boss_id: load_boss_moves(boss_id) for boss_id in WAVE3_BOSS_IDS},
 }
 LUX_MOVES: tuple[V5Move, ...] = WORLD_BOSS_MOVES["luxtructosaurus"]
 LUX_BY_SLOT: dict[int, V5Move] = {m.slot: m for m in LUX_MOVES}
@@ -428,6 +744,120 @@ def _situational_match(
             return env.ceiling_clear >= 6.0 and target.distance <= 10.0
         case "HullbreakerWreck":
             return state.p3 and env.solid_floor
+        # Forsaken
+        case "ForsakenSonicScreech":
+            return target.has_los and target.distance <= 12.0
+        case "ForsakenShadowPounce":
+            return 4.0 <= target.distance <= 8.0
+        case "ForsakenAbyssalDarkness":
+            return state.pu and env.has_safe_sector
+        case "ForsakenEcho":
+            return target.distance >= 3.0 and target.distance <= 10.0
+        case "ForsakenBell":
+            return len(live_targets) >= 2 or target.distance >= 6.0
+        case "ForsakenBurial":
+            return state.p3 and env.solid_floor
+        # Warped Mosco
+        case "MoscoPounceSlam":
+            return 4.0 <= target.distance <= 7.0
+        case "MoscoHemolymphSpray":
+            return target.distance <= 12.0 and target.has_los
+        case "MoscoBloodFrenzy":
+            return state.pu and env.lateral_space >= 8.0
+        case "MoscoLarva":
+            return env.ceiling_clear >= 5.0 and (len(live_targets) >= 2 or target.distance >= 6.0)
+        case "MoscoRotor":
+            return target.distance <= 5.0
+        case "MoscoSiphon":
+            return state.p3 and target.distance <= 8.0
+        # Mega Knight
+        case "MegaLeapSlam":
+            return env.ceiling_clear >= 6.0 and 3.0 <= target.distance <= 6.0
+        case "MegaIronCharge":
+            return target.has_los and target.distance >= 5.0
+        case "MegaQuakeCombo":
+            return state.pu and env.lateral_space >= 8.0
+        case "MegaChain":
+            return 5.0 <= target.distance <= 9.0
+        case "MegaBuckler":
+            return state.p3 and (target.behind_boss or target.distance <= 5.0)
+        # Redstone Golem
+        case "RedstoneSlam":
+            return env.solid_floor and target.distance <= 6.0
+        case "RedstoneMineField":
+            return target.distance <= 10.0
+        case "RedstoneOverload":
+            return state.pu and env.has_safe_sector
+        case "RedstonePiston":
+            return env.lateral_space >= 8.0 and target.distance <= 8.0
+        case "RedstoneFuse":
+            return state.p3 and target.distance <= 10.0
+        # Shogun (master_samurai)
+        case "ShogunIaidoDash":
+            return 3.5 <= target.distance <= 6.0 and target.has_los
+        case "ShogunParryCounter":
+            return (not target.behind_boss) and target.distance <= 5.0
+        case "ShogunCrimsonStorm":
+            return state.pu and env.lateral_space >= 8.0
+        case "ShogunSheath":
+            return target.distance >= 4.0 and target.distance <= 10.0
+        case "ShogunMoon":
+            return state.p3 and env.lateral_space >= 8.0
+        # The Immortal
+        case "ImmortalBurrowAmbush":
+            return env.solid_floor and 3.0 <= target.distance <= 9.0
+        case "ImmortalSoulBite":
+            return target.distance <= 4.0
+        case "ImmortalUndyingSurge":
+            return state.pu and env.has_escape_route
+        case "ImmortalGrasp":
+            return env.solid_floor and target.distance <= 8.0
+        case "ImmortalHusk":
+            return state.p3 and target.distance <= 7.0
+        # Grimgar
+        case "GrimgarEarthquakeSmash":
+            return 3.0 <= target.distance <= 7.0
+        case "GrimgarFrenzyCleave":
+            return target.distance <= 5.0
+        case "GrimgarWarlordRampage":
+            return state.pu and env.has_escape_route
+        case "GrimgarBoulder":
+            return 6.0 <= target.distance <= 11.0
+        case "GrimgarDrum":
+            return state.p3 and (_targets_spread_enough(live_targets, 6.0) or target.distance >= 6.0)
+        # Morbex
+        case "MorbexDreadBarrage":
+            return 5.0 <= target.distance <= 14.0
+        case "MorbexVoidRitual":
+            return target.distance <= 10.0 and env.solid_floor
+        case "MorbexSoulHarvest":
+            return state.pu and target.has_los
+        case "MorbexLantern":
+            return target.distance <= 9.0
+        case "MorbexTithe":
+            return state.p3 and target.distance <= 8.0
+        # Blighted Marrow
+        case "MarrowPlagueNova":
+            return target.distance <= 5.0
+        case "MarrowBlightCleave":
+            return (not target.behind_boss) and target.distance <= 5.0
+        case "MarrowPestilenceStorm":
+            return state.pu and env.lateral_space >= 8.0
+        case "MarrowPods":
+            return 4.0 <= target.distance <= 11.0
+        case "MarrowGraft":
+            return state.p3 and env.lateral_space >= 8.0
+        # Blazing Devil
+        case "DevilHellfireTrident":
+            return 5.0 <= target.distance <= 12.0
+        case "DevilInfernoDive":
+            return env.ceiling_clear >= 5.0 and target.distance <= 10.0
+        case "DevilBrimstoneNova":
+            return state.pu and env.has_escape_route
+        case "DevilBrand":
+            return target.behind_boss or target.distance <= 7.0
+        case "DevilKiln":
+            return state.p3 and target.has_los
     return False
 
 
@@ -441,7 +871,7 @@ def choose_v5_move(
     moves: tuple[V5Move, ...] | None = None,
 ) -> V5Decision:
     """Reference V5 selector following boss_studio/v5/DEV.md for any registered boss."""
-    active_moves = moves if moves is not None else WORLD_BOSS_MOVES[boss_id]
+    active_moves = moves if moves is not None else ALL_V5_MOVES[boss_id]
     by_slot = {m.slot: m for m in active_moves}
     state.latch_phases()
     rejections: dict[str, list[str]] = {}
@@ -634,6 +1064,68 @@ _SIT_BONUS_LINES: dict[str, str] = {
     "HullbreakerHarpoon": "execute if score @s v5.dist matches 7..15 run scoreboard players add @s v5.w4 10",
     "HullbreakerBreach": "execute if score @s v5.ceil matches 6.. if score @s v5.dist matches ..10 run scoreboard players add @s v5.w5 10",
     "HullbreakerWreck": "execute if entity @s[tag=tm.v5.p3] if entity @s[tag=tm.v5.solid_ok] run scoreboard players add @s v5.w6 10",
+    # Forsaken
+    "ForsakenSonicScreech": "execute if score @s v5.dist matches ..12 run scoreboard players add @s v5.w1 10",
+    "ForsakenShadowPounce": "execute if score @s v5.dist matches 4..8 run scoreboard players add @s v5.w2 10",
+    "ForsakenAbyssalDarkness": "execute if entity @s[tag=tm.v5.pu] run scoreboard players add @s v5.w3 10",
+    "ForsakenEcho": "execute if score @s v5.dist matches 3..10 run scoreboard players add @s v5.w4 10",
+    "ForsakenBell": "execute if score @s v5.dist matches 6..14 run scoreboard players add @s v5.w5 10",
+    "ForsakenBurial": "execute if entity @s[tag=tm.v5.p3] if entity @s[tag=tm.v5.solid_ok] run scoreboard players add @s v5.w6 10",
+    # Warped Mosco
+    "MoscoPounceSlam": "execute if score @s v5.dist matches 4..7 run scoreboard players add @s v5.w1 10",
+    "MoscoHemolymphSpray": "execute if score @s v5.dist matches ..12 run scoreboard players add @s v5.w2 10",
+    "MoscoBloodFrenzy": "execute if entity @s[tag=tm.v5.pu] if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w3 10",
+    "MoscoLarva": "execute if score @s v5.ceil matches 5.. if score @s v5.dist matches 6..14 run scoreboard players add @s v5.w4 10",
+    "MoscoRotor": "execute if score @s v5.dist matches ..5 run scoreboard players add @s v5.w5 10",
+    "MoscoSiphon": "execute if entity @s[tag=tm.v5.p3] if score @s v5.dist matches ..8 run scoreboard players add @s v5.w6 10",
+    # Mega Knight
+    "MegaLeapSlam": "execute if score @s v5.ceil matches 6.. if score @s v5.dist matches 3..6 run scoreboard players add @s v5.w1 10",
+    "MegaIronCharge": "execute if score @s v5.dist matches 5..11 run scoreboard players add @s v5.w2 10",
+    "MegaQuakeCombo": "execute if entity @s[tag=tm.v5.pu] if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w3 10",
+    "MegaChain": "execute if score @s v5.dist matches 5..9 run scoreboard players add @s v5.w4 10",
+    "MegaBuckler": "execute if entity @s[tag=tm.v5.p3] if score @s v5.dist matches ..5 run scoreboard players add @s v5.w5 10",
+    # Redstone Golem
+    "RedstoneSlam": "execute if entity @s[tag=tm.v5.solid_ok] if score @s v5.dist matches ..6 run scoreboard players add @s v5.w1 10",
+    "RedstoneMineField": "execute if score @s v5.dist matches ..10 run scoreboard players add @s v5.w2 10",
+    "RedstoneOverload": "execute if entity @s[tag=tm.v5.pu] run scoreboard players add @s v5.w3 10",
+    "RedstonePiston": "execute if entity @s[tag=tm.v5.lat_ok] if score @s v5.dist matches ..8 run scoreboard players add @s v5.w4 10",
+    "RedstoneFuse": "execute if entity @s[tag=tm.v5.p3] if score @s v5.dist matches ..10 run scoreboard players add @s v5.w5 10",
+    # Shogun (master_samurai)
+    "ShogunIaidoDash": "execute if score @s v5.dist matches 3..6 run scoreboard players add @s v5.w1 10",
+    "ShogunParryCounter": "execute unless entity @s[tag=tm.v5.behind] if score @s v5.dist matches ..5 run scoreboard players add @s v5.w2 10",
+    "ShogunCrimsonStorm": "execute if entity @s[tag=tm.v5.pu] if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w3 10",
+    "ShogunSheath": "execute if score @s v5.dist matches 4..10 run scoreboard players add @s v5.w4 10",
+    "ShogunMoon": "execute if entity @s[tag=tm.v5.p3] if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w5 10",
+    # The Immortal
+    "ImmortalBurrowAmbush": "execute if entity @s[tag=tm.v5.solid_ok] if score @s v5.dist matches 3..9 run scoreboard players add @s v5.w1 10",
+    "ImmortalSoulBite": "execute if score @s v5.dist matches ..4 run scoreboard players add @s v5.w2 10",
+    "ImmortalUndyingSurge": "execute if entity @s[tag=tm.v5.pu] run scoreboard players add @s v5.w3 10",
+    "ImmortalGrasp": "execute if entity @s[tag=tm.v5.solid_ok] if score @s v5.dist matches ..8 run scoreboard players add @s v5.w4 10",
+    "ImmortalHusk": "execute if entity @s[tag=tm.v5.p3] if score @s v5.dist matches ..7 run scoreboard players add @s v5.w5 10",
+    # Grimgar
+    "GrimgarEarthquakeSmash": "execute if score @s v5.dist matches 3..7 run scoreboard players add @s v5.w1 10",
+    "GrimgarFrenzyCleave": "execute if score @s v5.dist matches ..5 run scoreboard players add @s v5.w2 10",
+    "GrimgarWarlordRampage": "execute if entity @s[tag=tm.v5.pu] run scoreboard players add @s v5.w3 10",
+    "GrimgarBoulder": "execute if score @s v5.dist matches 6..11 run scoreboard players add @s v5.w4 10",
+    "GrimgarDrum": "execute if entity @s[tag=tm.v5.p3] if score @s v5.dist matches 6..12 run scoreboard players add @s v5.w5 10",
+    # Morbex
+    "MorbexDreadBarrage": "execute if score @s v5.dist matches 5..14 run scoreboard players add @s v5.w1 10",
+    "MorbexVoidRitual": "execute if entity @s[tag=tm.v5.solid_ok] if score @s v5.dist matches ..10 run scoreboard players add @s v5.w2 10",
+    "MorbexSoulHarvest": "execute if entity @s[tag=tm.v5.pu] run scoreboard players add @s v5.w3 10",
+    "MorbexLantern": "execute if score @s v5.dist matches ..9 run scoreboard players add @s v5.w4 10",
+    "MorbexTithe": "execute if entity @s[tag=tm.v5.p3] if score @s v5.dist matches ..8 run scoreboard players add @s v5.w5 10",
+    # Blighted Marrow
+    "MarrowPlagueNova": "execute if score @s v5.dist matches ..5 run scoreboard players add @s v5.w1 10",
+    "MarrowBlightCleave": "execute unless entity @s[tag=tm.v5.behind] if score @s v5.dist matches ..5 run scoreboard players add @s v5.w2 10",
+    "MarrowPestilenceStorm": "execute if entity @s[tag=tm.v5.pu] if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w3 10",
+    "MarrowPods": "execute if score @s v5.dist matches 4..11 run scoreboard players add @s v5.w4 10",
+    "MarrowGraft": "execute if entity @s[tag=tm.v5.p3] if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w5 10",
+    # Blazing Devil
+    "DevilHellfireTrident": "execute if score @s v5.dist matches 5..12 run scoreboard players add @s v5.w1 10",
+    "DevilInfernoDive": "execute if score @s v5.ceil matches 5.. if score @s v5.dist matches ..10 run scoreboard players add @s v5.w2 10",
+    "DevilBrimstoneNova": "execute if entity @s[tag=tm.v5.pu] run scoreboard players add @s v5.w3 10",
+    "DevilBrand": "execute if entity @s[tag=tm.v5.behind] if score @s v5.dist matches ..9 run scoreboard players add @s v5.w4 10",
+    "DevilKiln": "execute if entity @s[tag=tm.v5.p3] run scoreboard players add @s v5.w5 10",
 }
 
 
