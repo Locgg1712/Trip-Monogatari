@@ -305,3 +305,11 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Đứng tại -337,5 95 2418,5, ngoài bán kính hoạt ảnh 28 khối. Trước sửa, vị trí thân thương nhân đứng yên qua hai mẫu cách nhau 4 giây trong khi NPC di chuyển, sai lệch từ 0,845 lên 2,783 khối. Core cập nhật mô hình sinh vật mỗi 9 tick từ ngoài bán kính chi tiết đến 64 khối, chia thời điểm theo mã thực thể. Trong bán kính chi tiết vẫn là 3 tick. Âm thanh ban nhạc chỉ phát gần.
 - [x] Sau build 72 test đạt, khởi động lại với JAR mới. 16 mẫu ở cùng điểm xa có 11 vị trí mô hình khác nhau, sai lệch lớn nhất quan sát được 1,131 khối. Lại gần vẫn 5 UUID cũ, 28 phần, mở lại được cả hai cửa hàng.
 - [ ] Đo dữ liệu entity trên Paper bằng client giao thức. Chưa đánh giá bằng mắt độ mượt hoặc chi phí khi có nhiều người. Ngoài 64 khối với cấu hình mặc định, mô hình vẫn tạm ngừng cập nhật.
+
+### G01 · Cổng Linh Giới · QAGate · Paper 26.3 build 220
+
+- [x] Dùng client giao thức, dịch chuyển đến đền tự sinh ở Overworld. Nhấp cổng 55.5 84 201.5 ở Survival. Với 0 hoặc 2 mảnh vẫn khóa. Mở 4 rương khác nhau đặt bằng lệnh trên sân thử với bảng loot minecraft:chests/simple_dungeon. Mở lại rương đầu giữ tiến độ 1. Rương thứ 4 giữ 3 điểm và đúng một mảnh mỗi loại.
+- [x] Nhấp khi đủ mảnh tiêu cả ba và lưu tm.sr_gate_open = 1. Nhấp lần nữa vào Linh Giới 0.5 110 0.5. Dùng lệnh đến gần cổng về 23.5 86 153.5 ở Heart of Spirits. Nhấp trở lại 55.5 84 199.5. Lượt tiếp theo không cần nộp lại.
+- [x] Trước sửa, trigger tm_spirit set 4 trong Overworld đưa người chơi từ 61.5 89 211.5 về tọa độ cũ. Sau sửa giữ nguyên vị trí, nút về vẫn chạy trong Linh Giới.
+- [x] Trước sửa, lần vào tiếp theo xóa khối andesite 2 111 2 do fill air 5 × 5 × 4. Sau sửa, lần thử nhấp ngay khi trở về chưa chuyển chiều nên loại khỏi kết quả. Lượt lặp lúc 03:27:08 xác nhận đúng chiều, giữ cả hai khối tại 2 111 2 và 0 110 0, nơi đến nâng lên 0.5 112 0.5. Đã dọn các khối thử.
+- [ ] Chưa đi bộ giữa hai cổng, chưa kiểm tra đủ mọi loại rương hoặc tìm nguyên nhân lần nhấp nhanh không chuyển chiều.

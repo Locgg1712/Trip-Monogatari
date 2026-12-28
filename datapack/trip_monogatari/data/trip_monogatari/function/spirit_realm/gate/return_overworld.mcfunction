@@ -1,3 +1,4 @@
+execute unless dimension trip_monogatari:spirit_realm run return run tellraw @s {"text":"Chỉ có thể trở về từ Linh Giới.","color":"yellow"}
 execute store result storage trip_monogatari:sr_ret x int 1 run scoreboard players get @s tm.sr_ret_x
 execute store result storage trip_monogatari:sr_ret y int 1 run scoreboard players get @s tm.sr_ret_y
 execute store result storage trip_monogatari:sr_ret z int 1 run scoreboard players get @s tm.sr_ret_z

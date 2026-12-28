@@ -25,6 +25,13 @@ with ZipFile(out / "boss_v4_unified.zip") as rp, ZipFile(out / "zzzz_trip_monoga
     for mode in (31, 50):
         assert colors[f"trigger tm_skill_cfg set {mode}"] == "white"
 
+    landing = fn("spirit_realm/gate/enter_realm")
+    assert "positioned over world_surface" in landing
+    assert all(line.endswith(" keep") for line in landing.splitlines() if "run fill " in line)
+    home = fn("spirit_realm/gate/return_overworld")
+    assert home.startswith("execute unless dimension trip_monogatari:spirit_realm run return ")
+    assert "run function trip_monogatari:spirit_realm/gate/return_macro" in home
+
     cart = fn("spirit_realm/cartographer/on_interact")
     grants = [line for line in cart.splitlines() if "run loot give" in line]
     assert len(grants) == 1
