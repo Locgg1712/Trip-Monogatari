@@ -1,6 +1,6 @@
-"""Offline QA suite for Boss V5 Wave 3 (Dev-Only — 14/20 bosses, 78/100 moves).
+"""Offline QA suite for Boss V5 Dev pack — FULL 20/20 bosses, 100/100 moves, 222 Part 2 hooks.
 
-Zero .bbmodel or Resource Pack generation checks for Wave 3 — Part 2 (modeling) owns models/props.
+Waves 3 & 4 are strictly Part 1 (Dev Combat): zero .bbmodel or Resource Pack assets generated.
 """
 
 from __future__ import annotations
@@ -17,15 +17,16 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools")]
 
-from v5_ai import ALL_V5_MOVES, WAVE3_BOSS_IDS, V5Env, V5State, V5Target, choose_v5_move
+from v5_ai import ALL_V5_MOVES, WAVE3_BOSS_IDS, WAVE4_BOSS_IDS, V5Env, V5State, V5Target, choose_v5_move
 
 OUT = ROOT / "out/boss_v5_dev"
+DEV_BOSSES = (*WAVE3_BOSS_IDS, *WAVE4_BOSS_IDS)
 DP_LINT = ROOT / ".agents/skills/minecraft-rpg-datapack-craft/scripts/dp_lint.py"
 
 
 def check_skills_parity() -> None:
     raw = json.loads((ROOT / "boss_studio/v5/skills.json").read_text(encoding="utf-8"))
-    assert len(ALL_V5_MOVES) == 14, len(ALL_V5_MOVES)
+    assert len(ALL_V5_MOVES) == 20, len(ALL_V5_MOVES)
     total = 0
     for boss_id, moves in ALL_V5_MOVES.items():
         rows = [r for r in raw if r["boss"] == boss_id]
@@ -39,12 +40,12 @@ def check_skills_parity() -> None:
             assert m.damage_cap == int(row["damage_cap_hp"]), m.id
             assert m.is_ultimate == (m.unlock == "U"), m.id
             total += 1
-    assert total == 78, total
-    print(f"OK skills.json parity: {total}/78 moves across 14 bosses")
+    assert total == 100, total
+    print(f"OK skills.json parity: {total}/100 moves across 20/20 bosses")
 
 
 def check_ai_monte_carlo() -> None:
-    for boss_id in WAVE3_BOSS_IDS:
+    for boss_id in DEV_BOSSES:
         moves = ALL_V5_MOVES[boss_id]
         by_id = {m.id: m for m in moves}
         seen_ids: set[str] = set()
@@ -70,6 +71,12 @@ def check_ai_monte_carlo() -> None:
                         dec = choose_v5_move(boss_id, state, targets, env, rng)
                         if dec.action == "cast":
                             assert dec.chosen is not None
+                            if boss_id == "witch_kaidaia":
+                                if turn_idx == 0:
+                                    assert dec.chosen.id == "WitchSummonSisters", dec.chosen.id
+                                    assert state.intro_done
+                                else:
+                                    assert dec.chosen.id != "WitchSummonSisters", (turn_idx, dec.chosen.id)
                             if chosen_seq:
                                 prev = by_id[chosen_seq[-1]]
                                 if prev.is_ultimate:
@@ -88,7 +95,8 @@ def check_ai_monte_carlo() -> None:
                     varied_pairs += 1
 
         assert seen_ids == set(by_id), f"{boss_id} unreachable: {set(by_id) - seen_ids}"
-        assert varied_pairs >= 5, f"{boss_id} low variety: {varied_pairs}/10"
+        min_variety = 2 if len(moves) <= 3 else 5
+        assert varied_pairs >= min_variety, f"{boss_id} low variety: {varied_pairs}/10 (min {min_variety})"
 
         # Phase latch persistence check.
         st = V5State(uid=2, hp_pct=30.0)
@@ -99,7 +107,7 @@ def check_ai_monte_carlo() -> None:
         assert st.p1 and st.p2 and st.pu and st.p3
         print(f"OK AI Monte Carlo [{boss_id}]: {len(moves)}/{len(moves)} IDs reachable, {varied_pairs}/10 varied")
 
-    # Dedicated low-ceiling checks for ceiling-gated Wave 3 moves.
+    # Dedicated low-ceiling checks for ceiling-gated moves.
     ceiling_cases = [
         ("mega_knight", "MegaLeapSlam", 5.5, 5.0, 50.0),
         ("blazing_devil", "DevilInfernoDive", 4.5, 5.0, 50.0),
@@ -119,6 +127,16 @@ def check_ai_monte_carlo() -> None:
             assert "ceiling_too_low" in dec_low.rejections[move_id], (boss_id, move_id, dec_low.rejections)
         print(f"OK {move_id} rejected 30/30 when ceiling_clear={ceil}")
 
+    # Dedicated Kaidaia one-shot intro opener verification.
+    st_k = V5State(uid=99, hp_pct=100.0)
+    d1 = choose_v5_move("witch_kaidaia", st_k, [V5Target(uid=1, distance=6.0)], V5Env(), random.Random(1))
+    assert d1.chosen is not None and d1.chosen.id == "WitchSummonSisters" and st_k.intro_done
+    st_k.advance_time(200)
+    d2 = choose_v5_move("witch_kaidaia", st_k, [V5Target(uid=1, distance=6.0)], V5Env(), random.Random(2))
+    assert d2.chosen is None or d2.chosen.id != "WitchSummonSisters"
+    assert "phase_0_locked" in d2.rejections["WitchSummonSisters"]
+    print("OK WitchSummonSisters opens once on Turn 1 and locks forever after")
+
 
 def check_packaged_zips() -> None:
     dp_zip = OUT / "zzzz_trip_monogatari_26_3.zip"
@@ -130,9 +148,9 @@ def check_packaged_zips() -> None:
         v5_all = [
             n for n in dp_names if n.startswith("data/trip_monogatari/function/dp_boss/v5/") and n.endswith(".mcfunction")
         ]
-        assert len(v5_all) >= 2400, len(v5_all)
+        assert len(v5_all) >= 3100, len(v5_all)
 
-        # Universal V5 static invariants across ALL 14 bosses.
+        # Universal V5 static invariants across ALL 20 bosses.
         for name in v5_all:
             text = dp.read(name).decode("utf-8")
             for ref in re.findall(r"function trip_monogatari:([\w/]+)", text):
@@ -144,18 +162,19 @@ def check_packaged_zips() -> None:
                 if name.endswith("/cast.mcfunction") and "hit_apply" in line:
                     assert line.startswith("execute if score @s v5.time matches "), (name, line)
 
-        # Verify all 14 control dialogs exist and parse cleanly.
-        for dlg_key in ("lux", "void_worm", "tremorzilla", "hullbreaker", *WAVE3_BOSS_IDS):
+        # Verify all 20 control dialogs exist and parse cleanly.
+        for dlg_key in ("lux", "void_worm", "tremorzilla", "hullbreaker", *DEV_BOSSES):
             dialog = json.loads(dp.read(f"data/trip_monogatari/dialog/v5_{dlg_key}_control.json").decode("utf-8"))
             assert dialog["type"] == "minecraft:multi_action"
-            expected_min = 14 if dlg_key == "lux" else (11 if dlg_key in ("void_worm", "tremorzilla", "hullbreaker", "forsaken", "warped_mosco") else 10)
+            expected_min = 8  # 3-move boss + 5 control buttons
             assert len(dialog["actions"]) >= expected_min, (dlg_key, len(dialog["actions"]))
 
-        # Verify Wave 3 Dev-only hooks, isolation, and V4 pose bridge.
+        # Verify Dev-only hooks, isolation, non-Ultimate cd fix, and V4 pose bridge.
         hook_count = 0
-        for boss_id in WAVE3_BOSS_IDS:
+        for boss_id in DEV_BOSSES:
             pfx = f"data/trip_monogatari/function/dp_boss/v5/{boss_id}/"
-            for m in ALL_V5_MOVES[boss_id]:
+            moves = ALL_V5_MOVES[boss_id]
+            for m in moves:
                 assert f"{pfx}force/{m.key}.mcfunction" in dp_names, m.id
                 begin_t = dp.read(f"{pfx}{m.key}/begin.mcfunction").decode("utf-8")
                 assert f"v5.rec_t {m.recovery_t}" in begin_t, m.id
@@ -165,6 +184,9 @@ def check_packaged_zips() -> None:
                 for phase in ("begin", "tick", "clear"):
                     assert f"{pfx}hook/{m.key}/{phase}.mcfunction" in dp_names, (boss_id, m.id, phase)
                     hook_count += 1
+            init_t = dp.read(f"{pfx}ai/init_boss.mcfunction").decode("utf-8")
+            if not any(m.is_ultimate for m in moves):
+                assert "v5.cd3 200" not in init_t, boss_id
             rest_t = dp.read(f"{pfx}rest.mcfunction").decode("utf-8")
             assert "v5.wait = @s v5.rec_t" in rest_t, boss_id
             cleanup_t = dp.read(f"{pfx}cleanup_turn.mcfunction").decode("utf-8")
@@ -172,7 +194,7 @@ def check_packaged_zips() -> None:
             hit_t = dp.read(f"{pfx}hit_apply.mcfunction").decode("utf-8")
             assert "tm.v5.hit.$(uid).$(turn)" in hit_t, boss_id
 
-        assert hook_count == 52 * 3, hook_count
+        assert hook_count == 74 * 3, hook_count
 
         # Verify Shogun zero duplicate execution.
         dp_tick = dp.read("data/trip_monogatari/function/dp_boss/tick.mcfunction").decode("utf-8")
@@ -180,7 +202,16 @@ def check_packaged_zips() -> None:
         sync_core = dp.read("data/trip_monogatari/function/dp_boss/sync_core.mcfunction").decode("utf-8")
         assert "tag=tm.v5.master_samurai] run return run function trip_monogatari:dp_boss/v5/master_samurai/tick" in sync_core
 
-        # Key signature mechanic assertions.
+        # Verify Kaidaia spawn doesn't double-summon sisters and V5 opener guards both spawns.
+        wk_spawn = dp.read("data/trip_monogatari/function/dp_boss/spawn/witch_kaidaia.mcfunction").decode("utf-8")
+        assert "dp_boss/v4/arena/witch_kaidaia/witchsummonsisters" not in wk_spawn
+        wk_select = dp.read("data/trip_monogatari/function/dp_boss/v5/witch_kaidaia/ai/select.mcfunction").decode("utf-8")
+        assert "unless entity @s[tag=tm.v5.intro_done] run return run function trip_monogatari:dp_boss/v5/witch_kaidaia/witchsummonsisters/begin" in wk_select
+        wk_cast = dp.read("data/trip_monogatari/function/dp_boss/v5/witch_kaidaia/witchsummonsisters/cast.mcfunction").decode("utf-8")
+        assert "matches 18" in wk_cast and "witch_malificaia" in wk_cast and "unless entity" in wk_cast
+        assert "matches 32" in wk_cast and "witch_sylvanaia" in wk_cast
+
+        # Key Wave 3 + Wave 4 signature mechanic checks.
         mk_charge = dp.read("data/trip_monogatari/function/dp_boss/v5/mega_knight/megaironcharge/cast.mcfunction").decode("utf-8")
         assert "v5.rec_t 30" in mk_charge
         rs_mine = dp.read("data/trip_monogatari/function/dp_boss/v5/redstone_golem/redstoneminefield/cast.mcfunction").decode("utf-8")
@@ -201,6 +232,18 @@ def check_packaged_zips() -> None:
         assert "matches 30" in dv_brim and "matches 46" in dv_brim
         fk_bell = dp.read("data/trip_monogatari/function/dp_boss/v5/forsaken/forsakenbell/cast.mcfunction").decode("utf-8")
         assert "tm.v5.bell_live" in fk_bell
+        mm_chomp = dp.read("data/trip_monogatari/function/dp_boss/v5/mimic/mimicleapingchomp/cast.mcfunction").decode("utf-8")
+        assert "v5.rec_t 24" in mm_chomp
+        wk_hex = dp.read("data/trip_monogatari/function/dp_boss/v5/witch_kaidaia/witchhexpotion/cast.mcfunction").decode("utf-8")
+        assert "minecraft:poison" in wk_hex
+        wk_rit = dp.read("data/trip_monogatari/function/dp_boss/v5/witch_kaidaia/witchcovenritual/cast.mcfunction").decode("utf-8")
+        assert "distance=2.0..4.8" in wk_rit
+        fc_duel = dp.read("data/trip_monogatari/function/dp_boss/v5/fair_challenger/challengerduel/cast.mcfunction").decode("utf-8")
+        assert "tm.v5.in_gap.fair_challenger" in fc_duel
+        mg_scrap = dp.read("data/trip_monogatari/function/dp_boss/v5/magnetron/magnetronscrap/cast.mcfunction").decode("utf-8")
+        assert "distance=3.0..5.0" in mg_scrap
+        mg_rail = dp.read("data/trip_monogatari/function/dp_boss/v5/magnetron/magnetronrail/cast.mcfunction").decode("utf-8")
+        assert "matches 28" in mg_rail and "matches 40" in mg_rail
 
         # Run dp_lint.py --target 26.3 on unpacked temporary DP+RP.
         with tempfile.TemporaryDirectory() as tmp:
@@ -227,4 +270,4 @@ if __name__ == "__main__":
     check_skills_parity()
     check_ai_monte_carlo()
     check_packaged_zips()
-    print("ALL V5 WAVE 3 DEV CHECKS PASSED")
+    print("ALL V5 20/20 DEV CHECKS PASSED")

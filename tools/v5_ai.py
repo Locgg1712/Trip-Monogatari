@@ -93,6 +93,29 @@ DODGE_STYLE_IDS = {
     "brimstone_petals": 76,
     "claw_brand": 77,
     "kiln_chain": 78,
+    # Wave 4: Mini-bosses & Coven (6 bosses, 22 moves)
+    "tongue_lash": 79,
+    "leaping_chomp": 80,
+    "coin_trap": 81,
+    "spear_thrust": 82,
+    "phalanx_wall": 83,
+    "banner_pin": 84,
+    "summon_sisters": 85,
+    "hex_potion": 86,
+    "coven_ritual": 87,
+    "mirror_debt": 88,
+    "royal_cleave": 89,
+    "judgment_thrust": 90,
+    "scale_slam": 91,
+    "duel_ring": 92,
+    "psychic_beam": 93,
+    "mind_shatter": 94,
+    "afterimage_pop": 95,
+    "eclipse_arc": 96,
+    "magnetic_pull": 97,
+    "polarity_beam": 98,
+    "scrap_orbit": 99,
+    "rail_rebound": 100,
 }
 
 
@@ -500,6 +523,114 @@ _BOSS_TUNING: dict[str, dict[str, dict[str, object]]] = {
             recovery_t=24, total_t=64, aoe=True, is_cc=False,
         ),
     },
+    # Wave 4: Mini-bosses & Coven (6 bosses, 22 moves)
+    "mimic": {
+        "MimicTongueLash": dict(
+            slot=1, dodge_style="tongue_lash", min_reach=0.0, max_reach=9.0,
+            recovery_t=18, total_t=42, aoe=False, is_cc=True,
+        ),
+        "MimicLeapingChomp": dict(
+            slot=2, dodge_style="leaping_chomp", min_reach=2.0, max_reach=8.0,
+            recovery_t=20, total_t=50, aoe=True, is_cc=False,
+            requires_solid_floor=True,
+        ),
+        "MimicCoinTrap": dict(
+            slot=3, dodge_style="coin_trap", min_reach=0.0, max_reach=10.0,
+            recovery_t=22, total_t=54, aoe=True, is_cc=False,
+            requires_solid_floor=True,
+        ),
+    },
+    "royal_guard": {
+        "GuardSpearThrust": dict(
+            slot=1, dodge_style="spear_thrust", min_reach=0.0, max_reach=8.0,
+            recovery_t=18, total_t=42, aoe=False, is_cc=False,
+        ),
+        "GuardPhalanxWall": dict(
+            slot=2, dodge_style="phalanx_wall", min_reach=0.0, max_reach=7.0,
+            recovery_t=20, total_t=54, aoe=True, is_cc=True,
+        ),
+        "GuardBannerPin": dict(
+            slot=3, dodge_style="banner_pin", min_reach=2.0, max_reach=10.0,
+            recovery_t=22, total_t=54, aoe=True, is_cc=False,
+            requires_solid_floor=True,
+        ),
+    },
+    "witch_kaidaia": {
+        "WitchSummonSisters": dict(
+            slot=1, dodge_style="summon_sisters", min_reach=0.0, max_reach=16.0,
+            recovery_t=10, total_t=36, aoe=False, is_cc=False,
+        ),
+        "WitchHexPotion": dict(
+            slot=2, dodge_style="hex_potion", min_reach=2.0, max_reach=14.0,
+            recovery_t=18, total_t=52, aoe=True, is_cc=False,
+        ),
+        "WitchCovenRitual": dict(
+            slot=3, dodge_style="coven_ritual", min_reach=0.0, max_reach=12.0,
+            recovery_t=22, total_t=56, aoe=True, is_cc=False,
+        ),
+        "WitchMirrorDebt": dict(
+            slot=4, dodge_style="mirror_debt", min_reach=0.0, max_reach=12.0,
+            recovery_t=22, total_t=58, aoe=True, is_cc=False,
+        ),
+    },
+    "fair_challenger": {
+        "ChallengerRoyalCleave": dict(
+            slot=1, dodge_style="royal_cleave", min_reach=0.0, max_reach=7.0,
+            recovery_t=18, total_t=44, aoe=True, is_cc=False,
+        ),
+        "ChallengerJudgmentThrust": dict(
+            slot=2, dodge_style="judgment_thrust", min_reach=2.0, max_reach=9.0,
+            recovery_t=20, total_t=48, aoe=False, is_cc=False,
+        ),
+        "ChallengerScale": dict(
+            slot=3, dodge_style="scale_slam", min_reach=0.0, max_reach=10.0,
+            recovery_t=20, total_t=50, aoe=True, is_cc=False,
+        ),
+        "ChallengerDuel": dict(
+            slot=4, dodge_style="duel_ring", min_reach=0.0, max_reach=12.0,
+            recovery_t=24, total_t=68, aoe=True, is_cc=False,
+            requires_lateral=8.0,
+        ),
+    },
+    "farseer": {
+        "FarseerPsychicBeam": dict(
+            slot=1, dodge_style="psychic_beam", min_reach=2.0, max_reach=15.0,
+            recovery_t=18, total_t=46, aoe=False, is_cc=False,
+        ),
+        "FarseerMindShatter": dict(
+            slot=2, dodge_style="mind_shatter", min_reach=0.0, max_reach=12.0,
+            recovery_t=20, total_t=50, aoe=True, is_cc=False,
+            requires_lateral=8.0,
+        ),
+        "FarseerAfterimage": dict(
+            slot=3, dodge_style="afterimage_pop", min_reach=0.0, max_reach=12.0,
+            recovery_t=22, total_t=58, aoe=True, is_cc=False,
+        ),
+        "FarseerEclipse": dict(
+            slot=4, dodge_style="eclipse_arc", min_reach=3.0, max_reach=14.0,
+            recovery_t=22, total_t=60, aoe=True, is_cc=False,
+        ),
+    },
+    "magnetron": {
+        "MagnetronMagneticPull": dict(
+            slot=1, dodge_style="magnetic_pull", min_reach=2.0, max_reach=12.0,
+            recovery_t=18, total_t=54, aoe=True, is_cc=True,
+        ),
+        "MagnetronPolarityBeam": dict(
+            slot=2, dodge_style="polarity_beam", min_reach=0.0, max_reach=12.0,
+            recovery_t=20, total_t=48, aoe=True, is_cc=False,
+        ),
+        "MagnetronScrap": dict(
+            slot=3, dodge_style="scrap_orbit", min_reach=0.0, max_reach=10.0,
+            recovery_t=22, total_t=68, aoe=True, is_cc=False,
+            requires_lateral=8.0,
+        ),
+        "MagnetronRail": dict(
+            slot=4, dodge_style="rail_rebound", min_reach=0.0, max_reach=12.0,
+            recovery_t=24, total_t=62, aoe=True, is_cc=False,
+            requires_lateral=8.0,
+        ),
+    },
 }
 
 
@@ -559,13 +690,21 @@ WAVE3_BOSS_IDS: tuple[str, ...] = (
     "blighted_marrow",
     "blazing_devil",
 )
+WAVE4_BOSS_IDS: tuple[str, ...] = (
+    "mimic",
+    "royal_guard",
+    "witch_kaidaia",
+    "fair_challenger",
+    "farseer",
+    "magnetron",
+)
 WORLD_BOSS_MOVES: dict[str, tuple[V5Move, ...]] = {
     boss_id: load_boss_moves(boss_id)
     for boss_id in ("luxtructosaurus", "void_worm", "tremorzilla", "hullbreaker")
 }
 ALL_V5_MOVES: dict[str, tuple[V5Move, ...]] = {
     **WORLD_BOSS_MOVES,
-    **{boss_id: load_boss_moves(boss_id) for boss_id in WAVE3_BOSS_IDS},
+    **{boss_id: load_boss_moves(boss_id) for boss_id in (*WAVE3_BOSS_IDS, *WAVE4_BOSS_IDS)},
 }
 LUX_MOVES: tuple[V5Move, ...] = WORLD_BOSS_MOVES["luxtructosaurus"]
 LUX_BY_SLOT: dict[int, V5Move] = {m.slot: m for m in LUX_MOVES}
@@ -609,6 +748,7 @@ class V5State:
     p2: bool = False
     pu: bool = False
     p3: bool = False
+    intro_done: bool = False
     cooldowns: dict[int, int] = field(default_factory=lambda: {i: 0 for i in range(1, 9)})
     prev1: int = 0
     prev2: int = 0
@@ -629,6 +769,8 @@ class V5State:
             self.p3 = True
 
     def phase_unlocked(self, move: V5Move) -> bool:
+        if move.unlock == "0":
+            return not self.intro_done
         if move.unlock == "1":
             return self.p1
         if move.unlock == "2":
@@ -645,6 +787,8 @@ class V5State:
 
     def commit_move(self, move: V5Move, target_uid: int) -> None:
         self.turn += 1
+        if move.unlock == "0":
+            self.intro_done = True
         self.prev3 = self.prev2
         self.prev2 = self.prev1
         self.prev1 = move.slot
@@ -858,6 +1002,56 @@ def _situational_match(
             return target.behind_boss or target.distance <= 7.0
         case "DevilKiln":
             return state.p3 and target.has_los
+        # Mimic
+        case "MimicTongueLash":
+            return (not target.behind_boss) and target.distance <= 6.0
+        case "MimicLeapingChomp":
+            return 3.0 <= target.distance <= 5.0
+        case "MimicCoinTrap":
+            return state.p2 and target.distance <= 8.0
+        # Royal Guard
+        case "GuardSpearThrust":
+            return (not target.behind_boss) and target.distance <= 5.0
+        case "GuardPhalanxWall":
+            return target.distance <= 4.0
+        case "GuardBannerPin":
+            return state.p2 and env.solid_floor
+        # Witch Kaidaia
+        case "WitchSummonSisters":
+            return not state.intro_done
+        case "WitchHexPotion":
+            return 4.0 <= target.distance <= 12.0
+        case "WitchCovenRitual":
+            return target.distance <= 10.0
+        case "WitchMirrorDebt":
+            return state.p2 and target.distance <= 10.0
+        # Fair Challenger
+        case "ChallengerRoyalCleave":
+            return target.distance <= 4.0
+        case "ChallengerJudgmentThrust":
+            return 3.0 <= target.distance <= 6.0
+        case "ChallengerScale":
+            return state.p2 and target.distance <= 8.0
+        case "ChallengerDuel":
+            return state.p2 and env.lateral_space >= 8.0
+        # Farseer
+        case "FarseerPsychicBeam":
+            return target.has_los and 5.0 <= target.distance <= 14.0
+        case "FarseerMindShatter":
+            return target.distance <= 9.0
+        case "FarseerAfterimage":
+            return state.p2 and target.distance <= 10.0
+        case "FarseerEclipse":
+            return state.p2 and target.distance > 6.0
+        # Magnetron
+        case "MagnetronMagneticPull":
+            return 3.0 <= target.distance <= 10.0
+        case "MagnetronPolarityBeam":
+            return target.distance <= 10.0
+        case "MagnetronScrap":
+            return state.p2 and env.lateral_space >= 8.0
+        case "MagnetronRail":
+            return state.p2 and target.distance >= 3.0
     return False
 
 
@@ -927,6 +1121,12 @@ def choose_v5_move(
     if not valid:
         state.wait_count += 1
         return V5Decision(state.uid, state.turn + 1, target.uid, None, "reposition", [], [], 0, rejections)
+
+    intro_ready = [m for m in valid if m.unlock == "0"]
+    if intro_ready:
+        chosen = intro_ready[0]
+        state.commit_move(chosen, target.uid)
+        return V5Decision(state.uid, state.turn, target.uid, chosen, "cast", [chosen.slot], [100], 1, rejections)
 
     non_prev = [m for m in valid if m.slot != state.prev1]
     if non_prev:
@@ -1126,6 +1326,34 @@ _SIT_BONUS_LINES: dict[str, str] = {
     "DevilBrimstoneNova": "execute if entity @s[tag=tm.v5.pu] run scoreboard players add @s v5.w3 10",
     "DevilBrand": "execute if entity @s[tag=tm.v5.behind] if score @s v5.dist matches ..9 run scoreboard players add @s v5.w4 10",
     "DevilKiln": "execute if entity @s[tag=tm.v5.p3] run scoreboard players add @s v5.w5 10",
+    # Mimic
+    "MimicTongueLash": "execute unless entity @s[tag=tm.v5.behind] if score @s v5.dist matches ..6 run scoreboard players add @s v5.w1 10",
+    "MimicLeapingChomp": "execute if score @s v5.dist matches 3..5 run scoreboard players add @s v5.w2 10",
+    "MimicCoinTrap": "execute if entity @s[tag=tm.v5.p2] if score @s v5.dist matches ..8 run scoreboard players add @s v5.w3 10",
+    # Royal Guard
+    "GuardSpearThrust": "execute unless entity @s[tag=tm.v5.behind] if score @s v5.dist matches ..5 run scoreboard players add @s v5.w1 10",
+    "GuardPhalanxWall": "execute if score @s v5.dist matches ..4 run scoreboard players add @s v5.w2 10",
+    "GuardBannerPin": "execute if entity @s[tag=tm.v5.p2] if entity @s[tag=tm.v5.solid_ok] run scoreboard players add @s v5.w3 10",
+    # Witch Kaidaia
+    "WitchSummonSisters": "execute unless entity @s[tag=tm.v5.intro_done] run scoreboard players add @s v5.w1 10",
+    "WitchHexPotion": "execute if score @s v5.dist matches 4..12 run scoreboard players add @s v5.w2 10",
+    "WitchCovenRitual": "execute if score @s v5.dist matches ..10 run scoreboard players add @s v5.w3 10",
+    "WitchMirrorDebt": "execute if entity @s[tag=tm.v5.p2] if score @s v5.dist matches ..10 run scoreboard players add @s v5.w4 10",
+    # Fair Challenger
+    "ChallengerRoyalCleave": "execute if score @s v5.dist matches ..4 run scoreboard players add @s v5.w1 10",
+    "ChallengerJudgmentThrust": "execute if score @s v5.dist matches 3..6 run scoreboard players add @s v5.w2 10",
+    "ChallengerScale": "execute if entity @s[tag=tm.v5.p2] if score @s v5.dist matches ..8 run scoreboard players add @s v5.w3 10",
+    "ChallengerDuel": "execute if entity @s[tag=tm.v5.p2] if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w4 10",
+    # Farseer
+    "FarseerPsychicBeam": "execute if score @s v5.dist matches 5..14 run scoreboard players add @s v5.w1 10",
+    "FarseerMindShatter": "execute if score @s v5.dist matches ..9 run scoreboard players add @s v5.w2 10",
+    "FarseerAfterimage": "execute if entity @s[tag=tm.v5.p2] if score @s v5.dist matches ..10 run scoreboard players add @s v5.w3 10",
+    "FarseerEclipse": "execute if entity @s[tag=tm.v5.p2] if score @s v5.dist matches 7..14 run scoreboard players add @s v5.w4 10",
+    # Magnetron
+    "MagnetronMagneticPull": "execute if score @s v5.dist matches 3..10 run scoreboard players add @s v5.w1 10",
+    "MagnetronPolarityBeam": "execute if score @s v5.dist matches ..10 run scoreboard players add @s v5.w2 10",
+    "MagnetronScrap": "execute if entity @s[tag=tm.v5.p2] if entity @s[tag=tm.v5.lat_ok] run scoreboard players add @s v5.w3 10",
+    "MagnetronRail": "execute if entity @s[tag=tm.v5.p2] if score @s v5.dist matches 3..12 run scoreboard players add @s v5.w4 10",
 }
 
 
@@ -1143,6 +1371,8 @@ def emit_boss_ai(
     max_slot = len(moves)
     choosing_tag = f"tm.v5.choosing.{boss_id}"
     max_reach = int(max(m.max_reach for m in moves))
+    ult_slot = next((m.slot for m in moves if m.is_ultimate), None)
+    intro_move = next((m for m in moves if m.unlock == "0"), None)
 
     fn(
         "ai/init_obj",
@@ -1154,7 +1384,7 @@ def emit_boss_ai(
         "scoreboard players set @s v5.mode 0",
         "scoreboard players set @s v5.time 0",
         "scoreboard players set @s v5.turn 0",
-        "scoreboard players set @s v5.wait 100",
+        f"scoreboard players set @s v5.wait {20 if intro_move else 100}",
         "scoreboard players set @s v5.recheck 0",
         "scoreboard players set @s v5.manual 0",
         "scoreboard players set @s v5.debug 0",
@@ -1169,7 +1399,7 @@ def emit_boss_ai(
         "scoreboard players set @s v5.hits 0",
         "tag @s add tm.v5.p1",
         *[f"scoreboard players set @s v5.cd{i} 0" for i in range(1, 9)],
-        "scoreboard players set @s v5.cd3 200",
+        *([] if ult_slot is None else [f"scoreboard players set @s v5.cd{ult_slot} 200"]),
     )
 
     fn(
@@ -1225,7 +1455,9 @@ def emit_boss_ai(
     for m in moves:
         s = m.slot
         conds: list[str] = [f"if score @s v5.cd{s} matches ..0"]
-        if m.unlock == "2":
+        if m.unlock == "0":
+            conds.append("unless entity @s[tag=tm.v5.intro_done]")
+        elif m.unlock == "2":
             conds.append("if entity @s[tag=tm.v5.p2]")
         elif m.unlock == "U":
             conds.append("if entity @s[tag=tm.v5.pu]")
@@ -1256,7 +1488,6 @@ def emit_boss_ai(
         )
         fn(f"ai/check_{s}", f"execute {' '.join(conds)} run {base}weight_{s}")
 
-    ult_slot = next((m.slot for m in moves if m.is_ultimate), 3)
     fn(
         "ai/filter_repeat",
         *[
@@ -1267,7 +1498,7 @@ def emit_boss_ai(
         "execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.total matches 1.. if score @s v5.recheck matches ..1 run scoreboard players add @s v5.recheck 1",
         "execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.total matches 1.. if score @s v5.recheck matches ..2 run scoreboard players set @s v5.wait 12",
         "execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.total matches 1.. if score @s v5.recheck matches ..1 run scoreboard players set @s v5.total 0",
-        f"execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.prev1 matches {ult_slot} run scoreboard players set @s v5.total 0",
+        *([] if ult_slot is None else [f"execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.prev1 matches {ult_slot} run scoreboard players set @s v5.total 0"]),
     )
 
     fn(
@@ -1305,6 +1536,7 @@ def emit_boss_ai(
 
     fn(
         "ai/select",
+        *([] if intro_move is None else [f"execute unless entity @s[tag=tm.v5.intro_done] run return run {call_prefix}{intro_move.key}/begin"]),
         "scoreboard players set #two v5.rng 2",
         "scoreboard players set @s v5.shelters 0",
         f"execute as @e[type=marker,tag=tm.v5.shelter,distance=..32] {uid_guard} run scoreboard players add @n[type={carrier},tag={choosing_tag},distance=..32] v5.shelters 1",

@@ -207,6 +207,101 @@ DEV_BOSS_META: dict[str, DevBossMeta] = {
             "DevilKiln": "devilbrimstonenova",
         },
     ),
+    # Wave 4: Mini-bosses & Coven (6 bosses, 22 moves)
+    "mimic": DevBossMeta(
+        boss_id="mimic",
+        carrier="zombie",
+        dmg_type="minecraft:mob_attack",
+        label="Mimic",
+        rig_tag="tm.v4.rig",
+        pose_base=f"function {NS}:dp_boss/v4/arena/mimic/pose/",
+        idle_wrap=48,
+        walk_wrap=24,
+        pose_map={
+            "MimicTongueLash": "mimictonguelash",
+            "MimicLeapingChomp": "mimicleapingchomp",
+            "MimicCoinTrap": "mimictonguelash",
+        },
+    ),
+    "royal_guard": DevBossMeta(
+        boss_id="royal_guard",
+        carrier="vindicator",
+        dmg_type="minecraft:mob_attack",
+        label="Royal Guard",
+        rig_tag="tm.v4.rig",
+        pose_base=f"function {NS}:dp_boss/v4/arena/royal_guard/pose/",
+        idle_wrap=48,
+        walk_wrap=24,
+        pose_map={
+            "GuardSpearThrust": "guardspearthrust",
+            "GuardPhalanxWall": "guardphalanxwall",
+            "GuardBannerPin": "guardspearthrust",
+        },
+    ),
+    "witch_kaidaia": DevBossMeta(
+        boss_id="witch_kaidaia",
+        carrier="witch",
+        dmg_type="minecraft:magic",
+        label="Kaidaia Coven",
+        rig_tag="tm.v4.rig",
+        pose_base=f"function {NS}:dp_boss/v4/arena/witch_kaidaia/pose/",
+        idle_wrap=48,
+        walk_wrap=24,
+        pose_map={
+            "WitchSummonSisters": "witchsummonsisters",
+            "WitchHexPotion": "covenstar",
+            "WitchCovenRitual": "covenstar",
+            "WitchMirrorDebt": "witchsummonsisters",
+        },
+    ),
+    "fair_challenger": DevBossMeta(
+        boss_id="fair_challenger",
+        carrier="vindicator",
+        dmg_type="minecraft:mob_attack",
+        label="Fair Challenger",
+        rig_tag="tm.v4.rig",
+        pose_base=f"function {NS}:dp_boss/v4/arena/fair_challenger/pose/",
+        idle_wrap=48,
+        walk_wrap=24,
+        pose_map={
+            "ChallengerRoyalCleave": "challengerroyalcleave",
+            "ChallengerJudgmentThrust": "challengerjudgmentthrust",
+            "ChallengerScale": "challengerroyalcleave",
+            "ChallengerDuel": "challengerjudgmentthrust",
+        },
+    ),
+    "farseer": DevBossMeta(
+        boss_id="farseer",
+        carrier="blaze",
+        dmg_type="minecraft:magic",
+        label="Farseer",
+        rig_tag="tm.v4.rig",
+        pose_base=f"function {NS}:dp_boss/v4/arena/farseer/pose/",
+        idle_wrap=48,
+        walk_wrap=24,
+        pose_map={
+            "FarseerPsychicBeam": "farseerpsychicbeam",
+            "FarseerMindShatter": "farseermindshatter",
+            "FarseerAfterimage": "farseermindshatter",
+            "FarseerEclipse": "farseerpsychicbeam",
+        },
+    ),
+    "magnetron": DevBossMeta(
+        boss_id="magnetron",
+        carrier="iron_golem",
+        dmg_type="minecraft:magic",
+        label="Magnetron",
+        rig_tag="tm.v4.rig",
+        pose_base=f"function {NS}:dp_boss/v4/arena/magnetron/pose/",
+        idle_wrap=48,
+        walk_wrap=24,
+        pose_map={
+            "MagnetronMagneticPull": "magnetronmagneticpull",
+            "MagnetronPolarityBeam": "magnetronpolaritybeam",
+            "MagnetronScrap": "magnetronmagneticpull",
+            "MagnetronRail": "magnetronpolaritybeam",
+        },
+    ),
 }
 
 
@@ -935,7 +1030,7 @@ def emit_dev_boss_moves(
             ],
         )
 
-    else:  # blazing_devil
+    elif boss_id == "blazing_devil":
         # 1: DevilHellfireTrident (throw t20, 3-prong fire burst t30, 9 HP)
         write_move(
             "DevilHellfireTrident",
@@ -1002,3 +1097,309 @@ def emit_dev_boss_moves(
                 at(26, f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}"),
             ],
         )
+
+    elif boss_id == "mimic":
+        # 1: MimicTongueLash (t16, corridor 1x6 + pull 1.5b if OPEN, 7 HP)
+        write_move(
+            "MimicTongueLash",
+            ["playsound minecraft:entity.slime.attack hostile @a[distance=..40] ~ ~ ~ 1.1 0.9"],
+            [
+                at("0..14", "particle minecraft:item_slime ^ ^0.9 ^3.5 0.2 0.1 2.0 0.01 5 normal @a[distance=..36]"),
+                at(16, hit_cmd(7, guard="positioned ^ ^1 ^3 as @a[gamemode=survival,distance=..1.4]")),
+                at(16, hit_cmd(7, guard="positioned ^ ^1 ^6 as @a[gamemode=survival,distance=..1.4]")),
+                at(16, f"execute as @a[gamemode=survival,distance=2.0..7.0] at @s facing entity @n[type=minecraft:{carrier},tag={cast_tag},distance=..24] feet rotated ~ 0 if block ^ ^ ^1.5 {OPEN} run tp @s ^ ^ ^1.5"),
+            ],
+        )
+        # 2: MimicLeapingChomp (t24 3x3 chomp, miss punish v5.rec_t 24, 9 HP)
+        write_move(
+            "MimicLeapingChomp",
+            ["playsound minecraft:entity.zombie.attack_wooden_door hostile @a[distance=..40] ~ ~ ~ 1.1 0.7"],
+            [
+                at("0..22", "particle minecraft:crit ^ ^0.4 ^4 1.2 0.1 1.2 0.01 5 normal @a[distance=..36]"),
+                at(24, hit_cmd(9, guard="positioned ^ ^0.9 ^4 as @a[gamemode=survival,distance=..2.2]")),
+                at(26, "execute if score @s v5.hits matches 0 run scoreboard players set @s v5.rec_t 24"),
+                at(26, "execute if score @s v5.hits matches 0 run tag @s add tm.v4.open"),
+            ],
+        )
+        # 3: MimicCoinTrap (2 live coin markers bite r=1.5 at t22, 6 HP)
+        for idx, (dx, dz) in enumerate(((-2.5, 5), (2.5, 5)), 1):
+            bind_mark(f"mimiccointrap/bind_{idx}", "tm.v5.coin_live")
+        write_move(
+            "MimicCoinTrap",
+            [
+                *[f"execute at @s positioned ^{dx:.1f} ^ ^{dz:.1f} summon minecraft:marker run {call}mimiccointrap/bind_{i}" for i, (dx, dz) in enumerate(((-2.5, 5), (2.5, 5)), 1)],
+                "playsound minecraft:block.chain.hit hostile @a[distance=..40] ~ ~ ~ 1.2 1.6",
+            ],
+            [
+                at("0..20", f"execute as @e[type=marker,tag=tm.v5.coin_live,distance=..48] {TURN} at @s run particle minecraft:gold_ore ~ ~0.5 ~ 0.3 0.2 0.3 0.01 2 normal @a[distance=..36]"),
+                at(22, f"execute as @e[type=marker,tag=tm.v5.coin_live,distance=..48] {TURN} at @s run {call}mimiccointrap/bite"),
+            ],
+        )
+        fn(
+            "mimiccointrap/bite",
+            hit_cmd(6, guard="as @a[gamemode=survival,distance=..1.5]"),
+            "playsound minecraft:entity.evoker_fangs.attack hostile @a[distance=..36] ~ ~ ~ 1.0 1.4",
+        )
+
+    elif boss_id == "royal_guard":
+        # 1: GuardSpearThrust (t16, corridor 1.2x5, 8 HP)
+        write_move(
+            "GuardSpearThrust",
+            ["playsound minecraft:item.trident.throw hostile @a[distance=..40] ~ ~ ~ 1.1 1.0"],
+            [
+                at("0..14", "particle minecraft:crit ^ ^1.2 ^3 0.2 0.1 2.0 0.01 5 normal @a[distance=..36]"),
+                at(16, hit_cmd(8, guard="positioned ^ ^1 ^2.5 as @a[gamemode=survival,distance=..1.4]")),
+                at(16, hit_cmd(8, guard="positioned ^ ^1 ^5.0 as @a[gamemode=survival,distance=..1.4]")),
+            ],
+        )
+        # 2: GuardPhalanxWall (t20/26/32 advancing 5-wide shield wall pushing targets if OPEN, 6 HP)
+        write_move(
+            "GuardPhalanxWall",
+            ["playsound minecraft:item.shield.block hostile @a[distance=..40] ~ ~ ~ 1.3 0.6"],
+            [
+                *[
+                    line
+                    for t, dz in ((20, 2.0), (26, 3.5), (32, 5.0))
+                    for line in (
+                        at(t, hit_cmd(6, guard=f"positioned ^ ^1 ^{dz:.1f} as @a[gamemode=survival,distance=..2.6]")),
+                        at(t, f"execute positioned ^ ^1 ^{dz:.1f} as @a[gamemode=survival,distance=..2.6] at @s if block ^ ^ ^-1.0 {OPEN} run tp @s ^ ^ ^-1.0"),
+                        at(t, f"particle minecraft:poof ^ ^1.0 ^{dz:.1f} 2.2 0.6 0.3 0.02 10 normal @a[distance=..36]"),
+                    )
+                ],
+            ],
+        )
+        # 3: GuardBannerPin (banner at ^ ^ ^6, wedge shoots back toward guard z=2..5, safe behind banner, 8 HP)
+        bind_mark("guardbannerpin/bind_banner", "tm.v5.banner")
+        write_move(
+            "GuardBannerPin",
+            [
+                f"execute at @s positioned ^ ^ ^6 summon minecraft:marker run {call}guardbannerpin/bind_banner",
+                "playsound minecraft:block.anvil.place hostile @a[distance=..40] ^ ^ ^6 1.1 0.8",
+            ],
+            [
+                at("0..22", f"execute as @e[type=marker,tag=tm.v5.banner,distance=..48] {TURN} at @s run particle minecraft:end_rod ~ ~1.6 ~ 0.2 0.5 0.2 0.01 3 force @a[distance=..40]"),
+                at(24, hit_cmd(8, guard="positioned ^ ^1 ^2.5 as @a[gamemode=survival,distance=..2.0]")),
+                at(24, hit_cmd(8, guard="positioned ^ ^1 ^4.5 as @a[gamemode=survival,distance=..2.0]")),
+            ],
+        )
+
+    elif boss_id == "witch_kaidaia":
+        # 1: WitchSummonSisters (unlock='0' one-shot opener, 0 dmg, Malificaia t18 + Sylvanaia t32)
+        write_move(
+            "WitchSummonSisters",
+            [
+                "tag @s add tm.v5.intro_done",
+                "playsound minecraft:entity.witch.celebrate hostile @a[distance=..44] ~ ~ ~ 1.2 0.8",
+            ],
+            [
+                at("0..32", "particle minecraft:witch ~ ~1.2 ~ 1.2 0.5 1.2 0.06 8 normal @a[distance=..40]"),
+                at(18, f"execute unless entity @e[type=minecraft:witch,tag=tm.bid.witch_malificaia,distance=..32] positioned ~-3 ~ ~2.5 run function {NS}:dp_boss/spawn/witch_malificaia"),
+                at(32, f"execute unless entity @e[type=minecraft:witch,tag=tm.bid.witch_sylvanaia,distance=..32] positioned ~3 ~ ~2.5 run function {NS}:dp_boss/spawn/witch_sylvanaia"),
+            ],
+        )
+        # 2: WitchHexPotion (t26 4b trail + poison I 2s, 6 HP)
+        write_move(
+            "WitchHexPotion",
+            ["playsound minecraft:entity.witch.throw hostile @a[distance=..40] ~ ~ ~ 1.2 0.9"],
+            [
+                at("0..24", "particle minecraft:witch ^ ^1.2 ^6 0.5 0.3 2.0 0.02 6 normal @a[distance=..40]"),
+                at(26, hit_cmd(6, guard="positioned ^ ^1 ^6 as @a[gamemode=survival,distance=..2.4]")),
+                at(26, "execute positioned ^ ^1 ^6 run effect give @a[gamemode=survival,distance=..2.4] minecraft:poison 2 0 true"),
+                at(26, "playsound minecraft:entity.splash_potion.break hostile @a[distance=..40] ^ ^ ^6 1.1 0.8"),
+            ],
+        )
+        # 3: WitchCovenRitual (t24 triangle ring distance=2.0..4.8, hollow center safe, 8 HP)
+        write_move(
+            "WitchCovenRitual",
+            ["playsound minecraft:block.enchantment_table.use hostile @a[distance=..40] ~ ~ ~ 1.2 0.6"],
+            [
+                at("0..22", "particle minecraft:flame ^ ^0.6 ^6 2.2 0.1 2.2 0.01 8 normal @a[distance=..40]"),
+                at(24, hit_cmd(8, guard="positioned ^ ^1 ^6 as @a[gamemode=survival,distance=2.0..4.8]")),
+                at(24, "particle minecraft:witch ^ ^1.0 ^6 2.5 0.4 2.5 0.06 20 normal @a[distance=..40]"),
+            ],
+        )
+        # 4: WitchMirrorDebt (t26 & t32 sweeping line shifted right +2b, 7 HP)
+        write_move(
+            "WitchMirrorDebt",
+            ["playsound minecraft:block.amethyst_cluster.chime hostile @a[distance=..40] ~ ~ ~ 1.2 0.7"],
+            [
+                at(26, hit_cmd(7, guard="positioned ^0 ^1 ^6 as @a[gamemode=survival,distance=..1.8]")),
+                at(32, hit_cmd(7, guard="positioned ^2 ^1 ^6 as @a[gamemode=survival,distance=..1.8]")),
+                at(32, "particle minecraft:end_rod ^2 ^1.2 ^6 0.4 0.3 3.0 0.02 14 normal @a[distance=..40]"),
+            ],
+        )
+
+    elif boss_id == "fair_challenger":
+        # 1: ChallengerRoyalCleave (t18 130 deg front arc, 8 HP)
+        write_move(
+            "ChallengerRoyalCleave",
+            ["playsound minecraft:entity.player.attack.sweep hostile @a[distance=..40] ~ ~ ~ 1.2 0.8"],
+            [
+                at("0..16", "particle minecraft:crit ^ ^1.2 ^2.5 1.8 0.2 1.0 0.01 6 normal @a[distance=..36]"),
+                at(18, hit_cmd(8, guard="positioned ^ ^1 ^2.5 as @a[gamemode=survival,distance=..3.2]")),
+                at(18, "particle minecraft:sweep_attack ^ ^1.2 ^2.5 1.8 0.2 1.2 0.01 8 normal @a[distance=..36]"),
+            ],
+        )
+        # 2: ChallengerJudgmentThrust (t20 1.5x6 strip + dash stopping at walls, 9 HP)
+        write_move(
+            "ChallengerJudgmentThrust",
+            ["playsound minecraft:item.trident.riptide_1 hostile @a[distance=..40] ~ ~ ~ 1.1 0.9"],
+            [
+                at(20, hit_cmd(9, guard="positioned ^ ^1 ^3 as @a[gamemode=survival,distance=..1.6]")),
+                at(20, hit_cmd(9, guard="positioned ^ ^1 ^6 as @a[gamemode=survival,distance=..1.6]")),
+                at(20, f"execute if block ^ ^1 ^3.0 {OPEN} run tp @s ^ ^ ^3.0"),
+            ],
+        )
+        # 3: ChallengerScale (t22 twin pans, left 3x3 slams, right pan safe, 7 HP)
+        write_move(
+            "ChallengerScale",
+            ["playsound minecraft:block.chain.break hostile @a[distance=..40] ~ ~ ~ 1.2 0.7"],
+            [
+                at("0..20", "particle minecraft:flame ^-3 ^0.4 ^5 1.0 0.1 1.0 0.01 6 normal @a[distance=..40]"),
+                at(22, hit_cmd(7, guard="positioned ^-3 ^1 ^5 as @a[gamemode=survival,distance=..2.2]")),
+                at(22, "playsound minecraft:block.anvil.land hostile @a[distance=..40] ^-3 ^ ^5 1.1 0.7"),
+            ],
+        )
+        # 4: ChallengerDuel (shrinking ring r=5->2 at t28/36/44, 3b white-flag safe gate, 8 HP)
+        fn(
+            "challengerduel/mark_gap",
+            f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}",
+            f"execute positioned ^ ^ ^4 run tag @a[gamemode=survival,distance=..2.2] add {gap_tag}",
+        )
+        write_move(
+            "ChallengerDuel",
+            ["playsound minecraft:block.bell.use hostile @a[distance=..44] ~ ~ ~ 1.2 1.0"],
+            [
+                at("0..26", "particle minecraft:white_ash ^ ^1.0 ^4 0.8 0.3 0.8 0.01 5 force @a[distance=..40]"),
+                *[
+                    line
+                    for t, r_lo, r_hi in ((28, 4.0, 5.8), (36, 2.8, 4.6), (44, 1.8, 3.6))
+                    for line in (
+                        at(t, f"{call}challengerduel/mark_gap"),
+                        at(t, hit_cmd(8, guard=f"as @a[gamemode=survival,tag=!{gap_tag},distance={r_lo:.1f}..{r_hi:.1f}]")),
+                        at(t, f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}"),
+                    )
+                ],
+            ],
+        )
+
+    elif boss_id == "farseer":
+        # 1: FarseerPsychicBeam (t18 1b beam up to 12b, 7 HP)
+        write_move(
+            "FarseerPsychicBeam",
+            ["playsound minecraft:entity.guardian.attack hostile @a[distance=..40] ~ ~ ~ 1.1 1.2"],
+            [
+                at("0..16", "particle minecraft:end_rod ^ ^1.4 ^6 0.1 0.1 4.5 0.01 6 normal @a[distance=..40]"),
+                *[
+                    at(18, hit_cmd(7, guard=f"positioned ^ ^1 ^{d} as @a[gamemode=survival,distance=..1.4]"))
+                    for d in (3, 6, 9, 12)
+                ],
+            ],
+        )
+        # 2: FarseerMindShatter (t22 4x4 crush from sides, front/back open ends safe, 8 HP)
+        fn(
+            "farseermindshatter/mark_gap",
+            f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}",
+            f"execute positioned ^ ^ ^4 run tag @a[gamemode=survival,distance=..1.4] add {gap_tag}",
+            f"execute positioned ^ ^ ^8 run tag @a[gamemode=survival,distance=..1.4] add {gap_tag}",
+        )
+        write_move(
+            "FarseerMindShatter",
+            ["playsound minecraft:block.glass.break hostile @a[distance=..40] ~ ~ ~ 1.2 0.6"],
+            [
+                at(22, f"{call}farseermindshatter/mark_gap"),
+                at(22, hit_cmd(8, guard=f"positioned ^ ^1 ^6 as @a[gamemode=survival,tag=!{gap_tag},distance=..2.8]")),
+                at(22, f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}"),
+            ],
+        )
+        # 3: FarseerAfterimage (3 sequential footprint pops t24/30/36 r=1.6, 6 HP)
+        write_move(
+            "FarseerAfterimage",
+            ["playsound minecraft:entity.enderman.teleport hostile @a[distance=..40] ~ ~ ~ 1.1 1.3"],
+            [
+                *[
+                    line
+                    for t, dx, dz in ((24, -2.0, 5), (30, 0.0, 7.5), (36, 2.0, 10))
+                    for line in (
+                        at(t, hit_cmd(6, guard=f"positioned ^{dx:.1f} ^1 ^{dz:.1f} as @a[gamemode=survival,distance=..1.6]")),
+                        at(t, f"particle minecraft:reverse_portal ^{dx:.1f} ^1.0 ^{dz:.1f} 0.6 0.4 0.6 0.05 12 normal @a[distance=..40]"),
+                    )
+                ],
+            ],
+        )
+        # 4: FarseerEclipse (sliding crescent t26/32/38 with lit safe notch, 9 HP)
+        fn(
+            "farseereclipse/mark_gap",
+            f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}",
+            f"execute positioned ^ ^ ^7 run tag @a[gamemode=survival,distance=..1.6] add {gap_tag}",
+        )
+        write_move(
+            "FarseerEclipse",
+            ["playsound minecraft:entity.warden.ambient hostile @a[distance=..44] ~ ~ ~ 1.0 1.4"],
+            [
+                *[
+                    line
+                    for t, dz in ((26, 9.0), (32, 7.0), (38, 5.0))
+                    for line in (
+                        at(t, f"{call}farseereclipse/mark_gap"),
+                        at(t, hit_cmd(9, guard=f"positioned ^ ^1 ^{dz:.1f} as @a[gamemode=survival,tag=!{gap_tag},distance=..3.4]")),
+                        at(t, f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}"),
+                    )
+                ],
+            ],
+        )
+
+    else:  # magnetron
+        # 1: MagnetronMagneticPull (pull t20..30 along rails if OPEN, slam r=2.2 at t32, 6 HP)
+        write_move(
+            "MagnetronMagneticPull",
+            ["playsound minecraft:block.beacon.ambient hostile @a[distance=..40] ~ ~ ~ 1.2 1.4"],
+            [
+                *[
+                    at(t, f"execute as @a[gamemode=survival,distance=2.2..10.0] at @s facing entity @n[type=minecraft:{carrier},tag={cast_tag},distance=..24] feet rotated ~ 0 if block ^ ^ ^0.5 {OPEN} run tp @s ^ ^ ^0.5")
+                    for t in range(20, 31, 2)
+                ],
+                at(32, hit_cmd(6, guard="as @a[gamemode=survival,distance=..2.2]")),
+                at(32, "particle minecraft:electric_spark ~ ~1.0 ~ 1.2 0.5 1.2 0.08 18 normal @a[distance=..40]"),
+            ],
+        )
+        # 2: MagnetronPolarityBeam (t18 8b lightning beam between poles x=-4..4, 8 HP)
+        write_move(
+            "MagnetronPolarityBeam",
+            ["playsound minecraft:entity.lightning_bolt.thunder hostile @a[distance=..44] ~ ~ ~ 0.9 1.3"],
+            [
+                at("0..16", "particle minecraft:electric_spark ^ ^1.2 ^5 2.5 0.2 0.2 0.02 6 normal @a[distance=..40]"),
+                *[
+                    at(18, hit_cmd(8, guard=f"positioned ^{dx:.1f} ^1 ^5 as @a[gamemode=survival,distance=..1.5]"))
+                    for dx in (-4.0, -2.0, 0.0, 2.0, 4.0)
+                ],
+            ],
+        )
+        # 3: MagnetronScrap (t24..52 orbiting ring distance=3.0..5.0, safe close or far, 8 HP)
+        write_move(
+            "MagnetronScrap",
+            ["playsound minecraft:block.iron_block.place hostile @a[distance=..40] ~ ~ ~ 1.2 0.8"],
+            [
+                *[
+                    line
+                    for t in range(24, 53, 4)
+                    for line in (
+                        at(t, hit_cmd(8, guard="as @a[gamemode=survival,distance=3.0..5.0]")),
+                        at(t, "particle minecraft:crit ~ ~1.1 ~ 2.4 0.3 2.4 0.02 10 normal @a[distance=..40]"),
+                    )
+                ],
+            ],
+        )
+        # 4: MagnetronRail (t28 forward shot + t40 rebound along twin rails x=+/-2.2, 9 HP)
+        write_move(
+            "MagnetronRail",
+            ["playsound minecraft:block.anvil.use hostile @a[distance=..40] ~ ~ ~ 1.2 1.2"],
+            [
+                at(28, hit_cmd(9, guard="positioned ^-2.2 ^1 ^6 as @a[gamemode=survival,distance=..1.6]")),
+                at(28, hit_cmd(9, guard="positioned ^2.2 ^1 ^6 as @a[gamemode=survival,distance=..1.6]")),
+                at(40, hit_cmd(9, guard="positioned ^-2.2 ^1 ^4 as @a[gamemode=survival,distance=..1.6]")),
+                at(40, hit_cmd(9, guard="positioned ^2.2 ^1 ^4 as @a[gamemode=survival,distance=..1.6]")),
+                at(40, "particle minecraft:electric_spark ^ ^1.0 ^4 2.2 0.3 1.2 0.08 18 normal @a[distance=..40]"),
+            ],
+        )
+

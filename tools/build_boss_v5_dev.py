@@ -1,6 +1,6 @@
-"""Build isolated Boss V5 Dev pack (14/20 bosses, 78/100 moves — Lux + 3 World Bosses + 10 Wave 3 Dev-Only bosses).
+"""Build isolated Boss V5 Dev pack (20/20 bosses, 100/100 moves — Lux + 3 World Bosses + 16 Dev-Only bosses).
 
-Wave 3 is strictly Part 1 (Dev Combat): zero .bbmodel models or Resource Pack assets are generated.
+Waves 3 & 4 are strictly Part 1 (Dev Combat): zero .bbmodel models or Resource Pack assets are generated.
 Existing V4 rig displays and pose clips are reused through a V4 pose bridge, and every move exposes
 uniform Part 2 modeling hooks under dp_boss/v5/<boss_id>/hook/<move_key>/{begin,tick,clear}.mcfunction.
 """
@@ -16,7 +16,7 @@ import tempfile
 
 import build_boss_v4 as v4
 from build_boss_v5_world import build_world_v5
-from v5_ai import ALL_V5_MOVES, V5Move, WAVE3_BOSS_IDS, emit_boss_ai
+from v5_ai import ALL_V5_MOVES, V5Move, WAVE3_BOSS_IDS, WAVE4_BOSS_IDS, emit_boss_ai
 from v5_dev_bosses import DEV_BOSS_META, DevBossMeta, OPEN, TURN, UID, at, emit_dev_boss_moves
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,6 +66,7 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
             l.replace('"tm.v4.arena"', f'"tm.v4.arena","{boss_tag}"')
             .replace('"tm.v4.anchor"', f'"tm.v4.anchor","{anchor_tag}"')
             for l in lines
+            if not (boss_id == "witch_kaidaia" and l.strip() == "function trip_monogatari:dp_boss/v4/arena/witch_kaidaia/witchsummonsisters")
         ]
     _write(spawn_path, lines)
 
@@ -331,7 +332,7 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
 
 def build_dev_v5(out: Path) -> None:
     build_world_v5(out)
-    for boss_id in WAVE3_BOSS_IDS:
+    for boss_id in (*WAVE3_BOSS_IDS, *WAVE4_BOSS_IDS):
         _build_one_dev_boss(out, boss_id)
 
 

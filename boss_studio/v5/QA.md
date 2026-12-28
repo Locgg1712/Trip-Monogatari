@@ -93,6 +93,23 @@ Tự đánh giá bản dựng không hạt ở góc xiên đạt 7/10 về độ
 - **Còn chờ kiểm chứng thật (`TESTED`):**
   - [ ] Thử trực tiếp `out/boss_v5_dev/` trên Paper 26.3 + Vanilla Client 26.3 (bao gồm chuyển đổi `Shogun` V4 → V5 không chạy trùng, cơ chế `HurtTime` đỡ đòn, mìn `RedstoneMineField`, hút máu `MoscoSiphon`, và ghép model/VFX khi bên dựng giao đủ hook Phần 2).
 
+## V5 · Đợt 4 — Hoàn tất Phần 1 Dev (`20/20` boss · `100/100` chiêu)
+
+**IMPLEMENTED · đã kiểm tra ngoại tuyến (chỉ Phần 1 Dev chiến đấu).** Gói `out/boss_v5_dev/` nay chứa đủ **`20/20` boss · `100/100` chiêu** (`4` boss Wave 1–2 + `16` boss Dev-only Wave 3–4). **Không tạo/sửa file `.bbmodel` hay RP** trong Wave 3–4; toàn bộ `16` boss Dev-only tái dùng pose V4 qua cầu nối `v4.time` và mở **`222` hook Phần 2** (`74 × 3` tại `dp_boss/v5/<boss_id>/hook/<move_key>/{begin,tick,clear}.mcfunction`).
+
+- **6 boss mới đợt 4 (`22` chiêu):** `mimic` (`3`), `royal_guard` (`3`), `witch_kaidaia` (`4`, gồm `WitchSummonSisters` mở màn 1 lần), `fair_challenger` (`4`), `farseer` (`4`), `magnetron` (`4`).
+- **Sửa lỗi AI bổ sung trong đợt 4:**
+  1. Hỗ trợ `unlock="0"` qua `V5State.intro_done` và `tm.v5.intro_done` (`ai/select` + `ai/check_1`): đảm bảo `WitchSummonSisters` luôn chạy đúng 1 lần ở lượt 1 rồi khóa vĩnh viễn; đồng thời gỡ lời gọi `dp_boss/v4/arena/witch_kaidaia/witchsummonsisters` chạy đúp khỏi `spawn/witch_kaidaia.mcfunction` và thêm điều kiện `unless entity` ở `t18`/`t32`.
+  2. Chỉ gán `v5.cd{ult_slot} 200` và kiểm lặp `ult_slot` khi boss thực sự có chiêu `unlock="U"`, tránh khóa nhầm chiêu slot `3` ở các boss 3–4 chiêu.
+- **Kiểm định ngoại tuyến (`tests/check_boss_v5_dev.py`):**
+  - Khớp **`100/100`** chiêu trong `boss_studio/v5/skills.json` qua đủ **`20/20`** boss.
+  - Monte Carlo AI (`30` lượt × `5` nhóm máu × `1`/`3` người): **`16/16` boss Dev-only đạt `100%` ID** (`8/10`–`10/10` đa dạng), `WitchSummonSisters` mở 1 lần lượt 1 và khóa ở các lượt sau (`phase_0_locked`), từ chối **`30/30`** khi trần thấp cho `MegaLeapSlam`, `DevilInfernoDive`, `MoscoLarva`.
+  - Gói ZIP + `dp_lint.py --target 26.3`: **`3159` hàm** `dp_boss/v5/*`, **`222` Part 2 hooks**, **`20` dialog điều khiển**, `0` lỗi `hit_apply` thiếu cổng tick, `0` khoảng trắng kép, `0` lỗi, `0` cảnh báo mới trong `dp_boss/v5/`.
+  - Kiểm tra cơ chế đặc trưng đợt 4: `MimicLeapingChomp` phạt hụt `v5.rec_t 24`, `WitchHexPotion` (`minecraft:poison`), `WitchCovenRitual` (`distance=2.0..4.8` rỗng tâm), `ChallengerDuel` (`tm.v5.in_gap.fair_challenger`), `MagnetronScrap` (`distance=3.0..5.0`), `MagnetronRail` (`matches 28` & `matches 40`).
+- **Còn chờ kiểm chứng thật (`TESTED`):**
+  - [ ] Thử trực tiếp `out/boss_v5_dev/` trên **Paper 26.3 + Vanilla Client 26.3** (đủ 20/20 boss, đặc biệt `WitchSummonSisters` `t18`/`t32`, `Shogun` không chạy trùng V4, phạt hụt `Mimic`/`VoidTwinGate`/`MegaIronCharge`, đa boss cùng khu vực, sát thương sau giáp, MSPT/`spark`).
+  - [ ] Gắn VFX/clip từ bên dựng hình vào `222` hook Phần 2 (và thay 9 `.bbmodel` placeholder Đợt 2 khi hoàn thiện).
+
 ## Công cụ và cách chạy lại
 
 Nguồn [MythicExpansion tại dba9156](https://github.com/Locgg1712/MythicExpansion/tree/dba9156c988348cc42566a184b34373155b78569/.agents/skills) trên nhánh `feat/mc-art-direction-skill-and-env`. Ba skill trong `.agents/skills` gồm `minecraft-rpg-3d-modeling`, `mc-combat-vfx-art-direction` và `mc-classpack-recreation`. Cài trong phạm vi repo. Máy chủ MCP được kiểm tra qua stdio cục bộ, không yêu cầu plugin trên Paper.
