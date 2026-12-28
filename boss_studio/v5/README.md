@@ -24,6 +24,6 @@
 
 - [x] Kiểm tra tên, cổng mở, số lượng theo boss và đối chiếu danh sách V4.
 - [x] Dựng mẫu đá rơi, vòng cảnh báo, miệng phun, đá nguội, mặt trời vỡ và sóng nâng.
-- [ ] Dev dựng một trận Lux thử với lệnh ép chiêu riêng và nút chuyển sang AI tự chọn.
-- [ ] Ghép thân boss, hiệu ứng, va chạm và âm thanh. Kiểm tra một người, tổ đội, trần thấp, hủy lượt và dỡ chunk.
-- [ ] Chốt thời gian né, sát thương sau giáp và lượng thực thể trước khi nhân rộng sang 19 trận còn lại.
+- [x] **IMPLEMENTED (ngoại tuyến):** Dựng trận Lux V5 tách biệt (`tools/build_boss_v5_lux.py --local` → `out/boss_v5_lux/`) gồm AI trọng số thích ứng (`tools/v5_ai.py`), 8 chiêu + `LuxMeteorStompDual`, lệnh ép từng chiêu, nút chuyển Auto/Manual/Debug/Abort qua `dialog/v5_lux_control.json`.
+- [x] **IMPLEMENTED (ngoại tuyến):** Biên dịch 7 đạo cụ Zero-Shader (`tools/v5_props.py`, atlas `64×64` RGBA `v5_lux_atlas.png`) + 8 clip thân Lux tiếp đất (`tools/v5_lux_clips.py`, `18` bộ phận, `718` hàm `dp_boss/v5/lux/*`).
+- [ ] **Chờ Paper 26.3 + Vanilla Client:** Kiểm tra trực tiếp 1 người, tổ đội, trần thấp, hủy lượt, dỡ chunk, sát thương sau giáp, thời gian né và lượng thực thể trước khi nhân rộng sang 19 trận còn lại.

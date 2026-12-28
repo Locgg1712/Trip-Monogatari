@@ -34,5 +34,6 @@ Bảy dự án trong [models/vfx/lux](../../models/vfx/lux) dùng định dạng
 
 - [x] Kịch bản và mô tả đạo cụ cho 100 ID. Có thể dựng lại hai danh mục bằng `python boss_studio/v5/render_catalog.py` từ gốc repo.
 - [x] Nguồn thử bảy model Lux, gồm hai góc khe. Dựng lại bằng `python boss_studio/v5/build_props.py` với Pillow.
-- [ ] Hoàn thiện hoạt ảnh thân boss mới, đạo cụ còn thiếu và kiểm tra trực tiếp trong Blockbench.
-- [ ] Xuất gói tài nguyên, nối timeline với datapack do dev triển khai và kiểm tra trên Paper. Xem [kết quả kiểm tra model V4 và V5](QA.md).
+- [x] Biên dịch 7 đạo cụ Zero-Shader (`tools/v5_props.py`, hỗ trợ `linear` và `catmullrom`, `animate_local` cho từng miệng phun) và 8 clip thân Lux tiếp đất (`tools/v5_lux_clips.py`, `Y ≥ -0.017` BB ở 20 TPS), đóng gói thử riêng tại `out/boss_v5_lux/` (`tools/build_boss_v5_lux.py --local`).
+- [ ] Kiểm tra trực tiếp trong Blockbench và hoàn thiện đạo cụ còn thiếu của 19 boss khác.
+- [ ] Kiểm tra hình ảnh, góc nhìn thấp, nền tuyết, nội suy 2t và độ lệch vùng đánh trên Paper 26.3 + Vanilla Client. Xem [kết quả kiểm tra model V4 và V5](QA.md).
