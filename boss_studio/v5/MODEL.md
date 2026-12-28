@@ -1,0 +1,37 @@
+# Boss V5 · Phần dựng hình
+
+Đọc [kịch bản dev](DEV.md) và [đạo cụ của 100 chiêu](DAO_CU.md). Người dựng hình phụ trách xương, đạo cụ, đường chuyển động nhìn thấy được, màu sắc, tín hiệu âm thanh và bản xem trước. Dev giữ quyền quyết định trúng đòn. Hai bên dùng chung ID chiêu, tick và vị trí khóa. Không đưa file bbmodel vào thư mục datapack.
+
+## Bộ mẫu đầu tiên của Lux
+
+Sáu dự án trong `props/` dùng định dạng Blockbench 5 Free Model, atlas pixel 64×64 nhúng sẵn. Tọa độ tính theo đơn vị Blockbench, 16 đơn vị tương ứng một khối. Mỗi file có một clip cục bộ. Tick toàn trận bằng tick đầu của đạo cụ cộng tick cục bộ. Không cộng chuyển động từ hai nguồn.
+
+| Mẫu | Căn chuyển động | Mốc giao cho dev |
+|---|---|---|
+| lux_warning | Viền ngoài đứng yên, vòng trong co. Tâm sàn P, nhấc nhẹ để tránh trùng mặt. | t8–44. Bán kính ngoài 56 đơn vị. |
+| lux_meteor | Xoay lõi đá quanh ba trục. Dev điều khiển tọa độ rơi theo parabol. | t20–44. Tắt khi đá chạm P, phát nổ cùng tick. |
+| lux_vent | Miệng nở, cột nham dâng rồi hạ, vành đá co. | Khởi tạo ở t12, 24, 36. Đỉnh phun tại tick cục bộ 20. |
+| lux_shelter | Đá nguội có viền lam trắng nhấp nhẹ. | Thay từng miệng sau 32t cục bộ. Kiểm tra che chắn bằng hộp 2,4 × 2 × 2,4 trong logic. |
+| lux_fractured_sun | Vành nhật hoa quay, bốn mảnh trượt bung. | t0–40. Dựng mặt đĩa lên theo trục X, đặt sau lưng boss, không che khe né. |
+| lux_uplift | Sóng tròn hở hai khe theo trục Z cục bộ, tăng bán kính. | t40–54. Xoay theo trục khe. Bản mẫu cố định khe xấp xỉ 50°. Cần biến thể 70° nếu thiếu đá. |
+
+Đây là nguồn biên tập thử. Để đưa vào game, chia xương thành part tương thích trình biên dịch trong `tools/v4_rig.py`, kiểm tra giới hạn kích thước và góc xoay khi xuất sang item model. Gộp part tĩnh, không biến từng cube thành một entity. Dùng một resource pack Zero-Shader. Chuyển động của gốc lấy từ datapack, dùng nội suy cho từng part, không dùng nhiều hạt để che lỗi lệch nhịp.
+
+## Cách phân biệt ba tư thế Lux từ xa
+
+- **Núi Lửa** — Trọng lượng dồn về trước, đầu gần chạm đất, chân sau bám sàn, đuôi căng thẳng. Vạch nứt khởi phát từ cằm. Âm đá nghiến sâu, hơi phụt theo ba nhịp.
+- **Thiên Thạch** — Vai trái chìm, chân phải nhấc tách nền, đuôi vung ngang cân bằng. Khi dậm chân, đầu ngẩng nhìn trời. Tách rõ tiếng giẫm nhỏ và tiếng đá nổ lớn sau đó.
+- **Đại Họa** — Dựng cả thân trên, hai chân trước nhấc cùng lúc, xương sườn mở, đuôi chống trụ. Nện cả hai chân đúng t40, gục đầu hồi phục. Khe trú vẫn nhìn thấy ngay khi mặt trời vỡ.
+
+## Quy trình giao từng đợt
+
+1. Chốt bản phác ở ba góc nhìn trước, ngang và góc người chơi dưới chân. Đặt cạnh nhau bốn khung chuẩn bị, khóa hướng, tiếp xúc và hồi. Nếu hai chiêu có cùng dáng ở khung khóa hướng thì sửa xương trụ hoặc đường chuyển động trước khi thêm hạt.
+2. Dựng Lux trước, sau đó Void Worm, Tremorzilla, Hullbreaker, rồi các nhóm còn lại. Mỗi lần giao có file nguồn, tên xương, điểm neo, chiều quay, đoạn clip, biến thể vật thể và ảnh mốc tiếp xúc. Thử bản không có hạt và bản giảm âm.
+3. Đối chiếu mốc với dev ở 20 TPS, sau đó kiểm tra trên Paper với Vanilla Client. Sai lệch hình so với vùng trúng mục tiêu tối đa 1 nhịp cập nhật 2t. Vật thể không xuyên mặt đất, đá không lơ lửng, tuyết hoặc nền dốc không nuốt cảnh báo.
+
+## Tiến độ
+
+- [x] Kịch bản và mô tả đạo cụ cho 100 ID. Có thể dựng lại hai danh mục bằng `python boss_studio/v5/render_catalog.py` từ gốc repo.
+- [x] Nguồn thử sáu đạo cụ Lux. Dựng lại bằng `python boss_studio/v5/build_props.py` với Pillow.
+- [ ] Hoàn thiện hoạt ảnh thân boss mới, đạo cụ còn thiếu, biến thể góc khe và kiểm tra trực tiếp trong Blockbench.
+- [ ] Xuất gói tài nguyên, nối timeline với datapack do dev triển khai và kiểm tra trên Paper. Chưa thay đổi V4.

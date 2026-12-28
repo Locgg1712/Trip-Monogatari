@@ -1,0 +1,843 @@
+# 100 chiêu · Bản giao dev
+
+Đọc [quy tắc chọn chiêu và ba kịch bản Lux](DEV.md) trước khi triển khai. Các mốc và lượng máu đều là đề xuất V5. Mỗi mục ghi tick tiếp xúc sớm nhất, hồi riêng và trần HP mỗi người mỗi lượt. Mốc t0 là lúc bắt đầu báo đòn, 20t tương đương một giây. Cổng mở tích lũy. P2 dưới 65%, P3 dưới 35%. Thứ tự dưới đây chỉ để tra cứu.
+
+## 01 · Mimic (3)
+
+### 001 · Quất Lưỡi · `MimicTongueLash`
+
+**Dựng lại · P1 · t16 · CD 6s · ≤7 HP**
+
+- **Ưu tiên** — Đứng trước ≤6.
+- **Diễn biến** — Nắp hé hai nhịp, móc lưỡi thẳng rộng 1 rồi cuộn về kéo 1,5 khối.
+- **Đối phó** — Bước khỏi đường nhớt, cột chặn lưỡi.
+
+### 002 · Nhảy Vồ Ngoạm · `MimicLeapingChomp`
+
+**Dựng lại · P1 · t24 · CD 9s · ≤9 HP**
+
+- **Ưu tiên** — Mục tiêu lùi 3–5.
+- **Diễn biến** — Rương ép dẹt rồi bật như lò xo, ngoạm tại bóng vuông cạnh 3.
+- **Đối phó** — Chạy chéo, hụt thì hàm mắc đất 24t.
+
+### 003 · Mưa tiền giả · `MimicCoinTrap`
+
+**Mới · P2 · t22 · CD 10s · ≤6 HP**
+
+- **Ưu tiên** — Người chơi đứng yên hoặc vừa thoát móc.
+- **Diễn biến** — Nôn 5 đồng xu theo quạt, 2 đồng dựng đứng mọc răng cắn bán kính 1,2 sau tiếng leng keng.
+- **Đối phó** — Đứng cạnh đồng nằm, tránh mép dựng.
+
+## 02 · Royal Guard (3)
+
+### 004 · Đâm Thương Hoàng Gia · `GuardSpearThrust`
+
+**Dựng lại · P1 · t16 · CD 7s · ≤8 HP**
+
+- **Ưu tiên** — Trước mặt ≤5.
+- **Diễn biến** — Hạ mũi giáo ngang vai, đâm hành lang 1,2 × 5 rồi giật cán về.
+- **Đối phó** — Lách ngang đầu giáo, đánh sườn.
+
+### 005 · Tường Khiên Phalanx · `GuardPhalanxWall`
+
+**Dựng lại · P1 · t20 · CD 11s · ≤6 HP**
+
+- **Ưu tiên** — Bị áp sát ≤4.
+- **Diễn biến** — Đóng khiên, hai khiên phụ mở cánh, đẩy mặt trận rộng 5 tiến 3.
+- **Đối phó** — Vòng sau trước khi hai cánh khép.
+
+### 006 · Cắm cờ giữ đất · `GuardBannerPin`
+
+**Mới · P2 · t24 · CD 10s · ≤8 HP**
+
+- **Ưu tiên** — Có chỗ sau mục tiêu 2 khối.
+- **Diễn biến** — Ném cờ tới dấu chữ thập, cán cắm phát sóng hình nêm hướng về lính gác dài 5.
+- **Đối phó** — Chui ra sau cờ để né sóng.
+
+## 03 · Tam Tỷ Phù Thủy (4)
+
+### 007 · Gọi Tam Tỷ · `WitchSummonSisters`
+
+**Dựng lại · Mở màn · t0 · CD 0s · ≤0 HP**
+
+- **Ưu tiên** — Chỉ lúc Kaidaia xuất hiện.
+- **Diễn biến** — Trải hai trang sách, bóng hai chị em bước ra hai phía sau 18 và 32t.
+- **Đối phó** — Cửa sổ áp sát, không gây sát thương.
+
+### 008 · Lọ Độc Nguyền · `WitchHexPotion`
+
+**Dựng lại · P1 · t26 · CD 7s · ≤6 HP**
+
+- **Ưu tiên** — Malificaia thấy mục tiêu 4–12.
+- **Diễn biến** — Quăng lọ theo parabol, vỡ thành vệt độc dài 4 theo hướng bay, độc I 2 giây.
+- **Đối phó** — Rời bóng lọ sang bên.
+
+### 009 · Nghi Lễ Hắc Ám · `WitchCovenRitual`
+
+**Dựng lại · P1 · t24 · CD 11s · ≤8 HP**
+
+- **Ưu tiên** — Sylvanaia có đồng minh còn sống.
+- **Diễn biến** — Ba nến thắp dần quanh mục tiêu, đốt cạnh tam giác dài 5, tâm rỗng.
+- **Đối phó** — Ở tâm hoặc ngắt người niệm trước nến cuối.
+
+### 010 · Lời thề song ảnh · `WitchMirrorDebt`
+
+**Mới · P2 · t26 · CD 12s · ≤7 HP**
+
+- **Ưu tiên** — Hai chị em cách 4–10.
+- **Diễn biến** — Kaidaia nối bóng hai người, đường chỉ rộng 1 quét sang phải 2 khối theo mũi tên rồi đứt.
+- **Đối phó** — Đi sang mé trái hoặc ra ngoài hai đầu.
+
+## 04 · Fair Challenger (4)
+
+### 011 · Trảm Vương Quyền · `ChallengerRoyalCleave`
+
+**Dựng lại · P1 · t18 · CD 7s · ≤8 HP**
+
+- **Ưu tiên** — Trong 4 khối.
+- **Diễn biến** — Tung vương miện rồi vung kiếm ngang cung 130° theo tay bắt.
+- **Đối phó** — Đi qua vai cầm kiếm.
+
+### 012 · Đâm Phán Quyết · `ChallengerJudgmentThrust`
+
+**Dựng lại · P1 · t20 · CD 10s · ≤9 HP**
+
+- **Ưu tiên** — Có người mang dấu ở 3–6.
+- **Diễn biến** — Chĩa chuôi vào người có dấu, lao theo dải caro rộng 1,5, dừng ở tường.
+- **Đối phó** — Rời đường khi dấu đóng lại.
+
+### 013 · Cán cân lệch · `ChallengerScale`
+
+**Mới · P2 · t22 · CD 10s · ≤7 HP**
+
+- **Ưu tiên** — Mục tiêu liên tục đánh cùng bên.
+- **Diễn biến** — Hai đĩa cân hiện trái phải, đĩa chìm đập hình vuông 3×3.
+- **Đối phó** — Đổi sang đĩa nổi khi nghe xích.
+
+### 014 · Sàn đấu danh dự · `ChallengerDuel`
+
+**Mới · P2 · t28 · CD 12s · ≤8 HP**
+
+- **Ưu tiên** — Có sân trống bán kính 5.
+- **Diễn biến** — Cắm kiếm, dựng hàng cờ tròn co từ 5 xuống 2 trong 20t, để cổng rộng 3.
+- **Đối phó** — Đi qua cổng có cờ trắng, trúng đẩy vào giữa.
+
+## 05 · Farseer (4)
+
+### 015 · Tia Tâm Linh · `FarseerPsychicBeam`
+
+**Dựng lại · P1 · t18 · CD 7s · ≤7 HP**
+
+- **Ưu tiên** — Đường nhìn dài 5–14.
+- **Diễn biến** — Ba mắt xếp hàng, chỉ mắt đồng tử dọc bắn tia rộng 1 tới dấu cuối.
+- **Đối phó** — Đọc đồng tử, né ngang hoặc núp.
+
+### 016 · Nghiền Nát Tâm Trí · `FarseerMindShatter`
+
+**Dựng lại · P1 · t22 · CD 11s · ≤8 HP**
+
+- **Ưu tiên** — Mục tiêu trong 9.
+- **Diễn biến** — Hai bàn tay bóp khối kính bao vùng 4×4 từ hai bên.
+- **Đối phó** — Thoát theo hai đầu hở.
+
+### 017 · Ký ức méo · `FarseerAfterimage`
+
+**Mới · P2 · t24 · CD 10s · ≤6 HP**
+
+- **Ưu tiên** — Có lịch sử đi bộ 2 giây.
+- **Diễn biến** — Chiếu ba bóng tại vị trí cũ cách nhau ≥2, bóp vỡ lần lượt cách 6t, bán kính 1,3.
+- **Đối phó** — Đừng chạy ngược dấu chân.
+
+### 018 · Nhật thực giả · `FarseerEclipse`
+
+**Mới · P2 · t26 · CD 12s · ≤9 HP**
+
+- **Ưu tiên** — Người chơi giữ khoảng cách >6.
+- **Diễn biến** — Khép mí trên cao, bóng hình lưỡi liềm rộng 2 trượt 6 về phía boss.
+- **Đối phó** — Đi xuyên phần khuyết có ánh sáng.
+
+## 06 · Magnetron (4)
+
+### 019 · Lực Hút Từ Trường · `MagnetronMagneticPull`
+
+**Dựng lại · P1 · t20 · CD 8s · ≤6 HP**
+
+- **Ưu tiên** — Mục tiêu 3–10, đường thoáng.
+- **Diễn biến** — Xoay lõi hút mạt sắt, kéo nhẹ theo ba đường ray, ép ở đầu ray bán kính 2.
+- **Đối phó** — Cắt ngang ray hoặc dùng vật chắn.
+
+### 020 · Tia Phân Cực Sấm Sét · `MagnetronPolarityBeam`
+
+**Dựng lại · P1 · t18 · CD 11s · ≤8 HP**
+
+- **Ưu tiên** — Hai cực còn hoạt động.
+- **Diễn biến** — Hai vai đổi dấu, phóng điện dọc đoạn nối hai cọc cách 8.
+- **Đối phó** — Ra khỏi vạch nối rộng 1,5.
+
+### 021 · Vệ tinh sắt vụn · `MagnetronScrap`
+
+**Mới · P2 · t24 · CD 10s · ≤8 HP**
+
+- **Ưu tiên** — Có khoảng trống quanh boss.
+- **Diễn biến** — Tháo ba tấm giáp, quay một lượt ở bán kính 4 trong 32t, mỗi tấm dài 2.
+- **Đối phó** — Áp sát lõi hoặc lùi xa >5.
+
+### 022 · Đường ray đảo cực · `MagnetronRail`
+
+**Mới · P2 · t28 · CD 12s · ≤9 HP**
+
+- **Ưu tiên** — Người chơi chạy thẳng ≥3 khối.
+- **Diễn biến** — Dựng hai ray dài 9, viên thép chạy tới rồi bật về sau 12t.
+- **Đối phó** — Ra ngoài hai ray, đừng quay lại theo viên thép.
+
+## 07 · Mega Knight (5)
+
+### 023 · Nhảy Đập Chùy · `MegaLeapSlam`
+
+**Dựng lại · P1 · t24 · CD 9s · ≤10 HP**
+
+- **Ưu tiên** — Khoảng 3–6, trần cao.
+- **Diễn biến** — Nhún gối bật cao, hai chùy chạm đất tạo dấu đôi bán kính 2 ở điểm rơi.
+- **Đối phó** — Lách ngang khỏi cả hai bóng.
+
+### 024 · Xung Phong Thiết Giáp · `MegaIronCharge`
+
+**Dựng lại · P1 · t18 · CD 12s · ≤9 HP**
+
+- **Ưu tiên** — Đường thẳng 5 khối.
+- **Diễn biến** — Khóa vai, kéo tia lửa rồi húc rộng 2, vấp khi gặp trụ.
+- **Đối phó** — Dụ vào trụ để có 30t phản công.
+
+### 025 · Liên Hoàn Địa Chấn · `MegaQuakeCombo`
+
+**Dựng lại · Dưới 45% · t28 · CD 24s · ≤12 HP**
+
+- **Ưu tiên** — Đủ sân 10 khối.
+- **Diễn biến** — Đánh ba nhịp trái, phải, giữa cách 10t, từng dải rộng 3, vạch đánh số hiện trước.
+- **Đối phó** — Bước vào dải vừa nổ.
+
+### 026 · Xích thu chùy · `MegaChain`
+
+**Mới · P2 · t22 · CD 9s · ≤7 HP**
+
+- **Ưu tiên** — Đối thủ đứng xa 5–9.
+- **Diễn biến** — Ném chùy qua vai, đầu chùy mắc đất rồi kéo xích quét chéo rộng 1,5 ở t34.
+- **Đối phó** — Đi về phía ngoài khuỷu tay.
+
+### 027 · Phá vòng vây · `MegaBuckler`
+
+**Mới · P3 · t26 · CD 11s · ≤10 HP**
+
+- **Ưu tiên** — Bị bám sau hoặc bị vây.
+- **Diễn biến** — Khóa hai chùy thành trục, xoay 270° bán kính 4, chừa góc 90° có khói trắng.
+- **Đối phó** — Chạy theo hướng khói hoặc thoát bán kính.
+
+## 08 · Redstone Golem (5)
+
+### 028 · Đập Đất Lõi Redstone · `RedstoneSlam`
+
+**Dựng lại · P1 · t16 · CD 8s · ≤9 HP**
+
+- **Ưu tiên** — Mục tiêu ≤6.
+- **Diễn biến** — Đấm một tay, khe đỏ chạy chữ T dài 6, nổ dọc dây khi tay chạm đất.
+- **Đối phó** — Bước ra khỏi dây.
+
+### 029 · Bãi Mìn Redstone · `RedstoneMineField`
+
+**Dựng lại · P1 · t26 · CD 12s · ≤7 HP**
+
+- **Ưu tiên** — Mục tiêu chạy liên tục.
+- **Diễn biến** — Vai nhả ba mìn theo tam giác, sau khi bật chốt chỉ nổ khi tới gần 1,5 trong 60t.
+- **Đối phó** — Lách qua chỗ trống, hủy khi hết giờ.
+
+### 030 · Quá Tải Lõi Lò · `RedstoneOverload`
+
+**Dựng lại · Dưới 45% · t32 · CD 26s · ≤12 HP**
+
+- **Ưu tiên** — Ít nhất hai nhánh mạch thông.
+- **Diễn biến** — Mở lồng ngực, tụ điện, phóng dọc ba đường dây dài 10 cách 6t, một nhánh ngắt mạch.
+- **Đối phó** — Theo đường dây tối có vết đứt.
+
+### 031 · Tường piston · `RedstonePiston`
+
+**Mới · P2 · t20 · CD 10s · ≤8 HP**
+
+- **Ưu tiên** — Có hai mép sân cách 6.
+- **Diễn biến** — Kéo cần, hai dãy piston lao vào tâm, mỗi bên thiếu một ô rộng 2 cùng hàng.
+- **Đối phó** — Đứng thẳng hàng ô khuyết.
+
+### 032 · Cầu chì cuối · `RedstoneFuse`
+
+**Mới · P3 · t24 · CD 12s · ≤8 HP**
+
+- **Ưu tiên** — Có mìn còn lại hoặc sàn trống 6×4.
+- **Diễn biến** — Chuyển nguồn từ ngực vào cầu chì, đốt đường chữ Z qua mìn, thay mìn bằng chốt tạm nếu thiếu.
+- **Đối phó** — Cắt qua đoạn đã cháy, không kích nổ mìn hai lần.
+
+## 09 · Shogun (5)
+
+### 033 · Lướt Cư Hợp · `ShogunIaidoDash`
+
+**Dựng lại · P1 · t16 · CD 8s · ≤9 HP**
+
+- **Ưu tiên** — Mục tiêu 3,5–6.
+- **Diễn biến** — Ngón cái đẩy kiếm khỏi vỏ, lướt theo vệt mực dài 6 rồi tra kiếm.
+- **Đối phó** — Bước vuông góc vệt mực.
+
+### 034 · Phản Đòn Kiếm Thánh · `ShogunParryCounter`
+
+**Dựng lại · P1 · t16 · CD 11s · ≤8 HP**
+
+- **Ưu tiên** — Đối thủ đánh cận chiến.
+- **Diễn biến** — Dựng kiếm trước ngực, t16–39 đỡ chính diện, chỉ phản một lần khi bị đánh trong 5.
+- **Đối phó** — Ngừng đánh hoặc đánh sau lưng để phá thế.
+
+### 035 · Huyết Phong Bão Kiếm · `ShogunCrimsonStorm`
+
+**Dựng lại · Dưới 45% · t32 · CD 24s · ≤12 HP**
+
+- **Ưu tiên** — Sân đủ 11 khối.
+- **Diễn biến** — Rút sáu kiếm trên trời, từng hàng đổ xuống làn đã kẻ, sau 20t lao kết thúc giữa sân.
+- **Đối phó** — Giữ làn không có bóng kiếm rồi rời trục giữa.
+
+### 036 · Vết cắt muộn · `ShogunSheath`
+
+**Mới · P2 · t22 · CD 10s · ≤8 HP**
+
+- **Ưu tiên** — Người chơi vừa lăn ra khỏi tầm.
+- **Diễn biến** — Vẽ chữ X cạnh 5 trên mặt đất, lưỡi gió chỉ xuất hiện khi nghe tiếng tra kiếm.
+- **Đối phó** — Đứng giữa hai nét, né theo âm thanh.
+
+### 037 · Trăng đáy nước · `ShogunMoon`
+
+**Mới · P3 · t26 · CD 12s · ≤10 HP**
+
+- **Ưu tiên** — Có khoảng trống hai bên.
+- **Diễn biến** — Hai bóng quỳ trái phải cách 4, bóng có bao kiếm thật thực hiện nhát chéo dài 7.
+- **Đối phó** — Xem bóng đổ của bao kiếm rồi sang bên giả.
+
+## 10 · The Immortal (5)
+
+### 038 · Độn Thổ Tập Kích · `ImmortalBurrowAmbush`
+
+**Dựng lại · P1 · t24 · CD 9s · ≤8 HP**
+
+- **Ưu tiên** — Sàn liền 6 khối.
+- **Diễn biến** — Chui xuống, gờ đất chạy tới dấu móng, trồi lên bán kính 2 và làm chậm 1 giây.
+- **Đối phó** — Rời dấu móng, không đuổi theo gờ đất.
+
+### 039 · Cắn Xé Linh Hồn · `ImmortalSoulBite`
+
+**Dựng lại · P1 · t16 · CD 11s · ≤8 HP**
+
+- **Ưu tiên** — Đứng gần trong 4.
+- **Diễn biến** — Hàm dưới tách đôi, cắn hình nêm 70°, hồi 2 HP cho boss nếu trúng.
+- **Đối phó** — Vòng phía má hoặc chắn bằng khiên.
+
+### 040 · Sóng Bất Tử · `ImmortalUndyingSurge`
+
+**Dựng lại · Dưới 45% · t30 · CD 24s · ≤11 HP**
+
+- **Ưu tiên** — Sân rộng 9.
+- **Diễn biến** — Cởi lớp da đá, ba vỏ rỗng rạn từ trong rồi vỡ bán kính 2,5 cách nhau 8t.
+- **Đối phó** — Chạy qua vỏ vừa vỡ, phần lõi đứng yên.
+
+### 041 · Mộ níu chân · `ImmortalGrasp`
+
+**Mới · P2 · t20 · CD 9s · ≤7 HP**
+
+- **Ưu tiên** — Mục tiêu đứng một chỗ ≥16t.
+- **Diễn biến** — Hai tay xương trồi trước và sau, khép hành lang 2×4, trúng làm chậm 1 giây.
+- **Đối phó** — Bước ngang theo khe ngón cái.
+
+### 042 · Lột xác · `ImmortalHusk`
+
+**Mới · P3 · t26 · CD 12s · ≤9 HP**
+
+- **Ưu tiên** — Có chỗ trống phía sau boss.
+- **Diễn biến** — Bỏ lại xác giả quỳ gối, thân thật lùi 4, xác đổ về hướng đầu lâu dài 5.
+- **Đối phó** — Đứng về phía gót chân xác.
+
+## 11 · Grimgar (5)
+
+### 043 · Chùy Nghiền Địa Chấn · `GrimgarEarthquakeSmash`
+
+**Dựng lại · P1 · t20 · CD 8s · ≤9 HP**
+
+- **Ưu tiên** — Cự ly 3–7.
+- **Diễn biến** — Nhấc chùy hai tay, nện làm đá bật theo ba nhánh dài 7.
+- **Đối phó** — Chạy vào khe giữa các nhánh.
+
+### 044 · Bổ Rìu Cuồng Nộ · `GrimgarFrenzyCleave`
+
+**Dựng lại · P1 · t18 · CD 10s · ≤8 HP**
+
+- **Ưu tiên** — Người chơi bám sườn ≤5.
+- **Diễn biến** — Đổi tay cầm rìu, bổ chéo rồi kéo lưỡi ngược sau 12t theo cùng vết.
+- **Đối phó** — Vượt qua phía cán rìu.
+
+### 045 · Chiến Tướng Càn Quét · `GrimgarWarlordRampage`
+
+**Dựng lại · Dưới 45% · t30 · CD 22s · ≤12 HP**
+
+- **Ưu tiên** — Có ít nhất hai đường chạy 8.
+- **Diễn biến** — Thổi tù và, chạy hai cạnh chữ L và nện góc cuối bán kính 2.
+- **Đối phó** — Rời đường chạy ở góc vuông đã kẻ.
+
+### 046 · Nhổ đá ném · `GrimgarBoulder`
+
+**Mới · P2 · t22 · CD 9s · ≤8 HP**
+
+- **Ưu tiên** — Mục tiêu xa 6–11.
+- **Diễn biến** — Xắn đá bằng rìu rồi ném sệt, đá nảy tại hai dấu lõm cách 4, t22 và t34.
+- **Đối phó** — Đứng lệch trục nảy.
+
+### 047 · Trống trận · `GrimgarDrum`
+
+**Mới · P3 · t24 · CD 12s · ≤9 HP**
+
+- **Ưu tiên** — Địch đứng rải hoặc giữ xa.
+- **Diễn biến** — Đập trống hông ba lần, sóng thấp lần lượt quét ba cung 80° khác nhau mỗi 10t.
+- **Đối phó** — Đi theo phần đã quét, chừa một góc yên.
+
+## 12 · Morbex (5)
+
+### 048 · Loạt Đạn Kinh Hoàng · `MorbexDreadBarrage`
+
+**Dựng lại · P1 · t20 · CD 8s · ≤7 HP**
+
+- **Ưu tiên** — Tầm 5–14.
+- **Diễn biến** — Mở quạt sọ, bắn năm viên theo nan cách 15°, bỏ trống một nan đánh dấu trước.
+- **Đối phó** — Luồn khoảng hở, đạn không bẻ lái.
+
+### 049 · Nghi Lễ Hư Không · `MorbexVoidRitual`
+
+**Dựng lại · P1 · t26 · CD 11s · ≤9 HP**
+
+- **Ưu tiên** — Sàn thoáng 6×6.
+- **Diễn biến** — Đặt bốn ấn, lần lượt nối hai đường chéo rồi kéo vào giữa sau 12t.
+- **Đối phó** — Ra ngoài hình vuông trước khi dây rút.
+
+### 050 · Gặt Hái Linh Hồn · `MorbexSoulHarvest`
+
+**Dựng lại · Dưới 45% · t32 · CD 24s · ≤11 HP**
+
+- **Ưu tiên** — Mục tiêu có lịch sử di chuyển.
+- **Diễn biến** — Giật bóng khỏi chân người chơi, lưỡi hái đi theo đường từ bóng về boss rộng 2.
+- **Đối phó** — Tách ngang khỏi đường đã khóa, trúng hồi cho boss 2 HP.
+
+### 051 · Đèn lạc hồn · `MorbexLantern`
+
+**Mới · P2 · t22 · CD 9s · ≤7 HP**
+
+- **Ưu tiên** — Có khoảng trống sau mục tiêu.
+- **Diễn biến** — Đèn treo sau lưng bắn chùm tam giác về phía boss dài 7.
+- **Đối phó** — Đi ra sau đèn khi nghe kính rung.
+
+### 052 · Thuế linh hồn · `MorbexTithe`
+
+**Mới · P3 · t26 · CD 12s · ≤9 HP**
+
+- **Ưu tiên** — Người chơi tụ lại hoặc solo đứng gần.
+- **Diễn biến** — Cán cân kéo hai quả cầu từ mép vào giữa qua đường thẳng dài 10, nổ tại điểm gặp.
+- **Đối phó** — Núp sau trụ hoặc tránh tâm cân 2 khối.
+
+## 13 · Blighted Marrow (5)
+
+### 053 · Bùng Nổ Dịch Bệnh · `MarrowPlagueNova`
+
+**Dựng lại · P1 · t22 · CD 8s · ≤7 HP**
+
+- **Ưu tiên** — Cận chiến ≤5.
+- **Diễn biến** — Lồng ngực mở phun bào tử theo hướng gió hình quạt 100°, để vệt bệnh 30t.
+- **Đối phó** — Di chuyển ngược gió nhìn theo lá.
+
+### 054 · Chém Mục Rữa · `MarrowBlightCleave`
+
+**Dựng lại · P1 · t16 · CD 10s · ≤8 HP**
+
+- **Ưu tiên** — Mục tiêu trước mặt ≤5.
+- **Diễn biến** — Cẳng tay mọc lưỡi xương, chém thấp cung 100°, sẹo đất tồn tại 12t.
+- **Đối phó** — Lùi qua mũi xương hoặc vòng phải.
+
+### 055 · Bão Ôn Dịch · `MarrowPestilenceStorm`
+
+**Dựng lại · Dưới 45% · t32 · CD 24s · ≤11 HP**
+
+- **Ưu tiên** — Sân rộng 10.
+- **Diễn biến** — Thả hai đám mây trôi ngược chiều cách nhau một hành lang rộng 3, mỗi đám đi 8 trong 40t.
+- **Đối phó** — Đi theo dải hoa trắng giữa mây.
+
+### 056 · Kén ký sinh · `MarrowPods`
+
+**Mới · P2 · t24 · CD 10s · ≤7 HP**
+
+- **Ưu tiên** — Có đường chạy trống ≥6.
+- **Diễn biến** — Ba kén phồng cạnh đường người chơi vừa qua, nổ riêng sau 24, 34, 44t bán kính 2.
+- **Đối phó** — Tách khỏi kén nhấp nháy, đừng tụ cùng đồng đội.
+
+### 057 · Ghép xương · `MarrowGraft`
+
+**Mới · P3 · t28 · CD 12s · ≤9 HP**
+
+- **Ưu tiên** — Có hai bên sườn trống.
+- **Diễn biến** — Hai hàng xương sườn dựng từ đất, khép thành lồng 6×4 chừa hai cửa so le rộng 2.
+- **Đối phó** — Thoát qua cửa viền sáng.
+
+## 14 · Blazing Devil (5)
+
+### 058 · Đinh Ba Địa Ngục · `DevilHellfireTrident`
+
+**Dựng lại · P1 · t20 · CD 8s · ≤9 HP**
+
+- **Ưu tiên** — Mục tiêu xa 5–12.
+- **Diễn biến** — Xoay đinh ba rồi phóng, cắm tại dấu, phụt lửa ba nhánh dài 3 sau 10t.
+- **Đối phó** — Lách thân lao rồi rời hướng ba ngạnh.
+
+### 059 · Lao Xuống Hỏa Ngục · `DevilInfernoDive`
+
+**Dựng lại · P1 · t26 · CD 11s · ≤10 HP**
+
+- **Ưu tiên** — Trần trống ≥5.
+- **Diễn biến** — Khép cánh lao xéo qua dải 2×8, trượt thêm 2 khối có báo trước.
+- **Đối phó** — Rời vệt cháy theo phương ngang.
+
+### 060 · Tân Tinh Lưu Huỳnh · `DevilBrimstoneNova`
+
+**Dựng lại · Dưới 45% · t30 · CD 24s · ≤12 HP**
+
+- **Ưu tiên** — Còn chỗ trong vòng 12.
+- **Diễn biến** — Nén lửa vào ngực, bung ba cánh hoa dài 10, xoay thêm 30° và bung lần hai t46.
+- **Đối phó** — Bước vào khe cánh rồi đổi theo chỉ hướng.
+
+### 061 · Ấn móng quỷ · `DevilBrand`
+
+**Mới · P2 · t22 · CD 9s · ≤7 HP**
+
+- **Ưu tiên** — Người chơi bám phía sau.
+- **Diễn biến** — Quật đuôi in móng ba ngón, lửa chạy từ gót tới đầu từng ngón dài 6.
+- **Đối phó** — Né sang khoảng giữa hai ngón.
+
+### 062 · Lò rèn xiềng · `DevilKiln`
+
+**Mới · P3 · t26 · CD 12s · ≤9 HP**
+
+- **Ưu tiên** — Hai điểm cách 8 có đường nhìn.
+- **Diễn biến** — Kéo xích rực từ hai cổng bên sườn, một đoạn nguội dài 3 đi theo xích.
+- **Đối phó** — Bám sát mắt xích đen có đinh trắng.
+
+## 15 · The Forsaken (6)
+
+### 063 · Tiếng Thét Sóng Âm · `ForsakenSonicScreech`
+
+**Dựng lại · P1 · t20 · CD 8s · ≤8 HP**
+
+- **Ưu tiên** — Có tiếng động ≤15.
+- **Diễn biến** — Tai mở theo âm gần nhất, gào hình nón 60° dài 12, bụi trần rơi theo hướng.
+- **Đối phó** — Núp sau vật cản hoặc rời hình nón.
+
+### 064 · Vồ Bóng Tối · `ForsakenShadowPounce`
+
+**Dựng lại · P1 · t26 · CD 11s · ≤9 HP**
+
+- **Ưu tiên** — Có mục tiêu gây tiếng cách 4–8.
+- **Diễn biến** — Gồng vai, phóng thấp tới vệt cào cuối cùng bán kính 2.
+- **Đối phó** — Rời vệt cào rồi đi khom.
+
+### 065 · Bóng Tối Vực Thẳm · `ForsakenAbyssalDarkness`
+
+**Dựng lại · Dưới 45% · t34 · CD 24s · ≤11 HP**
+
+- **Ưu tiên** — Có điểm phát âm trong 14.
+- **Diễn biến** — Bịt mắt, tắt ánh trên thân, quét ba sóng từ nguồn âm cách 12t, giữ lối thoát rộng 3.
+- **Đối phó** — Đi khom qua khe có bụi trắng, nguồn âm đã khóa.
+
+### 066 · Dội âm · `ForsakenEcho`
+
+**Mới · P2 · t20 · CD 8s · ≤6 HP**
+
+- **Ưu tiên** — Có tường cách 3–9.
+- **Diễn biến** — Gõ móng vào đá, âm phản xạ một lần theo đường gấp góc rộng 1,5.
+- **Đối phó** — Tránh cả tia tới và tia bật có vạch đứt.
+
+### 067 · Chuông mồi · `ForsakenBell`
+
+**Mới · P2 · t26 · CD 12s · ≤8 HP**
+
+- **Ưu tiên** — Có ít nhất hai vị trí gây tiếng gần đây hoặc solo chạy xa.
+- **Diễn biến** — Treo hai chuông, chỉ chuông rung có quả lắc thả xuống và nổ âm bán kính 3.
+- **Đối phó** — Nhìn quả lắc, tránh nhầm chuông câm.
+
+### 068 · Chôn tiếng động · `ForsakenBurial`
+
+**Mới · P3 · t24 · CD 10s · ≤9 HP**
+
+- **Ưu tiên** — Mục tiêu vừa chạy trên nền cứng.
+- **Diễn biến** — Cắm móng xuống nền, bốn cột bụi đội lên theo dấu chạy gần nhất cách 6t.
+- **Đối phó** — Quay vuông góc, đứng yên sau khi thoát.
+
+## 16 · Warped Mosco (6)
+
+### 069 · Vồ Đập Trọng Lực · `MoscoPounceSlam`
+
+**Dựng lại · P1 · t24 · CD 8s · ≤9 HP**
+
+- **Ưu tiên** — Có khoảng nhảy 4–7.
+- **Diễn biến** — Thu sáu chân, bổ thẳng xuống, vòng áp lực rỗng tâm từ 2 tới 5 trong 12t.
+- **Đối phó** — Lùi xa hoặc vào tâm sau cú đáp.
+
+### 070 · Phun Tia Huyết Tương · `MoscoHemolymphSpray`
+
+**Dựng lại · P1 · t18 · CD 11s · ≤7 HP**
+
+- **Ưu tiên** — Đối thủ trong 12.
+- **Diễn biến** — Vòi gập sang trái hoặc phải, phun tia quét 80° trong 18t.
+- **Đối phó** — Vượt qua phía đã phun.
+
+### 071 · Cuồng Huyết · `MoscoBloodFrenzy`
+
+**Dựng lại · Dưới 45% · t32 · CD 24s · ≤11 HP**
+
+- **Ưu tiên** — Có đường bay rộng 10.
+- **Diễn biến** — Hai bầu máu đập lệch nhịp, lao hình chữ V qua hai điểm đánh dấu cách 14t, hồi 2 HP khi trúng.
+- **Đối phó** — Thoát qua đáy chữ V.
+
+### 072 · Kén rơi · `MoscoLarva`
+
+**Mới · P2 · t22 · CD 10s · ≤7 HP**
+
+- **Ưu tiên** — Trần cao và mục tiêu đi cùng nhóm hoặc đứng xa.
+- **Diễn biến** — Thả ba kén dính ở t22, 32, 42, sợi dính làm chậm 1 giây bán kính 1,5.
+- **Đối phó** — Chạy qua khe giữa các bóng kén.
+
+### 073 · Cắt gió · `MoscoRotor`
+
+**Mới · P2 · t24 · CD 11s · ≤8 HP**
+
+- **Ưu tiên** — Bị vây ở cự ly ≤5.
+- **Diễn biến** — Duỗi cánh thành hai lưỡi quay ở vành 3–5 trong 20t.
+- **Đối phó** — Áp sát dưới bụng hoặc lùi hẳn.
+
+### 074 · Chích hút · `MoscoSiphon`
+
+**Mới · P3 · t28 · CD 12s · ≤10 HP**
+
+- **Ưu tiên** — Mục tiêu đứng yên trong 8.
+- **Diễn biến** — Vòi xuyên theo đường hẹp, nếu trúng tạo dây hút 20t hồi tối đa 3 HP cho boss.
+- **Đối phó** — Cắt dây bằng trụ hoặc vượt 8 khối.
+
+## 17 · Hullbreaker (6)
+
+### 075 · Lao Vực Sâu · `HullbreakerAbyssalLunge`
+
+**Dựng lại · P1 · t24 · CD 8s · ≤10 HP**
+
+- **Ưu tiên** — Có đường bơi thẳng 6–12.
+- **Diễn biến** — Vây lưng rạch nước, hàm lao trong ống bán kính 1,6 dài 10.
+- **Đối phó** — Bơi ngang hoặc lặn xuống dưới ống.
+
+### 076 · Xoáy Nước Khổng Lồ · `HullbreakerMaelstrom`
+
+**Dựng lại · P1 · t24 · CD 11s · ≤8 HP**
+
+- **Ưu tiên** — Có vùng nước rộng 8.
+- **Diễn biến** — Quẫy đuôi tạo xoáy, dòng hút nhẹ 20t trước khi lõi bán kính 2 sập ở t44.
+- **Đối phó** — Bơi tiếp tuyến ra ngoài theo dòng bọt.
+
+### 077 · Áp Suất Hủy Diệt · `HullbreakerDepthCrush`
+
+**Dựng lại · Dưới 45% · t34 · CD 26s · ≤12 HP**
+
+- **Ưu tiên** — Có ít nhất một đường thoát 3D.
+- **Diễn biến** — Mở mang, hai vách áp suất khép ngang trong 24t, để một ống bọt an toàn đường kính 4.
+- **Đối phó** — Bơi vào ống bọt, không đặt dưới đáy kín.
+
+### 078 · Lao san hô · `HullbreakerHarpoon`
+
+**Mới · P2 · t22 · CD 9s · ≤8 HP**
+
+- **Ưu tiên** — Mục tiêu giữ xa >6.
+- **Diễn biến** — Rũ vây bắn ba gai theo trục dọc cách nhau 2,5, gai mắc vào địa hình rồi tan.
+- **Đối phó** — Bơi sang bên thay vì nổi thẳng.
+
+### 079 · Vượt mặt biển · `HullbreakerBreach`
+
+**Mới · P2 · t26 · CD 11s · ≤9 HP**
+
+- **Ưu tiên** — Mục tiêu gần mặt, bên trên thoáng ≥6.
+- **Diễn biến** — Trồi khỏi mặt nước, uốn mình rồi đáp ngang, hai sóng lan từ thân tới 6.
+- **Đối phó** — Lặn sâu hơn 3 khối trước khi sóng tới.
+
+### 080 · Xác tàu trôi · `HullbreakerWreck`
+
+**Mới · P3 · t28 · CD 12s · ≤10 HP**
+
+- **Ưu tiên** — Đáy nước có khoảng trống 9×5.
+- **Diễn biến** — Quật đáy kéo sống tàu nổi nghiêng, dầm gãy trượt 8 trong 22t.
+- **Đối phó** — Bơi qua cửa sườn tàu có rong sáng.
+
+## 18 · Tremorzilla (6)
+
+### 081 · Hơi Thở Nguyên Tử · `TremorAtomicBreath`
+
+**Dựng lại · P1 · t24 · CD 9s · ≤10 HP**
+
+- **Ưu tiên** — Đường nhìn ≥6.
+- **Diễn biến** — Gai sáng từ đuôi lên gáy, tia quét ba góc trái giữa phải dài 17 cách 6t.
+- **Đối phó** — Đi qua phía vừa tắt, cột đá dày chặn tia.
+
+### 082 · Quất Đuôi Địa Chấn · `TremorTailQuake`
+
+**Dựng lại · P1 · t20 · CD 12s · ≤9 HP**
+
+- **Ưu tiên** — Có người ở hông hoặc sau.
+- **Diễn biến** — Dồn hông về một bên, đuôi quét cung 195° bán kính 3–9.
+- **Đối phó** — Vào sát chân phía trước, tránh đầu đuôi.
+
+### 083 · Tan Chảy Lò Phản Ứng · `TremorNuclearMeltdown`
+
+**Dựng lại · Dưới 45% · t36 · CD 27s · ≤13 HP**
+
+- **Ưu tiên** — Có hành lang rút.
+- **Diễn biến** — Các đốt lưng bật nắp, ba vành nhiệt nổ từ 8 đến 14, lõi ngực lộ sau khi xả.
+- **Đối phó** — Chạy vào vùng gần chân <6, phản công 36t.
+
+### 084 · Vườn gai phân hạch · `TremorSpines`
+
+**Mới · P2 · t22 · CD 10s · ≤8 HP**
+
+- **Ưu tiên** — Đối thủ chạy vòng 5–12.
+- **Diễn biến** — Gai trên lưng bắn cắm thành ba hàng xiên, sau 14t phóng điện dọc hàng.
+- **Đối phó** — Đứng giữa hai hàng cách 3.
+
+### 085 · Đứt gãy địa tầng · `TremorFault`
+
+**Mới · P2 · t26 · CD 11s · ≤9 HP**
+
+- **Ưu tiên** — Sàn rộng 12.
+- **Diễn biến** — Vặn hai chân trái chiều, đường đứt zigzag dài 12 bật đá hai bên 1,5.
+- **Đối phó** — Đi về phía mũi nhọn ngoài đường gãy.
+
+### 086 · Lõi thoát ly · `TremorReactor`
+
+**Mới · P3 · t28 · CD 12s · ≤10 HP**
+
+- **Ưu tiên** — Có khoảng trống trước ngực.
+- **Diễn biến** — Đẩy khối năng lượng chậm theo đường 10 khối, nổ hình bán cầu bán kính 3 tại vật cản đầu.
+- **Đối phó** — Né ngang, đừng núp ngay sau mép va chạm.
+
+## 19 · Void Worm (6)
+
+### 087 · Chùm Tia Hư Vô · `VoidWormBeam`
+
+**Dựng lại · P1 · t20 · CD 9s · ≤9 HP**
+
+- **Ưu tiên** — Đầu sâu thấy mục tiêu trong 16.
+- **Diễn biến** — Răng xoắn tụ vào tâm, bắn tia thẳng dài 16 rộng 2.
+- **Đối phó** — Ra khỏi trục miệng trước khi răng khép.
+
+### 088 · Siết Chặt Vòng Xà · `VoidWormCoilCrush`
+
+**Dựng lại · P1 · t22 · CD 12s · ≤9 HP**
+
+- **Ưu tiên** — Có sân trống bán kính 6.
+- **Diễn biến** — Thân cuộn ba lần siết vào trong tại t22, 30, 38, chừa khe ở đuôi.
+- **Đối phó** — Qua khe đuôi trước lần siết cuối.
+
+### 089 · Sụp Đổ Không Gian · `VoidWormRiftCollapse`
+
+**Dựng lại · Dưới 45% · t34 · CD 25s · ≤12 HP**
+
+- **Ưu tiên** — Có sân 14 khối.
+- **Diễn biến** — Vành nứt co từ 14 về 6 sau đó tâm sập bán kính 3,25 ở t56.
+- **Đối phó** — Chui qua khe phía sau rồi tránh tâm.
+
+### 090 · Hàm xuyên cổng · `VoidTwinGate`
+
+**Mới · P2 · t24 · CD 9s · ≤8 HP**
+
+- **Ưu tiên** — Có hai mặt sàn trống cách ≥6.
+- **Diễn biến** — Đầu lặn cổng A, trồi từ B theo mũi tên dài 6, hụt thì cổ mắc tại B.
+- **Đối phó** — Né ngang cửa B, đánh cổ trong 24t.
+
+### 091 · Vảy đảo chiều · `VoidMolt`
+
+**Mới · P2 · t26 · CD 11s · ≤8 HP**
+
+- **Ưu tiên** — Mục tiêu né bằng chạy lùi.
+- **Diễn biến** — Tháo năm vảy theo quạt rồi hút ngược về đốt cuối sau 18t.
+- **Đối phó** — Né đường về lệch so với đường đi.
+
+### 092 · Khâu không gian · `VoidStitch`
+
+**Mới · P3 · t28 · CD 12s · ≤10 HP**
+
+- **Ưu tiên** — Có ba điểm nhìn thấy nhau.
+- **Diễn biến** — Đuôi luồn qua ba lỗ, kéo sợi thành chữ Z, mỗi đoạn căng sau đoạn trước 8t.
+- **Đối phó** — Rời vệt chỉ rung, góc trong an toàn.
+
+## 20 · Luxtructosaurus (8)
+
+### 093 · Núi Lửa Phun Trào · `LuxVolcanicEruption`
+
+**Dựng lại · P1 · t32 · CD 12s · ≤10 HP**
+
+- **Ưu tiên** — Có nền đặc và hai lối rút.
+- **Diễn biến** — Ép hàm xuống nền, nứt đất từ cằm, ba miệng núi lửa trồi nối tiếp, bắn đá nóng rồi nguội thành nơi trú.
+- **Đối phó** — Đi giữa hai nhánh, nhớ vị trí miệng nguội.
+
+### 094 · Giẫm Thiên Thạch · `LuxMeteorStomp`
+
+**Dựng lại · P1 · t44 · CD 12s · ≤12 HP**
+
+- **Ưu tiên** — Mục tiêu cách 4–14 khối, trần thoáng ≥10,2 khối.
+- **Diễn biến** — Giẫm chân, khóa vòng cảnh báo, thiên thạch xoay rơi nhanh dần, nổ đùng khi chạm đất rồi tỏa sóng bụi.
+- **Đối phó** — Thoát vòng hoặc nấp phía khuất sau đá nguội.
+
+### 095 · Đại Họa Diệt Chủng · `LuxExtinctionCataclysm`
+
+**Dựng lại · Dưới 45% · t40 · CD 27s · ≤9 HP**
+
+- **Ưu tiên** — Có chỗ trú và đủ trần cho cú hất.
+- **Diễn biến** — Dựng thân, hai chân nện sàn, sóng áp lực hất mục tiêu lên, tro phủ sân rồi luồng nhiệt quét ngang.
+- **Đối phó** — Trú sau đá nguội hoặc trong khe an toàn, trúng cú hất được bảo vệ khi rơi.
+
+### 096 · Hàm nghiền bazan · `LuxBasaltJaw`
+
+**Mới · P1 · t20 · CD 8s · ≤8 HP**
+
+- **Ưu tiên** — Mục tiêu ≤5 trước mặt.
+- **Diễn biến** — Nghiêng đầu cắn bên có răng sáng, nhả mảnh đá sang cùng phía sau 12t trong cung 80°.
+- **Đối phó** — Cắt qua dưới cằm về phía răng tối.
+
+### 097 · Đuôi lò rèn · `LuxTailKiln`
+
+**Mới · P2 · t24 · CD 9s · ≤9 HP**
+
+- **Ưu tiên** — Có người sau lưng trong 9.
+- **Diễn biến** — Đập đuôi xuống một bên làm đá dựng thành bậc, quét ngang hướng ngược lại ở t38.
+- **Đối phó** — Đứng sau bậc đã dựng hoặc vào góc vai trước.
+
+### 098 · Phổi tro tàn · `LuxAshLung`
+
+**Mới · P2 · t28 · CD 11s · ≤8 HP**
+
+- **Ưu tiên** — Người chơi giữ xa 6–14.
+- **Diễn biến** — Hít bụi thành hai dòng, thở dải tro 4×12 theo hướng gió, lộ ba túi khí trên đường.
+- **Đối phó** — Sang mép ngược gió hoặc vào túi khí sáng.
+
+### 099 · Mưa thủy tinh · `LuxObsidianRain`
+
+**Mới · P3 · t30 · CD 12s · ≤10 HP**
+
+- **Ưu tiên** — Sàn có đường chạy ngang ≥8.
+- **Diễn biến** — Gai lưng hóa kính, bắn ba hàng xiên vào sàn cách 8t, thứ tự hiện bằng 1–3 vết khía.
+- **Đối phó** — Đổi hàng sau tiếng kính vỡ, lớp sau không đè lối cũ.
+
+### 100 · Tim dung nham · `LuxHeartFracture`
+
+**Mới · P3 · t32 · CD 12s · ≤11 HP**
+
+- **Ưu tiên** — Lõi ngực lộ và có ít nhất hai vùng an toàn.
+- **Diễn biến** — Tách xương sườn, ba mạch nối đất đập hai lần t32 và t48, đập vỡ một khóa sáng trước t32 để hủy đợt hai.
+- **Đối phó** — Đánh khóa hoặc đứng giữa các góc mạch rộng.

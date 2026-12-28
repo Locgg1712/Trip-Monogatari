@@ -4,6 +4,10 @@ Mở [models/bosses](../models/bosses) để chỉnh 22 model trong Blockbench. 
 
 Các bản màu, chuyển động nghỉ và bản dựng trung gian V1–V3 được lưu trong [lịch sử trước khi dọn](https://github.com/Locgg1712/Trip-Monogatari/tree/c3e1b5e/boss_studio). Các ảnh cũ chỉ dùng để đối chiếu.
 
+## Thiết kế V5
+
+[100 chiêu và phân công dev, model](v5/README.md) gồm 45 mã mới và 6 mẫu đạo cụ Lux. Bản này chưa gắn vào server.
+
 ## Trên máy Windows
 
 Từ thư mục dự án chạy `./tools/check_boss_local.ps1`. Script ưu tiên Temurin 25 trong thư mục .jdks và khôi phục biến môi trường khi xong. Chạy thử thật cần Paper 26.3, Java 25 và Vanilla Client 26.3. Cấu hình Prism có Fabric chưa đủ để ghi TESTED.
