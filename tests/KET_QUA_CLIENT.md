@@ -312,4 +312,11 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Nhấp khi đủ mảnh tiêu cả ba và lưu tm.sr_gate_open = 1. Nhấp lần nữa vào Linh Giới 0.5 110 0.5. Dùng lệnh đến gần cổng về 23.5 86 153.5 ở Heart of Spirits. Nhấp trở lại 55.5 84 199.5. Lượt tiếp theo không cần nộp lại.
 - [x] Trước sửa, trigger tm_spirit set 4 trong Overworld đưa người chơi từ 61.5 89 211.5 về tọa độ cũ. Sau sửa giữ nguyên vị trí, nút về vẫn chạy trong Linh Giới.
 - [x] Trước sửa, lần vào tiếp theo xóa khối andesite 2 111 2 do fill air 5 × 5 × 4. Sau sửa, lần thử nhấp ngay khi trở về chưa chuyển chiều nên loại khỏi kết quả. Lượt lặp lúc 03:27:08 xác nhận đúng chiều, giữ cả hai khối tại 2 111 2 và 0 110 0, nơi đến nâng lên 0.5 112 0.5. Đã dọn các khối thử.
-- [ ] Chưa đi bộ giữa hai cổng, chưa kiểm tra đủ mọi loại rương hoặc tìm nguyên nhân lần nhấp nhanh không chuyển chiều.
+- [ ] Chưa đi bộ giữa hai cổng, chưa kiểm tra đủ mọi loại rương.
+
+### G01 và Shift+F sau đổi chiều · Paper 26.3 build 220 · b43538d
+
+- [x] QAGate chờ thấy thực thể cổng mới rồi gửi nhấp sau khoảng 0,1–1,2 giây. Khi client giao thức thiếu player_loaded, 0/8 lượt đầu qua cổng. Cả 8 đều qua khi nhấp lại sau vài giây. Khi gửi player_loaded đúng thứ tự, 8/8 qua ngay lần đầu. Đã kiểm đếm gói gửi thực tế vì cờ bật trong kịch bản ban đầu chưa gửi gói.
+- [x] QAGale xen kẽ Linh Giới và Overworld. Sau dịch chuyển, Shift+F ô 3 thiếu xác nhận tải được 0/4, có xác nhận được 4/4 (271 tick còn lại). Cả 8 lượt đều giữ gậy và táo đúng tay. Đây là lỗi mô phỏng tải thế giới của client thử nghiệm. Không cần đổi thời gian chờ trong datapack.
+- [x] Bốn nhân vật Survival, đặt ô và xóa hồi chiêu bằng scoreboard, gửi Shift xuống → F → nhả Shift bằng client giao thức. Nền đá tại 104 249 104 và nước tại 103 249 104. Cả 12 ô bắt đầu hồi. Số tick còn lại khi đo theo thứ tự ô 1/2/3 là Hỏa 111/271/431, Thủy 191/391/351, Thổ 391/311/191, Phong 351/231/271. Đọc sau khoảng 0,45 giây, riêng Hỏa 3 sau 1,45 giây. Đây là số đo kích hoạt, chưa đo đủ sát thương và hình ảnh.
+- [x] Đối chứng khi dưới chân là không khí và không có nước gần đó, Hỏa 2, Thủy 1/3 và Thổ 1/2/3 đều giữ hồi chiêu ở 0.

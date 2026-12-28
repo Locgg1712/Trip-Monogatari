@@ -120,3 +120,9 @@ Chạy `python3 tests/check_entity_atlas.py` sau khi tạo ZIP hợp nhất. B�
 
 - [x] QAGale mở L → sách Chức nghiệp. Đã kiểm tra màu chữ kỹ năng và trang Kiếm Sĩ bằng dialog show ở GUI 2. Xem KET_QUA_CLIENT.md.
 - [ ] Kéo cây xem từng nhánh và đối chiếu sau học, tẩy điểm trên client.
+
+### Kiểm tra lại phím sau dịch chuyển
+
+1. Vào Survival, cầm hai vật khác nhau. Bấm F để đổi tay, giữ Shift rồi cuộn chọn ô và bấm F để dùng chiêu. Kiểm tra tay, ô sáng và thời gian hồi.
+2. Thử trên nền đặc, có nguồn nước cách một khối. Thử lại xa nước với Thủy 1 và 3, trên không với Hỏa 2 và Thổ. Xác nhận chiêu bị từ chối không mất hồi chiêu.
+3. Qua cổng hai chiều và thử lại ngay khi tải xong. Nếu dùng client giao thức, xác nhận dịch chuyển và gửi player_loaded sau khi tải chiều mới. Ghi riêng lượt cố tình bỏ gói để đối chứng. Không tính lệnh gọi trực tiếp function là lượt bấm phím.
