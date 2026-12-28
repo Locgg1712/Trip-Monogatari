@@ -298,3 +298,10 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Lấp 34 ô trống còn lại bằng andesite, bấm hai lần. Không tạo vật phẩm rơi, client nhận nhắc để trống một ô. Dọn andesite và bấm lại nhận đúng một bản đồ.
 - [x] Trên sân thử, dùng lệnh tạo hai frog mang tag Ribbit và dữ liệu nghề. Mở cửa hàng bằng gói tương tác, giao dịch qua các ô cửa sổ. 12 mảnh thạch anh tím còn 9 sau khi lấy một Maraca. Shift + nhấp hai lần ở Ngư Dân còn 1 mảnh và nhận 16 cá hồi chín. Mở lại với 1 mảnh, nhấp thường và Shift + nhấp không đổi số lượng.
 - [ ] Chưa kiểm tra địa hình sinh Ribbit, model gắn trên thân và toàn bộ mặt hàng. Việc nhận bản đồ thay thế khi người chơi bỏ bản cũ ra khỏi túi và tay phụ vẫn được phép.
+
+### Làng Ribbit tự sinh · QAMap · Paper 26.3 build 220
+
+- [x] Locate tại -352 ~ 2432. Marker làng -337,5 64 2418,5. Có 5 nghề với 14 HP mỗi NPC. Gần làng đếm 5 thân, 10 tay, 10 chân và 3 dụng cụ. Kiểm tra tên model trong ZIP. Khi dỡ chunk và tải lại, cả 5 UUID không đổi, có thêm một ô che dạng hoa cúc tạm thời. Mở được Ếch Thương Nhân và Ếch Ngư Dân trước và sau khi quay lại bằng gói tương tác ở Creative.
+- [x] Đứng tại -337,5 95 2418,5, ngoài bán kính hoạt ảnh 28 khối. Trước sửa, vị trí thân thương nhân đứng yên qua hai mẫu cách nhau 4 giây trong khi NPC di chuyển, sai lệch từ 0,845 lên 2,783 khối. Core cập nhật mô hình sinh vật mỗi 9 tick từ ngoài bán kính chi tiết đến 64 khối, chia thời điểm theo mã thực thể. Trong bán kính chi tiết vẫn là 3 tick. Âm thanh ban nhạc chỉ phát gần.
+- [x] Sau build 72 test đạt, khởi động lại với JAR mới. 16 mẫu ở cùng điểm xa có 11 vị trí mô hình khác nhau, sai lệch lớn nhất quan sát được 1,131 khối. Lại gần vẫn 5 UUID cũ, 28 phần, mở lại được cả hai cửa hàng.
+- [ ] Đo dữ liệu entity trên Paper bằng client giao thức. Chưa đánh giá bằng mắt độ mượt hoặc chi phí khi có nhiều người. Ngoài 64 khối với cấu hình mặc định, mô hình vẫn tạm ngừng cập nhật.

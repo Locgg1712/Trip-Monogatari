@@ -67,7 +67,7 @@ import java.util.concurrent.ThreadLocalRandom;
  *
  * Tuned for 6 GB RAM / 400% CPU (2-5 players):
  * - Hard world caps: max 10 Wildlife (Raccoon/Seagull/Crow) & max 12 Ribbits per world
- * - Proximity sleep: 3-tick articulated ItemDisplay SLERP animation ONLY ticks within 28b of an online player
+ * - Update nearby models every 3 ticks and distant models every 9 ticks out to 64 blocks.
  * - Authentic Ribbits: 5 professions, synchronized 4-instrument Frog Band melodies, Leaf Umbrella rain/parachute,
  *   native Merchant Amethyst Shard trading, Maraca rally, Gardener crop watering, Sorcerer buffs, night home return
  * - Strict anti-grief: never steals Trip custom items, renamed, enchanted, or valuable items
@@ -379,12 +379,17 @@ public final class QuirkyWildlifeManager implements Listener {
                 it.remove();
                 continue;
             }
-            if (!hasPlayerWithin(mob.getLocation(), maxDistSq)) {
-                continue; // Proximity sleep: 0 CPU / 0 packets beyond 28b!
+            Location location = mob.getLocation();
+            boolean nearby = hasPlayerWithin(location, maxDistSq);
+            // The invisible carrier keeps walking outside the detailed animation radius.
+            // Stagger distant updates so a village does not refresh all rigs on one tick.
+            if (!nearby && (Math.floorMod(animTick + mob.getEntityId(), 3) != 0
+                    || !hasPlayerWithin(location, 64.0 * 64.0))) {
+                continue;
             }
             if (tm.isRibbit()) {
                 applyRibbitPose(mob, tm, now);
-                if (playBeat && now < tm.bandUntilMs && tm.instrument != null) {
+                if (nearby && playBeat && now < tm.bandUntilMs && tm.instrument != null) {
                     playBandBeat(mob, tm.instrument, bandBeat);
                 }
             } else {
