@@ -25,6 +25,15 @@ with ZipFile(out / "boss_v4_unified.zip") as rp, ZipFile(out / "zzzz_trip_monoga
     for mode in (31, 50):
         assert colors[f"trigger tm_skill_cfg set {mode}"] == "white"
 
+    cart = fn("spirit_realm/cartographer/on_interact")
+    grants = [line for line in cart.splitlines() if "run loot give" in line]
+    assert len(grants) == 1
+    for slot in ("container.*", "weapon.offhand"):
+        assert f"unless items entity @s {slot} minecraft:carrot_on_a_stick" in grants[0]
+    assert grants[0].count('"trip_monogatari:item":"torn_spirit_map"') == 2
+    assert "để trống một ô" in cart
+    assert "dialog show @s trip_monogatari:spirit_journal" in cart
+
     pouch = json.loads(read("loot_table/item/curios_pouch.json"))["pools"][0]["entries"][0]
     starter = pouch["modifier"][0]["components"]
     crafted = json.loads(read("recipe/curios_pouch.json"))["result"]["components"]

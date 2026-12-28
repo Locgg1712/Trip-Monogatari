@@ -290,3 +290,11 @@ QAClass dùng client giao thức trên máy nội bộ, kho 9 ô, keep_inventory
 - [x] Dùng dialog show mở hai trang. Skills-contrast.png xác nhận chữ trắng trên nút HUD thu gọn và về nhật ký. Hướng dẫn Shift + cuộn, Shift+F dùng chiêu và F đổi tay hiện đủ.
 - [x] Warrior-26.png hiện Kiếm Sĩ với 3 cột × 4 bậc và 3 nút dưới. Mô tả Ý Chí Thép che một phần hàng kế khi rê chuột. Chưa bấm học trong lượt này.
 - [x] Nhấn L và bấm thẻ sách khi chưa chọn nghề, không cấp thành tựu bằng lệnh. Tree-26.png hiện Chức nghiệp. Khung chỉ hiện một phần cây và ba nhánh kiếm dùng cùng biểu tượng, khó phân biệt.
+
+### QAMap · người vẽ bản đồ và cửa hàng Ribbit · Paper 26.3
+
+- [x] Gọi NPC tại 305.5 250 307.5 bằng hàm spawn của datapack. Villager nghề cartographer bậc 3, một thân, không thấy text_display hay item_display gần NPC. Thử bằng gói tương tác của client giao thức.
+- [x] Trước sửa, nhận một bản đồ và bấm 4 lần vẫn một. Chuyển bản đồ sang tay phụ rồi bấm 3 lần thì có hai bản. Đã bổ sung kiểm tra weapon.offhand trong mã nguồn và bộ sinh datapack. Sau reload và đăng nhập lại, các lượt bấm lặp ở tay phụ vẫn chỉ có một bản.
+- [x] Lấp 34 ô trống còn lại bằng andesite, bấm hai lần. Không tạo vật phẩm rơi, client nhận nhắc để trống một ô. Dọn andesite và bấm lại nhận đúng một bản đồ.
+- [x] Trên sân thử, dùng lệnh tạo hai frog mang tag Ribbit và dữ liệu nghề. Mở cửa hàng bằng gói tương tác, giao dịch qua các ô cửa sổ. 12 mảnh thạch anh tím còn 9 sau khi lấy một Maraca. Shift + nhấp hai lần ở Ngư Dân còn 1 mảnh và nhận 16 cá hồi chín. Mở lại với 1 mảnh, nhấp thường và Shift + nhấp không đổi số lượng.
+- [ ] Chưa kiểm tra địa hình sinh Ribbit, model gắn trên thân và toàn bộ mặt hàng. Việc nhận bản đồ thay thế khi người chơi bỏ bản cũ ra khỏi túi và tay phụ vẫn được phép.
