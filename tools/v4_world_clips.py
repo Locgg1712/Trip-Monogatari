@@ -97,7 +97,9 @@ def world(c, model):
             a("proboscis", 14, 19, 22, -26, 28, -9)
             p("front_left", "front_right", 10, 26, 16, -28, 20, 21, 24, -12, 30, 6)
             p("front_left_outer", "front_right_outer", 12, 15, 18, -23, 22, 13, 26, -18)
-            p("front_left_ankle", "front_right_ankle", 12, 14, 20, -28, 24, 18)
+            p("front_left_ankle", "front_right_ankle", 12, 14, 20, -12, 24, 18)
+            for ankle in ("front_left_ankle", "front_right_ankle"):
+                s(ankle, 16, 0, 20, 2, 24, 0)
         case "MoscoHemolymphSpray":
             a("proboscis", 12, 17, 16, -21, 18, -9, 20, -24, 24, -15, 30, -7)
             a("warped_mosco_base", 14, 0, 18, -9, 20, 10, 22, -17, 24, 16, 30, 0, axis="y")
@@ -108,7 +110,7 @@ def world(c, model):
             a("wings", 20, 29, 26, 36, 28, -27, 34, -13)
             a("thorax", 24, 14, 28, -18, 38, 5)
             a("blood_reservoir", 18, -42, 28, 83, 38, 12, axis="z")
-            p("front_left", "front_right", 20, -37, 26, -43, 28, 36, 32, -18, 36, 22, 40, -9)
+            p("front_left", "front_right", 20, -33, 26, -34, 28, 36, 32, -18, 36, 22, 40, -9)
             p("front_left_outer", "front_right_outer", 22, -24, 28, -31, 30, 25, 34, -16, 38, 17, 42, -7)
         case "HullbreakerAbyssalLunge" | "HullbreakerMaelstrom" | "HullbreakerDepthCrush":
             lunge = c.name == "HullbreakerAbyssalLunge"
@@ -154,10 +156,12 @@ def world(c, model):
             a("head", 24, 9, 28, -16, 34, -7)
             a("lower_jaw", 22, 11, 28, 44, 36, 33)
             for i in range(8):
-                a(f"tail_segment_{i+1:02}", 6, -3, 12, 4, 22, -2, delay=2 * (7 - i))
+                a(f"tail_segment_{i+1:02}", 6, -3, 12, 2, 22, -2, delay=2 * (7 - i))
         case "VoidWormBeam" | "VoidWormCoilCrush" | "VoidWormRiftCollapse":
             worm(c, model)
         case "LuxVolcanicEruption":
+            s("front_right_leg", 16, 2.2, 20, 0, 22, 0.8, 24, 0)
+            s("front_left_leg", 10, 0, 12, 1.3, 14, 1.6, 16, 0.7, 20, 0.7, 26, 0)
             a("body", 12, -6, 16, 7, 24, 2, 32, 5)
             a("front_left_leg", 10, 27, 16, -3, 26, 6)
             a("front_left_lower", 12, -34, 16, 7, 26, -3)
@@ -167,6 +171,7 @@ def world(c, model):
                 a(b, 10, 5, 16, -7, 24, 6, 32, -4, delay=i * 2)
             a("lower_jaw", 16, 12, 24, 32, 36, 13)
         case "LuxMeteorStomp":
+            s("front_right_leg", 16, 0, 20, 0.8, 24, 0)
             s("body", 12, 3, 16, -3, 26, 0, 28, -2)
             a("front_right_leg", 8, 21, 14, 43, 16, -6, 22, 7)
             a("front_right_lower", 10, -31, 14, -46, 16, 9, 24, -4)
@@ -175,7 +180,7 @@ def world(c, model):
             a("head", 16, -11, 24, -18, 28, 15, 34, 6)
             a("tail_middle", 14, 16, 22, -15, 30, 7, axis="y")
         case "LuxExtinctionCataclysm":
-            a("body", 20, -8, 28, 8, 40, -3, 54, -8, 58, 12)
+            a("body", 20, -8, 28, 8, 40, -3, 54, -8, 58, 10)
             a("lower_jaw", 18, 12, 28, 39, 42, 23, 52, 37, 58, 10)
             for i, b in enumerate(("neck_base", "neck_lower", "neck_middle", "neck_upper")):
                 a(b, 16, -6, 26, 7, 38, -4, 48, -6, 56, 7, delay=i * 2)

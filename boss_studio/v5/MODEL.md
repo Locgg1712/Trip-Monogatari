@@ -4,16 +4,17 @@
 
 ## Bộ mẫu đầu tiên của Lux
 
-Sáu dự án trong `props/` dùng định dạng Blockbench 5 Free Model, atlas pixel 64×64 nhúng sẵn. Tọa độ tính theo đơn vị Blockbench, 16 đơn vị tương ứng một khối. Mỗi file có một clip cục bộ. Tick toàn trận bằng tick đầu của đạo cụ cộng tick cục bộ. Không cộng chuyển động từ hai nguồn.
+Bảy dự án trong [models/vfx/lux](../../models/vfx/lux) dùng định dạng Blockbench 5 Free Model, atlas pixel 64×64 nhúng sẵn. Tọa độ tính theo đơn vị Blockbench, 16 đơn vị tương ứng một khối. Mỗi file có một clip cục bộ. Tick toàn trận bằng tick đầu của đạo cụ cộng tick cục bộ. Nhân tỉ lệ gốc trong bảng đúng một lần, sau khi áp dụng clip cục bộ. Tọa độ đặt gốc trong thế giới giữ nguyên.
 
 | Mẫu | Căn chuyển động | Mốc giao cho dev |
 |---|---|---|
-| lux_warning | Viền ngoài đứng yên, vòng trong co. Tâm sàn P, nhấc nhẹ để tránh trùng mặt. | t8–44. Bán kính ngoài 56 đơn vị. |
-| lux_meteor | Xoay lõi đá quanh ba trục. Dev điều khiển tọa độ rơi theo parabol. | t20–44. Tắt khi đá chạm P, phát nổ cùng tick. |
-| lux_vent | Miệng nở, cột nham dâng rồi hạ, vành đá co. | Khởi tạo ở t12, 24, 36. Đỉnh phun tại tick cục bộ 20. |
-| lux_shelter | Đá nguội có viền lam trắng nhấp nhẹ. | Thay từng miệng sau 32t cục bộ. Kiểm tra che chắn bằng hộp 2,4 × 2 × 2,4 trong logic. |
-| lux_fractured_sun | Vành nhật hoa quay, bốn mảnh trượt bung. | t0–40. Dựng mặt đĩa lên theo trục X, đặt sau lưng boss, không che khe né. |
-| lux_uplift | Sóng tròn hở hai khe theo trục Z cục bộ, tăng bán kính. | t40–54. Xoay theo trục khe. Bản mẫu cố định khe xấp xỉ 50°. Cần biến thể 70° nếu thiếu đá. |
+| lux_warning | Viền ngoài đứng yên, vòng trong co. Tâm sàn P, nhấc nhẹ để tránh trùng mặt. | t8–44. Gốc ×4. Mép tại trục chính cách tâm 14 × 4 = 56 đơn vị, tương ứng 3,5 khối. |
+| lux_meteor | Xoay lõi đá quanh ba trục. Dev điều khiển tọa độ rơi theo parabol. | Gốc ×1, t20–44. Tắt khi đá chạm P, phát nổ cùng tick. |
+| lux_vent | Miệng nở, cột nham dâng rồi hạ, vành đá co. | Gốc ×2. Khởi tạo ở t12, 24, 36. Đỉnh phun tại tick cục bộ 20, cao 5 khối. |
+| lux_shelter | Đá nguội có viền lam trắng nhấp nhẹ. | Gốc ×2. Lặp 20t. Thay từng miệng sau 32t cục bộ. Kiểm tra che chắn bằng hộp 2,4 × 2 × 2,4 trong logic. |
+| lux_fractured_sun | Vành nhật hoa quay, bốn mảnh trượt bung. | Gốc ×2, t0–40. Dựng mặt đĩa lên theo trục X, đặt sau lưng boss, không che khe né. |
+| lux_uplift | Sóng tròn hở hai khe theo trục Z cục bộ, tăng bán kính. | Gốc ×1, t40–54. Khe khoảng 50° khi có đá. Bán kính giữa dải sóng đạt 14 khối tại t54. |
+| lux_uplift_wide | Cùng trục và cùng tiến độ sóng, hai khe rộng khoảng 70°. | Gốc ×1, t40–54. Chọn khi thiếu đá ngay lúc khóa, giữ nguyên đến hết chiêu. |
 
 Đây là nguồn biên tập thử. Để đưa vào game, chia xương thành part tương thích trình biên dịch trong `tools/v4_rig.py`, kiểm tra giới hạn kích thước và góc xoay khi xuất sang item model. Gộp part tĩnh, không biến từng cube thành một entity. Dùng một resource pack Zero-Shader. Chuyển động của gốc lấy từ datapack, dùng nội suy cho từng part, không dùng nhiều hạt để che lỗi lệch nhịp.
 
@@ -32,6 +33,6 @@ Sáu dự án trong `props/` dùng định dạng Blockbench 5 Free Model, atlas
 ## Tiến độ
 
 - [x] Kịch bản và mô tả đạo cụ cho 100 ID. Có thể dựng lại hai danh mục bằng `python boss_studio/v5/render_catalog.py` từ gốc repo.
-- [x] Nguồn thử sáu đạo cụ Lux. Dựng lại bằng `python boss_studio/v5/build_props.py` với Pillow.
-- [ ] Hoàn thiện hoạt ảnh thân boss mới, đạo cụ còn thiếu, biến thể góc khe và kiểm tra trực tiếp trong Blockbench.
-- [ ] Xuất gói tài nguyên, nối timeline với datapack do dev triển khai và kiểm tra trên Paper. Chưa thay đổi V4.
+- [x] Nguồn thử bảy model Lux, gồm hai góc khe. Dựng lại bằng `python boss_studio/v5/build_props.py` với Pillow.
+- [ ] Hoàn thiện hoạt ảnh thân boss mới, đạo cụ còn thiếu và kiểm tra trực tiếp trong Blockbench.
+- [ ] Xuất gói tài nguyên, nối timeline với datapack do dev triển khai và kiểm tra trên Paper. Xem [kết quả kiểm tra model V4 và V5](QA.md).

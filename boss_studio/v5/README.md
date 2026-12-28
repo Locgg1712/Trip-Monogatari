@@ -16,7 +16,9 @@
 
 ## Phần 2 · Model và hiệu ứng
 
-Đọc [MODEL.md](MODEL.md) để căn tick của sáu mẫu Blockbench trong gói model. [DAO_CU.md](DAO_CU.md) ghép từng chiêu với chuyển động, đạo cụ và thời gian chạm. Đạo cụ chỉ biểu diễn trạng thái do dev cung cấp. Bản xem trước minh họa đạo cụ độc lập, không chứa hoạt ảnh thân boss hoặc cơ chế chiến đấu hoàn chỉnh.
+Đọc [MODEL.md](MODEL.md) để căn tick của bảy mẫu Blockbench trong [thư mục Lux](../../models/vfx/lux). [DAO_CU.md](DAO_CU.md) ghép từng chiêu với chuyển động, đạo cụ và thời gian chạm. Đạo cụ chỉ biểu diễn trạng thái do dev cung cấp. Bản xem trước minh họa đạo cụ độc lập, không chứa hoạt ảnh thân boss hoặc cơ chế chiến đấu hoàn chỉnh.
+
+[Kết quả kiểm tra và cách chạy lại](QA.md)
 
 ## Bàn giao thử
 

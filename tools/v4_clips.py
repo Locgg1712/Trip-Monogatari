@@ -121,7 +121,9 @@ def mini(c):
                 )
             p("tentacle_side_l", "tentacle_side_r", 10, 17, 18, -24, 26, 9)
         case "MimicLeapingChomp":
-            s("mimic_base", 12, -3, 16, 2, 22, 1, 24, -4, 28, 1)
+            for leg in ("leg_front_l", "leg_front_r", "leg_back_l", "leg_back_r"):
+                s(leg, 8, 0.4, 30, 0.4)
+            s("mimic_base", 12, -1.5, 16, 5, 18, 7, 22, 2, 24, -2.5, 28, 2)
             a("mimic_base", 12, 8, 18, -18, 24, 14, 28, -4)
             a("lid_upper", 12, 3, 18, -28, 22, -52, 24, 6, 28, -6)
             p("leg_front_l", "leg_front_r", 12, -24, 18, 32, 22, 15, 24, -31, axis="x")
@@ -148,6 +150,8 @@ def mini(c):
             a("h_helmet", 12, 10, 16, -21, axis="y")
             a("cape_mid", 14, -5, 20, -21, 24, 6)
         case "GuardPhalanxWall":
+            s("leg_R", 14, 1.4, 18, 0, 22, 1.4, 26, 0)
+            s("leg_L", 14, 0, 18, 1.5, 22, 0, 26, 0.9)
             a("arm_L", 8, (61, -18, -10), 14, (69, -8, -4), 22, (83, 6, -3), 26, 55)
             a("li_royal_shield", 8, 55, 12, 83, 24, 88, axis="y")
             a("body_torso", 12, (14, -21, 0), 18, (21, 8, 0), 24, (8, 15, 0))
@@ -204,7 +208,7 @@ def mini(c):
             a("celestial_ring_inner", 12, 55, 16, 96, axis="z")
             a("celestial_ring_outer", 12, -38, 16, -61, axis="z")
         case "FarseerMindShatter":
-            s("torso_farseer", 12, 4, 16, -2, 22, 1)
+            s("torso_farseer", 12, 4, 16, 0, 22, 1)
             p("shoulder_l", "shoulder_r", 12, -13, 16, -52, 24, -40)
             p("spellbook_l", "spellbook_r", 12, 21, 20, -28)
             a("floating_eyes_orbit", 12, -60, 24, 86, axis="y")

@@ -5,7 +5,7 @@ offset leans forward. Keep recoil small on heavy bodies and stagger the returns.
 """
 
 SHIFTS = {
-    "MimicTongueLash": ("mimic_base", 12, (0, -1, 2), 16, (0, 1, -3), 22, (-1, 0, -1), 26, (0, -1, 1)),
+    "MimicTongueLash": ("mimic_base", 10, (0, 3.3, 2), 16, (0, 1, -3), 22, (-1, 0, -1), 26, (0, 0, 1)),
     "MimicLeapingChomp": ("lid_upper", 16, 1, 22, 2, 24, -1, 26, 0.5),
     "GuardSpearThrust": ("body_torso", 12, (-1, -1, 2), 16, (1, 0, -4), 20, (1, -1, -2), 24, (0, 0, 1)),
     "GuardPhalanxWall": ("body_torso", 12, (1, -2, 1), 16, (0, -1, -2), 20, (-1, -2, -2), 24, (0, 0, 1)),
@@ -108,19 +108,19 @@ SHIFTS = {
     "MorbexDreadBarrage": ("torso_plague", 14, (1, 0, -1), 16, (0, 1, 2), 20, (-1, 0, 1), 24, (0, 0, -1)),
     "MorbexVoidRitual": ("bone_halo_floating", 14, 2, 20, 4, 24, -1, 30, 1),
     "MorbexSoulHarvest": ("torso_plague", 24, (3, 0, 1), 28, (0, -1, -3), 32, (-3, 1, -1), 40, (-1, 0, 1)),
-    "MarrowPlagueNova": ("torso_colossus", 14, -3, 16, 3, 20, -1, 24, 1),
+    "MarrowPlagueNova": ("torso_colossus", 12, 2, 16, 2.5, 20, 1.5, 24, 1),
     "MarrowBlightCleave": (
         "torso_colossus",
         12,
-        (-2, 1, 1),
+        (-2, 2, 1),
         16,
-        (2, -2, -2),
+        (2, 1, -2),
         20,
-        (3, 0, -1),
+        (3, 1, -1),
         26,
         (-1, 1, 0),
     ),
-    "MarrowPestilenceStorm": ("torso_colossus", 24, -3, 28, 2, 32, -1, 36, 2, 40, -2, 44, 3, 48, -1),
+    "MarrowPestilenceStorm": ("neck", 24, -3, 28, 2, 32, -1, 36, 2, 40, -2, 44, 3, 48, -1),
     "DevilHellfireTrident": ("body", 12, (2, 1, 2), 16, (-1, -1, -3), 20, (-2, 0, -1), 26, (0, 1, 0)),
     "DevilInfernoDive": ("body", 14, -2, 20, 2, 24, 1, 26, -4, 30, 1),
     "DevilBrimstoneNova": ("body", 22, -2, 26, 1, 28, 3, 32, -1, 38, 1),
