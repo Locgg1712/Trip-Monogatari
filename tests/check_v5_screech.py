@@ -9,13 +9,14 @@ import numpy as np
 from check_art_models import ROOT, check_motion
 from v5_ai import V5Env, V5State, V5Target, choose_v5_move
 from v5_cast_art import compile_cast
-from v5_screech import MOVE, VOLUMES, head_point, rig_for_screech
+from v5_screech import MOVE, VOLUMES, head_point
+from v5_cast_rigs import cast_rig
 
 OUT = ROOT / "out/boss_v5_dev"
 
 
 def check_body_and_wave():
-    rig = rig_for_screech()
+    rig = cast_rig("forsaken")
     model = json.loads((OUT / "models/forsaken_v5.bbmodel").read_bytes())
     assert list(check_motion(model, {MOVE.id})) == [MOVE.id]
     (clip,) = (c for c in model["animations"] if c["name"] == MOVE.id)

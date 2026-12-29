@@ -391,25 +391,32 @@ def emit_dev_boss_moves(
                 at(50, "playsound minecraft:block.stone.step hostile @a[distance=..40] ~ ~ ~ 1 0.6"),
             ],
         )
-        # 3: ForsakenAbyssalDarkness (U, t34/46/58 waves with 3b escape gap along +Z, 11 HP)
+        # 3: The three expanding pulses share two fixed sanctuary volumes.
+        from v5_darkness import SAFE_RADIUS, SHELTERS, WAVES
         fn(
             "forsakenabyssaldarkness/mark_gap",
             f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}",
-            f"execute positioned ^ ^ ^6 run tag @a[gamemode=survival,distance=..2.2] add {gap_tag}",
-            f"execute positioned ^ ^ ^10 run tag @a[gamemode=survival,distance=..2.2] add {gap_tag}",
+            *[
+                f"execute positioned ^ ^ ^{d} run tag @a[gamemode=survival,distance=..{SAFE_RADIUS}] add {gap_tag}"
+                for d in SHELTERS
+            ],
         )
         write_move(
             "ForsakenAbyssalDarkness",
             ["playsound minecraft:entity.warden.heartbeat hostile @a[distance=..48] ~ ~ ~ 1.4 0.6"],
             [
-                at("0..32", "particle minecraft:white_ash ^ ^0.5 ^8 0.9 0.2 2.5 0.01 5 force @a[distance=..44]"),
+                at(10, "playsound minecraft:block.beacon.activate hostile @a[distance=..48] ~ ~4 ~ 1.1 0.52"),
+                at(24, "particle minecraft:reverse_portal ~ ~7 ~ 1.4 1.2 0.2 0.02 20 normal @a[distance=..48]"),
+                at(34, "playsound minecraft:block.respawn_anchor.charge hostile @a[distance=..48] ~ ~6 ~ 1.1 0.55"),
+                at(46, "playsound minecraft:entity.evoker_fangs.attack hostile @a[distance=..48] ~ ~1 ~ 1.4 0.6"),
+                at(58, "playsound minecraft:entity.warden.sonic_boom hostile @a[distance=..48] ~ ~5 ~ 1.2 0.55"),
+                at(60, "particle minecraft:lava ~ ~7 ~ 1.4 1 0.2 0 12 normal @a[distance=..48]"),
                 *[
                     line
-                    for t, r in ((34, 8.0), (46, 11.5), (58, 14.5))
+                    for t, r in WAVES
                     for line in (
                         at(t, f"{call}forsakenabyssaldarkness/mark_gap"),
                         at(t, hit_cmd(11, guard=f"as @a[gamemode=survival,tag=!{gap_tag},distance=..{r:.1f}]")),
-                        at(t, f"particle minecraft:sculk_charge_pop ~ ~1.0 ~ {r * 0.45:.1f} 0.4 {r * 0.45:.1f} 0.05 22 normal @a[distance=..48]"),
                         at(t, f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}"),
                     )
                 ],

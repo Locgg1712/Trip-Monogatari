@@ -548,9 +548,9 @@
 
 **Dựng lại · Dưới 45% · t34 · CD 24s · ≤11 HP**
 
-- **Ưu tiên** — Có điểm phát âm trong 14.
-- **Diễn biến** — Bịt mắt, tắt ánh trên thân, quét ba sóng từ nguồn âm cách 12t, giữ lối thoát rộng 3.
-- **Đối phó** — Đi khom qua khe có bụi trắng, nguồn âm đã khóa.
+- **Ưu tiên** — Pha cuối khi có khu vực né.
+- **Diễn biến** — Nâng nhật thực, vung tay trái gọi viền lửa, tay phải gọi đá xiên, rồi giật cả hai cánh xé nền. Ba đợt cách nhau 12 tick.
+- **Đối phó** — Đứng gần một trong hai tâm xanh cách boss 6 hoặc 10 khối, trong bán kính 2,2 khối. Giữ vị trí qua đợt thứ ba.
 
 ### 066 · Dội âm · `ForsakenEcho`
 

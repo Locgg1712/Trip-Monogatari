@@ -969,10 +969,10 @@
     "contact_tick": 34,
     "cooldown_s": 24,
     "damage_cap_hp": 11,
-    "prefer": "Có điểm phát âm trong 14",
-    "action": "Bịt mắt, tắt ánh trên thân, quét ba sóng từ nguồn âm cách 12t, giữ lối thoát rộng 3",
-    "counter": "Đi khom qua khe có bụi trắng, nguồn âm đã khóa",
-    "art": "Mặt nạ, vành cộng hưởng"
+    "prefer": "Pha cuối khi có khu vực né",
+    "action": "Nâng nhật thực, vung tay trái gọi viền lửa, tay phải gọi đá xiên, rồi giật cả hai cánh xé nền. Ba đợt cách nhau 12 tick",
+    "counter": "Đứng gần một trong hai tâm xanh cách boss 6 hoặc 10 khối, trong bán kính 2,2 khối. Giữ vị trí qua đợt thứ ba",
+    "art": "Nhật thực nứt, sáu mảnh vương miện, hai nơi trú và ba đợt sóng"
   },
   {
     "boss": "forsaken",

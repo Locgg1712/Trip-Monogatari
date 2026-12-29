@@ -11,6 +11,7 @@ import tempfile
 
 import build_boss_v4 as v4
 from v5_cast_art import emit_cast_art
+from v5_cast_rigs import AUTHORS, cast_rig
 from build_boss_v5_world import build_world_v5
 from v5_ai import ALL_V5_MOVES, V5Move, WAVE3_BOSS_IDS, WAVE4_BOSS_IDS, emit_boss_ai
 from v5_dev_bosses import DEV_BOSS_META, DevBossMeta, OPEN, TURN, UID, at, emit_dev_boss_moves
@@ -143,18 +144,19 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
         )
     sync_hitbox = "execute at @s run function trip_monogatari:dp_boss/hitbox_sync_dispatch"
     restore = []
-    if boss_id == "forsaken":
-        from v5_pounce import MOVE, emit_hitbox, rig_for_pounce
-
-        rig = rig_for_pounce()
-        (out / "models/forsaken_v5.bbmodel").write_text(
+    if any(m.id in AUTHORS for m in moves):
+        rig = cast_rig(boss_id)
+        (out / f"models/{boss_id}_v5.bbmodel").write_text(
             json.dumps(rig.model, separators=(",", ":")), encoding="utf-8"
         )
+    if boss_id == "forsaken":
+        from v5_pounce import MOVE, emit_hitbox
+
         emit_hitbox(fn, UID)
         sync_hitbox = f"execute unless score @s v5.mode matches {MOVE.slot} at @s run function trip_monogatari:dp_boss/hitbox_sync_dispatch"
         restore = [f"execute if score @s v5.mode matches {MOVE.slot} at @s run {call}pounce_reset"]
     for m in moves:
-        if m.id in ("ForsakenSonicScreech", "ForsakenShadowPounce"):
+        if m.id in AUTHORS:
             emit_custom_pose(fn, call, rig, m)
             continue
         v4_key = meta.pose_map[m.id]

@@ -41,7 +41,6 @@ def fan(radius, angles, step=0, z=0):
 # Sculpture, motion, one or more (left, forward, delay from first contact) anchors.
 # Each anchor is ONE independently animated display, never one display per cube.
 SHOTS = {
-    "ForsakenAbyssalDarkness": ("mask", "rise", [(-4, 5, 0), (4, 5, 12), (0, -6, 24)]),
     "ForsakenEcho": ("disc", "bolt", [(0, 9, 0), (6, 5, 10)]),
     "ForsakenBell": ("bell", "swing", [(4, 6, 0), (-4, 6, 0)]),
     "ForsakenBurial": ("spire", "rise", [(0, 3, 0), (0, 5.5, 6), (2.5, 7.5, 12), (4.5, 9.5, 18)]),
@@ -480,8 +479,9 @@ def main():
     moves = json.loads(Path(__file__).with_name("skills.json").read_bytes())
     from build_screech import build as screech
     from build_pounce import build as pounce
+    from build_darkness import build as darkness
 
-    dedicated = {"ForsakenSonicScreech": screech, "ForsakenShadowPounce": pounce}
+    dedicated = {"ForsakenSonicScreech": screech, "ForsakenShadowPounce": pounce, "ForsakenAbyssalDarkness": darkness}
     assert set(SHOTS) | set(dedicated) == {m["id"] for m in moves if m["boss"] in THEMES}
     for m in moves:
         if m["boss"] not in THEMES:

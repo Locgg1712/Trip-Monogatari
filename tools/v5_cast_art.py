@@ -4,12 +4,14 @@ import json
 from pathlib import Path
 
 from v5_dev_bosses import TURN, UID
+from v5_cast_rigs import AUTHORS
 from v5_props import CompiledProp, PropSpec, ROOT
 
 
 # Retire individual bones when their active motion ends. Shrinking a large
 # warning horizontally would draw a second, misleading sweep across the floor.
 RETIRE = {
+    "ForsakenAbyssalDarkness": {"veil": 38, "spires": 50, "rift": 62, "refuge": 64, "crown": 68},
     "ForsakenSonicScreech": {"edge": 22, "crest": 26, "wake": 26, "breath": 22},
     "ForsakenShadowPounce": {"eye": 24, "teeth": 28, "rake": 30, "slate_left": 40, "slate_right": 42},
 }
@@ -25,7 +27,7 @@ def compile_cast(boss, move):
         PropSpec(move.key, 1, ticks),
         source,
         boss_subdir=boss,
-        atlas_name="v5_" + (move.key if move.id in ("ForsakenSonicScreech", "ForsakenShadowPounce") else boss),
+        atlas_name="v5_" + (move.key if move.id in AUTHORS else boss),
     )
 
 

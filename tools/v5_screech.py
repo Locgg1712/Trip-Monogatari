@@ -3,8 +3,6 @@
 import json
 import numpy as np
 
-from v4_clips import Clip
-from v4_rig import BossRig, compile_tracks
 from v5_ai import ALL_V5_MOVES
 
 MOVE = next(m for m in ALL_V5_MOVES["forsaken"] if m.id == "ForsakenSonicScreech")
@@ -12,10 +10,8 @@ MOVE = next(m for m in ALL_V5_MOVES["forsaken"] if m.id == "ForsakenSonicScreech
 VOLUMES = ((3, 1.8), (6, 2.8), (9, 3.6), (12, 4.4))
 
 
-def rig_for_screech():
-    r = BossRig("forsaken")
+def author(c):
     assert MOVE.contact_t == 20 and MOVE.total_t == 50
-    c = Clip(r.model, MOVE.id, MOVE.total_t)
     # A forward lean is negative X. Load the right shoulder before the left.
     c.add("torso", 6, (-8, 7, -3), 12, (11, 3, 0), 14, 14, 18, -28, 20, -32, 24, -17, 30, -23, 42, -3)
     c.shift("torso", 6, (0, -2, -1), 14, (0, 1, 2), 20, (0, -3, -3), 24, (0, 0, 0), 30, (0, -3, -1), 42, 0)
@@ -56,10 +52,6 @@ def rig_for_screech():
     )
     c.add("void_core", 12, 72, 20, 190, 28, 258, 40, 80, axis="y")
     c.add("void_effects", 8, -10, 16, -80, 24, -140, 38, -32, axis="y")
-    clip = c.export()
-    r.clips[MOVE.id] = (clip["length"], compile_tracks(clip))
-    r.model["animations"] = [a for a in r.model["animations"] if a["name"] != MOVE.id] + [clip]
-    return r
 
 
 def head_point(rig, tick, point):

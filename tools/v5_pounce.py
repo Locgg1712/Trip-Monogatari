@@ -1,9 +1,6 @@
 """Forsaken V5. One low hunting leap and a wing-assisted disengage."""
 
-from v4_clips import Clip
-from v4_rig import compile_tracks
 from v5_ai import ALL_V5_MOVES
-from v5_screech import rig_for_screech
 
 MOVE = next(m for m in ALL_V5_MOVES["forsaken"] if m.id == "ForsakenShadowPounce")
 DISTANCE, RADIUS = 6, 2.2
@@ -73,10 +70,8 @@ LIFT = (
 )
 
 
-def rig_for_pounce():
-    rig = rig_for_screech()
+def author(c):
     assert MOVE.contact_t == 26 and MOVE.total_t == 56
-    c = Clip(rig.model, MOVE.id, MOVE.total_t)
     a = c.add
     a(
         "torso",
@@ -226,10 +221,6 @@ def rig_for_pounce():
     a("shin_left", 8, -42, 14, -84, 18, -24, 22, -64, 26, -87, 28, -101, 34, -63, 40, -45, 46, -25, 50, -56)
     a("shin_right", 8, -32, 14, -77, 18, -16, 22, -17, 26, -81, 28, -94, 34, -58, 40, -31, 46, -24, 50, -50)
     c.shift("root", *[v for i in range(1, 28) for v in (i * 2, (0, LIFT[i], -TRAVEL[i]))])
-    clip = c.export()
-    rig.clips[MOVE.id] = (clip["length"], compile_tracks(clip))
-    rig.model["animations"] = [m for m in rig.model["animations"] if m["name"] != MOVE.id] + [clip]
-    return rig
 
 
 def emit_hitbox(fn, uid):

@@ -70,7 +70,7 @@ Mỗi chiêu có một hoạt ảnh thân, mô hình hiệu ứng và bản xem 
 | 062 | Blazing Devil | [Lò rèn xiềng](../../models/vfx/blazing_devil/devilkiln.bbmodel) | — | — | — |
 | 063 | The Forsaken | [Tiếng Thét Sóng Âm](../../models/vfx/forsaken/forsakensonicscreech.bbmodel) | ✓ | ✓ | — |
 | 064 | The Forsaken | [Vồ Bóng Tối](../../models/vfx/forsaken/forsakenshadowpounce.bbmodel) | ✓ | ✓ | — |
-| 065 | The Forsaken | [Bóng Tối Vực Thẳm](../../models/vfx/forsaken/forsakenabyssaldarkness.bbmodel) | — | — | — |
+| 065 | The Forsaken | [Bóng Tối Vực Thẳm](../../models/vfx/forsaken/forsakenabyssaldarkness.bbmodel) | ✓ | ✓ | — |
 | 066 | The Forsaken | [Dội âm](../../models/vfx/forsaken/forsakenecho.bbmodel) | — | — | — |
 | 067 | The Forsaken | [Chuông mồi](../../models/vfx/forsaken/forsakenbell.bbmodel) | — | — | — |
 | 068 | The Forsaken | [Chôn tiếng động](../../models/vfx/forsaken/forsakenburial.bbmodel) | — | — | — |

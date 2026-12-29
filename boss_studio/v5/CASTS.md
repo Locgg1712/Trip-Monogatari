@@ -1,8 +1,24 @@
 # Hiệu ứng thi triển V5 · 16 boss, 74 chiêu
 
-Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 182 bộ phận và 18 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 2/74 chiêu. 72 bản nháp còn lại dùng chuyển động V4.
+Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 185 bộ phận và 19 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 3/74 chiêu. 71 bản nháp còn lại dùng chuyển động V4.
 
 [Tiến độ từng chiêu](TIEN_DO.md) · [Bảng ảnh bản nháp ban đầu](casts.png) · [Kịch bản](CHIEU.md) · [Nguồn model](../../models/vfx)
+
+## 065 · Bóng Tối Vực Thẳm
+
+![Nhật thực và hai vùng trú trong lần quét thứ nhất, hình dựng ngoài game](darkness.jpg)
+
+Forsaken nâng một mặt trời đen lên trên đầu. Hãy đứng gần tâm của một trong hai dấu xanh ở phía trước boss cho đến khi đợt thứ ba đi qua. Hai vùng trú có bán kính 2,2 khối và cách boss lần lượt 6 và 10 khối. Đường viền bát giác nằm trong tiết diện vùng an toàn trên mặt phẳng. Chênh lệch độ cao làm giảm phạm vi trú thực tế.
+
+| Tick | Tín hiệu | Bán kính tính từ boss |
+|---|---|---|
+| 34 | Tay trái hạ, viền lửa mở ra | 8 khối |
+| 46 | Tay phải quét ngang, đá mọc xiên | 11,5 khối |
+| 58 | Hai cánh giật xuống, mặt trời vỡ và nền nứt | 14,5 khối |
+
+- [x] [Chuyển động](../../tools/v5_darkness.py) và [mô hình](build_darkness.py) chạy một lượt. Dùng chung tọa độ với lệnh xét trúng. Một người chỉ nhận sát thương tối đa một lần trong cả lượt, mức gốc 11 HP.
+- [x] Thử trên Paper ở hướng 90°. Ba đợt có hệ số ngang 16, 23 và 29 tại t34, t46 và t58. Mốc giữa hai dấu xanh giữ ở 8 khối. Sáu bộ phận biến mất sau khi đánh xong và khi hủy sau đợt đầu.
+- [ ] Xác minh tầm nhìn trong client và lượng máu mất khi đứng ở tâm, mép và ngoài vùng trú.
 
 ## 064 · Vồ Bóng Tối
 
@@ -52,6 +68,7 @@ python tests/check_art_models.py
 python tests/check_boss_v5_dev.py
 python tests/check_v5_screech.py
 python tests/check_v5_pounce.py
+python tests/check_v5_directed.py
 python tests/validate.py
 ```
 
@@ -62,7 +79,7 @@ Chạy `python tools/build_boss_v5_dev.py` khi có đủ hai resource pack bên 
 - [Bảng SHOTS và bộ dựng](build_cast_props.py) ánh xạ ID sang hình, kiểu chuyển động và các điểm đặt. Mỗi điểm có tọa độ trái, trước tính theo khối và độ trễ tính theo tick so với `contact_tick`. Góc nhìn lấy từ boss khi bắt đầu. Kích thước 16 đơn vị Blockbench bằng một khối.
 - Ví dụ, hai xu của Mimic ở trái ±2,5 và trước 5 khối tại t22. Hai chuông Forsaken đặt đối xứng, chuông thật rung và sáng. Sáu kiếm của Shogun lao xuống ở hai làn ngoài. Mưa kiếm vẫn dùng đòn lướt tiếp theo trong phần chiến đấu.
 - [Trình biên dịch](../../tools/v5_cast_art.py) đọc các xương, xuất item model, giữ UID của boss và lượt thi triển, gửi tư thế trước 2 tick để client nội suy. Đạo cụ nằm tại gốc, dịch chuyển bằng ma trận. Đạo cụ không gây sát thương, không có loot và không thực hiện dịch chuyển người chơi.
-- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 182 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
+- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 185 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
 - [x] Sửa 20 hàm `hit_apply` có tiền tố macro sai, hạt xu của Mimic, màu flash thiên thạch và đăng ký `trip_monogatari:boss_lux_fire`. Loại sát thương riêng dùng hiệu ứng cháy và hệ số cố định. Không thêm vào nhóm bỏ qua giáp.
 - [ ] Kiểm tra bằng client vanilla 26.3, đặc biệt hướng xoay, độ sáng trên tuyết và tầm nhìn ở sát boss. Các đòn nhiều nhịp cần so từng vùng gây sát thương với hình ảnh. Chưa nghiệm thu đủ 100 chiêu trong trận.
 
@@ -87,8 +104,8 @@ tick unfreeze
 
 | Phép thử | Kết quả thực tế |
 |---|---|
-| Sinh, thử xóa sai lượt, kiểm tra UID và item | 182/182 bộ phận còn đúng |
-| Hiện hoặc đã tắt đúng lịch khi chạm | 182/182 bộ phận |
+| Sinh, thử xóa sai lượt, kiểm tra UID và item | 185/185 bộ phận còn đúng |
+| Hiện hoặc đã tắt đúng lịch khi chạm | 185/185 bộ phận |
 | Xóa đúng lượt | 74/74 chiêu sạch |
 | Gọi mỗi hàm gây sát thương hai lần cùng UID và lượt, truyền 3 HP lên bò thử | 20/20 có mất máu, 20/20 chỉ tăng bộ đếm một lần |
 | Ép Mimic dùng `mimiccointrap`, hủy rồi thi triển lại quay 90° | 2 xu và 2 marker, đúng góc, dọn sạch khi hủy và khi kết thúc |

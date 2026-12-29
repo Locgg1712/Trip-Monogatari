@@ -7,7 +7,8 @@ import sys
 from build_world_props import Prop
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from v5_screech import MOVE, VOLUMES, head_point, rig_for_screech
+from v5_screech import MOVE, VOLUMES, head_point
+from v5_cast_rigs import cast_rig
 
 # A dedicated atlas keeps the bone, amethyst, warm brass and white-hot edge
 # separate from the generic Forsaken attack palette.
@@ -215,7 +216,7 @@ def wave(p, rig):
 
 
 def build():
-    rig = rig_for_screech()
+    rig = cast_rig("forsaken")
     p = Prop("forsaken", MOVE.key)
     forks(p, rig)
     breath(p, rig)
