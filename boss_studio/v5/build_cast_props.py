@@ -41,7 +41,6 @@ def fan(radius, angles, step=0, z=0):
 # Sculpture, motion, one or more (left, forward, delay from first contact) anchors.
 # Each anchor is ONE independently animated display, never one display per cube.
 SHOTS = {
-    "ForsakenSonicScreech": ("maw", "pulse", [(0, 3, 0), (0, 6, 2), (0, 9, 4)]),
     "ForsakenShadowPounce": ("talon", "drop", [(0, 6, 0)]),
     "ForsakenAbyssalDarkness": ("mask", "rise", [(-4, 5, 0), (4, 5, 12), (0, -6, 24)]),
     "ForsakenEcho": ("disc", "bolt", [(0, 9, 0), (6, 5, 10)]),
@@ -138,14 +137,14 @@ def sculpt(p, bone, kind, i):
             for s in (-1, 1):
                 box(side * (w - 1), s * (h - 1), 0, 2, 2, d + 1, 5)
 
-    if kind in ("mask", "doll", "skull", "maw"):
+    if kind in ("mask", "doll", "skull"):
         band(1, 12, 8, 0, 9)
         band(6, 8, 6, 6)
         for side in (-1, 1):
             box(3 * side, 3, -4.5, 5, 2, 2, 7)
             box(3 * side, 0, -4.5, 3, 2, 1, 4 if not (kind == "doll" and i) else 2)
             box(5 * side, -3, -4, 2, 5, 2, 6)
-            if kind in ("mask", "maw"):
+            if kind == "mask":
                 box(side * 7, 5, 0, 2, 9, 3, 3)
                 box(side * 8, 10, 0, 2, 3, 2, 5)
         if kind == "doll":
@@ -154,9 +153,6 @@ def sculpt(p, bone, kind, i):
         elif kind == "skull":
             for x in (-3, 0, 3):
                 box(x, -5, -2, 2, 4, 5, 7)
-        elif kind == "maw":
-            band(-8, 11, 6, 2, 3)
-            box(0, -3, -5, 5, 2, 2, 4)
     elif kind in (
         "spire",
         "fault",
@@ -484,9 +480,15 @@ def animate(p, bone, motion, anchor, hit, i):
 
 def main():
     moves = json.loads(Path(__file__).with_name("skills.json").read_bytes())
-    assert set(SHOTS) == {m["id"] for m in moves if m["boss"] in THEMES}
+    from build_screech import build as screech
+
+    dedicated = {"ForsakenSonicScreech": screech}
+    assert set(SHOTS) | set(dedicated) == {m["id"] for m in moves if m["boss"] in THEMES}
     for m in moves:
         if m["boss"] not in THEMES:
+            continue
+        if m["id"] in dedicated:
+            dedicated[m["id"]]()
             continue
         name = m["id"].lower()
         p = Prop(m["boss"], name)
@@ -497,7 +499,7 @@ def main():
             sculpt(p, bone, kind, i)
             ends.append(animate(p, bone, motion, anchor, m["contact_tick"], i))
         p.save(max(ends))
-    print(f"Built {len(SHOTS)} editable attack props for {len(THEMES)} bosses")
+    print(f"Built {len(SHOTS)+len(dedicated)} editable attack props for {len(THEMES)} bosses")
 
 
 if __name__ == "__main__":

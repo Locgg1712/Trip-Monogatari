@@ -348,17 +348,26 @@ def emit_dev_boss_moves(
         fn(sub, f"{call}mark/bind", f"tag @s add {extra_tag}")
 
     if boss_id == "forsaken":
-        # 1: ForsakenSonicScreech (t20, 60 deg cone 12b, 8 HP)
+        from v5_screech import VOLUMES
+
+        # 1: ForsakenSonicScreech (t20, four overlapping spheres, 8 HP)
         write_move(
             "ForsakenSonicScreech",
             ["playsound minecraft:entity.warden.sonic_charge hostile @a[distance=..40] ~ ~ ~ 1.1 0.8"],
             [
-                at("0..18", "particle minecraft:sonic_boom ^ ^1.5 ^3 0 0 0 0 1 normal @a[distance=..40]"),
+                at(8, "playsound minecraft:block.amethyst_block.resonate hostile @a[distance=..40] ~ ~3 ~ 0.9 0.7"),
+                at(14, "playsound minecraft:block.amethyst_cluster.break hostile @a[distance=..40] ~ ~4 ~ 0.7 1.3"),
                 *[
                     at(20, hit_cmd(8, guard=f"positioned ^ ^1 ^{d} as @a[gamemode=survival,distance=..{r:.1f}]"))
-                    for d, r in ((3, 1.8), (6, 2.8), (9, 3.6), (12, 4.4))
+                    for d, r in VOLUMES
                 ],
-                at(20, "particle minecraft:sonic_boom ^ ^1.5 ^7 0 0 0 0 1 normal @a[distance=..44]"),
+                at(16, "particle minecraft:flash{color:[0.83,0.51,1.0,0.65]} ^ ^4.25 ^1.75 0 0 0 0 1 normal @a[distance=..40]"),
+                *[
+                    at(t, f"particle minecraft:block{{block_state:'minecraft:deepslate'}} ^{s*w} ^0.22 ^{d} 0.4 0.13 0.65 0.23 7 normal @a[distance=..40]")
+                    for s in (-1,1) for t,d,w in ((18,5,2.2),(20,10,3.3),(22,13,4.0))
+                ],
+                at(26, "particle minecraft:end_rod ^ ^2 ^14 2.3 1.2 0.5 0.05 14 normal @a[distance=..40]"),
+                at(26, "playsound minecraft:block.calcite.break hostile @a[distance=..40] ^ ^ ^12 0.8 0.6"),
                 at(20, "playsound minecraft:entity.warden.sonic_boom hostile @a[distance=..44] ~ ~ ~ 1.2 0.9"),
             ],
         )

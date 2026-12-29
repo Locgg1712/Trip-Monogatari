@@ -1,5 +1,7 @@
 # Kiểm tra model và hoạt ảnh
 
+**V5 · 1/74 chiêu đợt 3–4 có chuyển động riêng.** [Forsaken 063](CASTS.md#063--tiếng-thét-sóng-âm) đã qua kiểm tra hình học, thời điểm tiếp xúc và dọn hiệu ứng trên Paper 26.3. Còn chờ kiểm tra trong client.
+
 [Kiểm tra Paper sau khi tích hợp 74 hiệu ứng đợt 3–4](CASTS.md#kiểm-tra-máy-chủ-paper-263-build-220)
 
 **IMPLEMENTED · đã kiểm tra ngoại tuyến.** Mốc đối chiếu là `be884ac`. Bản thử V4 dùng nguồn trong [models/bosses](../../models/bosses). Bảy mẫu Lux V5 nằm riêng trong [models/vfx/lux](../../models/vfx/lux) và chưa tham gia trận đánh. Lần sửa này giữ nguyên ID, nhịp gây sát thương và AI.

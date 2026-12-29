@@ -532,9 +532,9 @@
 
 **Dựng lại · P1 · t20 · CD 8s · ≤8 HP**
 
-- **Ưu tiên** — Có tiếng động ≤15.
-- **Diễn biến** — Tai mở theo âm gần nhất, gào hình nón 60° dài 12, bụi trần rơi theo hướng.
-- **Đối phó** — Núp sau vật cản hoặc rời hình nón.
+- **Ưu tiên** — Mục tiêu trong 12 khối, có thể chọn tới 15 khối.
+- **Diễn biến** — Hai nhánh bên tai mở ra. Hàm nanh sóng âm rời miệng ở t16, tới mốc 12 khối ở t20. Đất đá bắn lên hai bên.
+- **Đối phó** — Chạy ngang ra ngoài vạch trước t20. Vùng trúng có thể tới 16,4 khối và xuyên tường.
 
 ### 064 · Vồ Bóng Tối · `ForsakenShadowPounce`
 

@@ -119,6 +119,11 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
             f"{meta.pose_base}{v4_key}",
         )
     for m in moves:
+        if m.id == "ForsakenSonicScreech":
+            from v5_screech import emit_pose
+
+            emit_pose(fn, call, out, UID)
+            continue
         v4_key = meta.pose_map[m.id]
         fn(
             f"pose/{m.key}",

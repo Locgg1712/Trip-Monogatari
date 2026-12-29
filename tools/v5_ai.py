@@ -1119,7 +1119,7 @@ def choose_v5_move(
             valid.append(m)
 
     if not valid:
-        state.wait_count += 1
+        # No candidate yet. Only actual repeat attempts count towards the two waits.
         return V5Decision(state.uid, state.turn + 1, target.uid, None, "reposition", [], [], 0, rejections)
 
     intro_ready = [m for m in valid if m.unlock == "0"]
@@ -1489,15 +1489,19 @@ def emit_boss_ai(
         fn(f"ai/check_{s}", f"execute {' '.join(conds)} run {base}weight_{s}")
 
     fn(
+        "ai/wait_repeat",
+        "scoreboard players add @s v5.recheck 1",
+        "scoreboard players set @s v5.total 0",
+    )
+    fn(
         "ai/filter_repeat",
         *[
             f"execute if entity @s[tag=tm.v5.has_alt] if score @s v5.prev1 matches {i} run scoreboard players set @s v5.w{i} 0"
             for i in range(1, max_slot + 1)
         ],
         *[f"scoreboard players operation @s v5.total += @s v5.w{i}" for i in range(1, max_slot + 1)],
-        "execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.total matches 1.. if score @s v5.recheck matches ..1 run scoreboard players add @s v5.recheck 1",
-        "execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.total matches 1.. if score @s v5.recheck matches ..2 run scoreboard players set @s v5.wait 12",
-        "execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.total matches 1.. if score @s v5.recheck matches ..1 run scoreboard players set @s v5.total 0",
+        # Test the old value once. select applies the 12-tick wait whenever the total is zero.
+        f"execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.total matches 1.. if score @s v5.recheck matches ..1 run {base}wait_repeat",
         *([] if ult_slot is None else [f"execute unless entity @s[tag=tm.v5.has_alt] if score @s v5.prev1 matches {ult_slot} run scoreboard players set @s v5.total 0"]),
     )
 

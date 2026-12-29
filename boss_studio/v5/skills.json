@@ -939,10 +939,10 @@
     "contact_tick": 20,
     "cooldown_s": 8,
     "damage_cap_hp": 8,
-    "prefer": "Có tiếng động ≤15",
-    "action": "Tai mở theo âm gần nhất, gào hình nón 60° dài 12, bụi trần rơi theo hướng",
-    "counter": "Núp sau vật cản hoặc rời hình nón",
-    "art": "Tai rung, hàm mở bốn cánh"
+    "prefer": "Mục tiêu trong 12 khối, có thể chọn tới 15 khối",
+    "action": "Hai nhánh bên tai mở ra. Hàm nanh sóng âm rời miệng ở t16, tới mốc 12 khối ở t20. Đất đá bắn lên hai bên",
+    "counter": "Chạy ngang ra ngoài vạch trước t20. Vùng trúng có thể tới 16,4 khối và xuyên tường",
+    "art": "Hai nhánh cộng hưởng, đốm sáng ở miệng, vạch né, đầu sóng có nanh và vệt đuôi"
   },
   {
     "boss": "forsaken",

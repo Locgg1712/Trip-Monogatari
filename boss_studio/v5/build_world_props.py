@@ -38,10 +38,10 @@ def uid(path: str) -> str:
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "trip/v5/world/" + path))
 
 
-def make_atlas(boss: str) -> str:
+def make_atlas(boss: str, palette: list[str] | None = None) -> str:
     rng = random.Random(boss)
     atlas = Image.new("RGB", (64, 64))
-    for i, color in enumerate(PALETTES[boss]):
+    for i, color in enumerate(PALETTES[boss] if palette is None else palette):
         rgb = bytes.fromhex(color)
         for x in range(16):
             for y in range(16):
@@ -102,7 +102,7 @@ class Prop:
                 }
             )
 
-    def save(self, length: int, loop: bool = False) -> None:
+    def save(self, length: int, loop: bool = False, *, palette: list[str] | None = None) -> None:
         groups, outline, animators = [], [], {}
         for name, children in self.bones.items():
             key = uid(f"{self.boss}/{self.name}/{name}")
@@ -142,7 +142,7 @@ class Prop:
                     "uv_height": 64,
                     "internal": True,
                     "saved": False,
-                    "source": make_atlas(self.boss),
+                    "source": make_atlas(self.boss, palette),
                 }
             ],
         }
