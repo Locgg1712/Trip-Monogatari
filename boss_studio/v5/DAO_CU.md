@@ -139,7 +139,7 @@ Mỗi ID ứng với một đoạn hoạt ảnh. Xem [quy cách dựng](MODEL.md
 | ID | Đạo cụ cần dựng | Chuyển động chính | Chạm |
 |---|---|---|---:|
 | `ForsakenSonicScreech` | Hai nhánh cộng hưởng, đốm sáng ở miệng, vạch né, đầu sóng có nanh và vệt đuôi | Hai nhánh bên tai mở ra. Hàm nanh sóng âm rời miệng ở t16, tới mốc 12 khối ở t20. Đất đá bắn lên hai bên | 20 |
-| `ForsakenShadowPounce` | Móng trước, dải bóng ngắn | Gồng vai, phóng thấp tới vệt cào cuối cùng bán kính 2 | 26 |
+| `ForsakenShadowPounce` | Mắt mèo, vòng đứt nét, ba móng, vết cào và đá văng lệch nhịp | Khép cánh, hạ vai, lao vào mắt xanh cách 6 khối. Ba vệt cào xuất hiện khi đáp, đá văng hai bên | 26 |
 | `ForsakenAbyssalDarkness` | Mặt nạ, vành cộng hưởng | Bịt mắt, tắt ánh trên thân, quét ba sóng từ nguồn âm cách 12t, giữ lối thoát rộng 3 | 34 |
 | `ForsakenEcho` | Móng gõ, đĩa âm nghiêng | Gõ móng vào đá, âm phản xạ một lần theo đường gấp góc rộng 1,5 | 20 |
 | `ForsakenBell` | Chuông xương, quả lắc | Treo hai chuông, chỉ chuông rung có quả lắc thả xuống và nổ âm bán kính 3 | 26 |

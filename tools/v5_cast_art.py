@@ -7,6 +7,14 @@ from v5_dev_bosses import TURN, UID
 from v5_props import CompiledProp, PropSpec, ROOT
 
 
+# Retire individual bones when their active motion ends. Shrinking a large
+# warning horizontally would draw a second, misleading sweep across the floor.
+RETIRE = {
+    "ForsakenSonicScreech": {"edge": 22, "crest": 26, "wake": 26, "breath": 22},
+    "ForsakenShadowPounce": {"eye": 24, "teeth": 28, "rake": 30, "slate_left": 40, "slate_right": 42},
+}
+
+
 def compile_cast(boss, move):
     source = ROOT / "models/vfx" / boss
     model = json.loads((source / f"{move.key}.bbmodel").read_bytes())
@@ -17,7 +25,7 @@ def compile_cast(boss, move):
         PropSpec(move.key, 1, ticks),
         source,
         boss_subdir=boss,
-        atlas_name="v5_" + (move.key if move.id == "ForsakenSonicScreech" else boss),
+        atlas_name="v5_" + (move.key if move.id in ("ForsakenSonicScreech", "ForsakenShadowPounce") else boss),
     )
 
 
@@ -67,16 +75,13 @@ def emit_cast_art(boss, moves, assets: Path, fn, call):
         for t in range(0, prop.spec.ticks, 2):
             lines = []
             for bone, matrix, _ in prop.pose(t + 2):
-                if move.id == "ForsakenSonicScreech":
-                    # Break up the wave at its far edge. Do not interpolate a large
-                    # arch backwards through the arena on the last key.
-                    end = {"edge": 22, "crest": 26, "wake": 26, "breath": 22}.get(bone)
-                    if end is not None and t >= end:
-                        if t == end:
-                            lines.append(
-                                f"execute as @e[type=item_display,tag={tag}.{bone},distance=..64] {TURN} run kill @s"
-                            )
-                        continue
+                end = RETIRE.get(move.id, {}).get(bone)
+                if end is not None and t >= end:
+                    if t == end:
+                        lines.append(
+                            f"execute as @e[type=item_display,tag={tag}.{bone},distance=..64] {TURN} run kill @s"
+                        )
+                    continue
                 if current[bone] == matrix:
                     continue
                 current[bone] = matrix

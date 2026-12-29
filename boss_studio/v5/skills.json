@@ -954,10 +954,10 @@
     "contact_tick": 26,
     "cooldown_s": 11,
     "damage_cap_hp": 9,
-    "prefer": "Có mục tiêu gây tiếng cách 4–8",
-    "action": "Gồng vai, phóng thấp tới vệt cào cuối cùng bán kính 2",
-    "counter": "Rời vệt cào rồi đi khom",
-    "art": "Móng trước, dải bóng ngắn"
+    "prefer": "Mục tiêu cách 4–8 khối",
+    "action": "Khép cánh, hạ vai, lao vào mắt xanh cách 6 khối. Ba vệt cào xuất hiện khi đáp, đá văng hai bên",
+    "counter": "Ra ngoài vòng bán kính 2,2 khối trước t26. Đá và vệt cào sau đó không gây thêm sát thương",
+    "art": "Mắt mèo, vòng đứt nét, ba móng, vết cào và đá văng lệch nhịp"
   },
   {
     "boss": "forsaken",

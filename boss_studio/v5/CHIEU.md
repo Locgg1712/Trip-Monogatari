@@ -540,9 +540,9 @@
 
 **Dựng lại · P1 · t26 · CD 11s · ≤9 HP**
 
-- **Ưu tiên** — Có mục tiêu gây tiếng cách 4–8.
-- **Diễn biến** — Gồng vai, phóng thấp tới vệt cào cuối cùng bán kính 2.
-- **Đối phó** — Rời vệt cào rồi đi khom.
+- **Ưu tiên** — Mục tiêu cách 4–8 khối.
+- **Diễn biến** — Khép cánh, hạ vai, lao vào mắt xanh cách 6 khối. Ba vệt cào xuất hiện khi đáp, đá văng hai bên.
+- **Đối phó** — Ra ngoài vòng bán kính 2,2 khối trước t26. Đá và vệt cào sau đó không gây thêm sát thương.
 
 ### 065 · Bóng Tối Vực Thẳm · `ForsakenAbyssalDarkness`
 

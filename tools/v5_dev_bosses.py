@@ -372,14 +372,23 @@ def emit_dev_boss_moves(
             ],
         )
         # 2: ForsakenShadowPounce (t26, claw mark r=2, 9 HP)
+        from v5_pounce import DISTANCE, RADIUS
+
         write_move(
             "ForsakenShadowPounce",
-            ["playsound minecraft:entity.warden.roar hostile @a[distance=..40] ~ ~ ~ 1.0 0.7"],
+            ["playsound minecraft:entity.warden.listening_angry hostile @a[distance=..40] ~ ~ ~ 0.8 0.72"],
             [
-                at("0..24", "particle minecraft:sculk_soul ^ ^0.4 ^6 1.2 0.1 1.2 0.01 4 normal @a[distance=..40]"),
-                at(26, hit_cmd(9, guard="positioned ^ ^0.8 ^6 as @a[gamemode=survival,distance=..2.2]")),
-                at(26, "particle minecraft:smoke ^ ^0.6 ^6 1.2 0.4 1.2 0.08 18 normal @a[distance=..40]"),
-                at(26, "playsound minecraft:entity.warden.attack_impact hostile @a[distance=..40] ~ ~ ~ 1.1 0.8"),
+                call + "pounce_hitbox",
+                at(12, "playsound minecraft:entity.phantom.flap hostile @a[distance=..40] ~ ~2 ~ 1.1 0.7"),
+                at(16, "particle minecraft:block{block_state:'minecraft:deepslate'} ~ ~0.1 ~ 0.6 0.12 0.5 0.14 10 normal @a[distance=..40]"),
+                at(22, "playsound minecraft:entity.player.attack.sweep hostile @a[distance=..40] ^ ^3 ^4 1.2 0.6"),
+                at(26, hit_cmd(9, guard=f"positioned ^ ^0.8 ^{DISTANCE} as @a[gamemode=survival,distance=..{RADIUS}]")),
+                at(26, "playsound minecraft:entity.warden.attack_impact hostile @a[distance=..40] ^ ^0.6 ^6 1.2 0.7"),
+                at(26, "particle minecraft:block{block_state:'minecraft:deepslate'} ^ ^0.25 ^6 1.1 0.22 0.6 0.25 26 normal @a[distance=..40]"),
+                at(28, "playsound minecraft:block.deepslate.break hostile @a[distance=..40] ^ ^0.5 ^6 1.1 0.72"),
+                at(36, "playsound minecraft:entity.ender_dragon.flap hostile @a[distance=..40] ^ ^3 ^4 0.65 1.35"),
+                at(50, "particle minecraft:ash ~ ~0.2 ~ 0.7 0.18 0.5 0.01 8 normal @a[distance=..40]"),
+                at(50, "playsound minecraft:block.stone.step hostile @a[distance=..40] ~ ~ ~ 1 0.6"),
             ],
         )
         # 3: ForsakenAbyssalDarkness (U, t34/46/58 waves with 3b escape gap along +Z, 11 HP)

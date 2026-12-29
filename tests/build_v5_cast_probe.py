@@ -8,6 +8,7 @@ import json, re, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from v5_cast_art import RETIRE
 from v5_ai import ALL_V5_MOVES, WAVE3_BOSS_IDS, WAVE4_BOSS_IDS
 
 dp = ROOT / "out/boss_v5_dev"
@@ -22,6 +23,7 @@ def build():
             "scoreboard players set #v5 v5.turn 37",
             "scoreboard players set #passed v5.hits 0",
             "scoreboard players set #clean v5.hits 0",
+            "scoreboard players set #contact v5.hits 0",
         ]
         count = 0
         for b in (*WAVE3_BOSS_IDS, *WAVE4_BOSS_IDS):
@@ -35,17 +37,25 @@ def build():
                 setup.extend(
                     [
                         path + "begin",
-                        f"scoreboard players set #pt v5.time {t-2}",
-                        path + "tick",
                         "scoreboard players set #v5 v5.turn 38",
                         path + "clear",
                         "scoreboard players set #v5 v5.turn 37",
                         f'execute as {sel} if score @s tm.boss_uid matches 912345 if score @s v5.turn matches 37 if data entity @s item.components."minecraft:item_model" run scoreboard players add #passed v5.hits 1',
+                        # Some cues finish before impact. Count every item above at
+                        # spawn, then step the actual timeline and check its survivors.
+                        *[line for tick in range(0, t, 2) for line in (
+                            f"scoreboard players set #pt v5.time {tick}", path + "tick"
+                        )],
+                        *[
+                            f"execute {'unless' if RETIRE.get(m.id, {}).get(g['name'], t) < t else 'if'} entity "
+                            f"@e[type=item_display,{tag}.{g['name']},distance=..2] run scoreboard players add #contact v5.hits 1"
+                            for g in spec["groups"]
+                        ],
                         path + "clear",
                         f"execute unless entity {sel} run scoreboard players add #clean v5.hits 1",
                     ]
                 )
-        setup += ["scoreboard players get #passed v5.hits", "scoreboard players get #clean v5.hits"]
+        setup += ["scoreboard players get #passed v5.hits", "scoreboard players get #clean v5.hits", "scoreboard players get #contact v5.hits"]
         qa.writestr(root + "props.mcfunction", "\n".join(setup) + "\n")
         print("expected displays", count)
         lines = ["scoreboard players set #damage v5.hits 0", "scoreboard players set #once v5.hits 0"]

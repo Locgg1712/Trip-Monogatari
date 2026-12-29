@@ -72,29 +72,3 @@ def head_point(rig, tick, point):
     local = np.array(point) - rig.nodes[uid][1]
     bb = flip @ (mat[:3, :3] @ flip @ local / part.part_scale + mat[:3, 3] * 16)
     return tuple(round(float(v), 4) for v in bb)
-
-
-def emit_pose(fn, call, out, uid):
-    rig = rig_for_screech()
-    (out / "models/forsaken_v5.bbmodel").write_text(
-        json.dumps(rig.model, separators=(",", ":")), encoding="utf-8"
-    )
-    prefix = "pose/" + MOVE.key
-    dispatch = []
-    previous = {}
-    for t in range(0, MOVE.total_t, 2):
-        updates = []
-        for name, mat in rig.pose(MOVE.id, (t + 2) / MOVE.total_t):
-            if previous.get(name) == mat:
-                continue
-            previous[name] = mat
-            updates.append(
-                f"execute as @e[type=item_display,tag=tm.v4.rig,tag=tm.p.{name},distance=..48] {uid} "
-                "run data merge entity @s {start_interpolation:0,interpolation_duration:2,transformation:"
-                + mat
-                + "}"
-            )
-        if updates:
-            fn(f"{prefix}/{t}", *updates)
-            dispatch.append(f"execute if score @s v5.time matches {t} run {call}{prefix}/{t}")
-    fn(prefix, *dispatch)

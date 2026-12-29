@@ -24,6 +24,29 @@ def _write(path: Path, lines: list[str] | tuple[str, ...]) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def emit_custom_pose(fn, call, rig, move):
+    """Only send changed bones. The client's two-tick blend ends on the authored pose."""
+    prefix = "pose/" + move.key
+    dispatch = []
+    previous = {}
+    for t in range(0, move.total_t, 2):
+        updates = []
+        for name, mat in rig.pose(move.id, (t + 2) / move.total_t):
+            if previous.get(name) == mat:
+                continue
+            previous[name] = mat
+            updates.append(
+                f"execute as @e[type=item_display,tag=tm.v4.rig,tag=tm.p.{name},distance=..48] {UID} "
+                "run data merge entity @s {start_interpolation:0,interpolation_duration:2,transformation:"
+                + mat
+                + "}"
+            )
+        if updates:
+            fn(f"{prefix}/{t}", *updates)
+            dispatch.append(f"execute if score @s v5.time matches {t} run {call}{prefix}/{t}")
+    fn(prefix, *dispatch)
+
+
 def _build_one_dev_boss(out: Path, boss_id: str) -> None:
     meta: DevBossMeta = DEV_BOSS_META[boss_id]
     carrier = meta.carrier
@@ -118,11 +141,21 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
             "scoreboard players operation @s v4.time = @s v5.time",
             f"{meta.pose_base}{v4_key}",
         )
-    for m in moves:
-        if m.id == "ForsakenSonicScreech":
-            from v5_screech import emit_pose
+    sync_hitbox = "execute at @s run function trip_monogatari:dp_boss/hitbox_sync_dispatch"
+    restore = []
+    if boss_id == "forsaken":
+        from v5_pounce import MOVE, emit_hitbox, rig_for_pounce
 
-            emit_pose(fn, call, out, UID)
+        rig = rig_for_pounce()
+        (out / "models/forsaken_v5.bbmodel").write_text(
+            json.dumps(rig.model, separators=(",", ":")), encoding="utf-8"
+        )
+        emit_hitbox(fn, UID)
+        sync_hitbox = f"execute unless score @s v5.mode matches {MOVE.slot} at @s run function trip_monogatari:dp_boss/hitbox_sync_dispatch"
+        restore = [f"execute if score @s v5.mode matches {MOVE.slot} at @s run {call}pounce_reset"]
+    for m in moves:
+        if m.id in ("ForsakenSonicScreech", "ForsakenShadowPounce"):
+            emit_custom_pose(fn, call, rig, m)
             continue
         v4_key = meta.pose_map[m.id]
         fn(
@@ -173,6 +206,9 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
     )
     fn(
         "begin_common",
+        # Manual casts can run after another boss has used the scratch UID.
+        "scoreboard players operation #v5 tm.boss_uid = @s tm.boss_uid",
+        *restore,
         "scoreboard players add @s v5.turn 1",
         "scoreboard players set @s v5.time 0",
         "scoreboard players set @s v5.hits 0",
@@ -198,6 +234,7 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
     )
     fn(
         "release",
+        *restore,
         "scoreboard players operation #v5 tm.boss_uid = @s tm.boss_uid",
         "scoreboard players operation #v5 v5.turn = @s v5.turn",
         f"{call}cleanup_turn",
@@ -264,7 +301,7 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
         f"tag @s remove {cast_tag}",
         "tag @e[type=marker,tag=tm.v5.focus,distance=..48] remove tm.v5.focus",
         f"execute at @s rotated ~ 0 as @e[type=item_display,tag={meta.rig_tag},distance=..48] {UID} run tp @s ~ ~ ~ ~ 0",
-        "execute at @s run function trip_monogatari:dp_boss/hitbox_sync_dispatch",
+        sync_hitbox,
     )
     idle_lines = [
         f"execute if score @s v5.time matches {meta.idle_wrap}.. run scoreboard players set @s v5.time 0",
@@ -352,8 +389,9 @@ def package(dest: Path, *, local: bool = False) -> None:
         release = v4.trial.release
         release.RP = out / "resources"
         release.zip_dir(out / "core", dest / "zzzz_trip_monogatari_26_3.zip")
+        # The ZIP validator needs a local pack from this exact build.
+        release.zip_dir(out / "resources", dest / "boss_v5_dev_local.zip")
         if local:
-            release.zip_dir(out / "resources", dest / "boss_v5_dev_local.zip")
             print("Local V5 Dev pack only:", dest)
             return
         release.EXT_RP = ROOT / "external-packs/resourcepacks-26.3"

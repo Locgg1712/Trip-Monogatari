@@ -41,7 +41,6 @@ def fan(radius, angles, step=0, z=0):
 # Sculpture, motion, one or more (left, forward, delay from first contact) anchors.
 # Each anchor is ONE independently animated display, never one display per cube.
 SHOTS = {
-    "ForsakenShadowPounce": ("talon", "drop", [(0, 6, 0)]),
     "ForsakenAbyssalDarkness": ("mask", "rise", [(-4, 5, 0), (4, 5, 12), (0, -6, 24)]),
     "ForsakenEcho": ("disc", "bolt", [(0, 9, 0), (6, 5, 10)]),
     "ForsakenBell": ("bell", "swing", [(4, 6, 0), (-4, 6, 0)]),
@@ -158,7 +157,6 @@ def sculpt(p, bone, kind, i):
         "fault",
         "ridge",
         "fin",
-        "talon",
         "claw",
         "fingers",
         "teeth",
@@ -179,7 +177,7 @@ def sculpt(p, bone, kind, i):
             box(x, -4 + h / 2, z, 3, h, 4, base)
             box(x, h - 5, z - 2, 3, 3, 2, 4)
             box(x, h - 3, z - 3, 1, 3, 2, 7 if base == 6 else 5)
-            if kind in ("ribs", "claw", "talon", "fingers"):
+            if kind in ("ribs", "claw", "fingers"):
                 box(x, h - 2, z - 6, 2, 2, 5, 6 if base == 6 else 2)
         if kind in ("fin", "ridge", "fault", "spire"):
             for j in (-1, 1):
@@ -481,8 +479,9 @@ def animate(p, bone, motion, anchor, hit, i):
 def main():
     moves = json.loads(Path(__file__).with_name("skills.json").read_bytes())
     from build_screech import build as screech
+    from build_pounce import build as pounce
 
-    dedicated = {"ForsakenSonicScreech": screech}
+    dedicated = {"ForsakenSonicScreech": screech, "ForsakenShadowPounce": pounce}
     assert set(SHOTS) | set(dedicated) == {m["id"] for m in moves if m["boss"] in THEMES}
     for m in moves:
         if m["boss"] not in THEMES:
