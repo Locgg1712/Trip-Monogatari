@@ -41,9 +41,6 @@ def fan(radius, angles, step=0, z=0):
 # Sculpture, motion, one or more (left, forward, delay from first contact) anchors.
 # Each anchor is ONE independently animated display, never one display per cube.
 SHOTS = {
-    "ForsakenEcho": ("disc", "bolt", [(0, 9, 0), (6, 5, 10)]),
-    "ForsakenBell": ("bell", "swing", [(4, 6, 0), (-4, 6, 0)]),
-    "ForsakenBurial": ("spire", "rise", [(0, 3, 0), (0, 5.5, 6), (2.5, 7.5, 12), (4.5, 9.5, 18)]),
     "MoscoPounceSlam": ("claw", "drop", fan(3.4, [45, 135, 225, 315], z=5)),
     "MoscoHemolymphSpray": ("drop", "arc", fan(6, [-40, -14, 14, 40], 6)),
     "MoscoBloodFrenzy": ("wing", "sweep", [(-3, 6, 0), (3, 6, 14)]),
@@ -152,7 +149,6 @@ def sculpt(p, bone, kind, i):
             for x in (-3, 0, 3):
                 box(x, -5, -2, 2, 4, 5, 7)
     elif kind in (
-        "spire",
         "fault",
         "ridge",
         "fin",
@@ -163,7 +159,7 @@ def sculpt(p, bone, kind, i):
         "brand",
         "ribs",
     ):
-        n = {"spire": 1, "fingers": 4, "teeth": 5, "ribs": 4}.get(kind, 3)
+        n = {"fingers": 4, "teeth": 5, "ribs": 4}.get(kind, 3)
         base = 6 if kind in ("fang", "teeth", "ribs", "fingers") else 1
         band(-6, n * 4 + 1, 7, base, 5)
         if kind == "brand":
@@ -178,7 +174,7 @@ def sculpt(p, bone, kind, i):
             box(x, h - 3, z - 3, 1, 3, 2, 7 if base == 6 else 5)
             if kind in ("ribs", "claw", "fingers"):
                 box(x, h - 2, z - 6, 2, 2, 5, 6 if base == 6 else 2)
-        if kind in ("fin", "ridge", "fault", "spire"):
+        if kind in ("fin", "ridge", "fault"):
             for j in (-1, 1):
                 box(j * 7, -5, 5 * j, 5, 7, 5, 2)
                 box(j * 7, -1, 5 * j, 4, 1, 4, 4)
@@ -207,7 +203,7 @@ def sculpt(p, bone, kind, i):
                 if kind == "tsuba":
                     for s in (-1, 1):
                         box(10 * s, 0, 0, 4, 2, 2, 9)
-    elif kind in ("bell", "lantern", "drum", "coil", "mine", "fuse", "piston", "press", "mace"):
+    elif kind in ("lantern", "drum", "coil", "mine", "fuse", "piston", "press", "mace"):
         w = 15 if kind in ("press", "drum", "mine") else 11
         h = 5 if kind == "mine" else 12
         band(0, w, w, 1, h)
@@ -215,8 +211,8 @@ def sculpt(p, bone, kind, i):
             band(s * h / 2, w + 2, w + 2, 8 if kind == "drum" else 2)
             for r in (-1, 1):
                 box(s * (w / 2 - 0.5), 0, r * (w / 2 - 0.5), 2, h, 2, 9 if kind == "lantern" else 0)
-            box(0, 0, s * (w / 2 + 0.5), w - 4, h - 3, 1, 2 if kind == "bell" and i else 4)
-        if kind in ("bell", "lantern"):
+            box(0, 0, s * (w / 2 + 0.5), w - 4, h - 3, 1, 4)
+        if kind == "lantern":
             band(8, 5, 5, 9, 3)
             band(-7, 15, 15, 9)
             band(-10, 4, 4, 5 if not i else 2, 4)
@@ -480,8 +476,16 @@ def main():
     from build_screech import build as screech
     from build_pounce import build as pounce
     from build_darkness import build as darkness
+    import build_forsaken
 
-    dedicated = {"ForsakenSonicScreech": screech, "ForsakenShadowPounce": pounce, "ForsakenAbyssalDarkness": darkness}
+    dedicated = {
+        "ForsakenSonicScreech": screech,
+        "ForsakenShadowPounce": pounce,
+        "ForsakenAbyssalDarkness": darkness,
+        "ForsakenEcho": build_forsaken.echo,
+        "ForsakenBell": build_forsaken.bell,
+        "ForsakenBurial": build_forsaken.burial,
+    }
     assert set(SHOTS) | set(dedicated) == {m["id"] for m in moves if m["boss"] in THEMES}
     for m in moves:
         if m["boss"] not in THEMES:

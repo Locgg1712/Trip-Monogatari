@@ -422,53 +422,109 @@ def emit_dev_boss_moves(
                 ],
             ],
         )
-        # 4: ForsakenEcho (t20 incoming ray, t30 bounced ray, 6 HP)
+        from v5_forsaken import ECHO, ECHO_RADIUS, BELL, BELL_RADIUS, BURIAL, BURIAL_RADIUS
+
         write_move(
             "ForsakenEcho",
             ["playsound minecraft:entity.warden.clicking hostile @a[distance=..40] ~ ~ ~ 1.1 1.2"],
             [
-                at("0..18", "particle minecraft:end_rod ^ ^1 ^5 0.2 0.2 3.0 0.01 5 normal @a[distance=..40]"),
-                at(20, hit_cmd(6, guard="positioned ^ ^1 ^5 as @a[gamemode=survival,distance=..1.6]")),
-                at(20, hit_cmd(6, guard="positioned ^ ^1 ^9 as @a[gamemode=survival,distance=..1.6]")),
-                at(30, hit_cmd(6, guard="positioned ^3 ^1 ^7 as @a[gamemode=survival,distance=..1.6]")),
-                at(30, hit_cmd(6, guard="positioned ^6 ^1 ^5 as @a[gamemode=survival,distance=..1.6]")),
-                at(30, "particle minecraft:sonic_boom ^4.5 ^1.2 ^6 0 0 0 0 1 normal @a[distance=..40]"),
+                at(
+                    12,
+                    "playsound minecraft:block.amethyst_cluster.hit hostile @a[distance=..40] ~ ~3 ~ 1.3 0.55",
+                ),
+                at(16, "playsound minecraft:entity.breeze.shoot hostile @a[distance=..40] ~ ~3 ~ 1.1 1.25"),
+                *[
+                    at(
+                        t,
+                        hit_cmd(
+                            6,
+                            guard=f"positioned ^{x} ^1 ^{z} as @a[gamemode=survival,distance=..{ECHO_RADIUS}]",
+                        ),
+                    )
+                    for t, points in ECHO
+                    for x, z in points
+                ],
+                at(
+                    20,
+                    "particle minecraft:electric_spark ^ ^1 ^9 0.32 0.55 0.32 0.16 15 normal @a[distance=..40]",
+                ),
+                at(
+                    20,
+                    "playsound minecraft:block.amethyst_block.resonate hostile @a[distance=..40] ^ ^1 ^9 1.25 1.45",
+                ),
+                at(30, "particle minecraft:crit ^6 ^1 ^5 0.5 0.6 0.5 0.19 12 normal @a[distance=..40]"),
+                at(30, "playsound minecraft:block.glass.break hostile @a[distance=..40] ^6 ^1 ^5 1.05 0.6"),
             ],
         )
-        # 5: ForsakenBell (2 bells, only live ringing bell at ^4 ^ ^6 detonates r=3 at t26, 8 HP)
+        # Only the swinging bell hurts. Keep both markers in the locked facing.
+
+        bx, bz = BELL
         bind_mark("forsakenbell/bind_live", "tm.v5.bell_live")
         bind_mark("forsakenbell/bind_decoy", "tm.v5.bell_decoy")
         write_move(
             "ForsakenBell",
             [
-                f"execute at @s positioned ^4 ^ ^6 summon minecraft:marker run {call}forsakenbell/bind_live",
-                f"execute at @s positioned ^-4 ^ ^6 summon minecraft:marker run {call}forsakenbell/bind_decoy",
-                "playsound minecraft:block.bell.use hostile @a[distance=..40] ^4 ^ ^6 1.2 0.6",
+                f"execute positioned ^{bx} ^ ^{bz} summon minecraft:marker run {call}forsakenbell/bind_live",
+                f"execute positioned ^{-bx} ^ ^{bz} summon minecraft:marker run {call}forsakenbell/bind_decoy",
+                "playsound minecraft:block.chain.place hostile @a[distance=..40] ~ ~4 ~ 1.1 0.6",
             ],
             [
-                at("0..24", f"execute as @e[type=marker,tag=tm.v5.bell_live,distance=..48] {TURN} at @s run particle minecraft:note ~ ~1.8 ~ 0.4 0.3 0.4 0.1 2 force @a[distance=..40]"),
-                at(26, f"execute as @e[type=marker,tag=tm.v5.bell_live,distance=..48] {TURN} at @s run {call}forsakenbell/ring_boom"),
+                at(12, f"playsound minecraft:block.bell.use hostile @a[distance=..40] ^{bx} ^2 ^{bz} 1.1 1.25"),
+                at(
+                    22,
+                    f"playsound minecraft:block.chain.break hostile @a[distance=..40] ^{bx} ^2 ^{bz} 0.8 0.82",
+                ),
+                at(
+                    26,
+                    f"execute as @e[type=marker,tag=tm.v5.bell_live,distance=..48] {TURN} at @s run {call}forsakenbell/ring_boom",
+                ),
+                at(
+                    42,
+                    f"particle minecraft:block{{block_state:'minecraft:tuff'}} ^{-bx} ^3 ^{bz} 0.4 0.55 0.35 0.12 10 normal @a[distance=..40]",
+                ),
             ],
         )
         fn(
             "forsakenbell/ring_boom",
-            hit_cmd(8, guard="as @a[gamemode=survival,distance=..3.2]"),
-            "particle minecraft:sonic_boom ~ ~1.0 ~ 0 0 0 0 1 normal @a[distance=..44]",
+            hit_cmd(8, guard=f"as @a[gamemode=survival,distance=..{BELL_RADIUS}]"),
+            "particle minecraft:wax_on ~ ~1.0 ~ 1.25 0.4 1.25 0.15 18 normal @a[distance=..44]",
             "playsound minecraft:block.bell.resonate hostile @a[distance=..44] ~ ~ ~ 1.3 0.5",
         )
-        # 6: ForsakenBurial (4 buried dust columns spaced 6t starting t24, 9 HP)
+        # Fractures follow a locked dogleg. Vary material, pitch and density per impact.
+        sounds = (
+            "block.deepslate.break",
+            "block.bone_block.break",
+            "block.basalt.break",
+            "entity.warden.emerge",
+        )
+        debris = ("deepslate", "bone_block", "basalt", "polished_blackstone")
         write_move(
             "ForsakenBurial",
             ["playsound minecraft:entity.warden.dig hostile @a[distance=..40] ~ ~ ~ 1.1 0.8"],
             [
+                at(16, "playsound minecraft:block.gravel.hit hostile @a[distance=..40] ~ ~ ~ 1.2 0.5"),
                 *[
                     line
-                    for idx, (t, dx, dz) in enumerate(((24, 0, 3), (30, 0, 5.5), (36, 2.5, 7.5), (42, 4.5, 9.5)))
+                    for idx, (t, dx, dz) in enumerate(BURIAL)
                     for line in (
-                        at(t, hit_cmd(9, guard=f"positioned ^{dx:.1f} ^1 ^{dz:.1f} as @a[gamemode=survival,distance=..1.8]")),
-                        at(t, f"particle minecraft:poof ^{dx:.1f} ^1.2 ^{dz:.1f} 0.6 1.0 0.6 0.08 14 normal @a[distance=..40]"),
+                        at(
+                            t,
+                            hit_cmd(
+                                9,
+                                guard=f"positioned ^{dx:.1f} ^1 ^{dz:.1f} as @a[gamemode=survival,distance=..{BURIAL_RADIUS}]",
+                            ),
+                        ),
+                        at(
+                            t,
+                            f"particle minecraft:block{{block_state:'minecraft:{debris[idx]}'}} ^{dx} ^0.4 ^{dz} 0.65 0.35 0.55 0.17 {8+idx*3} normal @a[distance=..40]",
+                        ),
+                        at(
+                            t,
+                            f"playsound minecraft:{sounds[idx]} hostile @a[distance=..40] ^{dx} ^0.3 ^{dz} 1.2 {1.1-idx*.15:.2f}",
+                        ),
                     )
                 ],
+                at(52, "playsound minecraft:block.basalt.place hostile @a[distance=..40] ^4.5 ^ ^9.5 1.2 0.5"),
             ],
         )
 
@@ -1404,4 +1460,3 @@ def emit_dev_boss_moves(
                 at(40, "particle minecraft:electric_spark ^ ^1.0 ^4 2.2 0.3 1.2 0.08 18 normal @a[distance=..40]"),
             ],
         )
-

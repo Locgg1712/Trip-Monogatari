@@ -984,10 +984,10 @@
     "contact_tick": 20,
     "cooldown_s": 8,
     "damage_cap_hp": 6,
-    "prefer": "Có tường cách 3–9",
-    "action": "Gõ móng vào đá, âm phản xạ một lần theo đường gấp góc rộng 1,5",
-    "counter": "Tránh cả tia tới và tia bật có vạch đứt",
-    "art": "Móng gõ, đĩa âm nghiêng"
+    "prefer": "Mục tiêu cách 3–10 khối",
+    "action": "Phóng tia tới lăng kính, đánh hai điểm xanh ở t20 rồi bật chéo qua hai điểm vàng ở t30. Mỗi điểm có bán kính 1,6 khối",
+    "counter": "Bước ra khỏi dấu xanh rồi tránh hai dấu vàng. Tường không chặn đòn",
+    "art": "Lăng kính thép xanh, thoi sáng đổi hướng, hai cặp vạch góc"
   },
   {
     "boss": "forsaken",
@@ -999,10 +999,10 @@
     "contact_tick": 26,
     "cooldown_s": 12,
     "damage_cap_hp": 8,
-    "prefer": "Có ít nhất hai vị trí gây tiếng gần đây hoặc solo chạy xa",
-    "action": "Treo hai chuông, chỉ chuông rung có quả lắc thả xuống và nổ âm bán kính 3",
-    "counter": "Nhìn quả lắc, tránh nhầm chuông câm",
-    "art": "Chuông xương, quả lắc"
+    "prefer": "Mục tiêu cách 6–14 khối",
+    "action": "Hạ hai chuông. Chỉ chuông đồng có quả lắc đánh một lần tại t26, bán kính 3,2 khối",
+    "counter": "Rời vòng cam dưới chuông đồng. Chuông xám nứt đứng yên",
+    "art": "Hai giá treo, chuông đồng, chuông nứt, quả lắc lệch nhịp và sóng âm"
   },
   {
     "boss": "forsaken",
@@ -1014,10 +1014,10 @@
     "contact_tick": 24,
     "cooldown_s": 10,
     "damage_cap_hp": 9,
-    "prefer": "Mục tiêu vừa chạy trên nền cứng",
-    "action": "Cắm móng xuống nền, bốn cột bụi đội lên theo dấu chạy gần nhất cách 6t",
-    "counter": "Quay vuông góc, đứng yên sau khi thoát",
-    "art": "Cột đá vụn, vuốt cắm sàn"
+    "prefer": "Pha 3 trên nền cứng",
+    "action": "Cắm tay xuống, mở bốn điểm theo đường gấp khúc cố định ở t24, 30, 36 và 42. Mỗi điểm có bán kính 1,8 khối",
+    "counter": "Cắt ngang khỏi hàng dấu nứt. Bàn tay sập ở t52 khi đòn đánh đã hết",
+    "art": "Khe nứt, xương sườn đá, đốt ngón và bàn tay gập trên cổ tay"
   },
   {
     "boss": "warped_mosco",

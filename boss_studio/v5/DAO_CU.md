@@ -141,9 +141,9 @@ Mỗi ID ứng với một đoạn hoạt ảnh. Xem [quy cách dựng](MODEL.md
 | `ForsakenSonicScreech` | Hai nhánh cộng hưởng, đốm sáng ở miệng, vạch né, đầu sóng có nanh và vệt đuôi | Hai nhánh bên tai mở ra. Hàm nanh sóng âm rời miệng ở t16, tới mốc 12 khối ở t20. Đất đá bắn lên hai bên | 20 |
 | `ForsakenShadowPounce` | Mắt mèo, vòng đứt nét, ba móng, vết cào và đá văng lệch nhịp | Khép cánh, hạ vai, lao vào mắt xanh cách 6 khối. Ba vệt cào xuất hiện khi đáp, đá văng hai bên | 26 |
 | `ForsakenAbyssalDarkness` | Nhật thực nứt, sáu mảnh vương miện, hai nơi trú và ba đợt sóng | Nâng nhật thực, vung tay trái gọi viền lửa, tay phải gọi đá xiên, rồi giật cả hai cánh xé nền. Ba đợt cách nhau 12 tick | 34 |
-| `ForsakenEcho` | Móng gõ, đĩa âm nghiêng | Gõ móng vào đá, âm phản xạ một lần theo đường gấp góc rộng 1,5 | 20 |
-| `ForsakenBell` | Chuông xương, quả lắc | Treo hai chuông, chỉ chuông rung có quả lắc thả xuống và nổ âm bán kính 3 | 26 |
-| `ForsakenBurial` | Cột đá vụn, vuốt cắm sàn | Cắm móng xuống nền, bốn cột bụi đội lên theo dấu chạy gần nhất cách 6t | 24 |
+| `ForsakenEcho` | Lăng kính thép xanh, thoi sáng đổi hướng, hai cặp vạch góc | Phóng tia tới lăng kính, đánh hai điểm xanh ở t20 rồi bật chéo qua hai điểm vàng ở t30. Mỗi điểm có bán kính 1,6 khối | 20 |
+| `ForsakenBell` | Hai giá treo, chuông đồng, chuông nứt, quả lắc lệch nhịp và sóng âm | Hạ hai chuông. Chỉ chuông đồng có quả lắc đánh một lần tại t26, bán kính 3,2 khối | 26 |
+| `ForsakenBurial` | Khe nứt, xương sườn đá, đốt ngón và bàn tay gập trên cổ tay | Cắm tay xuống, mở bốn điểm theo đường gấp khúc cố định ở t24, 30, 36 và 42. Mỗi điểm có bán kính 1,8 khối | 24 |
 
 ## 16 · Warped Mosco (6)
 

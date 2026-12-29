@@ -9,6 +9,7 @@ from check_art_models import ROOT, check_motion
 from v5_ai import ALL_V5_MOVES
 from v5_cast_art import RETIRE, compile_cast
 from v5_cast_rigs import AUTHORS, cast_rig
+from v5_forsaken import ECHO, ECHO_RADIUS, BELL, BELL_RADIUS, BURIAL, BURIAL_RADIUS
 from v5_darkness import MOVE, SHELTERS, SAFE_RADIUS, WAVES
 
 OUT = ROOT / "out/boss_v5_dev"
@@ -51,6 +52,67 @@ def check_darkness(prop, read):
                 np.testing.assert_allclose(apothem, SAFE_RADIUS * np.cos(np.pi / 8))
 
 
+def check_forsaken(move, prop, read):
+    """Compare impact points in the exported geometry to the packaged damage guards."""
+
+    def at(t, bone):
+        return next(m for b, _, m in prop.pose(t) if b == bone)
+
+    def check_marks(t, bone, points, radius):
+        # Each center is preceded by four boundary marks. Blockbench uses -X/-Z.
+        transform = at(t, bone)
+        centers = [e["origin"] for e in prop.model["elements"] if e["name"].startswith(bone + "_")]
+        assert len(centers) == 5 * len(points)
+        for i, point in enumerate(points):
+            local = np.array(centers[i * 5 : i * 5 + 5]) * [-1, 1, -1] / 16
+            world = local @ transform[:3, :3].T + transform[:3, 3]
+            np.testing.assert_allclose(world[-1, [0, 2]], point, atol=1e-5)
+            np.testing.assert_allclose(np.linalg.norm(world[:4, [0, 2]] - point, axis=1), radius, atol=1e-4)
+
+    cast = read(move.key + "/cast")
+    if move.id == "ForsakenEcho":
+        assert cast.count("/hit_apply ") == 4
+        for (t, points), marks, shaft in zip(ECHO, ("blue", "gold"), ("outward", "ricochet")):
+            check_marks(t, marks, points, ECHO_RADIUS)
+            m = at(t, shaft)
+            for side, (x, z) in zip((-0.5, 0.5), points):
+                np.testing.assert_allclose(m[:3, 3] + side * m[:3, 2], (x, 1, z), atol=1e-5)
+                assert (
+                    f"matches {t} positioned ^{x} ^1 ^{z} as @a[gamemode=survival,distance=..{ECHO_RADIUS}]"
+                    in cast
+                )
+            np.testing.assert_allclose(at(t, "shuttle")[:3, 3], (points[1][0], 1, points[1][1]))
+    elif move.id == "ForsakenBell":
+        x, z = BELL
+        begin = read(move.key + "/begin")
+        for bone, mark, offset in (("bronze", "live", x), ("husk", "decoy", -x)):
+            np.testing.assert_allclose(at(26, bone)[[0, 2], 3], (offset, z))
+            assert (
+                f"positioned ^{offset} ^ ^{z} summon minecraft:marker run function trip_monogatari:dp_boss/v5/forsaken/forsakenbell/bind_{mark}"
+                in begin
+            )
+            assert f"tag @s add tm.v5.bell_{mark}" in read(move.key + "/bind_" + mark)
+        assert "matches 26 as @e[type=marker,tag=tm.v5.bell_live," in cast
+        assert "bell_decoy" not in cast and cast.count("ring_boom") == 1
+        assert f"as @a[gamemode=survival,distance=..{BELL_RADIUS}]" in read(move.key + "/ring_boom")
+        np.testing.assert_allclose(at(26, "rim")[:3, 3], (x, 0, z))
+        np.testing.assert_allclose(at(26, "rim")[[0, 2], [0, 2]], 2 * BELL_RADIUS)
+        np.testing.assert_allclose(at(24, "husk"), at(28, "husk"))
+        assert at(24, "bronze")[0, 1] * at(28, "bronze")[0, 1] < 0
+        assert at(26, "pendulum")[0, 1] * at(32, "pendulum")[0, 1] < 0
+    elif move.id == "ForsakenBurial":
+        assert cast.count("/hit_apply ") == 4
+        check_marks(24, "seams", [(x, z) for t, x, z in BURIAL], BURIAL_RADIUS)
+        for (t, x, z), bone in zip(BURIAL, ("fault", "ribs", "knuckles", "wrist")):
+            np.testing.assert_allclose(at(t, bone)[:3, 3], (x, 0, z))
+            assert at(t, bone)[1, 1] > 2 * at(t - 2, bone)[1, 1]
+            assert (
+                f"matches {t} positioned ^{x:.1f} ^1 ^{z:.1f} as @a[gamemode=survival,distance=..{BURIAL_RADIUS}]"
+                in cast
+            )
+        assert at(46, "hand")[1, 1] > 2 and at(52, "hand")[1, 1] < 1
+
+
 def check_all():
     checked = set()
     with ZipFile(OUT / "zzzz_trip_monogatari_26_3.zip") as dp:
@@ -84,9 +146,11 @@ def check_all():
                     assert any(f"{move.key}.{bone}," in line and "kill @s" in line for line in lines)
                 if move.id == MOVE.id:
                     check_darkness(prop, read)
+                elif boss == "forsaken":
+                    check_forsaken(move, prop, read)
                 checked.add(move.id)
     assert checked == AUTHORS.keys()
-    print(f"OK: {len(checked)} directed clips, poses, contacts, retirements and Darkness shelters")
+    print(f"OK: {len(checked)} directed clips, poses, contacts, retirements and Forsaken hit zones")
 
 
 if __name__ == "__main__":

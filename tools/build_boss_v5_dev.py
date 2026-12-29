@@ -211,6 +211,9 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
         # Manual casts can run after another boss has used the scratch UID.
         "scoreboard players operation #v5 tm.boss_uid = @s tm.boss_uid",
         *restore,
+        # A forced switch can bypass rest, including while both bells are up.
+        *([f"execute as @e[type=marker,tag={mark_tag},distance=..64] {UID} run kill @s"]
+          if boss_id == "forsaken" else []),
         "scoreboard players add @s v5.turn 1",
         "scoreboard players set @s v5.time 0",
         "scoreboard players set @s v5.hits 0",

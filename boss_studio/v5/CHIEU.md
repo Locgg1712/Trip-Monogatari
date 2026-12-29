@@ -556,25 +556,25 @@
 
 **Mới · P2 · t20 · CD 8s · ≤6 HP**
 
-- **Ưu tiên** — Có tường cách 3–9.
-- **Diễn biến** — Gõ móng vào đá, âm phản xạ một lần theo đường gấp góc rộng 1,5.
-- **Đối phó** — Tránh cả tia tới và tia bật có vạch đứt.
+- **Ưu tiên** — Mục tiêu cách 3–10 khối.
+- **Diễn biến** — Phóng tia tới lăng kính, đánh hai điểm xanh ở t20 rồi bật chéo qua hai điểm vàng ở t30. Mỗi điểm có bán kính 1,6 khối.
+- **Đối phó** — Bước ra khỏi dấu xanh rồi tránh hai dấu vàng. Tường không chặn đòn.
 
 ### 067 · Chuông mồi · `ForsakenBell`
 
 **Mới · P2 · t26 · CD 12s · ≤8 HP**
 
-- **Ưu tiên** — Có ít nhất hai vị trí gây tiếng gần đây hoặc solo chạy xa.
-- **Diễn biến** — Treo hai chuông, chỉ chuông rung có quả lắc thả xuống và nổ âm bán kính 3.
-- **Đối phó** — Nhìn quả lắc, tránh nhầm chuông câm.
+- **Ưu tiên** — Mục tiêu cách 6–14 khối.
+- **Diễn biến** — Hạ hai chuông. Chỉ chuông đồng có quả lắc đánh một lần tại t26, bán kính 3,2 khối.
+- **Đối phó** — Rời vòng cam dưới chuông đồng. Chuông xám nứt đứng yên.
 
 ### 068 · Chôn tiếng động · `ForsakenBurial`
 
 **Mới · P3 · t24 · CD 10s · ≤9 HP**
 
-- **Ưu tiên** — Mục tiêu vừa chạy trên nền cứng.
-- **Diễn biến** — Cắm móng xuống nền, bốn cột bụi đội lên theo dấu chạy gần nhất cách 6t.
-- **Đối phó** — Quay vuông góc, đứng yên sau khi thoát.
+- **Ưu tiên** — Pha 3 trên nền cứng.
+- **Diễn biến** — Cắm tay xuống, mở bốn điểm theo đường gấp khúc cố định ở t24, 30, 36 và 42. Mỗi điểm có bán kính 1,8 khối.
+- **Đối phó** — Cắt ngang khỏi hàng dấu nứt. Bàn tay sập ở t52 khi đòn đánh đã hết.
 
 ## 16 · Warped Mosco (6)
 

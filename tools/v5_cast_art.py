@@ -11,6 +11,9 @@ from v5_props import CompiledProp, PropSpec, ROOT
 # Retire individual bones when their active motion ends. Shrinking a large
 # warning horizontally would draw a second, misleading sweep across the floor.
 RETIRE = {
+    "ForsakenBurial": {"fault": 34, "ribs": 40, "knuckles": 46, "seams": 46, "hand": 58},
+    "ForsakenBell": {"rim": 30, "chime": 36, "pendulum": 40},
+    "ForsakenEcho": {"blue": 24, "gold": 34, "outward": 24, "ricochet": 34},
     "ForsakenAbyssalDarkness": {"veil": 38, "spires": 50, "rift": 62, "refuge": 64, "crown": 68},
     "ForsakenSonicScreech": {"edge": 22, "crest": 26, "wake": 26, "breath": 22},
     "ForsakenShadowPounce": {"eye": 24, "teeth": 28, "rake": 30, "slate_left": 40, "slate_right": 42},

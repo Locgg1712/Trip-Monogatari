@@ -1,8 +1,55 @@
 # Hiệu ứng thi triển V5 · 16 boss, 74 chiêu
 
-Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 185 bộ phận và 19 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 3/74 chiêu. 71 bản nháp còn lại dùng chuyển động V4.
+Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 195 bộ phận và 21 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 6/74 chiêu. 68 bản nháp còn lại dùng chuyển động V4.
 
 [Tiến độ từng chiêu](TIEN_DO.md) · [Bảng ảnh bản nháp ban đầu](casts.png) · [Kịch bản](CHIEU.md) · [Nguồn model](../../models/vfx)
+
+## Forsaken · 066–068
+
+[Hoạt ảnh thân và tọa độ đòn](../../tools/v5_forsaken.py) · [Mô hình](build_forsaken.py) · [Kiểm tra từng điểm](../../tests/check_v5_directed.py)
+
+Ảnh dựng ngoài game. Các cặp tọa độ bên dưới tính theo số khối sang trái và về trước từ góc nhìn của boss khi khóa hướng. Lệnh đo khoảng cách trong không gian 3D. Dấu trên nền thể hiện bán kính rộng nhất. Mỗi người có thể trúng tối đa một lần trong cả lượt của một chiêu.
+
+### 066 · Dội âm
+
+![Thoi sáng đã chạm lăng kính và bật qua hai đầu vàng](forsakenecho.jpg)
+
+Forsaken móc tay vào lõi, rồi phất cổ tay phóng thoi sáng. Đầu và cánh xoay theo góc bật. Hãy né hai cặp vạch theo thứ tự xanh rồi vàng. Tường không cản đòn.
+
+| Tick | Dấu hiệu | Tâm đánh ở độ cao 1 khối |
+|---|---|---|
+| 12–18 | Lăng kính nghiêng, nghe tiếng gió rít | Chưa gây sát thương |
+| 20 | Thoi chạm lăng kính, pha lê ngân | (0, 5) và (0, 9) |
+| 30 | Thoi bật chéo, đầu vàng vỡ | (3, 7) và (6, 5) |
+| 34–52 | Tia tắt, lăng kính thu lại và vai hạ | Hết vùng trúng |
+
+- [x] Bán kính 1,6 khối tại mỗi đầu tia, tối đa 6 HP. Paper ghi nhận thoi ở (0, 1, 9) và (6, 1, 5) đúng t20 và t30. Hủy ở t20 hoặc đánh hết đều dọn sạch.
+- [ ] Thử né giữa hai đầu tia và sát lăng kính trong client.
+
+### 067 · Chuông mồi
+
+![Chuông nứt và chuông đồng có quả lắc tại t26](forsakenbell.jpg)
+
+Hai tay nâng hai chuông trên giá tách rời. Từ t12 chuông đồng ngân nhẹ và hiện vòng cam. Cánh tay phải giật xuống khi quả lắc văng chéo. Rời vòng trước t26. Chỉ chuông đồng ở (4, 6) đánh ở mặt đất, bán kính 3,2 khối, tối đa 8 HP. Chuông xám ở (−4, 6) đứng yên và rụng mảnh vỡ lúc t42. Hai giá thu lên trước khi boss về thế ở t62.
+
+- [x] Trên Paper, boss ở (6,5 / 90 / 6,5) quay 90°. Hai tâm ở (0,5 / 90 / 10,5) và (0,5 / 90 / 2,5). Đường kính vòng khi đánh là 6,4 khối. Ép chuông hai lần chỉ còn hai marker. Đổi ngay sang Dội âm, hủy lúc t24 hoặc đánh hết đều dọn sạch.
+- [ ] Thử đứng dưới từng chuông, kiểm tra âm thanh định hướng và độ rõ của quả lắc trong client.
+
+### 068 · Chôn tiếng động
+
+![Bàn tay đá trồi lên ở cuối đường nứt](forsakenburial.jpg)
+
+Forsaken cắm tay trái xuống đất, tay phải kéo dọc đường nứt. Bước ngang ra ngoài các dấu trước khi chúng trồi lên. Bốn vùng có tâm cao 1 khối, bán kính 1,8 khối, tối đa 9 HP cho cả chiêu.
+
+| Tick | Vật trồi lên | Tâm trên nền |
+|---|---|---|
+| 24 | Hai phiến đá tách ra | (0, 3) |
+| 30 | Xương sườn khép xiên | (0, 5.5) |
+| 36 | Đốt ngón đội đất | (2.5, 7.5) |
+| 42 | Cổ tay đẩy bàn tay lên | (4.5, 9.5) |
+
+- [x] Paper ghi nhận bốn vị trí và thời điểm trên. Bàn tay đổ xuống ở t52, không gây sát thương thêm. Cổ tay chìm trước khi boss đứng thẳng ở t68. Hủy ở t44 hoặc đánh hết đều dọn sạch.
+- [ ] Kiểm tra chênh cao trên nền dốc và khả năng nhận ra điểm cuối khi đứng dưới bàn tay.
 
 ## 065 · Bóng Tối Vực Thẳm
 
@@ -79,7 +126,7 @@ Chạy `python tools/build_boss_v5_dev.py` khi có đủ hai resource pack bên 
 - [Bảng SHOTS và bộ dựng](build_cast_props.py) ánh xạ ID sang hình, kiểu chuyển động và các điểm đặt. Mỗi điểm có tọa độ trái, trước tính theo khối và độ trễ tính theo tick so với `contact_tick`. Góc nhìn lấy từ boss khi bắt đầu. Kích thước 16 đơn vị Blockbench bằng một khối.
 - Ví dụ, hai xu của Mimic ở trái ±2,5 và trước 5 khối tại t22. Hai chuông Forsaken đặt đối xứng, chuông thật rung và sáng. Sáu kiếm của Shogun lao xuống ở hai làn ngoài. Mưa kiếm vẫn dùng đòn lướt tiếp theo trong phần chiến đấu.
 - [Trình biên dịch](../../tools/v5_cast_art.py) đọc các xương, xuất item model, giữ UID của boss và lượt thi triển, gửi tư thế trước 2 tick để client nội suy. Đạo cụ nằm tại gốc, dịch chuyển bằng ma trận. Đạo cụ không gây sát thương, không có loot và không thực hiện dịch chuyển người chơi.
-- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 185 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
+- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 195 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
 - [x] Sửa 20 hàm `hit_apply` có tiền tố macro sai, hạt xu của Mimic, màu flash thiên thạch và đăng ký `trip_monogatari:boss_lux_fire`. Loại sát thương riêng dùng hiệu ứng cháy và hệ số cố định. Không thêm vào nhóm bỏ qua giáp.
 - [ ] Kiểm tra bằng client vanilla 26.3, đặc biệt hướng xoay, độ sáng trên tuyết và tầm nhìn ở sát boss. Các đòn nhiều nhịp cần so từng vùng gây sát thương với hình ảnh. Chưa nghiệm thu đủ 100 chiêu trong trận.
 
@@ -104,8 +151,8 @@ tick unfreeze
 
 | Phép thử | Kết quả thực tế |
 |---|---|
-| Sinh, thử xóa sai lượt, kiểm tra UID và item | 185/185 bộ phận còn đúng |
-| Hiện hoặc đã tắt đúng lịch khi chạm | 185/185 bộ phận |
+| Sinh, thử xóa sai lượt, kiểm tra UID và item | 195/195 bộ phận còn đúng |
+| Hiện hoặc đã tắt đúng lịch khi chạm | 195/195 bộ phận |
 | Xóa đúng lượt | 74/74 chiêu sạch |
 | Gọi mỗi hàm gây sát thương hai lần cùng UID và lượt, truyền 3 HP lên bò thử | 20/20 có mất máu, 20/20 chỉ tăng bộ đếm một lần |
 | Ép Mimic dùng `mimiccointrap`, hủy rồi thi triển lại quay 90° | 2 xu và 2 marker, đúng góc, dọn sạch khi hủy và khi kết thúc |
