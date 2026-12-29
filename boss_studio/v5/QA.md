@@ -1,5 +1,7 @@
 # Kiểm tra model và hoạt ảnh
 
+[Kiểm tra Paper sau khi tích hợp 74 hiệu ứng đợt 3–4](CASTS.md#kiểm-tra-máy-chủ-paper-263-build-220)
+
 **IMPLEMENTED · đã kiểm tra ngoại tuyến.** Mốc đối chiếu là `be884ac`. Bản thử V4 dùng nguồn trong [models/bosses](../../models/bosses). Bảy mẫu Lux V5 nằm riêng trong [models/vfx/lux](../../models/vfx/lux) và chưa tham gia trận đánh. Lần sửa này giữ nguyên ID, nhịp gây sát thương và AI.
 
 ## V4 · Tiếp đất

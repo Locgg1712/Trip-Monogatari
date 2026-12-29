@@ -1,0 +1,83 @@
+"""Build console-only smoke tests for a disposable, empty Paper world.
+Run cast_qa:props and cast_qa:hits at a loaded position. Never ship this zip.
+"""
+
+from pathlib import Path
+from zipfile import ZipFile
+import json, re, sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from v5_ai import ALL_V5_MOVES, WAVE3_BOSS_IDS, WAVE4_BOSS_IDS
+
+dp = ROOT / "out/boss_v5_dev"
+
+
+def build():
+    with ZipFile(dp / "zzzz_trip_monogatari_26_3.zip") as core, ZipFile(dp / "art_qa.zip", "w") as qa:
+        qa.writestr("pack.mcmeta", core.read("pack.mcmeta"))
+        root = "data/cast_qa/function/"
+        setup = [
+            "scoreboard players set #v5 tm.boss_uid 912345",
+            "scoreboard players set #v5 v5.turn 37",
+            "scoreboard players set #passed v5.hits 0",
+            "scoreboard players set #clean v5.hits 0",
+        ]
+        count = 0
+        for b in (*WAVE3_BOSS_IDS, *WAVE4_BOSS_IDS):
+            for m in ALL_V5_MOVES[b]:
+                spec = json.loads((ROOT / f"models/vfx/{b}/{m.key}.bbmodel").read_bytes())
+                t = max(2, m.contact_t)
+                path = f"function trip_monogatari:dp_boss/v5/{b}/hook/{m.key}/"
+                tag = f"tag=tm.v5.cast.{m.key}"
+                sel = f"@e[type=item_display,{tag},distance=..2]"
+                count += len(spec["groups"])
+                setup.extend(
+                    [
+                        path + "begin",
+                        f"scoreboard players set #pt v5.time {t-2}",
+                        path + "tick",
+                        "scoreboard players set #v5 v5.turn 38",
+                        path + "clear",
+                        "scoreboard players set #v5 v5.turn 37",
+                        f'execute as {sel} if score @s tm.boss_uid matches 912345 if score @s v5.turn matches 37 if data entity @s item.components."minecraft:item_model" run scoreboard players add #passed v5.hits 1',
+                        path + "clear",
+                        f"execute unless entity {sel} run scoreboard players add #clean v5.hits 1",
+                    ]
+                )
+        setup += ["scoreboard players get #passed v5.hits", "scoreboard players get #clean v5.hits"]
+        qa.writestr(root + "props.mcfunction", "\n".join(setup) + "\n")
+        print("expected displays", count)
+        lines = ["scoreboard players set #damage v5.hits 0", "scoreboard players set #once v5.hits 0"]
+        hits = sorted(n for n in core.namelist() if n.endswith("/hit_apply.mcfunction") and "/dp_boss/v5/" in n)
+        for j, n in enumerate(hits):
+            text = core.read(n).decode()
+            mob, cast = re.search(r"type=minecraft:(\w+),tag=([\w.]+)", text).groups()
+            victim = f"@n[type=cow,tag=qa.victim{j}]"
+            attacker = f"@n[type={mob},tag=qa.attacker{j}]"
+            call = (
+                f"execute as {victim} at @s run function trip_monogatari:"
+                + n.split("/function/")[1].split(".")[0]
+                + " {uid:81234,turn:37,dmg:3}"
+            )
+            lines.extend(
+                [
+                    f'summon {mob} ~1 ~ ~ {{Tags:["qa.attacker{j}","{cast}"],NoAI:1b,Silent:1b}}',
+                    f'summon cow ~ ~ ~ {{Tags:["qa.victim{j}"],NoAI:1b,Silent:1b}}',
+                    call,
+                    call,
+                    f"execute store result score #health v5.hits run data get entity {victim} Health 10",
+                    "execute if score #health v5.hits matches 1..99 run scoreboard players add #damage v5.hits 1",
+                    f"execute if score {attacker} v5.hits matches 1 run scoreboard players add #once v5.hits 1",
+                    f"execute unless score {attacker} v5.hits matches 1 run say MISSED {n}",
+                    f"execute unless score #health v5.hits matches 1..99 run say NO_DAMAGE {n}",
+                    f"kill {attacker}",
+                    f"kill {victim}",
+                ]
+            )
+        qa.writestr(root + "hits.mcfunction", "\n".join(lines) + "\n")
+        print(len(hits))
+
+
+if __name__ == "__main__":
+    build()

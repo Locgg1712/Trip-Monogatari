@@ -1,0 +1,77 @@
+"""Compile the Wave 3/4 editor clips into the existing V5 visual hooks."""
+
+import json
+from pathlib import Path
+
+from v5_dev_bosses import TURN, UID
+from v5_props import CompiledProp, PropSpec, ROOT
+
+
+def compile_cast(boss, move):
+    source = ROOT / "models/vfx" / boss
+    model = json.loads((source / f"{move.key}.bbmodel").read_bytes())
+    (clip,) = model["animations"]
+    ticks = round(clip["length"] * 20)
+    assert clip["name"] == move.key and move.contact_t <= ticks <= move.total_t and ticks % 2 == 0
+    return CompiledProp(PropSpec(move.key, 1, ticks), source, boss_subdir=boss, atlas_name="v5_" + boss)
+
+
+def emit_cast_art(boss, moves, assets: Path, fn, call):
+    owner = f"tm.v5.art.{boss}"
+    selection = f"as @e[type=item_display,tag={owner},distance=..64]"
+    # A manual force/recast can bypass rest. Remove only this caster's older displays.
+    fn("art/reset", f"execute {selection} {UID} run kill @s")
+    atlas = None
+    for move in moves:
+        prop = compile_cast(boss, move)
+        if atlas is None:
+            atlas = prop.texture.tobytes()
+        assert prop.texture.tobytes() == atlas, (boss, move.id, "atlas mismatch")
+        prop.export(assets)
+        prefix = f"hook/{move.key}/"
+        tag = "tm.v5.cast." + move.key
+        begin = [call + "art/reset"]
+        current = {}
+        for bone, matrix, _ in prop.pose(0):
+            current[bone] = matrix
+            part = tag + "." + bone
+            key = f"trip_monogatari:vfx/{boss}/{move.key}/{bone}"
+            # execute summon binds exactly the new entity, including concurrent
+            # casts at the same coordinates. Freeze yaw to the attack's local axes.
+            begin.append(f"execute summon minecraft:item_display run {call}{prefix}bind_{bone}")
+            fn(
+                prefix + "bind_" + bone,
+                'data merge entity @s {Tags:["tm.dp_part","'
+                + owner
+                + '","'
+                + tag
+                + '","'
+                + part
+                + '"],item:{id:"minecraft:flint",count:1,components:{"minecraft:item_model":"'
+                + key
+                + '"}},item_display:"fixed",brightness:{sky:15,block:13},interpolation_duration:2,'
+                + "transformation:"
+                + matrix
+                + "}",
+                "scoreboard players operation @s tm.boss_uid = #v5 tm.boss_uid",
+                "scoreboard players operation @s v5.turn = #v5 v5.turn",
+                "tp @s ~ ~ ~ ~ 0",
+            )
+        fn(prefix + "begin", *begin)
+        fn(prefix + "clear", f"execute as @e[type=item_display,tag={tag},distance=..64] {TURN} run kill @s")
+        frames = []
+        for t in range(0, prop.spec.ticks, 2):
+            lines = []
+            for bone, matrix, _ in prop.pose(t + 2):
+                if current[bone] == matrix:
+                    continue
+                current[bone] = matrix
+                lines.append(
+                    f"execute as @e[type=item_display,tag={tag}.{bone},distance=..64] {TURN} "
+                    "run data merge entity @s {start_interpolation:0,transformation:" + matrix + "}"
+                )
+            if lines:
+                fn(prefix + str(t), *lines)
+                frames.append(f"execute if score #pt v5.time matches {t} run {call}{prefix}{t}")
+        frames.append(f"execute if score #pt v5.time matches {prop.spec.ticks} run {call}{prefix}clear")
+        fn(prefix + "tick", *frames)

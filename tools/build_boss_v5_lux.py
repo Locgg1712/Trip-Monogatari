@@ -151,6 +151,11 @@ def _shelter_occlusion_check() -> str:
 
 def build_lux_v5(out: Path) -> None:
     dp_root = out / "core/data" / NS
+    # Damage macros resolve registry keys only when a hit actually occurs.
+    damage = dp_root / "damage_type/boss_lux_fire.json"
+    damage.parent.mkdir(parents=True, exist_ok=True)
+    damage.write_text(json.dumps({"message_id": "inFire", "scaling": "never",
+                                  "effects": "burning", "exhaustion": 0.1}), encoding="utf-8")
     fn_base = dp_root / "function/dp_boss/v5/lux"
     assets = out / "resources/assets" / NS
 
@@ -249,7 +254,7 @@ def build_lux_v5(out: Path) -> None:
         "hit_apply",
         "$execute if entity @s[tag=tm.v5.hit.$(uid).$(turn)] run return 0",
         "$tag @s add tm.v5.hit.$(uid).$(turn)",
-        f"$scoreboard players add @n[type=minecraft:{CARRIER},tag=tm.v5.casting,distance=..48] v5.hits 1",
+        f"scoreboard players add @n[type=minecraft:{CARRIER},tag=tm.v5.casting,distance=..48] v5.hits 1",
         f"$damage @s $(dmg) {DMG_TYPE} by @n[type=minecraft:{CARRIER},tag=tm.v5.casting,distance=..48]",
     )
 
@@ -461,7 +466,7 @@ def build_lux_v5(out: Path) -> None:
         f"{CALL}prop/lux_meteor/clear",
         f"{CALL}prop/lux_warning/clear",
         "playsound minecraft:entity.generic.explode hostile @a[distance=..48] ~ ~ ~ 1.4 0.7",
-        "particle minecraft:flash ~ ~0.8 ~ 0 0 0 0 1 force @a[distance=..48]",
+        "particle minecraft:flash{color:[1.0,0.84,0.49,1.0]} ~ ~0.8 ~ 0 0 0 0 1 force @a[distance=..48]",
         *[
             f"particle minecraft:lava ~{math.cos(math.radians(a)) * 2.0:.2f} ~0.9 ~{math.sin(math.radians(a)) * 2.0:.2f} 0.2 0.4 0.2 0.08 4 normal @a[distance=..48]"
             for a in range(0, 360, 60)

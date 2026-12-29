@@ -1,9 +1,4 @@
-"""Build isolated Boss V5 Dev pack (20/20 bosses, 100/100 moves — Lux + 3 World Bosses + 16 Dev-Only bosses).
-
-Waves 3 & 4 are strictly Part 1 (Dev Combat): zero .bbmodel models or Resource Pack assets are generated.
-Existing V4 rig displays and pose clips are reused through a V4 pose bridge, and every move exposes
-uniform Part 2 modeling hooks under dp_boss/v5/<boss_id>/hook/<move_key>/{begin,tick,clear}.mcfunction.
-"""
+"""Build V5 combat with the Wave 3/4 cast props and the existing V4 body bridge."""
 
 from __future__ import annotations
 
@@ -15,6 +10,7 @@ import shutil
 import tempfile
 
 import build_boss_v4 as v4
+from v5_cast_art import emit_cast_art
 from build_boss_v5_world import build_world_v5
 from v5_ai import ALL_V5_MOVES, V5Move, WAVE3_BOSS_IDS, WAVE4_BOSS_IDS, emit_boss_ai
 from v5_dev_bosses import DEV_BOSS_META, DevBossMeta, OPEN, TURN, UID, at, emit_dev_boss_moves
@@ -136,27 +132,31 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
         "hit_apply",
         "$execute if entity @s[tag=tm.v5.hit.$(uid).$(turn)] run return 0",
         "$tag @s add tm.v5.hit.$(uid).$(turn)",
-        f"$scoreboard players add @n[type=minecraft:{carrier},tag={cast_tag},distance=..48] v5.hits 1",
+        f"scoreboard players add @n[type=minecraft:{carrier},tag={cast_tag},distance=..48] v5.hits 1",
         f"$damage @s $(dmg) {dmg_type} by @n[type=minecraft:{carrier},tag={cast_tag},distance=..48]",
     )
     fn(
         "cleanup_turn",
         f"execute as @e[type=marker,tag={mark_tag},distance=..64] {TURN} run kill @s",
-        *[f"{call}hook/{m.key}/clear" for m in moves],
+        f"execute as @e[type=item_display,tag=tm.v5.art.{boss_id},distance=..64] {TURN} run kill @s",
     )
     fn(
         "cleanup_all",
+        "scoreboard players operation #v5 tm.boss_uid = @s tm.boss_uid",
+        f"{call}art/reset",
         f"execute as @e[type=marker,tag={mark_tag},distance=..64] {UID} run kill @s",
     )
     fn(
         "cleanup_orphans",
         "scoreboard players operation #chk tm.boss_uid = @s tm.boss_uid",
+        "scoreboard players operation #chk v5.turn = @s v5.turn",
         "scoreboard players set #alive v5.hits 0",
-        f"execute as @e[type=minecraft:{carrier},tag={boss_tag},distance=..64] if score @s tm.boss_uid = #chk tm.boss_uid run scoreboard players set #alive v5.hits 1",
+        f"execute as @e[type=minecraft:{carrier},tag={boss_tag},distance=..64] if score @s tm.boss_uid = #chk tm.boss_uid if score @s v5.turn = #chk v5.turn run scoreboard players set #alive v5.hits 1",
         "execute if score #alive v5.hits matches 0 run kill @s",
     )
     fn(
         "global_tick",
+        f"execute as @e[type=item_display,tag=tm.v5.art.{boss_id}] at @s run {call}cleanup_orphans",
         f"execute as @e[type=marker,tag={mark_tag}] at @s run {call}cleanup_orphans",
     )
     fn(
@@ -242,6 +242,7 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
 
     # 6. Emit all CHIEU.md moves & Part 2 modeling hooks.
     emit_dev_boss_moves(meta, moves, fn, call, store_hit, write_move)
+    emit_cast_art(boss_id, moves, out / "resources/assets" / NS, fn, call)
 
     # 7. Main tick, idle, active controllers.
     fn(

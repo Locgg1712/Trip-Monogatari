@@ -1,5 +1,7 @@
 # Boss V5 · 20 trận, 100 chiêu
 
+**[Bản thử tích hợp 74 hiệu ứng đợt 3–4](CASTS.md)** · [Xem hình](casts.png) · Đã kiểm tra hàm trên Paper, còn chờ kiểm tra hình ảnh trong client.
+
 **Bản thiết kế đề xuất.** V4 vẫn là bản chạy. Đừng chép các file này vào thư mục plugins hoặc datapacks.
 
 | Nhóm | Số trận | Chiêu mỗi trận | Tổng |

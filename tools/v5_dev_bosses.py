@@ -1,9 +1,4 @@
-"""Boss V5 Wave 3 (Dev-Only) metadata, V4 pose bridge maps, and faithful CHIEU.md move emitters.
-
-Zero .bbmodel or Resource Pack generation: every move exposes Part 2 modeling hooks under
-  dp_boss/v5/<boss_id>/hook/<move_key>/{begin,tick,clear}.mcfunction
-and bridges body poses cleanly to the existing V4 rig clips.
-"""
+"""Wave 3/4 combat scripts. Visual hooks are emitted by v5_cast_art."""
 
 from __future__ import annotations
 
@@ -351,24 +346,6 @@ def emit_dev_boss_moves(
 
     def bind_mark(sub: str, extra_tag: str) -> None:
         fn(sub, f"{call}mark/bind", f"tag @s add {extra_tag}")
-
-    # Emit uniform Part 2 Modeling Hook stubs for every move.
-    for m in moves:
-        fn(
-            f"hook/{m.key}/begin",
-            f"# Part 2 hook: spawn VFX prop/clip for {m.id} (read #v5 tm.boss_uid & #v5 v5.turn)",
-            "return 0",
-        )
-        fn(
-            f"hook/{m.key}/tick",
-            f"# Part 2 hook: animate VFX prop/clip for {m.id} (read #pt v5.time)",
-            "return 0",
-        )
-        fn(
-            f"hook/{m.key}/clear",
-            f"# Part 2 hook: cleanup VFX prop/clip for {m.id} (current #v5 tm.boss_uid & #v5 v5.turn)",
-            "return 0",
-        )
 
     if boss_id == "forsaken":
         # 1: ForsakenSonicScreech (t20, 60 deg cone 12b, 8 HP)
@@ -1131,7 +1108,7 @@ def emit_dev_boss_moves(
                 "playsound minecraft:block.chain.hit hostile @a[distance=..40] ~ ~ ~ 1.2 1.6",
             ],
             [
-                at("0..20", f"execute as @e[type=marker,tag=tm.v5.coin_live,distance=..48] {TURN} at @s run particle minecraft:gold_ore ~ ~0.5 ~ 0.3 0.2 0.3 0.01 2 normal @a[distance=..36]"),
+                at("0..20", f"execute as @e[type=marker,tag=tm.v5.coin_live,distance=..48] {TURN} at @s run particle minecraft:dust{{color:[1.0,0.68,0.12],scale:1.0}} ~ ~0.5 ~ 0.3 0.2 0.3 0.01 2 normal @a[distance=..36]"),
                 at(22, f"execute as @e[type=marker,tag=tm.v5.coin_live,distance=..48] {TURN} at @s run {call}mimiccointrap/bite"),
             ],
         )

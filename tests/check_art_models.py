@@ -16,6 +16,7 @@ from bbmodel_studio import build_group_world_matrices, element_quads, mat_around
 from model_checks import inspect_model
 from motion_qa import scan
 from v4_ai import ROSTER
+from v5_ai import ALL_V5_MOVES, WAVE3_BOSS_IDS, WAVE4_BOSS_IDS
 
 MODELS = ROOT / "models"
 # These moves deliberately cross y=0. Still verify their matrices are finite.
@@ -96,4 +97,13 @@ if __name__ == "__main__":
                 seen.extend(check_motion(model, expected))
     assert set(seen) == expected and len(seen) == len(expected)
     check_props()
+    for boss in (*WAVE3_BOSS_IDS, *WAVE4_BOSS_IDS):
+        for move in ALL_V5_MOVES[boss]:
+            path = MODELS / "vfx" / boss / (move.key + ".bbmodel")
+            result = validate_bbmodel(str(path), "vfx", "display", True)
+            assert not result["errors"], (move.id, result["errors"])
+            qa = scan(read_model(path), move.key, ground=True)
+            assert qa["lowest_y"] >= -0.5, (move.id, qa["lowest_y"])
+            assert move.contact_t < qa["samples"] <= move.total_t + 1, move.id
+    print("OK: Wave 3/4 cast geometry, animation lengths and ground clearance")
     print(f"OK: 38 rigs, {len(seen)} boss clips ({len(seen)-len(SUBMERGED)} ground checks), {len(PROPS)} Lux props")

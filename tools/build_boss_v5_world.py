@@ -265,7 +265,7 @@ def _build_one_world_boss(out: Path, boss_id: str) -> None:
         "hit_apply",
         "$execute if entity @s[tag=tm.v5.hit.$(uid).$(turn)] run return 0",
         "$tag @s add tm.v5.hit.$(uid).$(turn)",
-        f"$scoreboard players add @n[type=minecraft:{carrier},tag={cast_tag},distance=..48] v5.hits 1",
+        f"scoreboard players add @n[type=minecraft:{carrier},tag={cast_tag},distance=..48] v5.hits 1",
         f"$damage @s $(dmg) {dmg_type} by @n[type=minecraft:{carrier},tag={cast_tag},distance=..48]",
     )
     fn(

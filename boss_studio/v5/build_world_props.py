@@ -39,7 +39,7 @@ def uid(path: str) -> str:
 
 
 def make_atlas(boss: str) -> str:
-    rng = random.Random(hash(boss) & 0xFFFFFFFF)
+    rng = random.Random(boss)
     atlas = Image.new("RGB", (64, 64))
     for i, color in enumerate(PALETTES[boss]):
         rgb = bytes.fromhex(color)

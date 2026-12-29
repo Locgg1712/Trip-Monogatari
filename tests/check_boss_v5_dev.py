@@ -1,6 +1,6 @@
 """Offline QA suite for Boss V5 Dev pack — FULL 20/20 bosses, 100/100 moves, 222 Part 2 hooks.
 
-Waves 3 & 4 are strictly Part 1 (Dev Combat): zero .bbmodel or Resource Pack assets generated.
+Check the rendered Part 2 models together with the combat functions.
 """
 
 from __future__ import annotations
@@ -157,6 +157,13 @@ def check_packaged_zips() -> None:
                 assert f"data/trip_monogatari/function/{ref}.mcfunction" in dp_names, (name, ref)
             for line in text.splitlines():
                 assert "  " not in line, (name, line)
+                if line.startswith("$"):
+                    assert "$(" in line, (name, "macro line without variables", line)
+                assert "particle minecraft:gold_ore " not in line, name
+                assert "particle minecraft:flash " not in line, name
+                if name.endswith("/hit_apply.mcfunction"):
+                    for kind in re.findall(r"damage @s .*? trip_monogatari:([a-z_]+) by", line):
+                        assert f"data/trip_monogatari/damage_type/{kind}.json" in dp_names, (name, kind)
                 for sel in re.findall(r"@e\[([^\]]+)\]", line):
                     assert sel.startswith("type="), (name, sel)
                 if name.endswith("/cast.mcfunction") and "hit_apply" in line:
@@ -171,6 +178,8 @@ def check_packaged_zips() -> None:
 
         # Verify Dev-only hooks, isolation, non-Ultimate cd fix, and V4 pose bridge.
         hook_count = 0
+        part_count = 0
+        rp_names = set(rp.namelist())
         for boss_id in DEV_BOSSES:
             pfx = f"data/trip_monogatari/function/dp_boss/v5/{boss_id}/"
             moves = ALL_V5_MOVES[boss_id]
@@ -183,6 +192,30 @@ def check_packaged_zips() -> None:
                 assert f"hook/{m.key}/tick" in cast_t and f"hook/{m.key}/clear" in cast_t, m.id
                 for phase in ("begin", "tick", "clear"):
                     assert f"{pfx}hook/{m.key}/{phase}.mcfunction" in dp_names, (boss_id, m.id, phase)
+                    content = dp.read(f"{pfx}hook/{m.key}/{phase}.mcfunction").decode()
+                    assert "return 0" not in content, (m.id, phase)
+                    if phase == "begin":
+                        model = json.loads((ROOT / f"models/vfx/{boss_id}/{m.key}.bbmodel").read_bytes())
+                        groups = model["groups"]
+                        assert 1 <= len(groups) <= 6
+                        assert content.count("summon minecraft:item_display") == len(groups)
+                        for g in groups:
+                            part_count += 1
+                            bone = g["name"]
+                            bind = dp.read(f"{pfx}hook/{m.key}/bind_{bone}.mcfunction").decode()
+                            assert "@s tm.boss_uid = #v5 tm.boss_uid" in bind and "@s v5.turn = #v5 v5.turn" in bind
+                            key = f"vfx/{boss_id}/{m.key}/{bone}"
+                            assert f"trip_monogatari:{key}" in bind
+                            asset = "assets/trip_monogatari/"
+                            item = json.loads(rp.read(f"{asset}items/{key}.json"))
+                            assert item["model"]["model"] == f"trip_monogatari:{key}"
+                            mesh = json.loads(rp.read(f"{asset}models/{key}.json"))
+                            tex = mesh["textures"]["0"].split(":")[1]
+                            assert mesh["elements"] and f"{asset}textures/{tex}.png" in rp_names
+                    elif phase == "clear":
+                        assert "tm.boss_uid" in content and "v5.turn" in content
+                    else:
+                        assert "#pt v5.time matches" in content and f"hook/{m.key}/clear" in content
                     hook_count += 1
             init_t = dp.read(f"{pfx}ai/init_boss.mcfunction").decode("utf-8")
             if not any(m.is_ultimate for m in moves):
@@ -195,6 +228,7 @@ def check_packaged_zips() -> None:
             assert "tm.v5.hit.$(uid).$(turn)" in hit_t, boss_id
 
         assert hook_count == 74 * 3, hook_count
+        print(f"OK: {part_count} item displays with matching item models and texture atlases")
 
         # Verify Shogun zero duplicate execution.
         dp_tick = dp.read("data/trip_monogatari/function/dp_boss/tick.mcfunction").decode("utf-8")
