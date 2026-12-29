@@ -582,25 +582,25 @@
 
 **Dựng lại · P1 · t24 · CD 8s · ≤9 HP**
 
-- **Ưu tiên** — Có khoảng nhảy 4–7.
-- **Diễn biến** — Thu sáu chân, bổ thẳng xuống, vòng áp lực rỗng tâm từ 2 tới 5 trong 12t.
-- **Đối phó** — Lùi xa hoặc vào tâm sau cú đáp.
+- **Ưu tiên** — Mục tiêu cách 4–7 khối.
+- **Diễn biến** — Bay tới điểm cách 5 khối. Vòng áp lực đánh từ 2 đến 5 khối ở t24, rồi từ 3 đến 5,5 khối ở t30.
+- **Đối phó** — Vào sâu trong vòng xanh hoặc chạy ra ngoài 5,5 khối trước cú đáp.
 
 ### 070 · Phun Tia Huyết Tương · `MoscoHemolymphSpray`
 
 **Dựng lại · P1 · t18 · CD 11s · ≤7 HP**
 
 - **Ưu tiên** — Đối thủ trong 12.
-- **Diễn biến** — Vòi gập sang trái hoặc phải, phun tia quét 80° trong 18t.
-- **Đối phó** — Vượt qua phía đã phun.
+- **Diễn biến** — Tích một giọt ở đầu vòi rồi phun quét 80°. Bốn điểm cách boss 6 khối lần lượt trúng ở t18, t24, t30 và t36.
+- **Đối phó** — Áp sát hoặc chạy ra sau tia. Tránh vùng bán kính 2,6 khối quanh dấu sắp sáng.
 
 ### 071 · Cuồng Huyết · `MoscoBloodFrenzy`
 
 **Dựng lại · Dưới 45% · t32 · CD 24s · ≤11 HP**
 
-- **Ưu tiên** — Có đường bay rộng 10.
-- **Diễn biến** — Hai bầu máu đập lệch nhịp, lao hình chữ V qua hai điểm đánh dấu cách 14t, hồi 2 HP khi trúng.
-- **Đối phó** — Thoát qua đáy chữ V.
+- **Ưu tiên** — Pha chiêu cuối, có ít nhất 8 khối khoảng trống ngang.
+- **Diễn biến** — Hai bầu huyết đập lệch nhịp. Lao vào dấu một chấm ở t32, đổi hướng qua đáy chữ V rồi bổ vào dấu hai chấm ở t46. Hồi 2 HP một lần khi đánh trúng.
+- **Đối phó** — Tránh hai dấu bán kính 2,5 khối. Phần giữa hai nhánh không gây sát thương.
 
 ### 072 · Kén rơi · `MoscoLarva`
 

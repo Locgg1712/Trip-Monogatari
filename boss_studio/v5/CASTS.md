@@ -1,8 +1,57 @@
 # Hiệu ứng thi triển V5 · 16 boss, 74 chiêu
 
-Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 195 bộ phận và 21 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 6/74 chiêu. 68 bản nháp còn lại dùng chuyển động V4.
+Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 203 bộ phận và 24 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 9/74 chiêu. 65 bản nháp còn lại dùng chuyển động V4.
 
 [Tiến độ từng chiêu](TIEN_DO.md) · [Bảng ảnh bản nháp ban đầu](casts.png) · [Kịch bản](CHIEU.md) · [Nguồn model](../../models/vfx)
+
+## Warped Mosco · 069–071
+
+[Chuyển động](../../tools/v5_mosco.py) · [Dựng hiệu ứng](build_mosco.py) · [Kiểm tra hình học và từng tick](../../tests/check_v5_directed.py) · [Bài thử Paper](../../tests/build_v5_cast_probe.py)
+
+Ảnh dựng ngoài game. Ba chiêu dùng chung tư thế nghỉ của Mosco. Vùng tương tác đầu bám theo thân bay, còn thực thể giữ máu đứng tại điểm xuất phát. Lệnh đo khoảng cách 3D. Mỗi mục tiêu nhận sát thương tối đa một lần trong lượt.
+
+### 069 · Vồ Đập Trọng Lực
+
+![Mosco hạ cánh vào giữa hai vòng, đá văng lên](moscopounceslam.jpg)
+
+Mosco chùng chân rồi vỗ mạnh hai cánh trước. Khi bụng nhấc lên, chọn chỗ sâu trong vòng xanh hoặc ra hẳn ngoài 5,5 khối. Tâm đáp nằm trước boss 5 khối, tâm xét trúng cao 0,5 khối. Hai đợt chung mức trần 9 HP.
+
+| Tick | Chuyển động | Vùng trúng |
+|---|---|---|
+| 8–22 | Gập sáu bàn chân, vọt lên và chúi đầu | Chưa gây sát thương |
+| 24 | Chân bung ra, đá vỡ quanh tâm | Từ 2 đến 5 khối |
+| 30 | Cánh ép xuống, đỉnh sóng dâng ngoài mép | Từ 3 đến 5,5 khối |
+| 38–60 | Vỗ cánh lùi về, đặt chân xuống | Hết vùng trúng |
+
+- [x] Paper ở góc 90° ghi nhận đường kính trong và ngoài lần lượt 4/10 và 6/11. Thử thêm ở 0°, hủy trên không đưa đáy vùng tương tác đầu từ Y 95,0064 về 90,8.
+- [ ] Xem trên client từ tâm vòng và sát mép khi nền dốc.
+
+### 070 · Phun Tia Huyết Tương
+
+![Giọt huyết tương ở vùng thứ ba, phía đã quét qua tắt dần](moscohemolymphspray.jpg)
+
+Một giọt đỏ tích ở vòi. Mosco nghiêng người và phun từ phải qua trái theo góc nhìn của boss. Bốn vùng có bán kính 2,6 khối, tâm cao 1 khối. Né bằng cách áp sát hoặc băng qua phía vừa tắt. Sát thương tối đa 7 HP. Tia thu ở t40 và thân hạ xuống trước t58.
+
+| Tick | Sang trái | Về trước |
+|---|---|---|
+| 18 | −3,86 | 4,60 |
+| 24 | −1,45 | 5,82 |
+| 30 | 1,45 | 5,82 |
+| 36 | 3,86 | 4,60 |
+
+- [x] Đối chiếu gốc tia với đầu vòi sau khi Java làm tròn góc. Paper trả đúng bốn vị trí của giọt. Mục tiêu thử ở vùng chồng chỉ mất 7 HP.
+- [ ] Xem độ liền giữa vòi và tia khi client nội suy, nghe hướng phun.
+
+### 071 · Cuồng Huyết
+
+![Cú đầu bên dấu một chấm, dấu hai chấm báo trước nhánh kế tiếp](moscobloodfrenzy.jpg)
+
+Hai bầu huyết dưới ngực đập lệch nhau bốn tick. Mosco lao đến dấu một chấm ở t32, phanh bằng cánh rồi lùi qua đáy chữ V và lao vào dấu hai chấm ở t46. Hai tâm cùng cao 1 khối, cách 6 khối về trước và lệch 3 khối sang hai bên. Tránh hai dấu bán kính 2,5 khối. Hai vệt cắt tan trước khi thân trở về mốc xuất phát ở t84.
+
+- [x] Sửa trường hợp chỉ cú thứ hai trúng mà boss không hồi. Kiểm tra bằng mục tiêu thử trên Paper với máu ban đầu 60,5 HP. Trượt cả hai còn 60,5 HP. Chỉ trúng cú sau hoặc trúng cả hai mục tiêu đều đạt 62,5 HP. Mỗi mục tiêu trúng mất 11 HP.
+- [ ] Xem dấu một và hai chấm khi đứng dưới cánh, kiểm tra hồi máu trong trận nhiều người.
+
+Đã ép riêng cả ba chiêu trên Paper và kiểm tra dọn sạch khi kết thúc hoặc hủy giữa chừng. Khi hủy ở góc 90°, vùng tương tác đầu trở về (9,1 / 90,8 / 8,5) với boss tại (11,5 / 90 / 8,5).
 
 ## Forsaken · 066–068
 
@@ -126,7 +175,7 @@ Chạy `python tools/build_boss_v5_dev.py` khi có đủ hai resource pack bên 
 - [Bảng SHOTS và bộ dựng](build_cast_props.py) ánh xạ ID sang hình, kiểu chuyển động và các điểm đặt. Mỗi điểm có tọa độ trái, trước tính theo khối và độ trễ tính theo tick so với `contact_tick`. Góc nhìn lấy từ boss khi bắt đầu. Kích thước 16 đơn vị Blockbench bằng một khối.
 - Ví dụ, hai xu của Mimic ở trái ±2,5 và trước 5 khối tại t22. Hai chuông Forsaken đặt đối xứng, chuông thật rung và sáng. Sáu kiếm của Shogun lao xuống ở hai làn ngoài. Mưa kiếm vẫn dùng đòn lướt tiếp theo trong phần chiến đấu.
 - [Trình biên dịch](../../tools/v5_cast_art.py) đọc các xương, xuất item model, giữ UID của boss và lượt thi triển, gửi tư thế trước 2 tick để client nội suy. Đạo cụ nằm tại gốc, dịch chuyển bằng ma trận. Đạo cụ không gây sát thương, không có loot và không thực hiện dịch chuyển người chơi.
-- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 195 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
+- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 203 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
 - [x] Sửa 20 hàm `hit_apply` có tiền tố macro sai, hạt xu của Mimic, màu flash thiên thạch và đăng ký `trip_monogatari:boss_lux_fire`. Loại sát thương riêng dùng hiệu ứng cháy và hệ số cố định. Không thêm vào nhóm bỏ qua giáp.
 - [ ] Kiểm tra bằng client vanilla 26.3, đặc biệt hướng xoay, độ sáng trên tuyết và tầm nhìn ở sát boss. Các đòn nhiều nhịp cần so từng vùng gây sát thương với hình ảnh. Chưa nghiệm thu đủ 100 chiêu trong trận.
 
@@ -146,15 +195,18 @@ scoreboard players get #clean v5.hits
 execute positioned 8 90 8 run function cast_qa:hits
 scoreboard players get #damage v5.hits
 scoreboard players get #once v5.hits
+execute positioned 8 90 8 rotated 90 0 run function cast_qa:mosco
+scoreboard players get #mosco v5.hits
 tick unfreeze
 ```
 
 | Phép thử | Kết quả thực tế |
 |---|---|
-| Sinh, thử xóa sai lượt, kiểm tra UID và item | 195/195 bộ phận còn đúng |
-| Hiện hoặc đã tắt đúng lịch khi chạm | 195/195 bộ phận |
+| Sinh, thử xóa sai lượt, kiểm tra UID và item | 203/203 bộ phận còn đúng |
+| Hiện hoặc đã tắt đúng lịch khi chạm | 203/203 bộ phận |
 | Xóa đúng lượt | 74/74 chiêu sạch |
 | Gọi mỗi hàm gây sát thương hai lần cùng UID và lượt, truyền 3 HP lên bò thử | 20/20 có mất máu, 20/20 chỉ tăng bộ đếm một lần |
+| Chạy lại nhánh đánh của 069–071 với bò thử thay cho bộ chọn người chơi Sinh tồn, đối chiếu máu và số lần đánh trúng | 5/5 tình huống đạt |
 | Ép Mimic dùng `mimiccointrap`, hủy rồi thi triển lại quay 90° | 2 xu và 2 marker, đúng góc, dọn sạch khi hủy và khi kết thúc |
 
 Các phép thử hàm trực tiếp không đo sát thương thực của từng chiêu lên người chơi, không xác nhận giao diện hay texture trong client.

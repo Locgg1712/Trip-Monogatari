@@ -113,6 +113,64 @@ def check_forsaken(move, prop, read):
         assert at(46, "hand")[1, 1] > 2 and at(52, "hand")[1, 1] < 1
 
 
+def check_mosco(move, prop, read, rig):
+    from v5_mosco import LANDING, PRESSURE, SPRAY, SPRAY_RADIUS, DASH, DASH_RADIUS, needle_tip, head_center
+
+    def transforms(t):
+        return {b: m for b, _, m in prop.pose(t)}
+
+    def body(t):
+        raw = dict(rig.pose(move.id, t / move.total_t))["v4_0"]
+        return np.array(json.loads(raw.replace("f", ""))).reshape(4, 4)[:3, 3]
+
+    cast = read(move.key + "/cast")
+    close = np.testing.assert_allclose
+    for t in range(0, move.total_t, 2):
+        line = read(f"pose/{move.key}/{t}").splitlines()[0]
+        assert "tag=tm.hitbox_head" in line and "tm.boss_uid = #v5" in line
+        coords = [float(v[1:]) for v in line.split()[2:5]]
+        close(np.array(coords) + [0, 1.1, 0], head_center(rig, move, t), atol=1e-5)
+    assert "head_reset" in read("begin_common") and "head_reset" in read("release")
+    if move.id == "MoscoPounceSlam":
+        assert cast.count("/hit_apply ") == 2 and body(18)[1] > 6
+        for t, inside, outside in PRESSURE:
+            assert (
+                f"matches {t} positioned ^ ^0.5 ^{LANDING} as @a[gamemode=survival,distance={inside}..{outside}]"
+                in cast
+            )
+            close(body(t)[[0, 2]], (0, LANDING))
+            for bone, radius in [("haven", inside), ("perimeter", outside)]:
+                m = transforms(t)[bone]
+                close(m[:3, 3], (0, 0, LANDING))
+                close(m[[0, 2], [0, 2]], 2 * radius)
+    elif move.id == "MoscoHemolymphSpray":
+        assert cast.count("/hit_apply ") == 4
+        for i, (t, x, z) in enumerate(SPRAY):
+            assert (
+                f"matches {t} positioned ^{x:.2f} ^1 ^{z:.2f} as @a[gamemode=survival,distance=..{SPRAY_RADIUS}]"
+                in cast
+            )
+            pose = transforms(t)
+            jet = pose["jet"]
+            close(jet[:3, 3] - jet[:3, 2] / 2, needle_tip(rig, move, t), atol=1e-5)
+            close(jet[:3, 3] + jet[:3, 2] / 2, (x, 1, z), atol=1e-5)
+            close(pose["bolus"][:3, 3], (x, 1, z))
+            close(pose[f"fan{i}"][:3, 3], (x, 0, z))
+            close(pose[f"fan{i}"][0, 0], 2 * SPRAY_RADIUS)
+    elif move.id == "MoscoBloodFrenzy":
+        assert cast.count("/hit_apply ") == 2 and cast.count("/recover") == 2
+        assert body(38)[2] < 3
+        for i, (t, x, z) in enumerate(DASH):
+            assert (
+                f"matches {t} positioned ^{x} ^1 ^{z} as @a[gamemode=survival,distance=..{DASH_RADIUS}]" in cast
+            )
+            close(body(t)[[0, 2]], (x, z))
+            pose = transforms(t)
+            close(pose[f"fang{i}"][:3, 3], (x, 0, z))
+            close(pose[f"fang{i}"][0, 0], 2 * DASH_RADIUS)
+            close(pose[f"razor{i}"][[0, 2], 3], (x, z))
+
+
 def check_all():
     checked = set()
     with ZipFile(OUT / "zzzz_trip_monogatari_26_3.zip") as dp:
@@ -148,9 +206,11 @@ def check_all():
                     check_darkness(prop, read)
                 elif boss == "forsaken":
                     check_forsaken(move, prop, read)
+                elif boss == "warped_mosco":
+                    check_mosco(move, prop, read, rig)
                 checked.add(move.id)
     assert checked == AUTHORS.keys()
-    print(f"OK: {len(checked)} directed clips, poses, contacts, retirements and Forsaken hit zones")
+    print(f"OK: {len(checked)} directed clips, poses, contacts, retirements and hit zones")
 
 
 if __name__ == "__main__":

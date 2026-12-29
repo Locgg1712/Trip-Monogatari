@@ -14,6 +14,82 @@ from v5_ai import ALL_V5_MOVES, WAVE3_BOSS_IDS, WAVE4_BOSS_IDS
 dp = ROOT / "out/boss_v5_dev"
 
 
+def mosco_probes(core, qa, root):
+    """Replay packaged damage branches in isolation, substituting tagged cows for players."""
+    base = "data/trip_monogatari/function/dp_boss/v5/warped_mosco/"
+    cases = [
+        # Targets are placed at the height used by each distance guard.
+        (
+            "moscopounceslam",
+            (24, 30),
+            [(0, 0.5, 5, 0), (2, 0.5, 5, 9), (4, 0.5, 5, 9), (5.4, 0.5, 5, 9), (5.6, 0.5, 5, 0)],
+            0,
+        ),
+        (
+            "moscohemolymphspray",
+            (18, 24, 30, 36),
+            [
+                (-3.86, 1, 4.6, 7),
+                (-1.45, 1, 5.82, 7),
+                (0, 1, 5.82, 7),
+                (1.45, 1, 5.82, 7),
+                (3.86, 1, 4.6, 7),
+                (0, 1, 1, 0),
+            ],
+            0,
+        ),
+        ("moscobloodfrenzy", (32, 46), [(0, 1, 6, 0)], 0),
+        ("moscobloodfrenzy", (32, 46), [(3, 1, 6, 11)], 2),
+        ("moscobloodfrenzy", (32, 46), [(-3, 1, 6, 11), (3, 1, 6, 11)], 2),
+    ]
+    attacker = "@n[type=ravager,tag=qa.mosco]"
+    lines = [
+        "scoreboard players set #mosco v5.hits 0",
+        'summon ravager ~ ~ ~ {NoAI:1b,Silent:1b,Tags:["qa.mosco","tm.v5.casting.warped_mosco"]}',
+    ]
+    for i, (move, ticks, targets, heal) in enumerate(cases):
+        cast = core.read(base + move + "/cast.mcfunction").decode().splitlines()
+        commands = [
+            s.replace("@a[gamemode=survival,", "@e[type=cow,tag=qa.mosco_target,")
+            for s in cast
+            if any(term in s for term in ("#before v5.hits", "dmg set value", "/hit_apply ", "/recover"))
+        ]
+        assert all("@a[" not in s for s in commands) and len(commands) >= len(ticks) * 2
+        qa.writestr(root + f"mosco/case{i}.mcfunction", "\n".join(commands) + "\n")
+        lines += [
+            f"scoreboard players set {attacker} v5.hits 0",
+            f"data modify entity {attacker} Health set value 60.5f",
+            f"data merge storage trip_monogatari:v5_hit_warped_mosco {{uid:81234,turn:{i+1}}}",
+        ]
+        for j, (x, y, z, _) in enumerate(targets):
+            lines += [
+                f'execute positioned ^{x} ^{y} ^{z} run summon cow ~ ~ ~ {{NoAI:1b,Silent:1b,Tags:["qa.mosco_target","qa.mc{i}_{j}"]}}',
+                f"attribute @n[type=cow,tag=qa.mc{i}_{j}] minecraft:max_health base set 40",
+                f"data modify entity @n[type=cow,tag=qa.mc{i}_{j}] Health set value 40f",
+            ]
+        for t in ticks:
+            lines += [
+                f"scoreboard players set {attacker} v5.time {t}",
+                f"execute as {attacker} run function cast_qa:mosco/case{i}",
+            ]
+        for j, (_, _, _, dmg) in enumerate(targets):
+            lines += [
+                f"execute store result score #hp v5.hits run data get entity @n[type=cow,tag=qa.mc{i}_{j}] Health 10",
+                f"execute unless score #hp v5.hits matches {400-dmg*10} run say FAIL_{i}_{j}",
+            ]
+        guards = " ".join(
+            f"if entity @n[type=cow,tag=qa.mc{i}_{j},nbt={{Health:{40-dmg}.0f}}]"
+            for j, (*_, dmg) in enumerate(targets)
+        )
+        lines += [
+            f"execute store result score #health v5.hits run data get entity {attacker} Health 10",
+            f"execute {guards} if score #health v5.hits matches {605+10*heal} if score {attacker} v5.hits matches {sum(dmg>0 for *_,dmg in targets)} run scoreboard players add #mosco v5.hits 1",
+            "kill @e[type=cow,tag=qa.mosco_target,distance=..16]",
+        ]
+    lines += [f"kill {attacker}", "scoreboard players get #mosco v5.hits"]
+    qa.writestr(root + "mosco.mcfunction", "\n".join(lines) + "\n")
+
+
 def build():
     with ZipFile(dp / "zzzz_trip_monogatari_26_3.zip") as core, ZipFile(dp / "art_qa.zip", "w") as qa:
         qa.writestr("pack.mcmeta", core.read("pack.mcmeta"))
@@ -87,6 +163,7 @@ def build():
             )
         qa.writestr(root + "hits.mcfunction", "\n".join(lines) + "\n")
         print(len(hits))
+        mosco_probes(core, qa, root)
 
 
 if __name__ == "__main__":

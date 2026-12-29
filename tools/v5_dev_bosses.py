@@ -529,44 +529,132 @@ def emit_dev_boss_moves(
         )
 
     elif boss_id == "warped_mosco":
-        # 1: MoscoPounceSlam (t24, hollow pressure ring 2..5b, center safe, 9 HP)
+        from v5_mosco import LANDING, PRESSURE, SPRAY, SPRAY_RADIUS, DASH, DASH_RADIUS
+
         write_move(
             "MoscoPounceSlam",
-            ["playsound minecraft:entity.ravager.roar hostile @a[distance=..40] ~ ~ ~ 1.1 1.2"],
+            ["playsound minecraft:entity.bee.loop_aggressive hostile @a[distance=..40] ~ ~2 ~ 0.8 0.65"],
             [
-                at("0..22", "particle minecraft:crimson_spore ^ ^0.4 ^5 2.0 0.1 2.0 0.01 8 normal @a[distance=..40]"),
-                at(24, hit_cmd(9, guard="positioned ^ ^0.5 ^5 as @a[gamemode=survival,distance=2.0..5.0]")),
-                at(30, hit_cmd(9, guard="positioned ^ ^0.5 ^5 as @a[gamemode=survival,distance=3.0..5.5]")),
-                at(24, "particle minecraft:warped_spore ^ ^0.6 ^5 2.5 0.3 2.5 0.05 22 normal @a[distance=..40]"),
+                at(8, "playsound minecraft:entity.ender_dragon.flap hostile @a[distance=..40] ~ ~3 ~ 1.2 1.6"),
+                at(
+                    18,
+                    f"playsound minecraft:entity.phantom.swoop hostile @a[distance=..40] ^ ^6 ^{LANDING} 1.35 1.45",
+                ),
+                *[
+                    at(
+                        t,
+                        hit_cmd(
+                            9,
+                            guard=f"positioned ^ ^0.5 ^{LANDING} as @a[gamemode=survival,distance={lo}..{hi}]",
+                        ),
+                    )
+                    for t, lo, hi in PRESSURE
+                ],
+                at(
+                    24,
+                    f"playsound minecraft:entity.iron_golem.damage hostile @a[distance=..40] ^ ^ ^{LANDING} 1.3 0.6",
+                ),
+                at(
+                    24,
+                    f"particle minecraft:block{{block_state:'minecraft:deepslate'}} ^ ^0.4 ^{LANDING} 1.5 0.1 1.5 0.16 22 normal @a[distance=..40]",
+                ),
+                at(
+                    30,
+                    f"playsound minecraft:entity.wind_charge.wind_burst hostile @a[distance=..40] ^ ^ ^{LANDING} 1.6 0.52",
+                ),
+                at(
+                    38,
+                    f"playsound minecraft:entity.phantom.flap hostile @a[distance=..40] ^ ^2 ^{LANDING} 1.1 0.85",
+                ),
             ],
         )
-        # 2: MoscoHemolymphSpray (t18..36 sweep 80 deg, 7 HP)
         write_move(
             "MoscoHemolymphSpray",
-            ["playsound minecraft:entity.llama.spit hostile @a[distance=..40] ~ ~ ~ 1.2 0.6"],
             [
+                "playsound minecraft:block.bubble_column.whirlpool_inside hostile @a[distance=..40] ~ ~1 ~ 1.1 1.4"
+            ],
+            [
+                at(14, "playsound minecraft:entity.llama.spit hostile @a[distance=..40] ~ ~2 ~ 1.2 0.72"),
                 *[
                     line
-                    for t, ang in ((18, -40), (24, -14), (30, 14), (36, 40))
+                    for i, (t, x, z) in enumerate(SPRAY)
                     for line in (
-                        at(t, hit_cmd(7, guard=f"positioned ^{math.sin(math.radians(ang)) * 6:.2f} ^1 ^{math.cos(math.radians(ang)) * 6:.2f} as @a[gamemode=survival,distance=..2.6]")),
-                        at(t, f"particle minecraft:dust{{color:[0.85,0.12,0.35],scale:1.2}} ^{math.sin(math.radians(ang)) * 6:.2f} ^1.2 ^{math.cos(math.radians(ang)) * 6:.2f} 0.8 0.3 1.5 0.02 12 normal @a[distance=..40]"),
+                        at(
+                            t,
+                            hit_cmd(
+                                7,
+                                guard=f"positioned ^{x:.2f} ^1 ^{z:.2f} as @a[gamemode=survival,distance=..{SPRAY_RADIUS}]",
+                            ),
+                        ),
+                        at(
+                            t,
+                            f"particle minecraft:dust{{color:[0.85,0.12,0.25],scale:0.85}} ^{x} ^0.84 ^{z} 0.48 0.36 0.48 0.04 12 normal @a[distance=..40]",
+                        ),
+                        at(
+                            t,
+                            f"playsound minecraft:block.honey_block.slide hostile @a[distance=..40] ^{x} ^1 ^{z} 1.25 {1.38-i*.18:.2f}",
+                        ),
                     )
                 ],
+                at(
+                    40,
+                    "playsound minecraft:block.bubble_column.bubble_pop hostile @a[distance=..40] ~ ~2 ~ 1.1 0.75",
+                ),
             ],
         )
-        # 3: MoscoBloodFrenzy (U, V-dash at t32 & t46, heal +2 HP on hit, 11 HP)
+        # Both legs can trigger the heal. Snapshot the count immediately before
+        # each strike so a miss on the first leg does not consume it.
+        fn(
+            "moscobloodfrenzy/recover",
+            "execute store result score #heal_hp v5.lock_hp run data get entity @s Health 1000",
+            "scoreboard players add #heal_hp v5.lock_hp 2000",
+            "execute store result entity @s Health float 0.001 run scoreboard players get #heal_hp v5.lock_hp",
+            "playsound minecraft:block.sculk_catalyst.bloom hostile @a[distance=..32] ~ ~2 ~ 0.9 0.75",
+        )
         write_move(
             "MoscoBloodFrenzy",
             ["playsound minecraft:entity.ravager.celebrate hostile @a[distance=..48] ~ ~ ~ 1.2 1.1"],
             [
-                at("0..30", "particle minecraft:damage_indicator ^-3 ^1 ^6 0.6 0.3 1.8 0.02 4 normal @a[distance=..44]"),
-                at(32, hit_cmd(11, guard="positioned ^-3 ^1 ^6 as @a[gamemode=survival,distance=..2.5]")),
-                at(32, "execute if score @s v5.hits matches 1.. run " + heal_cmd(2).splitlines()[0]),
-                at(32, "execute if score @s v5.hits matches 1.. run " + heal_cmd(2).splitlines()[1]),
-                at(32, "execute if score @s v5.hits matches 1.. run " + heal_cmd(2).splitlines()[2]),
-                at(46, hit_cmd(11, guard="positioned ^3 ^1 ^6 as @a[gamemode=survival,distance=..2.5]")),
-                at(46, "particle minecraft:crimson_spore ^3 ^1.2 ^6 1.5 0.5 2.0 0.08 20 normal @a[distance=..44]"),
+                *[
+                    at(
+                        t,
+                        f"playsound minecraft:entity.warden.heartbeat hostile @a[distance=..40] ^{side} ^2 ^ 1.4 {pitch}",
+                    )
+                    for t, side, pitch in [(8, -1, 1.05), (12, 1, 0.86), (18, -1, 1.18), (22, 1, 0.94)]
+                ],
+                *[
+                    line
+                    for t, x, z in DASH
+                    for line in (
+                        at(
+                            t - 6,
+                            f"playsound minecraft:entity.phantom.swoop hostile @a[distance=..40] ^{x} ^2 ^{z} 1.15 {1.25 if x<0 else 0.85}",
+                        ),
+                        at(t, "scoreboard players operation #before v5.hits = @s v5.hits"),
+                        at(
+                            t,
+                            hit_cmd(
+                                11,
+                                guard=f"positioned ^{x} ^1 ^{z} as @a[gamemode=survival,distance=..{DASH_RADIUS}]",
+                            ),
+                        ),
+                        at(
+                            t,
+                            f"execute if score #before v5.hits matches 0 if score @s v5.hits matches 1.. run {call}moscobloodfrenzy/recover",
+                        ),
+                        at(
+                            t,
+                            f"playsound minecraft:entity.player.attack.sweep hostile @a[distance=..40] ^{x} ^1 ^{z} 1.5 {0.66 if x<0 else 0.96}",
+                        ),
+                        at(
+                            t,
+                            f"particle minecraft:crimson_spore ^{x} ^1 ^{z} 1.2 0.7 1.2 0.1 17 normal @a[distance=..40]",
+                        ),
+                    )
+                ],
+                at(
+                    56, "playsound minecraft:entity.ender_dragon.flap hostile @a[distance=..40] ~ ~3 ~ 1.1 1.65"
+                ),
             ],
         )
         # 4: MoscoLarva (3 sticky pods at t22/32/42, slow 1s, 7 HP)

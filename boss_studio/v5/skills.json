@@ -1029,10 +1029,10 @@
     "contact_tick": 24,
     "cooldown_s": 8,
     "damage_cap_hp": 9,
-    "prefer": "Có khoảng nhảy 4–7",
-    "action": "Thu sáu chân, bổ thẳng xuống, vòng áp lực rỗng tâm từ 2 tới 5 trong 12t",
-    "counter": "Lùi xa hoặc vào tâm sau cú đáp",
-    "art": "Chân xếp, bụi cánh"
+    "prefer": "Mục tiêu cách 4–7 khối",
+    "action": "Bay tới điểm cách 5 khối. Vòng áp lực đánh từ 2 đến 5 khối ở t24, rồi từ 3 đến 5,5 khối ở t30",
+    "counter": "Vào sâu trong vòng xanh hoặc chạy ra ngoài 5,5 khối trước cú đáp",
+    "art": "Sáu bàn chân gập, đai đá vỡ, sóng áp lực và hai mép vòng dịch chuyển"
   },
   {
     "boss": "warped_mosco",
@@ -1045,9 +1045,9 @@
     "cooldown_s": 11,
     "damage_cap_hp": 7,
     "prefer": "Đối thủ trong 12",
-    "action": "Vòi gập sang trái hoặc phải, phun tia quét 80° trong 18t",
-    "counter": "Vượt qua phía đã phun",
-    "art": "Vòi co giãn, giọt huyết"
+    "action": "Tích một giọt ở đầu vòi rồi phun quét 80°. Bốn điểm cách boss 6 khối lần lượt trúng ở t18, t24, t30 và t36",
+    "counter": "Áp sát hoặc chạy ra sau tia. Tránh vùng bán kính 2,6 khối quanh dấu sắp sáng",
+    "art": "Vòi nghiêng theo tia, đầu giọt di chuyển liên tục, bốn vệt bắn tóe"
   },
   {
     "boss": "warped_mosco",
@@ -1059,10 +1059,10 @@
     "contact_tick": 32,
     "cooldown_s": 24,
     "damage_cap_hp": 11,
-    "prefer": "Có đường bay rộng 10",
-    "action": "Hai bầu máu đập lệch nhịp, lao hình chữ V qua hai điểm đánh dấu cách 14t, hồi 2 HP khi trúng",
-    "counter": "Thoát qua đáy chữ V",
-    "art": "Bầu bụng trong, cánh nhòe"
+    "prefer": "Pha chiêu cuối, có ít nhất 8 khối khoảng trống ngang",
+    "action": "Hai bầu huyết đập lệch nhịp. Lao vào dấu một chấm ở t32, đổi hướng qua đáy chữ V rồi bổ vào dấu hai chấm ở t46. Hồi 2 HP một lần khi đánh trúng",
+    "counter": "Tránh hai dấu bán kính 2,5 khối. Phần giữa hai nhánh không gây sát thương",
+    "art": "Cặp bầu huyết dưới ngực, cánh nghiêng để phanh và hai vệt lưỡi cong"
   },
   {
     "boss": "warped_mosco",

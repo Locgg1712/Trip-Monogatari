@@ -32,6 +32,11 @@ def emit_custom_pose(fn, call, rig, move):
     previous = {}
     for t in range(0, move.total_t, 2):
         updates = []
+        if rig.name == "warped_mosco":
+            from v5_mosco import head_command
+
+            # Current pose is the end of the preceding two-tick blend.
+            updates.append(head_command(rig, move, t, UID))
         for name, mat in rig.pose(move.id, (t + 2) / move.total_t):
             if previous.get(name) == mat:
                 continue
@@ -155,6 +160,20 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
         emit_hitbox(fn, UID)
         sync_hitbox = f"execute unless score @s v5.mode matches {MOVE.slot} at @s run function trip_monogatari:dp_boss/hitbox_sync_dispatch"
         restore = [f"execute if score @s v5.mode matches {MOVE.slot} at @s run {call}pounce_reset"]
+    if boss_id == "warped_mosco":
+        # The ravager remains on its anchor. Only the head interaction moves.
+        custom = [m.slot for m in moves if m.id in AUTHORS]
+        assert custom == list(range(1, len(custom) + 1))
+        directed = f"score @s v5.mode matches 1..{len(custom)}"
+        sync_hitbox = (
+            f"execute unless {directed} at @s run function " "trip_monogatari:dp_boss/hitbox_sync_dispatch"
+        )
+        fn(
+            "head_reset",
+            "scoreboard players operation #c_uid tm.boss_uid = @s tm.boss_uid",
+            "execute at @s run function trip_monogatari:dp_boss/hitbox_sync/warped_mosco",
+        )
+        restore = [f"execute if {directed} run {call}head_reset"]
     for m in moves:
         if m.id in AUTHORS:
             emit_custom_pose(fn, call, rig, m)

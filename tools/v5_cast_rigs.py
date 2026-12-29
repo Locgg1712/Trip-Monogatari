@@ -7,10 +7,13 @@ import v5_screech
 import v5_pounce
 import v5_darkness
 import v5_forsaken
+import v5_mosco
 
 AUTHORS = {module.MOVE.id: module.author for module in (v5_screech, v5_pounce, v5_darkness)}
 
 AUTHORS.update(v5_forsaken.AUTHORS)
+AUTHORS.update(v5_mosco.AUTHORS)
+
 
 def cast_rig(boss):
     rig = BossRig(boss)

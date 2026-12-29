@@ -149,9 +149,9 @@ Mỗi ID ứng với một đoạn hoạt ảnh. Xem [quy cách dựng](MODEL.md
 
 | ID | Đạo cụ cần dựng | Chuyển động chính | Chạm |
 |---|---|---|---:|
-| `MoscoPounceSlam` | Chân xếp, bụi cánh | Thu sáu chân, bổ thẳng xuống, vòng áp lực rỗng tâm từ 2 tới 5 trong 12t | 24 |
-| `MoscoHemolymphSpray` | Vòi co giãn, giọt huyết | Vòi gập sang trái hoặc phải, phun tia quét 80° trong 18t | 18 |
-| `MoscoBloodFrenzy` | Bầu bụng trong, cánh nhòe | Hai bầu máu đập lệch nhịp, lao hình chữ V qua hai điểm đánh dấu cách 14t, hồi 2 HP khi trúng | 32 |
+| `MoscoPounceSlam` | Sáu bàn chân gập, đai đá vỡ, sóng áp lực và hai mép vòng dịch chuyển | Bay tới điểm cách 5 khối. Vòng áp lực đánh từ 2 đến 5 khối ở t24, rồi từ 3 đến 5,5 khối ở t30 | 24 |
+| `MoscoHemolymphSpray` | Vòi nghiêng theo tia, đầu giọt di chuyển liên tục, bốn vệt bắn tóe | Tích một giọt ở đầu vòi rồi phun quét 80°. Bốn điểm cách boss 6 khối lần lượt trúng ở t18, t24, t30 và t36 | 18 |
+| `MoscoBloodFrenzy` | Cặp bầu huyết dưới ngực, cánh nghiêng để phanh và hai vệt lưỡi cong | Hai bầu huyết đập lệch nhịp. Lao vào dấu một chấm ở t32, đổi hướng qua đáy chữ V rồi bổ vào dấu hai chấm ở t46. Hồi 2 HP một lần khi đánh trúng | 32 |
 | `MoscoLarva` | Kén sọc, sợi tơ | Thả ba kén dính ở t22, 32, 42, sợi dính làm chậm 1 giây bán kính 1,5 | 22 |
 | `MoscoRotor` | Mép cánh trong, tua gió | Duỗi cánh thành hai lưỡi quay ở vành 3–5 trong 20t | 24 |
 | `MoscoSiphon` | Kim dài, ống truyền sáng | Vòi xuyên theo đường hẹp, nếu trúng tạo dây hút 20t hồi tối đa 3 HP cho boss | 28 |

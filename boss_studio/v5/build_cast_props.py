@@ -41,9 +41,6 @@ def fan(radius, angles, step=0, z=0):
 # Sculpture, motion, one or more (left, forward, delay from first contact) anchors.
 # Each anchor is ONE independently animated display, never one display per cube.
 SHOTS = {
-    "MoscoPounceSlam": ("claw", "drop", fan(3.4, [45, 135, 225, 315], z=5)),
-    "MoscoHemolymphSpray": ("drop", "arc", fan(6, [-40, -14, 14, 40], 6)),
-    "MoscoBloodFrenzy": ("wing", "sweep", [(-3, 6, 0), (3, 6, 14)]),
     "MoscoLarva": ("cocoon", "hatch", [(-3, 6, 0), (0, 8, 10), (3, 10, 20)]),
     "MoscoRotor": ("rotor", "orbit", fan(4, [0, 90, 180, 270])),
     "MoscoSiphon": ("needle", "bolt", [(0, 7, 0)]),
@@ -477,8 +474,12 @@ def main():
     from build_pounce import build as pounce
     from build_darkness import build as darkness
     import build_forsaken
+    import build_mosco
 
     dedicated = {
+        "MoscoPounceSlam": build_mosco.slam,
+        "MoscoHemolymphSpray": build_mosco.spray,
+        "MoscoBloodFrenzy": build_mosco.frenzy,
         "ForsakenSonicScreech": screech,
         "ForsakenShadowPounce": pounce,
         "ForsakenAbyssalDarkness": darkness,
