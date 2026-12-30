@@ -6,9 +6,9 @@ Mỗi ID ứng với một đoạn hoạt ảnh. Xem [quy cách dựng](MODEL.md
 
 | ID | Đạo cụ cần dựng | Chuyển động chính | Chạm |
 |---|---|---|---:|
-| `MimicTongueLash` | Lưỡi ba khớp, giọt nhớt | Nắp hé hai nhịp, móc lưỡi thẳng rộng 1 rồi cuộn về kéo 1,5 khối | 16 |
-| `MimicLeapingChomp` | Bản lề gập, hai hàm răng | Rương ép dẹt rồi bật như lò xo, ngoạm tại bóng vuông cạnh 3 | 24 |
-| `MimicCoinTrap` | Đồng xu khía răng, không sinh item | Nôn 5 đồng xu theo quạt, 2 đồng dựng đứng mọc răng cắn bán kính 1,2 sau tiếng leng keng | 22 |
+| `MimicTongueLash` | Lưỡi ba khớp nối dải cơ, móc vàng khép đôi và hai vệt nhớt | Cuộn lưỡi, phóng móc qua hai vệt nhớt cách 3 và 6 khối, kéo mục tiêu trúng 1,5 khối khi đường kéo trống | 16 |
+| `MimicLeapingChomp` | Hai má khóa bằng sắt, răng ngà, lỗ khóa, dăm gỗ và đinh tán | Dồn chân, bật tới ổ khóa cách 4 khối rồi sập hàm trong bán kính 2,2 và giật lùi | 24 |
+| `MimicCoinTrap` | Năm đồng xu có dấu riêng cho mồi và bẫy, nanh trồi khỏi viền xanh, không sinh vật phẩm | Hắt năm đồng xu theo hình quạt, ba đồng rơi nằm và hai đồng mắt xanh dựng lên cắn trong bán kính 1,5 | 22 |
 
 ## 02 · Royal Guard (3)
 

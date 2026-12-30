@@ -10,9 +10,9 @@
     "cooldown_s": 6,
     "damage_cap_hp": 7,
     "prefer": "Đứng trước ≤6",
-    "action": "Nắp hé hai nhịp, móc lưỡi thẳng rộng 1 rồi cuộn về kéo 1,5 khối",
-    "counter": "Bước khỏi đường nhớt, cột chặn lưỡi",
-    "art": "Lưỡi ba khớp, giọt nhớt"
+    "action": "Cuộn lưỡi, phóng móc qua hai vệt nhớt cách 3 và 6 khối, kéo mục tiêu trúng 1,5 khối khi đường kéo trống",
+    "counter": "Bước ngang khỏi hai vệt hồng hoặc nấp sau cột kín",
+    "art": "Lưỡi ba khớp nối dải cơ, móc vàng khép đôi và hai vệt nhớt"
   },
   {
     "boss": "mimic",
@@ -25,9 +25,9 @@
     "cooldown_s": 9,
     "damage_cap_hp": 9,
     "prefer": "Mục tiêu lùi 3–5",
-    "action": "Rương ép dẹt rồi bật như lò xo, ngoạm tại bóng vuông cạnh 3",
-    "counter": "Chạy chéo, hụt thì hàm mắc đất 24t",
-    "art": "Bản lề gập, hai hàm răng"
+    "action": "Dồn chân, bật tới ổ khóa cách 4 khối rồi sập hàm trong bán kính 2,2 và giật lùi",
+    "counter": "Chạy chéo khỏi vành răng, tận dụng 24 tick hồi thế khi rương vồ hụt",
+    "art": "Hai má khóa bằng sắt, răng ngà, lỗ khóa, dăm gỗ và đinh tán"
   },
   {
     "boss": "mimic",
@@ -40,9 +40,9 @@
     "cooldown_s": 10,
     "damage_cap_hp": 6,
     "prefer": "Người chơi đứng yên hoặc vừa thoát móc",
-    "action": "Nôn 5 đồng xu theo quạt, 2 đồng dựng đứng mọc răng cắn bán kính 1,2 sau tiếng leng keng",
-    "counter": "Đứng cạnh đồng nằm, tránh mép dựng",
-    "art": "Đồng xu khía răng, không sinh item"
+    "action": "Hắt năm đồng xu theo hình quạt, ba đồng rơi nằm và hai đồng mắt xanh dựng lên cắn trong bán kính 1,5",
+    "counter": "Ở giữa hai viền xanh hoặc né về phía đồng nằm phẳng",
+    "art": "Năm đồng xu có dấu riêng cho mồi và bẫy, nanh trồi khỏi viền xanh, không sinh vật phẩm"
   },
   {
     "boss": "royal_guard",

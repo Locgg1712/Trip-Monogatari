@@ -220,6 +220,66 @@ def check_mosco(move, prop, read, rig):
         assert "uid int 1" in read("active") and "turn int 1" in read("active")
 
 
+def check_mimic(move, prop, read, rig):
+    from v5_mimic import BITE, COINS, JAW_RADIUS, LAND, LASH, LASH_RADIUS, ROW, tongue_tip, matrix
+
+    close = np.testing.assert_allclose
+    cast = read(move.key + "/cast")
+    pose = {b: m for b, _, m in prop.pose(move.contact_t)}
+    assert "end_link" in read("release") and "end_link" in read("rest")
+    assert "uid int 1" in read("active") and "turn int 1" in read("active")
+    if move.id == "MimicTongueLash":
+        assert "distance=2.0..7.0" not in cast and "tp @s" not in cast
+        assert "v4_clear" in read(move.key + "/trace")
+        pull = read(move.key + "/pull")
+        assert pull.count("unless block") == 48 and "if block ^ ^-0.1 ^1.5" in pull
+        for i, z in enumerate(LASH):
+            assert f"matches 16 positioned ^ ^1 ^{z} as @a[gamemode=survival,distance=..{LASH_RADIUS}]" in cast
+            pool = pose[f"pool{i}"]
+            close(pool[:3, 3], (0, 0, z))
+            close(pool[[0, 2], [0, 2]], 2 * LASH_RADIUS)
+        for t in range(12, 28, 2):
+            frame = {b: m for b, _, m in prop.pose(t)}
+            muscle = frame["muscle"]
+            close(muscle[:3, 3] - muscle[:3, 2] / 2, tongue_tip(rig, move, t), atol=1e-5)
+            for hook in ("hook_l", "hook_r"):
+                close(muscle[:3, 3] + muscle[:3, 2] / 2, frame[hook][:3, 3], atol=1e-5)
+        close(pose["hook_l"][:3, 3], (0, 1, LASH[-1]))
+    elif move.id == "MimicLeapingChomp":
+        assert f"matches 24 positioned ^ ^0.9 ^{LAND} as @a[gamemode=survival,distance=..{JAW_RADIUS}]" in cast
+        assert "matches 26 if score @s v5.hits matches 0 run scoreboard players set @s v5.rec_t 24" in cast
+        for t in range(0, move.total_t, 2):
+            x, y, z = matrix(rig, move, t, "v4_9")[:3, 3]
+            cmd = read(f"pose/{move.key}/{t}")
+            assert (
+                f"positioned ^{x:.5f} ^{max(y-.75,0):.5f} ^{z:.5f}" in cmd
+                and "tm.hitbox_body,tag=tm.bid.mimic" in cmd
+            )
+            # Feet are siblings of the shell. A trunk-only vault leaves them behind.
+            for leg in ("v4_11", "v4_13", "v4_15", "v4_16"):
+                close(
+                    matrix(rig, move, t, leg)[2, 3],
+                    z + (0.4375 if leg in ("v4_11", "v4_13") else -0.4375),
+                    atol=1e-5,
+                )
+        assert "body_reset" in read("release") and "body_reset" in read("begin_common")
+        close(matrix(rig, move, 24, "v4_9")[:3, 3], (0, 0.75, LAND))
+        close(pose["latch"][:3, 3], (0, 0, LAND))
+        close(pose["latch"][[0, 2], [0, 2]], 2 * JAW_RADIUS)
+    elif move.id == "MimicCoinTrap":
+        begin = read(move.key + "/begin")
+        assert begin.count("summon minecraft:marker") == 2 and "at @s positioned" not in begin
+        assert f"distance=..{BITE}" in read(move.key + "/bite")
+        assert "matches 22 as @e[type=marker,tag=tm.v5.coin_live" in cast
+        assert "matches 26 as @e[type=marker,tag=tm.v5.coin_live" in cast
+        for b, x in zip(("mint1", "mint3"), COINS):
+            assert f"positioned ^{x} ^ ^{ROW} summon minecraft:marker" in begin
+            close(pose[b][[0, 2], 3], (x, ROW))
+            for i in (0, 2, 4):
+                assert np.linalg.norm(pose[f"mint{i}"][[0, 2], 3] - (x, ROW)) > BITE
+        assert "tag=tm.v5.wmark.mimic" in read("begin_common")
+
+
 def check_all():
     checked = set()
     with ZipFile(OUT / "zzzz_trip_monogatari_26_3.zip") as dp:
@@ -257,6 +317,8 @@ def check_all():
                     check_forsaken(move, prop, read)
                 elif boss == "warped_mosco":
                     check_mosco(move, prop, read, rig)
+                elif boss == "mimic":
+                    check_mimic(move, prop, read, rig)
                 checked.add(move.id)
     assert checked == AUTHORS.keys()
     print(f"OK: {len(checked)} directed clips, poses, contacts, retirements and hit zones")

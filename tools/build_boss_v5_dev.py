@@ -37,6 +37,10 @@ def emit_custom_pose(fn, call, rig, move):
 
             # Current pose is the end of the preceding two-tick blend.
             updates.append(head_command(rig, move, t, UID))
+        if move.id == "MimicLeapingChomp":
+            from v5_mimic import body_command
+
+            updates.append(body_command(rig, move, t, UID))
         for name, mat in rig.pose(move.id, (t + 2) / move.total_t):
             if previous.get(name) == mat:
                 continue
@@ -174,15 +178,25 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
             "scoreboard players operation #c_uid tm.boss_uid = @s tm.boss_uid",
             "execute at @s run function trip_monogatari:dp_boss/hitbox_sync/warped_mosco",
         )
-        # Two simultaneous mosquitoes share the macro storage but never a
+        restore = [f"execute if {directed} run {call}head_reset"]
+    if boss_id == "mimic":
+        sync_hitbox = "execute unless score @s v5.mode matches 2 at @s run function trip_monogatari:dp_boss/hitbox_sync_dispatch"
+        fn(
+            "body_reset",
+            "scoreboard players operation #v5 tm.boss_uid = @s tm.boss_uid",
+            f"execute at @s as @e[type=interaction,tag=tm.hitbox_body,tag=tm.bid.mimic,distance=..24] {UID} run tp @s ~ ~ ~",
+        )
+        restore = [f"execute if score @s v5.mode matches 2 run {call}body_reset"]
+    if boss_id in ("warped_mosco", "mimic"):
+        # Two simultaneous casters share the macro storage but never a
         # target. Rebind the UID and turn on every active callback.
         refresh = [
             f"execute store result storage {store_hit} uid int 1 run scoreboard players get @s tm.boss_uid",
             f"execute store result storage {store_hit} turn int 1 run scoreboard players get @s v5.turn",
         ]
         fn("forget", "$tag @a[tag=tm.v5.hit.$(uid).$(turn)] remove tm.v5.hit.$(uid).$(turn)")
-        fn("end_link", *refresh, f"{call}forget with storage {store_hit}", "tag @s remove tm.v5.draining")
-        restore = [f"execute if {directed} run {call}head_reset", f"execute if {directed} run {call}end_link"]
+        fn("end_link", *refresh, f"{call}forget with storage {store_hit}", *(["tag @s remove tm.v5.draining"] if boss_id == "warped_mosco" else []))
+        restore.append(f"execute if score @s v5.mode matches 1..{len(moves)} run {call}end_link")
     for m in moves:
         if m.id in AUTHORS:
             emit_custom_pose(fn, call, rig, m)
@@ -241,7 +255,7 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
         *restore,
         # A forced switch can bypass rest, including while both bells are up.
         *([f"execute as @e[type=marker,tag={mark_tag},distance=..64] {UID} run kill @s"]
-          if boss_id == "forsaken" else []),
+          if boss_id in ("forsaken","mimic") else []),
         "scoreboard players add @s v5.turn 1",
         "scoreboard players set @s v5.time 0",
         "scoreboard players set @s v5.hits 0",
@@ -257,7 +271,7 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
         "scoreboard players operation #v5 tm.boss_uid = @s tm.boss_uid",
         "scoreboard players operation #v5 v5.turn = @s v5.turn",
         f"{call}cleanup_turn",
-        *([call+"end_link"] if boss_id == "warped_mosco" else []),
+        *([call+"end_link"] if refresh else []),
         "scoreboard players operation @s v5.wait = @s v5.rec_t",
         "scoreboard players set @s v5.mode 99",
         "scoreboard players set @s v5.time 0",

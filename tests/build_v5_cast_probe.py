@@ -187,6 +187,113 @@ def siphon_probes(core, qa, root):
     qa.writestr(root + "siphon.mcfunction", "\n".join(lines) + "\n")
 
 
+def mimic_probes(core, qa, root):
+    """Run the packaged contact logic over a removable floor in the empty QA world."""
+    folder = "data/trip_monogatari/function/dp_boss/v5/mimic/"
+    call = "trip_monogatari:dp_boss/v5/mimic/"
+
+    def read(path):
+        return core.read(folder + path + ".mcfunction").decode().splitlines()
+
+    for path in ("mimictonguelash/cast", "mimicleapingchomp/cast", "mimiccointrap/bite"):
+        shots = [
+            s.replace("@a[gamemode=survival,", "@e[type=cow,tag=qa.mimic_target,")
+            for s in read(path)
+            if any(
+                token in s for token in ("dmg set value", "/attempt", "/hit_apply ", "v5.rec_t", "tm.v4.open")
+            )
+        ]
+        assert len(shots) >= 2 and all("@a[" not in s for s in shots)
+        qa.writestr(root + "mimic/" + path + ".mcfunction", "\n".join(shots) + "\n")
+    qa.writestr(
+        root + "mimic.mcfunction",
+        "execute align xyz positioned ~0.5 ~6 ~0.5 rotated 90 0 run function cast_qa:mimic/suite\n",
+    )
+    attacker = "@n[type=zombie,tag=qa.mimic]"
+    lines = [
+        "scoreboard players set #mimic v5.hits 0",
+        "scoreboard players set #v5 tm.boss_uid 81235",
+        "scoreboard players set #v5 v5.turn 8",
+        *[f"execute unless block ^ ^{y} ^{z} air run return 0" for y, z in ((-1, 1), (-1, 4), (1, 2), (0, 2))],
+        'summon zombie ~ ~ ~ {NoAI:1b,Silent:1b,Tags:["qa.mimic","tm.v5.casting.mimic"]}',
+        "setblock ^ ^-1 ^1 stone keep",
+        "setblock ^ ^-1 ^4 stone keep",
+    ]
+    for i, (case, targets) in enumerate(
+        [
+            ("front", [(0, 3, 7, 1.5), (0, 6, 7, 4.5)]),
+            ("sides", [(3, 0, 0, 0), (-3, 0, 0, 0), (0, -4, 0, -4), (0, 4.5, 0, 4.5)]),
+            ("wall", [(0, 3, 0, 3), (0, 6, 0, 6)]),
+            ("step", [(0, 3, 7, 3)]),
+            ("pit", [(0, 6, 7, 6)]),
+            ("chomp", [(0, 4, 9, 4), (2.1, 4, 0, 4)]),
+            ("miss", [(0, 1, 0, 1)]),
+            (
+                "coins",
+                [(-2.5, 5, 6, 5), (2.5, 5, 6, 5), (0, 3.8, 0, 3.8), (-4, 3.25, 0, 3.25), (4, 3.8, 0, 3.8)],
+            ),
+        ]
+    ):
+        lines += [
+            f"scoreboard players set {attacker} v5.hits 0",
+            f"scoreboard players set {attacker} v5.rec_t 0",
+            f"data merge storage trip_monogatari:v5_hit_mimic {{uid:81235,turn:{i+1}}}",
+        ]
+        for j, (x, z, _, _) in enumerate(targets):
+            lines.append(
+                f'execute positioned ^{x} ^ ^{z} run summon cow ~ ~ ~ {{NoAI:1b,Silent:1b,Tags:["qa.mimic_target","qa.mi{i}_{j}"]}}'
+            )
+        if case in ("chomp", "miss"):
+            for t in (24, 26):
+                lines.extend(
+                    [
+                        f"scoreboard players set {attacker} v5.time {t}",
+                        f"execute as {attacker} run function cast_qa:mimic/mimicleapingchomp/cast",
+                    ]
+                )
+            lines.append(
+                f"execute unless score {attacker} v5.rec_t matches {24 if case=='miss' else 0} run say FAIL_REC_{case}"
+            )
+        elif case == "coins":
+            lines.extend(s for s in read("mimiccointrap/begin") if "summon minecraft:marker" in s)
+            for t in (22, 26):
+                lines.append(f"scoreboard players set {attacker} v5.time {t}")
+                for command in read("mimiccointrap/cast"):
+                    if "coin_live" in command and "particle" not in command:
+                        cast = command.replace(call + "mimiccointrap/bite", "cast_qa:mimic/mimiccointrap/bite")
+                        lines.append(f"execute as {attacker} run {cast}")
+            lines.append(
+                "execute if entity @e[type=marker,tag=tm.v5.coin_live,distance=..8] run say FAIL_COINS"
+            )
+        else:
+            obstacle = {"wall": "^ ^1 ^2", "step": "^ ^ ^2"}.get(case)
+            if obstacle:
+                lines.append(f"setblock {obstacle} stone keep")
+            if case == "pit":
+                lines.append("setblock ^ ^-1 ^4 air")
+            lines += [
+                f"scoreboard players set {attacker} v5.time 16",
+                f"execute as {attacker} run function cast_qa:mimic/mimictonguelash/cast",
+            ]
+            if obstacle:
+                lines.append(f"setblock {obstacle} air")
+        lines.append("scoreboard players set #ok v5.hits 1")
+        for j, (x, _, dmg, end) in enumerate(targets):
+            guard = f"positioned ^{x} ^ ^{end} unless entity @e[type=cow,tag=qa.mi{i}_{j},distance=..0.06,nbt={{Health:{10-dmg}.0f}}]"
+            lines.extend(
+                [
+                    f"execute {guard} run say FAIL_MIMIC_{case}_{j}",
+                    f"execute {guard} run scoreboard players set #ok v5.hits 0",
+                ]
+            )
+        lines += [
+            f"execute if score #ok v5.hits matches 1 if score {attacker} v5.hits matches {sum(dmg>0 for _,_,dmg,_ in targets)} run scoreboard players add #mimic v5.hits 1",
+            "kill @e[type=cow,tag=qa.mimic_target,distance=..12]",
+        ]
+    lines += ["setblock ^ ^-1 ^1 air", f"kill {attacker}", "scoreboard players get #mimic v5.hits"]
+    qa.writestr(root + "mimic/suite.mcfunction", "\n".join(lines) + "\n")
+
+
 def build():
     with ZipFile(dp / "zzzz_trip_monogatari_26_3.zip") as core, ZipFile(dp / "art_qa.zip", "w") as qa:
         qa.writestr("pack.mcmeta", core.read("pack.mcmeta"))
@@ -262,6 +369,7 @@ def build():
         print(len(hits))
         mosco_probes(core, qa, root)
         siphon_probes(core, qa, root)
+        mimic_probes(core, qa, root)
 
 
 if __name__ == "__main__":

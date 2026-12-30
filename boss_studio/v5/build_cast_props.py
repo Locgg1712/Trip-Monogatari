@@ -85,9 +85,6 @@ SHOTS = {
     ),
     "DevilBrand": ("brand", "drop", [(-2, -4, 0), (0, -4, 0), (2, -4, 0)]),
     "DevilKiln": ("gate", "pinch", [(-2.6, 4, 0), (2.6, 4, 0)]),
-    "MimicTongueLash": ("slime", "arc", [(0, 3, 0), (0, 6, 0)]),
-    "MimicLeapingChomp": ("teeth", "pinch", [(-0.55, 4, 0), (0.55, 4, 0)]),
-    "MimicCoinTrap": ("coin", "spin", [(-2.5, 5, 0), (2.5, 5, 0)]),
     "GuardSpearThrust": ("spear", "thrust", [(0, 5, 0)]),
     "GuardPhalanxWall": ("shield", "wall", [(-1.6, 2, 0), (0, 2, 0), (1.6, 2, 0)]),
     "GuardBannerPin": ("banner", "rise", [(0, 6, 0)]),
@@ -442,8 +439,6 @@ def animate(p, bone, motion, anchor, hit, i):
     if turn:
         p.track(bone, "rotation", turn)
     size = 1.4 if motion in ("wall", "drop", "rise", "pulse") else 1
-    if p.name == "mimictonguelash":
-        size = 0.66
     if p.name == "witchsummonsisters":
         hold = 0
     end = t + hold + 4
@@ -470,8 +465,12 @@ def main():
     from build_darkness import build as darkness
     import build_forsaken
     import build_mosco
+    import build_mimic
 
     dedicated = {
+        "MimicTongueLash": build_mimic.lash,
+        "MimicLeapingChomp": build_mimic.chomp,
+        "MimicCoinTrap": build_mimic.shower,
         "MoscoPounceSlam": build_mosco.slam,
         "MoscoHemolymphSpray": build_mosco.spray,
         "MoscoBloodFrenzy": build_mosco.frenzy,

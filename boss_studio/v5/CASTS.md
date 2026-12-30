@@ -1,8 +1,43 @@
 # Hiệu ứng thi triển V5 · 16 boss, 74 chiêu
 
-Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 213 bộ phận và 26 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 12/74 chiêu. 62 bản nháp còn lại dùng chuyển động V4.
+Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 224 bộ phận và 28 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 15/74 chiêu. 59 bản nháp còn lại dùng chuyển động V4.
 
 [Tiến độ từng chiêu](TIEN_DO.md) · [Bảng ảnh bản nháp ban đầu](casts.png) · [Kịch bản](CHIEU.md) · [Nguồn model](../../models/vfx)
+
+## Mimic · 001–003
+
+[Chuyển động thân](../../tools/v5_mimic.py) · [Mô hình hiệu ứng](build_mimic.py) · [Kiểm tra hình học](../../tests/check_v5_directed.py) · [Thử trên Paper](../../tests/build_v5_cast_probe.py)
+
+Các ảnh dưới đây dựng từ model và ma trận của bản thử. Khoảng cách tính theo hướng khóa lúc mở chiêu, tính bằng khối. Bán kính dùng khoảng cách 3D từ chân mục tiêu. Mỗi chiêu chỉ ghi nhận một lần trúng trên cùng mục tiêu.
+
+### 001 · Quất Lưỡi
+
+![Đầu móc vừa chạm vùng xa ở tick 16](mimictonguelash.jpg)
+
+- **t0–12** Rương nghiêng nắp, cuộn ba đốt lưỡi sang một bên. Hai vệt nhớt hồng báo hai điểm cách rương 3 và 6 khối.
+- **t14–18** Tiếng phóng móc báo cú quất. Dải cơ nối đúng đầu lưỡi. Móc vàng khép lại sau khi kiểm tra ở t16, cao 1 khối, bán kính 1,4, tối đa 7 HP. Tường kín chặn cú đánh.
+- **t18–42** Tiếng thu dây đi cùng móc rút về và giọt nhớt văng ra. Người trúng có thể bị kéo 1,5 khối. Đường kéo kiểm tra bốn góc ở ba độ cao và bốn khoảng cách. Bậc chắn hoặc điểm đáp thiếu nền sẽ hủy kéo.
+- **Paper** Hai mục tiêu trước rương cùng mất 7 HP và dịch chuyển đúng 1,5 khối. Hai bên, sau lưng và khoảng giữa hai vệt đều an toàn. Đặt tường chặn cả sát thương lẫn kéo. Khi chỉ có bậc thấp hoặc hố tại đích, mục tiêu vẫn mất máu và đứng nguyên.
+
+### 002 · Nhảy Vồ Ngoạm
+
+![Rương và chân cùng lao xuống khóa thép ở tick 22](mimicleapingchomp.jpg)
+
+- **t0–12** Rương khóa nắp, dồn chân sau. Lỗ khóa trên sàn cách rương 4 khối. Hai má sắt nâng dần hàng răng ngà.
+- **t14–24** Rương bật lên, mở nắp trên đỉnh quỹ đạo, rồi sập hàm cùng tiếng gỗ vỡ. Đánh một lần tại t24, cao 0,9 khối, bán kính 2,2, tối đa 9 HP.
+- **t26–50** Dăm gỗ và đinh tán văng ra, nắp kẹt rồi bật ngược. Vồ hụt phát tiếng đứt xích và đặt hồi thế 24 tick.
+- **Paper** Khi quay 90°, vùng nhận đòn của thân đi từ (4,5 / 90 / 8,5) đến (0,5 / 90 / 8,5), về vị trí đầu sau đòn và sau khi hủy. Zombie điều khiển vẫn ở điểm neo. Đã kiểm tra riêng trúng, hụt và bộ đếm hồi thế.
+
+### 003 · Mưa tiền giả
+
+![Hai đồng mắt xanh dựng nanh, ba đồng mồi rơi nằm ở tick 20](mimiccointrap.jpg)
+
+- **t0–16** Rương hắt năm đồng xu theo quạt. Ba tiếng kim loại nối nhau khi xu xoay. Hai vòng xanh dưới đất báo bẫy, lệch trái và phải 2,5 khối, cách rương 5 khối về trước.
+- **t18–26** Ba đồng lỗ vuông rơi nằm. Hai đồng có mắt xanh dựng đứng, phát tia lửa rồi cắn tại t22 trong bán kính 1,5, tối đa 6 HP. Nanh rút và hai điểm đánh bị xóa tại t26.
+- **t28–54** Đồng có nanh tan trước, đồng mồi biến mất sau. Rương nhìn lần lượt sang hai bên rồi hạ nắp. Không tạo vật phẩm nhặt được.
+- **Paper** Hai mục tiêu tại bẫy mất 6 HP mỗi con, ba mục tiêu ở đồng mồi giữ nguyên máu. Có đúng hai marker khi đáp và không còn marker sau khi rút nanh.
+
+Đã ép cả ba chiêu trên Paper 26.3 và kiểm tra riêng lúc kết thúc và hủy giữa chừng. Tám tình huống dùng bò thay bộ chọn người chơi ở các nhánh xét trúng. Còn cần chơi bằng client để xác nhận góc nhìn, tiếng động, độ sáng, va chạm trên nền dốc và sát thương sau giáp.
 
 ## Warped Mosco · 072–074
 
@@ -226,7 +261,7 @@ Chạy `python tools/build_boss_v5_dev.py` khi có đủ hai resource pack bên 
 - [Bảng SHOTS và bộ dựng](build_cast_props.py) ánh xạ ID sang hình, kiểu chuyển động và các điểm đặt. Mỗi điểm có tọa độ trái, trước tính theo khối và độ trễ tính theo tick so với `contact_tick`. Góc nhìn lấy từ boss khi bắt đầu. Kích thước 16 đơn vị Blockbench bằng một khối.
 - Ví dụ, hai xu của Mimic ở trái ±2,5 và trước 5 khối tại t22. Hai chuông Forsaken đặt đối xứng, chuông thật rung và sáng. Sáu kiếm của Shogun lao xuống ở hai làn ngoài. Mưa kiếm vẫn dùng đòn lướt tiếp theo trong phần chiến đấu.
 - [Trình biên dịch](../../tools/v5_cast_art.py) đọc các xương, xuất item model, giữ UID của boss và lượt thi triển, gửi tư thế trước 2 tick để client nội suy. Đạo cụ nằm tại gốc, dịch chuyển bằng ma trận. Đạo cụ không gây sát thương, không có loot và không thực hiện dịch chuyển người chơi.
-- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 213 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
+- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 224 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
 - [x] Sửa 20 hàm `hit_apply` có tiền tố macro sai, hạt xu của Mimic, màu flash thiên thạch và đăng ký `trip_monogatari:boss_lux_fire`. Loại sát thương riêng dùng hiệu ứng cháy và hệ số cố định. Không thêm vào nhóm bỏ qua giáp.
 - [ ] Kiểm tra bằng client vanilla 26.3, đặc biệt hướng xoay, độ sáng trên tuyết và tầm nhìn ở sát boss. Các đòn nhiều nhịp cần so từng vùng gây sát thương với hình ảnh. Chưa nghiệm thu đủ 100 chiêu trong trận.
 
@@ -250,17 +285,20 @@ execute positioned 8 90 8 rotated 90 0 run function cast_qa:mosco
 scoreboard players get #mosco v5.hits
 execute positioned 8 90 8 rotated 90 0 run function cast_qa:siphon
 scoreboard players get #siphon v5.hits
+execute positioned 8 90 8 rotated 90 0 run function cast_qa:mimic
+scoreboard players get #mimic v5.hits
 tick unfreeze
 ```
 
 | Phép thử | Kết quả thực tế |
 |---|---|
-| Sinh, thử xóa sai lượt, kiểm tra UID và item | 213/213 bộ phận còn đúng |
-| Hiện hoặc đã tắt đúng lịch khi chạm | 213/213 bộ phận |
+| Sinh, thử xóa sai lượt, kiểm tra UID và item | 224/224 bộ phận còn đúng |
+| Hiện hoặc đã tắt đúng lịch khi chạm | 224/224 bộ phận |
 | Xóa đúng lượt | 74/74 chiêu sạch |
 | Gọi mỗi hàm gây sát thương hai lần cùng UID và lượt, truyền 3 HP lên bò thử | 20/20 có mất máu, 20/20 chỉ tăng bộ đếm một lần |
 | Chạy lại nhánh đánh của 069–073 với bò thử thay cho bộ chọn người chơi Sinh tồn, đối chiếu máu và số lần đánh trúng | 7/7 tình huống đạt |
 | Kiểm tra Chích hút, gồm đổi khoảng cách và dựng trụ tạm trong ô không khí | 6/6 tình huống đạt |
-| Ép Mimic dùng `mimiccointrap`, hủy rồi thi triển lại quay 90° | 2 xu và 2 marker, đúng góc, dọn sạch khi hủy và khi kết thúc |
+| Thử 001–003 với bò, tường và nền tạm trong vùng trống | 8/8 tình huống đạt |
+| Ép 001–003, quay 90°, hết lượt và hủy giữa đòn | 3/3 dọn sạch ở cả hai cách kết thúc |
 
 Các phép thử hàm trực tiếp không đo sát thương thực của từng chiêu lên người chơi, không xác nhận giao diện hay texture trong client.

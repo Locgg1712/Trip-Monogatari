@@ -1,6 +1,6 @@
 # Kiểm tra model và hoạt ảnh
 
-**V5 · 12/74 chiêu đợt 3–4 có chuyển động riêng.** [Forsaken 063–068 và Warped Mosco 069–074](CASTS.md) đã qua kiểm tra hình học, thời điểm tiếp xúc và dọn hiệu ứng trên Paper 26.3. Còn chờ kiểm tra trong client.
+**V5 · 15/74 chiêu đợt 3–4 có chuyển động riêng.** [Mimic 001–003, Forsaken 063–068 và Warped Mosco 069–074](CASTS.md) đã qua kiểm tra hình học, thời điểm tiếp xúc và dọn hiệu ứng trên Paper 26.3. Còn chờ kiểm tra trong client.
 
 [Kiểm tra Paper sau khi tích hợp 74 hiệu ứng đợt 3–4](CASTS.md#kiểm-tra-máy-chủ-paper-263-build-220)
 

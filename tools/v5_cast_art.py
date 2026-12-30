@@ -11,6 +11,9 @@ from v5_props import CompiledProp, PropSpec, ROOT
 # Retire individual bones when their active motion ends. Shrinking a large
 # warning horizontally would draw a second, misleading sweep across the floor.
 RETIRE = {
+    "MimicTongueLash": {"pool0":18,"pool1":18,"muscle":28,"hook_l":28,"hook_r":28},
+    "MimicLeapingChomp": {"rack_l":28,"rack_r":28,"latch":26,"chips":36},
+    "MimicCoinTrap": {"snares":26,"mint1":32,"mint3":32},
     "MoscoSiphon": {"sights": 32, "lance": 36, "barb_l": 36, "barb_r": 36, "return": 52, "valve": 58},
     "MoscoRotor": {"calm": 46, "shear": 46, "port": 52, "starboard": 52, "draft": 50, "wake": 52},
     "MoscoLarva": {"egg0": 30, "silk0": 34, "egg1": 40, "silk1": 44, "egg2": 50, "silk2": 54},

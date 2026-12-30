@@ -6,9 +6,9 @@ Mỗi chiêu có một hoạt ảnh thân, mô hình hiệu ứng và bản xem 
 
 | Số | Boss | Chiêu | Dựng riêng | Paper | Client |
 |---|---|---|---|---|---|
-| 001 | Mimic | [Quất Lưỡi](../../models/vfx/mimic/mimictonguelash.bbmodel) | — | — | — |
-| 002 | Mimic | [Nhảy Vồ Ngoạm](../../models/vfx/mimic/mimicleapingchomp.bbmodel) | — | — | — |
-| 003 | Mimic | [Mưa tiền giả](../../models/vfx/mimic/mimiccointrap.bbmodel) | — | — | — |
+| 001 | Mimic | [Quất Lưỡi](../../models/vfx/mimic/mimictonguelash.bbmodel) | ✓ | ✓ | — |
+| 002 | Mimic | [Nhảy Vồ Ngoạm](../../models/vfx/mimic/mimicleapingchomp.bbmodel) | ✓ | ✓ | — |
+| 003 | Mimic | [Mưa tiền giả](../../models/vfx/mimic/mimiccointrap.bbmodel) | ✓ | ✓ | — |
 | 004 | Royal Guard | [Đâm Thương Hoàng Gia](../../models/vfx/royal_guard/guardspearthrust.bbmodel) | — | — | — |
 | 005 | Royal Guard | [Tường Khiên Phalanx](../../models/vfx/royal_guard/guardphalanxwall.bbmodel) | — | — | — |
 | 006 | Royal Guard | [Cắm cờ giữ đất](../../models/vfx/royal_guard/guardbannerpin.bbmodel) | — | — | — |

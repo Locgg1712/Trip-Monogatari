@@ -9,24 +9,24 @@
 **Dựng lại · P1 · t16 · CD 6s · ≤7 HP**
 
 - **Ưu tiên** — Đứng trước ≤6.
-- **Diễn biến** — Nắp hé hai nhịp, móc lưỡi thẳng rộng 1 rồi cuộn về kéo 1,5 khối.
-- **Đối phó** — Bước khỏi đường nhớt, cột chặn lưỡi.
+- **Diễn biến** — Cuộn lưỡi, phóng móc qua hai vệt nhớt cách 3 và 6 khối, kéo mục tiêu trúng 1,5 khối khi đường kéo trống.
+- **Đối phó** — Bước ngang khỏi hai vệt hồng hoặc nấp sau cột kín.
 
 ### 002 · Nhảy Vồ Ngoạm · `MimicLeapingChomp`
 
 **Dựng lại · P1 · t24 · CD 9s · ≤9 HP**
 
 - **Ưu tiên** — Mục tiêu lùi 3–5.
-- **Diễn biến** — Rương ép dẹt rồi bật như lò xo, ngoạm tại bóng vuông cạnh 3.
-- **Đối phó** — Chạy chéo, hụt thì hàm mắc đất 24t.
+- **Diễn biến** — Dồn chân, bật tới ổ khóa cách 4 khối rồi sập hàm trong bán kính 2,2 và giật lùi.
+- **Đối phó** — Chạy chéo khỏi vành răng, tận dụng 24 tick hồi thế khi rương vồ hụt.
 
 ### 003 · Mưa tiền giả · `MimicCoinTrap`
 
 **Mới · P2 · t22 · CD 10s · ≤6 HP**
 
 - **Ưu tiên** — Người chơi đứng yên hoặc vừa thoát móc.
-- **Diễn biến** — Nôn 5 đồng xu theo quạt, 2 đồng dựng đứng mọc răng cắn bán kính 1,2 sau tiếng leng keng.
-- **Đối phó** — Đứng cạnh đồng nằm, tránh mép dựng.
+- **Diễn biến** — Hắt năm đồng xu theo hình quạt, ba đồng rơi nằm và hai đồng mắt xanh dựng lên cắn trong bán kính 1,5.
+- **Đối phó** — Ở giữa hai viền xanh hoặc né về phía đồng nằm phẳng.
 
 ## 02 · Royal Guard (3)
 

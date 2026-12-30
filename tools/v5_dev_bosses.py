@@ -1344,46 +1344,99 @@ def emit_dev_boss_moves(
         )
 
     elif boss_id == "mimic":
-        # 1: MimicTongueLash (t16, corridor 1x6 + pull 1.5b if OPEN, 7 HP)
+        from v5_mimic import BITE, COINS, JAW_RADIUS, LAND, LASH, LASH_RADIUS, ROW
+
+        # Test visibility before applying the hit. Only the two contact volumes
+        # can enter this function. Keep the pull scoped to that same victim.
+        lash = call + "mimictonguelash/"
+        fn(
+            "mimictonguelash/trace",
+            f"execute unless block ~ ~ ~ {OPEN} run return 0",
+            "execute positioned ~ ~-1.45 ~ if entity @s[distance=..0.56] run return run scoreboard players set #visible v5.hits 1",
+            "scoreboard players remove #steps v5.hits 1",
+            f"execute if score #steps v5.hits matches 1.. positioned ^ ^ ^0.25 run {lash}trace",
+        )
+        fn(
+            "mimictonguelash/attempt",
+            "scoreboard players set #visible v5.hits 0",
+            "scoreboard players set #steps v5.hits 32",
+            lash + "trace",
+            "execute unless score #visible v5.hits matches 1 run return 0",
+            f"{lash}connect with storage {store_hit}",
+        )
+        fn(
+            "mimictonguelash/connect",
+            "$execute if entity @s[tag=tm.v5.hit.$(uid).$(turn)] run return 0",
+            f"{call}hit_apply with storage {store_hit}",
+            f"execute at @s facing entity @n[type=minecraft:{carrier},tag={cast_tag},distance=..24] feet rotated ~ 0 run {lash}pull",
+        )
+        # Sweep a standing player's footprint along the displacement. Reject
+        # obstructed paths and unsafe landings without canceling a valid hit.
+        fn(
+            "mimictonguelash/pull",
+            *[
+                f"execute positioned ^ ^ ^{step} unless block ~{dx} ~{dy} ~{dz} {OPEN} run return 0"
+                for step in (0.375, 0.75, 1.125, 1.5)
+                for dx in (-0.3, 0.3)
+                for dz in (-0.3, 0.3)
+                for dy in (0, 0.9, 1.79)
+            ],
+            *[
+                f"execute if block ^ ^-0.1 ^1.5 {block} run return 0"
+                for block in (OPEN, "lava", "magma_block", "cactus", "campfire", "soul_campfire", "powder_snow", "fire", "soul_fire")
+            ],
+            "tp @s ^ ^ ^1.5",
+        )
         write_move(
             "MimicTongueLash",
-            ["playsound minecraft:entity.slime.attack hostile @a[distance=..40] ~ ~ ~ 1.1 0.9"],
+            ["playsound minecraft:entity.frog.tongue hostile @a[distance=..40] ~ ~ ~ 0.9 0.65"],
             [
-                at("0..14", "particle minecraft:item_slime ^ ^0.9 ^3.5 0.2 0.1 2.0 0.01 5 normal @a[distance=..36]"),
-                at(16, hit_cmd(7, guard="positioned ^ ^1 ^3 as @a[gamemode=survival,distance=..1.4]")),
-                at(16, hit_cmd(7, guard="positioned ^ ^1 ^6 as @a[gamemode=survival,distance=..1.4]")),
-                at(16, f"execute as @a[gamemode=survival,distance=2.0..7.0] at @s facing entity @n[type=minecraft:{carrier},tag={cast_tag},distance=..24] feet rotated ~ 0 if block ^ ^ ^1.5 {OPEN} run tp @s ^ ^ ^1.5"),
+                at(8, "particle minecraft:dripping_honey ^ ^1.75 ^1.5 0.14 0.1 0.12 0 4 normal @a[distance=..36]"),
+                at(12, "playsound minecraft:entity.fishing_bobber.throw hostile @a[distance=..40] ~ ~ ~ 1.1 0.72"),
+                at(16, f"data modify storage {store_hit} dmg set value 7"),
+                *[at(16, f"execute positioned ^ ^1 ^{z} as @a[gamemode=survival,distance=..{LASH_RADIUS}] positioned ^ ^ ^-{z} facing entity @s eyes run {lash}attempt") for z in LASH],
+                at(16, "playsound minecraft:entity.slime.attack hostile @a[distance=..40] ^ ^1 ^6 1.1 0.9"),
+                at(18, "particle minecraft:item_slime ^ ^1 ^6 0.44 0.22 0.37 0.11 10 normal @a[distance=..36]"),
+                at(24, "playsound minecraft:entity.fishing_bobber.retrieve hostile @a[distance=..40] ~ ~ ~ 0.85 0.72"),
             ],
         )
-        # 2: MimicLeapingChomp (t24 3x3 chomp, miss punish v5.rec_t 24, 9 HP)
         write_move(
             "MimicLeapingChomp",
-            ["playsound minecraft:entity.zombie.attack_wooden_door hostile @a[distance=..40] ~ ~ ~ 1.1 0.7"],
+            ["playsound minecraft:block.chest.locked hostile @a[distance=..40] ~ ~ ~ 1.1 0.68"],
             [
-                at("0..22", "particle minecraft:crit ^ ^0.4 ^4 1.2 0.1 1.2 0.01 5 normal @a[distance=..36]"),
-                at(24, hit_cmd(9, guard="positioned ^ ^0.9 ^4 as @a[gamemode=survival,distance=..2.2]")),
+                at(10, "playsound minecraft:entity.goat.long_jump hostile @a[distance=..40] ~ ~ ~ 0.92 0.8"),
+                at(12, "particle minecraft:poof ~ ~0.2 ~ 0.73 0.1 0.38 0.06 9 normal @a[distance=..36]"),
+                at(20, "playsound minecraft:block.iron_trapdoor.open hostile @a[distance=..40] ^ ^2 ^4 0.8 0.74"),
+                at(24, hit_cmd(9, guard=f"positioned ^ ^0.9 ^{LAND} as @a[gamemode=survival,distance=..{JAW_RADIUS}]")),
+                at(24, "playsound minecraft:entity.zombie.attack_wooden_door hostile @a[distance=..40] ^ ^1 ^4 1.1 0.8"),
+                at(24, "particle minecraft:block{block_state:'minecraft:spruce_planks'} ^ ^0.3 ^4 0.91 0.16 0.91 0.18 18 normal @a[distance=..36]"),
                 at(26, "execute if score @s v5.hits matches 0 run scoreboard players set @s v5.rec_t 24"),
                 at(26, "execute if score @s v5.hits matches 0 run tag @s add tm.v4.open"),
+                at(28, "execute if score @s v5.hits matches 0 run playsound minecraft:block.chain.break hostile @a[distance=..40] ^ ^1 ^4 0.82 0.65"),
+                at(46, "playsound minecraft:block.wood.fall hostile @a[distance=..40] ~ ~ ~ 0.85 0.76"),
             ],
         )
-        # 3: MimicCoinTrap (2 live coin markers bite r=1.5 at t22, 6 HP)
-        for idx, (dx, dz) in enumerate(((-2.5, 5), (2.5, 5)), 1):
+        for idx in range(1, len(COINS)+1):
             bind_mark(f"mimiccointrap/bind_{idx}", "tm.v5.coin_live")
         write_move(
             "MimicCoinTrap",
             [
-                *[f"execute at @s positioned ^{dx:.1f} ^ ^{dz:.1f} summon minecraft:marker run {call}mimiccointrap/bind_{i}" for i, (dx, dz) in enumerate(((-2.5, 5), (2.5, 5)), 1)],
-                "playsound minecraft:block.chain.hit hostile @a[distance=..40] ~ ~ ~ 1.2 1.6",
+                *[f"execute positioned ^{dx} ^ ^{ROW} summon minecraft:marker run {call}mimiccointrap/bind_{i}" for i, dx in enumerate(COINS, 1)],
+                "playsound minecraft:block.chain.hit hostile @a[distance=..40] ~ ~ ~ 0.88 1.6",
             ],
             [
-                at("0..20", f"execute as @e[type=marker,tag=tm.v5.coin_live,distance=..48] {TURN} at @s run particle minecraft:dust{{color:[1.0,0.68,0.12],scale:1.0}} ~ ~0.5 ~ 0.3 0.2 0.3 0.01 2 normal @a[distance=..36]"),
+                *[at(t, f"playsound minecraft:block.amethyst_block.hit hostile @a[distance=..40] ^{x} ^2 ^2 0.84 {pitch}") for t,x,pitch in ((6,-1,0.87),(10,0,1.52),(14,1,1.14))],
+                at(18, f"execute as @e[type=marker,tag=tm.v5.coin_live,distance=..48] {TURN} at @s run particle minecraft:electric_spark ~ ~0.28 ~ 0.54 0.12 0.54 0.05 8 normal @a[distance=..36]"),
                 at(22, f"execute as @e[type=marker,tag=tm.v5.coin_live,distance=..48] {TURN} at @s run {call}mimiccointrap/bite"),
+                at(26, f"execute as @e[type=marker,tag=tm.v5.coin_live,distance=..48] {TURN} run kill @s"),
+                at(32, "playsound minecraft:entity.item.pickup hostile @a[distance=..40] ^ ^0.4 ^4 0.72 0.52"),
             ],
         )
         fn(
             "mimiccointrap/bite",
-            hit_cmd(6, guard="as @a[gamemode=survival,distance=..1.5]"),
-            "playsound minecraft:entity.evoker_fangs.attack hostile @a[distance=..36] ~ ~ ~ 1.0 1.4",
+            hit_cmd(6, guard=f"as @a[gamemode=survival,distance=..{BITE}]"),
+            "playsound minecraft:entity.evoker_fangs.attack hostile @a[distance=..36] ~ ~ ~ 0.92 1.4",
+            "particle minecraft:wax_on ~ ~0.6 ~ 0.39 0.35 0.39 0.1 8 normal @a[distance=..36]",
         )
 
     elif boss_id == "royal_guard":
