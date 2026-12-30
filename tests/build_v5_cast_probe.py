@@ -38,6 +38,13 @@ def mosco_probes(core, qa, root):
             ],
             0,
         ),
+        ("moscolarva", (22, 32, 42), [(-3, 1, 6, 7), (0, 1, 8, 7), (3, 1, 10, 7), (0, 1, 6, 0)], 0),
+        (
+            "moscorotor",
+            (24, 28, 32, 36, 40, 44),
+            [(0, 0, 1, 0), (0, 0, 3, 8), (0, 0, 5.1, 8), (0, 0, 5.3, 0)],
+            0,
+        ),
         ("moscobloodfrenzy", (32, 46), [(0, 1, 6, 0)], 0),
         ("moscobloodfrenzy", (32, 46), [(3, 1, 6, 11)], 2),
         ("moscobloodfrenzy", (32, 46), [(-3, 1, 6, 11), (3, 1, 6, 11)], 2),
@@ -52,7 +59,16 @@ def mosco_probes(core, qa, root):
         commands = [
             s.replace("@a[gamemode=survival,", "@e[type=cow,tag=qa.mosco_target,")
             for s in cast
-            if any(term in s for term in ("#before v5.hits", "dmg set value", "/hit_apply ", "/recover"))
+            if any(
+                term in s
+                for term in (
+                    "#before v5.hits",
+                    "dmg set value",
+                    "/hit_apply ",
+                    "/recover",
+                    "minecraft:slowness",
+                )
+            )
         ]
         assert all("@a[" not in s for s in commands) and len(commands) >= len(ticks) * 2
         qa.writestr(root + f"mosco/case{i}.mcfunction", "\n".join(commands) + "\n")
@@ -81,6 +97,9 @@ def mosco_probes(core, qa, root):
             f"if entity @n[type=cow,tag=qa.mc{i}_{j},nbt={{Health:{40-dmg}.0f}}]"
             for j, (*_, dmg) in enumerate(targets)
         )
+        if move == "moscolarva":
+            for j, (*_, dmg) in enumerate(targets):
+                guards += f' {"if" if dmg else "unless"} data entity @n[type=cow,tag=qa.mc{i}_{j}] active_effects[{{id:"minecraft:slowness",amplifier:1b}}]'
         lines += [
             f"execute store result score #health v5.hits run data get entity {attacker} Health 10",
             f"execute {guards} if score #health v5.hits matches {605+10*heal} if score {attacker} v5.hits matches {sum(dmg>0 for *_,dmg in targets)} run scoreboard players add #mosco v5.hits 1",
@@ -88,6 +107,84 @@ def mosco_probes(core, qa, root):
         ]
     lines += [f"kill {attacker}", "scoreboard players get #mosco v5.hits"]
     qa.writestr(root + "mosco.mcfunction", "\n".join(lines) + "\n")
+
+
+def siphon_probes(core, qa, root):
+    """Use a block of empty air in the disposable arena for the pillar cases."""
+    base = "data/trip_monogatari/function/dp_boss/v5/warped_mosco/moscosiphon/"
+    call = "trip_monogatari:dp_boss/v5/warped_mosco/moscosiphon/"
+    # Keep the production ray, damage, break and recovery functions. Only
+    # the selection of living targets and the clock are supplied by the test.
+    for key in ("latch", "check", "cast"):
+        src = core.read(base + key + ".mcfunction").decode().splitlines()
+        if key == "cast":
+            src = [
+                s
+                for s in src
+                if any(
+                    x in s
+                    for x in (
+                        "/attempt",
+                        "/check ",
+                        "/latch ",
+                        "/sip",
+                        "dmg set value",
+                        "remove tm.v5.draining",
+                    )
+                )
+            ]
+        body = "\n".join(src)
+        for name in ("latch", "check"):
+            body = body.replace(call + name, "cast_qa:siphon/" + name)
+        body = body.replace("@a[gamemode=survival,", "@e[type=cow,tag=qa.tether,").replace(
+            "@a[tag=tm.v5.hit.", "@e[type=cow,tag=qa.tether,tag=tm.v5.hit."
+        )
+        assert "@a[" not in body
+        qa.writestr(root + "siphon/" + key + ".mcfunction", body + "\n")
+    attacker = "@n[type=ravager,tag=qa.siphon]"
+    lines = [
+        "execute unless block ^ ^1 ^2 air run return 0",
+        "scoreboard players set #siphon v5.hits 0",
+        'summon ravager ~ ~ ~ {Tags:["qa.siphon","tm.v5.casting.warped_mosco"],NoAI:1b,Silent:1b}',
+    ]
+    for i, (case, heal, hits) in enumerate(
+        [("hold", 3, 1), ("miss", 0, 0), ("out", 0, 1), ("barrier", 1, 1), ("occluded", 0, 0), ("pair", 0, 2)]
+    ):
+        lines.extend(
+            [
+                f"scoreboard players set {attacker} v5.hits 0",
+                f"data modify entity {attacker} Health set value 60.5f",
+                f"data merge storage trip_monogatari:v5_hit_warped_mosco {{uid:81234,turn:{100+i}}}",
+            ]
+        )
+        for j, z in enumerate((1 if case == "miss" else 4, 7 if case == "pair" else 1)):
+            lines += [
+                f'execute positioned ^ ^ ^{z} run summon cow ~ ~ ~ {{NoAI:1b,Silent:1b,Tags:["qa.tether","qa.t{i}_{j}"]}}',
+                f"attribute @n[type=cow,tag=qa.t{i}_{j}] minecraft:max_health base set 40",
+                f"data modify entity @n[type=cow,tag=qa.t{i}_{j}] Health set value 40f",
+            ]
+        for t in range(28, 54, 2):
+            if (case == "barrier" and t == 38) or (case == "occluded" and t == 28):
+                lines.append("setblock ^ ^1 ^2 minecraft:stone keep")
+            if (case == "barrier" and t == 40) or (case == "occluded" and t == 30):
+                lines.append("setblock ^ ^1 ^2 minecraft:air")
+            if case in ("out", "pair") and t in (32, 38):
+                lines.append(f"tp @n[type=cow,tag=qa.t{i}_0] ^ ^ ^{9 if t==32 else 4}")
+            lines += [
+                f"scoreboard players set {attacker} v5.time {t}",
+                f"execute as {attacker} run function cast_qa:siphon/cast",
+            ]
+        lines.extend(
+            [
+                f"execute store result score #health v5.hits run data get entity {attacker} Health 10",
+                f"execute if score #health v5.hits matches {605+10*heal} if score {attacker} v5.hits matches {hits} run scoreboard players add #siphon v5.hits 1",
+                f"execute unless score #health v5.hits matches {605+10*heal} run say FAIL_HEAL_{case}",
+                f"execute unless score {attacker} v5.hits matches {hits} run say FAIL_HITS_{case}",
+                "kill @e[type=cow,tag=qa.tether,distance=..16]",
+            ]
+        )
+    lines += [f"kill {attacker}", "scoreboard players get #siphon v5.hits"]
+    qa.writestr(root + "siphon.mcfunction", "\n".join(lines) + "\n")
 
 
 def build():
@@ -164,6 +261,7 @@ def build():
         qa.writestr(root + "hits.mcfunction", "\n".join(lines) + "\n")
         print(len(hits))
         mosco_probes(core, qa, root)
+        siphon_probes(core, qa, root)
 
 
 if __name__ == "__main__":

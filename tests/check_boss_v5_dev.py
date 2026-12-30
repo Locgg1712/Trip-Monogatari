@@ -261,7 +261,17 @@ def check_packaged_zips() -> None:
         wm_rot = dp.read("data/trip_monogatari/function/dp_boss/v5/warped_mosco/moscorotor/cast.mcfunction").decode("utf-8")
         assert "distance=3.0..5.2" in wm_rot
         wm_siph = dp.read("data/trip_monogatari/function/dp_boss/v5/warped_mosco/moscosiphon/cast.mcfunction").decode("utf-8")
-        assert wm_siph.count("Health float 1") == 3
+        assert wm_siph.count("moscosiphon/sip") == 3
+        for t in (36,44,52):
+            assert f"matches {t} if entity @s[tag=tm.v5.draining] run function trip_monogatari:dp_boss/v5/warped_mosco/moscosiphon/sip" in wm_siph
+        siphon_dir = "data/trip_monogatari/function/dp_boss/v5/warped_mosco/moscosiphon/"
+        sip = dp.read(siphon_dir + "sip.mcfunction").decode()
+        assert "run data get entity @s Health 1000" in sip
+        assert "scoreboard players add #heal_hp v5.lock_hp 1000" in sip
+        assert sip.count("Health float 0.001") == 1
+        check = dp.read(siphon_dir + "check.mcfunction").decode()
+        assert "tag=tm.v5.hit.$(uid).$(turn)" in check and "distance=..8," in check
+        assert "moscosiphon/break" in check and "moscosiphon/trace" in check
         dv_brim = dp.read("data/trip_monogatari/function/dp_boss/v5/blazing_devil/devilbrimstonenova/cast.mcfunction").decode("utf-8")
         assert "matches 30" in dv_brim and "matches 46" in dv_brim
         fk_bell = dp.read("data/trip_monogatari/function/dp_boss/v5/forsaken/forsakenbell/cast.mcfunction").decode("utf-8")

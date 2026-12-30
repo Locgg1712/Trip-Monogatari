@@ -77,6 +77,6 @@ Mỗi chiêu có một hoạt ảnh thân, mô hình hiệu ứng và bản xem 
 | 069 | Warped Mosco | [Vồ Đập Trọng Lực](../../models/vfx/warped_mosco/moscopounceslam.bbmodel) | ✓ | ✓ | — |
 | 070 | Warped Mosco | [Phun Tia Huyết Tương](../../models/vfx/warped_mosco/moscohemolymphspray.bbmodel) | ✓ | ✓ | — |
 | 071 | Warped Mosco | [Cuồng Huyết](../../models/vfx/warped_mosco/moscobloodfrenzy.bbmodel) | ✓ | ✓ | — |
-| 072 | Warped Mosco | [Kén rơi](../../models/vfx/warped_mosco/moscolarva.bbmodel) | — | — | — |
-| 073 | Warped Mosco | [Cắt gió](../../models/vfx/warped_mosco/moscorotor.bbmodel) | — | — | — |
-| 074 | Warped Mosco | [Chích hút](../../models/vfx/warped_mosco/moscosiphon.bbmodel) | — | — | — |
+| 072 | Warped Mosco | [Kén rơi](../../models/vfx/warped_mosco/moscolarva.bbmodel) | ✓ | ✓ | — |
+| 073 | Warped Mosco | [Cắt gió](../../models/vfx/warped_mosco/moscorotor.bbmodel) | ✓ | ✓ | — |
+| 074 | Warped Mosco | [Chích hút](../../models/vfx/warped_mosco/moscosiphon.bbmodel) | ✓ | ✓ | — |

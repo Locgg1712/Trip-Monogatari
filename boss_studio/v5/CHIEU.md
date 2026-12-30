@@ -606,25 +606,25 @@
 
 **Mới · P2 · t22 · CD 10s · ≤7 HP**
 
-- **Ưu tiên** — Trần cao và mục tiêu đi cùng nhóm hoặc đứng xa.
-- **Diễn biến** — Thả ba kén dính ở t22, 32, 42, sợi dính làm chậm 1 giây bán kính 1,5.
-- **Đối phó** — Chạy qua khe giữa các bóng kén.
+- **Ưu tiên** — Trần cao từ 5 khối, mục tiêu cách 6–14 khối.
+- **Diễn biến** — Quay bụng, thả ba kén dính ở t22, t32 và t42. Mỗi điểm làm chậm II trong 1 giây, bán kính 1,8 khối.
+- **Đối phó** — Chạy vuông góc khỏi hàng dấu tơ trước khi kén chạm nền.
 
 ### 073 · Cắt gió · `MoscoRotor`
 
 **Mới · P2 · t24 · CD 11s · ≤8 HP**
 
 - **Ưu tiên** — Bị vây ở cự ly ≤5.
-- **Diễn biến** — Duỗi cánh thành hai lưỡi quay ở vành 3–5 trong 20t.
-- **Đối phó** — Áp sát dưới bụng hoặc lùi hẳn.
+- **Diễn biến** — Thu chân, duỗi hai lưỡi cánh và quét vành 3–5,2 khối ở t24, t28, t32, t36, t40 và t44.
+- **Đối phó** — Theo mũi tên xanh vào sát tâm hoặc mũi tên vàng ra ngoài 5,2 khối.
 
 ### 074 · Chích hút · `MoscoSiphon`
 
 **Mới · P3 · t28 · CD 12s · ≤10 HP**
 
-- **Ưu tiên** — Mục tiêu đứng yên trong 8.
-- **Diễn biến** — Vòi xuyên theo đường hẹp, nếu trúng tạo dây hút 20t hồi tối đa 3 HP cho boss.
-- **Đối phó** — Cắt dây bằng trụ hoặc vượt 8 khối.
+- **Ưu tiên** — Pha 3, mục tiêu trong 8 khối.
+- **Diễn biến** — Phóng kim ở t28 vào hai vùng trước mặt. Nối với người trúng gần nhất trong 8 khối, hồi tối đa 3 HP ở t36, t44 và t52 nếu dây còn nối.
+- **Đối phó** — Né ngang trước t28. Nếu trúng, núp sau trụ đặc hoặc vượt 8 khối để cắt dây.
 
 ## 17 · Hullbreaker (6)
 

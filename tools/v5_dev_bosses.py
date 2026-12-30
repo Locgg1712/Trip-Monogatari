@@ -657,54 +657,153 @@ def emit_dev_boss_moves(
                 ),
             ],
         )
-        # 4: MoscoLarva (3 sticky pods at t22/32/42, slow 1s, 7 HP)
+        from v5_mosco import PODS, POD_RADIUS, ROTOR_TIMES, ROTOR_INNER, ROTOR_OUTER
+
         write_move(
             "MoscoLarva",
-            ["playsound minecraft:entity.slime.squish hostile @a[distance=..40] ~ ~ ~ 1.2 0.7"],
+            ["playsound minecraft:entity.bee.loop hostile @a[distance=..40] ~ ~2 ~ 1.2 0.7"],
             [
                 *[
                     line
-                    for t, dx, dz in ((22, -3, 6), (32, 0, 8), (42, 3, 10))
+                    for j, (t, x, z) in enumerate(PODS)
                     for line in (
-                        at(t, hit_cmd(7, guard=f"positioned ^{dx} ^1 ^{dz} as @a[gamemode=survival,distance=..1.8]")),
-                        at(t, f"execute positioned ^{dx} ^1 ^{dz} run effect give @a[gamemode=survival,distance=..1.8] minecraft:slowness 1 1 true"),
-                        at(t, f"particle minecraft:item_slime ^{dx} ^0.6 ^{dz} 0.8 0.3 0.8 0.05 14 normal @a[distance=..40]"),
+                        at(
+                            t - 10,
+                            f"playsound minecraft:block.slime_block.hit hostile @a[distance=..40] ~ ~2 ~ 1 {1.42-j*.19:.2f}",
+                        ),
+                        at(
+                            t - 4,
+                            f"playsound minecraft:entity.fishing_bobber.throw hostile @a[distance=..40] ^{x} ^3 ^{z} 0.85 {1.3-j*.16:.2f}",
+                        ),
+                        at(
+                            t,
+                            hit_cmd(
+                                7,
+                                guard=f"positioned ^{x} ^1 ^{z} as @a[gamemode=survival,distance=..{POD_RADIUS}]",
+                            ),
+                        ),
+                        at(
+                            t,
+                            f"execute positioned ^{x} ^1 ^{z} run effect give @a[gamemode=survival,distance=..{POD_RADIUS}] minecraft:slowness 1 1 true",
+                        ),
+                        at(
+                            t,
+                            f"playsound minecraft:block.honey_block.fall hostile @a[distance=..40] ^{x} ^ ^{z} 1.4 {1.22-.18*j:.2f}",
+                        ),
+                        at(
+                            t,
+                            f"particle minecraft:item_slime ^{x} ^0.45 ^{z} 0.63 0.25 0.63 0.08 {10+3*j} normal @a[distance=..40]",
+                        ),
                     )
                 ],
+                at(50, "playsound minecraft:block.wet_grass.break hostile @a[distance=..40] ^3 ^ ^10 0.8 0.55"),
             ],
         )
-        # 5: MoscoRotor (spinning blade ring 3..5b t24..44, inner belly safe, 8 HP)
         write_move(
             "MoscoRotor",
-            ["playsound minecraft:entity.phantom.flap hostile @a[distance=..40] ~ ~ ~ 1.3 1.4"],
+            ["playsound minecraft:entity.phantom.flap hostile @a[distance=..40] ~ ~2 ~ 1.3 0.7"],
             [
+                at(14, "playsound minecraft:item.trident.riptide_1 hostile @a[distance=..40] ~ ~2 ~ 1.25 0.68"),
+                at(22, "playsound minecraft:entity.breeze.whirl hostile @a[distance=..40] ~ ~2 ~ 1.4 1.1"),
                 *[
-                    line
-                    for t in range(24, 45, 4)
-                    for line in (
-                        at(t, hit_cmd(8, guard="as @a[gamemode=survival,distance=3.0..5.2]")),
-                        at(t, "particle minecraft:sweep_attack ~ ~1.1 ~ 2.5 0.2 2.5 0.01 8 normal @a[distance=..40]"),
-                    )
+                    at(t, hit_cmd(8, guard=f"as @a[gamemode=survival,distance={ROTOR_INNER}..{ROTOR_OUTER}]"))
+                    for t in ROTOR_TIMES
                 ],
+                at(
+                    26,
+                    "playsound minecraft:entity.player.attack.sweep hostile @a[distance=..40] ^4 ^1 ^ 1.2 1.34",
+                ),
+                at(
+                    36,
+                    "playsound minecraft:entity.player.attack.sweep hostile @a[distance=..40] ^-4 ^1 ^ 1.2 0.92",
+                ),
+                at(46, "playsound minecraft:entity.breeze.land hostile @a[distance=..40] ~ ~2 ~ 1.2 0.72"),
+                at(50, "particle minecraft:cloud ~ ~2.6 ~ 1.95 0.4 1.95 0.04 12 normal @a[distance=..40]"),
             ],
         )
-        # 6: MoscoSiphon (narrow proboscis t28, 20t tether up to 8b healing up to +3 HP, 10 HP)
+        from v5_mosco import STING, STING_RADIUS, TETHER_LIMIT, SIPS
+
+        # Follow just one victim from this UID and turn. Keep the source at
+        # chest height while looking at the target's eyes, even during recoil.
+        drain = call + "moscosiphon/"
+        target = "tm.v5.hit.$(uid).$(turn)"
+        victim = f"@a[gamemode=survival,tag={target},nbt=!{{Health:0.0f}},distance=..{TETHER_LIMIT},sort=nearest,limit=1]"
+        fn(
+            "moscosiphon/latch",
+            f"$tag {victim} add tm.v5.selected",
+            f"$tag @a[tag={target},tag=!tm.v5.selected] remove {target}",
+            f"$tag @a[tag={target}] remove tm.v5.selected",
+            "tag @s add tm.v5.draining",
+        )
+        fn(
+            "moscosiphon/trace",
+            f"execute unless block ~ ~ ~ {OPEN} run return 0",
+            "execute positioned ~ ~-1.45 ~ if entity @s[distance=..0.82] run return run scoreboard players set #clear v5.hits 1",
+            "scoreboard players remove #steps v5.hits 1",
+            "execute if score #draw v5.hits matches 1 run particle minecraft:dust{color:[0.95,0.08,0.38],scale:0.64} ~ ~ ~ 0.014 0.014 0.014 0 1 normal @a[distance=..40]",
+            f"execute if score #steps v5.hits matches 1.. positioned ^ ^ ^0.4 run {drain}trace",
+        )
+        fn(
+            "moscosiphon/attempt",
+            "scoreboard players set #draw v5.hits 0",
+            "scoreboard players set #clear v5.hits 0",
+            "scoreboard players set #steps v5.hits 24",
+            drain + "trace",
+            f"execute if score #clear v5.hits matches 1 run {call}hit_apply with storage {store_hit}",
+        )
+        fn(
+            "moscosiphon/check",
+            "scoreboard players set #draw v5.hits 1",
+            "scoreboard players set #clear v5.hits 0",
+            "scoreboard players set #steps v5.hits 24",
+            f"$execute as {victim} positioned ~ ~1.35 ~ facing entity @s eyes run {drain}trace",
+            f"execute unless score #clear v5.hits matches 1 run {drain}break",
+        )
+        fn(
+            "moscosiphon/break",
+            "tag @s remove tm.v5.draining",
+            *[
+                f"execute as @e[type=item_display,tag=tm.v5.cast.moscosiphon.{b},distance=..32] {TURN} run kill @s"
+                for b in ("valve", "return")
+            ],
+            "playsound minecraft:block.tripwire.detach hostile @a[distance=..40] ~ ~1 ~ 1.2 0.76",
+        )
+        fn(
+            "moscosiphon/sip",
+            "execute store result score #heal_hp v5.lock_hp run data get entity @s Health 1000",
+            "scoreboard players add #heal_hp v5.lock_hp 1000",
+            "execute store result entity @s Health float 0.001 run scoreboard players get #heal_hp v5.lock_hp",
+            "playsound minecraft:block.bubble_column.bubble_pop hostile @a[distance=..40] ~ ~1 ~ 1.2 0.56",
+        )
         write_move(
             "MoscoSiphon",
             ["playsound minecraft:entity.spider.ambient hostile @a[distance=..40] ~ ~ ~ 1.1 0.5"],
             [
-                at("0..26", "particle minecraft:end_rod ^ ^1.2 ^4 0.1 0.1 2.5 0.01 4 normal @a[distance=..40]"),
-                at(28, hit_cmd(10, guard="positioned ^ ^1 ^4 as @a[gamemode=survival,distance=..1.6]")),
-                at(28, hit_cmd(10, guard="positioned ^ ^1 ^7 as @a[gamemode=survival,distance=..1.6]")),
-                at(36, "execute if score @s v5.hits matches 1.. if entity @a[gamemode=survival,distance=..8.0] run " + heal_cmd(1).splitlines()[0]),
-                at(36, "execute if score @s v5.hits matches 1.. if entity @a[gamemode=survival,distance=..8.0] run " + heal_cmd(1).splitlines()[1]),
-                at(36, "execute if score @s v5.hits matches 1.. if entity @a[gamemode=survival,distance=..8.0] run " + heal_cmd(1).splitlines()[2]),
-                at(44, "execute if score @s v5.hits matches 1.. if entity @a[gamemode=survival,distance=..8.0] run " + heal_cmd(1).splitlines()[0]),
-                at(44, "execute if score @s v5.hits matches 1.. if entity @a[gamemode=survival,distance=..8.0] run " + heal_cmd(1).splitlines()[1]),
-                at(44, "execute if score @s v5.hits matches 1.. if entity @a[gamemode=survival,distance=..8.0] run " + heal_cmd(1).splitlines()[2]),
-                at(52, "execute if score @s v5.hits matches 1.. if entity @a[gamemode=survival,distance=..8.0] run " + heal_cmd(1).splitlines()[0]),
-                at(52, "execute if score @s v5.hits matches 1.. if entity @a[gamemode=survival,distance=..8.0] run " + heal_cmd(1).splitlines()[1]),
-                at(52, "execute if score @s v5.hits matches 1.. if entity @a[gamemode=survival,distance=..8.0] run " + heal_cmd(1).splitlines()[2]),
+                at(12, "playsound minecraft:block.tripwire.attach hostile @a[distance=..40] ~ ~2 ~ 1.2 0.68"),
+                at(
+                    24,
+                    "playsound minecraft:item.crossbow.loading_end hostile @a[distance=..40] ~ ~2 ~ 1.2 1.42",
+                ),
+                at(28, f"data modify storage {store_hit} dmg set value 10"),
+                *[
+                    at(
+                        28,
+                        f"execute positioned ^ ^1 ^{z} as @a[gamemode=survival,distance=..{STING_RADIUS}] positioned ^ ^0.35 ^-{z} facing entity @s eyes run {drain}attempt",
+                    )
+                    for z in STING
+                ],
+                at(28, "playsound minecraft:item.trident.hit hostile @a[distance=..40] ^ ^1 ^7 1.3 1.05"),
+                at(28, f"{drain}latch with storage {store_hit}"),
+                at(
+                    "28..52",
+                    f"execute if entity @s[tag=tm.v5.draining] run {drain}check with storage {store_hit}",
+                ),
+                *[at(t, f"execute if entity @s[tag=tm.v5.draining] run {drain}sip") for t in SIPS],
+                at(52, "tag @s remove tm.v5.draining"),
+                at(
+                    56,
+                    "playsound minecraft:item.crossbow.loading_start hostile @a[distance=..40] ~ ~2 ~ 1.05 0.6",
+                ),
             ],
         )
 

@@ -149,6 +149,7 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
         )
     sync_hitbox = "execute at @s run function trip_monogatari:dp_boss/hitbox_sync_dispatch"
     restore = []
+    refresh = []
     if any(m.id in AUTHORS for m in moves):
         rig = cast_rig(boss_id)
         (out / f"models/{boss_id}_v5.bbmodel").write_text(
@@ -173,7 +174,15 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
             "scoreboard players operation #c_uid tm.boss_uid = @s tm.boss_uid",
             "execute at @s run function trip_monogatari:dp_boss/hitbox_sync/warped_mosco",
         )
-        restore = [f"execute if {directed} run {call}head_reset"]
+        # Two simultaneous mosquitoes share the macro storage but never a
+        # target. Rebind the UID and turn on every active callback.
+        refresh = [
+            f"execute store result storage {store_hit} uid int 1 run scoreboard players get @s tm.boss_uid",
+            f"execute store result storage {store_hit} turn int 1 run scoreboard players get @s v5.turn",
+        ]
+        fn("forget", "$tag @a[tag=tm.v5.hit.$(uid).$(turn)] remove tm.v5.hit.$(uid).$(turn)")
+        fn("end_link", *refresh, f"{call}forget with storage {store_hit}", "tag @s remove tm.v5.draining")
+        restore = [f"execute if {directed} run {call}head_reset", f"execute if {directed} run {call}end_link"]
     for m in moves:
         if m.id in AUTHORS:
             emit_custom_pose(fn, call, rig, m)
@@ -248,6 +257,7 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
         "scoreboard players operation #v5 tm.boss_uid = @s tm.boss_uid",
         "scoreboard players operation #v5 v5.turn = @s v5.turn",
         f"{call}cleanup_turn",
+        *([call+"end_link"] if boss_id == "warped_mosco" else []),
         "scoreboard players operation @s v5.wait = @s v5.rec_t",
         "scoreboard players set @s v5.mode 99",
         "scoreboard players set @s v5.time 0",
@@ -348,6 +358,7 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
     )
     fn(
         "active",
+        *refresh,
         "scoreboard players operation #v5_state v5.mode = @s v5.mode",
         *[f"execute if score #v5_state v5.mode matches {m.slot} run {call}{m.key}/cast" for m in moves],
         f"execute if score #v5_state v5.mode matches 99 run {call}pose/hurt",

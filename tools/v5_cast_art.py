@@ -11,6 +11,9 @@ from v5_props import CompiledProp, PropSpec, ROOT
 # Retire individual bones when their active motion ends. Shrinking a large
 # warning horizontally would draw a second, misleading sweep across the floor.
 RETIRE = {
+    "MoscoSiphon": {"sights": 32, "lance": 36, "barb_l": 36, "barb_r": 36, "return": 52, "valve": 58},
+    "MoscoRotor": {"calm": 46, "shear": 46, "port": 52, "starboard": 52, "draft": 50, "wake": 52},
+    "MoscoLarva": {"egg0": 30, "silk0": 34, "egg1": 40, "silk1": 44, "egg2": 50, "silk2": 54},
     "MoscoBloodFrenzy": {"fang0": 38, "fang1": 52, "pulse0": 44, "pulse1": 58, "razor0": 40, "razor1": 54},
     "MoscoHemolymphSpray": {"fan0": 22, "fan1": 28, "fan2": 34, "fan3": 40, "bolus": 38, "jet": 40},
     "MoscoPounceSlam": {"haven": 34, "perimeter": 34, "mantle": 36, "crest": 36, "ballast": 38},

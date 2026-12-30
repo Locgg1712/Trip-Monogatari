@@ -41,9 +41,6 @@ def fan(radius, angles, step=0, z=0):
 # Sculpture, motion, one or more (left, forward, delay from first contact) anchors.
 # Each anchor is ONE independently animated display, never one display per cube.
 SHOTS = {
-    "MoscoLarva": ("cocoon", "hatch", [(-3, 6, 0), (0, 8, 10), (3, 10, 20)]),
-    "MoscoRotor": ("rotor", "orbit", fan(4, [0, 90, 180, 270])),
-    "MoscoSiphon": ("needle", "bolt", [(0, 7, 0)]),
     "MegaLeapSlam": ("mace", "drop", [(-1.5, 5, 0), (1.5, 5, 0)]),
     "MegaIronCharge": ("ram", "thrust", [(0, 1.2, 0)]),
     "MegaQuakeCombo": ("fault", "rise", [(-3.5, 6, 0), (3.5, 6, 10), (0, 6, 20)]),
@@ -233,12 +230,12 @@ def sculpt(p, bone, kind, i):
             if kind == "fuse":
                 box(3, 10, 0, 6, 1, 2, 8)
                 box(6, 10, 0, 2, 3, 2, 4)
-    elif kind in ("katana", "saber", "rapier", "spear", "trident", "brush", "scythe", "needle", "axe", "bone"):
+    elif kind in ("katana", "saber", "rapier", "spear", "trident", "brush", "scythe", "axe", "bone"):
         band(-7, 3, 3, 0, 10)
         for y in (-10, -7, -4):
             band(y, 4, 4, 8, 1)
         band(-2, 10, 4, 9)
-        band(5, 3 if kind != "needle" else 1, 2, 7, 12)
+        band(5, 3, 2, 7, 12)
         if kind == "trident":
             band(0, 14, 3, 3)
             for s in (-1, 1):
@@ -261,7 +258,7 @@ def sculpt(p, bone, kind, i):
                 band(8, 6, 3, 2, 4)
             if kind in ("bone", "saber"):
                 box(-2, 4, 0, 2, 8, 3, 6 if kind == "bone" else 3)
-    elif kind in ("wing", "rotor", "flame", "petal", "bloom", "horn"):
+    elif kind in ("wing", "flame", "petal", "bloom", "horn"):
         for side in (-1, 1):
             for j in range(3 if kind == "petal" else 4):
                 x = side * (2 + j * 3)
@@ -271,8 +268,6 @@ def sculpt(p, bone, kind, i):
                 if kind in ("flame", "bloom", "wing"):
                     box(x, y - 6, j, 2, 5, 2, 4)
         band(-3, 5, 6, 4, 10)
-        if kind == "rotor":
-            band(0, 4, 21, 2)
         if kind == "horn":
             band(-8, 6, 7, 6, 4)
     elif kind in ("buckler", "shield", "plate", "ram", "husk", "shell", "gate"):
@@ -295,7 +290,7 @@ def sculpt(p, bone, kind, i):
                 band(-9, 9, 4, 9)
             if kind == "ram":
                 box(0, 0, -9, 2, 2, 4, 7)
-    elif kind in ("orb", "ball", "boulder", "bottle", "drop", "pod", "spore", "cocoon", "slime"):
+    elif kind in ("orb", "ball", "boulder", "bottle", "drop", "pod", "spore", "slime"):
         band(0, 11, 11, 3, 8)
         band(0, 9, 9, 4, 12)
         band(0, 7, 13, 2, 6)
@@ -304,7 +299,7 @@ def sculpt(p, bone, kind, i):
             band(7, 5, 5, 7, 4)
             band(10, 7, 7, 6)
             band(12, 4, 4, 8)
-        elif kind in ("pod", "cocoon", "spore"):
+        elif kind in ("pod", "spore"):
             for j in (-4, 0, 4):
                 band(j, 12 - abs(j) / 2, 14, 1, 1)
             for j in (-3, 0, 3):
@@ -375,7 +370,7 @@ def animate(p, bone, motion, anchor, hit, i):
         turn = [(t - 14, (pitch, 0, side * 35)), (t, (pitch, 0, 0))]
     elif motion in ("bolt", "thrust", "arc"):
         path = [(t - 12, (x * 0.1, 1.8, 1)), (t - 6, (x * 0.42, 3.5 if motion == "arc" else 1.5, z * 0.42))]
-        angle = -90 if bone.split("_")[0] in {"katana", "trident", "spear", "rapier", "chain", "needle"} else 0
+        angle = -90 if bone.split("_")[0] in {"katana", "trident", "spear", "rapier", "chain"} else 0
         turn = [(t - 12, (angle, 0, 0)), (t, (angle, 0, side * (260 if motion == "arc" else 20)))]
     elif motion in ("swing", "spin"):
         path = [(t - 16, (x, 1.3, z)), (t - 6, (x, 2.2, z))]
@@ -447,7 +442,7 @@ def animate(p, bone, motion, anchor, hit, i):
     if turn:
         p.track(bone, "rotation", turn)
     size = 1.4 if motion in ("wall", "drop", "rise", "pulse") else 1
-    if p.name in ("moscohemolymphspray", "mimictonguelash"):
+    if p.name == "mimictonguelash":
         size = 0.66
     if p.name == "witchsummonsisters":
         hold = 0
@@ -480,6 +475,9 @@ def main():
         "MoscoPounceSlam": build_mosco.slam,
         "MoscoHemolymphSpray": build_mosco.spray,
         "MoscoBloodFrenzy": build_mosco.frenzy,
+        "MoscoLarva": build_mosco.larva,
+        "MoscoRotor": build_mosco.rotor,
+        "MoscoSiphon": build_mosco.siphon,
         "ForsakenSonicScreech": screech,
         "ForsakenShadowPounce": pounce,
         "ForsakenAbyssalDarkness": darkness,

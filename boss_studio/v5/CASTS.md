@@ -1,8 +1,59 @@
 # Hiệu ứng thi triển V5 · 16 boss, 74 chiêu
 
-Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 203 bộ phận và 24 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 9/74 chiêu. 65 bản nháp còn lại dùng chuyển động V4.
+Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 213 bộ phận và 26 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 12/74 chiêu. 62 bản nháp còn lại dùng chuyển động V4.
 
 [Tiến độ từng chiêu](TIEN_DO.md) · [Bảng ảnh bản nháp ban đầu](casts.png) · [Kịch bản](CHIEU.md) · [Nguồn model](../../models/vfx)
+
+## Warped Mosco · 072–074
+
+[Hoạt ảnh](../../tools/v5_mosco.py) · [Bộ dựng](build_mosco.py) · [Kiểm tra từng điểm](../../tests/check_v5_directed.py) · [Kịch bản Paper](../../tests/build_v5_cast_probe.py)
+
+Hình dựng ngoài game. Tọa độ ngang tính bằng khối sang trái và về trước từ góc nhìn của boss. Lệnh xét trúng theo khoảng cách 3D. Mỗi người nhận sát thương tối đa một lần trong cả lượt của từng chiêu.
+
+### 072 · Kén rơi
+
+![Mosco thả kén thứ ba khi kén thứ hai chạm đất](moscolarva.jpg)
+
+Mosco xoay bụng, nhấc chân và phóng ba kén theo đường chéo. Kén chạm đất ép dẹt, bốn đầu tơ bật lên. Chạy ngang khỏi hàng dấu tơ. Tâm đánh cao 1 khối. Mỗi lần đáp xét bán kính 1,8 khối, tối đa 7 HP và làm chậm II trong 1 giây. Tơ còn lại trên nền không đánh thêm.
+
+| Tick | Trái | Trước | Phản ứng |
+|---|---|---|---|
+| 22 | −3 | 6 | Kén đầu vỡ, bụng bật ngược |
+| 32 | 0 | 8 | Kén giữa chạm nền, bầu cuối rời bụng |
+| 42 | 3 | 10 | Kén cuối ép dẹt, Mosco quay đầu về trước |
+
+- [x] Paper ghi nhận đúng ba vị trí, đường kính dấu tơ 3,6 khối. Ba mục tiêu trúng có hiệu ứng làm chậm, mục tiêu ngoài vùng không bị ảnh hưởng. Hủy ở t32 và đánh hết đều dọn sạch.
+- [ ] Xem kén từ phía người chơi, kiểm tra thời lượng làm chậm và quỹ đạo dưới trần thấp.
+
+### 073 · Cắt gió
+
+![Hai lưỡi và vệt gió quay trong khi mũi tên đứng yên](moscorotor.jpg)
+
+Mosco thu chân, vặn ngược lấy đà rồi quét hai lưỡi cánh. Theo mũi tên xanh vào tâm dưới 3 khối hoặc theo mũi tên vàng ra ngoài 5,2 khối. Cả vành đánh ở t24, t28, t32, t36, t40 và t44, tối đa 8 HP. Không đứng giữa hai lưỡi để né. Vệt gió nhấc lên khi phanh, cánh hạ và thân trở lại tư thế ban đầu ở t66.
+
+- [x] So hướng quay của cả hai lưỡi với thân ở sáu nhịp đánh. Paper ghi nhận hai đường kính 6 và 10,4 khối. Mục tiêu đứng trong vành qua sáu nhịp chỉ bị tính một lần. Dọn sạch khi kết thúc và hủy ở t34.
+- [ ] Quan sát độ mượt ở 20 TPS trên client khi đứng sát cánh và kiểm tra mũi tên trên nền sáng.
+
+### 074 · Chích hút
+
+![Ngạnh kim chạm điểm xa tại t28](moscosiphon.jpg)
+
+Mosco rút vòi rồi phóng kim ở t28. Bước ngang khỏi hai dấu cách boss 4 và 7 khối, tâm cao 1 khối, bán kính 1,6 khối, tối đa 10 HP. Trụ đặc chắn được kim. Trong số người bị chích, chỉ người gần nhất trong 8 khối giữ dây. Boss hồi 1 HP ở từng mốc t36, t44, t52 nếu dây vẫn nối. Khi mất mục tiêu, có vật chắn hoặc người đó vượt 8 khối, đường hút và bầu sáng tắt. Dây đã đứt sẽ không tự nối lại.
+
+- [x] Sửa trường hợp người đứng gần nhưng không trúng đòn vẫn khiến boss hồi máu. Kiểm tra lại người trúng theo mã boss và lượt đánh mỗi hai tick. Dùng đường dò cách nhau 0,4 khối từ độ cao 1,35 đến gần mắt. Các khối thuộc `#trip_monogatari:v4_clear` cho dây đi qua.
+- [x] Paper xác nhận hai ngạnh chạm (0, 1, 7), trượt thì tắt bầu và giọt truyền. Hủy ở t26 và đánh hết đều dọn sạch.
+- [ ] Kiểm tra trong trận nhiều người, nhất là người bơi, bò, đăng xuất và đứng sát cạnh trụ. Phép dò theo ô khối có thể khác hình va chạm của hàng rào hoặc bậc thang.
+
+| Kịch bản trên Paper, máu ban đầu 60,5 HP | Số mục tiêu trúng | Máu sau cùng |
+|---|---|---|
+| Giữ dây đến hết | 1 | 63,5 |
+| Trượt, vẫn có người ở gần | 0 | 60,5 |
+| Mục tiêu chạy ra 9 khối rồi quay lại | 1 | 60,5 |
+| Dựng trụ sau nhịp đầu rồi bỏ đi | 1 | 61,5 |
+| Trụ chắn ngay lúc phóng kim | 0 | 60,5 |
+| Trúng hai mục tiêu, người gần hơn chạy xa | 2 | 60,5 |
+
+Các trường hợp trên chạy nhánh chiến đấu trong gói với bộ chọn đổi sang bò thử. Không dùng số liệu này để suy ra HP thực mất của người chơi có giáp.
 
 ## Warped Mosco · 069–071
 
@@ -175,7 +226,7 @@ Chạy `python tools/build_boss_v5_dev.py` khi có đủ hai resource pack bên 
 - [Bảng SHOTS và bộ dựng](build_cast_props.py) ánh xạ ID sang hình, kiểu chuyển động và các điểm đặt. Mỗi điểm có tọa độ trái, trước tính theo khối và độ trễ tính theo tick so với `contact_tick`. Góc nhìn lấy từ boss khi bắt đầu. Kích thước 16 đơn vị Blockbench bằng một khối.
 - Ví dụ, hai xu của Mimic ở trái ±2,5 và trước 5 khối tại t22. Hai chuông Forsaken đặt đối xứng, chuông thật rung và sáng. Sáu kiếm của Shogun lao xuống ở hai làn ngoài. Mưa kiếm vẫn dùng đòn lướt tiếp theo trong phần chiến đấu.
 - [Trình biên dịch](../../tools/v5_cast_art.py) đọc các xương, xuất item model, giữ UID của boss và lượt thi triển, gửi tư thế trước 2 tick để client nội suy. Đạo cụ nằm tại gốc, dịch chuyển bằng ma trận. Đạo cụ không gây sát thương, không có loot và không thực hiện dịch chuyển người chơi.
-- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 203 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
+- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 213 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
 - [x] Sửa 20 hàm `hit_apply` có tiền tố macro sai, hạt xu của Mimic, màu flash thiên thạch và đăng ký `trip_monogatari:boss_lux_fire`. Loại sát thương riêng dùng hiệu ứng cháy và hệ số cố định. Không thêm vào nhóm bỏ qua giáp.
 - [ ] Kiểm tra bằng client vanilla 26.3, đặc biệt hướng xoay, độ sáng trên tuyết và tầm nhìn ở sát boss. Các đòn nhiều nhịp cần so từng vùng gây sát thương với hình ảnh. Chưa nghiệm thu đủ 100 chiêu trong trận.
 
@@ -197,16 +248,19 @@ scoreboard players get #damage v5.hits
 scoreboard players get #once v5.hits
 execute positioned 8 90 8 rotated 90 0 run function cast_qa:mosco
 scoreboard players get #mosco v5.hits
+execute positioned 8 90 8 rotated 90 0 run function cast_qa:siphon
+scoreboard players get #siphon v5.hits
 tick unfreeze
 ```
 
 | Phép thử | Kết quả thực tế |
 |---|---|
-| Sinh, thử xóa sai lượt, kiểm tra UID và item | 203/203 bộ phận còn đúng |
-| Hiện hoặc đã tắt đúng lịch khi chạm | 203/203 bộ phận |
+| Sinh, thử xóa sai lượt, kiểm tra UID và item | 213/213 bộ phận còn đúng |
+| Hiện hoặc đã tắt đúng lịch khi chạm | 213/213 bộ phận |
 | Xóa đúng lượt | 74/74 chiêu sạch |
 | Gọi mỗi hàm gây sát thương hai lần cùng UID và lượt, truyền 3 HP lên bò thử | 20/20 có mất máu, 20/20 chỉ tăng bộ đếm một lần |
-| Chạy lại nhánh đánh của 069–071 với bò thử thay cho bộ chọn người chơi Sinh tồn, đối chiếu máu và số lần đánh trúng | 5/5 tình huống đạt |
+| Chạy lại nhánh đánh của 069–073 với bò thử thay cho bộ chọn người chơi Sinh tồn, đối chiếu máu và số lần đánh trúng | 7/7 tình huống đạt |
+| Kiểm tra Chích hút, gồm đổi khoảng cách và dựng trụ tạm trong ô không khí | 6/6 tình huống đạt |
 | Ép Mimic dùng `mimiccointrap`, hủy rồi thi triển lại quay 90° | 2 xu và 2 marker, đúng góc, dọn sạch khi hủy và khi kết thúc |
 
 Các phép thử hàm trực tiếp không đo sát thương thực của từng chiêu lên người chơi, không xác nhận giao diện hay texture trong client.

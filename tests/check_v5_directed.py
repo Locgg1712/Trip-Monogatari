@@ -169,6 +169,55 @@ def check_mosco(move, prop, read, rig):
             close(pose[f"fang{i}"][:3, 3], (x, 0, z))
             close(pose[f"fang{i}"][0, 0], 2 * DASH_RADIUS)
             close(pose[f"razor{i}"][[0, 2], 3], (x, z))
+    elif move.id == "MoscoLarva":
+        from v5_mosco import PODS, POD_RADIUS
+
+        assert cast.count("/hit_apply ") == 3
+        assert cast.count("minecraft:slowness 1 1 true") == 3
+        for j, (t, x, z) in enumerate(PODS):
+            assert (
+                f"matches {t} positioned ^{x} ^1 ^{z} as @a[gamemode=survival,distance=..{POD_RADIUS}]" in cast
+            )
+            pose = transforms(t)
+            egg = pose[f"egg{j}"]
+            close(egg[:3, 3], (x, 0.65, z))
+            assert transforms(t - 6)[f"egg{j}"][1, 3] > 2.5
+            assert transforms(t + 2)[f"egg{j}"][1, 1] < 0.4
+            silk = pose[f"silk{j}"]
+            close(silk[:3, 3], (x, 0, z))
+            close(silk[[0, 2], [0, 2]], 2 * POD_RADIUS)
+    elif move.id == "MoscoRotor":
+        from v5_mosco import ROTOR_TIMES, ROTOR_INNER, ROTOR_OUTER
+
+        assert cast.count("/hit_apply ") == 6
+        for t in ROTOR_TIMES:
+            assert f"matches {t} as @a[gamemode=survival,distance={ROTOR_INNER}..{ROTOR_OUTER}]" in cast
+            pose = transforms(t)
+            for b, r in (("calm", ROTOR_INNER), ("shear", ROTOR_OUTER)):
+                close(pose[b][[0, 2], [0, 2]], 2 * r)
+            # Both blade pivots turn with the thorax even across the yaw wrap.
+            raw = dict(rig.pose(move.id, t / move.total_t))["v4_0"]
+            base = np.array(json.loads(raw.replace("f", ""))).reshape(4, 4)
+            for b in ("port", "starboard"):
+                close(pose[b][:3, 2] / ROTOR_OUTER, base[:3, 2] / np.linalg.norm(base[:3, 2]), atol=1e-5)
+    elif move.id == "MoscoSiphon":
+        from v5_mosco import STING, STING_RADIUS, SIPS
+
+        pose = transforms(28)
+        lance = pose["lance"]
+        close(lance[:3, 3] - lance[:3, 2] / 2, needle_tip(rig, move, 28), atol=1e-5)
+        close(lance[:3, 3] + lance[:3, 2] / 2, (0, 1, STING[-1]), atol=1e-5)
+        for b in ("barb_l", "barb_r"):
+            close(pose[b][:3, 3], (0, 1, STING[-1]))
+        for z in STING:
+            assert f"matches 28 positioned ^ ^1 ^{z} as @a[gamemode=survival,distance=..{STING_RADIUS}]" in cast
+        for t in SIPS:
+            assert transforms(t - 4)["return"][2, 3] > transforms(t - 2)["return"][2, 3]
+        assert "tm.v5.draining" in read("moscosiphon/break")
+        assert "moscosiphon.valve," in read("moscosiphon/break")
+        assert "moscosiphon.return," in read("moscosiphon/break")
+        assert "end_link" in read("release") and "end_link" in read("rest")
+        assert "uid int 1" in read("active") and "turn int 1" in read("active")
 
 
 def check_all():

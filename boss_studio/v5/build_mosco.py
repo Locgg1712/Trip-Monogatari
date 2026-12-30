@@ -283,3 +283,319 @@ def frenzy():
             (t + 8, (0, 90 - 185 * s, 0)),
         )
     p.save(60, palette=palette)
+
+
+def larva():
+    import json
+    import numpy as np
+    from v5_cast_rigs import cast_rig, ALL_V5_MOVES
+    from v5_mosco import PODS, POD_RADIUS
+
+    p = Shape("warped_mosco", "moscolarva")
+    rig = cast_rig("warped_mosco")
+    move = ALL_V5_MOVES["warped_mosco"][3]
+    palette = "1b1734 193c55 127c85 41caa9 b6f479 f1ffbe f9fbde c29050 fb8733 ffcb59 8b3651 f3515b".split()
+    for j, (t, x, z) in enumerate(PODS):
+        egg = f"egg{j}"
+        silk = f"silk{j}"
+        start = t - 10
+        # Bind the launch point to the abdominal tip, then let gravity take over.
+        matrix = np.array(
+            json.loads(dict(rig.pose(move.id, start / move.total_t))["v4_3"].replace("f", ""))
+        ).reshape(4, 4)
+        origin = matrix[:3, 3] + matrix[:3, :3] @ np.array([0, -0.36, -1.76])
+        arc = [(0, origin), (start - 4, origin)]
+        for i in range(6):
+            u = i / 5
+            loc = origin * (1 - u) + np.array([x, 0.65, z]) * u
+            loc[1] += 4 * u * (1 - u) * (2.12 + 0.17 * j)
+            arc.append((start + 2 * i, loc))
+        p.path(egg, *arc, (t + 2, (x, 0.19, z)), (t + 8, (x, 0.06, z)))
+        p.turn(
+            egg,
+            (0, (0, 0, 0)),
+            (start, (-36 + 9 * j, 0, 10)),
+            (t - 4, (12, 120 + 40 * j, -7)),
+            (t, (0, 180, 0)),
+        )
+        p.size(
+            egg,
+            (0, TINY),
+            (start - 4, TINY),
+            (start, 1.15),
+            (t - 4, 1.44),
+            (t, (1.55, 1.34, 1.55)),
+            (t + 2, (2.45, 0.32, 2.45)),
+            (t + 8, (2.68, 0.05, 2.68)),
+        )
+        for y, w, h, tone in [
+            (-6, 4, 2, 1),
+            (-4, 7, 2.25, 3),
+            (-1, 9, 4, 4),
+            (2.25, 8, 2.6, 3),
+            (4.5, 6, 2, 2),
+            (6, 3, 1.25, 1),
+        ]:
+            p.box(egg, (0, y, 0), (w, h, w), tone)
+        for side in (-1, 1):
+            p.slant(egg, (side * 3.71, 0.4, 0), (1.3, 8, 2.4), 5, (0, 0, side * 22.5))
+            p.box(egg, (0, 0.55, side * 4.58), (6, 0.84, 0.58), 6)
+            p.box(egg, (0, 2.3, side * 4.12), (1.6, 1.55, 0.69), 9 - j, 45)
+        p.box(egg, (0, 8, 0), (1, 3.5, 1), 6)
+        d = POD_RADIUS * 2
+        p.path(silk, (0, (x, 0, z)))
+        p.size(
+            silk,
+            (0, TINY),
+            (t - 20, TINY),
+            (t - 14, (d, 0.55, d)),
+            (t - 2, (d, 1, d)),
+            (t, (d, 1.7, d)),
+            (t + 2, (d, 3.7, d)),
+            (t + 8, (d, 1.1, d)),
+            (t + 12, (d, 0.03, d)),
+        )
+        for k in range(4):
+            radial(p, silk, k * 4 + 2, 8, 4, 0.85, 0.85, 0.48, 8 if k % 2 else 9)
+            radial(p, silk, k * 4, 4.9, 0.54, 0.66, 6.25, 0.47, 5)
+            radial(p, silk, k * 4, 6.73, 1, 3.74, 1, 1.92, 6)
+        p.box(silk, (0, 0.6, 0), (3.64, 0.72, 3.64), 2, 45)
+    p.save(56, palette=palette)
+
+
+def rotor():
+    from v5_mosco import ROTOR_INNER, ROTOR_OUTER, SPIN
+
+    p = Shape("warped_mosco", "moscorotor")
+    palette = "111132 282950 205386 318ede 24cedd 72ffff e3ffff fdfbce ffd864 ff8535 c64043 774cca".split()
+    # Static combs bound the damaging annulus even between blade passes.
+    for i, (bone, r) in enumerate((("calm", ROTOR_INNER), ("shear", ROTOR_OUTER))):
+        p.path(bone, (0, (0, 0, 0)))
+        diameter = 2 * r
+        p.size(
+            bone,
+            (0, (diameter, 0.025, diameter)),
+            (10, (diameter, 0.75, diameter)),
+            (22, (diameter, 1.55, diameter)),
+            (28, (diameter, 0.76, diameter)),
+            (42, (diameter, 1, diameter)),
+            (46, (diameter, 0.02, diameter)),
+        )
+        for k in range(8):
+            # Arrows on both rims point toward the nearest exit.
+            a = k * 45
+            for side in (-1, 1):
+                yaw = a + side * 22.5
+                j = round(yaw / 90)
+                sign = 1 if i else -1
+                x = 8 * sin(radians(a)) - sign * 1.15 * sin(radians(yaw))
+                z = 8 * cos(radians(a)) - sign * 1.15 * cos(radians(yaw))
+                size = (0.36, 0.68, 2.38) if j % 2 == 0 else (2.38, 0.68, 0.36)
+                p.box(bone, (x, 0.48, z), size, (8 if i else 5) + (side > 0), yaw - j * 90)
+            if k % 2 == 0:
+                radial(p, bone, 2 * k + 1, 8, 1.52, 0.64, 0.32, 0.5, 9 if i else 4)
+    # Opposed scimitars. Each turns with the thorax while the outer tip dips.
+    for side, b in ((-1, "port"), (1, "starboard")):
+        p.path(
+            b,
+            (0, (0, 3, 0)),
+            (16, (0, 3.74, 0)),
+            (24, (0, 2.28, 0)),
+            (32, (0, 2.19, 0)),
+            (44, (0, 2.24, 0)),
+            (50, (0, 3.58, 0)),
+        )
+        p.size(b, (0, TINY), (12, TINY), (16, 1.2), (22, 4.28), (24, 5.2), (44, 5.2), (48, 2.6), (52, TINY))
+        p.turn(
+            b,
+            (0, (0, 0, 0)),
+            *[(t, (0, y, 0)) for t, y in SPIN if t <= 52],
+        )
+        for j in range(4):
+            x = side * (9.9 + j * 1.61)
+            z = side * (0.64 * j * j - 0.62 * j - 1.25)
+            p.box(
+                b,
+                (x, -0.5 * j, z),
+                (2.69 - j * 0.18, 0.71, 4.92 - 0.9 * j),
+                2 + j,
+                (-22.5 if j == 1 else -45 if j >= 2 else 0),
+            )
+            p.box(
+                b,
+                (x, 0.25 - 0.5 * j, z - side * (1.92 - 0.34 * j)),
+                (2.55 - j * 0.17, 0.62, 0.61),
+                6 if j < 3 else 8,
+                -45 if j >= 2 else -22.5 if j else 0,
+            )
+        p.box(b, (side * 10, 0.42, -side * 0.4), (1.56, 0.84, 1.56), 8, 45)
+        p.box(b, (side * 10, 0.72, -side * 0.4), (0.91, 0.6, 0.91), 7, 45)
+    # Unequal wakes roll up behind the cutting edges and leave the ground at brake.
+    for j, b in enumerate(("draft", "wake")):
+        p.path(
+            b,
+            (0, (0, 0.5, 0)),
+            (20, (0, 0.52 + 0.5 * j, 0)),
+            (42, (0, 1.06 + 0.5 * j, 0)),
+            (50 + 2 * j, (0, 3 + j, 0)),
+        )
+        p.size(
+            b,
+            (0, TINY),
+            (16 + 2 * j, TINY),
+            (24, (9.85 - j, 1.8, 9.85 - j)),
+            (36, (10 - j, 2.8, 10 - j)),
+            (44, (9.9 - j, 2, 9.9 - j)),
+            (50 + j * 2, (11, 0.01, 11)),
+        )
+        p.turn(b, (0, (0, 0, 0)), *[(t, (0, y - j * 21, 0)) for t, y in SPIN if t <= 52])
+        for k in range(5):
+            radial(
+                p,
+                b,
+                4 + 8 * j - k,
+                8,
+                3.14 - 0.21 * k,
+                1.25 - k * 0.14,
+                0.26,
+                1.9 - 0.33 * k,
+                5 - j if k < 3 else 3,
+            )
+            radial(p, b, 4 + 8 * j - k, 7.6, 1.79 - 0.21 * k, 0.41, 0.17, 3.7 - 0.5 * k, 6 if k % 2 else 4)
+    p.save(54, palette=palette)
+
+
+def siphon():
+    from math import atan2, degrees, hypot
+    import numpy as np
+    from v5_cast_rigs import cast_rig, ALL_V5_MOVES
+    from v5_mosco import STING, STING_RADIUS, needle_tip, SIPS
+
+    p = Shape("warped_mosco", "moscosiphon")
+    palette = "190d28 392045 5c3273 8651b6 b64092 ff2876 ff9ab6 fffbe3 875330 ebb16c d7ffff 6bffff".split()
+    rig = cast_rig("warped_mosco")
+    m = ALL_V5_MOVES["warped_mosco"][5]
+    center = sum(STING) / 2
+    # Two sets of pincers mark the two tip positions, leaving a sideways exit.
+    p.path("sights", (0, (0, 0, center)))
+    p.size("sights", (0, TINY), (6, (4, 0.66, 4)), (22, (4, 1.38, 4)), (28, (4, 2.4, 4)), (32, (4, 0.03, 4)))
+    for z in STING:
+        for s in (-1, 1):
+            for k in (-1, 1):
+                p.box(
+                    "sights",
+                    (s * STING_RADIUS * 3.1, 0.46, (center - z) * 4 + k * 2.8),
+                    (1, 0.67, 3.8),
+                    5,
+                    s * k * 22.5,
+                )
+                p.box("sights", (s * 2, 0.54, (center - z) * 4 + k * 5.57), (2.9, 0.76, 0.55), 6, 0)
+            p.box("sights", (s * STING_RADIUS * 4, 0.58, (center - z) * 4), (0.9, 0.97, 1.58), 7, 45)
+        p.box("sights", (0, 0.5, (center - z) * 4), (1.1, 0.72, 1.1), 9, 45)
+    # The gold cartridge stays at the base, the silver lancet telescopes
+    # out once and retracts immediately after impact.
+    for z, w, h, length, tone in [
+        (4.8, 1.8, 1.66, 6.4, 2),
+        (1.25, 1.86, 2, 1.2, 9),
+        (-1.64, 1.1, 1, 4.6, 10),
+        (-5.3, 0.73, 0.67, 2.8, 7),
+        (-7.35, 0.38, 0.33, 1.3, 9),
+    ]:
+        p.box("lance", (0, 0, z), (w, h, length), tone)
+    p.box("lance", (0, 0.93, 4.9), (0.55, 0.54, 5.6), 5)
+    p.box("lance", (0, -0.56, -1.76), (0.56, 0.6, 4.7), 5)
+    for s in (-1, 1):
+        p.box("lance", (s, 0, 6.74), (0.61, 1.5, 1.5), 8)
+        p.box("lance", (s, 0, 3.28), (0.61, 1.5, 0.82), 9)
+    paths = []
+    turns = []
+    sizes = []
+    tips = []
+    for t in range(0, 37, 2):
+        start = needle_tip(rig, m, t)
+        delta = np.array([0, 1, STING[-1]]) - start
+        f = np.interp(
+            t, [0, 12, 20, 24, 26, 28, 30, 34, 36], [0.001, 0.08, 0.16, 0.24, 0.6, 1, 0.76, 0.16, 0.001]
+        )
+        x, y, z = delta
+        paths.append((t, start + delta * f * 0.5))
+        tips.append((t, start + delta * f))
+        turns.append((t, (degrees(atan2(y, hypot(x, z))), degrees(atan2(x, z)), 0)))
+        w = np.interp(t, [0, 6, 14, 26, 28, 34, 36], [0.002, 0.002, 2.7, 2.12, 2.8, 1.42, 0.002])
+        sizes.append((t, (w, w, f * np.linalg.norm(delta))))
+    p.path("lance", *paths)
+    p.turn("lance", *turns)
+    p.size("lance", *sizes)
+    for s, b in ((-1, "barb_l"), (1, "barb_r")):
+        p.box(b, (s * 1.45, 0, 3.76), (1.43, 1.5, 7.5), 8)
+        p.box(b, (s * 1.45, 0, 7.2), (1.84, 2, 1.51), 9)
+        p.box(b, (s * 1.45, 0, 1), (1.61, 2, 1.64), 5)
+        p.box(b, (s * 2.54, 0, 2.64), (1.17, 1.37, 4.24), 9, 45 * s)
+        p.box(b, (s * 3.88, 0, 4.61), (0.85, 1.22, 2.28), 7)
+        p.box(b, (s * 4, 0, 6.37), (0.45, 0.69, 1.34), 10)
+        p.path(b, *tips)
+        p.turn(
+            b,
+            (0, (0, 0, 0)),
+            (14, (0, s * 7, 0)),
+            (20, (0, s * 30, 0)),
+            (26, (0, 0, 0)),
+            (28, (0, s * 27, 0)),
+            (32, (0, s * 8, 0)),
+            (36, (0, 0, 0)),
+        )
+        p.size(b, (0, TINY), (10, TINY), (16, 1.32), (22, 1.85), (26, 0.8), (28, 2.15), (30, 1.82), (36, TINY))
+    # Blood returns along the underside into an expanding valve only on a live link.
+    p.box("valve", (0, 0, 0), (6, 5, 6), 5)
+    p.box("valve", (0, 5.78, 0), (2.3, 2.4, 2.3), 2)
+    for s in (-1, 1):
+        p.box("valve", (0, s * 3, 0), (5, 1.21, 5), 4)
+        p.box("valve", (0, s * 4.2, 0), (4, 1.15, 4), 8)
+        p.box("valve", (s * 3.26, 0, 0), (0.91, 7, 2.22), 9)
+        p.box("valve", (0, 0, s * 3.06), (1.95, 4.17, 0.58), 6)
+        p.box("valve", (s * 1.55, 1.1, -3.13), (0.91, 1.96, 0.47), 7)
+    p.path("valve", (0, (0, 1.4, 0.27)), (28, (0, 1.4, 0.27)), (36, (0, 1.24, 0.27)), (54, (0, 1.07, 0.27)))
+    p.size(
+        "valve",
+        (0, TINY),
+        (28, TINY),
+        (32, 0.98),
+        (36, 1.49),
+        (40, 1.21),
+        (44, 1.99),
+        (48, 1.68),
+        (52, 2.28),
+        (54, 1.84),
+        (58, TINY),
+    )
+    p.turn("valve", (0, (0, 0, 0)), (32, (0, 0, 0)), (52, (0, 153, 0)))
+    p.box("return", (0, 0, 0), (3.7, 3.7, 4.5), 5)
+    for k in range(5):
+        p.box(
+            "return",
+            (1.4 * cos(k * 1.42), 1.4 * sin(k * 1.42), -3.2 - k * 1.39),
+            (0.9, 0.91, 2.6 - 0.24 * k),
+            6 if k < 2 else 5,
+        )
+    p.box("return", (0.4, 1.77, 0), (1.8, 0.6, 2.22), 7)
+    p.path(
+        "return",
+        (0, (0, 1, 3.2)),
+        *[
+            (k, pt)
+            for t in SIPS
+            for k, pt in [
+                (t - 6, (0, 1.22, 3.25)),
+                (t - 4, (0, 1.14, 2.1)),
+                (t - 2, (0, 1.1, 0.4)),
+                (t, (0, 1.1, 0.38)),
+            ]
+        ],
+    )
+    p.size(
+        "return",
+        (0, TINY),
+        *[(k, v) for t in SIPS for k, v in [(t - 6, TINY), (t - 4, 1.29), (t - 2, 1.52), (t, TINY)]],
+    )
+    p.turn("return", (0, (0, 0, 0)), (52, (0, 0, 320)))
+    p.save(60, palette=palette)
