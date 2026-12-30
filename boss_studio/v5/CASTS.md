@@ -1,8 +1,44 @@
 # Hiệu ứng thi triển V5 · 16 boss, 74 chiêu
 
-Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 237 bộ phận và 30 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 18/74 chiêu. 56 bản nháp còn lại dùng chuyển động V4.
+Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 253 bộ phận và 33 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 22/74 chiêu. 52 bản nháp còn lại dùng chuyển động V4.
 
 [Tiến độ từng chiêu](TIEN_DO.md) · [Bảng ảnh bản nháp ban đầu](casts.png) · [Kịch bản](CHIEU.md) · [Nguồn model](../../models/vfx)
+
+## Tam Tỷ Phù Thủy · 007–010
+
+[Động tác và tọa độ](../../tools/v5_coven.py) · [Đạo cụ](build_coven.py) · [Đối chiếu bản đóng gói](../../tests/check_v5_directed.py) · [Thử trên Paper](../../tests/build_v5_cast_probe.py)
+
+Kaidaia điều khiển bốn chiêu V5. Sau khi xuất hiện, Malificaia và Sylvanaia vẫn dùng AI và chiêu V4 riêng. Ảnh dưới đây dựng từ model. Trong game, lệnh âm thanh dùng các âm có sẵn của Minecraft. Tâm sát thương cao 1 khối, cách Kaidaia 6 khối về phía trước. Bán kính trên sàn dưới đây áp dụng khi chân mục tiêu cùng cao độ với chân boss.
+
+### 007 · Gọi Tam Tỷ
+
+![Kaidaia đọc sách, hai chị em hiện ra từ hai cổng](witchsummonsisters.jpg)
+
+Kaidaia mở sách, gọi bằng tay cầm trượng rồi xoay người sang tay cầm bình. Tiếng lật trang báo cổng trăng hồng bên phải ở t18 và cổng bướm xanh bên trái ở t32. Hai điểm cách trục giữa 3 khối, tiến về trước 2,5 khối. Sách khép ở t36. Lượt mở đầu này không gây sát thương.
+
+Cả hai điểm dùng hướng lúc mở chiêu. Bốn góc phải có nền thuộc `v4_floor` và đủ chỗ cho thân phù thủy. Cổng bị chắn hoặc đã có chị em tương ứng trong 32 khối thì bỏ qua lần gọi đó. Trên Paper, khi quay 90° tại (9,5 · 94 · 10,5), hai chị em hiện ở (7 · 94 · 7,5) và (7 · 94 · 13,5). Thử chắn đầu cổng không sinh quái. Ép lại chiêu vẫn chỉ có ba phù thủy.
+
+### 008 · Lọ Độc Nguyền
+
+![Bình có dấu đầu lâu rời nút bần, sắp vỡ trong dấu độc](witchhexpotion.jpg)
+
+Kaidaia nghiêng vai, hất bình khỏi tay trái ở t14. Nút bần văng riêng, thủy tinh vỡ tại t26. Mục tiêu trong cầu bán kính 2,4 nhận 6 HP sát thương cơ bản và Độc I trong 2 giây. Rời dấu xanh quá 2,18 khối tính từ tâm trên sàn. Vũng còn lại đến t42 chỉ là hiệu ứng. Kaidaia hạ tay và về thế nghỉ ở t52.
+
+### 009 · Nghi Lễ Hắc Ám
+
+![Ba chân nến đồng bùng lửa quanh tâm xanh trống](witchcovenritual.jpg)
+
+Kaidaia nâng trượng, đánh lửa ba ngọn nến ở t6, t12 và t18 rồi giáng xuống ở t24. Vành cầu từ 2 đến 4,8 khối đánh 8 HP một lần. Trên nền phẳng, đứng trong vòng xanh cách tâm dưới 1,73 khối hoặc ra ngoài 4,70 khối. Nến tắt lần lượt, ngọn cuối biến mất ở t44, thân trở về tư thế ban đầu ở t56.
+
+Trong lúc thử đã hạ Malificaia ở t14. Vành lửa vẫn xuất hiện đúng ở t24. Sau lượt, model và marker của Malificaia đã được dọn, Sylvanaia còn sống.
+
+### 010 · Lời thề song ảnh
+
+![Kéo bạc cắt qua gương xanh, sợi chỉ hướng đến gương hồng](witchmirrordebt.jpg)
+
+Hai tấm gương xoay mặt, tiếng kéo vang trước mỗi nhát 2 tick. Kaidaia xoay vai đánh dấu xanh ở t26, đổi tay cắt dấu hồng lệch 2 khối sang trái của boss ở t32. Mỗi vùng là một cầu bán kính 1,8 khối, tương ứng khoảng 1,50 khối trên nền phẳng. Lùi ra khỏi cả hai dấu. Mục tiêu ở chỗ giao chỉ nhận một lần 7 HP cơ bản. Kéo thu về ở t42, thân và mũ ổn định ở t58.
+
+**Chờ client 26.3.** Cần thử sát thương và Độc I trên người chơi Sinh tồn, kiểm tra khả năng nhìn hai dấu khi đứng sát gương, độ sáng của vòng xanh và tiếng báo giữa lúc cả ba phù thủy cùng ra chiêu.
 
 ## Royal Guard · 004–006
 
@@ -296,7 +332,7 @@ Chạy `python tools/build_boss_v5_dev.py` khi có đủ hai resource pack bên 
 - [Bảng SHOTS và bộ dựng](build_cast_props.py) ánh xạ ID sang hình, kiểu chuyển động và các điểm đặt. Mỗi điểm có tọa độ trái, trước tính theo khối và độ trễ tính theo tick so với `contact_tick`. Góc nhìn lấy từ boss khi bắt đầu. Kích thước 16 đơn vị Blockbench bằng một khối.
 - Ví dụ, hai xu của Mimic ở trái ±2,5 và trước 5 khối tại t22. Hai chuông Forsaken đặt đối xứng, chuông thật rung và sáng. Sáu kiếm của Shogun lao xuống ở hai làn ngoài. Mưa kiếm vẫn dùng đòn lướt tiếp theo trong phần chiến đấu.
 - [Trình biên dịch](../../tools/v5_cast_art.py) đọc các xương, xuất item model, giữ UID của boss và lượt thi triển, gửi tư thế trước 2 tick để client nội suy. Đạo cụ nằm tại gốc, dịch chuyển bằng ma trận. Đạo cụ không gây sát thương, không có loot và không thực hiện dịch chuyển người chơi.
-- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 237 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
+- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 253 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
 - [x] Sửa 20 hàm `hit_apply` có tiền tố macro sai, hạt xu của Mimic, màu flash thiên thạch và đăng ký `trip_monogatari:boss_lux_fire`. Loại sát thương riêng dùng hiệu ứng cháy và hệ số cố định. Không thêm vào nhóm bỏ qua giáp.
 - [ ] Kiểm tra bằng client vanilla 26.3, đặc biệt hướng xoay, độ sáng trên tuyết và tầm nhìn ở sát boss. Các đòn nhiều nhịp cần so từng vùng gây sát thương với hình ảnh. Chưa nghiệm thu đủ 100 chiêu trong trận.
 
@@ -324,19 +360,23 @@ execute positioned 8 90 8 rotated 90 0 run function cast_qa:mimic
 scoreboard players get #mimic v5.hits
 execute positioned 8 90 8 rotated 90 0 run function cast_qa:guard
 scoreboard players get #guard v5.hits
+execute positioned 8 90 8 rotated 90 0 run function cast_qa:coven
+scoreboard players get #coven v5.hits
 tick unfreeze
 ```
 
 | Phép thử | Kết quả thực tế |
 |---|---|
-| Sinh, thử xóa sai lượt, kiểm tra UID và item | 237/237 bộ phận còn đúng |
-| Hiện hoặc đã tắt đúng lịch khi chạm | 237/237 bộ phận |
+| Sinh, thử xóa sai lượt, kiểm tra UID và item | 253/253 bộ phận còn đúng |
+| Hiện hoặc đã tắt đúng lịch khi chạm | 253/253 bộ phận |
 | Xóa đúng lượt | 74/74 chiêu sạch |
 | Gọi mỗi hàm gây sát thương hai lần cùng UID và lượt, truyền 3 HP lên bò thử | 20/20 có mất máu, 20/20 chỉ tăng bộ đếm một lần |
 | Chạy lại nhánh đánh của 069–073 với bò thử thay cho bộ chọn người chơi Sinh tồn, đối chiếu máu và số lần đánh trúng | 7/7 tình huống đạt |
 | Kiểm tra Chích hút, gồm đổi khoảng cách và dựng trụ tạm trong ô không khí | 6/6 tình huống đạt |
 | Thử 001–003 với bò, tường và nền tạm trong vùng trống | 8/8 tình huống đạt |
 | Thử 004–006 với bò, ba hướng nhìn, tường và bục tạm | 11/11 tình huống đạt |
+| Thử 008–010 bằng bò ở tâm, hai phía của biên, chỗ giao và ngoài tầm | 12/12 đúng HP và hiệu ứng, đúng số lượt trúng |
+| Ép 007–010, quay 90°, hết lượt và hủy khi còn hiệu ứng | 4/4 dọn sạch ở cả hai cách kết thúc |
 | Ép 004–006, quay 90°, hết lượt và hủy giữa đòn | 3/3 dọn sạch ở cả hai cách kết thúc |
 | Ép 001–003, quay 90°, hết lượt và hủy giữa đòn | 3/3 dọn sạch ở cả hai cách kết thúc |
 

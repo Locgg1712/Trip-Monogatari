@@ -60,33 +60,33 @@
 
 **Dựng lại · Mở màn · t0 · CD 0s · ≤0 HP**
 
-- **Ưu tiên** — Chỉ lúc Kaidaia xuất hiện.
-- **Diễn biến** — Trải hai trang sách, bóng hai chị em bước ra hai phía sau 18 và 32t.
-- **Đối phó** — Cửa sổ áp sát, không gây sát thương.
+- **Ưu tiên** — Một lần khi Kaidaia mở trận.
+- **Diễn biến** — Mở sách gọi Malificaia ở t18 và Sylvanaia ở t32 tại hai cổng theo hướng đã khóa, bỏ qua vị trí bị chắn hoặc chị em đã có mặt.
+- **Đối phó** — Áp sát trong lúc mở sách, để ý hai bên sườn.
 
 ### 008 · Lọ Độc Nguyền · `WitchHexPotion`
 
 **Dựng lại · P1 · t26 · CD 7s · ≤6 HP**
 
-- **Ưu tiên** — Malificaia thấy mục tiêu 4–12.
-- **Diễn biến** — Quăng lọ theo parabol, vỡ thành vệt độc dài 4 theo hướng bay, độc I 2 giây.
-- **Đối phó** — Rời bóng lọ sang bên.
+- **Ưu tiên** — Kaidaia thấy mục tiêu cách 4–12 khối.
+- **Diễn biến** — Hất lọ ở t14, vỡ cách boss 6 khối ở t26 trong cầu bán kính 2,4 khối, gây Độc I 2 giây.
+- **Đối phó** — Rời dấu xanh trước khi lọ vỡ, vũng sau đó vô hại.
 
 ### 009 · Nghi Lễ Hắc Ám · `WitchCovenRitual`
 
 **Dựng lại · P1 · t24 · CD 11s · ≤8 HP**
 
-- **Ưu tiên** — Sylvanaia có đồng minh còn sống.
-- **Diễn biến** — Ba nến thắp dần quanh mục tiêu, đốt cạnh tam giác dài 5, tâm rỗng.
-- **Đối phó** — Ở tâm hoặc ngắt người niệm trước nến cuối.
+- **Ưu tiên** — Kaidaia cách mục tiêu tối đa 10 khối.
+- **Diễn biến** — Thắp ba nến ở t6, t12, t18 rồi đốt vành cầu bán kính 2–4,8 khối ở t24.
+- **Đối phó** — Vào giữa vòng xanh hoặc ra hẳn ngoài vành đỏ.
 
 ### 010 · Lời thề song ảnh · `WitchMirrorDebt`
 
 **Mới · P2 · t26 · CD 12s · ≤7 HP**
 
-- **Ưu tiên** — Hai chị em cách 4–10.
-- **Diễn biến** — Kaidaia nối bóng hai người, đường chỉ rộng 1 quét sang phải 2 khối theo mũi tên rồi đứt.
-- **Đối phó** — Đi sang mé trái hoặc ra ngoài hai đầu.
+- **Ưu tiên** — Kaidaia ở pha 2, mục tiêu trong 10 khối.
+- **Diễn biến** — Cắt gương xanh ở t26 rồi gương hồng lệch trái boss 2 khối ở t32, mỗi cầu bán kính 1,8 khối, tối đa một lần trúng.
+- **Đối phó** — Lùi khỏi cả hai dấu trước tiếng kéo.
 
 ## 04 · Fair Challenger (4)
 

@@ -384,6 +384,73 @@ def guard_probes(core, qa, root):
     qa.writestr(root + "guard/suite.mcfunction", "\n".join(lines) + "\n")
 
 
+def coven_probes(core, qa, root):
+    """Test the real contact commands on fresh targets, including both mirror ticks."""
+    folder = "data/trip_monogatari/function/dp_boss/v5/witch_kaidaia/"
+    target = "@e[type=cow,tag=qa.coven_target,"
+    caster = "@n[type=witch,tag=qa.coven]"
+    for key in ("witchhexpotion", "witchcovenritual", "witchmirrordebt"):
+        cast = core.read(folder + key + "/cast.mcfunction").decode().splitlines()
+        contacts = [
+            line.replace("@a[gamemode=survival,", target)
+            for line in cast
+            if any(s in line for s in ("dmg set value", "/hit_apply ", "minecraft:poison "))
+        ]
+        assert contacts and not any("@a[" in line for line in contacts)
+        qa.writestr(root + "coven/" + key + ".mcfunction", "\n".join(contacts) + "\n")
+    qa.writestr(
+        root + "coven.mcfunction", "execute positioned ~ ~10 ~ rotated 90 0 run function cast_qa:coven/suite\n"
+    )
+    lines = [
+        "scoreboard players set #coven v5.hits 0",
+        'summon witch ~ ~ ~ {NoAI:1b,Silent:1b,Tags:["qa.coven","tm.v5.casting.witch_kaidaia"]}',
+    ]
+    # Feet at the caster's elevation. Points either side of the ground
+    # cross-sections distinguish the 3-D spheres from XZ-only disks.
+    for turn, (key, ticks, samples) in enumerate(
+        [
+            ("witchhexpotion", [26], [(0, 6), (2.17, 6), (2.20, 0)]),
+            ("witchcovenritual", [24], [(0, 0), (1.72, 0), (1.74, 8), (-4.69, 8), (4.71, 0)]),
+            ("witchmirrordebt", [26, 32], [(-1.48, 7), (1, 7), (3.48, 7), (3.51, 0)]),
+        ],
+        1,
+    ):
+        lines.extend(
+            [
+                f"data merge storage trip_monogatari:v5_hit_witch_kaidaia {{uid:81237,turn:{turn}}}",
+                f"scoreboard players set {caster} v5.hits 0",
+            ]
+        )
+        for i, (x, _) in enumerate(samples):
+            lines.append(
+                f'summon cow ^{x} ^ ^6 {{NoAI:1b,Silent:1b,Tags:["qa.coven_target","qa.coven{turn}_{i}"]}}'
+            )
+        for t in ticks:
+            lines.extend(
+                [
+                    f"scoreboard players set {caster} v5.time {t}",
+                    f"execute as {caster} run function cast_qa:coven/{key}",
+                ]
+            )
+        for i, (_, dmg) in enumerate(samples):
+            poison = 'nbt={active_effects:[{id:"minecraft:poison",duration:40}]}'
+            check = poison if turn == 1 and dmg else poison.replace("nbt=", "nbt=!")
+            cond = f"if entity {target}tag=qa.coven{turn}_{i},nbt={{Health:{10-dmg}.0f}},{check}]"
+            lines.extend(
+                [
+                    f"execute {cond} run scoreboard players add #coven v5.hits 1",
+                    f"execute {cond.replace('if entity','unless entity')} run say FAIL_COVEN_{key}_{i}",
+                ]
+            )
+        expected = sum(dmg > 0 for _, dmg in samples)
+        lines.append(
+            f"execute unless score {caster} v5.hits matches {expected} run say FAIL_COVEN_COUNT_{turn}"
+        )
+        lines.append("kill @e[type=cow,tag=qa.coven_target,distance=..12]")
+    lines.append(f"kill {caster}")
+    qa.writestr(root + "coven/suite.mcfunction", "\n".join(lines) + "\n")
+
+
 def build():
     with ZipFile(dp / "zzzz_trip_monogatari_26_3.zip") as core, ZipFile(dp / "art_qa.zip", "w") as qa:
         qa.writestr("pack.mcmeta", core.read("pack.mcmeta"))
@@ -461,6 +528,7 @@ def build():
         siphon_probes(core, qa, root)
         mimic_probes(core, qa, root)
         guard_probes(core, qa, root)
+        coven_probes(core, qa, root)
 
 
 if __name__ == "__main__":

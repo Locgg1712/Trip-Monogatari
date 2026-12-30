@@ -22,10 +22,10 @@ Mỗi ID ứng với một đoạn hoạt ảnh. Xem [quy cách dựng](MODEL.md
 
 | ID | Đạo cụ cần dựng | Chuyển động chính | Chạm |
 |---|---|---|---:|
-| `WitchSummonSisters` | Sách mở, hai gương | Trải hai trang sách, bóng hai chị em bước ra hai phía sau 18 và 32t | 0 |
-| `WitchHexPotion` | Lọ lắc, nút bần, mảnh kính | Quăng lọ theo parabol, vỡ thành vệt độc dài 4 theo hướng bay, độc I 2 giây | 26 |
-| `WitchCovenRitual` | Nến nổi, chỉ sáp | Ba nến thắp dần quanh mục tiêu, đốt cạnh tam giác dài 5, tâm rỗng | 24 |
-| `WitchMirrorDebt` | Khung gương nứt, kéo bạc | Kaidaia nối bóng hai người, đường chỉ rộng 1 quét sang phải 2 khối theo mũi tên rồi đứt | 26 |
+| `WitchSummonSisters` | Sách hai trang viền đồng, cổng trăng hồng và bướm xanh | Mở sách gọi Malificaia ở t18 và Sylvanaia ở t32 tại hai cổng theo hướng đã khóa, bỏ qua vị trí bị chắn hoặc chị em đã có mặt | 0 |
+| `WitchHexPotion` | Lọ đầu lâu xanh, nút bần bay riêng, mảnh kính và vũng độc | Hất lọ ở t14, vỡ cách boss 6 khối ở t26 trong cầu bán kính 2,4 khối, gây Độc I 2 giây | 26 |
+| `WitchCovenRitual` | Ba chân nến đồng, sáp chảy và ba cụm lửa quanh tâm trống | Thắp ba nến ở t6, t12, t18 rồi đốt vành cầu bán kính 2–4,8 khối ở t24 | 24 |
+| `WitchMirrorDebt` | Gương nứt đối xứng, kéo bạc và chỉ hồng rút dần | Cắt gương xanh ở t26 rồi gương hồng lệch trái boss 2 khối ở t32, mỗi cầu bán kính 1,8 khối, tối đa một lần trúng | 26 |
 
 ## 04 · Fair Challenger (4)
 

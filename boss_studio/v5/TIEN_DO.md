@@ -12,10 +12,10 @@ Mỗi chiêu có một hoạt ảnh thân, mô hình hiệu ứng và bản xem 
 | 004 | Royal Guard | [Đâm Thương Hoàng Gia](../../models/vfx/royal_guard/guardspearthrust.bbmodel) | ✓ | ✓ | — |
 | 005 | Royal Guard | [Tường Khiên Phalanx](../../models/vfx/royal_guard/guardphalanxwall.bbmodel) | ✓ | ✓ | — |
 | 006 | Royal Guard | [Cắm cờ giữ đất](../../models/vfx/royal_guard/guardbannerpin.bbmodel) | ✓ | ✓ | — |
-| 007 | Tam Tỷ Phù Thủy | [Gọi Tam Tỷ](../../models/vfx/witch_kaidaia/witchsummonsisters.bbmodel) | — | — | — |
-| 008 | Tam Tỷ Phù Thủy | [Lọ Độc Nguyền](../../models/vfx/witch_kaidaia/witchhexpotion.bbmodel) | — | — | — |
-| 009 | Tam Tỷ Phù Thủy | [Nghi Lễ Hắc Ám](../../models/vfx/witch_kaidaia/witchcovenritual.bbmodel) | — | — | — |
-| 010 | Tam Tỷ Phù Thủy | [Lời thề song ảnh](../../models/vfx/witch_kaidaia/witchmirrordebt.bbmodel) | — | — | — |
+| 007 | Tam Tỷ Phù Thủy | [Gọi Tam Tỷ](../../models/vfx/witch_kaidaia/witchsummonsisters.bbmodel) | ✓ | ✓ | — |
+| 008 | Tam Tỷ Phù Thủy | [Lọ Độc Nguyền](../../models/vfx/witch_kaidaia/witchhexpotion.bbmodel) | ✓ | ✓ | — |
+| 009 | Tam Tỷ Phù Thủy | [Nghi Lễ Hắc Ám](../../models/vfx/witch_kaidaia/witchcovenritual.bbmodel) | ✓ | ✓ | — |
+| 010 | Tam Tỷ Phù Thủy | [Lời thề song ảnh](../../models/vfx/witch_kaidaia/witchmirrordebt.bbmodel) | ✓ | ✓ | — |
 | 011 | Fair Challenger | [Trảm Vương Quyền](../../models/vfx/fair_challenger/challengerroyalcleave.bbmodel) | — | — | — |
 | 012 | Fair Challenger | [Đâm Phán Quyết](../../models/vfx/fair_challenger/challengerjudgmentthrust.bbmodel) | — | — | — |
 | 013 | Fair Challenger | [Cán cân lệch](../../models/vfx/fair_challenger/challengerscale.bbmodel) | — | — | — |

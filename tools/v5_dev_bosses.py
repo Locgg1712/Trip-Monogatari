@@ -1522,50 +1522,76 @@ def emit_dev_boss_moves(
         )
 
     elif boss_id == "witch_kaidaia":
-        # 1: WitchSummonSisters (unlock='0' one-shot opener, 0 dmg, Malificaia t18 + Sylvanaia t32)
-        write_move(
-            "WitchSummonSisters",
-            [
-                "tag @s add tm.v5.intro_done",
-                "playsound minecraft:entity.witch.celebrate hostile @a[distance=..44] ~ ~ ~ 1.2 0.8",
-            ],
-            [
-                at("0..32", "particle minecraft:witch ~ ~1.2 ~ 1.2 0.5 1.2 0.06 8 normal @a[distance=..40]"),
-                at(18, f"execute unless entity @e[type=minecraft:witch,tag=tm.bid.witch_malificaia,distance=..32] positioned ~-3 ~ ~2.5 run function {NS}:dp_boss/spawn/witch_malificaia"),
-                at(32, f"execute unless entity @e[type=minecraft:witch,tag=tm.bid.witch_sylvanaia,distance=..32] positioned ~3 ~ ~2.5 run function {NS}:dp_boss/spawn/witch_sylvanaia"),
-            ],
-        )
-        # 2: WitchHexPotion (t26 4b trail + poison I 2s, 6 HP)
+        from v5_coven import CANDLES, FIRE, FOCUS, GLASS, REFLECTIONS, REFUGE, SISTERS, SPLASH
+
+        def cue(sound, pitch, point="^ ^1.6 ^", volume=1.0):
+            return f"playsound minecraft:{sound} hostile @a[distance=..40] {point} {volume} {pitch}"
+
+        # Sample the full witch footprint at the actual gate, in the locked
+        # cast frame. A blocked gate fizzles without moving to an unmarked tile.
+        gates = [at(4, cue("item.book.page_turn", 0.73)), at(22, cue("item.book.page_turn", 1.24))]
+        for t, x, z, sister in SISTERS:
+            site = f"^{x} ^ ^{z}"
+            key = f"witchsummonsisters/{sister}"
+            guards = []
+            for dx in (-0.31, 0.31):
+                for dz in (-0.31, 0.31):
+                    guards.append(f"execute unless block ~{dx} ~-0.1 ~{dz} #{NS}:v4_floor run return 0")
+                    for dy in (0, 1, 1.96):
+                        guards.append(f"execute unless block ~{dx} ~{dy} ~{dz} {OPEN} run return 0")
+            fn(key, *guards, f"function {NS}:dp_boss/spawn/{sister}",
+               cue("entity.illusioner.mirror_move", 0.8 if x < 0 else 1.3, "~ ~1 ~"),
+               "particle minecraft:reverse_portal ~ ~1 ~ 0.44 0.82 0.24 0.04 17 normal @a[distance=..40]")
+            gates.extend([
+                at(t-8, cue("block.enchantment_table.use", 0.8 if x < 0 else 1.2, site)),
+                at(t, f"execute unless entity @e[type=minecraft:witch,tag=tm.bid.{sister},distance=..32] positioned {site} run {call}{key}"),
+            ])
+        write_move("WitchSummonSisters", ["tag @s add tm.v5.intro_done"], gates)
+
+        focus = f"^ ^1 ^{FOCUS}"
+        splash = f"@a[gamemode=survival,distance=..{SPLASH}]"
         write_move(
             "WitchHexPotion",
-            ["playsound minecraft:entity.witch.throw hostile @a[distance=..40] ~ ~ ~ 1.2 0.9"],
+            [cue("item.bottle.fill", 1.27)],
             [
-                at("0..24", "particle minecraft:witch ^ ^1.2 ^6 0.5 0.3 2.0 0.02 6 normal @a[distance=..40]"),
-                at(26, hit_cmd(6, guard="positioned ^ ^1 ^6 as @a[gamemode=survival,distance=..2.4]")),
-                at(26, "execute positioned ^ ^1 ^6 run effect give @a[gamemode=survival,distance=..2.4] minecraft:poison 2 0 true"),
-                at(26, "playsound minecraft:entity.splash_potion.break hostile @a[distance=..40] ^ ^ ^6 1.1 0.8"),
+                at(14, cue("entity.witch.throw", 0.89)),
+                at(22, cue("item.bottle.empty", 1.73, "^ ^3.34 ^4.5", 0.6)),
+                at(26, hit_cmd(6, guard=f"positioned {focus} as {splash}")),
+                at(26, f"execute positioned {focus} run effect give {splash} minecraft:poison 2 0 true"),
+                at(26, cue("entity.splash_potion.break", 0.79, focus, 1.2)),
+                at(26, f"particle minecraft:witch {focus} 0.77 0.38 0.77 0.04 21 normal @a[distance=..40]"),
+                at(32, cue("block.brewing_stand.brew", 1.5, focus, 0.49)),
             ],
         )
-        # 3: WitchCovenRitual (t24 triangle ring distance=2.0..4.8, hollow center safe, 8 HP)
+        lights = []
+        for i, (t, x, z) in enumerate(CANDLES):
+            tip = f"^{x} ^1.7 ^{FOCUS+z:.2f}"
+            lights.extend([
+                at(t, cue("item.flintandsteel.use", 0.71 + i * 0.32, tip)),
+                at(t, f"particle minecraft:flame {tip} 0.11 0.17 0.11 0.014 5 normal @a[distance=..40]"),
+                at(34+4*i, cue("block.candle.extinguish", 1.3 - i * 0.26, tip, 0.67)),
+            ])
         write_move(
             "WitchCovenRitual",
-            ["playsound minecraft:block.enchantment_table.use hostile @a[distance=..40] ~ ~ ~ 1.2 0.6"],
+            [cue("block.beacon.activate", 1.42, focus, 0.66)],
             [
-                at("0..22", "particle minecraft:flame ^ ^0.6 ^6 2.2 0.1 2.2 0.01 8 normal @a[distance=..40]"),
-                at(24, hit_cmd(8, guard="positioned ^ ^1 ^6 as @a[gamemode=survival,distance=2.0..4.8]")),
-                at(24, "particle minecraft:witch ^ ^1.0 ^6 2.5 0.4 2.5 0.06 20 normal @a[distance=..40]"),
+                *lights,
+                at(24, hit_cmd(8, guard=f"positioned {focus} as @a[gamemode=survival,distance={REFUGE}..{FIRE}]")),
+                at(24, cue("item.firecharge.use", 0.54, focus, 1.32)),
             ],
         )
-        # 4: WitchMirrorDebt (t26 & t32 sweeping line shifted right +2b, 7 HP)
-        write_move(
-            "WitchMirrorDebt",
-            ["playsound minecraft:block.amethyst_cluster.chime hostile @a[distance=..40] ~ ~ ~ 1.2 0.7"],
-            [
-                at(26, hit_cmd(7, guard="positioned ^0 ^1 ^6 as @a[gamemode=survival,distance=..1.8]")),
-                at(32, hit_cmd(7, guard="positioned ^2 ^1 ^6 as @a[gamemode=survival,distance=..1.8]")),
-                at(32, "particle minecraft:end_rod ^2 ^1.2 ^6 0.4 0.3 3.0 0.02 14 normal @a[distance=..40]"),
-            ],
-        )
+        # Two individual footprints, one debt per UID and turn.
+        mirrors = []
+        for t, x in REFLECTIONS:
+            point = f"^{x} ^1 ^{FOCUS}"
+            mirrors.extend([
+                at(t-18, cue("block.amethyst_block.chime", 1.51 if x == 0 else 0.9, point)),
+                at(t-2, cue("entity.sheep.shear", 1.2 if x == 0 else 0.77, point)),
+                at(t, hit_cmd(7, guard=f"positioned {point} as @a[gamemode=survival,distance=..{GLASS}]")),
+                at(t, cue("block.glass.break", 1.43 if x == 0 else 0.71, point, 1.18)),
+                at(t, f"particle minecraft:end_rod {point} 0.38 0.59 0.26 0.096 12 normal @a[distance=..40]"),
+            ])
+        write_move("WitchMirrorDebt", [cue("block.chain.place", 1.4)], mirrors)
 
     elif boss_id == "fair_challenger":
         # 1: ChallengerRoyalCleave (t18 130 deg front arc, 8 HP)

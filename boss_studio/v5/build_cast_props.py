@@ -85,10 +85,6 @@ SHOTS = {
     ),
     "DevilBrand": ("brand", "drop", [(-2, -4, 0), (0, -4, 0), (2, -4, 0)]),
     "DevilKiln": ("gate", "pinch", [(-2.6, 4, 0), (2.6, 4, 0)]),
-    "WitchSummonSisters": ("book", "swing", [(-3, 2.5, 18), (3, 2.5, 32)]),
-    "WitchHexPotion": ("bottle", "arc", [(0, 6, 0)]),
-    "WitchCovenRitual": ("candle", "rise", fan(3.4, [0, 120, 240], z=6)),
-    "WitchMirrorDebt": ("mirror", "swing", [(0, 6, 0), (2, 6, 6)]),
     "ChallengerRoyalCleave": ("crown", "sweep", [(0, 2.5, 0)]),
     "ChallengerJudgmentThrust": ("rapier", "thrust", [(0, 6, 0)]),
     "ChallengerScale": ("pan", "drop", [(-3, 5, 0)]),
@@ -436,8 +432,6 @@ def animate(p, bone, motion, anchor, hit, i):
     if turn:
         p.track(bone, "rotation", turn)
     size = 1.4 if motion in ("wall", "drop", "rise", "pulse") else 1
-    if p.name == "witchsummonsisters":
-        hold = 0
     end = t + hold + 4
     scales = {
         0: 0.015,
@@ -464,8 +458,13 @@ def main():
     import build_mosco
     import build_mimic
     import build_guard
+    import build_coven
 
     dedicated = {
+        "WitchSummonSisters": build_coven.opening,
+        "WitchHexPotion": build_coven.potion,
+        "WitchCovenRitual": build_coven.ritual,
+        "WitchMirrorDebt": build_coven.debt,
         "GuardSpearThrust": build_guard.thrust,
         "GuardPhalanxWall": build_guard.wall,
         "GuardBannerPin": build_guard.banner,

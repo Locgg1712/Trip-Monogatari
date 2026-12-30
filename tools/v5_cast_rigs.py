@@ -10,6 +10,7 @@ import v5_forsaken
 import v5_mosco
 import v5_mimic
 import v5_guard
+import v5_coven
 
 AUTHORS = {module.MOVE.id: module.author for module in (v5_screech, v5_pounce, v5_darkness)}
 
@@ -17,6 +18,7 @@ AUTHORS.update(v5_forsaken.AUTHORS)
 AUTHORS.update(v5_mosco.AUTHORS)
 AUTHORS.update(v5_mimic.AUTHORS)
 AUTHORS.update(v5_guard.AUTHORS)
+AUTHORS.update(v5_coven.AUTHORS)
 
 
 def cast_rig(boss):

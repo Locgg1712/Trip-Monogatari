@@ -355,6 +355,59 @@ def check_guard(move, prop, read, rig):
             close((mat[0, 3] - mat[0, 0] * x / 16, mat[2, 3] - mat[2, 2] * z / 16), xz)
 
 
+def check_coven(move, prop, read, rig):
+    from v5_coven import SISTERS, CANDLES, REFLECTIONS, FOCUS, REFUGE, FIRE, SPLASH, GLASS, cork
+
+    cast = read(move.key + "/cast")
+    close = np.testing.assert_allclose
+
+    def at(t):
+        return {b: m for b, _, m in prop.pose(t)}
+
+    def check_radius(name, radius, start, contact):
+        for t in range(start, contact + 1, 2):
+            mat = at(t)[name]
+            close(np.diag(mat)[[0, 2]] / 2, np.sqrt(radius**2 - 1))
+            close(mat[2, 3], FOCUS)
+
+    if move.id == "WitchSummonSisters":
+        assert "/hit_apply " not in cast
+        for i, (t, x, z, sister) in enumerate(SISTERS):
+            assert (
+                f"matches {t} unless entity @e[type=minecraft:witch,tag=tm.bid.{sister},distance=..32] positioned ^{x} ^ ^{z}"
+                in cast
+            )
+            gate = read(move.key + "/" + sister)
+            assert gate.count(":v4_floor") == 4 and gate.count(":v4_clear") == 12
+            assert f"/spawn/{sister}" in gate
+            close(at(t)[f"gate{i}"][[0, 2], 3], (x, z))
+            assert np.linalg.norm(at(t)[f"sigil{i}"][:3, 0]) < 0.01
+    elif move.id == "WitchHexPotion":
+        close(at(14)["vial"][:3, 3], cork(rig, move, 14), atol=1e-4)
+        assert at(18)["vial"][1, 3] > at(14)["vial"][1, 3]
+        close(at(26)["vial"][:3, 3], (0, 1, FOCUS))
+        check_radius("rune", SPLASH, 8, 26)
+        assert cast.count(f"matches 26 positioned ^ ^1 ^{FOCUS}") == 2
+        assert f"distance=..{SPLASH}] minecraft:poison 2 0 true" in cast
+    elif move.id == "WitchCovenRitual":
+        check_radius("refuge", REFUGE, 4, 24)
+        check_radius("pyre", FIRE, 4, 24)
+        for i, (t, x, z) in enumerate(CANDLES):
+            close(at(t)[f"wick{i}"][:3, 3], (x, 0, FOCUS + z))
+            assert f"matches {t} run playsound minecraft:item.flintandsteel.use" in cast
+        assert f"matches 24 positioned ^ ^1 ^{FOCUS} as @a[gamemode=survival,distance={REFUGE}..{FIRE}]" in cast
+    else:
+        assert cast.count("/hit_apply ") == 2
+        for i, (t, x) in enumerate(REFLECTIONS):
+            check_radius(f"mark{i}", GLASS, t - 20, t)
+            for name in (f"mark{i}", "shears", f"glass{i}"):
+                close(at(t)[name][0, 3], x, atol=1e-6)
+            assert (
+                f"matches {t} positioned ^{x} ^1 ^{FOCUS} as @a[gamemode=survival,distance=..{GLASS}]" in cast
+            )
+        assert "/forget with storage" in read("end_link")
+
+
 def check_all():
     checked = set()
     with ZipFile(OUT / "zzzz_trip_monogatari_26_3.zip") as dp:
@@ -379,7 +432,7 @@ def check_all():
                     return np.array([json.loads(raw.replace("f", "")) for _, raw in rig.pose(move.id, f)])
 
                 np.testing.assert_allclose(pose(0), pose(1), atol=1e-5)
-                assert not np.allclose(pose(0), pose(move.contact_t / move.total_t))
+                assert not np.allclose(pose(0), pose((move.contact_t or 18) / move.total_t))
                 assert "v5.time matches" in read("pose/" + move.key)
                 prop = compile_cast(boss, move)
                 for bone, tick in RETIRE.get(move.id, {}).items():
@@ -396,6 +449,8 @@ def check_all():
                     check_mimic(move, prop, read, rig)
                 elif boss == "royal_guard":
                     check_guard(move, prop, read, rig)
+                elif boss == "witch_kaidaia":
+                    check_coven(move, prop, read, rig)
                 checked.add(move.id)
     assert checked == AUTHORS.keys()
     print(f"OK: {len(checked)} directed clips, poses, contacts, retirements and hit zones")

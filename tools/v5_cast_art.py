@@ -11,6 +11,10 @@ from v5_props import CompiledProp, PropSpec, ROOT
 # Retire individual bones when their active motion ends. Shrinking a large
 # warning horizontally would draw a second, misleading sweep across the floor.
 RETIRE = {
+    "WitchSummonSisters": {"gate0": 24, "sigil0": 20, "sigil1": 34},
+    "WitchHexPotion": {"vial": 28, "stopper": 34, "rune": 28, "spray": 40, "glass": 38},
+    "WitchCovenRitual": {"refuge": 26, "pyre": 28, "trine": 32, "wick0": 36, "wick1": 40},
+    "WitchMirrorDebt": {"glass0": 32, "mark0": 28, "glass1": 38, "mark1": 34, "thread": 36},
     "GuardSpearThrust": {"lane": 18, "collar": 26, "plume_l": 24, "plume_r": 24, "flash": 22},
     "GuardPhalanxWall": {"orders": 34, "locks": 38, "rampart_l": 42, "rampart_r": 42, "crown": 44},
     "GuardBannerPin": {"cross": 22, "border": 26, "salvo": 34, "swallow": 42, "silk": 44},

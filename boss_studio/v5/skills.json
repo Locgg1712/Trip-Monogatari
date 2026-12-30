@@ -99,10 +99,10 @@
     "contact_tick": 0,
     "cooldown_s": 0,
     "damage_cap_hp": 0,
-    "prefer": "Chỉ lúc Kaidaia xuất hiện",
-    "action": "Trải hai trang sách, bóng hai chị em bước ra hai phía sau 18 và 32t",
-    "counter": "Cửa sổ áp sát, không gây sát thương",
-    "art": "Sách mở, hai gương"
+    "prefer": "Một lần khi Kaidaia mở trận",
+    "action": "Mở sách gọi Malificaia ở t18 và Sylvanaia ở t32 tại hai cổng theo hướng đã khóa, bỏ qua vị trí bị chắn hoặc chị em đã có mặt",
+    "counter": "Áp sát trong lúc mở sách, để ý hai bên sườn",
+    "art": "Sách hai trang viền đồng, cổng trăng hồng và bướm xanh"
   },
   {
     "boss": "witch_kaidaia",
@@ -114,10 +114,10 @@
     "contact_tick": 26,
     "cooldown_s": 7,
     "damage_cap_hp": 6,
-    "prefer": "Malificaia thấy mục tiêu 4–12",
-    "action": "Quăng lọ theo parabol, vỡ thành vệt độc dài 4 theo hướng bay, độc I 2 giây",
-    "counter": "Rời bóng lọ sang bên",
-    "art": "Lọ lắc, nút bần, mảnh kính"
+    "prefer": "Kaidaia thấy mục tiêu cách 4–12 khối",
+    "action": "Hất lọ ở t14, vỡ cách boss 6 khối ở t26 trong cầu bán kính 2,4 khối, gây Độc I 2 giây",
+    "counter": "Rời dấu xanh trước khi lọ vỡ, vũng sau đó vô hại",
+    "art": "Lọ đầu lâu xanh, nút bần bay riêng, mảnh kính và vũng độc"
   },
   {
     "boss": "witch_kaidaia",
@@ -129,10 +129,10 @@
     "contact_tick": 24,
     "cooldown_s": 11,
     "damage_cap_hp": 8,
-    "prefer": "Sylvanaia có đồng minh còn sống",
-    "action": "Ba nến thắp dần quanh mục tiêu, đốt cạnh tam giác dài 5, tâm rỗng",
-    "counter": "Ở tâm hoặc ngắt người niệm trước nến cuối",
-    "art": "Nến nổi, chỉ sáp"
+    "prefer": "Kaidaia cách mục tiêu tối đa 10 khối",
+    "action": "Thắp ba nến ở t6, t12, t18 rồi đốt vành cầu bán kính 2–4,8 khối ở t24",
+    "counter": "Vào giữa vòng xanh hoặc ra hẳn ngoài vành đỏ",
+    "art": "Ba chân nến đồng, sáp chảy và ba cụm lửa quanh tâm trống"
   },
   {
     "boss": "witch_kaidaia",
@@ -144,10 +144,10 @@
     "contact_tick": 26,
     "cooldown_s": 12,
     "damage_cap_hp": 7,
-    "prefer": "Hai chị em cách 4–10",
-    "action": "Kaidaia nối bóng hai người, đường chỉ rộng 1 quét sang phải 2 khối theo mũi tên rồi đứt",
-    "counter": "Đi sang mé trái hoặc ra ngoài hai đầu",
-    "art": "Khung gương nứt, kéo bạc"
+    "prefer": "Kaidaia ở pha 2, mục tiêu trong 10 khối",
+    "action": "Cắt gương xanh ở t26 rồi gương hồng lệch trái boss 2 khối ở t32, mỗi cầu bán kính 1,8 khối, tối đa một lần trúng",
+    "counter": "Lùi khỏi cả hai dấu trước tiếng kéo",
+    "art": "Gương nứt đối xứng, kéo bạc và chỉ hồng rút dần"
   },
   {
     "boss": "fair_challenger",
