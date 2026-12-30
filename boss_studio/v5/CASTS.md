@@ -1,8 +1,50 @@
 # Hiệu ứng thi triển V5 · 16 boss, 74 chiêu
 
-Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 253 bộ phận và 33 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 22/74 chiêu. 52 bản nháp còn lại dùng chuyển động V4.
+Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 270 bộ phận và 36 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 26/74 chiêu. 48 bản nháp còn lại dùng chuyển động V4.
 
 [Tiến độ từng chiêu](TIEN_DO.md) · [Bảng ảnh bản nháp ban đầu](casts.png) · [Kịch bản](CHIEU.md) · [Nguồn model](../../models/vfx)
+
+## Fair Challenger · 011–014
+
+[Động tác và kích thước](../../tools/v5_challenger.py) · [Bộ dựng](build_challenger.py) · [Kiểm tra khớp](../../tests/check_v5_directed.py) · [Kịch bản Paper](../../tests/build_v5_cast_probe.py)
+
+Fair Challenger dùng quyền trượng và bài tây. Mỗi chiêu có một dấu hiệu khác nhau, từ bàn tay tung miện tới động tác kéo đối thủ vào sàn đấu. Các ảnh dưới đây dựng từ ma trận và texture của gói thử. Hướng tính theo tư thế lúc mở chiêu, sát thương ghi trước giảm trừ của người chơi.
+
+### 011 · Trảm Vương Quyền
+
+![Vệt chém vàng đỏ quét qua hình quạt trước mặt](challengerroyalcleave.jpg)
+
+Tay trái hất vương miện ở t8. Mặt nạ ngước lên, thân vặn về phía tay cầm trượng. Miện rơi vào tay ở t14. Sau tiếng bắt miện, lưỡi sáng quét ngang ở t18, đánh 8 HP trong cung 130° phía trước, tầm 4,5 khối trên nền phẳng. Bước qua cạnh bên của hình quạt hoặc ra sau lưng. Vệt đỏ và tia vàng tan dần, vạt áo theo đà xoay rồi hạ xuống ở t44.
+
+### 012 · Đâm Phán Quyết
+
+![Đường caro, đòn đâm và con dấu sáp tách làm đôi](challengerjudgmentthrust.jpg)
+
+Boss chào đối thủ, khuỵu gối, dồn trọng tâm lên chân trước. Hai nửa dấu sáp khép ở t18. Ngay sau đó boss lao 2 khối nếu đường và điểm đáp an toàn. Mũi kiếm phép nối theo trượng ở t20. Né ngang khỏi làn caro rộng 1,5 khối, dài 6 khối. Dải đánh gồm 12 đoạn liền nhau, dừng ở vật cản trên trục giữa. Mỗi người chỉ mất tối đa 9 HP cơ bản trong lượt. Kiếm tan, trượng rút về, chân trụ duỗi lại ở t48.
+
+### 013 · Cán cân lệch
+
+![Đĩa đen có quả nặng đập xuống dấu X, đĩa trống nâng lên](challengerscale.jpg)
+
+Hai tay làm đòn cân. Đĩa có quả nặng nhấc cao, xích bật tiếng ở t18 rồi đĩa đập xuống ô vuông 3 × 3 ở t22, đánh 7 HP. Tâm dấu X cách boss 5 khối về trước và 3 khối về bên phải của boss. Sang ô có dấu ✓ hoặc bước ra ngoài cạnh đỏ. Đòn cân đung đưa hai lần rồi thu lại ở t46. Boss hạ chân và thu tay ở t50.
+
+### 014 · Sàn đấu danh dự
+
+![Hai cờ trắng giới hạn lối đi giữa các vòng dây siết](challengerduel.jpg)
+
+Sau màn cúi chào, boss dựng hai cờ trắng, đóng trượng xuống rồi vẫy tay gọi đối thủ. Đứng trong làn rộng 3 khối phía trước boss hoặc áp sát dưới 1,8 khối. Mỗi tiếng chuông đánh một vành khác nhau.
+
+| Tick | Khoảng cách từ chân boss |
+|---|---|
+| 28 | 4,0–5,8 khối |
+| 36 | 2,8–4,6 khối |
+| 44 | 1,8–3,6 khối |
+
+Lần trúng đầu đánh 8 HP và kéo tối đa 1 khối về tâm nếu đường trống và có nền đáp. Hai nhịp còn lại không kéo hay tính sát thương lần nữa cho cùng người. Boss dang tay giải tán sàn, thu cờ ở t56 và về thế đứng ở t68.
+
+**Đã kiểm tra trên Paper 26.3 build 220.** Thử 37 vị trí với bò ở hướng 90° và 37°, gồm hai cạnh quạt, khe giữa các đoạn đâm, tường, nền khuyết, bốn phía của cân và hai biên cổng. Các mặt phẳng cắt dùng phép thử khoảng cách xấp xỉ với sai số dưới 0,01 khối trong vùng đánh. Trên sàn thử, boss lao từ X 12,5 tới 10,5. Hộp trúng đi theo và giữ vị trí sau khi hủy. Bốn lượt chạy hết và bốn lượt hủy đều sạch. Danh sách âm báo khớp tài nguyên 26.3 cục bộ.
+
+**Chờ client.** Cần kiểm tra góc nhìn sát trượng, khả năng đọc dấu trên tuyết, nội suy khi lao và phản ứng kéo khi người chơi đang chạy. Phép thử bằng bò không đo sát thương sau giáp hoặc cảm giác điều khiển.
 
 ## Tam Tỷ Phù Thủy · 007–010
 
@@ -332,7 +374,7 @@ Chạy `python tools/build_boss_v5_dev.py` khi có đủ hai resource pack bên 
 - [Bảng SHOTS và bộ dựng](build_cast_props.py) ánh xạ ID sang hình, kiểu chuyển động và các điểm đặt. Mỗi điểm có tọa độ trái, trước tính theo khối và độ trễ tính theo tick so với `contact_tick`. Góc nhìn lấy từ boss khi bắt đầu. Kích thước 16 đơn vị Blockbench bằng một khối.
 - Ví dụ, hai xu của Mimic ở trái ±2,5 và trước 5 khối tại t22. Hai chuông Forsaken đặt đối xứng, chuông thật rung và sáng. Sáu kiếm của Shogun lao xuống ở hai làn ngoài. Mưa kiếm vẫn dùng đòn lướt tiếp theo trong phần chiến đấu.
 - [Trình biên dịch](../../tools/v5_cast_art.py) đọc các xương, xuất item model, giữ UID của boss và lượt thi triển, gửi tư thế trước 2 tick để client nội suy. Đạo cụ nằm tại gốc, dịch chuyển bằng ma trận. Đạo cụ không gây sát thương, không có loot và không thực hiện dịch chuyển người chơi.
-- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 253 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
+- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 270 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
 - [x] Sửa 20 hàm `hit_apply` có tiền tố macro sai, hạt xu của Mimic, màu flash thiên thạch và đăng ký `trip_monogatari:boss_lux_fire`. Loại sát thương riêng dùng hiệu ứng cháy và hệ số cố định. Không thêm vào nhóm bỏ qua giáp.
 - [ ] Kiểm tra bằng client vanilla 26.3, đặc biệt hướng xoay, độ sáng trên tuyết và tầm nhìn ở sát boss. Các đòn nhiều nhịp cần so từng vùng gây sát thương với hình ảnh. Chưa nghiệm thu đủ 100 chiêu trong trận.
 
@@ -362,13 +404,15 @@ execute positioned 8 90 8 rotated 90 0 run function cast_qa:guard
 scoreboard players get #guard v5.hits
 execute positioned 8 90 8 rotated 90 0 run function cast_qa:coven
 scoreboard players get #coven v5.hits
+execute positioned 8 90 8 rotated 90 0 run function cast_qa:challenger
+scoreboard players get #court v5.hits
 tick unfreeze
 ```
 
 | Phép thử | Kết quả thực tế |
 |---|---|
-| Sinh, thử xóa sai lượt, kiểm tra UID và item | 253/253 bộ phận còn đúng |
-| Hiện hoặc đã tắt đúng lịch khi chạm | 253/253 bộ phận |
+| Sinh, thử xóa sai lượt, kiểm tra UID và item | 270/270 bộ phận còn đúng |
+| Hiện hoặc đã tắt đúng lịch khi chạm | 270/270 bộ phận |
 | Xóa đúng lượt | 74/74 chiêu sạch |
 | Gọi mỗi hàm gây sát thương hai lần cùng UID và lượt, truyền 3 HP lên bò thử | 20/20 có mất máu, 20/20 chỉ tăng bộ đếm một lần |
 | Chạy lại nhánh đánh của 069–073 với bò thử thay cho bộ chọn người chơi Sinh tồn, đối chiếu máu và số lần đánh trúng | 7/7 tình huống đạt |
@@ -376,6 +420,8 @@ tick unfreeze
 | Thử 001–003 với bò, tường và nền tạm trong vùng trống | 8/8 tình huống đạt |
 | Thử 004–006 với bò, ba hướng nhìn, tường và bục tạm | 11/11 tình huống đạt |
 | Thử 008–010 bằng bò ở tâm, hai phía của biên, chỗ giao và ngoài tầm | 12/12 đúng HP và hiệu ứng, đúng số lượt trúng |
+| Thử 011–014 bằng bò với hai hướng quay, tường và nền tạm | 37/37 vị trí đạt, đúng số lần trúng |
+| Ép 011–014, quay 90°, hết lượt và hủy giữa đòn | 4/4 dọn sạch ở cả hai cách kết thúc |
 | Ép 007–010, quay 90°, hết lượt và hủy khi còn hiệu ứng | 4/4 dọn sạch ở cả hai cách kết thúc |
 | Ép 004–006, quay 90°, hết lượt và hủy giữa đòn | 3/3 dọn sạch ở cả hai cách kết thúc |
 | Ép 001–003, quay 90°, hết lượt và hủy giữa đòn | 3/3 dọn sạch ở cả hai cách kết thúc |

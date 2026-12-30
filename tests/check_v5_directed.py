@@ -408,6 +408,72 @@ def check_coven(move, prop, read, rig):
         assert "/forget with storage" in read("end_link")
 
 
+def check_challenger(move, prop, read, rig):
+    from v5_challenger import REACH, DASH, LENGTH, LANE, HALF, PAN, WAVES, GATE, palm
+
+    close = np.testing.assert_allclose
+    cast = read(move.key + "/cast")
+
+    def at(t):
+        return {b: m for b, _, m in prop.pose(t)}
+
+    def plane(key, limit):
+        assert f"distance=..{4096+limit+.002:.4f}]" in read(move.key + "/" + key)
+
+    if move.id != "ChallengerDuel":
+        assert (
+            f"matches {move.contact_t} run function trip_monogatari:dp_boss/v5/fair_challenger/{move.key}/strike"
+            in cast
+        )
+        strike = read(move.key + "/strike")
+    if move.id == "ChallengerRoyalCleave":
+        for t in (4, 6, 8, 14, 16, 18):
+            close(at(t)["circlet"][:3, 3], palm(rig, move, t), atol=1e-5)
+        assert at(10)["circlet"][1, 3] > 5
+        close(at(18)["border"][0, 0] / 2, REACH)
+        assert f"distance=..{REACH}]" in strike
+        plane("contact", 0)
+    elif move.id == "ChallengerJudgmentThrust":
+        plane("slice", LANE)
+        close(at(20)["lane"][0, 0] / 2, LANE)
+        close(at(20)["lane"][2, 3] * 2, LENGTH)
+        close(at(18)["chip_l"][:3, 3], at(18)["chip_r"][:3, 3])
+        assert at(20)["chip_l"][0, 3] < 0 < at(20)["chip_r"][0, 3]
+        assert strike.count("/slice") == 2 * LENGTH
+        assert strike.count("/block\n") == 4 * LENGTH
+        assert f"tp @s ^ ^ ^{DASH}.0" in read(move.key + "/dash")
+        raw = dict(rig.pose(move.id, 20 / move.total_t))["v4_7"]
+        m = np.array(json.loads(raw.replace("f", ""))).reshape(4, 4)
+        # Staff in front of the hand, along the lane after the dash.
+        tip = m[:3, 3] + m[:3, 1] * 1.2 + [0, 0, DASH]
+        close(tip, [0, 2.45, LENGTH], atol=0.31)
+    elif move.id == "ChallengerScale":
+        plane("contact", HALF)
+        assert f"positioned ^{PAN[0]} ^ ^{PAN[1]}" in strike
+        for t in (14, 18, 22, 28):
+            for b, s in (("empty", 1), ("loaded", -1)):
+                beam = at(t)["yoke"]
+                end = beam[:3, 3] + s * beam[:3, 0] * 0.75
+                close(end, at(t)[b][:3, 3] + [0, 2.59, 0], atol=1e-5)
+        close(at(22)["loaded"][[0, 2], 3], PAN)
+        close(at(22)["red"][0, 0], 2 * HALF)
+        assert at(18)["loaded"][1, 3] > at(18)["empty"][1, 3]
+        assert at(22)["loaded"][1, 3] < 0.04 < 3 < at(22)["empty"][1, 3]
+    else:
+        plane("mark_gap", GATE)
+        for t, lo, hi in WAVES:
+            assert f"distance={lo}..{hi}]" in cast
+            assert f"matches {t} run tag @a[tag=tm.v5.in_gap.fair_challenger" in cast
+            pose = at(t)
+            for b, r in (("outer", hi), ("inner", lo), ("ropes", (lo + hi) / 2)):
+                close(pose[b][0, 0], 2 * r)
+            for b, s in (("ivory_l", -1), ("ivory_r", 1)):
+                close(pose[b][0, 3], GATE * s)
+                close(np.linalg.norm(pose[b][:3, 3]), (lo + hi) / 2)
+        assert "rotated ~180 0 positioned as @s" in read(move.key + "/contact")
+        assert "tm.v5.hit.$(uid).$(turn)" in read(move.key + "/contact")
+
+
 def check_all():
     checked = set()
     with ZipFile(OUT / "zzzz_trip_monogatari_26_3.zip") as dp:
@@ -451,6 +517,8 @@ def check_all():
                     check_guard(move, prop, read, rig)
                 elif boss == "witch_kaidaia":
                     check_coven(move, prop, read, rig)
+                elif boss == "fair_challenger":
+                    check_challenger(move, prop, read, rig)
                 checked.add(move.id)
     assert checked == AUTHORS.keys()
     print(f"OK: {len(checked)} directed clips, poses, contacts, retirements and hit zones")

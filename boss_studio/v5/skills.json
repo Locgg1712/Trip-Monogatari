@@ -159,10 +159,10 @@
     "contact_tick": 18,
     "cooldown_s": 7,
     "damage_cap_hp": 8,
-    "prefer": "Trong 4 khối",
-    "action": "Tung vương miện rồi vung kiếm ngang cung 130° theo tay bắt",
-    "counter": "Đi qua vai cầm kiếm",
-    "art": "Vương miện tung, áo choàng"
+    "prefer": "Mục tiêu trong 4 khối",
+    "action": "Tung miện rồi bắt lại ở t14, xoay vai quét trượng ở t18 trong cung trước mặt 130° tầm 4,5 khối",
+    "counter": "Ra sau lưng hoặc bước qua cạnh hình quạt trước khi trượng quét",
+    "art": "Miện tám chấu, vệt chém vàng đỏ hai lớp và tia hình sao"
   },
   {
     "boss": "fair_challenger",
@@ -174,10 +174,10 @@
     "contact_tick": 20,
     "cooldown_s": 10,
     "damage_cap_hp": 9,
-    "prefer": "Có người mang dấu ở 3–6",
-    "action": "Chĩa chuôi vào người có dấu, lao theo dải caro rộng 1,5, dừng ở tường",
-    "counter": "Rời đường khi dấu đóng lại",
-    "art": "Mũi kiếm có quả cân"
+    "prefer": "Mục tiêu cách 3–6 khối",
+    "action": "Lao 2 khối nếu có chỗ đáp và đâm dọc làn caro rộng 1,5 khối dài 6 khối ở t20, dừng đánh khi vướng vật cản",
+    "counter": "Bước ngang khi hai nửa dấu sáp sắp khép",
+    "art": "Kiếm phép có đối trọng, đường caro và ấn sáp vỡ đôi"
   },
   {
     "boss": "fair_challenger",
@@ -189,10 +189,10 @@
     "contact_tick": 22,
     "cooldown_s": 10,
     "damage_cap_hp": 7,
-    "prefer": "Mục tiêu liên tục đánh cùng bên",
-    "action": "Hai đĩa cân hiện trái phải, đĩa chìm đập hình vuông 3×3",
-    "counter": "Đổi sang đĩa nổi khi nghe xích",
-    "art": "Cân hai nhánh, quả nặng"
+    "prefer": "Pha 2, mục tiêu trong 8 khối",
+    "action": "Hai đĩa đổi độ cao, đĩa có quả nặng đập xuống ô 3 × 3 bên phải boss ở t22",
+    "counter": "Rời ô dấu X trước khi xích bật, sang ô có dấu ✓",
+    "art": "Đòn cân đồng, hai đĩa treo, quả nặng và vết nứt"
   },
   {
     "boss": "fair_challenger",
@@ -204,10 +204,10 @@
     "contact_tick": 28,
     "cooldown_s": 12,
     "damage_cap_hp": 8,
-    "prefer": "Có sân trống bán kính 5",
-    "action": "Cắm kiếm, dựng hàng cờ tròn co từ 5 xuống 2 trong 20t, để cổng rộng 3",
-    "counter": "Đi qua cổng có cờ trắng, trúng đẩy vào giữa",
-    "art": "Cọc cờ, dây võ đài"
+    "prefer": "Pha 2, khoảng trống ngang từ 8 khối",
+    "action": "Cắm trượng, siết dây ba nhịp ở t28, t36 và t44, trúng lần đầu kéo vào 1 khối khi đường trống và có nền đáp",
+    "counter": "Vào làn cờ trắng rộng 3 khối ở trước mặt boss hoặc áp sát dưới 1,8 khối",
+    "art": "Cọc cờ, dây võ đài, hai biên co dần và mũi tên giữa cổng"
   },
   {
     "boss": "farseer",

@@ -187,7 +187,7 @@ def _build_one_dev_boss(out: Path, boss_id: str) -> None:
             f"execute at @s as @e[type=interaction,tag=tm.hitbox_body,tag=tm.bid.mimic,distance=..24] {UID} run tp @s ~ ~ ~",
         )
         restore = [f"execute if score @s v5.mode matches 2 run {call}body_reset"]
-    if boss_id in ("warped_mosco", "mimic", "royal_guard", "witch_kaidaia"):
+    if boss_id in ("warped_mosco", "mimic", "royal_guard", "witch_kaidaia", "fair_challenger"):
         # Two simultaneous casters share the macro storage but never a
         # target. Rebind the UID and turn on every active callback.
         refresh = [

@@ -451,6 +451,147 @@ def coven_probes(core, qa, root):
     qa.writestr(root + "coven/suite.mcfunction", "\n".join(lines) + "\n")
 
 
+def challenger_probes(core, qa, root):
+    """Exercise the exported front arc, blocked fencing strip, pans and shrinking court."""
+    folder = "data/trip_monogatari/function/dp_boss/v5/fair_challenger/"
+    target = "@e[type=cow,tag=qa.duelist,"
+    for name in ("challengerroyalcleave", "challengerjudgmentthrust", "challengerscale", "challengerduel"):
+        path = name + ("/cast" if name == "challengerduel" else "/strike")
+        body = core.read(folder + path + ".mcfunction").decode()
+        if name == "challengerduel":
+            body = (
+                "\n".join(
+                    line
+                    for line in body.splitlines()
+                    if any(
+                        k in line
+                        for k in ("/mark_gap", "dmg set value", "/contact with storage", "remove tm.v5.in_gap.")
+                    )
+                )
+                + "\n"
+            )
+        body = body.replace("@a[gamemode=survival,", target).replace(
+            "@a[tag=tm.v5.in_gap.", target + "tag=tm.v5.in_gap."
+        )
+        assert target in body and "@a[gamemode" not in body
+        qa.writestr(root + "challenger/" + name + ".mcfunction", body)
+    qa.writestr(
+        root + "challenger.mcfunction",
+        "execute align xyz positioned ~0.5 ~14 ~0.5 rotated 90 0 run function cast_qa:challenger/suite\n",
+    )
+    caster = "@n[type=vindicator,tag=qa.referee]"
+    # Only temporary blocks in empty space. Keep the gap off the landing pads.
+    pads = ["^ ^-1 ^1", "^ ^-1 ^2", "^4 ^-1 ^", "^3 ^-1 ^", "^2 ^-1 ^"]
+    wall = "^ ^1 ^3"
+    lines = [
+        "scoreboard players set #court v5.hits 0",
+        *[f"execute unless block {pos} air run return 0" for pos in pads + [wall]],
+        *[f"setblock {pos} stone keep" for pos in pads],
+        'summon vindicator ~ ~ ~ {Silent:1b,NoAI:1b,Tags:["qa.referee","tm.v5.casting.fair_challenger"]}',
+    ]
+    # local left, forward, HP lost, optional final left after a pull
+    for turn, (name, key, yaw, cases) in enumerate(
+        [
+            (
+                "arc",
+                "royalcleave",
+                90,
+                [(0, 4.48, 8), (0, 4.53, 0), (0, -0.3, 0), (-2, 1, 8), (2, 1, 8), (2, 0.86, 0), (-2, 0.86, 0)],
+            ),
+            ("diagonal", "royalcleave", 37, [(2.14, 1, 8), (2.16, 1, 0), (-1, -1, 0)]),
+            (
+                "strip",
+                "judgmentthrust",
+                90,
+                [
+                    (0, 0.1, 9),
+                    (0.74, 3, 9),
+                    (-0.74, 4.5, 9),
+                    (0.76, 1, 0),
+                    (-0.76, 4, 0),
+                    (0, 5.98, 9),
+                    (0, 6.02, 0),
+                ],
+            ),
+            ("wall", "judgmentthrust", 90, [(0, 2, 9), (0, 3.8, 0), (0, 5, 0)]),
+            ("ledge", "judgmentthrust", 90, [(0, 4.5, 9)]),
+            (
+                "pan",
+                "scale",
+                37,
+                [(-3, 5, 7), (-4.49, 6.49, 7), (-1.51, 3.51, 7), (-1.49, 5, 0), (-3, 6.51, 0), (3, 5, 0)],
+            ),
+            (
+                "ring",
+                "duel",
+                90,
+                [
+                    (1.48, 4, 0),
+                    (-1.48, 4, 0),
+                    (1.52, 4, 8),
+                    (-1.52, 4, 8),
+                    (0, -4, 8),
+                    (0, 1.6, 0),
+                    (5, 0, 8, 4),
+                    (3.5, 0, 8, 2.5),
+                    (2.4, 0, 8),
+                    (0, 6, 0),
+                ],
+            ),
+        ],
+        1,
+    ):
+        lines.extend(
+            [
+                f"tp {caster} ~ ~ ~ {yaw} 0",
+                f"scoreboard players set {caster} v5.hits 0",
+                f"data merge storage trip_monogatari:v5_hit_fair_challenger {{uid:81238,turn:{turn}}}",
+            ]
+        )
+        if name == "wall":
+            lines.append(f"setblock {wall} stone keep")
+        if name == "ledge":
+            lines.append(f"setblock {pads[1]} air")
+        for i, (x, z, *_) in enumerate(cases):
+            lines.append(
+                f'execute rotated {yaw} 0 run summon cow ^{x} ^ ^{z} {{Silent:1b,NoAI:1b,Tags:["qa.duelist","qa.fc{turn}_{i}"]}}'
+            )
+        for tick in [28, 36, 44] if key == "duel" else [0]:
+            lines.extend(
+                [
+                    f"scoreboard players set {caster} v5.time {tick}",
+                    f"execute rotated {yaw} 0 as {caster} run function cast_qa:challenger/challenger{key}",
+                ]
+            )
+        for i, (x, z, dmg, *end) in enumerate(cases):
+            cond = f"rotated {yaw} 0"
+            if end:
+                cond += f" positioned ^{end[0]} ^ ^{z}"
+            sel = (
+                f"{target}tag=qa.fc{turn}_{i},tag=!tm.v5.in_gap.fair_challenger,nbt={{Health:{10-dmg}.0f}}"
+                + (",distance=..0.05" if end else "")
+                + "]"
+            )
+            lines.extend(
+                [
+                    f"execute {cond} if entity {sel} run scoreboard players add #court v5.hits 1",
+                    f"execute {cond} unless entity {sel} run say FAIL_COURT_{name}_{i}",
+                ]
+            )
+        count = sum(case[2] > 0 for case in cases)
+        lines.append(f"execute unless score {caster} v5.hits matches {count} run say FAIL_COURT_COUNT_{name}")
+        if key == "judgmentthrust":
+            step = 0 if name == "ledge" else 2
+            lines.append(
+                f"execute positioned ^ ^ ^{step} unless entity @e[type=vindicator,tag=qa.referee,distance=..0.04] run say FAIL_COURT_STEP_{name}"
+            )
+        lines.append("kill @e[type=cow,tag=qa.duelist,distance=..12]")
+        if name == "wall":
+            lines.append(f"setblock {wall} air")
+    lines.extend([f"kill {caster}", *[f"setblock {pos} air" for pos in pads]])
+    qa.writestr(root + "challenger/suite.mcfunction", "\n".join(lines) + "\n")
+
+
 def build():
     with ZipFile(dp / "zzzz_trip_monogatari_26_3.zip") as core, ZipFile(dp / "art_qa.zip", "w") as qa:
         qa.writestr("pack.mcmeta", core.read("pack.mcmeta"))
@@ -529,6 +670,7 @@ def build():
         mimic_probes(core, qa, root)
         guard_probes(core, qa, root)
         coven_probes(core, qa, root)
+        challenger_probes(core, qa, root)
 
 
 if __name__ == "__main__":

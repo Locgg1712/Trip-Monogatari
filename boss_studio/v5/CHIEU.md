@@ -94,33 +94,33 @@
 
 **Dựng lại · P1 · t18 · CD 7s · ≤8 HP**
 
-- **Ưu tiên** — Trong 4 khối.
-- **Diễn biến** — Tung vương miện rồi vung kiếm ngang cung 130° theo tay bắt.
-- **Đối phó** — Đi qua vai cầm kiếm.
+- **Ưu tiên** — Mục tiêu trong 4 khối.
+- **Diễn biến** — Tung miện rồi bắt lại ở t14, xoay vai quét trượng ở t18 trong cung trước mặt 130° tầm 4,5 khối.
+- **Đối phó** — Ra sau lưng hoặc bước qua cạnh hình quạt trước khi trượng quét.
 
 ### 012 · Đâm Phán Quyết · `ChallengerJudgmentThrust`
 
 **Dựng lại · P1 · t20 · CD 10s · ≤9 HP**
 
-- **Ưu tiên** — Có người mang dấu ở 3–6.
-- **Diễn biến** — Chĩa chuôi vào người có dấu, lao theo dải caro rộng 1,5, dừng ở tường.
-- **Đối phó** — Rời đường khi dấu đóng lại.
+- **Ưu tiên** — Mục tiêu cách 3–6 khối.
+- **Diễn biến** — Lao 2 khối nếu có chỗ đáp và đâm dọc làn caro rộng 1,5 khối dài 6 khối ở t20, dừng đánh khi vướng vật cản.
+- **Đối phó** — Bước ngang khi hai nửa dấu sáp sắp khép.
 
 ### 013 · Cán cân lệch · `ChallengerScale`
 
 **Mới · P2 · t22 · CD 10s · ≤7 HP**
 
-- **Ưu tiên** — Mục tiêu liên tục đánh cùng bên.
-- **Diễn biến** — Hai đĩa cân hiện trái phải, đĩa chìm đập hình vuông 3×3.
-- **Đối phó** — Đổi sang đĩa nổi khi nghe xích.
+- **Ưu tiên** — Pha 2, mục tiêu trong 8 khối.
+- **Diễn biến** — Hai đĩa đổi độ cao, đĩa có quả nặng đập xuống ô 3 × 3 bên phải boss ở t22.
+- **Đối phó** — Rời ô dấu X trước khi xích bật, sang ô có dấu ✓.
 
 ### 014 · Sàn đấu danh dự · `ChallengerDuel`
 
 **Mới · P2 · t28 · CD 12s · ≤8 HP**
 
-- **Ưu tiên** — Có sân trống bán kính 5.
-- **Diễn biến** — Cắm kiếm, dựng hàng cờ tròn co từ 5 xuống 2 trong 20t, để cổng rộng 3.
-- **Đối phó** — Đi qua cổng có cờ trắng, trúng đẩy vào giữa.
+- **Ưu tiên** — Pha 2, khoảng trống ngang từ 8 khối.
+- **Diễn biến** — Cắm trượng, siết dây ba nhịp ở t28, t36 và t44, trúng lần đầu kéo vào 1 khối khi đường trống và có nền đáp.
+- **Đối phó** — Vào làn cờ trắng rộng 3 khối ở trước mặt boss hoặc áp sát dưới 1,8 khối.
 
 ## 05 · Farseer (4)
 

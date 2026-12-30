@@ -85,10 +85,6 @@ SHOTS = {
     ),
     "DevilBrand": ("brand", "drop", [(-2, -4, 0), (0, -4, 0), (2, -4, 0)]),
     "DevilKiln": ("gate", "pinch", [(-2.6, 4, 0), (2.6, 4, 0)]),
-    "ChallengerRoyalCleave": ("crown", "sweep", [(0, 2.5, 0)]),
-    "ChallengerJudgmentThrust": ("rapier", "thrust", [(0, 6, 0)]),
-    "ChallengerScale": ("pan", "drop", [(-3, 5, 0)]),
-    "ChallengerDuel": ("flag", "contract", fan(5, [-90, 90, 180])),
     "FarseerPsychicBeam": ("eye", "bolt", [(0, 4, 0), (0, 8, 0), (0, 12, 0)]),
     "FarseerMindShatter": ("prism", "pinch", [(-1.4, 6, 0), (1.4, 6, 0)]),
     "FarseerAfterimage": ("glass", "hatch", [(-2, 5, 0), (0, 7.5, 6), (2, 10, 12)]),
@@ -459,8 +455,13 @@ def main():
     import build_mimic
     import build_guard
     import build_coven
+    import build_challenger
 
     dedicated = {
+        "ChallengerRoyalCleave": build_challenger.cleave,
+        "ChallengerJudgmentThrust": build_challenger.thrust,
+        "ChallengerScale": build_challenger.scales,
+        "ChallengerDuel": build_challenger.duel,
         "WitchSummonSisters": build_coven.opening,
         "WitchHexPotion": build_coven.potion,
         "WitchCovenRitual": build_coven.ritual,

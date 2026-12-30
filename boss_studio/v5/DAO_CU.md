@@ -31,10 +31,10 @@ Mỗi ID ứng với một đoạn hoạt ảnh. Xem [quy cách dựng](MODEL.md
 
 | ID | Đạo cụ cần dựng | Chuyển động chính | Chạm |
 |---|---|---|---:|
-| `ChallengerRoyalCleave` | Vương miện tung, áo choàng | Tung vương miện rồi vung kiếm ngang cung 130° theo tay bắt | 18 |
-| `ChallengerJudgmentThrust` | Mũi kiếm có quả cân | Chĩa chuôi vào người có dấu, lao theo dải caro rộng 1,5, dừng ở tường | 20 |
-| `ChallengerScale` | Cân hai nhánh, quả nặng | Hai đĩa cân hiện trái phải, đĩa chìm đập hình vuông 3×3 | 22 |
-| `ChallengerDuel` | Cọc cờ, dây võ đài | Cắm kiếm, dựng hàng cờ tròn co từ 5 xuống 2 trong 20t, để cổng rộng 3 | 28 |
+| `ChallengerRoyalCleave` | Miện tám chấu, vệt chém vàng đỏ hai lớp và tia hình sao | Tung miện rồi bắt lại ở t14, xoay vai quét trượng ở t18 trong cung trước mặt 130° tầm 4,5 khối | 18 |
+| `ChallengerJudgmentThrust` | Kiếm phép có đối trọng, đường caro và ấn sáp vỡ đôi | Lao 2 khối nếu có chỗ đáp và đâm dọc làn caro rộng 1,5 khối dài 6 khối ở t20, dừng đánh khi vướng vật cản | 20 |
+| `ChallengerScale` | Đòn cân đồng, hai đĩa treo, quả nặng và vết nứt | Hai đĩa đổi độ cao, đĩa có quả nặng đập xuống ô 3 × 3 bên phải boss ở t22 | 22 |
+| `ChallengerDuel` | Cọc cờ, dây võ đài, hai biên co dần và mũi tên giữa cổng | Cắm trượng, siết dây ba nhịp ở t28, t36 và t44, trúng lần đầu kéo vào 1 khối khi đường trống và có nền đáp | 28 |
 
 ## 05 · Farseer (4)
 

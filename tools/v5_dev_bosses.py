@@ -1594,56 +1594,145 @@ def emit_dev_boss_moves(
         write_move("WitchMirrorDebt", [cue("block.chain.place", 1.4)], mirrors)
 
     elif boss_id == "fair_challenger":
-        # 1: ChallengerRoyalCleave (t18 130 deg front arc, 8 HP)
+        from v5_challenger import DASH, FAN, GATE, HALF, LANE, LENGTH, PAN, REACH, WAVES
+
+        def cue(sound, pitch, point="^ ^2 ^", volume=1):
+            return f"playsound minecraft:{sound} hostile @a[distance=..44] {point} {volume} {pitch}"
+
+        # Clip the target's feet against local planes. A distant sphere is
+        # tangent to each plane. Sagitta < 0.005 blocks over the 6-block arena.
+        # Only @s is queried. No entity or chunk is loaded at the far point.
+        def plane(x, y, z, limit=0):
+            d = 4096
+            center = " ".join(f"^{a*d:.6f}" for a in (x, y, z))
+            return f"execute positioned {center} unless entity @s[distance=..{d+limit+.002:.4f}] run return 0"
+
+        def slab(axis, half):
+            return [plane(*(s * v for v in axis), half) for s in (-1, 1)]
+
+        apply = f"{call}hit_apply with storage {store_hit}"
+        height = slab((0, 1, 0), 1.75)
+        a = math.radians(FAN)
+        fn(
+            "challengerroyalcleave/contact",
+            *height,
+            plane(math.cos(a), 0, math.sin(a)),
+            plane(-math.cos(a), 0, math.sin(a)),
+            apply,
+        )
+        fn(
+            "challengerroyalcleave/strike",
+            f"data modify storage {store_hit} dmg set value 8",
+            f"execute as @a[gamemode=survival,distance=..{REACH}] run {call}challengerroyalcleave/contact",
+        )
         write_move(
             "ChallengerRoyalCleave",
-            ["playsound minecraft:entity.player.attack.sweep hostile @a[distance=..40] ~ ~ ~ 1.2 0.8"],
+            [cue("item.armor.equip_gold", 1.31)],
             [
-                at("0..16", "particle minecraft:crit ^ ^1.2 ^2.5 1.8 0.2 1.0 0.01 6 normal @a[distance=..36]"),
-                at(18, hit_cmd(8, guard="positioned ^ ^1 ^2.5 as @a[gamemode=survival,distance=..3.2]")),
-                at(18, "particle minecraft:sweep_attack ^ ^1.2 ^2.5 1.8 0.2 1.2 0.01 8 normal @a[distance=..36]"),
+                at(8, cue("entity.experience_orb.pickup", 1.45, "^0.56 ^3.66 ^1.46", 0.55)),
+                at(14, cue("block.chain.hit", 1.64, "^ ^2.86 ^1.82")),
+                at(16, cue("entity.player.attack.sweep", 0.66)),
+                at(18, call + "challengerroyalcleave/strike"),
+                at(18, cue("item.trident.hit_ground", 1.28, "^ ^2 ^3")),
+                at(18, "particle minecraft:crit ^ ^2 ^3.6 0.52 0.18 0.29 0.12 9 normal @a[distance=..40]"),
+                at(32, cue("item.armor.equip_leather", 0.79)),
             ],
         )
-        # 2: ChallengerJudgmentThrust (t20 1.5x6 strip + dash stopping at walls, 9 HP)
+
+        # Half-block slices advance from the caster, stopping on the first
+        # obstruction. Each slice is in the immutable attack frame. Validate
+        # the wider entity footprint and floor separately before the lunge.
+        path = "challengerjudgmentthrust/"
+        fn(path + "slice", *height, *slab((1, 0, 0), LANE), *slab((0, 0, 1), 0.25), apply)
+        safe_slide(path + "dash", [i / 4 for i in range(1, 4 * DASH + 1)])
+        fn(
+            path + "block",
+            cue("item.shield.block", 0.82, "~ ~1 ~"),
+            "particle minecraft:crit ~ ~1 ~ 0.17 0.24 0.17 0.09 10 normal @a[distance=..40]",
+            f"execute as @e[type=item_display,tag=tm.v5.cast.challengerjudgmentthrust,distance=..20] {TURN} run kill @s",
+        )
+        sweep = [f"data modify storage {store_hit} dmg set value 9"]
+        for i in range(2 * LENGTH):
+            mid = i / 2 + 0.25
+            for dy in (0, 1):
+                sweep.append(
+                    f"execute positioned ^ ^ ^{mid} unless block ~ ~{dy} ~ {OPEN} run return run {call}{path}block"
+                )
+            sweep.append(
+                f"execute positioned ^ ^ ^{mid} as @a[gamemode=survival,distance=..2] run {call}{path}slice"
+            )
+            if i + 1 == 2 * DASH:
+                sweep.append(call + path + "dash")
+        sweep.append(cue("block.decorated_pot.shatter", 1.38, f"^ ^2.4 ^{LENGTH}"))
+        fn(path + "strike", *sweep)
         write_move(
             "ChallengerJudgmentThrust",
-            ["playsound minecraft:item.trident.riptide_1 hostile @a[distance=..40] ~ ~ ~ 1.1 0.9"],
+            [cue("item.armor.equip_iron", 1.32)],
             [
-                at(20, hit_cmd(9, guard="positioned ^ ^1 ^3 as @a[gamemode=survival,distance=..1.6]")),
-                at(20, hit_cmd(9, guard="positioned ^ ^1 ^6 as @a[gamemode=survival,distance=..1.6]")),
-                at(20, f"execute if block ^ ^1 ^3.0 {OPEN} run tp @s ^ ^ ^3.0"),
+                at(8, cue("block.piston.extend", 1.66, f"^ ^2.4 ^{LENGTH}", 0.58)),
+                at(16, cue("item.crossbow.loading_end", 1.24)),
+                at(18, cue("entity.breeze.shoot", 1.37)),
+                at(20, call + path + "strike"),
+                at(30, cue("block.amethyst_cluster.break", 0.78, f"^ ^0.3 ^{LENGTH}", 0.63)),
             ],
         )
-        # 3: ChallengerScale (t22 twin pans, left 3x3 slams, right pan safe, 7 HP)
+        x, z = PAN
+        fn("challengerscale/contact", *height, *slab((1, 0, 0), HALF), *slab((0, 0, 1), HALF), apply)
+        fn(
+            "challengerscale/strike",
+            f"data modify storage {store_hit} dmg set value 7",
+            f"execute positioned ^{x} ^ ^{z} as @a[gamemode=survival,distance=..3] run {call}challengerscale/contact",
+        )
         write_move(
             "ChallengerScale",
-            ["playsound minecraft:block.chain.break hostile @a[distance=..40] ~ ~ ~ 1.2 0.7"],
+            [cue("block.chain.place", 0.72)],
             [
-                at("0..20", "particle minecraft:flame ^-3 ^0.4 ^5 1.0 0.1 1.0 0.01 6 normal @a[distance=..40]"),
-                at(22, hit_cmd(7, guard="positioned ^-3 ^1 ^5 as @a[gamemode=survival,distance=..2.2]")),
-                at(22, "playsound minecraft:block.anvil.land hostile @a[distance=..40] ^-3 ^ ^5 1.1 0.7"),
+                at(8, cue("block.iron_trapdoor.open", 0.74, f"^ ^4 ^{z}")),
+                at(14, cue("block.chain.step", 1.47, f"^{x} ^3 ^{z}")),
+                at(18, cue("block.chain.break", 0.81, f"^{x} ^3 ^{z}")),
+                at(22, call + "challengerscale/strike"),
+                at(22, cue("block.anvil.land", 0.59, f"^{x} ^ ^{z}", 1.15)),
+                at(
+                    22,
+                    f"particle minecraft:poof ^{x} ^0.12 ^{z} 0.73 0.04 0.73 0.046 14 normal @a[distance=..40]",
+                ),
+                at(34, cue("block.iron_trapdoor.close", 1.26, f"^ ^4 ^{z}", 0.65)),
             ],
         )
-        # 4: ChallengerDuel (shrinking ring r=5->2 at t28/36/44, 3b white-flag safe gate, 8 HP)
+
+        path = "challengerduel/"
+        fn(path + "mark_gap", plane(0, 0, 1), *slab((1, 0, 0), GATE), f"tag @s add {gap_tag}")
+        safe_slide(path + "pull", (0.25, 0.5, 0.75, 1))
         fn(
-            "challengerduel/mark_gap",
-            f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}",
-            f"execute positioned ^ ^ ^4 run tag @a[gamemode=survival,distance=..2.2] add {gap_tag}",
+            path + "contact",
+            "$execute if entity @s[tag=tm.v5.hit.$(uid).$(turn)] run return 0",
+            apply,
+            f"execute facing entity @s feet rotated ~180 0 positioned as @s run {call}{path}pull",
         )
+        beats = []
+        for (t, lo, hi), pitch in zip(WAVES, (0.66, 1.0, 1.43)):
+            beats.extend(
+                [
+                    at(t - 4, cue("item.lead.break", pitch)),
+                    at(t, cue("block.bell.use", pitch, "^ ^1 ^", 1.26)),
+                    at(t, f"execute as @a[gamemode=survival,distance=..{hi}] run {call}{path}mark_gap"),
+                    at(t, f"data modify storage {store_hit} dmg set value 8"),
+                    at(
+                        t,
+                        f"execute as @a[gamemode=survival,tag=!{gap_tag},distance={lo}..{hi}] run {call}{path}contact with storage {store_hit}",
+                    ),
+                    at(t, f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}"),
+                ]
+            )
         write_move(
             "ChallengerDuel",
-            ["playsound minecraft:block.bell.use hostile @a[distance=..44] ~ ~ ~ 1.2 1.0"],
+            [cue("block.note_block.chime", 0.58)],
             [
-                at("0..26", "particle minecraft:white_ash ^ ^1.0 ^4 0.8 0.3 0.8 0.01 5 force @a[distance=..40]"),
-                *[
-                    line
-                    for t, r_lo, r_hi in ((28, 4.0, 5.8), (36, 2.8, 4.6), (44, 1.8, 3.6))
-                    for line in (
-                        at(t, f"{call}challengerduel/mark_gap"),
-                        at(t, hit_cmd(8, guard=f"as @a[gamemode=survival,tag=!{gap_tag},distance={r_lo:.1f}..{r_hi:.1f}]")),
-                        at(t, f"tag @a[tag={gap_tag},distance=..48] remove {gap_tag}"),
-                    )
-                ],
+                at(10, cue("block.wool.place", 0.86, "^ ^2 ^4")),
+                at(18, cue("item.trident.return", 0.79)),
+                at(26, cue("item.trident.hit_ground", 0.66)),
+                *beats,
+                at(52, cue("block.beacon.deactivate", 1.62, "^ ^1 ^", 0.55)),
             ],
         )
 

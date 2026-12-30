@@ -16,10 +16,10 @@ Mỗi chiêu có một hoạt ảnh thân, mô hình hiệu ứng và bản xem 
 | 008 | Tam Tỷ Phù Thủy | [Lọ Độc Nguyền](../../models/vfx/witch_kaidaia/witchhexpotion.bbmodel) | ✓ | ✓ | — |
 | 009 | Tam Tỷ Phù Thủy | [Nghi Lễ Hắc Ám](../../models/vfx/witch_kaidaia/witchcovenritual.bbmodel) | ✓ | ✓ | — |
 | 010 | Tam Tỷ Phù Thủy | [Lời thề song ảnh](../../models/vfx/witch_kaidaia/witchmirrordebt.bbmodel) | ✓ | ✓ | — |
-| 011 | Fair Challenger | [Trảm Vương Quyền](../../models/vfx/fair_challenger/challengerroyalcleave.bbmodel) | — | — | — |
-| 012 | Fair Challenger | [Đâm Phán Quyết](../../models/vfx/fair_challenger/challengerjudgmentthrust.bbmodel) | — | — | — |
-| 013 | Fair Challenger | [Cán cân lệch](../../models/vfx/fair_challenger/challengerscale.bbmodel) | — | — | — |
-| 014 | Fair Challenger | [Sàn đấu danh dự](../../models/vfx/fair_challenger/challengerduel.bbmodel) | — | — | — |
+| 011 | Fair Challenger | [Trảm Vương Quyền](../../models/vfx/fair_challenger/challengerroyalcleave.bbmodel) | ✓ | ✓ | — |
+| 012 | Fair Challenger | [Đâm Phán Quyết](../../models/vfx/fair_challenger/challengerjudgmentthrust.bbmodel) | ✓ | ✓ | — |
+| 013 | Fair Challenger | [Cán cân lệch](../../models/vfx/fair_challenger/challengerscale.bbmodel) | ✓ | ✓ | — |
+| 014 | Fair Challenger | [Sàn đấu danh dự](../../models/vfx/fair_challenger/challengerduel.bbmodel) | ✓ | ✓ | — |
 | 015 | Farseer | [Tia Tâm Linh](../../models/vfx/farseer/farseerpsychicbeam.bbmodel) | — | — | — |
 | 016 | Farseer | [Nghiền Nát Tâm Trí](../../models/vfx/farseer/farseermindshatter.bbmodel) | — | — | — |
 | 017 | Farseer | [Ký ức méo](../../models/vfx/farseer/farseerafterimage.bbmodel) | — | — | — |
