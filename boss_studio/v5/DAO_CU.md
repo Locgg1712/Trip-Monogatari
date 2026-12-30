@@ -14,9 +14,9 @@ Mỗi ID ứng với một đoạn hoạt ảnh. Xem [quy cách dựng](MODEL.md
 
 | ID | Đạo cụ cần dựng | Chuyển động chính | Chạm |
 |---|---|---|---:|
-| `GuardSpearThrust` | Giáo trượt, dây tua căng | Hạ mũi giáo ngang vai, đâm hành lang 1,2 × 5 rồi giật cán về | 16 |
-| `GuardPhalanxWall` | Khiên bản lề, đinh tán | Đóng khiên, hai khiên phụ mở cánh, đẩy mặt trận rộng 5 tiến 3 | 20 |
-| `GuardBannerPin` | Cờ hai đốt, vải gập | Ném cờ tới dấu chữ thập, cán cắm phát sóng hình nêm hướng về lính gác dài 5 | 24 |
+| `GuardSpearThrust` | Ống bọc trượt theo mũi giáo, hai cánh thép xanh, tia lóe và vệt khí | Rút tay về hông, hạ giáo giữa hai vạch xanh rồi đâm dọc làn hẹp tới điểm cách 5 khối | 16 |
+| `GuardPhalanxWall` | Khiên vương miện, hai cánh bản lề, chốt ngọc và ba vạch tiến | Khiên vương miện mở hai cánh thành hàng rộng khoảng 5 khối, tiến qua ba vạch ở t20, t26 và t32. Mỗi nhịp có thể đẩy 1 khối theo hướng khiên, cả lượt chỉ gây sát thương một lần | 20 |
+| `GuardBannerPin` | Cán thu gọn, vải hai phần đuôi én và hàng giáo đỏ viền vàng | Phóng cờ đỏ tới dấu thập cách 6 khối, cờ cắm ở t20 rồi các mũi giáo trồi thành hình nêm ngược về lính gác ở t24 | 24 |
 
 ## 03 · Tam Tỷ Phù Thủy (4)
 

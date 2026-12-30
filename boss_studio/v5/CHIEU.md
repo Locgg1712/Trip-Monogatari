@@ -35,24 +35,24 @@
 **Dựng lại · P1 · t16 · CD 7s · ≤8 HP**
 
 - **Ưu tiên** — Trước mặt ≤5.
-- **Diễn biến** — Hạ mũi giáo ngang vai, đâm hành lang 1,2 × 5 rồi giật cán về.
-- **Đối phó** — Lách ngang đầu giáo, đánh sườn.
+- **Diễn biến** — Rút tay về hông, hạ giáo giữa hai vạch xanh rồi đâm dọc làn hẹp tới điểm cách 5 khối.
+- **Đối phó** — Lách khỏi vạch xanh trước khi tua giáo bung ra, áp sát sườn khi lính gác thu giáo.
 
 ### 005 · Tường Khiên Phalanx · `GuardPhalanxWall`
 
 **Dựng lại · P1 · t20 · CD 11s · ≤6 HP**
 
 - **Ưu tiên** — Bị áp sát ≤4.
-- **Diễn biến** — Đóng khiên, hai khiên phụ mở cánh, đẩy mặt trận rộng 5 tiến 3.
-- **Đối phó** — Vòng sau trước khi hai cánh khép.
+- **Diễn biến** — Khiên vương miện mở hai cánh thành hàng rộng khoảng 5 khối, tiến qua ba vạch ở t20, t26 và t32. Mỗi nhịp có thể đẩy 1 khối theo hướng khiên, cả lượt chỉ gây sát thương một lần.
+- **Đối phó** — Vượt mép cánh hoặc vòng ra sau, quay lưng vẫn bị đẩy.
 
 ### 006 · Cắm cờ giữ đất · `GuardBannerPin`
 
 **Mới · P2 · t24 · CD 10s · ≤8 HP**
 
 - **Ưu tiên** — Có chỗ sau mục tiêu 2 khối.
-- **Diễn biến** — Ném cờ tới dấu chữ thập, cán cắm phát sóng hình nêm hướng về lính gác dài 5.
-- **Đối phó** — Chui ra sau cờ để né sóng.
+- **Diễn biến** — Phóng cờ đỏ tới dấu thập cách 6 khối, cờ cắm ở t20 rồi các mũi giáo trồi thành hình nêm ngược về lính gác ở t24.
+- **Đối phó** — Qua sau cán cờ hoặc bước ra ngoài hai cạnh màu cam trước t24.
 
 ## 03 · Tam Tỷ Phù Thủy (4)
 

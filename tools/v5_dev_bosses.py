@@ -347,6 +347,26 @@ def emit_dev_boss_moves(
     def bind_mark(sub: str, extra_tag: str) -> None:
         fn(sub, f"{call}mark/bind", f"tag @s add {extra_tag}")
 
+    def safe_slide(path, steps):
+        distance = steps[-1]
+        # Sweep a standing player's footprint along the displacement. Reject
+        # obstructed paths and unsafe landings without canceling a valid hit.
+        fn(
+            path,
+            *[
+                f"execute positioned ^ ^ ^{step} unless block ~{dx} ~{dy} ~{dz} {OPEN} run return 0"
+                for step in steps
+                for dx in (-0.3, 0.3)
+                for dz in (-0.3, 0.3)
+                for dy in (0, 0.9, 1.79)
+            ],
+            *[
+                f"execute if block ^ ^-0.1 ^{distance} {block} run return 0"
+                for block in (OPEN, "lava", "magma_block", "cactus", "campfire", "soul_campfire", "powder_snow", "fire", "soul_fire")
+            ],
+            f"tp @s ^ ^ ^{distance}",
+        )
+
     if boss_id == "forsaken":
         from v5_screech import VOLUMES
 
@@ -1370,23 +1390,7 @@ def emit_dev_boss_moves(
             f"{call}hit_apply with storage {store_hit}",
             f"execute at @s facing entity @n[type=minecraft:{carrier},tag={cast_tag},distance=..24] feet rotated ~ 0 run {lash}pull",
         )
-        # Sweep a standing player's footprint along the displacement. Reject
-        # obstructed paths and unsafe landings without canceling a valid hit.
-        fn(
-            "mimictonguelash/pull",
-            *[
-                f"execute positioned ^ ^ ^{step} unless block ~{dx} ~{dy} ~{dz} {OPEN} run return 0"
-                for step in (0.375, 0.75, 1.125, 1.5)
-                for dx in (-0.3, 0.3)
-                for dz in (-0.3, 0.3)
-                for dy in (0, 0.9, 1.79)
-            ],
-            *[
-                f"execute if block ^ ^-0.1 ^1.5 {block} run return 0"
-                for block in (OPEN, "lava", "magma_block", "cactus", "campfire", "soul_campfire", "powder_snow", "fire", "soul_fire")
-            ],
-            "tp @s ^ ^ ^1.5",
-        )
+        safe_slide("mimictonguelash/pull", (0.375, 0.75, 1.125, 1.5))
         write_move(
             "MimicTongueLash",
             ["playsound minecraft:entity.frog.tongue hostile @a[distance=..40] ~ ~ ~ 0.9 0.65"],
@@ -1440,44 +1444,80 @@ def emit_dev_boss_moves(
         )
 
     elif boss_id == "royal_guard":
-        # 1: GuardSpearThrust (t16, corridor 1.2x5, 8 HP)
+        from v5_guard import FRONT, HEIGHT, RADIUS, STANDARD, STEPS, THRUST, WEDGE
+
+        # Build the union before applying contact. A target in overlapping
+        # samples can be shoved once per step and damaged only once per cast.
+        def contact(path, samples, damage, push=False):
+            tag = "tm.v5.guard_contact"
+            marked = f"@a[gamemode=survival,tag={tag},distance=..12]"
+            fn(
+                path,
+                f"tag {marked} remove {tag}",
+                *[
+                    f"execute positioned ^{x} ^{HEIGHT} ^{z} run tag @a[gamemode=survival,distance=..{RADIUS}] add {tag}"
+                    for x,z in samples
+                ],
+                f"data modify storage {store_hit} dmg set value {damage}",
+                f"execute as {marked} run {call}hit_apply with storage {store_hit}",
+                # positioned as keeps the fixed yaw, even for a fleeing victim.
+                *([f"execute as {marked} positioned as @s run {call}guardphalanxwall/push"] if push else []),
+                f"tag {marked} remove {tag}",
+            )
+
+        contact("guardspearthrust/strike", THRUST, 8)
         write_move(
             "GuardSpearThrust",
-            ["playsound minecraft:item.trident.throw hostile @a[distance=..40] ~ ~ ~ 1.1 1.0"],
+            ["playsound minecraft:item.armor.equip_chain hostile @a[distance=..40] ~ ~ ~ 0.94 0.84"],
             [
-                at("0..14", "particle minecraft:crit ^ ^1.2 ^3 0.2 0.1 2.0 0.01 5 normal @a[distance=..36]"),
-                at(16, hit_cmd(8, guard="positioned ^ ^1 ^2.5 as @a[gamemode=survival,distance=..1.4]")),
-                at(16, hit_cmd(8, guard="positioned ^ ^1 ^5.0 as @a[gamemode=survival,distance=..1.4]")),
+                at(8, "playsound minecraft:item.trident.return hostile @a[distance=..40] ^ ^2 ^2 0.91 1.47"),
+                at(12, "particle minecraft:electric_spark ^ ^1.5 ^3.5 0.1 0.1 0.04 0.07 4 normal @a[distance=..36]"),
+                at(14, "playsound minecraft:item.trident.throw hostile @a[distance=..40] ^ ^1 ^4 1.1 0.89"),
+                at(16, call+"guardspearthrust/strike"),
+                at(16, "particle minecraft:crit ^ ^1 ^5.25 0.31 0.26 0.4 0.14 12 normal @a[distance=..36]"),
+                at(16, "playsound minecraft:item.trident.hit_ground hostile @a[distance=..40] ^ ^1 ^5 0.88 1.33"),
+                at(24, "playsound minecraft:block.grindstone.use hostile @a[distance=..40] ^ ^1 ^2 0.52 1.74"),
             ],
         )
-        # 2: GuardPhalanxWall (t20/26/32 advancing 5-wide shield wall pushing targets if OPEN, 6 HP)
+        safe_slide("guardphalanxwall/push", (0.25, 0.5, 0.75, 1.0))
+        for t,z in STEPS:
+            contact(f"guardphalanxwall/front_{t}", [(x,z) for x in FRONT], 6, push=True)
         write_move(
             "GuardPhalanxWall",
-            ["playsound minecraft:item.shield.block hostile @a[distance=..40] ~ ~ ~ 1.3 0.6"],
+            ["playsound minecraft:item.shield.block hostile @a[distance=..40] ~ ~ ~ 1.15 0.62"],
             [
+                at(10, "playsound minecraft:block.iron_trapdoor.open hostile @a[distance=..40] ^ ^1 ^1 1.02 0.69"),
+                at(16, "playsound minecraft:block.chain.place hostile @a[distance=..40] ^ ^1 ^2 0.9 0.82"),
                 *[
                     line
-                    for t, dz in ((20, 2.0), (26, 3.5), (32, 5.0))
+                    for (t,z),pitch in zip(STEPS,(1.18,0.96,0.68))
                     for line in (
-                        at(t, hit_cmd(6, guard=f"positioned ^ ^1 ^{dz:.1f} as @a[gamemode=survival,distance=..2.6]")),
-                        at(t, f"execute positioned ^ ^1 ^{dz:.1f} as @a[gamemode=survival,distance=..2.6] at @s if block ^ ^ ^-1.0 {OPEN} run tp @s ^ ^ ^-1.0"),
-                        at(t, f"particle minecraft:poof ^ ^1.0 ^{dz:.1f} 2.2 0.6 0.3 0.02 10 normal @a[distance=..36]"),
+                        at(t, f"{call}guardphalanxwall/front_{t}"),
+                        at(t, f"playsound minecraft:block.anvil.land hostile @a[distance=..40] ^ ^1 ^{z} 0.74 {pitch}"),
+                        at(t, f"particle minecraft:poof ^ ^0.24 ^{z} 1.2 0.11 0.12 0.04 9 normal @a[distance=..36]"),
                     )
                 ],
+                at(38, "playsound minecraft:block.iron_trapdoor.close hostile @a[distance=..40] ^ ^1 ^5 0.83 0.61"),
             ],
         )
-        # 3: GuardBannerPin (banner at ^ ^ ^6, wedge shoots back toward guard z=2..5, safe behind banner, 8 HP)
         bind_mark("guardbannerpin/bind_banner", "tm.v5.banner")
+        contact("guardbannerpin/return_wave", WEDGE, 8)
         write_move(
             "GuardBannerPin",
             [
-                f"execute at @s positioned ^ ^ ^6 summon minecraft:marker run {call}guardbannerpin/bind_banner",
-                "playsound minecraft:block.anvil.place hostile @a[distance=..40] ^ ^ ^6 1.1 0.8",
+                f"execute positioned ^ ^ ^{STANDARD} summon minecraft:marker run {call}guardbannerpin/bind_banner",
+                "playsound minecraft:block.bell.use hostile @a[distance=..40] ^ ^0.5 ^6 0.77 1.18",
             ],
             [
-                at("0..22", f"execute as @e[type=marker,tag=tm.v5.banner,distance=..48] {TURN} at @s run particle minecraft:end_rod ~ ~1.6 ~ 0.2 0.5 0.2 0.01 3 force @a[distance=..40]"),
-                at(24, hit_cmd(8, guard="positioned ^ ^1 ^2.5 as @a[gamemode=survival,distance=..2.0]")),
-                at(24, hit_cmd(8, guard="positioned ^ ^1 ^4.5 as @a[gamemode=survival,distance=..2.0]")),
+                at(12, "playsound minecraft:entity.breeze.shoot hostile @a[distance=..40] ^ ^5 ^4 1 0.78"),
+                at(20, f"execute as @e[type=marker,tag=tm.v5.banner,distance=..16] {TURN} at @s run particle minecraft:campfire_cosy_smoke ~ ~0.1 ~ 0.31 0.04 0.31 0.01 2 normal @a[distance=..36]"),
+                at(20, "playsound minecraft:item.trident.hit_ground hostile @a[distance=..40] ^ ^ ^6 1.04 0.58"),
+                at(22, "playsound minecraft:entity.evoker.prepare_attack hostile @a[distance=..40] ^ ^1 ^5 0.75 1.88"),
+                at(24, call+"guardbannerpin/return_wave"),
+                at(24, "playsound minecraft:entity.evoker_fangs.attack hostile @a[distance=..40] ^ ^0.5 ^2 1.06 0.74"),
+                at(24, "particle minecraft:wax_off ^ ^0.65 ^2 1.15 0.28 0.58 0.09 15 normal @a[distance=..36]"),
+                at(40, "playsound minecraft:block.wool.break hostile @a[distance=..40] ^ ^2 ^6 0.94 0.56"),
+                at(48, f"execute as @e[type=marker,tag=tm.v5.banner,distance=..16] {TURN} run kill @s"),
             ],
         )
 

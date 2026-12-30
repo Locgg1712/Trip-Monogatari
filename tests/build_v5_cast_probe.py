@@ -294,6 +294,96 @@ def mimic_probes(core, qa, root):
     qa.writestr(root + "mimic/suite.mcfunction", "\n".join(lines) + "\n")
 
 
+def guard_probes(core, qa, root):
+    """Replay exported Guard contacts. Only the survival-player selector changes."""
+    folder = "data/trip_monogatari/function/dp_boss/v5/royal_guard/"
+    spear = "guardspearthrust/strike"
+    wall = [f"guardphalanxwall/front_{i}" for i in (20, 26, 32)]
+    banner = "guardbannerpin/return_wave"
+    for path in [spear, *wall, banner]:
+        body = (
+            core.read(folder + path + ".mcfunction")
+            .decode()
+            .replace("@a[gamemode=survival,", "@e[type=cow,tag=qa.guard_target,")
+        )
+        assert "@a[" not in body and "/hit_apply" in body
+        qa.writestr(root + "guard/" + path + ".mcfunction", body)
+    qa.writestr(
+        root + "guard.mcfunction",
+        "execute align xyz positioned ~0.5 ~7 ~0.5 rotated 90 0 run function cast_qa:guard/suite\n",
+    )
+    attacker = "@n[type=vindicator,tag=qa.guard]"
+    # Small temporary landing pads above the arena at z=3,4,5,6.
+    clear = ["^ ^-1 ^3", "^ ^-1 ^4", "^ ^-1 ^5", "^ ^-1 ^6", "^ ^1 ^3"]
+    lines = [
+        "scoreboard players set #guard v5.hits 0",
+        *[f"execute unless block {pos} air run return 0" for pos in clear],
+        'summon vindicator ~ ~ ~ {NoAI:1b,Silent:1b,Tags:["qa.guard","tm.v5.casting.royal_guard"]}',
+        *[f"setblock {pos} stone keep" for pos in clear[:4]],
+    ]
+    # Left, forward, expected damage, final forward, target yaw.
+    for i, (name, shots, targets) in enumerate(
+        [
+            ("shaft", [spear], [(0, 1.5, 8, 1.5, 0), (0, 3.75, 8, 3.75, 0), (0, 5, 8, 5, 0)]),
+            ("dodge", [spear], [(0.8, 3, 0, 3, 0), (0, -1, 0, -1, 0), (0, 6, 0, 6, 0)]),
+            ("face", wall[:1], [(0, 2, 6, 3, -90)]),
+            ("flee", wall[:1], [(0, 2, 6, 3, 90)]),
+            ("side", wall[:1], [(0, 2, 6, 3, 0), (2.6, 2, 0, 2, 0), (0, -0.2, 0, -0.2, 0)]),
+            ("jam", wall[:1], [(0, 2, 6, 2, 90)]),
+            ("advance", wall, [(0, 2.5, 6, 5.5, 0)]),
+            ("late", wall, [(0, 5, 6, 6, 0)]),
+            (
+                "wedge",
+                [banner],
+                [(1.8, 1.5, 8, 1.5, 0), (-1.8, 1.5, 8, 1.5, 0), (0, 3.1, 8, 3.1, 0), (0, 5, 8, 5, 0)],
+            ),
+            ("shelter", [banner], [(0, 6.05, 0, 6.05, 0), (1.8, 5, 0, 5, 0), (-2.8, 1.5, 0, 1.5, 0)]),
+            ("ledge", wall[:1], [(0, 2, 6, 2, 0)]),
+        ]
+    ):
+        lines.extend(
+            [
+                f"scoreboard players set {attacker} v5.hits 0",
+                f"data merge storage trip_monogatari:v5_hit_royal_guard {{uid:81236,turn:{i+1}}}",
+            ]
+        )
+        if name == "jam":
+            lines.append("setblock ^ ^1 ^3 stone keep")
+        if name == "ledge":
+            lines.append("setblock ^ ^-1 ^3 air")
+        for j, (x, z, _, _, yaw) in enumerate(targets):
+            lines.append(
+                f'execute positioned ^{x} ^ ^{z} run summon cow ~ ~ ~ {{Rotation:[{yaw}f,0f],NoAI:1b,Silent:1b,Tags:["qa.guard_target","qa.guard{i}_{j}"]}}'
+            )
+        for path in shots:
+            lines.append(f"execute as {attacker} run function cast_qa:guard/{path}")
+        lines.append("scoreboard players set #ok v5.hits 1")
+        for j, (x, _, dmg, end, _) in enumerate(targets):
+            cond = f"positioned ^{x} ^ ^{end} unless entity @e[type=cow,tag=qa.guard{i}_{j},tag=!tm.v5.guard_contact,distance=..0.06,nbt={{Health:{10-dmg}.0f}}]"
+            lines.extend(
+                [
+                    f"execute {cond} run say FAIL_GUARD_{name}_{j}",
+                    f"execute {cond} run scoreboard players set #ok v5.hits 0",
+                ]
+            )
+        lines.extend(
+            [
+                f"execute if score #ok v5.hits matches 1 if score {attacker} v5.hits matches {sum(dmg>0 for _,_,dmg,_,_ in targets)} run scoreboard players add #guard v5.hits 1",
+                "kill @e[type=cow,tag=qa.guard_target,distance=..12]",
+            ]
+        )
+        if name == "jam":
+            lines.append("setblock ^ ^1 ^3 air")
+    lines.extend(
+        [
+            *[f"setblock {pos} air" for pos in clear[1:4]],
+            f"kill {attacker}",
+            "scoreboard players get #guard v5.hits",
+        ]
+    )
+    qa.writestr(root + "guard/suite.mcfunction", "\n".join(lines) + "\n")
+
+
 def build():
     with ZipFile(dp / "zzzz_trip_monogatari_26_3.zip") as core, ZipFile(dp / "art_qa.zip", "w") as qa:
         qa.writestr("pack.mcmeta", core.read("pack.mcmeta"))
@@ -370,6 +460,7 @@ def build():
         mosco_probes(core, qa, root)
         siphon_probes(core, qa, root)
         mimic_probes(core, qa, root)
+        guard_probes(core, qa, root)
 
 
 if __name__ == "__main__":

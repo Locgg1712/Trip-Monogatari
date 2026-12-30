@@ -280,6 +280,81 @@ def check_mimic(move, prop, read, rig):
         assert "tag=tm.v5.wmark.mimic" in read("begin_common")
 
 
+def check_guard(move, prop, read, rig):
+    from v5_guard import THRUST, FRONT, HEIGHT, RADIUS, ROWS, STANDARD, STEPS, WEDGE, point
+
+    close = np.testing.assert_allclose
+    cast = read(move.key + "/cast")
+
+    def at(t):
+        return {b: m for b, _, m in prop.pose(t)}
+
+    def contact(t, name, samples, damage):
+        path = f"{move.key}/{name}"
+        assert f"matches {t} run function trip_monogatari:dp_boss/v5/royal_guard/{path}" in cast
+        body = read(path)
+        assert body.count("/hit_apply ") == 1 and f"dmg set value {damage}" in body
+        assert body.count(" add tm.v5.guard_contact") == len(samples)
+        assert body.count(" remove tm.v5.guard_contact") == 2
+        for x, z in samples:
+            assert f"positioned ^{x} ^{HEIGHT} ^{z} run tag @a[gamemode=survival,distance=..{RADIUS}]" in body
+        return body
+
+    assert "end_link" in read("release") and "end_link" in read("rest")
+    assert "uid int 1" in read("active") and "turn int 1" in read("active")
+    if move.id == "GuardSpearThrust":
+        contact(16, "strike", THRUST, 8)
+        for t in range(10, 26, 2):
+            pose = at(t)
+            for b in ("collar", "plume_l", "plume_r"):
+                close(pose[b][:3, 3], point(rig, move, t), atol=1e-5)
+        close(at(16)["collar"][:3, 3], (0, 1, 5.21), atol=0.02)
+        close(at(16)["lane"][:3, 3], (0, 0, 3.25))
+        for z in np.arange(1.5, 5.01, 0.05):
+            assert min(np.hypot(z - pz, HEIGHT) for _, pz in THRUST) <= RADIUS
+    elif move.id == "GuardPhalanxWall":
+        push = read(move.key + "/push")
+        assert push.count("unless block") == 48 and "if block ^ ^-0.1 ^1.0" in push
+        assert "tp @s ^ ^ ^1.0" in push
+        for t, z in STEPS:
+            body = contact(t, f"front_{t}", [(x, z) for x in FRONT], 6)
+            assert "positioned as @s run function" in body and "at @s" not in body
+            pose = at(t)
+            for b in ("crown", "locks", "rampart_l", "rampart_r"):
+                close(pose[b][2, 3], z)
+                close(pose[b][0, 2], 0, atol=1e-6)
+            close(pose["rampart_l"][0, 3], -pose["rampart_r"][0, 3])
+            for x in np.arange(-2.5, 2.501, 0.05):
+                assert min(np.hypot(x - px, HEIGHT) for px in FRONT) <= RADIUS
+    elif move.id == "GuardBannerPin":
+        contact(24, "return_wave", WEDGE, 8)
+        assert max(z for _, z in WEDGE) + RADIUS < STANDARD
+        for z, w in ROWS:
+            assert max(x for x, d in WEDGE if d == z) == w
+        begin = read(move.key + "/begin")
+        assert (
+            f"positioned ^ ^ ^{STANDARD} summon minecraft:marker" in begin and "at @s positioned" not in begin
+        )
+        assert "matches 48 as @e[type=marker,tag=tm.v5.banner" in cast
+        assert "tag=tm.v5.wmark.royal_guard" in read("begin_common")
+        close(at(12)["pole"][:3, 3], point(rig, move, 12))
+        close(at(20)["pole"][:3, 3], (0, 0, STANDARD))
+        for t in range(16, 42, 2):
+            silk = at(t)["silk"]
+            close(silk[:3, 3] - silk[:3, 0] * 6.12 / 16, at(t)["swallow"][:3, 3], atol=1e-5)
+        pins = [
+            e
+            for e in prop.model["elements"]
+            if e["name"].startswith("salvo_") and e["to"][0] - e["from"][0] > 1
+        ]
+        mat = at(24)["salvo"]
+        expected = [(x, z) for z, w in ROWS for x in ((-w, w) if w else (0,))]
+        assert len(pins) == len(expected)
+        for e, xz in zip(pins, expected):
+            x, _, z = e["origin"]
+            close((mat[0, 3] - mat[0, 0] * x / 16, mat[2, 3] - mat[2, 2] * z / 16), xz)
+
+
 def check_all():
     checked = set()
     with ZipFile(OUT / "zzzz_trip_monogatari_26_3.zip") as dp:
@@ -319,6 +394,8 @@ def check_all():
                     check_mosco(move, prop, read, rig)
                 elif boss == "mimic":
                     check_mimic(move, prop, read, rig)
+                elif boss == "royal_guard":
+                    check_guard(move, prop, read, rig)
                 checked.add(move.id)
     assert checked == AUTHORS.keys()
     print(f"OK: {len(checked)} directed clips, poses, contacts, retirements and hit zones")

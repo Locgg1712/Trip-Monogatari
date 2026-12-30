@@ -55,9 +55,9 @@
     "cooldown_s": 7,
     "damage_cap_hp": 8,
     "prefer": "Trước mặt ≤5",
-    "action": "Hạ mũi giáo ngang vai, đâm hành lang 1,2 × 5 rồi giật cán về",
-    "counter": "Lách ngang đầu giáo, đánh sườn",
-    "art": "Giáo trượt, dây tua căng"
+    "action": "Rút tay về hông, hạ giáo giữa hai vạch xanh rồi đâm dọc làn hẹp tới điểm cách 5 khối",
+    "counter": "Lách khỏi vạch xanh trước khi tua giáo bung ra, áp sát sườn khi lính gác thu giáo",
+    "art": "Ống bọc trượt theo mũi giáo, hai cánh thép xanh, tia lóe và vệt khí"
   },
   {
     "boss": "royal_guard",
@@ -70,9 +70,9 @@
     "cooldown_s": 11,
     "damage_cap_hp": 6,
     "prefer": "Bị áp sát ≤4",
-    "action": "Đóng khiên, hai khiên phụ mở cánh, đẩy mặt trận rộng 5 tiến 3",
-    "counter": "Vòng sau trước khi hai cánh khép",
-    "art": "Khiên bản lề, đinh tán"
+    "action": "Khiên vương miện mở hai cánh thành hàng rộng khoảng 5 khối, tiến qua ba vạch ở t20, t26 và t32. Mỗi nhịp có thể đẩy 1 khối theo hướng khiên, cả lượt chỉ gây sát thương một lần",
+    "counter": "Vượt mép cánh hoặc vòng ra sau, quay lưng vẫn bị đẩy",
+    "art": "Khiên vương miện, hai cánh bản lề, chốt ngọc và ba vạch tiến"
   },
   {
     "boss": "royal_guard",
@@ -85,9 +85,9 @@
     "cooldown_s": 10,
     "damage_cap_hp": 8,
     "prefer": "Có chỗ sau mục tiêu 2 khối",
-    "action": "Ném cờ tới dấu chữ thập, cán cắm phát sóng hình nêm hướng về lính gác dài 5",
-    "counter": "Chui ra sau cờ để né sóng",
-    "art": "Cờ hai đốt, vải gập"
+    "action": "Phóng cờ đỏ tới dấu thập cách 6 khối, cờ cắm ở t20 rồi các mũi giáo trồi thành hình nêm ngược về lính gác ở t24",
+    "counter": "Qua sau cán cờ hoặc bước ra ngoài hai cạnh màu cam trước t24",
+    "art": "Cán thu gọn, vải hai phần đuôi én và hàng giáo đỏ viền vàng"
   },
   {
     "boss": "witch_kaidaia",

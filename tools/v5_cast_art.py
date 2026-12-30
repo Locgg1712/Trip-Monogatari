@@ -11,6 +11,9 @@ from v5_props import CompiledProp, PropSpec, ROOT
 # Retire individual bones when their active motion ends. Shrinking a large
 # warning horizontally would draw a second, misleading sweep across the floor.
 RETIRE = {
+    "GuardSpearThrust": {"lane": 18, "collar": 26, "plume_l": 24, "plume_r": 24, "flash": 22},
+    "GuardPhalanxWall": {"orders": 34, "locks": 38, "rampart_l": 42, "rampart_r": 42, "crown": 44},
+    "GuardBannerPin": {"cross": 22, "border": 26, "salvo": 34, "swallow": 42, "silk": 44},
     "MimicTongueLash": {"pool0":18,"pool1":18,"muscle":28,"hook_l":28,"hook_r":28},
     "MimicLeapingChomp": {"rack_l":28,"rack_r":28,"latch":26,"chips":36},
     "MimicCoinTrap": {"snares":26,"mint1":32,"mint3":32},

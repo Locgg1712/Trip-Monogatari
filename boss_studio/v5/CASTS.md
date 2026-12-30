@@ -1,8 +1,43 @@
 # Hiệu ứng thi triển V5 · 16 boss, 74 chiêu
 
-Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 224 bộ phận và 28 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 15/74 chiêu. 59 bản nháp còn lại dùng chuyển động V4.
+Mốc tích hợp là `eb60e2c`. Phần chiến đấu giữ quyền chọn chiêu, khóa hướng, xác định vùng trúng, phát âm thanh và tính HP. Phần dựng thêm 74 file Blockbench, 237 bộ phận và 30 atlas cho các đợt 3 và 4. Mỗi chiêu gọi ba hàm `begin`, `tick`, `clear`. Có tối đa 6 bộ phận hiển thị thêm trong một lượt. Một số chiêu dùng chung cách tạo hình và đường chuyển động. Đã dựng riêng hoạt ảnh thân cho 18/74 chiêu. 56 bản nháp còn lại dùng chuyển động V4.
 
 [Tiến độ từng chiêu](TIEN_DO.md) · [Bảng ảnh bản nháp ban đầu](casts.png) · [Kịch bản](CHIEU.md) · [Nguồn model](../../models/vfx)
+
+## Royal Guard · 004–006
+
+[Thân và vùng đánh](../../tools/v5_guard.py) · [Mô hình hiệu ứng](build_guard.py) · [Kiểm tra từng khớp](../../tests/check_v5_directed.py) · [Kịch bản Paper](../../tests/build_v5_cast_probe.py)
+
+Ảnh dựng từ bản thử. Lệnh khóa hướng theo lính gác lúc mở chiêu. Mỗi vùng là hợp các hình cầu bán kính 0,95 khối có tâm cao 0,7 khối. Bề ngang dưới đây ước lượng cho mục tiêu đứng cùng cốt nền. Nhảy hoặc đứng trên bậc có thể làm thay đổi biên trúng.
+
+### 004 · Đâm Thương Hoàng Gia
+
+![Cánh thép bung ở đầu thương, trên làn xanh lúc t16](guardspearthrust.jpg)
+
+- **t0–12** Rút vai phải, ép cán về hông, giữ khiên chắn sườn. Hai vạch xanh và mũi tên chỉ hướng đâm. Ống bọc trượt theo chính đầu giáo trên tay.
+- **t14–20** Tiếng vút đi trước cú đâm. Tại t16, chớp sáng và hai cánh thép cùng chạm gần (0 / 1,01 / 5,21). Tám tâm đánh từ 1,5 đến 5 khối, cách nhau nửa khối, nối kín làn rộng khoảng 1,2 khối. Tối đa 8 HP.
+- **t22–42** Thu cán, gập cánh, nhấc giáo thẳng đứng. Tua giáo và áo choàng trễ theo tay.
+- **Paper** Đầu làn, khoảng giữa cũ ở 3,75 khối và cuối làn cùng trúng. Mục tiêu lệch 0,8 khối, sau lưng hoặc quá tầm giữ nguyên máu.
+
+### 005 · Tường Khiên Phalanx
+
+![Ba mặt khiên khóa thành hàng ở bước thứ hai](guardphalanxwall.jpg)
+
+- **t0–18** Kéo khuỷu trái, đóng khiên, mở hai cánh quanh bản lề. Ba vạch ngang báo ba điểm dừng. Vương miện ở giữa và chốt ngọc giúp đọc hướng tiến.
+- **t20 / 26 / 32** Mỗi tiếng kim loại nặng đánh dấu một bước tới 2 / 3,5 / 5 khối. Hàng khiên rộng khoảng 5 khối. Mỗi nhịp có thể đẩy 1 khối theo hướng tiến. Tổng sát thương cả lượt tối đa 6 HP.
+- **t34–54** Tháo chốt, khép cánh, hạ tấm giữa và thu chân. Đường đẩy kiểm tra bốn góc, ba độ cao và bốn khoảng cách. Nếu vướng tường hoặc thiếu nền tại đích thì bỏ dịch chuyển.
+- **Paper** Mục tiêu quay ba hướng khác nhau đều bị đẩy về trước theo hướng khiên. Một mục tiêu đi từ 2,5 đến 5,5 khối qua ba nhịp, chỉ mất 6 HP. Đã thử thêm vào muộn, ngoài cánh, sau hàng, tường chắn và hụt nền.
+
+### 006 · Cắm cờ giữ đất
+
+![Cờ đỏ đuôi én và hàng giáo ngược về phía lính gác](guardbannerpin.jpg)
+
+- **t0–18** Tiếng chuông báo dấu thập cách 6 khối. Tại t12, cờ gập rời đầu giáo, cán vươn dài khi bay. Viền cam và mũi tên chỉ hướng đánh ngược.
+- **t20–24** Cờ chạm đất ở t20. Hai phần vải mở lệch nhịp. Giáo đỏ trồi từ đầu hẹp về phía lính gác. Tại t24, 21 điểm trong sáu hàng tạo hình nêm mở rộng từ 5 về 1,5 khối. Tối đa 8 HP. Qua sau cờ hoặc bước ra khỏi viền để né.
+- **t26–54** Giáo hạ trước, đuôi cờ gập sau. Thu cán và xóa marker ở t48. Lính gác trả giáo về tư thế nghỉ.
+- **Paper** Hai đầu cánh gần lính gác, giữa nêm và đầu hẹp đều trúng. Mục tiêu ngay sau cờ ở 6,05 khối và hai mục tiêu ngoài nêm không mất HP. Với góc 90°, marker cách điểm neo đúng 6 khối.
+
+Đã ép đủ ba chiêu trên Paper 26.3, kiểm tra lúc kết thúc và hủy riêng từng chiêu. 11 tình huống kiểm tra cơ chế dùng bò thay bộ chọn người chơi Sinh tồn. Còn chờ client để xem độ rõ của vạch trên nhiều loại nền, tiếng báo, cảm giác đẩy, tầm nhìn sát khiên và HP sau giáp.
 
 ## Mimic · 001–003
 
@@ -261,7 +296,7 @@ Chạy `python tools/build_boss_v5_dev.py` khi có đủ hai resource pack bên 
 - [Bảng SHOTS và bộ dựng](build_cast_props.py) ánh xạ ID sang hình, kiểu chuyển động và các điểm đặt. Mỗi điểm có tọa độ trái, trước tính theo khối và độ trễ tính theo tick so với `contact_tick`. Góc nhìn lấy từ boss khi bắt đầu. Kích thước 16 đơn vị Blockbench bằng một khối.
 - Ví dụ, hai xu của Mimic ở trái ±2,5 và trước 5 khối tại t22. Hai chuông Forsaken đặt đối xứng, chuông thật rung và sáng. Sáu kiếm của Shogun lao xuống ở hai làn ngoài. Mưa kiếm vẫn dùng đòn lướt tiếp theo trong phần chiến đấu.
 - [Trình biên dịch](../../tools/v5_cast_art.py) đọc các xương, xuất item model, giữ UID của boss và lượt thi triển, gửi tư thế trước 2 tick để client nội suy. Đạo cụ nằm tại gốc, dịch chuyển bằng ma trận. Đạo cụ không gây sát thương, không có loot và không thực hiện dịch chuyển người chơi.
-- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 224 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
+- [x] Kiểm tra ngoại tuyến 74 file qua profile Java display, lấy mẫu độ cao ở 20 TPS, đối chiếu 237 đường dẫn item → model → atlas và 222 hàm thật trong ZIP. Đã cố định hạt giống tạo atlas theo tên boss để chạy lại không làm đổi màu ngẫu nhiên.
 - [x] Sửa 20 hàm `hit_apply` có tiền tố macro sai, hạt xu của Mimic, màu flash thiên thạch và đăng ký `trip_monogatari:boss_lux_fire`. Loại sát thương riêng dùng hiệu ứng cháy và hệ số cố định. Không thêm vào nhóm bỏ qua giáp.
 - [ ] Kiểm tra bằng client vanilla 26.3, đặc biệt hướng xoay, độ sáng trên tuyết và tầm nhìn ở sát boss. Các đòn nhiều nhịp cần so từng vùng gây sát thương với hình ảnh. Chưa nghiệm thu đủ 100 chiêu trong trận.
 
@@ -287,18 +322,22 @@ execute positioned 8 90 8 rotated 90 0 run function cast_qa:siphon
 scoreboard players get #siphon v5.hits
 execute positioned 8 90 8 rotated 90 0 run function cast_qa:mimic
 scoreboard players get #mimic v5.hits
+execute positioned 8 90 8 rotated 90 0 run function cast_qa:guard
+scoreboard players get #guard v5.hits
 tick unfreeze
 ```
 
 | Phép thử | Kết quả thực tế |
 |---|---|
-| Sinh, thử xóa sai lượt, kiểm tra UID và item | 224/224 bộ phận còn đúng |
-| Hiện hoặc đã tắt đúng lịch khi chạm | 224/224 bộ phận |
+| Sinh, thử xóa sai lượt, kiểm tra UID và item | 237/237 bộ phận còn đúng |
+| Hiện hoặc đã tắt đúng lịch khi chạm | 237/237 bộ phận |
 | Xóa đúng lượt | 74/74 chiêu sạch |
 | Gọi mỗi hàm gây sát thương hai lần cùng UID và lượt, truyền 3 HP lên bò thử | 20/20 có mất máu, 20/20 chỉ tăng bộ đếm một lần |
 | Chạy lại nhánh đánh của 069–073 với bò thử thay cho bộ chọn người chơi Sinh tồn, đối chiếu máu và số lần đánh trúng | 7/7 tình huống đạt |
 | Kiểm tra Chích hút, gồm đổi khoảng cách và dựng trụ tạm trong ô không khí | 6/6 tình huống đạt |
 | Thử 001–003 với bò, tường và nền tạm trong vùng trống | 8/8 tình huống đạt |
+| Thử 004–006 với bò, ba hướng nhìn, tường và bục tạm | 11/11 tình huống đạt |
+| Ép 004–006, quay 90°, hết lượt và hủy giữa đòn | 3/3 dọn sạch ở cả hai cách kết thúc |
 | Ép 001–003, quay 90°, hết lượt và hủy giữa đòn | 3/3 dọn sạch ở cả hai cách kết thúc |
 
 Các phép thử hàm trực tiếp không đo sát thương thực của từng chiêu lên người chơi, không xác nhận giao diện hay texture trong client.

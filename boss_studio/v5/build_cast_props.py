@@ -85,9 +85,6 @@ SHOTS = {
     ),
     "DevilBrand": ("brand", "drop", [(-2, -4, 0), (0, -4, 0), (2, -4, 0)]),
     "DevilKiln": ("gate", "pinch", [(-2.6, 4, 0), (2.6, 4, 0)]),
-    "GuardSpearThrust": ("spear", "thrust", [(0, 5, 0)]),
-    "GuardPhalanxWall": ("shield", "wall", [(-1.6, 2, 0), (0, 2, 0), (1.6, 2, 0)]),
-    "GuardBannerPin": ("banner", "rise", [(0, 6, 0)]),
     "WitchSummonSisters": ("book", "swing", [(-3, 2.5, 18), (3, 2.5, 32)]),
     "WitchHexPotion": ("bottle", "arc", [(0, 6, 0)]),
     "WitchCovenRitual": ("candle", "rise", fan(3.4, [0, 120, 240], z=6)),
@@ -466,8 +463,12 @@ def main():
     import build_forsaken
     import build_mosco
     import build_mimic
+    import build_guard
 
     dedicated = {
+        "GuardSpearThrust": build_guard.thrust,
+        "GuardPhalanxWall": build_guard.wall,
+        "GuardBannerPin": build_guard.banner,
         "MimicTongueLash": build_mimic.lash,
         "MimicLeapingChomp": build_mimic.chomp,
         "MimicCoinTrap": build_mimic.shower,
